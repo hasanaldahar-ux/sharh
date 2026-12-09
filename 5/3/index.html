@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص3 · البصريات الفيزيائية</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الخامس البصريات الفيزيائية. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الخامس · البصريات الفيزيائية · صفحة 3</span>
+<h1>تجربة شقي يونك، وتفسير الهدب المضيئة والمظلمة</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/3.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نتعرف على أشهر تجربة في الفصل الخامس، وهي تجربة شقي يونك، التجربة التي أثبتت أن الضوء موجة. سنبدأ بفكرة بسيطة، ثم نتابع التجربة خطوة خطوة في المختبر التفاعلي، وأخيراً نجيب عن أسئلة الوزاري الواردة في الصفحة واحداً واحداً.</p>
+</section>
+<section>
+<h2>أولاً: الفكرة من البداية</h2>
+<p>تخيل حوض ماء فيه حاجز ذو فتحتين صغيرتين. إذا أحدثنا موجات في الماء من جهة الحاجز، تصبح كل فتحة مصدراً لموجات دائرية جديدة. تلتقي الموجات الصادرة عن الفتحتين: ففي المواضع التي تلتقي فيها قمة بقمة تكبر الموجة، وهذا هو التداخل البناء، وفي المواضع التي تلتقي فيها قمة بقعر تلغي الموجتان إحداهما الأخرى، وهذا هو تداخل الإتلاف.</p>
+<p>قال يونك: إذا كان الضوء موجة فلا بد أن يسلك السلوك نفسه، فإذا مرّ الضوء خلال شقين ضيقين يجب أن تظهر على الشاشة مناطق مضيئة تمثل التداخل البناء، ومناطق معتمة تمثل تداخل الإتلاف. وهذا ما حصل فعلاً.</p>
+</section>
+<section>
+<h2>ثانياً: خطوات التجربة</h2>
+<p>استعمل يونك مصدر ضوء أحادي اللون، أي ذا لون واحد وطول موجي واحد. يسقط الضوء على حاجز فيه شق واحد ضيق، فيخرج الضوء منه كأنه صادر عن مصدر واحد صغير.</p>
+<p>ثم يصل الضوء إلى حاجز ثانٍ يحتوي على شقين ضيقين متماثلين S₁ و S₂، أي الشق المزدوج، يقعان على بعدين متساويين عن شق الحاجز الأول. ولأن الشقين يستقبلان الضوء من الشق نفسه، فإنهما يصبحان مصدرين متشاكهين: التردد نفسه، والسعة نفسها، وفرق طور ثابت بينهما.</p>
+<p>وأخيراً وضع يونك شاشة على بعد بضعة أمتار من الشقين، فكانت النتيجة: ظهور مناطق مضيئة ومناطق معتمة على التعاقب سميت بالهدب (أهداب التداخل).</p>
+<div class="labwrap"><div data-lab="young" data-preset="setup"></div><p class="cap">مختبر ثلاثي الأبعاد لتجربة يونك. اضغط «بدء التجربة» وتابع المراحل الست: المصدر والشق، والشقان، والتداخل، والهدب على الشاشة، وفرق المسار، وفاصلة الهدب. ولإظهار أسماء الأجزاء اضغط زر «إظهار التسميات».</p></div>
+<p>ومن التجربة يمكن حساب الطول الموجي للضوء المستعمل من العلاقة:</p>
+<div class="f">λ = yₘ d / (m L)<small>لامدا تساوي واي إم في دي، مقسوماً على إم في إل.</small></div>
+<p>والفائدة العملية من التجربة: أولاً، قياس طول موجة الضوء المستعمل. ثانياً، إثبات الطبيعة الموجية للضوء.</p>
+<button class="try" onclick="LAB3D.open('young','setup')">🔬 شاهد التجربة كاملة في المختبر</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>سؤال «اشرح تجربة شقي يونك موضحاً الفائدة العملية منها» تكرر في الوزاري سنوات كثيرة. اكتب الجواب في ثلاثة أجزاء: الأدوات والخطوات، ثم النتيجة (ظهور هدب مضيئة ومعتمة على التعاقب)، ثم الفائدة العملية في نقطتين.</div>
+</section>
+<section>
+<h2>ثالثاً: لماذا تظهر هدب مضيئة وهدب مظلمة؟</h2>
+<p>الشقان مصدران متشاكهان، والموجات الصادرة عنهما يكون فرق الطور بينها ثابتاً في الأزمان جميعها، وهذا هو الشرط الأساسي لحصول التداخل. لكن كل نقطة على الشاشة تبعد عن الشقين مسافتين مختلفتين؛ فالضوء الصادر عن S₁ يقطع مساراً طوله ℓ₁، والصادر عن S₂ يقطع مساراً طوله ℓ₂. ونوع التداخل في أية نقطة يعتمد على الفرق بين طولي مساريهما البصريين.</p>
+<ul><li>الهدب المضيئة: عندما يكون فرق المسار البصري صفراً أو أعداداً صحيحة من طول الموجة، فتصل الموجتان قمة مع قمة.</li><li>الهدب المظلمة: عندما يكون فرق المسار البصري أعداداً فردية من نصف طول الموجة، فتصل قمة مع قعر فتلغي إحداهما الأخرى.</li></ul>
+<button class="try" onclick="LAB3D.open('young','fringes')">🔬 حرّك النقطة P ولاحظ متى تكون مضيئة ومتى تكون مظلمة</button>
+<button class="try" onclick="LAB3D.open('young','dark')">🔬 نقطة على هدب مظلم: فرق المسار نصف طول موجي</button>
+</section>
+<section>
+<h2>رابعاً: علل ظهور الهدب</h2>
+<p>من أسئلة التعليل المشهورة: علل ظهور هدب مضيئة وهدب مظلمة في تجربة شقي يونك. والجواب: بسبب ظاهرة حيود وتداخل موجات الضوء معاً الصادرة عن الشق المزدوج. فالحيود يجعل الضوء ينتشر بعد عبوره الشق الضيق، ولولاه لما وصلت موجات الشقين إلى المنطقة نفسها لتتداخل، والتداخل هو الذي يكوّن المناطق المضيئة والمظلمة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>انتبه لصيغة الصح والخطأ: «سبب ظهور الهدب هو حيود موجات الضوء فقط» عبارة خاطئة، والصحيح: حيود وتداخل موجات الضوء معاً.</div>
+<button class="try" onclick="LAB3D.open('young','fringes')">🔬 شاهد الحيود والتداخل في المختبر</button>
+</section>
+<section>
+<h2>خامساً: علامَ يعتمد نوع التداخل؟</h2>
+<p>يعتمد على فرق المسار البصري بين الموجتين المتداخلتين، الذي يحدد فرق الطور بينهما. فإذا عُرف فرق المسار عُرف إن كانت النقطة مضيئة أم مظلمة.</p>
+</section>
+<section>
+<h2>سادساً: لماذا يكون الهدب المركزي مضيئاً دائماً؟</h2>
+<p>النقطة التي في منتصف الشاشة، المقابلة للشقين تماماً، يتساوى بعدها عن S₁ وعن S₂، فيكون فرق المسار صفراً، وتصل الموجتان بالطور نفسه، قمة مع قمة، فيحصل تداخل بناء. ولهذا يكون الهدب المركزي مضيئاً دائماً.</p>
+<p>وجواب سؤال «ما سبب حصول فرق في الطور في تجربة يونك؟ ولماذا يكون الهدب المركزي مضيئاً دائماً؟»: بسبب وجود فرق في المسارات البصرية للموجتين المتداخلتين الواصلتين لنقطة معينة. والهدب المركزي مضيء دائماً لأن فرق المسار البصري عنده يساوي صفراً فيحصل تداخل بناء.</p>
+<button class="try" onclick="LAB3D.open('young','center')">🔬 شاهد تساوي المسارين عند المركز</button>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>تجربة يونك: مصدر أحادي اللون، وشق ضيق، وشقان متماثلان متشاكهان، وشاشة.</li><li>النتيجة: هدب مضيئة ومعتمة على التعاقب. والفائدة: قياس الطول الموجي وإثبات الطبيعة الموجية للضوء.</li><li>الهدب مضيء إذا كان فرق المسار أعداداً صحيحة من λ، ومظلم إذا كان أعداداً فردية من نصف λ.</li><li>السبب حيود وتداخل معاً، والهدب المركزي مضيء لأن فرق المسار عنده صفر.</li></ul>
+</section>
+
+<nav><a class="off">.</a><a href="../4/index.html">الصفحة 4 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 3. تجربة شقي يونك، وتفسير الهدب المضيئة والمظلمة.
+عزيزي الطالب، في هذه الصفحة نتعرف على أشهر تجربة في الفصل الخامس، وهي تجربة شقي يونك، التجربة التي أثبتت أن الضوء موجة. سنبدأ بفكرة بسيطة، ثم نتابع التجربة خطوة خطوة في المختبر التفاعلي، وأخيراً نجيب عن أسئلة الوزاري الواردة في الصفحة واحداً واحداً.
+أولاً: الفكرة من البداية.
+تخيل حوض ماء فيه حاجز ذو فتحتين صغيرتين. إذا أحدثنا موجات في الماء من جهة الحاجز، تصبح كل فتحة مصدراً لموجات دائرية جديدة. تلتقي الموجات الصادرة عن الفتحتين: ففي المواضع التي تلتقي فيها قمة بقمة تكبر الموجة، وهذا هو التداخل البناء، وفي المواضع التي تلتقي فيها قمة بقعر تلغي الموجتان إحداهما الأخرى، وهذا هو تداخل الإتلاف.
+قال يونك: إذا كان الضوء موجة فلا بد أن يسلك السلوك نفسه، فإذا مرّ الضوء خلال شقين ضيقين يجب أن تظهر على الشاشة مناطق مضيئة تمثل التداخل البناء، ومناطق معتمة تمثل تداخل الإتلاف. وهذا ما حصل فعلاً.
+ثانياً: خطوات التجربة.
+استعمل يونك مصدر ضوء أحادي اللون، أي ذا لون واحد وطول موجي واحد. يسقط الضوء على حاجز فيه شق واحد ضيق، فيخرج الضوء منه كأنه صادر عن مصدر واحد صغير.
+ثم يصل الضوء إلى حاجز ثانٍ يحتوي على شقين ضيقين متماثلين S₁ و S₂، أي الشق المزدوج، يقعان على بعدين متساويين عن شق الحاجز الأول. ولأن الشقين يستقبلان الضوء من الشق نفسه، فإنهما يصبحان مصدرين متشاكهين: التردد نفسه، والسعة نفسها، وفرق طور ثابت بينهما.
+وأخيراً وضع يونك شاشة على بعد بضعة أمتار من الشقين، فكانت النتيجة: ظهور مناطق مضيئة ومناطق معتمة على التعاقب سميت بالهدب (أهداب التداخل).
+في المحاكاة هنا: مختبر ثلاثي الأبعاد لتجربة يونك. اضغط «بدء التجربة» وتابع المراحل الست: المصدر والشق، والشقان، والتداخل، والهدب على الشاشة، وفرق المسار، وفاصلة الهدب. ولإظهار أسماء الأجزاء اضغط زر «إظهار التسميات».
+ومن التجربة يمكن حساب الطول الموجي للضوء المستعمل من العلاقة:.
+لامدا تساوي واي إم في دي، مقسوماً على إم في إل.
+والفائدة العملية من التجربة: أولاً، قياس طول موجة الضوء المستعمل. ثانياً، إثبات الطبيعة الموجية للضوء.
+ملاحظة للامتحان: سؤال «اشرح تجربة شقي يونك موضحاً الفائدة العملية منها» تكرر في الوزاري سنوات كثيرة. اكتب الجواب في ثلاثة أجزاء: الأدوات والخطوات، ثم النتيجة (ظهور هدب مضيئة ومعتمة على التعاقب)، ثم الفائدة العملية في نقطتين.
+ثالثاً: لماذا تظهر هدب مضيئة وهدب مظلمة؟.
+الشقان مصدران متشاكهان، والموجات الصادرة عنهما يكون فرق الطور بينها ثابتاً في الأزمان جميعها، وهذا هو الشرط الأساسي لحصول التداخل. لكن كل نقطة على الشاشة تبعد عن الشقين مسافتين مختلفتين؛ فالضوء الصادر عن S₁ يقطع مساراً طوله ℓ₁، والصادر عن S₂ يقطع مساراً طوله ℓ₂. ونوع التداخل في أية نقطة يعتمد على الفرق بين طولي مساريهما البصريين.
+الهدب المضيئة: عندما يكون فرق المسار البصري صفراً أو أعداداً صحيحة من طول الموجة، فتصل الموجتان قمة مع قمة.
+الهدب المظلمة: عندما يكون فرق المسار البصري أعداداً فردية من نصف طول الموجة، فتصل قمة مع قعر فتلغي إحداهما الأخرى.
+رابعاً: علل ظهور الهدب.
+من أسئلة التعليل المشهورة: علل ظهور هدب مضيئة وهدب مظلمة في تجربة شقي يونك. والجواب: بسبب ظاهرة حيود وتداخل موجات الضوء معاً الصادرة عن الشق المزدوج. فالحيود يجعل الضوء ينتشر بعد عبوره الشق الضيق، ولولاه لما وصلت موجات الشقين إلى المنطقة نفسها لتتداخل، والتداخل هو الذي يكوّن المناطق المضيئة والمظلمة.
+ملاحظة للامتحان: انتبه لصيغة الصح والخطأ: «سبب ظهور الهدب هو حيود موجات الضوء فقط» عبارة خاطئة، والصحيح: حيود وتداخل موجات الضوء معاً.
+خامساً: علامَ يعتمد نوع التداخل؟.
+يعتمد على فرق المسار البصري بين الموجتين المتداخلتين، الذي يحدد فرق الطور بينهما. فإذا عُرف فرق المسار عُرف إن كانت النقطة مضيئة أم مظلمة.
+سادساً: لماذا يكون الهدب المركزي مضيئاً دائماً؟.
+النقطة التي في منتصف الشاشة، المقابلة للشقين تماماً، يتساوى بعدها عن S₁ وعن S₂، فيكون فرق المسار صفراً، وتصل الموجتان بالطور نفسه، قمة مع قمة، فيحصل تداخل بناء. ولهذا يكون الهدب المركزي مضيئاً دائماً.
+وجواب سؤال «ما سبب حصول فرق في الطور في تجربة يونك؟ ولماذا يكون الهدب المركزي مضيئاً دائماً؟»: بسبب وجود فرق في المسارات البصرية للموجتين المتداخلتين الواصلتين لنقطة معينة. والهدب المركزي مضيء دائماً لأن فرق المسار البصري عنده يساوي صفراً فيحصل تداخل بناء.
+خلاصة الصفحة.
+تجربة يونك: مصدر أحادي اللون، وشق ضيق، وشقان متماثلان متشاكهان، وشاشة.
+النتيجة: هدب مضيئة ومعتمة على التعاقب. والفائدة: قياس الطول الموجي وإثبات الطبيعة الموجية للضوء.
+الهدب مضيء إذا كان فرق المسار أعداداً صحيحة من λ، ومظلم إذا كان أعداداً فردية من نصف λ.
+السبب حيود وتداخل معاً، والهدب المركزي مضيء لأن فرق المسار عنده صفر.</script>
+<script src="../sims.js"></script>
+<script src="../lab3d.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>
