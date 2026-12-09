@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص8 · البصريات الفيزيائية</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الخامس البصريات الفيزيائية. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الخامس · البصريات الفيزيائية · صفحة 8</span>
+<h1>حيود الضوء، ونشاط الحيود، وشروط الهدب في الشق المنفرد</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/8.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، تعلمنا أن التداخل يثبت أن الضوء موجة. في هذه الصفحة نتعرف على ظاهرة ثانية تثبت ذلك، وهي الحيود. نبدأ بتجربة تستطيع أن تقوم بها الآن بأصابعك، ثم التعريف، ثم نشاط الحيود، ثم شروط الهدب في الشق المنفرد، وأخيراً ماذا يحدث عندما نضيق الشق.</p>
+</section>
+<section>
+<h2>أولاً: تجربة الإصبعين</h2>
+<p>قرّب إصبعين من بعضهما حتى تبقى بينهما فتحة ضيقة جداً، وانظر من خلالها إلى مصباح مضيء. سترى خطوطاً مضيئة ومظلمة متعاقبة. والشيء نفسه يحدث إذا نظرت إلى ضوء الشمس وأنت تقرب رموش عينيك. السبب أن الضوء يحيد عند مروره في الفتحة الضيقة، ثم تتداخل الموجات المارة.</p>
+<button class="try" onclick="LAB3D.open('diffraction','fingers')">🔬 شاهد ما تراه العين من خلال فتحة ضيقة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري لسبب ظهور الحزم المضيئة والمظلمة عند النظر من خلال إصبعين متقاربين أو رموش العين: نتيجة حيود الضوء وتداخله. اذكر الظاهرتين معاً.</div>
+</section>
+<section>
+<h2>ثانياً: تعريف الحيود</h2>
+<p>حيود الضوء هو ظاهرة انعطاف الضوء حول حافات الحواجز الحادة التي تعترضه، وانتشاره قليلاً في مناطق ظلالها الهندسية. ويحصل عند سقوط الضوء على شق ضيق جداً أو طرف مدبب. ومعنى الظل الهندسي: المنطقة التي كان يجب أن تبقى مظلمة لو سار الضوء بخطوط مستقيمة تماماً. والحيود يجعل جزءاً من الضوء يدخل هذه المنطقة.</p>
+<p>وتشبيه بسيط: عندما تقف خلف باب مفتوح قليلاً تسمع صوت من في الغرفة رغم أنك لا تراه، لأن موجات الصوت تحيد حول حافة الباب بسهولة. وموجات الضوء تحيد أيضاً، لكن طولها الموجي صغير جداً، فلا يظهر حيودها بوضوح إلا مع فتحات ضيقة جداً، قريبة من طولها الموجي.</p>
+<div class="labwrap"><div data-lab="diffraction" data-preset="single"></div><p class="cap">هذا مختبر الحيود. اضغط بدء التجربة: ضوء أحادي اللون يمر في شق ضيق، فينعطف ويصل إلى مناطق الظل، ويظهر على الشاشة المقوسة نمط الحيود. ولوحة الشدة في الأعلى ترسم سطوع كل نقطة على الشاشة.</p></div>
+</section>
+<section>
+<h2>ثالثاً: نشاط الحيود</h2>
+<p>أدوات النشاط بسيطة: لوح زجاج، ودبوس، ودهان أسود، ومصدر ضوئي أحادي اللون. الخطوة الأولى: ندهن لوح الزجاج بالدهان الأسود. الخطوة الثانية: نعمل شقاً رفيعاً في الدهان برأس الدبوس، فيصبح عندنا شق ضيق جداً يمر منه الضوء. الخطوة الثالثة: ننظر من خلال الشق إلى المصدر الضوئي.</p>
+<p>سنلاحظ مناطق مضيئة تتخللها مناطق معتمة، والمنطقة الوسطى عريضة وشديدة الإضاءة، والهدب المضيئة تقل شدتها تدريجياً كلما ابتعدنا عن الهدب المركزي. ونستنتج أن الضوء يحيد عن مساره، كما في الشكل (12)، وأن شدة إضاءة الهدب تكون عظمى عند النقطة المركزية وتقل كلما ازداد البعد عنها، كما في الشكل (13)، وهو ما تراه في منحني الشدة في المختبر.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>نشاط الحيود جاء في سبع دورات وزارية. اكتبه بثلاثة أقسام: الأدوات، والخطوات الثلاث، ثم الاستنتاج بنقطتيه: الضوء يحيد عن مساره، والشدة عظمى في المركز وتقل بالابتعاد عنه.</div>
+</section>
+<section>
+<h2>رابعاً: شروط الهدب في الشق المنفرد</h2>
+<p>نرمز لعرض الشق بالرمز ℓ، ولزاوية الحيود بالرمز θ، وهي الزاوية بين اتجاه الضوء الأصلي والاتجاه إلى الهدب. والمهم هنا أن الشروط في الشق المنفرد معكوسة مقارنة بتجربة يونك، فانتبه جيداً:</p>
+<div class="f">ℓ sinθ = m λ<small>شرط الهدب المعتم في الشق المنفرد: عرض الشق في جيب زاوية الحيود يساوي m في لامدا.</small></div>
+<div class="f">ℓ sinθ = (m + ½) λ<small>شرط الهدب المضيء غير المركزي: عرض الشق في جيب الزاوية يساوي m زائد نصف في لامدا.</small></div>
+<p>و m هنا تأخذ القيم زائد ناقص واحد، زائد ناقص اثنين، وهكذا، ولا تأخذ الصفر في شرط المعتم، لأن المركز مضيء دائماً. ولماذا تنعكس الشروط؟ لأن الموجات في الشق المنفرد تأتي من نقاط مختلفة من جبهة الموجة نفسها داخل الشق، وعند الزاوية التي يكون فيها ℓ sinθ = λ تُلغي موجاتُ نصف الشق الأول موجاتِ نصفه الثاني، فيظهر هدب معتم.</p>
+<button class="try" onclick="LAB3D.open('diffraction','conds')">🔬 شاهد الهدب المعتم الأول وزاويته</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>للحفظ: يونك المضيء mλ، والشق المنفرد المعتم mλ. إذا رأيت d فهو يونك، وإذا رأيت ℓ فهو الشق المنفرد.</div>
+</section>
+<section>
+<h2>خامساً: ماذا يحصل عند تضييق الشق؟</h2>
+<p>حافتا الهدب المركزي هما الهدبان المعتمان الأولان، حيث m يساوي واحداً، أي ℓ sinθ = λ، ومنه sinθ يساوي λ على ℓ. إذن جيب زاوية الحيود يتناسب عكسياً مع عرض الشق. فكلما ضاق الشق كبرت الزاوية، فيزداد عرض الهدب المركزي المضيء، ويكون أقل شدة لأن كمية الضوء المارة صارت أقل وانتشرت على مساحة أكبر.</p>
+<button class="try" onclick="LAB3D.open('diffraction','narrow')">🔬 ضيّق الشق وراقب الهدب المركزي</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>جواب الوزاري: يزداد عرض الهدب المركزي المضيء ويكون أقل شدة، لأن حافتيه عند الهدب المظلم الأول، ℓ sinθ = λ، أي sinθ تتناسب عكسياً مع ℓ، فكلما قل عرض الشق ازدادت زاوية الحيود. جاء في خمس دورات.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>الحيود: انعطاف الضوء حول حافات الحواجز الحادة وانتشاره في مناطق الظل الهندسي.</li><li>نشاط الحيود: شق رفيع في زجاج مدهون، هدب مركزي عريض شديد الإضاءة، وتقل الشدة بالابتعاد عنه.</li><li>الشق المنفرد: المعتم ℓ sinθ = mλ، والمضيء ℓ sinθ = (m + ½)λ.</li><li>تضييق الشق يزيد عرض الهدب المركزي ويقلل شدته.</li></ul>
+</section>
+
+<nav><a href="../7/index.html">→ الصفحة 7</a><a href="../9/index.html">الصفحة 9 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 8. حيود الضوء، ونشاط الحيود، وشروط الهدب في الشق المنفرد.
+عزيزي الطالب، تعلمنا أن التداخل يثبت أن الضوء موجة. في هذه الصفحة نتعرف على ظاهرة ثانية تثبت ذلك، وهي الحيود. نبدأ بتجربة تستطيع أن تقوم بها الآن بأصابعك، ثم التعريف، ثم نشاط الحيود، ثم شروط الهدب في الشق المنفرد، وأخيراً ماذا يحدث عندما نضيق الشق.
+أولاً: تجربة الإصبعين.
+قرّب إصبعين من بعضهما حتى تبقى بينهما فتحة ضيقة جداً، وانظر من خلالها إلى مصباح مضيء. سترى خطوطاً مضيئة ومظلمة متعاقبة. والشيء نفسه يحدث إذا نظرت إلى ضوء الشمس وأنت تقرب رموش عينيك. السبب أن الضوء يحيد عند مروره في الفتحة الضيقة، ثم تتداخل الموجات المارة.
+ملاحظة للامتحان: الجواب الوزاري لسبب ظهور الحزم المضيئة والمظلمة عند النظر من خلال إصبعين متقاربين أو رموش العين: نتيجة حيود الضوء وتداخله. اذكر الظاهرتين معاً.
+ثانياً: تعريف الحيود.
+حيود الضوء هو ظاهرة انعطاف الضوء حول حافات الحواجز الحادة التي تعترضه، وانتشاره قليلاً في مناطق ظلالها الهندسية. ويحصل عند سقوط الضوء على شق ضيق جداً أو طرف مدبب. ومعنى الظل الهندسي: المنطقة التي كان يجب أن تبقى مظلمة لو سار الضوء بخطوط مستقيمة تماماً. والحيود يجعل جزءاً من الضوء يدخل هذه المنطقة.
+وتشبيه بسيط: عندما تقف خلف باب مفتوح قليلاً تسمع صوت من في الغرفة رغم أنك لا تراه، لأن موجات الصوت تحيد حول حافة الباب بسهولة. وموجات الضوء تحيد أيضاً، لكن طولها الموجي صغير جداً، فلا يظهر حيودها بوضوح إلا مع فتحات ضيقة جداً، قريبة من طولها الموجي.
+في المحاكاة هنا: هذا مختبر الحيود. اضغط بدء التجربة: ضوء أحادي اللون يمر في شق ضيق، فينعطف ويصل إلى مناطق الظل، ويظهر على الشاشة المقوسة نمط الحيود. ولوحة الشدة في الأعلى ترسم سطوع كل نقطة على الشاشة.
+ثالثاً: نشاط الحيود.
+أدوات النشاط بسيطة: لوح زجاج، ودبوس، ودهان أسود، ومصدر ضوئي أحادي اللون. الخطوة الأولى: ندهن لوح الزجاج بالدهان الأسود. الخطوة الثانية: نعمل شقاً رفيعاً في الدهان برأس الدبوس، فيصبح عندنا شق ضيق جداً يمر منه الضوء. الخطوة الثالثة: ننظر من خلال الشق إلى المصدر الضوئي.
+سنلاحظ مناطق مضيئة تتخللها مناطق معتمة، والمنطقة الوسطى عريضة وشديدة الإضاءة، والهدب المضيئة تقل شدتها تدريجياً كلما ابتعدنا عن الهدب المركزي. ونستنتج أن الضوء يحيد عن مساره، كما في الشكل (12)، وأن شدة إضاءة الهدب تكون عظمى عند النقطة المركزية وتقل كلما ازداد البعد عنها، كما في الشكل (13)، وهو ما تراه في منحني الشدة في المختبر.
+ملاحظة للامتحان: نشاط الحيود جاء في سبع دورات وزارية. اكتبه بثلاثة أقسام: الأدوات، والخطوات الثلاث، ثم الاستنتاج بنقطتيه: الضوء يحيد عن مساره، والشدة عظمى في المركز وتقل بالابتعاد عنه.
+رابعاً: شروط الهدب في الشق المنفرد.
+نرمز لعرض الشق بالرمز ℓ، ولزاوية الحيود بالرمز θ، وهي الزاوية بين اتجاه الضوء الأصلي والاتجاه إلى الهدب. والمهم هنا أن الشروط في الشق المنفرد معكوسة مقارنة بتجربة يونك، فانتبه جيداً:.
+شرط الهدب المعتم في الشق المنفرد: عرض الشق في جيب زاوية الحيود يساوي m في لامدا.
+شرط الهدب المضيء غير المركزي: عرض الشق في جيب الزاوية يساوي m زائد نصف في لامدا.
+و m هنا تأخذ القيم زائد ناقص واحد، زائد ناقص اثنين، وهكذا، ولا تأخذ الصفر في شرط المعتم، لأن المركز مضيء دائماً. ولماذا تنعكس الشروط؟ لأن الموجات في الشق المنفرد تأتي من نقاط مختلفة من جبهة الموجة نفسها داخل الشق، وعند الزاوية التي يكون فيها ℓ sinθ = λ تُلغي موجاتُ نصف الشق الأول موجاتِ نصفه الثاني، فيظهر هدب معتم.
+ملاحظة للامتحان: للحفظ: يونك المضيء mλ، والشق المنفرد المعتم mλ. إذا رأيت d فهو يونك، وإذا رأيت ℓ فهو الشق المنفرد.
+خامساً: ماذا يحصل عند تضييق الشق؟.
+حافتا الهدب المركزي هما الهدبان المعتمان الأولان، حيث m يساوي واحداً، أي ℓ sinθ = λ، ومنه sinθ يساوي λ على ℓ. إذن جيب زاوية الحيود يتناسب عكسياً مع عرض الشق. فكلما ضاق الشق كبرت الزاوية، فيزداد عرض الهدب المركزي المضيء، ويكون أقل شدة لأن كمية الضوء المارة صارت أقل وانتشرت على مساحة أكبر.
+ملاحظة للامتحان: جواب الوزاري: يزداد عرض الهدب المركزي المضيء ويكون أقل شدة، لأن حافتيه عند الهدب المظلم الأول، ℓ sinθ = λ، أي sinθ تتناسب عكسياً مع ℓ، فكلما قل عرض الشق ازدادت زاوية الحيود. جاء في خمس دورات.
+خلاصة الصفحة.
+الحيود: انعطاف الضوء حول حافات الحواجز الحادة وانتشاره في مناطق الظل الهندسي.
+نشاط الحيود: شق رفيع في زجاج مدهون، هدب مركزي عريض شديد الإضاءة، وتقل الشدة بالابتعاد عنه.
+الشق المنفرد: المعتم ℓ sinθ = mλ، والمضيء ℓ sinθ = (m + ½)λ.
+تضييق الشق يزيد عرض الهدب المركزي ويقلل شدته.</script>
+<script src="../sims.js"></script>
+<script src="../lab3d.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>
