@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص123 · الموجات الكهرومغناطيسية</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الرابع الموجات الكهرومغناطيسية. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الرابع · الموجات الكهرومغناطيسية · صفحة 123</span>
+<h1>الكشف بالمجال المغناطيسي، والتضمين</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/123.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>نكمل في هذه الصفحة الكشف عن الموجات الراديوية، ثم نتعرف على الطريقة الثانية للكشف، وهي بوساطة المجال المغناطيسي، وبعدها نبدأ موضوعاً مهماً جداً هو التضمين.</p>
+</section>
+<section>
+<h2>أولاً: إكمال الكشف بالمجال الكهربائي</h2>
+<p>الخطوة الثالثة والأخيرة: نغير مقدار سعة المتسعة في الدائرة الرنينية حتى نحصل على حالة الرنين، أي حتى يتساوى تردد الدائرة الرنينية مع تردد الموجة القادمة، وعندها نحصل على إشارة الموجة الكهرومغناطيسية المستلمة بأوضح صورة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>قد يطلب منك رسم مخطط جهاز تسلم الموجات بوساطة مجالها الكهربائي، كما في وزاري ألفين وتسعة عشر وألفين وخمسة وعشرين. تدرب على رسم الشكل سبعة عشر: هوائي سلك مستقيم، وملف مرتبط به، ودائرة رنين فيها ملف ومتسعة متغيرة.</div>
+</section>
+<section>
+<h2>ثانياً: الكشف بوساطة المجال المغناطيسي</h2>
+<p>في هذه الطريقة يكون الهوائي سلكاً موصلاً على شكل حلقة، وليس سلكاً مستقيماً. والفكرة مبنية على ما درسته في الحث الكهرومغناطيسي، أي قانون فاراداي: إذا تغير الفيض المغناطيسي الذي يخترق حلقة، تتولد فيها قوة دافعة كهربائية محتثة.</p>
+<p>الخطوة الأولى: المجال المغناطيسي للموجة الكهرومغناطيسية متغير مع الزمن، فعندما يخترق حلقة الهوائي يتغير الفيض المغناطيسي خلالها، فتتولد فيها قوة دافعة كهربائية محتثة.</p>
+<p>الخطوة الثانية: يجب أن يكون مستوى حلقة الهوائي عمودياً على اتجاه الفيض المغناطيسي. ولماذا؟ لأن الفيض الذي يخترق الحلقة يكون أكبر ما يمكن عندما تواجه الحلقة خطوط المجال مباشرة، فيكون التغير فيه أكبر، والقوة الدافعة المحتثة أكبر. أما إذا كان مستوى الحلقة موازياً لخطوط المجال، فلا يخترقها أي فيض، ولا تتولد قوة دافعة.</p>
+<p>الخطوة الثالثة: نوالف الإشارة المستلمة في الهوائي عن طريق دائرة الرنين، بتغيير سعة المتسعة الموجودة فيها حتى نصل إلى الرنين.</p>
+<div class="simwrap"><div class="simt">🔬 محاكاة تفاعلية</div><div class="sim" data-sim="loop"></div><p class="cap">أدر الحلقة بالشريط، وراقب مؤشر قوة الاستقبال. عندما يكون مستوى الحلقة عمودياً على خطوط المجال المغناطيسي الزرقاء يكون الاستقبال أقوى ما يمكن، وعندما يكون موازياً لها يختفي الاستقبال.</p></div>
+</section>
+<section>
+<h2>ثالثاً: تعليل مشهور</h2>
+<p>علل: أجهزة الراديو الصغيرة يختلف استقبالها لمحطات الإذاعة تبعاً لاتجاهها. الجواب: لأن الراديو الصغير يحتوي هوائياً على شكل حلقة، وتغيير اتجاه الجهاز يغير وضع مستوى حلقة هوائي الاستقبال بالنسبة للموجات المراد تسلمها، وأفضل استقبال نحصل عليه عندما يكون مستوى حلقة الهوائي عمودياً على الفيض المغناطيسي لتلك الموجات. وهذا بالضبط ما رأيته في المحاكاة.</p>
+</section>
+<section>
+<h2>رابعاً: التضمين</h2>
+<p>عرفنا أن الصوت لا يمكن إرساله وحده إلى مسافات بعيدة. لذلك نستعمل عملية التضمين. والتضمين هو تحميل إشارة المعلومات، مثل الصوت أو الصورة أو المكالمة الهاتفية، وهي ذات تردد واطئ وتسمى الموجة المحمولة، على موجة عالية التردد تسمى الموجة الحاملة.</p>
+<p>وللتضمين نوعان رئيسيان. الأول التضمين التماثلي، وفيه ثلاثة أنواع: السعوي، والترددي، والطوري. والثاني التضمين الرقمي. وسنشرحها كلها في الصفحتين التاليتين.</p>
+<div class="simwrap"><div class="simt">🔬 محاكاة تفاعلية</div><div class="sim" data-sim="modulation"></div><p class="cap">هذه نظرة أولى على التضمين. الموجة العلوية هي الموجة المحمولة، أي الصوت، والوسطى هي الموجة الحاملة عالية التردد. اضغط على أزرار الأنواع لترى شكل الموجة المضمنة في كل نوع، وسنفصلها في الصفحتين القادمتين.</p></div>
+</section>
+<section>
+<h2>خامساً: اللاقطة الصوتية</h2>
+<p>أول جهاز في محطة البث الإذاعي هو اللاقطة الصوتية، أي المايكروفون. وفائدتها تحويل موجات الصوت المسموع إلى إشارات كهربائية بالتردد نفسه، وهذه الإشارات تسمى الموجات السمعية. لاحظ أن اللاقطة لا تغير التردد، بل تغير نوع الموجة فقط، من صوتية إلى كهربائية.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>في الكشف الكهربائي نصل إلى الرنين بتغيير السعة فنحصل على الإشارة.</li><li>في الكشف المغناطيسي الهوائي حلقة، والمجال المغناطيسي المتغير يولد فيها قوة دافعة محتثة، ويجب أن يكون مستواها عمودياً على الفيض.</li><li>الراديو الصغير يتغير استقباله باتجاهه لأن ذلك يغير وضع حلقة الهوائي بالنسبة للفيض.</li><li>التضمين تحميل الموجة المحمولة واطئة التردد على الموجة الحاملة عالية التردد، وهو تماثلي أو رقمي.</li><li>اللاقطة الصوتية تحول الصوت إلى إشارات كهربائية بالتردد نفسه.</li></ul>
+</section>
+<details><summary>صورة الصفحة 123 من الملزمة</summary><img loading="lazy" src="../img/123.jpg" alt="صفحة 123"></details>
+<nav><a href="../122/index.html">→ الصفحة 122</a><a href="../124/index.html">الصفحة 124 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 123. الكشف بالمجال المغناطيسي، والتضمين.
+نكمل في هذه الصفحة الكشف عن الموجات الراديوية، ثم نتعرف على الطريقة الثانية للكشف، وهي بوساطة المجال المغناطيسي، وبعدها نبدأ موضوعاً مهماً جداً هو التضمين.
+أولاً: إكمال الكشف بالمجال الكهربائي.
+الخطوة الثالثة والأخيرة: نغير مقدار سعة المتسعة في الدائرة الرنينية حتى نحصل على حالة الرنين، أي حتى يتساوى تردد الدائرة الرنينية مع تردد الموجة القادمة، وعندها نحصل على إشارة الموجة الكهرومغناطيسية المستلمة بأوضح صورة.
+ملاحظة للامتحان: قد يطلب منك رسم مخطط جهاز تسلم الموجات بوساطة مجالها الكهربائي، كما في وزاري ألفين وتسعة عشر وألفين وخمسة وعشرين. تدرب على رسم الشكل سبعة عشر: هوائي سلك مستقيم، وملف مرتبط به، ودائرة رنين فيها ملف ومتسعة متغيرة.
+ثانياً: الكشف بوساطة المجال المغناطيسي.
+في هذه الطريقة يكون الهوائي سلكاً موصلاً على شكل حلقة، وليس سلكاً مستقيماً. والفكرة مبنية على ما درسته في الحث الكهرومغناطيسي، أي قانون فاراداي: إذا تغير الفيض المغناطيسي الذي يخترق حلقة، تتولد فيها قوة دافعة كهربائية محتثة.
+الخطوة الأولى: المجال المغناطيسي للموجة الكهرومغناطيسية متغير مع الزمن، فعندما يخترق حلقة الهوائي يتغير الفيض المغناطيسي خلالها، فتتولد فيها قوة دافعة كهربائية محتثة.
+الخطوة الثانية: يجب أن يكون مستوى حلقة الهوائي عمودياً على اتجاه الفيض المغناطيسي. ولماذا؟ لأن الفيض الذي يخترق الحلقة يكون أكبر ما يمكن عندما تواجه الحلقة خطوط المجال مباشرة، فيكون التغير فيه أكبر، والقوة الدافعة المحتثة أكبر. أما إذا كان مستوى الحلقة موازياً لخطوط المجال، فلا يخترقها أي فيض، ولا تتولد قوة دافعة.
+الخطوة الثالثة: نوالف الإشارة المستلمة في الهوائي عن طريق دائرة الرنين، بتغيير سعة المتسعة الموجودة فيها حتى نصل إلى الرنين.
+في المحاكاة هنا: أدر الحلقة بالشريط، وراقب مؤشر قوة الاستقبال. عندما يكون مستوى الحلقة عمودياً على خطوط المجال المغناطيسي الزرقاء يكون الاستقبال أقوى ما يمكن، وعندما يكون موازياً لها يختفي الاستقبال.
+ثالثاً: تعليل مشهور.
+علل: أجهزة الراديو الصغيرة يختلف استقبالها لمحطات الإذاعة تبعاً لاتجاهها. الجواب: لأن الراديو الصغير يحتوي هوائياً على شكل حلقة، وتغيير اتجاه الجهاز يغير وضع مستوى حلقة هوائي الاستقبال بالنسبة للموجات المراد تسلمها، وأفضل استقبال نحصل عليه عندما يكون مستوى حلقة الهوائي عمودياً على الفيض المغناطيسي لتلك الموجات. وهذا بالضبط ما رأيته في المحاكاة.
+رابعاً: التضمين.
+عرفنا أن الصوت لا يمكن إرساله وحده إلى مسافات بعيدة. لذلك نستعمل عملية التضمين. والتضمين هو تحميل إشارة المعلومات، مثل الصوت أو الصورة أو المكالمة الهاتفية، وهي ذات تردد واطئ وتسمى الموجة المحمولة، على موجة عالية التردد تسمى الموجة الحاملة.
+وللتضمين نوعان رئيسيان. الأول التضمين التماثلي، وفيه ثلاثة أنواع: السعوي، والترددي، والطوري. والثاني التضمين الرقمي. وسنشرحها كلها في الصفحتين التاليتين.
+في المحاكاة هنا: هذه نظرة أولى على التضمين. الموجة العلوية هي الموجة المحمولة، أي الصوت، والوسطى هي الموجة الحاملة عالية التردد. اضغط على أزرار الأنواع لترى شكل الموجة المضمنة في كل نوع، وسنفصلها في الصفحتين القادمتين.
+خامساً: اللاقطة الصوتية.
+أول جهاز في محطة البث الإذاعي هو اللاقطة الصوتية، أي المايكروفون. وفائدتها تحويل موجات الصوت المسموع إلى إشارات كهربائية بالتردد نفسه، وهذه الإشارات تسمى الموجات السمعية. لاحظ أن اللاقطة لا تغير التردد، بل تغير نوع الموجة فقط، من صوتية إلى كهربائية.
+خلاصة الصفحة.
+في الكشف الكهربائي نصل إلى الرنين بتغيير السعة فنحصل على الإشارة.
+في الكشف المغناطيسي الهوائي حلقة، والمجال المغناطيسي المتغير يولد فيها قوة دافعة محتثة، ويجب أن يكون مستواها عمودياً على الفيض.
+الراديو الصغير يتغير استقباله باتجاهه لأن ذلك يغير وضع حلقة الهوائي بالنسبة للفيض.
+التضمين تحميل الموجة المحمولة واطئة التردد على الموجة الحاملة عالية التردد، وهو تماثلي أو رقمي.
+اللاقطة الصوتية تحول الصوت إلى إشارات كهربائية بالتردد نفسه.</script>
+<script src="../sims.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims)initSims();</script>
+</body></html>

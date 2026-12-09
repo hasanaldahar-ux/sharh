@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص126 · الموجات الكهرومغناطيسية</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الرابع الموجات الكهرومغناطيسية. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الرابع · الموجات الكهرومغناطيسية · صفحة 126</span>
+<h1>حساب سرعة الضوء، وطرائق انتشار الموجات: الأرضية والسماوية</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/126.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>في هذه الصفحة نحسب سرعة الضوء بأنفسنا من ثوابت الفراغ، ثم نتعرف على الطرائق الثلاث التي تنتشر بها الموجات الراديوية في الجو، ونشرح اثنتين منها: الأرضية والسماوية، ونفهم لماذا نسمع المحطات البعيدة ليلاً أوضح من النهار.</p>
+</section>
+<section>
+<h2>أولاً: حساب سرعة الضوء من ثوابت الفراغ</h2>
+<p>سماحية الفراغ قيمتها ثمانية فاصلة ثمانمئة وأربعة وخمسون في عشرة أس سالب اثني عشر فاراد لكل متر. ونفاذية الفراغ قيمتها أربعة باي في عشرة أس سالب سبعة هنري لكل متر، وإذا ضربنا أربعة في باي نحصل على اثني عشر فاصلة خمسة ستة ستة ثلاثة تقريباً.</p>
+<p>نعوض في القانون: نضرب الثابتين معاً، ثم نأخذ الجذر التربيعي، ثم نقسم واحداً على الناتج. فنحصل على اثنين فاصلة تسعة تسعة سبعة في عشرة أس ثمانية متر لكل ثانية، ونقربها عادة إلى ثلاثة في عشرة أس ثمانية متر لكل ثانية. وهذه هي سرعة الضوء التي نعوض بها في كل المسائل.</p>
+<div class="f">c = 1/√(4π×10⁻⁷ × 8.854×10⁻¹²) ≈ 3×10⁸ m/s<small>بالتعويض بثابتي الفراغ نحصل على سرعة الضوء تقريباً ثلاثة في عشرة أس ثمانية متر لكل ثانية.</small></div>
+<p>وهذه النتيجة كانت اكتشافاً تاريخياً: ماكسويل حسب سرعة الموجات الكهرومغناطيسية من ثوابت الكهربائية والمغناطيسية، فوجدها تساوي سرعة الضوء المقاسة، فاستنتج أن الضوء نفسه موجة كهرومغناطيسية.</p>
+</section>
+<section>
+<h2>ثانياً: طرائق انتشار الموجات الراديوية في الجو</h2>
+<p>عندما يبث هوائي محطة الإرسال الموجات، تسلك الموجات إلى المستقبل أحد ثلاثة طرق حسب ترددها: الموجات الأرضية، والموجات السماوية، والموجات الفضائية.</p>
+<div class="simwrap"><div class="simt">🔬 محاكاة تفاعلية</div><div class="sim" data-sim="iono"></div><p class="cap">اختر نوع الموجة بالأزرار، واضغط زر النهار أو الليل. راقب الموجة الأرضية تسير ملاصقة لسطح الأرض، والموجة السماوية ترتد عن طبقات الأيونوسفير، والموجة الفضائية تخترقها إلى القمر الصناعي. ولاحظ في الموجة السماوية كيف يبعد مكان وصولها في الليل.</p></div>
+</section>
+<section>
+<h2>ثالثاً: الموجات الأرضية</h2>
+<p>هي موجات يقع مدى تردداتها بين خمسمئة وثلاثين كيلوهرتز واثنين ميكاهرتز. ولها ثلاث مميزات. الأولى: تنتقل قريبة من سطح الأرض، وتتخذ عند انتشارها مساراً قريباً جداً منه. الثانية: ينحني مسار انتشارها مع انحناء سطح الأرض، فتتبع كروية الأرض. الثالثة: يستفاد منها في بناء أنظمة اتصالات محدودة المسافة، لأن قدرة بث إرسالها محدودة، فهي تضعف تدريجياً كلما ابتعدت.</p>
+</section>
+<section>
+<h2>رابعاً: الموجات السماوية</h2>
+<p>هي موجات تشمل جميع الترددات بين اثنين وثلاثين ميكاهرتز. وهذا النوع من الاتصالات يعتمد على طبقات في أعلى الغلاف الجوي اسمها طبقات الأيونوسفير. هذه الطبقات عالية التأين، أي فيها أيونات وإلكترونات حرة كثيرة بسبب أشعة الشمس، وهي تعكس الموجات السماوية إلى الأرض كما تعكس المرآة الضوء، فتصل الموجة إلى أماكن بعيدة خلف انحناء الأرض.</p>
+<p>وتأين هذه الطبقات يتغير مع الوقت: تكون عالية التأين عند منتصف النهار لأن أشعة الشمس قوية، وقليلة التأين في الليل. وفي الليل تختفي الطبقة المتأينة القريبة من الأرض، واسمها طبقة دي، وتبقى الطبقة العليا، واسمها طبقة إف.</p>
+</section>
+<section>
+<h2>خامساً: لماذا يكون مدى الاستلام نهاراً أقل منه ليلاً؟</h2>
+<p>في النهار تكون طبقة دي موجودة، وهي قريبة من الأرض، فتنعكس الموجات الراديوية عنها وتعود إلى الأرض بعد مسافة قصيرة، فيكون المدى أقل. وفي الليل تختفي طبقة دي، فتصعد الموجات أعلى حتى تنعكس عن طبقة إف العليا، فتعود إلى الأرض بعد مسافة أبعد بكثير، ويكون الاستلام واضحاً ولمدى أبعد. ولهذا يلتقط المذياع ليلاً محطات من دول بعيدة لا يلتقطها نهاراً.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>هذا التعليل من أكثر الأسئلة تكراراً، جاء في أكثر من تسع دورات وزارية. اكتب فيه دائماً اسمي الطبقتين، طبقة دي السفلى وطبقة إف العليا، واذكر أن طبقة دي تختفي ليلاً.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>بالتعويض بثابتي الفراغ نحصل على سرعة الضوء ثلاثة في عشرة أس ثمانية متر لكل ثانية.</li><li>طرائق الانتشار ثلاث: أرضية، وسماوية، وفضائية.</li><li>الأرضية من خمسمئة وثلاثين كيلوهرتز إلى اثنين ميكاهرتز، تسير قرب الأرض وتنحني معها، لمسافات محدودة.</li><li>السماوية من اثنين إلى ثلاثين ميكاهرتز، تنعكس عن الأيونوسفير.</li><li>نهاراً تنعكس عن طبقة دي القريبة فالمدى أقل، وليلاً تختفي دي فتنعكس عن طبقة إف فالمدى أبعد.</li></ul>
+</section>
+<details><summary>صورة الصفحة 126 من الملزمة</summary><img loading="lazy" src="../img/126.jpg" alt="صفحة 126"></details>
+<nav><a href="../125/index.html">→ الصفحة 125</a><a href="../127/index.html">الصفحة 127 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 126. حساب سرعة الضوء، وطرائق انتشار الموجات: الأرضية والسماوية.
+في هذه الصفحة نحسب سرعة الضوء بأنفسنا من ثوابت الفراغ، ثم نتعرف على الطرائق الثلاث التي تنتشر بها الموجات الراديوية في الجو، ونشرح اثنتين منها: الأرضية والسماوية، ونفهم لماذا نسمع المحطات البعيدة ليلاً أوضح من النهار.
+أولاً: حساب سرعة الضوء من ثوابت الفراغ.
+سماحية الفراغ قيمتها ثمانية فاصلة ثمانمئة وأربعة وخمسون في عشرة أس سالب اثني عشر فاراد لكل متر. ونفاذية الفراغ قيمتها أربعة باي في عشرة أس سالب سبعة هنري لكل متر، وإذا ضربنا أربعة في باي نحصل على اثني عشر فاصلة خمسة ستة ستة ثلاثة تقريباً.
+نعوض في القانون: نضرب الثابتين معاً، ثم نأخذ الجذر التربيعي، ثم نقسم واحداً على الناتج. فنحصل على اثنين فاصلة تسعة تسعة سبعة في عشرة أس ثمانية متر لكل ثانية، ونقربها عادة إلى ثلاثة في عشرة أس ثمانية متر لكل ثانية. وهذه هي سرعة الضوء التي نعوض بها في كل المسائل.
+بالتعويض بثابتي الفراغ نحصل على سرعة الضوء تقريباً ثلاثة في عشرة أس ثمانية متر لكل ثانية.
+وهذه النتيجة كانت اكتشافاً تاريخياً: ماكسويل حسب سرعة الموجات الكهرومغناطيسية من ثوابت الكهربائية والمغناطيسية، فوجدها تساوي سرعة الضوء المقاسة، فاستنتج أن الضوء نفسه موجة كهرومغناطيسية.
+ثانياً: طرائق انتشار الموجات الراديوية في الجو.
+عندما يبث هوائي محطة الإرسال الموجات، تسلك الموجات إلى المستقبل أحد ثلاثة طرق حسب ترددها: الموجات الأرضية، والموجات السماوية، والموجات الفضائية.
+في المحاكاة هنا: اختر نوع الموجة بالأزرار، واضغط زر النهار أو الليل. راقب الموجة الأرضية تسير ملاصقة لسطح الأرض، والموجة السماوية ترتد عن طبقات الأيونوسفير، والموجة الفضائية تخترقها إلى القمر الصناعي. ولاحظ في الموجة السماوية كيف يبعد مكان وصولها في الليل.
+ثالثاً: الموجات الأرضية.
+هي موجات يقع مدى تردداتها بين خمسمئة وثلاثين كيلوهرتز واثنين ميكاهرتز. ولها ثلاث مميزات. الأولى: تنتقل قريبة من سطح الأرض، وتتخذ عند انتشارها مساراً قريباً جداً منه. الثانية: ينحني مسار انتشارها مع انحناء سطح الأرض، فتتبع كروية الأرض. الثالثة: يستفاد منها في بناء أنظمة اتصالات محدودة المسافة، لأن قدرة بث إرسالها محدودة، فهي تضعف تدريجياً كلما ابتعدت.
+رابعاً: الموجات السماوية.
+هي موجات تشمل جميع الترددات بين اثنين وثلاثين ميكاهرتز. وهذا النوع من الاتصالات يعتمد على طبقات في أعلى الغلاف الجوي اسمها طبقات الأيونوسفير. هذه الطبقات عالية التأين، أي فيها أيونات وإلكترونات حرة كثيرة بسبب أشعة الشمس، وهي تعكس الموجات السماوية إلى الأرض كما تعكس المرآة الضوء، فتصل الموجة إلى أماكن بعيدة خلف انحناء الأرض.
+وتأين هذه الطبقات يتغير مع الوقت: تكون عالية التأين عند منتصف النهار لأن أشعة الشمس قوية، وقليلة التأين في الليل. وفي الليل تختفي الطبقة المتأينة القريبة من الأرض، واسمها طبقة دي، وتبقى الطبقة العليا، واسمها طبقة إف.
+خامساً: لماذا يكون مدى الاستلام نهاراً أقل منه ليلاً؟.
+في النهار تكون طبقة دي موجودة، وهي قريبة من الأرض، فتنعكس الموجات الراديوية عنها وتعود إلى الأرض بعد مسافة قصيرة، فيكون المدى أقل. وفي الليل تختفي طبقة دي، فتصعد الموجات أعلى حتى تنعكس عن طبقة إف العليا، فتعود إلى الأرض بعد مسافة أبعد بكثير، ويكون الاستلام واضحاً ولمدى أبعد. ولهذا يلتقط المذياع ليلاً محطات من دول بعيدة لا يلتقطها نهاراً.
+ملاحظة للامتحان: هذا التعليل من أكثر الأسئلة تكراراً، جاء في أكثر من تسع دورات وزارية. اكتب فيه دائماً اسمي الطبقتين، طبقة دي السفلى وطبقة إف العليا، واذكر أن طبقة دي تختفي ليلاً.
+خلاصة الصفحة.
+بالتعويض بثابتي الفراغ نحصل على سرعة الضوء ثلاثة في عشرة أس ثمانية متر لكل ثانية.
+طرائق الانتشار ثلاث: أرضية، وسماوية، وفضائية.
+الأرضية من خمسمئة وثلاثين كيلوهرتز إلى اثنين ميكاهرتز، تسير قرب الأرض وتنحني معها، لمسافات محدودة.
+السماوية من اثنين إلى ثلاثين ميكاهرتز، تنعكس عن الأيونوسفير.
+نهاراً تنعكس عن طبقة دي القريبة فالمدى أقل، وليلاً تختفي دي فتنعكس عن طبقة إف فالمدى أبعد.</script>
+<script src="../sims.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims)initSims();</script>
+</body></html>

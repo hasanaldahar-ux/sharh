@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص128 · الموجات الكهرومغناطيسية</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الرابع الموجات الكهرومغناطيسية. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الرابع · الموجات الكهرومغناطيسية · صفحة 128</span>
+<h1>بقية مكونات الرادار، والتحسس النائي</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/128.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>نكمل في هذه الصفحة مكونات الرادار الثلاثة الباقية، ثم نتعرف على تطبيق ثانٍ مهم للموجات الكهرومغناطيسية، وهو التحسس النائي، أو الاستشعار عن بعد.</p>
+</section>
+<section>
+<h2>أولاً: مكونات الرادار، الجزء الثاني</h2>
+<ul><li>المستقبل: يتسلم الموجات المنعكسة التي جمعها الهوائي، ويكبرها لأنها تعود ضعيفة جداً، ويعرضها على معالج الإشارة.</li><li>معالج الإشارة: ينتقي الإشارات المنعكسة عن الأهداف الصغيرة المتحركة، مثل الطائرات، ويحجب الإشارات المنعكسة عن الأهداف الكبيرة والثابتة، مثل الجبال والبنايات، حتى لا تملأ الشاشة.</li><li>الشاشة: تظهر الموجات المنعكسة عن الهدف على هيئة نقاط مضيئة.</li></ul>
+<p>ولتحفظ المكونات التسعة بالترتيب، تخيل رحلة النبضة: يولدها المذبذب، ثم يحمل عليها المضمن المعلومات، ثم يقويها المرسل، ثم يوجهها المفتاح إلى الهوائي فيرسلها، ثم ترجع إلى الهوائي، فيوجهها المفتاح إلى المستقبل فيكبرها، ثم ينتقيها معالج الإشارة، ثم تظهر على الشاشة. والمؤقت يراقب هذه الرحلة كلها وينظم أوقاتها.</p>
+<div class="simwrap"><div class="simt">🔬 محاكاة تفاعلية</div><div class="sim" data-sim="radar"></div><p class="cap">راقب الشاشة مرة أخرى: النقاط المضيئة هي الأهداف الصغيرة المتحركة التي سمح بها معالج الإشارة. اضغط زر الأهداف الثابتة لترى كيف تمتلئ الشاشة بها لو لم يحجبها المعالج.</p></div>
+</section>
+<section>
+<h2>ثانياً: التحسس النائي، أو الاستشعار عن بعد</h2>
+<p>كلمة النائي تعني البعيد. والتحسس النائي هو أحد مجالات العلوم التي تمدنا بالمعلومات عن سطح الأرض من غير أي احتكاك أو اتصال مباشر بسطحها، مثل الحصول على صورة من طائرة أو قمر صناعي. فبدلاً من أن يذهب العالم بنفسه إلى الصحراء ليبحث عن النفط، يحلل صوراً التقطها قمر صناعي من مئات الكيلومترات.</p>
+</section>
+<section>
+<h2>ثالثاً: كيف تعمل أجهزة التحسس النائي؟</h2>
+<p>أجهزة الاستشعار عن بعد توضع في الأقمار الصناعية أو الطائرات أو البالونات. وهذه الأجهزة تتحسس الموجات الكهرومغناطيسية، من الموجات الضوئية إلى نهاية الترددات الراديوية، المنعكسة أو المنبعثة من الأجسام الأرضية، أو من الجو، أو من مياه البحار.</p>
+<p>ثم تقوم بعملية تصوير هذه الموجات وتحليل بياناتها، لتكون جاهزة للاستعمال في فروع المعرفة المختلفة، مثل الجيولوجيا، والهندسة المدنية، والأرصاد الجوية، والزراعة، والتطبيقات العسكرية.</p>
+</section>
+<section>
+<h2>رابعاً: نوعا التحسس النائي</h2>
+<p>يقسم التحسس النائي إلى نوعين، حسب طريقة النظر إليه. الأول التحسس النائي بحسب مصدر الطاقة، أي من أين جاءت الموجات التي التقطها القمر. والثاني التحسس النائي بحسب الطول الموجي، أي أي نوع من الموجات التقط. وسنفصل كل نوع في الصفحة التالية.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>سؤال ما المقصود بالتحسس النائي وما أنواعه جاء في وزاري ألفين وثمانية عشر وألفين واثنين وعشرين. اكتب التعريف كاملاً مع المثال، ثم النوعين.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>بقية مكونات الرادار: المستقبل يكبر، ومعالج الإشارة ينتقي الأهداف الصغيرة المتحركة ويحجب الكبيرة الثابتة، والشاشة تعرض نقاطاً مضيئة.</li><li>التحسس النائي يمدنا بمعلومات عن سطح الأرض بلا اتصال مباشر، مثل صورة من قمر صناعي.</li><li>أجهزته تتحسس الموجات المنعكسة أو المنبعثة وتصورها وتحلل بياناتها.</li><li>نوعاه: بحسب مصدر الطاقة، وبحسب الطول الموجي.</li></ul>
+</section>
+<details><summary>صورة الصفحة 128 من الملزمة</summary><img loading="lazy" src="../img/128.jpg" alt="صفحة 128"></details>
+<nav><a href="../127/index.html">→ الصفحة 127</a><a href="../129/index.html">الصفحة 129 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 128. بقية مكونات الرادار، والتحسس النائي.
+نكمل في هذه الصفحة مكونات الرادار الثلاثة الباقية، ثم نتعرف على تطبيق ثانٍ مهم للموجات الكهرومغناطيسية، وهو التحسس النائي، أو الاستشعار عن بعد.
+أولاً: مكونات الرادار، الجزء الثاني.
+المستقبل: يتسلم الموجات المنعكسة التي جمعها الهوائي، ويكبرها لأنها تعود ضعيفة جداً، ويعرضها على معالج الإشارة.
+معالج الإشارة: ينتقي الإشارات المنعكسة عن الأهداف الصغيرة المتحركة، مثل الطائرات، ويحجب الإشارات المنعكسة عن الأهداف الكبيرة والثابتة، مثل الجبال والبنايات، حتى لا تملأ الشاشة.
+الشاشة: تظهر الموجات المنعكسة عن الهدف على هيئة نقاط مضيئة.
+ولتحفظ المكونات التسعة بالترتيب، تخيل رحلة النبضة: يولدها المذبذب، ثم يحمل عليها المضمن المعلومات، ثم يقويها المرسل، ثم يوجهها المفتاح إلى الهوائي فيرسلها، ثم ترجع إلى الهوائي، فيوجهها المفتاح إلى المستقبل فيكبرها، ثم ينتقيها معالج الإشارة، ثم تظهر على الشاشة. والمؤقت يراقب هذه الرحلة كلها وينظم أوقاتها.
+في المحاكاة هنا: راقب الشاشة مرة أخرى: النقاط المضيئة هي الأهداف الصغيرة المتحركة التي سمح بها معالج الإشارة. اضغط زر الأهداف الثابتة لترى كيف تمتلئ الشاشة بها لو لم يحجبها المعالج.
+ثانياً: التحسس النائي، أو الاستشعار عن بعد.
+كلمة النائي تعني البعيد. والتحسس النائي هو أحد مجالات العلوم التي تمدنا بالمعلومات عن سطح الأرض من غير أي احتكاك أو اتصال مباشر بسطحها، مثل الحصول على صورة من طائرة أو قمر صناعي. فبدلاً من أن يذهب العالم بنفسه إلى الصحراء ليبحث عن النفط، يحلل صوراً التقطها قمر صناعي من مئات الكيلومترات.
+ثالثاً: كيف تعمل أجهزة التحسس النائي؟.
+أجهزة الاستشعار عن بعد توضع في الأقمار الصناعية أو الطائرات أو البالونات. وهذه الأجهزة تتحسس الموجات الكهرومغناطيسية، من الموجات الضوئية إلى نهاية الترددات الراديوية، المنعكسة أو المنبعثة من الأجسام الأرضية، أو من الجو، أو من مياه البحار.
+ثم تقوم بعملية تصوير هذه الموجات وتحليل بياناتها، لتكون جاهزة للاستعمال في فروع المعرفة المختلفة، مثل الجيولوجيا، والهندسة المدنية، والأرصاد الجوية، والزراعة، والتطبيقات العسكرية.
+رابعاً: نوعا التحسس النائي.
+يقسم التحسس النائي إلى نوعين، حسب طريقة النظر إليه. الأول التحسس النائي بحسب مصدر الطاقة، أي من أين جاءت الموجات التي التقطها القمر. والثاني التحسس النائي بحسب الطول الموجي، أي أي نوع من الموجات التقط. وسنفصل كل نوع في الصفحة التالية.
+ملاحظة للامتحان: سؤال ما المقصود بالتحسس النائي وما أنواعه جاء في وزاري ألفين وثمانية عشر وألفين واثنين وعشرين. اكتب التعريف كاملاً مع المثال، ثم النوعين.
+خلاصة الصفحة.
+بقية مكونات الرادار: المستقبل يكبر، ومعالج الإشارة ينتقي الأهداف الصغيرة المتحركة ويحجب الكبيرة الثابتة، والشاشة تعرض نقاطاً مضيئة.
+التحسس النائي يمدنا بمعلومات عن سطح الأرض بلا اتصال مباشر، مثل صورة من قمر صناعي.
+أجهزته تتحسس الموجات المنعكسة أو المنبعثة وتصورها وتحلل بياناتها.
+نوعاه: بحسب مصدر الطاقة، وبحسب الطول الموجي.</script>
+<script src="../sims.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims)initSims();</script>
+</body></html>
