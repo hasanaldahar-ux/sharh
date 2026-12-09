@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص1 · البصريات الفيزيائية</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الخامس البصريات الفيزيائية. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الخامس · البصريات الفيزيائية · صفحة 1</span>
+<h1>مقدمة الفصل، والتداخل البناء وتداخل الإتلاف</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/1.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، أهلاً بك في الفصل الخامس، البصريات الفيزيائية. في الفصول السابقة كنا نرسم الضوء خطوطاً مستقيمة تنعكس وتنكسر، أما في هذا الفصل فسنتعامل مع الضوء على أنه موجة، وسنرى ظواهر لا يمكن تفسيرها إلا بهذه الطبيعة الموجية. نبدأ في هذه الصفحة بسؤال المقدمة، ثم نشاط حوض المويجات، ثم نوعي التداخل، وننتهي بتعريف تداخل الضوء وشروط التداخل المستديم.</p>
+</section>
+<section>
+<h2>أولاً: كيف نعرف أن الضوء موجة؟</h2>
+<p>إذا أردنا أن نثبت أن شيئاً ما موجة، فإننا نبحث عن سلوك لا تقوم به إلا الموجات. ومن هذه السلوكيات أن تلتقي موجتان فتقوي إحداهما الأخرى أو تمحوها، وهذا هو التداخل، وأن تنحني الموجة حول حافة عائق، وهذا هو الحيود، وأن تكون اهتزازاتها في اتجاه واحد بعد مرورها في مرشح خاص، وهذا هو الاستقطاب. وقد شاهد العلماء هذه الظواهر كلها في الضوء، فثبت أنه يسلك سلوك الموجات.</p>
+<p>لكن انتبه إلى نقطة دقيقة: التداخل والحيود يحدثان في كل أنواع الموجات، المستعرضة والطولية، أما الاستقطاب فلا يحدث إلا في الموجات المستعرضة. لذلك ظاهرة الاستقطاب وحدها هي التي تحدد أن الضوء موجة مستعرضة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>جواب الوزاري: الظواهر هي التداخل والحيود والاستقطاب، والاستطارة أيضاً. والظاهرة التي تحدد أن الضوء موجة مستعرضة هي الاستقطاب. لا تنسَ الجزء الثاني من السؤال، فكثير من الطلاب يكتفون بذكر الظواهر.</div>
+</section>
+<section>
+<h2>ثانياً: نشاط حوض المويجات</h2>
+<p>قبل أن ندرس تداخل الضوء، نشاهد التداخل في الماء، لأن موجات الماء نراها بأعيننا. نستعمل حوض المويجات، وهو حوض ضحل فيه ماء، ومعه مجهز قدرة وهزاز، ونقار له رأسان مدببان. كل رأس يمس سطح الماء، فيصبح مصدراً نقطياً يبعث موجات دائرية. والمهم أن الرأسين يهتزان معاً، فيرسلان موجات لها الطول الموجي نفسه، ونسميهما المصدرين S1 و S2.</p>
+<p>عند تشغيل الهزاز تنتشر من كل مصدر دوائر من القمم والقعور. وحيث تلتقي الدوائر نرى على سطح الماء طرازاً ثابتاً: خطوط تهتز فيها المياه بقوة، تفصل بينها خطوط يكاد الماء فيها يكون ساكناً. هذا الطراز هو طراز التداخل، وهو ناتج عن تراكب الموجات الصادرة عن المصدرين المتماثلين، كما في الشكل (1).</p>
+<div class="labwrap"><div data-lab="young" data-preset="setup"></div><p class="cap">هذا المختبر يعرض تجربة يونك، لكن أول مرحلة فيه تشبه حوض المويجات تماماً: مصدران تخرج منهما موجات دائرية وتتراكب. اضغط بدء التجربة وراقب المناطق التي تقوى فيها الموجات والمناطق التي تختفي فيها.</p></div>
+</section>
+<section>
+<h2>ثالثاً: نوعا التداخل</h2>
+<p>النوع الأول هو التداخل البناء. يحدث عند نقطة تصل إليها الموجتان بالطور نفسه والسعة نفسها، أي تصل قمة مع قمة، أو قعر مع قعر. عندها تتحد الموجتان وتقوي كل منهما الأخرى، فتكون سعة الموجة الناتجة ضعف سعة أي من الموجتين الأصليتين، كما في الشكل (2-a). مثال بسيط: لو دفع شخصان أرجوحة في اللحظة نفسها وبالاتجاه نفسه، فإنها ترتفع أكثر.</p>
+<p>النوع الثاني هو تداخل الإتلاف. يحدث عند نقطة تصل إليها الموجتان بطورين متعاكسين وسعتين متساويتين، أي تصل قمة إحداهما مع قعر الأخرى. عندها يمحو تأثير إحداهما تأثير الأخرى، فتكون سعة الموجة الناتجة صفراً، كما في الشكل (2-b). وكأن شخصاً يدفع الأرجوحة إلى الأمام وآخر يدفعها بالقوة نفسها إلى الخلف، فلا تتحرك.</p>
+<button class="try" onclick="LAB3D.open('young','fringes')">🔬 شاهد نقاط التداخل البناء والإتلاف</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>سؤال نوع التداخل الناتج عن اتحاد موجتين بالطور نفسه والسعة نفسها: الجواب تداخل بناء، والتعليل: لأن الموجتين تقوي إحداهما الأخرى فتكون السعة الناتجة ضعف سعة أي منهما، وهو ناتج عن تراكب قمتين أو قعرين. وزاري ألفين وخمسة وعشرين.</div>
+</section>
+<section>
+<h2>رابعاً: تعريف تداخل الضوء ومبدأ التراكب</h2>
+<p>الآن ننقل الفكرة من الماء إلى الضوء. تداخل الضوء هو ظاهرة إعادة توزيع الطاقة الضوئية، الناشئة عن تراكب سلسلتين أو أكثر من الموجات الضوئية المتشاكهة، عند انتشارها في مستوٍ واحد، وفي آن واحد، وفي الوسط نفسه. لاحظ عبارة إعادة توزيع الطاقة: الطاقة لا تفنى في مناطق الإتلاف، بل تنتقل إلى مناطق التداخل البناء، فتظهر هناك أشد إضاءة.</p>
+<p>ويحدث التداخل على وفق مبدأ تراكب الموجات، ونصه: تكون إزاحة الموجة المحصلة عند أي لحظة مساوية لحاصل جمع إزاحتي الموجتين المتراكبتين عند اللحظة نفسها. فإذا كانت إزاحة الأولى زائد اثنين، وإزاحة الثانية زائد اثنين، كانت المحصلة زائد أربعة، وهذا بناء. وإذا كانت إحداهما زائد اثنين والأخرى سالب اثنين، كانت المحصلة صفراً، وهذا إتلاف.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف تداخل الضوء ومبدأ التراكب جاءا وزارياً في ألفين وتسعة عشر وألفين وثلاثة وعشرين وألفين وستة وعشرين. احفظ التعريف بكلماته: إعادة توزيع الطاقة الضوئية، تراكب، متشاكهة، مستوٍ واحد، آن واحد، الوسط نفسه.</div>
+</section>
+<section>
+<h2>خامساً: شروط التداخل المستديم</h2>
+<p>قد يحدث التداخل لحظة ثم يختفي، ونحن نريد طرازاً ثابتاً نراه ونقيسه، وهذا ما نسميه التداخل المستديم. ويحصل بشرطين. الشرط الأول أن تكون الموجتان متشاكهتين، وسنعرف معنى ذلك في الصفحة التالية. والشرط الثاني أن يكون اهتزازهما في مستوٍ واحد، وفي وسط واحد، وأن تتجها نحو نقطة واحدة في آن واحد.</p>
+<button class="try" onclick="LAB3D.open('young','incoh')">🔬 ماذا يحدث لو كان المصدران غير متشاكهين؟</button>
+<p>في المختبر لاحظ أنه عندما يكون المصدران غير متشاكهين يتغير فرق الطور بينهما باستمرار، فتتحرك مواقع البناء والإتلاف بسرعة كبيرة، ولا يبقى على الشاشة طراز ثابت، بل إضاءة منتظمة. ولهذا السبب لا نرى تداخلاً من مصباحين منفصلين في الغرفة.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>الظواهر التي تدل على أن الضوء موجة: التداخل والحيود والاستقطاب، والاستقطاب وحده يثبت أنه مستعرض.</li><li>في حوض المويجات يرسل مصدران متماثلان موجات دائرية تتراكب فتكوّن طراز التداخل.</li><li>التداخل البناء: قمة مع قمة، والسعة ضعف السعة الأصلية. تداخل الإتلاف: قمة مع قعر، والسعة صفر.</li><li>تداخل الضوء: إعادة توزيع الطاقة الضوئية، ويحدث وفق مبدأ التراكب.</li><li>التداخل المستديم يحتاج موجتين متشاكهتين في مستوٍ واحد ووسط واحد وآن واحد.</li></ul>
+</section>
+
+<nav><a class="off">.</a><a href="../2/index.html">الصفحة 2 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 1. مقدمة الفصل، والتداخل البناء وتداخل الإتلاف.
+عزيزي الطالب، أهلاً بك في الفصل الخامس، البصريات الفيزيائية. في الفصول السابقة كنا نرسم الضوء خطوطاً مستقيمة تنعكس وتنكسر، أما في هذا الفصل فسنتعامل مع الضوء على أنه موجة، وسنرى ظواهر لا يمكن تفسيرها إلا بهذه الطبيعة الموجية. نبدأ في هذه الصفحة بسؤال المقدمة، ثم نشاط حوض المويجات، ثم نوعي التداخل، وننتهي بتعريف تداخل الضوء وشروط التداخل المستديم.
+أولاً: كيف نعرف أن الضوء موجة؟.
+إذا أردنا أن نثبت أن شيئاً ما موجة، فإننا نبحث عن سلوك لا تقوم به إلا الموجات. ومن هذه السلوكيات أن تلتقي موجتان فتقوي إحداهما الأخرى أو تمحوها، وهذا هو التداخل، وأن تنحني الموجة حول حافة عائق، وهذا هو الحيود، وأن تكون اهتزازاتها في اتجاه واحد بعد مرورها في مرشح خاص، وهذا هو الاستقطاب. وقد شاهد العلماء هذه الظواهر كلها في الضوء، فثبت أنه يسلك سلوك الموجات.
+لكن انتبه إلى نقطة دقيقة: التداخل والحيود يحدثان في كل أنواع الموجات، المستعرضة والطولية، أما الاستقطاب فلا يحدث إلا في الموجات المستعرضة. لذلك ظاهرة الاستقطاب وحدها هي التي تحدد أن الضوء موجة مستعرضة.
+ملاحظة للامتحان: جواب الوزاري: الظواهر هي التداخل والحيود والاستقطاب، والاستطارة أيضاً. والظاهرة التي تحدد أن الضوء موجة مستعرضة هي الاستقطاب. لا تنسَ الجزء الثاني من السؤال، فكثير من الطلاب يكتفون بذكر الظواهر.
+ثانياً: نشاط حوض المويجات.
+قبل أن ندرس تداخل الضوء، نشاهد التداخل في الماء، لأن موجات الماء نراها بأعيننا. نستعمل حوض المويجات، وهو حوض ضحل فيه ماء، ومعه مجهز قدرة وهزاز، ونقار له رأسان مدببان. كل رأس يمس سطح الماء، فيصبح مصدراً نقطياً يبعث موجات دائرية. والمهم أن الرأسين يهتزان معاً، فيرسلان موجات لها الطول الموجي نفسه، ونسميهما المصدرين S1 و S2.
+عند تشغيل الهزاز تنتشر من كل مصدر دوائر من القمم والقعور. وحيث تلتقي الدوائر نرى على سطح الماء طرازاً ثابتاً: خطوط تهتز فيها المياه بقوة، تفصل بينها خطوط يكاد الماء فيها يكون ساكناً. هذا الطراز هو طراز التداخل، وهو ناتج عن تراكب الموجات الصادرة عن المصدرين المتماثلين، كما في الشكل (1).
+في المحاكاة هنا: هذا المختبر يعرض تجربة يونك، لكن أول مرحلة فيه تشبه حوض المويجات تماماً: مصدران تخرج منهما موجات دائرية وتتراكب. اضغط بدء التجربة وراقب المناطق التي تقوى فيها الموجات والمناطق التي تختفي فيها.
+ثالثاً: نوعا التداخل.
+النوع الأول هو التداخل البناء. يحدث عند نقطة تصل إليها الموجتان بالطور نفسه والسعة نفسها، أي تصل قمة مع قمة، أو قعر مع قعر. عندها تتحد الموجتان وتقوي كل منهما الأخرى، فتكون سعة الموجة الناتجة ضعف سعة أي من الموجتين الأصليتين، كما في الشكل (2-a). مثال بسيط: لو دفع شخصان أرجوحة في اللحظة نفسها وبالاتجاه نفسه، فإنها ترتفع أكثر.
+النوع الثاني هو تداخل الإتلاف. يحدث عند نقطة تصل إليها الموجتان بطورين متعاكسين وسعتين متساويتين، أي تصل قمة إحداهما مع قعر الأخرى. عندها يمحو تأثير إحداهما تأثير الأخرى، فتكون سعة الموجة الناتجة صفراً، كما في الشكل (2-b). وكأن شخصاً يدفع الأرجوحة إلى الأمام وآخر يدفعها بالقوة نفسها إلى الخلف، فلا تتحرك.
+ملاحظة للامتحان: سؤال نوع التداخل الناتج عن اتحاد موجتين بالطور نفسه والسعة نفسها: الجواب تداخل بناء، والتعليل: لأن الموجتين تقوي إحداهما الأخرى فتكون السعة الناتجة ضعف سعة أي منهما، وهو ناتج عن تراكب قمتين أو قعرين. وزاري ألفين وخمسة وعشرين.
+رابعاً: تعريف تداخل الضوء ومبدأ التراكب.
+الآن ننقل الفكرة من الماء إلى الضوء. تداخل الضوء هو ظاهرة إعادة توزيع الطاقة الضوئية، الناشئة عن تراكب سلسلتين أو أكثر من الموجات الضوئية المتشاكهة، عند انتشارها في مستوٍ واحد، وفي آن واحد، وفي الوسط نفسه. لاحظ عبارة إعادة توزيع الطاقة: الطاقة لا تفنى في مناطق الإتلاف، بل تنتقل إلى مناطق التداخل البناء، فتظهر هناك أشد إضاءة.
+ويحدث التداخل على وفق مبدأ تراكب الموجات، ونصه: تكون إزاحة الموجة المحصلة عند أي لحظة مساوية لحاصل جمع إزاحتي الموجتين المتراكبتين عند اللحظة نفسها. فإذا كانت إزاحة الأولى زائد اثنين، وإزاحة الثانية زائد اثنين، كانت المحصلة زائد أربعة، وهذا بناء. وإذا كانت إحداهما زائد اثنين والأخرى سالب اثنين، كانت المحصلة صفراً، وهذا إتلاف.
+ملاحظة للامتحان: تعريف تداخل الضوء ومبدأ التراكب جاءا وزارياً في ألفين وتسعة عشر وألفين وثلاثة وعشرين وألفين وستة وعشرين. احفظ التعريف بكلماته: إعادة توزيع الطاقة الضوئية، تراكب، متشاكهة، مستوٍ واحد، آن واحد، الوسط نفسه.
+خامساً: شروط التداخل المستديم.
+قد يحدث التداخل لحظة ثم يختفي، ونحن نريد طرازاً ثابتاً نراه ونقيسه، وهذا ما نسميه التداخل المستديم. ويحصل بشرطين. الشرط الأول أن تكون الموجتان متشاكهتين، وسنعرف معنى ذلك في الصفحة التالية. والشرط الثاني أن يكون اهتزازهما في مستوٍ واحد، وفي وسط واحد، وأن تتجها نحو نقطة واحدة في آن واحد.
+في المختبر لاحظ أنه عندما يكون المصدران غير متشاكهين يتغير فرق الطور بينهما باستمرار، فتتحرك مواقع البناء والإتلاف بسرعة كبيرة، ولا يبقى على الشاشة طراز ثابت، بل إضاءة منتظمة. ولهذا السبب لا نرى تداخلاً من مصباحين منفصلين في الغرفة.
+خلاصة الصفحة.
+الظواهر التي تدل على أن الضوء موجة: التداخل والحيود والاستقطاب، والاستقطاب وحده يثبت أنه مستعرض.
+في حوض المويجات يرسل مصدران متماثلان موجات دائرية تتراكب فتكوّن طراز التداخل.
+التداخل البناء: قمة مع قمة، والسعة ضعف السعة الأصلية. تداخل الإتلاف: قمة مع قعر، والسعة صفر.
+تداخل الضوء: إعادة توزيع الطاقة الضوئية، ويحدث وفق مبدأ التراكب.
+التداخل المستديم يحتاج موجتين متشاكهتين في مستوٍ واحد ووسط واحد وآن واحد.</script>
+<script src="../sims.js"></script>
+<script src="../lab3d.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>
