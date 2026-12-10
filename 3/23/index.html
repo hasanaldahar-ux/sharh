@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص23 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 23</span>
+<h1>المقارنة بين عامل القدرة وعامل النوعية، وبداية دائرة R-L-C المتوازية</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/23.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة سؤالان مهمان جداً. الأول مقارنة شاملة بين كميتين يخلط بينهما كثير من الطلبة، هما عامل القدرة وعامل النوعية في دائرة التوالي التي تحتوي مقاومة ومحثاً ومتسعة. والثاني بداية موضوع جديد هو دائرة التيار المتناوب المتوازية الربط، وفيه نتعرف على محور الإسناد والأمرين المهمين اللذين يتحققان في هذا الربط. سنبدأ من أبسط فكرة، ثم نصل إلى الجواب الوزاري بالنص.</p>
+</section>
+<section>
+<h2>أولاً: الفكرة من البداية، لماذا نحتاج إلى هاتين الكميتين؟</h2>
+<p>تخيل مصنعاً يأخذ من شبكة الكهرباء طاقة كبيرة، لكن جزءاً منها فقط يتحول إلى عمل نافع وحرارة، أما الباقي فيذهب إلى المحث والمتسعة ثم يعود إلى المصدر من دون أن يُستهلك. هنا نحتاج إلى رقم يخبرنا: ما نسبة الطاقة المستهلكة فعلاً من الطاقة المجهزة؟ هذا الرقم هو عامل القدرة.</p>
+<p>وتخيل الآن جهاز الراديو، تدير مفتاح التنغيم فتسمع محطة واحدة بوضوح، ولا تسمع المحطات المجاورة لها. كلما كانت الدائرة أدق في اختيار محطة واحدة كانت أفضل. هنا نحتاج إلى رقم يقيس هذه الدقة، أي قدرة الدائرة على انتقاء تردد معين، وهذا هو عامل النوعية. إذن الكميتان مختلفتان في الفكرة: الأولى تتحدث عن الاستهلاك، والثانية تتحدث عن الانتقائية.</p>
+</section>
+<section>
+<h2>ثانياً: التعريف والعلاقة الرياضية لكل منهما</h2>
+<p>عامل القدرة هو نسبة القدرة الحقيقية إلى القدرة الظاهرية. والقدرة الحقيقية هي المستهلكة في المقاومة على شكل حرارة، والقدرة الظاهرية هي المجهزة من المصدر للدائرة، وتساوي حاصل ضرب التيار في الفولطية الكلية.</p>
+<div class="f">pf = Preal / Papp = cosΦ = R / Z<small>عامل القدرة يساوي القدرة الحقيقية على القدرة الظاهرية، ويساوي جتا فاي، ويساوي المقاومة على الممانعة الكلية.</small></div>
+<p>أما عامل النوعية فهو نسبة التردد الزاوي الرنيني إلى نطاق التردد الزاوي. ونطاق التردد الزاوي هو عرض منحني القدرة المتوسطة حول قمته، أي الفرق بين الترددين الزاويين اللذين تنخفض عندهما القدرة المتوسطة إلى نصف مقدارها الأعظم.</p>
+<div class="f">Qf = ωr / Δω = (1/R) √(L/C)<small>عامل النوعية يساوي التردد الزاوي الرنيني على نطاق التردد الزاوي، ويساوي واحداً على المقاومة في الجذر التربيعي لمعامل الحث الذاتي على السعة.</small></div>
+</section>
+<section>
+<h2>ثالثاً: علام يعتمد كل منهما؟</h2>
+<p>عامل القدرة يعتمد على زاوية فرق الطور بين الفولطية الكلية والتيار، أي على المقاومة والممانعة الكلية. وبما أن الممانعة نفسها تعتمد على رادة الحث ورادة السعة، فهو يتأثر بالتردد أيضاً. أما عامل النوعية فيعتمد على المقاومة ومعامل الحث الذاتي وسعة المتسعة فقط، كما يظهر من علاقته.</p>
+<p>وانتبه إلى علاقة كل منهما بالمقاومة، فهي نقطة تأتي في الامتحان كثيراً: عامل القدرة يزداد بزيادة المقاومة، لأنه يساوي R على Z، ما لم تكن الدائرة في حالة رنين، إذ يكون عندها مساوياً للواحد دائماً. أما عامل النوعية فيقل بزيادة المقاومة، لأنه يتناسب معها عكسياً. فالمقاومة الكبيرة تجعل منحني الرنين عريضاً منبسطاً، والمقاومة الصغيرة تجعله ضيقاً حاداً.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;reson&quot;, &quot;R&quot;: 20, &quot;L&quot;: 200, &quot;C&quot;: 5, &quot;f&quot;: 159})">🔬 مقاومة صغيرة: منحني رنين حاد وعامل نوعية كبير</button>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;reson&quot;, &quot;R&quot;: 150, &quot;L&quot;: 200, &quot;C&quot;: 5, &quot;f&quot;: 159})">🔬 زد المقاومة: المنحني يتسع وعامل النوعية يقل</button>
+</section>
+<section>
+<h2>رابعاً: حدود المقدار، وحالة الرنين، والوحدة</h2>
+<p>عامل القدرة محصور بين الصفر والواحد الصحيح، لأن القدرة الحقيقية لا يمكن أن تزيد على القدرة الظاهرية، فالدائرة لا تستهلك أكثر مما يجهزه المصدر. أما عامل النوعية فليس محصوراً بالواحد، فقد يكون أربعة أو عشرة أو مئة، ويكون عالياً عندما تكون المقاومة صغيرة.</p>
+<p>وفي حالة الرنين يتساوى مقدار رادة الحث ورادة السعة، فتكون الممانعة مساوية للمقاومة، وزاوية فرق الطور صفراً، فيكون عامل القدرة مساوياً للواحد الصحيح، والقدرة الحقيقية مساوية للقدرة الظاهرية. أما عامل النوعية في حالة الرنين فهو الذي يحدد حدة منحني القدرة المتوسطة حول التردد الزاوي الرنيني.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;power&quot;, &quot;R&quot;: 40, &quot;L&quot;: 200, &quot;C&quot;: 5, &quot;f&quot;: 159})">🔬 في الرنين: عامل القدرة واحد والقدرة الحقيقية تساوي الظاهرية</button>
+<p>وكل منهما ليس له وحدة قياس: فعامل القدرة نسبة بين قدرتين، وعامل النوعية نسبة بين ترددين زاويين، والوحدات تختصر في الحالتين.</p>
+<ul><li>عامل القدرة يمثل الجزء المستهلك فعلاً في المقاومة من القدرة المجهزة للدائرة.</li><li>عامل النوعية يمثل قدرة دائرة الرنين على انتقاء تردد معين، كما في دوائر التنغيم في أجهزة الراديو.</li><li>عامل القدرة يزداد بزيادة R، وعامل النوعية يقل بزيادتها.</li><li>عامل القدرة بين الصفر والواحد، وعامل النوعية غير محصور بالواحد.</li></ul>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في سؤال المقارنة اكتب الجدول كاملاً بالأوجه نفسها: التعريف، والعلاقة، وعلام يعتمد، والعلاقة بالمقاومة، وحدود المقدار، وحالة الرنين، وماذا يمثل، والوحدة. والمصحح يبحث عن العلاقتين pf = R/Z و Qf = (1/R)√(L/C)، فلا تنسهما.</div>
+</section>
+<section>
+<h2>خامساً: دائرة R-L-C المتوازية، ما محور الإسناد؟</h2>
+<p>ننتقل الآن إلى موضوع جديد. في دائرة التوالي كان التيار واحداً في جميع العناصر، لذلك اتخذنا التيار محوراً للإسناد، ورسمنا الفولطيات بالنسبة إليه. أما في دائرة التوازي فالأمر يتغير: نربط المقاومة والمحث والمتسعة كلاً في فرع مستقل، وتربط المجموعة بين قطبي مصدر للفولطية المتناوبة، كما في الشكل (40).</p>
+<p>تخيل ثلاثة أنابيب ماء متفرعة من خزان واحد. الضغط عند بداية كل أنبوب هو ضغط الخزان نفسه، لكن كمية الماء المتدفقة في كل أنبوب تختلف بحسب ضيقه. كذلك في التوازي: الفولطية واحدة على الفروع كلها، أما التيارات فتختلف. لذلك نتخذ الفولطية محوراً للإسناد.</p>
+<p>عند رسم مخطط متجهات الطور للتيارات نتخذ المحور الأفقي، أي محور x، محوراً للإسناد أو محوراً مرجعياً، فيكون متجه الطور للفولطية منطبقاً عليه. أما متجهات الطور للتيارات فيصنع كل منها زاوية فرق طور مع المحور x: تيار المقاومة منطبق على الفولطية، وتيار المتسعة يتقدم عليها بتسعين درجة نحو الأعلى، وتيار المحث يتأخر عنها بتسعين درجة نحو الأسفل.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;C&quot;, &quot;f&quot;: 50, &quot;Vm&quot;: 100})">🔬 تيار المتسعة يتقدم على الفولطية بربع دورة</button>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;L&quot;, &quot;f&quot;: 50, &quot;Vm&quot;: 100})">🔬 تيار المحث يتأخر عن الفولطية بربع دورة</button>
+</section>
+<section>
+<h2>سادساً: الأمران المهمان في الربط على التوازي</h2>
+<p>الأمر الأول: فروق الجهد بين طرفي كل عنصر من عناصر الدائرة تكون متساوية، وتساوي فولطية المصدر، لأن كل عنصر موصول مباشرة بين النقطتين نفسيهما.</p>
+<p>الأمر الثاني: التيار الرئيس يتفرع إلى الفروع التي تحتوي العناصر، لكن التيار الرئيس في نقطة التفرع لا يساوي المجموع الجبري للتيارات الفرعية، أي لا نجمع تيار المقاومة وتيار المحث وتيار المتسعة جمعاً عادياً كما في التيار المستمر. والسبب أن هذه التيارات لا تصل إلى قيمها العظمى في اللحظة نفسها، فبينها فروق في الطور، فنجمعها جمعاً اتجاهياً، وهذا ما نشرحه في الصفحة القادمة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: يتخذ المحور الأفقي x محوراً للإسناد، فيكون متجه الطور للفولطية منطبقاً عليه، ومتجهات الطور للتيارات يصنع كل منها زاوية فرق طور مع المحور x. ويتحقق أمران: أولاً فروق الجهد بين طرفي العناصر متساوية، وثانياً التيار الرئيس يتفرع إلى الفروع ولا يساوي المجموع الجبري للتيارات الفرعية.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>عامل القدرة pf = Preal/Papp = cosΦ = R/Z، بين الصفر والواحد، ويساوي واحداً في الرنين.</li><li>عامل النوعية Qf = ωr/Δω = (1/R)√(L/C)، يقل بزيادة R، ويقيس انتقائية دائرة الرنين.</li><li>كلاهما بلا وحدة لأنه نسبة بين كميتين من النوع نفسه.</li><li>في دائرة التوازي محور الإسناد هو الفولطية، لأنها واحدة على جميع الفروع.</li><li>التيار الرئيس في التوازي لا يساوي المجموع الجبري للتيارات الفرعية بسبب فروق الطور.</li></ul>
+</section>
+<nav><a href="../22/index.html">→ الصفحة 22</a><a href="../24/index.html">الصفحة 24 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 23. المقارنة بين عامل القدرة وعامل النوعية، وبداية دائرة R-L-C المتوازية.
+عزيزي الطالب، في هذه الصفحة سؤالان مهمان جداً. الأول مقارنة شاملة بين كميتين يخلط بينهما كثير من الطلبة، هما عامل القدرة وعامل النوعية في دائرة التوالي التي تحتوي مقاومة ومحثاً ومتسعة. والثاني بداية موضوع جديد هو دائرة التيار المتناوب المتوازية الربط، وفيه نتعرف على محور الإسناد والأمرين المهمين اللذين يتحققان في هذا الربط. سنبدأ من أبسط فكرة، ثم نصل إلى الجواب الوزاري بالنص.
+أولاً: الفكرة من البداية، لماذا نحتاج إلى هاتين الكميتين؟.
+تخيل مصنعاً يأخذ من شبكة الكهرباء طاقة كبيرة، لكن جزءاً منها فقط يتحول إلى عمل نافع وحرارة، أما الباقي فيذهب إلى المحث والمتسعة ثم يعود إلى المصدر من دون أن يُستهلك. هنا نحتاج إلى رقم يخبرنا: ما نسبة الطاقة المستهلكة فعلاً من الطاقة المجهزة؟ هذا الرقم هو عامل القدرة.
+وتخيل الآن جهاز الراديو، تدير مفتاح التنغيم فتسمع محطة واحدة بوضوح، ولا تسمع المحطات المجاورة لها. كلما كانت الدائرة أدق في اختيار محطة واحدة كانت أفضل. هنا نحتاج إلى رقم يقيس هذه الدقة، أي قدرة الدائرة على انتقاء تردد معين، وهذا هو عامل النوعية. إذن الكميتان مختلفتان في الفكرة: الأولى تتحدث عن الاستهلاك، والثانية تتحدث عن الانتقائية.
+ثانياً: التعريف والعلاقة الرياضية لكل منهما.
+عامل القدرة هو نسبة القدرة الحقيقية إلى القدرة الظاهرية. والقدرة الحقيقية هي المستهلكة في المقاومة على شكل حرارة، والقدرة الظاهرية هي المجهزة من المصدر للدائرة، وتساوي حاصل ضرب التيار في الفولطية الكلية.
+عامل القدرة يساوي القدرة الحقيقية على القدرة الظاهرية، ويساوي جتا فاي، ويساوي المقاومة على الممانعة الكلية.
+أما عامل النوعية فهو نسبة التردد الزاوي الرنيني إلى نطاق التردد الزاوي. ونطاق التردد الزاوي هو عرض منحني القدرة المتوسطة حول قمته، أي الفرق بين الترددين الزاويين اللذين تنخفض عندهما القدرة المتوسطة إلى نصف مقدارها الأعظم.
+عامل النوعية يساوي التردد الزاوي الرنيني على نطاق التردد الزاوي، ويساوي واحداً على المقاومة في الجذر التربيعي لمعامل الحث الذاتي على السعة.
+ثالثاً: علام يعتمد كل منهما؟.
+عامل القدرة يعتمد على زاوية فرق الطور بين الفولطية الكلية والتيار، أي على المقاومة والممانعة الكلية. وبما أن الممانعة نفسها تعتمد على رادة الحث ورادة السعة، فهو يتأثر بالتردد أيضاً. أما عامل النوعية فيعتمد على المقاومة ومعامل الحث الذاتي وسعة المتسعة فقط، كما يظهر من علاقته.
+وانتبه إلى علاقة كل منهما بالمقاومة، فهي نقطة تأتي في الامتحان كثيراً: عامل القدرة يزداد بزيادة المقاومة، لأنه يساوي R على Z، ما لم تكن الدائرة في حالة رنين، إذ يكون عندها مساوياً للواحد دائماً. أما عامل النوعية فيقل بزيادة المقاومة، لأنه يتناسب معها عكسياً. فالمقاومة الكبيرة تجعل منحني الرنين عريضاً منبسطاً، والمقاومة الصغيرة تجعله ضيقاً حاداً.
+رابعاً: حدود المقدار، وحالة الرنين، والوحدة.
+عامل القدرة محصور بين الصفر والواحد الصحيح، لأن القدرة الحقيقية لا يمكن أن تزيد على القدرة الظاهرية، فالدائرة لا تستهلك أكثر مما يجهزه المصدر. أما عامل النوعية فليس محصوراً بالواحد، فقد يكون أربعة أو عشرة أو مئة، ويكون عالياً عندما تكون المقاومة صغيرة.
+وفي حالة الرنين يتساوى مقدار رادة الحث ورادة السعة، فتكون الممانعة مساوية للمقاومة، وزاوية فرق الطور صفراً، فيكون عامل القدرة مساوياً للواحد الصحيح، والقدرة الحقيقية مساوية للقدرة الظاهرية. أما عامل النوعية في حالة الرنين فهو الذي يحدد حدة منحني القدرة المتوسطة حول التردد الزاوي الرنيني.
+وكل منهما ليس له وحدة قياس: فعامل القدرة نسبة بين قدرتين، وعامل النوعية نسبة بين ترددين زاويين، والوحدات تختصر في الحالتين.
+عامل القدرة يمثل الجزء المستهلك فعلاً في المقاومة من القدرة المجهزة للدائرة.
+عامل النوعية يمثل قدرة دائرة الرنين على انتقاء تردد معين، كما في دوائر التنغيم في أجهزة الراديو.
+عامل القدرة يزداد بزيادة R، وعامل النوعية يقل بزيادتها.
+عامل القدرة بين الصفر والواحد، وعامل النوعية غير محصور بالواحد.
+ملاحظة للامتحان: في سؤال المقارنة اكتب الجدول كاملاً بالأوجه نفسها: التعريف، والعلاقة، وعلام يعتمد، والعلاقة بالمقاومة، وحدود المقدار، وحالة الرنين، وماذا يمثل، والوحدة. والمصحح يبحث عن العلاقتين pf = R/Z و Qf = (1/R)√(L/C)، فلا تنسهما.
+خامساً: دائرة R-L-C المتوازية، ما محور الإسناد؟.
+ننتقل الآن إلى موضوع جديد. في دائرة التوالي كان التيار واحداً في جميع العناصر، لذلك اتخذنا التيار محوراً للإسناد، ورسمنا الفولطيات بالنسبة إليه. أما في دائرة التوازي فالأمر يتغير: نربط المقاومة والمحث والمتسعة كلاً في فرع مستقل، وتربط المجموعة بين قطبي مصدر للفولطية المتناوبة، كما في الشكل (40).
+تخيل ثلاثة أنابيب ماء متفرعة من خزان واحد. الضغط عند بداية كل أنبوب هو ضغط الخزان نفسه، لكن كمية الماء المتدفقة في كل أنبوب تختلف بحسب ضيقه. كذلك في التوازي: الفولطية واحدة على الفروع كلها، أما التيارات فتختلف. لذلك نتخذ الفولطية محوراً للإسناد.
+عند رسم مخطط متجهات الطور للتيارات نتخذ المحور الأفقي، أي محور x، محوراً للإسناد أو محوراً مرجعياً، فيكون متجه الطور للفولطية منطبقاً عليه. أما متجهات الطور للتيارات فيصنع كل منها زاوية فرق طور مع المحور x: تيار المقاومة منطبق على الفولطية، وتيار المتسعة يتقدم عليها بتسعين درجة نحو الأعلى، وتيار المحث يتأخر عنها بتسعين درجة نحو الأسفل.
+سادساً: الأمران المهمان في الربط على التوازي.
+الأمر الأول: فروق الجهد بين طرفي كل عنصر من عناصر الدائرة تكون متساوية، وتساوي فولطية المصدر، لأن كل عنصر موصول مباشرة بين النقطتين نفسيهما.
+الأمر الثاني: التيار الرئيس يتفرع إلى الفروع التي تحتوي العناصر، لكن التيار الرئيس في نقطة التفرع لا يساوي المجموع الجبري للتيارات الفرعية، أي لا نجمع تيار المقاومة وتيار المحث وتيار المتسعة جمعاً عادياً كما في التيار المستمر. والسبب أن هذه التيارات لا تصل إلى قيمها العظمى في اللحظة نفسها، فبينها فروق في الطور، فنجمعها جمعاً اتجاهياً، وهذا ما نشرحه في الصفحة القادمة.
+ملاحظة للامتحان: الجواب الوزاري: يتخذ المحور الأفقي x محوراً للإسناد، فيكون متجه الطور للفولطية منطبقاً عليه، ومتجهات الطور للتيارات يصنع كل منها زاوية فرق طور مع المحور x. ويتحقق أمران: أولاً فروق الجهد بين طرفي العناصر متساوية، وثانياً التيار الرئيس يتفرع إلى الفروع ولا يساوي المجموع الجبري للتيارات الفرعية.
+خلاصة الصفحة.
+عامل القدرة pf = Preal/Papp = cosΦ = R/Z، بين الصفر والواحد، ويساوي واحداً في الرنين.
+عامل النوعية Qf = ωr/Δω = (1/R)√(L/C)، يقل بزيادة R، ويقيس انتقائية دائرة الرنين.
+كلاهما بلا وحدة لأنه نسبة بين كميتين من النوع نفسه.
+في دائرة التوازي محور الإسناد هو الفولطية، لأنها واحدة على جميع الفروع.
+التيار الرئيس في التوازي لا يساوي المجموع الجبري للتيارات الفرعية بسبب فروق الطور.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

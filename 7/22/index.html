@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص22 · إلكترونيات الحالة الصلبة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السابع إلكترونيات الحالة الصلبة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السابع · إلكترونيات الحالة الصلبة · صفحة 22</span>
+<h1>السؤالان السابع والثامن، وقوانين المضخم ذي القاعدة المشتركة وملاحظات الحل</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/22.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>في هذه الصفحة نختم الأسئلة النظرية بسؤالين، ثم ننتقل إلى المسائل. والمسائل في هذا الفصل سهلة إذا حفظت أربعة قوانين وأتقنت تحويل الوحدات، فهي من الدرجات المضمونة في الامتحان. سنشرح القوانين هنا بعناية، ونحل الأمثلة في الصفحتين القادمتين.</p>
+</section>
+<section>
+<h2>أولاً: السؤال السابع، ماذا يحصل للتيار المتناوب لو وضع في طريقه ثنائي بلوري؟</h2>
+<p>الثنائي يسمح بمرور التيار في اتجاه واحد فقط. والتيار المتناوب يغير اتجاهه كل نصف دورة. فخلال النصف الذي يجعل الثنائي محيزاً أمامياً يمر التيار، وخلال النصف الآخر الذي يجعله محيزاً عكسياً يتوقف التيار.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري (ألفين وثلاثة عشر، وألفين وستة عشر، وألفين وثمانية عشر): يعدل التيار المتناوب إلى تيار معدل باتجاه واحد، أي معدل بنصف موجة، لأن أحد نصفي الموجة يجعل انحيازه أمامياً فيسمح للتيار أن ينساب، والنصف الثاني يجعل انحيازه عكسياً فلا يسمح للتيار أن ينساب.</div>
+<button class="try" onclick="PHYS.open('elec',{&quot;mode&quot;: &quot;rect&quot;, &quot;type&quot;: &quot;half&quot;, &quot;f&quot;: 50})">🔬 شاهد التيار المتناوب يدخل والتيار المعدل بنصف موجة يخرج</button>
+<p>ولاحظ أن التيار الخارج باتجاه واحد لكنه ليس ثابت المقدار، بل نبضات متتالية تفصل بينها فترات لا يمر فيها تيار. لذلك يسمى تياراً معدلاً بنصف موجة، وليس تياراً مستمراً تماماً كتيار البطارية. وفي الأجهزة الحقيقية تضاف عناصر أخرى، مثل متسعة التنعيم، لكي يصبح التيار أقرب إلى الثابت، وهذا خارج منهجك.</p>
+</section>
+<section>
+<h2>ثانياً: السؤال الثامن، نوع البلورة المطعمة بالبورون وشحنتها</h2>
+<p>بعد تطعيم السليكون بشوائب ثلاثية التكافؤ مثل البورون، ما نوع البلورة؟ أتكون شحنتها موجبة أم سالبة أم متعادلة؟ هذا سؤال من ثلاثة أجزاء، فاجب عن كل جزء.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: نحصل على بلورة شبه موصل نوع P، وتسمى البلورة الموجبة لأن الحاملات الأغلبية هي الفجوات الموجبة. لكن شحنتها ليست موجبة، بل هي متعادلة كهربائياً، لأنها تمتلك عدداً من الشحنات السالبة، أي الإلكترونات الحرة والأيونات السالبة للشوائب ثلاثية التكافؤ، مساوياً لعدد الشحنات الموجبة، أي الفجوات في حزمة التكافؤ.</div>
+<button class="try" onclick="PHYS.open('semi',{&quot;mode&quot;: &quot;p&quot;, &quot;T&quot;: 300})">🔬 بلورة نوع P: فجوات كثيرة وأيونات سالبة ثابتة، والمجموع متعادل</button>
+<p>تنبيه: السؤال يقصد أن يوقعك في فخ الاسم. فكلمة موجبة في اسم البلورة تصف نوع الحاملات الأغلبية فقط. ونحن لم نضف إلى البلورة أي شحنة من الخارج، بل أضفنا ذرات بورون متعادلة إلى ذرات سليكون متعادلة، ومجموع أشياء متعادلة يبقى متعادلاً.</p>
+</section>
+<section>
+<h2>ثالثاً: مسائل الفصل، المجموعة الأولى: المضخم pnp ذو القاعدة المشتركة</h2>
+<p>في هذا المضخم الدخول من دائرة الباعث، والخروج من دائرة الجامع. وهذه هي القوانين الأربعة مع كل الصيغ المشتقة منها:</p>
+<p>القانون الأول، تيارات الترانزستور، وهو صحيح في كل أنواع المضخمات:</p>
+<div class="f">I_E = I_B + I_C   ،   I_C = I_E − I_B   ،   I_B = I_E − I_C<small>تيار الباعث يساوي تيار القاعدة زائداً تيار الجامع، ومنه تيار الجامع يساوي تيار الباعث ناقصاً تيار القاعدة، وتيار القاعدة يساوي تيار الباعث ناقصاً تيار الجامع.</small></div>
+<p>القانون الثاني، ربح التيار في القاعدة المشتركة:</p>
+<div class="f">α = I_C / I_E   ،   I_C = α I_E   ،   I_E = I_C / α<small>ألفا تساوي تيار الجامع على تيار الباعث، ومنه تيار الجامع يساوي ألفا في تيار الباعث، وتيار الباعث يساوي تيار الجامع على ألفا.</small></div>
+<p>القانون الثالث، ربح الفولطية:</p>
+<div class="f">A_V = V_out / V_in   ،   V_in = I_E R_in   ،   V_out = I_C R_out<small>ربح الفولطية يساوي فولطية الخروج على فولطية الدخول، وفولطية الدخول تساوي تيار الباعث في مقاومة الدخول، وفولطية الخروج تساوي تيار الجامع في مقاومة الخروج.</small></div>
+<p>القانون الرابع، ربح القدرة:</p>
+<div class="f">G = α × A_V = P_out / P_in   ،   α = G / A_V   ،   A_V = G / α<small>ربح القدرة يساوي ألفا في ربح الفولطية، ويساوي القدرة الخارجة على الداخلة، ومنه ألفا تساوي ربح القدرة على ربح الفولطية، وربح الفولطية يساوي ربح القدرة على ألفا.</small></div>
+<p>ولاحظ أن ربح التيار وربح الفولطية وربح القدرة كلها بلا وحدات، لأن كلاً منها نسبة بين كميتين من النوع نفسه. أما التيارات فبالأمبير، والفولطيات بالفولط، والمقاومات بالأوم، والقدرة بالواط.</p>
+</section>
+<section>
+<h2>رابعاً: ملاحظات الحل، وهي سر الدرجة الكاملة</h2>
+<p>ولكي تختار القانون المناسب بسرعة، اسأل نفسك: ما الكميات المعطاة؟ فإذا أعطاك تيارين فابدأ بقانون التيارات، وإذا أعطاك مقاومات فأنت تحتاج قانون الفولطية، وإذا أعطاك ربح القدرة فأنت تحتاج القانون الرابع.</p>
+<ul><li>التحويلات: الملي أمبير نضربه في عشرة أس سالب ثلاثة لنحوله إلى أمبير، والمايكرو أمبير في عشرة أس سالب ستة، والكيلو أوم في عشرة أس ثلاثة لنحوله إلى أوم. مثلاً أربعمئة كيلو أوم تساوي أربعة في عشرة أس خمسة أوم.</li><li>في القاعدة المشتركة الدخول دائرة الباعث، لذلك فولطية الدخول تساوي تيار الباعث في مقاومة الدخول، وليس تيار القاعدة.</li><li>الخروج دائرة الجامع، لذلك فولطية الخروج تساوي تيار الجامع في مقاومة الخروج.</li><li>في هذا المضخم ربح التيار أقل من واحد دائماً، وتيار الجامع أقل من تيار الباعث. فإذا خرج لك ربح تيار أكبر من واحد فاعلم أنك قسمت على تيار القاعدة خطأ.</li><li>في حساب ربح التيار يمكن القسمة بالملي أمبير مباشرة دون تحويل، لأن الوحدات تختصر. أما في حساب الفولطية فيجب التحويل إلى الأمبير والأوم.</li></ul>
+<p>مثال على الملاحظة الأخيرة: إذا كان تيار الجامع اثنين فاصلة أربعة وتسعين ملي أمبير وتيار الباعث ثلاثة ملي أمبير، فإن ربح التيار يساوي اثنين فاصلة أربعة وتسعين على ثلاثة، أي صفر فاصلة ثمانية وتسعين، دون حاجة إلى التحويل. وكذلك عند قسمة ربح القدرة على ربح الفولطية، سبعمئة وثمانية وستين على سبعمئة وأربعة وثمانين، تحصل على صفر فاصلة ثمانية وتسعين تقريباً.</p>
+<div class="f">α = 2.94 mA / 3 mA = 0.98<small>ألفا تساوي اثنين فاصلة أربعة وتسعين ملي أمبير على ثلاثة ملي أمبير، تساوي صفر فاصلة ثمانية وتسعين.</small></div>
+<p>وطريقة الحل المنظمة التي ينتظرها المصحح: اكتب المعطيات برموزها، ثم حولها إلى الوحدات الأساسية، ثم اكتب القانون بالرموز، ثم عوض، ثم اكتب الناتج مع الوحدة. ولو أخطأت في الحساب فستأخذ درجة القانون والتعويض.</p>
+<button class="try" onclick="PHYS.open('elec',{&quot;mode&quot;: &quot;trans&quot;, &quot;type&quot;: &quot;pnp&quot;, &quot;cfg&quot;: &quot;CB&quot;, &quot;IB&quot;: 60, &quot;Vin&quot;: 10})">🔬 جرّب المضخم ذا القاعدة المشتركة وتحقق من أن تيار الجامع أقل من تيار الباعث</button>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>الثنائي يعدل التيار المتناوب إلى تيار معدل بنصف موجة باتجاه واحد.</li><li>التطعيم بالبورون يعطي بلورة نوع P متعادلة كهربائياً.</li><li>قوانين القاعدة المشتركة: تيار الباعث مجموع التيارين، وألفا تيار الجامع على تيار الباعث، وربح الفولطية فولطية الخروج على الدخول، وربح القدرة ألفا في ربح الفولطية.</li><li>فولطية الدخول تيار الباعث في مقاومة الدخول، وفولطية الخروج تيار الجامع في مقاومة الخروج.</li><li>ألفا في القاعدة المشتركة أقل من واحد دائماً، وحوّل الوحدات قبل حساب الفولطيات.</li></ul>
+</section>
+<nav><a href="../21/index.html">→ الصفحة 21</a><a href="../23/index.html">الصفحة 23 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 22. السؤالان السابع والثامن، وقوانين المضخم ذي القاعدة المشتركة وملاحظات الحل.
+في هذه الصفحة نختم الأسئلة النظرية بسؤالين، ثم ننتقل إلى المسائل. والمسائل في هذا الفصل سهلة إذا حفظت أربعة قوانين وأتقنت تحويل الوحدات، فهي من الدرجات المضمونة في الامتحان. سنشرح القوانين هنا بعناية، ونحل الأمثلة في الصفحتين القادمتين.
+أولاً: السؤال السابع، ماذا يحصل للتيار المتناوب لو وضع في طريقه ثنائي بلوري؟.
+الثنائي يسمح بمرور التيار في اتجاه واحد فقط. والتيار المتناوب يغير اتجاهه كل نصف دورة. فخلال النصف الذي يجعل الثنائي محيزاً أمامياً يمر التيار، وخلال النصف الآخر الذي يجعله محيزاً عكسياً يتوقف التيار.
+ملاحظة للامتحان: الجواب الوزاري (ألفين وثلاثة عشر، وألفين وستة عشر، وألفين وثمانية عشر): يعدل التيار المتناوب إلى تيار معدل باتجاه واحد، أي معدل بنصف موجة، لأن أحد نصفي الموجة يجعل انحيازه أمامياً فيسمح للتيار أن ينساب، والنصف الثاني يجعل انحيازه عكسياً فلا يسمح للتيار أن ينساب.
+ولاحظ أن التيار الخارج باتجاه واحد لكنه ليس ثابت المقدار، بل نبضات متتالية تفصل بينها فترات لا يمر فيها تيار. لذلك يسمى تياراً معدلاً بنصف موجة، وليس تياراً مستمراً تماماً كتيار البطارية. وفي الأجهزة الحقيقية تضاف عناصر أخرى، مثل متسعة التنعيم، لكي يصبح التيار أقرب إلى الثابت، وهذا خارج منهجك.
+ثانياً: السؤال الثامن، نوع البلورة المطعمة بالبورون وشحنتها.
+بعد تطعيم السليكون بشوائب ثلاثية التكافؤ مثل البورون، ما نوع البلورة؟ أتكون شحنتها موجبة أم سالبة أم متعادلة؟ هذا سؤال من ثلاثة أجزاء، فاجب عن كل جزء.
+ملاحظة للامتحان: الجواب الوزاري: نحصل على بلورة شبه موصل نوع P، وتسمى البلورة الموجبة لأن الحاملات الأغلبية هي الفجوات الموجبة. لكن شحنتها ليست موجبة، بل هي متعادلة كهربائياً، لأنها تمتلك عدداً من الشحنات السالبة، أي الإلكترونات الحرة والأيونات السالبة للشوائب ثلاثية التكافؤ، مساوياً لعدد الشحنات الموجبة، أي الفجوات في حزمة التكافؤ.
+تنبيه: السؤال يقصد أن يوقعك في فخ الاسم. فكلمة موجبة في اسم البلورة تصف نوع الحاملات الأغلبية فقط. ونحن لم نضف إلى البلورة أي شحنة من الخارج، بل أضفنا ذرات بورون متعادلة إلى ذرات سليكون متعادلة، ومجموع أشياء متعادلة يبقى متعادلاً.
+ثالثاً: مسائل الفصل، المجموعة الأولى: المضخم pnp ذو القاعدة المشتركة.
+في هذا المضخم الدخول من دائرة الباعث، والخروج من دائرة الجامع. وهذه هي القوانين الأربعة مع كل الصيغ المشتقة منها:.
+القانون الأول، تيارات الترانزستور، وهو صحيح في كل أنواع المضخمات:.
+تيار الباعث يساوي تيار القاعدة زائداً تيار الجامع، ومنه تيار الجامع يساوي تيار الباعث ناقصاً تيار القاعدة، وتيار القاعدة يساوي تيار الباعث ناقصاً تيار الجامع.
+القانون الثاني، ربح التيار في القاعدة المشتركة:.
+ألفا تساوي تيار الجامع على تيار الباعث، ومنه تيار الجامع يساوي ألفا في تيار الباعث، وتيار الباعث يساوي تيار الجامع على ألفا.
+القانون الثالث، ربح الفولطية:.
+ربح الفولطية يساوي فولطية الخروج على فولطية الدخول، وفولطية الدخول تساوي تيار الباعث في مقاومة الدخول، وفولطية الخروج تساوي تيار الجامع في مقاومة الخروج.
+القانون الرابع، ربح القدرة:.
+ربح القدرة يساوي ألفا في ربح الفولطية، ويساوي القدرة الخارجة على الداخلة، ومنه ألفا تساوي ربح القدرة على ربح الفولطية، وربح الفولطية يساوي ربح القدرة على ألفا.
+ولاحظ أن ربح التيار وربح الفولطية وربح القدرة كلها بلا وحدات، لأن كلاً منها نسبة بين كميتين من النوع نفسه. أما التيارات فبالأمبير، والفولطيات بالفولط، والمقاومات بالأوم، والقدرة بالواط.
+رابعاً: ملاحظات الحل، وهي سر الدرجة الكاملة.
+ولكي تختار القانون المناسب بسرعة، اسأل نفسك: ما الكميات المعطاة؟ فإذا أعطاك تيارين فابدأ بقانون التيارات، وإذا أعطاك مقاومات فأنت تحتاج قانون الفولطية، وإذا أعطاك ربح القدرة فأنت تحتاج القانون الرابع.
+التحويلات: الملي أمبير نضربه في عشرة أس سالب ثلاثة لنحوله إلى أمبير، والمايكرو أمبير في عشرة أس سالب ستة، والكيلو أوم في عشرة أس ثلاثة لنحوله إلى أوم. مثلاً أربعمئة كيلو أوم تساوي أربعة في عشرة أس خمسة أوم.
+في القاعدة المشتركة الدخول دائرة الباعث، لذلك فولطية الدخول تساوي تيار الباعث في مقاومة الدخول، وليس تيار القاعدة.
+الخروج دائرة الجامع، لذلك فولطية الخروج تساوي تيار الجامع في مقاومة الخروج.
+في هذا المضخم ربح التيار أقل من واحد دائماً، وتيار الجامع أقل من تيار الباعث. فإذا خرج لك ربح تيار أكبر من واحد فاعلم أنك قسمت على تيار القاعدة خطأ.
+في حساب ربح التيار يمكن القسمة بالملي أمبير مباشرة دون تحويل، لأن الوحدات تختصر. أما في حساب الفولطية فيجب التحويل إلى الأمبير والأوم.
+مثال على الملاحظة الأخيرة: إذا كان تيار الجامع اثنين فاصلة أربعة وتسعين ملي أمبير وتيار الباعث ثلاثة ملي أمبير، فإن ربح التيار يساوي اثنين فاصلة أربعة وتسعين على ثلاثة، أي صفر فاصلة ثمانية وتسعين، دون حاجة إلى التحويل. وكذلك عند قسمة ربح القدرة على ربح الفولطية، سبعمئة وثمانية وستين على سبعمئة وأربعة وثمانين، تحصل على صفر فاصلة ثمانية وتسعين تقريباً.
+ألفا تساوي اثنين فاصلة أربعة وتسعين ملي أمبير على ثلاثة ملي أمبير، تساوي صفر فاصلة ثمانية وتسعين.
+وطريقة الحل المنظمة التي ينتظرها المصحح: اكتب المعطيات برموزها، ثم حولها إلى الوحدات الأساسية، ثم اكتب القانون بالرموز، ثم عوض، ثم اكتب الناتج مع الوحدة. ولو أخطأت في الحساب فستأخذ درجة القانون والتعويض.
+خلاصة الصفحة.
+الثنائي يعدل التيار المتناوب إلى تيار معدل بنصف موجة باتجاه واحد.
+التطعيم بالبورون يعطي بلورة نوع P متعادلة كهربائياً.
+قوانين القاعدة المشتركة: تيار الباعث مجموع التيارين، وألفا تيار الجامع على تيار الباعث، وربح الفولطية فولطية الخروج على الدخول، وربح القدرة ألفا في ربح الفولطية.
+فولطية الدخول تيار الباعث في مقاومة الدخول، وفولطية الخروج تيار الجامع في مقاومة الخروج.
+ألفا في القاعدة المشتركة أقل من واحد دائماً، وحوّل الوحدات قبل حساب الفولطيات.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

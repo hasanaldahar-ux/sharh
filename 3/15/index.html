@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص15 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 15</span>
+<h1>الفولطية الكلية وزاوية فرق الطور في دائرة R-L-C، والممانعة، وخواص الدائرة</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/15.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، عرفنا في الصفحة السابقة كيف نرسم فولطية كل عنصر في دائرة التوالي بالنسبة للتيار. والسؤال الآن: كيف نجمع هذه الفولطيات الثلاث لنحصل على الفولطية الكلية؟ وما الممانعة؟ ومتى تكون للدائرة خواص حثية أو سعوية أو خواص مقاومة صرف؟ هذه الصفحة هي قلب موضوع دائرة R-L-C، فاقرأها بتأنٍ.</p>
+</section>
+<section>
+<h2>أولاً: لماذا لا نجمع الفولطيات جمعاً عادياً؟</h2>
+<p>قد تظن أن الفولطية الكلية تساوي مجموع الفولطيات الثلاث، كما في دوائر التيار المستمر. لكن هذا خطأ في التيار المتناوب، لأن الفولطيات الثلاث لا تبلغ قممها في اللحظة نفسها؛ ففولطية المحث تسبق التيار بربع دورة، وفولطية المتسعة تتأخر عنه بربع دورة، وفولطية المقاومة معه. لذلك نجمعها جمعاً اتجاهياً، كما نجمع القوى في الفيزياء.</p>
+<p>وتشبيه بسيط: إذا مشيت ثلاثة أمتار شرقاً ثم أربعة أمتار شمالاً، فبعدك عن نقطة البداية ليس سبعة أمتار، بل خمسة أمتار، بحسب مبرهنة فيثاغورس. كذلك الفولطيات المتعامدة.</p>
+</section>
+<section>
+<h2>ثانياً: حساب الفولطية الكلية وزاوية فرق الطور</h2>
+<p>السؤال: كيف يحسب متجه الطور للفولطية الكلية، أي المحصلة، VT في دائرة R-L-C المتوالية؟ وكيف تحسب زاوية فرق الطور بين متجه الطور للفولطية الكلية ومتجه الطور للتيار؟</p>
+<p>نرسم التيار على محور الإسناد الأفقي. ثم نرسم VR على المحور الأفقي نفسه لأنها بطور التيار، ونرسم VL إلى الأعلى لأنها تتقدم بتسعين درجة، ونرسم VC إلى الأسفل لأنها تتأخر بتسعين درجة. لاحظ أن VL و VC على خط واحد باتجاهين متعاكسين، فنطرحهما، ونسمي الفرق VX، أي فولطية الرادة الكلية، كما في الشكل واحد وثلاثين.</p>
+<div class="f">VX = VL − VC<small>في إكس تساوي في إل ناقص في سي.</small></div>
+<p>والآن بقي متجهان متعامدان: VR أفقياً و VX شاقولياً. ومحصلتهما هي وتر المثلث القائم، فنطبق مبرهنة فيثاغورس:</p>
+<div class="f">(VT)² = (VR)² + (VL − VC)²<small>مربع الفولطية الكلية يساوي مربع فولطية المقاومة زائد مربع فرق فولطيتي المحث والمتسعة.</small></div>
+<p>وزاوية فرق الطور Φ هي الزاوية بين VT والمحور الأفقي، أي بين الفولطية الكلية والتيار، ونحسبها من ظل الزاوية: المقابل على المجاور.</p>
+<div class="f">tanΦ = (VL − VC) / VR<small>ظل فاي يساوي في إل ناقص في سي، مقسوماً على في آر.</small></div>
+<p>مثال: VR تساوي ثلاثين فولطاً، و VL تساوي ستين، و VC تساوي عشرين. إذن VX تساوي أربعين فولطاً، والفولطية الكلية تساوي الجذر التربيعي لتسعمئة زائد ألف وستمئة، أي جذر ألفين وخمسمئة، فتساوي خمسين فولطاً، لا مئة وعشرة. وظل الزاوية أربعون على ثلاثين، فتكون الزاوية نحو ثلاث وخمسين درجة.</p>
+<div class="f">VT = √(30² + 40²) = 50 V<small>الفولطية الكلية تساوي جذر ثلاثين تربيع زائد أربعين تربيع، تساوي خمسين فولطاً.</small></div>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 30, &quot;L&quot;: 191, &quot;C&quot;: 159, &quot;f&quot;: 50, &quot;Vm&quot;: 50})">🔬 شاهد جمع الفولطيات اتجاهياً في المخطط الطوري</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: نرسم التيار على محور الإسناد، وبتمثيل VR و VC و VL على وفق المتجهات الطورية نحصل على الشكل واحد وثلاثين، فمتجه الطور للفولطية الكلية يمثله VT ويحسب من (VT)² = (VR)² + (VL − VC)²، وتحسب زاوية فرق الطور من tanΦ = (VL − VC)/VR.</div>
+</section>
+<section>
+<h2>ثالثاً: الممانعة الكلية</h2>
+<p>في دائرة التيار المستمر نتحدث عن المقاومة فقط. أما في دائرة R-L-C فهناك ثلاث معاكسات: المقاومة، ورادة الحث، ورادة السعة. والمعاكسة المشتركة لها جميعاً تسمى الممانعة الكلية Z.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف الممانعة الكلية Z: المعاكسة المشتركة للمقاومة والرادة، وتعطى بالعلاقة Z = VT/I.</div>
+<p>ولأن التيار واحد في دائرة التوالي، نقسم كل فولطية على التيار فنحصل على المعاكسة المقابلة لها:</p>
+<div class="f">R = VR / I ,  XL = VL / I ,  XC = VC / I ,  Z = VT / I<small>المقاومة تساوي في آر على آي، ورادة الحث في إل على آي، ورادة السعة في سي على آي، والممانعة في تي على آي.</small></div>
+<p>وإذا قسمنا أضلاع مثلث الفولطيات كلها على التيار حصلنا على مثلث مشابه يسمى مثلث الممانعة، ومنه:</p>
+<div class="f">Z² = R² + (XL − XC)² ,  X = XL − XC<small>زد تربيع يساوي آر تربيع زائد إكس إل ناقص إكس سي الكل تربيع، و إكس هي الرادة الكلية.</small></div>
+<div class="f">tanΦ = X / R = (XL − XC) / R<small>ظل فاي يساوي الرادة الكلية على المقاومة.</small></div>
+</section>
+<section>
+<h2>رابعاً: خواص دائرة R-L-C في ثلاث حالات</h2>
+<p>السؤال: ما خواص دائرة التيار المتناوب المتوالية الربط التي تحتوي R-L-C إذا كانت VL أكبر من VC، أو أصغر منها، أو مساوية لها؟</p>
+<p>الحالة الأولى، VL أكبر من VC: للدائرة خواص حثية، وزاوية فرق الطور موجبة، ومتجه الطور للفولطية الكلية يتقدم على متجه الطور للتيار بزاوية Φ، ورادة الحث أكبر من رادة السعة. ويمثلها الشكل واحد وثلاثون.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 30, &quot;L&quot;: 300, &quot;C&quot;: 100, &quot;f&quot;: 50, &quot;Vm&quot;: 50})">🔬 الحالة الأولى: خواص حثية والفولطية تسبق التيار</button>
+<p>الحالة الثانية، VL أصغر من VC: للدائرة خواص سعوية، وزاوية فرق الطور سالبة، ومتجه الطور للفولطية الكلية يتأخر عن متجه الطور للتيار بزاوية Φ، ورادة السعة أكبر من رادة الحث. ويمثلها الشكل اثنان وثلاثون b، حيث يقع VT تحت المحور الأفقي.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 30, &quot;L&quot;: 50, &quot;C&quot;: 50, &quot;f&quot;: 50, &quot;Vm&quot;: 50})">🔬 الحالة الثانية: خواص سعوية والفولطية تتأخر عن التيار</button>
+<p>الحالة الثالثة، VL تساوي VC: للدائرة خواص مقاومة صرف، أي خواص أومية، وهذه هي حالة الرنين الكهربائي. زاوية فرق الطور صفر، ومتجه الطور للفولطية الكلية ينطبق على متجه الطور للتيار، والرادتان متساويتان، فالرادة الكلية صفر، والممانعة تساوي المقاومة. ويمثلها الشكل ثلاثة وثلاثون a، حيث VR تساوي VT.</p>
+<div class="f">XL = XC ⟹ X = 0 , Z = R<small>إذا تساوت رادة الحث ورادة السعة فإن الرادة الكلية صفر، والممانعة تساوي المقاومة.</small></div>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 30, &quot;L&quot;: 100, &quot;C&quot;: 101.3, &quot;f&quot;: 50, &quot;Vm&quot;: 50})">🔬 الحالة الثالثة: الرنين، الفولطية الكلية بطور التيار</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>احفظ الجدول بأعمدته الثلاثة: VL أكبر من VC خواص حثية و Φ موجبة، و VL أصغر من VC خواص سعوية و Φ سالبة، و VL تساوي VC خواص مقاومة صرف وهي حالة الرنين الكهربائي و Φ صفر و Z = R. وارسم مخطط الفولطيات لكل حالة.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>الفولطيات في دائرة R-L-C تجمع اتجاهياً: (VT)² = (VR)² + (VL − VC)².</li><li>tanΦ = (VL − VC)/VR = (XL − XC)/R.</li><li>الممانعة الكلية: المعاكسة المشتركة للمقاومة والرادة، Z = VT/I، و Z² = R² + (XL − XC)².</li><li>VL أكبر من VC: خواص حثية، Φ موجبة، الفولطية تسبق التيار.</li><li>VL أصغر من VC: خواص سعوية، Φ سالبة، الفولطية تتأخر عن التيار.</li><li>VL تساوي VC: رنين، خواص مقاومة صرف، Φ = 0، Z = R.</li></ul>
+</section>
+<nav><a href="../14/index.html">→ الصفحة 14</a><a href="../16/index.html">الصفحة 16 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 15. الفولطية الكلية وزاوية فرق الطور في دائرة R-L-C، والممانعة، وخواص الدائرة.
+عزيزي الطالب، عرفنا في الصفحة السابقة كيف نرسم فولطية كل عنصر في دائرة التوالي بالنسبة للتيار. والسؤال الآن: كيف نجمع هذه الفولطيات الثلاث لنحصل على الفولطية الكلية؟ وما الممانعة؟ ومتى تكون للدائرة خواص حثية أو سعوية أو خواص مقاومة صرف؟ هذه الصفحة هي قلب موضوع دائرة R-L-C، فاقرأها بتأنٍ.
+أولاً: لماذا لا نجمع الفولطيات جمعاً عادياً؟.
+قد تظن أن الفولطية الكلية تساوي مجموع الفولطيات الثلاث، كما في دوائر التيار المستمر. لكن هذا خطأ في التيار المتناوب، لأن الفولطيات الثلاث لا تبلغ قممها في اللحظة نفسها؛ ففولطية المحث تسبق التيار بربع دورة، وفولطية المتسعة تتأخر عنه بربع دورة، وفولطية المقاومة معه. لذلك نجمعها جمعاً اتجاهياً، كما نجمع القوى في الفيزياء.
+وتشبيه بسيط: إذا مشيت ثلاثة أمتار شرقاً ثم أربعة أمتار شمالاً، فبعدك عن نقطة البداية ليس سبعة أمتار، بل خمسة أمتار، بحسب مبرهنة فيثاغورس. كذلك الفولطيات المتعامدة.
+ثانياً: حساب الفولطية الكلية وزاوية فرق الطور.
+السؤال: كيف يحسب متجه الطور للفولطية الكلية، أي المحصلة، VT في دائرة R-L-C المتوالية؟ وكيف تحسب زاوية فرق الطور بين متجه الطور للفولطية الكلية ومتجه الطور للتيار؟.
+نرسم التيار على محور الإسناد الأفقي. ثم نرسم VR على المحور الأفقي نفسه لأنها بطور التيار، ونرسم VL إلى الأعلى لأنها تتقدم بتسعين درجة، ونرسم VC إلى الأسفل لأنها تتأخر بتسعين درجة. لاحظ أن VL و VC على خط واحد باتجاهين متعاكسين، فنطرحهما، ونسمي الفرق VX، أي فولطية الرادة الكلية، كما في الشكل واحد وثلاثين.
+في إكس تساوي في إل ناقص في سي.
+والآن بقي متجهان متعامدان: VR أفقياً و VX شاقولياً. ومحصلتهما هي وتر المثلث القائم، فنطبق مبرهنة فيثاغورس:.
+مربع الفولطية الكلية يساوي مربع فولطية المقاومة زائد مربع فرق فولطيتي المحث والمتسعة.
+وزاوية فرق الطور Φ هي الزاوية بين VT والمحور الأفقي، أي بين الفولطية الكلية والتيار، ونحسبها من ظل الزاوية: المقابل على المجاور.
+ظل فاي يساوي في إل ناقص في سي، مقسوماً على في آر.
+مثال: VR تساوي ثلاثين فولطاً، و VL تساوي ستين، و VC تساوي عشرين. إذن VX تساوي أربعين فولطاً، والفولطية الكلية تساوي الجذر التربيعي لتسعمئة زائد ألف وستمئة، أي جذر ألفين وخمسمئة، فتساوي خمسين فولطاً، لا مئة وعشرة. وظل الزاوية أربعون على ثلاثين، فتكون الزاوية نحو ثلاث وخمسين درجة.
+الفولطية الكلية تساوي جذر ثلاثين تربيع زائد أربعين تربيع، تساوي خمسين فولطاً.
+ملاحظة للامتحان: الجواب: نرسم التيار على محور الإسناد، وبتمثيل VR و VC و VL على وفق المتجهات الطورية نحصل على الشكل واحد وثلاثين، فمتجه الطور للفولطية الكلية يمثله VT ويحسب من (VT)² = (VR)² + (VL − VC)²، وتحسب زاوية فرق الطور من tanΦ = (VL − VC)/VR.
+ثالثاً: الممانعة الكلية.
+في دائرة التيار المستمر نتحدث عن المقاومة فقط. أما في دائرة R-L-C فهناك ثلاث معاكسات: المقاومة، ورادة الحث، ورادة السعة. والمعاكسة المشتركة لها جميعاً تسمى الممانعة الكلية Z.
+ملاحظة للامتحان: تعريف الممانعة الكلية Z: المعاكسة المشتركة للمقاومة والرادة، وتعطى بالعلاقة Z = VT/I.
+ولأن التيار واحد في دائرة التوالي، نقسم كل فولطية على التيار فنحصل على المعاكسة المقابلة لها:.
+المقاومة تساوي في آر على آي، ورادة الحث في إل على آي، ورادة السعة في سي على آي، والممانعة في تي على آي.
+وإذا قسمنا أضلاع مثلث الفولطيات كلها على التيار حصلنا على مثلث مشابه يسمى مثلث الممانعة، ومنه:.
+زد تربيع يساوي آر تربيع زائد إكس إل ناقص إكس سي الكل تربيع، و إكس هي الرادة الكلية.
+ظل فاي يساوي الرادة الكلية على المقاومة.
+رابعاً: خواص دائرة R-L-C في ثلاث حالات.
+السؤال: ما خواص دائرة التيار المتناوب المتوالية الربط التي تحتوي R-L-C إذا كانت VL أكبر من VC، أو أصغر منها، أو مساوية لها؟.
+الحالة الأولى، VL أكبر من VC: للدائرة خواص حثية، وزاوية فرق الطور موجبة، ومتجه الطور للفولطية الكلية يتقدم على متجه الطور للتيار بزاوية Φ، ورادة الحث أكبر من رادة السعة. ويمثلها الشكل واحد وثلاثون.
+الحالة الثانية، VL أصغر من VC: للدائرة خواص سعوية، وزاوية فرق الطور سالبة، ومتجه الطور للفولطية الكلية يتأخر عن متجه الطور للتيار بزاوية Φ، ورادة السعة أكبر من رادة الحث. ويمثلها الشكل اثنان وثلاثون b، حيث يقع VT تحت المحور الأفقي.
+الحالة الثالثة، VL تساوي VC: للدائرة خواص مقاومة صرف، أي خواص أومية، وهذه هي حالة الرنين الكهربائي. زاوية فرق الطور صفر، ومتجه الطور للفولطية الكلية ينطبق على متجه الطور للتيار، والرادتان متساويتان، فالرادة الكلية صفر، والممانعة تساوي المقاومة. ويمثلها الشكل ثلاثة وثلاثون a، حيث VR تساوي VT.
+إذا تساوت رادة الحث ورادة السعة فإن الرادة الكلية صفر، والممانعة تساوي المقاومة.
+ملاحظة للامتحان: احفظ الجدول بأعمدته الثلاثة: VL أكبر من VC خواص حثية و Φ موجبة، و VL أصغر من VC خواص سعوية و Φ سالبة، و VL تساوي VC خواص مقاومة صرف وهي حالة الرنين الكهربائي و Φ صفر و Z = R. وارسم مخطط الفولطيات لكل حالة.
+خلاصة الصفحة.
+الفولطيات في دائرة R-L-C تجمع اتجاهياً: (VT)² = (VR)² + (VL − VC)².
+tanΦ = (VL − VC)/VR = (XL − XC)/R.
+الممانعة الكلية: المعاكسة المشتركة للمقاومة والرادة، Z = VT/I، و Z² = R² + (XL − XC)².
+VL أكبر من VC: خواص حثية، Φ موجبة، الفولطية تسبق التيار.
+VL أصغر من VC: خواص سعوية، Φ سالبة، الفولطية تتأخر عن التيار.
+VL تساوي VC: رنين، خواص مقاومة صرف، Φ = 0، Z = R.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

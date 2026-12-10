@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص43 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 43</span>
+<h1>السؤال العاشر: مقاومة ومتسعة على التوازي، إيجاد السعة من الممانعة والقدرة</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/43.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، وصلنا إلى آخر مسألة في الفصل الثالث، وهي السؤال العاشر: مقاومة ومتسعة فقط على التوازي، من دون محث. المعطيات قليلة، والمطلوب السعة، فيجب أن نبني الحل خطوة خطوة، وكل خطوة تعطينا مفتاح الخطوة التالية. وهو وزاري في ألفين وستة عشر وألفين وسبعة عشر.</p>
+</section>
+<section>
+<h2>أولاً: النص والمعطيات والخطة</h2>
+<p>مقاومة ثلاثون أوماً ربطت على التوازي مع متسعة ذات سعة خالصة، وربطت المجموعة عبر قطبي مصدر متناوب تردده خمسون هيرتز، فأصبحت الممانعة الكلية أربعة وعشرين أوماً، والقدرة الحقيقية أربعمئة وثمانين واط. ما مقدار سعة المتسعة؟ وارسم مخطط المتجهات الطورية للتيارات.</p>
+<p>لاحظ أن فولطية المصدر غير معطاة! وهي الكمية المشتركة التي نحتاجها في كل مسألة توازي. إذن خطتنا: من القدرة والمقاومة نجد تيار المقاومة، ومنه الفولطية، ومن الفولطية والممانعة نجد التيار الكلي، ثم تيار المتسعة، ثم رادة السعة، ثم السعة. ست خطوات متسلسلة.</p>
+<p>وقبل البدء لاحظ أمراً مهماً: الممانعة الكلية، أربعة وعشرون أوماً، أصغر من المقاومة، ثلاثين أوماً. هذا منطقي، لأن إضافة فرع جديد على التوازي تفتح طريقاً إضافياً للتيار، فيزداد التيار الكلي وتقل الممانعة. وإذا وجدت يوماً ممانعة توازي أكبر من مقاومة فرعها في دائرة من مقاومة ومتسعة فقط، فاعلم أن في الحساب خطأً.</p>
+</section>
+<section>
+<h2>ثانياً: المطلوب الأول، فولطية المصدر والتيارات</h2>
+<p>الخطوة الأولى: القدرة الحقيقية تستهلك في المقاومة فقط، فنستعمل القانون الذي يربطها بتيار المقاومة والمقاومة:</p>
+<div class="f">Preal = IR² R → 480 = IR² × 30 → IR² = 16 → IR = 4 A<small>القدرة الحقيقية تساوي مربع تيار المقاومة في المقاومة، أربعمئة وثمانون تساوي مربع تيار المقاومة في ثلاثين، فمربعه ستة عشر، وتيار المقاومة أربعة أمبيرات.</small></div>
+<p>الخطوة الثانية: فولطية فرع المقاومة هي فولطية المصدر، لأن الربط على التوازي:</p>
+<div class="f">V = IR R = 4 × 30 = 120 V<small>الفولطية تساوي أربعة في ثلاثين، تساوي مئة وعشرين فولطاً.</small></div>
+<p>الخطوة الثالثة: التيار الكلي من الممانعة الكلية:</p>
+<div class="f">IT = V/Z = 120/24 = 5 A<small>التيار الكلي يساوي مئة وعشرين على أربعة وعشرين، يساوي خمسة أمبيرات.</small></div>
+<p>الخطوة الرابعة: تيار المتسعة. لا يوجد محث، فقانون التيار الكلي يصبح أبسط: مربع التيار الكلي يساوي مربع تيار المقاومة زائد مربع تيار المتسعة.</p>
+<div class="f">IT² = IR² + IC² → 25 = 16 + IC² → IC² = 9 → IC = 3 A<small>مربع التيار الكلي يساوي مربع تيار المقاومة زائد مربع تيار المتسعة، خمسة وعشرون تساوي ستة عشر زائد مربع تيار المتسعة، فمربعه تسعة، وتيار المتسعة ثلاثة أمبيرات.</small></div>
+<p>وهنا الإشارة موجبة بلا تردد، لأنه لا يوجد محث، فتيار المتسعة وحده هو المركبة العمودية، ومقداره موجب.</p>
+</section>
+<section>
+<h2>ثالثاً: المطلوب الثاني، سعة المتسعة</h2>
+<p>الخطوة الخامسة: رادة السعة من قانون أوم لفرع المتسعة:</p>
+<div class="f">XC = V/IC = 120/3 = 40 Ω<small>رادة السعة تساوي مئة وعشرين على ثلاثة، تساوي أربعين أوماً.</small></div>
+<p>الخطوة السادسة: السعة من قانون رادة السعة، والتردد خمسون هيرتز. هنا باي لا تختصر، لأنها غير موجودة في المعطيات، فتبقى في الناتج أو نعوض عنها.</p>
+<div class="f">40 = 1/(2π × 50 × C) → C = 1/(4000π) = (250/π)×10⁻⁶ F = 79.6 μF<small>أربعون تساوي واحداً على اثنين باي في خمسين في السعة، إذن السعة واحد على أربعة آلاف باي، تساوي مئتين وخمسين على باي مايكروفاراد، أي نحو تسعة وسبعين فاصلة ستة مايكروفاراد.</small></div>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;C&quot;, &quot;f&quot;: 50, &quot;Vm&quot;: 170})">🔬 فرع المتسعة في السؤال العاشر: تيار يتقدم على الفولطية بتسعين درجة</button>
+</section>
+<section>
+<h2>رابعاً: مخطط المتجهات الطورية للتيارات</h2>
+<p>نرسم الفولطية على المحور الأفقي محوراً مرجعياً، وتيار المقاومة أربعة أمبيرات على المحور نفسه، وتيار المتسعة ثلاثة أمبيرات عمودياً نحو الأعلى، ثم التيار الكلي خمسة أمبيرات وتراً في الربع الأول، يصنع مع الفولطية زاوية فاي. ولا يوجد متجه نحو الأسفل لعدم وجود محث.</p>
+<div class="f">tanΦ = IC/IR = 3/4 → Φ = 37° ,  pf = IR/IT = 0.8<small>ظل فاي يساوي تيار المتسعة على تيار المقاومة، ثلاثة على أربعة، إذن فاي سبع وثلاثون درجة، وعامل القدرة أربعة على خمسة، يساوي صفر فاصلة ثمانية.</small></div>
+<p>هذه زيادة لم يطلبها السؤال، لكنها تكمل الصورة: للدائرة خواص سعوية، والتيار الكلي يتقدم على الفولطية بسبع وثلاثين درجة، والقدرة الظاهرية خمسة في مئة وعشرين، أي ستمئة فولط أمبير، والقدرة الحقيقية على الظاهرية، أربعمئة وثمانون على ستمئة، تساوي صفر فاصلة ثمانية، وهو عامل القدرة نفسه. فالحل متسق تماماً.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;R&quot;, &quot;f&quot;: 50, &quot;Vm&quot;: 170})">🔬 فرع المقاومة: تيار بطور الفولطية</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>طريقة بديلة أسرع لحساب الفولطية: القدرة الحقيقية تساوي مربع الفولطية على المقاومة، فمربع الفولطية أربعمئة وثمانون في ثلاثين، أي أربعة عشر ألفاً وأربعمئة، وجذره مئة وعشرون فولطاً. النتيجة نفسها. والمهم في الامتحان أن تكتب القانون أولاً ثم التعويض ثم الناتج مع وحدته.</div>
+</section>
+<section>
+<h2>خامساً: كلمة أخيرة عن مسائل الفصل الثالث</h2>
+<p>عزيزي الطالب، بهذه المسألة نختم مسائل الفصل. لاحظ أن كل المسائل تدور حول فكرة واحدة: في التوالي التيار مشترك، فنجمع الفولطيات والرادات اتجاهياً، وفي التوازي الفولطية مشتركة، فنجمع التيارات اتجاهياً. وفي الحالتين المثلث القائم هو أداتك، وفيثاغورس والظل وجيب التمام هي مفاتيحك، والمثلث ثلاثة، أربعة، خمسة صديقك الدائم في الوزاري. راجع المسائل مرة أخرى من دون النظر إلى الحل، فإن استطعت حلها وحدك فأنت مستعد للامتحان.</p>
+</section>
+<section>
+<h2>سادساً: أخطاء شائعة في السؤال العاشر</h2>
+<ul><li>قسمة القدرة على الممانعة بدلاً من المقاومة لإيجاد التيار، والقدرة الحقيقية تستهلك في المقاومة فقط.</li><li>جمع تيار المقاومة وتيار المتسعة جمعاً جبرياً، أربعة زائد ثلاثة يساوي سبعة، وهذا خطأ.</li><li>حساب السعة بالتردد الزاوي بدل التردد، أو نسيان الاثنين باي في المقام.</li><li>رسم تيار المتسعة نحو الأسفل، والصحيح نحو الأعلى لأنه يتقدم على الفولطية.</li></ul>
+<p>ولاحظ عزيزي الطالب كيف عوضنا غياب الفولطية في المعطيات: استخرجناها من فرع المقاومة، لأن الفولطية واحدة على كل الفروع في التوازي. وهذه فكرة تستحق الحفظ: في التوازي إذا عرفت تيار أي فرع وإعاقته عرفت فولطية المصدر كله.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>من Preal = IR² R نجد IR = 4 A، ومنه V = 120 V.</li><li>IT = V/Z = 5 A، و IC = √(IT² − IR²) = 3 A.</li><li>XC = 40 Ω، و C = 1/(4000π) F ≈ 79.6 μF.</li><li>المخطط: IR أفقي، و IC نحو الأعلى، و IT في الربع الأول بزاوية 37°.</li><li>في التوازي من مقاومة ومتسعة تكون الممانعة أصغر من المقاومة.</li></ul>
+</section>
+<nav><a href="../42/index.html">→ الصفحة 42</a><a href="../index.html">فهرس الفصل</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 43. السؤال العاشر: مقاومة ومتسعة على التوازي، إيجاد السعة من الممانعة والقدرة.
+عزيزي الطالب، وصلنا إلى آخر مسألة في الفصل الثالث، وهي السؤال العاشر: مقاومة ومتسعة فقط على التوازي، من دون محث. المعطيات قليلة، والمطلوب السعة، فيجب أن نبني الحل خطوة خطوة، وكل خطوة تعطينا مفتاح الخطوة التالية. وهو وزاري في ألفين وستة عشر وألفين وسبعة عشر.
+أولاً: النص والمعطيات والخطة.
+مقاومة ثلاثون أوماً ربطت على التوازي مع متسعة ذات سعة خالصة، وربطت المجموعة عبر قطبي مصدر متناوب تردده خمسون هيرتز، فأصبحت الممانعة الكلية أربعة وعشرين أوماً، والقدرة الحقيقية أربعمئة وثمانين واط. ما مقدار سعة المتسعة؟ وارسم مخطط المتجهات الطورية للتيارات.
+لاحظ أن فولطية المصدر غير معطاة! وهي الكمية المشتركة التي نحتاجها في كل مسألة توازي. إذن خطتنا: من القدرة والمقاومة نجد تيار المقاومة، ومنه الفولطية، ومن الفولطية والممانعة نجد التيار الكلي، ثم تيار المتسعة، ثم رادة السعة، ثم السعة. ست خطوات متسلسلة.
+وقبل البدء لاحظ أمراً مهماً: الممانعة الكلية، أربعة وعشرون أوماً، أصغر من المقاومة، ثلاثين أوماً. هذا منطقي، لأن إضافة فرع جديد على التوازي تفتح طريقاً إضافياً للتيار، فيزداد التيار الكلي وتقل الممانعة. وإذا وجدت يوماً ممانعة توازي أكبر من مقاومة فرعها في دائرة من مقاومة ومتسعة فقط، فاعلم أن في الحساب خطأً.
+ثانياً: المطلوب الأول، فولطية المصدر والتيارات.
+الخطوة الأولى: القدرة الحقيقية تستهلك في المقاومة فقط، فنستعمل القانون الذي يربطها بتيار المقاومة والمقاومة:.
+القدرة الحقيقية تساوي مربع تيار المقاومة في المقاومة، أربعمئة وثمانون تساوي مربع تيار المقاومة في ثلاثين، فمربعه ستة عشر، وتيار المقاومة أربعة أمبيرات.
+الخطوة الثانية: فولطية فرع المقاومة هي فولطية المصدر، لأن الربط على التوازي:.
+الفولطية تساوي أربعة في ثلاثين، تساوي مئة وعشرين فولطاً.
+الخطوة الثالثة: التيار الكلي من الممانعة الكلية:.
+التيار الكلي يساوي مئة وعشرين على أربعة وعشرين، يساوي خمسة أمبيرات.
+الخطوة الرابعة: تيار المتسعة. لا يوجد محث، فقانون التيار الكلي يصبح أبسط: مربع التيار الكلي يساوي مربع تيار المقاومة زائد مربع تيار المتسعة.
+مربع التيار الكلي يساوي مربع تيار المقاومة زائد مربع تيار المتسعة، خمسة وعشرون تساوي ستة عشر زائد مربع تيار المتسعة، فمربعه تسعة، وتيار المتسعة ثلاثة أمبيرات.
+وهنا الإشارة موجبة بلا تردد، لأنه لا يوجد محث، فتيار المتسعة وحده هو المركبة العمودية، ومقداره موجب.
+ثالثاً: المطلوب الثاني، سعة المتسعة.
+الخطوة الخامسة: رادة السعة من قانون أوم لفرع المتسعة:.
+رادة السعة تساوي مئة وعشرين على ثلاثة، تساوي أربعين أوماً.
+الخطوة السادسة: السعة من قانون رادة السعة، والتردد خمسون هيرتز. هنا باي لا تختصر، لأنها غير موجودة في المعطيات، فتبقى في الناتج أو نعوض عنها.
+أربعون تساوي واحداً على اثنين باي في خمسين في السعة، إذن السعة واحد على أربعة آلاف باي، تساوي مئتين وخمسين على باي مايكروفاراد، أي نحو تسعة وسبعين فاصلة ستة مايكروفاراد.
+رابعاً: مخطط المتجهات الطورية للتيارات.
+نرسم الفولطية على المحور الأفقي محوراً مرجعياً، وتيار المقاومة أربعة أمبيرات على المحور نفسه، وتيار المتسعة ثلاثة أمبيرات عمودياً نحو الأعلى، ثم التيار الكلي خمسة أمبيرات وتراً في الربع الأول، يصنع مع الفولطية زاوية فاي. ولا يوجد متجه نحو الأسفل لعدم وجود محث.
+ظل فاي يساوي تيار المتسعة على تيار المقاومة، ثلاثة على أربعة، إذن فاي سبع وثلاثون درجة، وعامل القدرة أربعة على خمسة، يساوي صفر فاصلة ثمانية.
+هذه زيادة لم يطلبها السؤال، لكنها تكمل الصورة: للدائرة خواص سعوية، والتيار الكلي يتقدم على الفولطية بسبع وثلاثين درجة، والقدرة الظاهرية خمسة في مئة وعشرين، أي ستمئة فولط أمبير، والقدرة الحقيقية على الظاهرية، أربعمئة وثمانون على ستمئة، تساوي صفر فاصلة ثمانية، وهو عامل القدرة نفسه. فالحل متسق تماماً.
+ملاحظة للامتحان: طريقة بديلة أسرع لحساب الفولطية: القدرة الحقيقية تساوي مربع الفولطية على المقاومة، فمربع الفولطية أربعمئة وثمانون في ثلاثين، أي أربعة عشر ألفاً وأربعمئة، وجذره مئة وعشرون فولطاً. النتيجة نفسها. والمهم في الامتحان أن تكتب القانون أولاً ثم التعويض ثم الناتج مع وحدته.
+خامساً: كلمة أخيرة عن مسائل الفصل الثالث.
+عزيزي الطالب، بهذه المسألة نختم مسائل الفصل. لاحظ أن كل المسائل تدور حول فكرة واحدة: في التوالي التيار مشترك، فنجمع الفولطيات والرادات اتجاهياً، وفي التوازي الفولطية مشتركة، فنجمع التيارات اتجاهياً. وفي الحالتين المثلث القائم هو أداتك، وفيثاغورس والظل وجيب التمام هي مفاتيحك، والمثلث ثلاثة، أربعة، خمسة صديقك الدائم في الوزاري. راجع المسائل مرة أخرى من دون النظر إلى الحل، فإن استطعت حلها وحدك فأنت مستعد للامتحان.
+سادساً: أخطاء شائعة في السؤال العاشر.
+قسمة القدرة على الممانعة بدلاً من المقاومة لإيجاد التيار، والقدرة الحقيقية تستهلك في المقاومة فقط.
+جمع تيار المقاومة وتيار المتسعة جمعاً جبرياً، أربعة زائد ثلاثة يساوي سبعة، وهذا خطأ.
+حساب السعة بالتردد الزاوي بدل التردد، أو نسيان الاثنين باي في المقام.
+رسم تيار المتسعة نحو الأسفل، والصحيح نحو الأعلى لأنه يتقدم على الفولطية.
+ولاحظ عزيزي الطالب كيف عوضنا غياب الفولطية في المعطيات: استخرجناها من فرع المقاومة، لأن الفولطية واحدة على كل الفروع في التوازي. وهذه فكرة تستحق الحفظ: في التوازي إذا عرفت تيار أي فرع وإعاقته عرفت فولطية المصدر كله.
+خلاصة الصفحة.
+من Preal = IR² R نجد IR = 4 A، ومنه V = 120 V.
+IT = V/Z = 5 A، و IC = √(IT² − IR²) = 3 A.
+XC = 40 Ω، و C = 1/(4000π) F ≈ 79.6 μF.
+المخطط: IR أفقي، و IC نحو الأعلى، و IT في الربع الأول بزاوية 37°.
+في التوازي من مقاومة ومتسعة تكون الممانعة أصغر من المقاومة.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

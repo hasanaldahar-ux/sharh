@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص22 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 22</span>
+<h1>اشتقاق عامل النوعية، والعوامل التي يعتمد عليها، وتأثير المقاومة في منحني القدرة</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/22.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نشتق علاقة عامل النوعية بدلالة المقاومة ومعامل الحث الذاتي وسعة المتسعة، ثم نعرف العوامل التي يعتمد عليها، ونقارن تأثير المقاومة الصغيرة والكبيرة في منحني القدرة المتوسطة ونطاق التردد الزاوي وعامل النوعية، ونختم بتعليل وزاري.</p>
+</section>
+<section>
+<h2>أولاً: اشتقاق علاقة عامل النوعية</h2>
+<p>السؤال: اشتق علاقة عامل النوعية بدلالة المقاومة ومعامل الحث الذاتي وسعة المتسعة. الفكرة أن نجمع ثلاث علاقات عرفناها: تعريف عامل النوعية، والتردد الزاوي الرنيني، ونطاق التردد الزاوي.</p>
+<p>الخطوة الأولى: نكتب العلاقات الثلاث:</p>
+<div class="f">Qf = ωr / Δω ,  ωr = 1 / √(L C) ,  Δω = R / L<small>عامل النوعية يساوي أوميغا آر على دلتا أوميغا، وأوميغا آر تساوي واحداً على جذر إل سي، ودلتا أوميغا تساوي آر على إل.</small></div>
+<p>الخطوة الثانية: نعوض العلاقتين الأخيرتين في تعريف عامل النوعية، فيصبح لدينا كسر بسطه واحد على جذر L C، ومقامه R على L:</p>
+<div class="f">Qf = [1 / √(L C)] / [R / L]<small>عامل النوعية يساوي واحداً على جذر إل سي، مقسوماً على آر على إل.</small></div>
+<p>الخطوة الثالثة: القسمة على كسر تساوي الضرب في مقلوبه، فنضرب في L على R:</p>
+<div class="f">Qf = L / (R √(L C))<small>عامل النوعية يساوي إل على آر جذر إل سي.</small></div>
+<p>الخطوة الرابعة: نبسط L على جذر L C. نكتب L في البسط على أنها جذر L في جذر L، فيختصر جذر L مع جذر L في المقام، فيبقى جذر L على جذر C، أي جذر L على C:</p>
+<div class="f">Qf = (1 / R) × √(L / C)<small>عامل النوعية يساوي واحداً على آر، في جذر إل على سي.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>اكتب الاشتقاق كما في الملزمة: Qf = ωr/Δω، و ωr = 1/√LC، و Δω = R/L، ثم التعويض Qf = (1/√LC)/(R/L)، ومنه Qf = L/(R√LC)، وأخيراً Qf = (1/R) × √(L/C). وقد جاء سؤال اختيار في ألفين وخمسة عشر: عامل النوعية يعطى بالعلاقة، والجواب Qf = (1/R) × √(L/C).</div>
+</section>
+<section>
+<h2>ثانياً: مثال محلول</h2>
+<p>دائرة رنين توالي فيها مقاومة مئة أوم، ومحث معامل حثه نصف هنري، ومتسعة سعتها اثنان مايكروفاراد. المطلوب عامل النوعية بطريقتين.</p>
+<p>الطريقة الأولى من العلاقة المشتقة: L على C يساوي نصفاً مقسوماً على اثنين في عشرة أس سالب ستة، أي مئتين وخمسين ألفاً، وجذره خمسمئة. ثم نضرب في واحد على مئة، فنحصل على خمسة.</p>
+<div class="f">Qf = (1/100) × √(0.5 / 2×10⁻⁶) = (1/100) × 500 = 5<small>عامل النوعية يساوي واحداً على مئة في جذر صفر فاصلة خمسة على اثنين في عشرة أس سالب ستة، يساوي واحداً على مئة في خمسمئة، يساوي خمسة.</small></div>
+<p>الطريقة الثانية من التعريف: التردد الزاوي الرنيني ألف راديان في الثانية، ونطاق التردد الزاوي R على L يساوي مئتين، فعامل النوعية ألف على مئتين، أي خمسة. النتيجة نفسها، وهذا يؤكد صحة الاشتقاق.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;reson&quot;, &quot;R&quot;: 100, &quot;L&quot;: 500, &quot;C&quot;: 2, &quot;f&quot;: 159})">🔬 تحقق من المثال: عامل النوعية خمسة ونطاق التردد الزاوي مئتان</button>
+</section>
+<section>
+<h2>صيغة مفيدة أخرى لعامل النوعية</h2>
+<p>إذا ضربنا البسط والمقام في التعريف نفسه بطريقة أخرى نحصل على صيغة جميلة: عامل النوعية يساوي ωr على R على L، أي ωr في L على R. و ωr في L هي رادة الحث عند الرنين. إذن عامل النوعية يساوي رادة الحث عند الرنين مقسومة على المقاومة، ويساوي أيضاً رادة السعة عند الرنين مقسومة على المقاومة، لأن الرادتين متساويتان عند الرنين.</p>
+<div class="f">Qf = ωr L / R = XL(r) / R<small>عامل النوعية يساوي أوميغا آر في إل على آر، أي رادة الحث عند الرنين على المقاومة.</small></div>
+<p>وفي مثالنا: ألف في نصف يساوي خمسمئة أوم، وهي رادة الحث عند الرنين، ونقسمها على مئة فنحصل على خمسة مرة ثالثة. ومعنى ذلك أن فولطية المحث عند الرنين تساوي خمسة أضعاف فولطية المصدر، وهذا من عجائب دائرة الرنين، لكن فولطيتي المحث والمتسعة تلغي إحداهما الأخرى لأنهما متعاكستان.</p>
+</section>
+<section>
+<h2>ثالثاً: علامَ يعتمد عامل النوعية؟</h2>
+<p>السؤال الوزاري، جاء في سبع دورات آخرها ألفان وستة وعشرون: علامَ يعتمد مقدار عامل النوعية في دائرة R-L-C المتوالية؟</p>
+<p>يعتمد على النسبة بين التردد الزاوي الرنيني ونطاق التردد الزاوي، أي يعتمد على ثلاثة عوامل من العلاقة المشتقة: المقاومة R ويتناسب معها عكسياً، ومعامل الحث الذاتي L، وسعة المتسعة C.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: يعتمد على النسبة بين التردد الزاوي الرنيني ωr ونطاق التردد الزاوي Δω، Qf = ωr/Δω، أي يعتمد على: أولاً المقاومة R، ثانياً معامل الحث الذاتي L، ثالثاً سعة المتسعة C، على وفق العلاقة Qf = (1/R) × √(L/C).</div>
+</section>
+<section>
+<h2>رابعاً: تأثير مقدار المقاومة في منحني القدرة ونطاق التردد وعامل النوعية</h2>
+<p>سؤال المقارنة، وزاري ألفين وثمانية عشر: وضح تأثير مقدار مقاومة الدائرة المتوالية R-L-C في منحني القدرة المتوسطة ونطاق التردد الزاوي وعامل النوعية.</p>
+<ul><li>المقاومة صغيرة المقدار: تجعل منحني القدرة المتوسطة حاداً، ونطاق التردد الزاوي صغيراً، وعامل النوعية عالياً.</li><li>المقاومة كبيرة المقدار: تجعل منحني القدرة المتوسطة واسعاً عريضاً، ونطاق التردد الزاوي كبيراً، وعامل النوعية واطئاً.</li></ul>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;reson&quot;, &quot;R&quot;: 50, &quot;L&quot;: 500, &quot;C&quot;: 2, &quot;f&quot;: 159})">🔬 مقاومة صغيرة: منحنٍ حاد ونطاق ضيق وعامل نوعية عالٍ</button>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;reson&quot;, &quot;R&quot;: 500, &quot;L&quot;: 500, &quot;C&quot;: 2, &quot;f&quot;: 159})">🔬 مقاومة كبيرة: منحنٍ عريض ونطاق واسع وعامل نوعية واطئ</button>
+<p>وقد جاء أيضاً: وضح ما تأثير زيادة المقاومة الكهربائية على عامل النوعية في دائرة تيار متناوب رنينية متوالية الربط. والجواب: يقل عامل النوعية لأنه يتناسب عكسياً مع المقاومة.</p>
+<p>ولماذا نهتم بعامل النوعية العالي؟ لأن جهاز الراديو الجيد يجب أن يستقبل محطة واحدة بوضوح دون أن تتداخل معها المحطات المجاورة في التردد. والدائرة ذات عامل النوعية العالي يكون منحنيها حاداً، فتستجيب بقوة لتردد المحطة المطلوبة وتهمل الترددات القريبة منه.</p>
+</section>
+<section>
+<h2>خامساً: تعليل ازدياد عامل النوعية عند صغر المقاومة</h2>
+<p>التعليل الوزاري، ألفين وأربعة عشر: يزداد عامل النوعية في الدائرة الرنينية المتوالية الربط كلما كانت مقاومة هذه الدائرة صغيرة. ونربط فيه ثلاث علاقات بسلسلة واحدة: المقاومة الصغيرة، ثم نطاق صغير، ثم عامل نوعية كبير.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: لأن عامل النوعية يتناسب عكسياً مع المقاومة على وفق العلاقة Qf = (1/R) × √(L/C)، فالمقاومة الصغيرة تجعل نطاق التردد الزاوي Δω = R/L صغيراً ومنحني القدرة المتوسطة حاداً، فيزداد عامل النوعية Qf = ωr/Δω، وكلما كبرت المقاومة قل عامل النوعية. وقد جاء بالصيغة المعاكسة: علل يقل عامل النوعية كلما كانت المقاومة كبيرة، والجواب نفسه بعكس الاتجاه.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>Qf = ωr/Δω = (1/R) × √(L/C).</li><li>عامل النوعية يعتمد على R و L و C، ويتناسب عكسياً مع R.</li><li>المقاومة الصغيرة: منحنٍ حاد، و Δω صغير، و Qf عالٍ.</li><li>المقاومة الكبيرة: منحنٍ عريض، و Δω كبير، و Qf واطئ.</li><li>عامل النوعية العالي يعني انتقائية أفضل، كما في دوائر التنغيم في الراديو.</li></ul>
+</section>
+<nav><a href="../21/index.html">→ الصفحة 21</a><a href="../23/index.html">الصفحة 23 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 22. اشتقاق عامل النوعية، والعوامل التي يعتمد عليها، وتأثير المقاومة في منحني القدرة.
+عزيزي الطالب، في هذه الصفحة نشتق علاقة عامل النوعية بدلالة المقاومة ومعامل الحث الذاتي وسعة المتسعة، ثم نعرف العوامل التي يعتمد عليها، ونقارن تأثير المقاومة الصغيرة والكبيرة في منحني القدرة المتوسطة ونطاق التردد الزاوي وعامل النوعية، ونختم بتعليل وزاري.
+أولاً: اشتقاق علاقة عامل النوعية.
+السؤال: اشتق علاقة عامل النوعية بدلالة المقاومة ومعامل الحث الذاتي وسعة المتسعة. الفكرة أن نجمع ثلاث علاقات عرفناها: تعريف عامل النوعية، والتردد الزاوي الرنيني، ونطاق التردد الزاوي.
+الخطوة الأولى: نكتب العلاقات الثلاث:.
+عامل النوعية يساوي أوميغا آر على دلتا أوميغا، وأوميغا آر تساوي واحداً على جذر إل سي، ودلتا أوميغا تساوي آر على إل.
+الخطوة الثانية: نعوض العلاقتين الأخيرتين في تعريف عامل النوعية، فيصبح لدينا كسر بسطه واحد على جذر L C، ومقامه R على L:.
+عامل النوعية يساوي واحداً على جذر إل سي، مقسوماً على آر على إل.
+الخطوة الثالثة: القسمة على كسر تساوي الضرب في مقلوبه، فنضرب في L على R:.
+عامل النوعية يساوي إل على آر جذر إل سي.
+الخطوة الرابعة: نبسط L على جذر L C. نكتب L في البسط على أنها جذر L في جذر L، فيختصر جذر L مع جذر L في المقام، فيبقى جذر L على جذر C، أي جذر L على C:.
+عامل النوعية يساوي واحداً على آر، في جذر إل على سي.
+ملاحظة للامتحان: اكتب الاشتقاق كما في الملزمة: Qf = ωr/Δω، و ωr = 1/√LC، و Δω = R/L، ثم التعويض Qf = (1/√LC)/(R/L)، ومنه Qf = L/(R√LC)، وأخيراً Qf = (1/R) × √(L/C). وقد جاء سؤال اختيار في ألفين وخمسة عشر: عامل النوعية يعطى بالعلاقة، والجواب Qf = (1/R) × √(L/C).
+ثانياً: مثال محلول.
+دائرة رنين توالي فيها مقاومة مئة أوم، ومحث معامل حثه نصف هنري، ومتسعة سعتها اثنان مايكروفاراد. المطلوب عامل النوعية بطريقتين.
+الطريقة الأولى من العلاقة المشتقة: L على C يساوي نصفاً مقسوماً على اثنين في عشرة أس سالب ستة، أي مئتين وخمسين ألفاً، وجذره خمسمئة. ثم نضرب في واحد على مئة، فنحصل على خمسة.
+عامل النوعية يساوي واحداً على مئة في جذر صفر فاصلة خمسة على اثنين في عشرة أس سالب ستة، يساوي واحداً على مئة في خمسمئة، يساوي خمسة.
+الطريقة الثانية من التعريف: التردد الزاوي الرنيني ألف راديان في الثانية، ونطاق التردد الزاوي R على L يساوي مئتين، فعامل النوعية ألف على مئتين، أي خمسة. النتيجة نفسها، وهذا يؤكد صحة الاشتقاق.
+صيغة مفيدة أخرى لعامل النوعية.
+إذا ضربنا البسط والمقام في التعريف نفسه بطريقة أخرى نحصل على صيغة جميلة: عامل النوعية يساوي ωr على R على L، أي ωr في L على R. و ωr في L هي رادة الحث عند الرنين. إذن عامل النوعية يساوي رادة الحث عند الرنين مقسومة على المقاومة، ويساوي أيضاً رادة السعة عند الرنين مقسومة على المقاومة، لأن الرادتين متساويتان عند الرنين.
+عامل النوعية يساوي أوميغا آر في إل على آر، أي رادة الحث عند الرنين على المقاومة.
+وفي مثالنا: ألف في نصف يساوي خمسمئة أوم، وهي رادة الحث عند الرنين، ونقسمها على مئة فنحصل على خمسة مرة ثالثة. ومعنى ذلك أن فولطية المحث عند الرنين تساوي خمسة أضعاف فولطية المصدر، وهذا من عجائب دائرة الرنين، لكن فولطيتي المحث والمتسعة تلغي إحداهما الأخرى لأنهما متعاكستان.
+ثالثاً: علامَ يعتمد عامل النوعية؟.
+السؤال الوزاري، جاء في سبع دورات آخرها ألفان وستة وعشرون: علامَ يعتمد مقدار عامل النوعية في دائرة R-L-C المتوالية؟.
+يعتمد على النسبة بين التردد الزاوي الرنيني ونطاق التردد الزاوي، أي يعتمد على ثلاثة عوامل من العلاقة المشتقة: المقاومة R ويتناسب معها عكسياً، ومعامل الحث الذاتي L، وسعة المتسعة C.
+ملاحظة للامتحان: الجواب الوزاري: يعتمد على النسبة بين التردد الزاوي الرنيني ωr ونطاق التردد الزاوي Δω، Qf = ωr/Δω، أي يعتمد على: أولاً المقاومة R، ثانياً معامل الحث الذاتي L، ثالثاً سعة المتسعة C، على وفق العلاقة Qf = (1/R) × √(L/C).
+رابعاً: تأثير مقدار المقاومة في منحني القدرة ونطاق التردد وعامل النوعية.
+سؤال المقارنة، وزاري ألفين وثمانية عشر: وضح تأثير مقدار مقاومة الدائرة المتوالية R-L-C في منحني القدرة المتوسطة ونطاق التردد الزاوي وعامل النوعية.
+المقاومة صغيرة المقدار: تجعل منحني القدرة المتوسطة حاداً، ونطاق التردد الزاوي صغيراً، وعامل النوعية عالياً.
+المقاومة كبيرة المقدار: تجعل منحني القدرة المتوسطة واسعاً عريضاً، ونطاق التردد الزاوي كبيراً، وعامل النوعية واطئاً.
+وقد جاء أيضاً: وضح ما تأثير زيادة المقاومة الكهربائية على عامل النوعية في دائرة تيار متناوب رنينية متوالية الربط. والجواب: يقل عامل النوعية لأنه يتناسب عكسياً مع المقاومة.
+ولماذا نهتم بعامل النوعية العالي؟ لأن جهاز الراديو الجيد يجب أن يستقبل محطة واحدة بوضوح دون أن تتداخل معها المحطات المجاورة في التردد. والدائرة ذات عامل النوعية العالي يكون منحنيها حاداً، فتستجيب بقوة لتردد المحطة المطلوبة وتهمل الترددات القريبة منه.
+خامساً: تعليل ازدياد عامل النوعية عند صغر المقاومة.
+التعليل الوزاري، ألفين وأربعة عشر: يزداد عامل النوعية في الدائرة الرنينية المتوالية الربط كلما كانت مقاومة هذه الدائرة صغيرة. ونربط فيه ثلاث علاقات بسلسلة واحدة: المقاومة الصغيرة، ثم نطاق صغير، ثم عامل نوعية كبير.
+ملاحظة للامتحان: الجواب الوزاري: لأن عامل النوعية يتناسب عكسياً مع المقاومة على وفق العلاقة Qf = (1/R) × √(L/C)، فالمقاومة الصغيرة تجعل نطاق التردد الزاوي Δω = R/L صغيراً ومنحني القدرة المتوسطة حاداً، فيزداد عامل النوعية Qf = ωr/Δω، وكلما كبرت المقاومة قل عامل النوعية. وقد جاء بالصيغة المعاكسة: علل يقل عامل النوعية كلما كانت المقاومة كبيرة، والجواب نفسه بعكس الاتجاه.
+خلاصة الصفحة.
+Qf = ωr/Δω = (1/R) × √(L/C).
+عامل النوعية يعتمد على R و L و C، ويتناسب عكسياً مع R.
+المقاومة الصغيرة: منحنٍ حاد، و Δω صغير، و Qf عالٍ.
+المقاومة الكبيرة: منحنٍ عريض، و Δω كبير، و Qf واطئ.
+عامل النوعية العالي يعني انتقائية أفضل، كما في دوائر التنغيم في الراديو.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

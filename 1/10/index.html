@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص10 · المتسعات</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الأول المتسعات. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الأول · المتسعات · صفحة 10</span>
+<h1>اشتقاق السعة المكافئة، والمقارنة بين التوازي والتوالي، وإضافة متسعة ثانية</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/10.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في الصفحة السابقة فهمنا فكرة الربط ولماذا تزداد السعة في التوازي وتقل في التوالي. في هذه الصفحة نحول الفكرة إلى قوانين: نشتق قانون السعة المكافئة للتوازي وللتوالي، ثم نرتب المقارنة بينهما في جدول، ونحل سؤالاً وزارياً عن إضافة متسعة ثانية إلى دائرة فيها متسعة وبطارية، وننهي بسؤال تفكير عن اختيار طريقة الربط.</p>
+</section>
+<section>
+<h2>أولاً: اشتقاق السعة المكافئة في ربط التوازي</h2>
+<p>نبدأ من حقيقتين في التوازي: الأولى أن كل متسعة متصلة مباشرة بقطبي البطارية، فيكون فرق الجهد على كل متسعة مساوياً لفرق جهد البطارية. والثانية أن الشحنة التي تجهزها البطارية تتوزع على المتسعات، فالشحنة الكلية تساوي مجموع الشحنات، كما يتوزع الماء الخارج من خزان على عدة أوعية متصلة به.</p>
+<div class="f">Qtotal = Q₁ + Q₂<small>الشحنة الكلية تساوي شحنة الأولى زائد شحنة الثانية.</small></div>
+<p>نعوض عن كل شحنة بالسعة في فرق الجهد، وفرق الجهد واحد للجميع:</p>
+<div class="f">Ceq ΔV = C₁ ΔV + C₂ ΔV = (C₁ + C₂) ΔV<small>سي المكافئة في دلتا في تساوي سي واحد في دلتا في زائد سي اثنين في دلتا في، أي مجموع السعتين في دلتا في.</small></div>
+<p>نقسم الطرفين على فرق الجهد فنحصل على:</p>
+<div class="f">Ceq = C₁ + C₂<small>السعة المكافئة في التوازي تساوي مجموع السعات.</small></div>
+<p>وهذا يتفق مع ما قلناه سابقاً: التوازي يجمع المساحات، فتجمع السعات.</p>
+</section>
+<section>
+<h2>ثانياً: اشتقاق السعة المكافئة في ربط التوالي</h2>
+<p>في التوالي الحقيقتان معكوستان: الشحنة متساوية على جميع المتسعات وتساوي الشحنة الكلية، كما أثبتنا بالحث، وفرق جهد البطارية يتوزع على المتسعات، فيكون مجموع فروق الجهد مساوياً لفرق الجهد الكلي، كما يتوزع ارتفاع سلم على درجاته.</p>
+<div class="f">ΔVtotal = ΔV₁ + ΔV₂<small>فرق الجهد الكلي يساوي فرق جهد الأولى زائد فرق جهد الثانية.</small></div>
+<p>نعوض عن كل فرق جهد بالشحنة على السعة، والشحنة واحدة:</p>
+<div class="f">Q / Ceq = Q / C₁ + Q / C₂ = Q (1/C₁ + 1/C₂)<small>كيو على السعة المكافئة يساوي كيو على سي واحد زائد كيو على سي اثنين، أي كيو في مجموع مقلوبي السعتين.</small></div>
+<p>نقسم الطرفين على الشحنة فنحصل على:</p>
+<div class="f">1 / Ceq = 1 / C₁ + 1 / C₂<small>مقلوب السعة المكافئة في التوالي يساوي مجموع مقلوبات السعات.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في الامتحان اكتب الاشتقاق بالرموز ∵ (بما أن) و ∴ (إذن) كما في الملزمة، وابدأ دائماً بالحقيقة الأساسية: في التوازي Qtotal = Q₁ + Q₂، وفي التوالي ΔVtotal = ΔV₁ + ΔV₂. وتذكر أن خطأ الطالب الشائع هو أن يبدأ التوالي بجمع الشحنات.</div>
+</section>
+<section>
+<h2>ثالثاً: المقارنة بين التوازي والتوالي</h2>
+<ul><li>فرق الجهد: في التوازي متساوٍ على جميع المتسعات ويساوي فرق الجهد الكلي، ΔVtotal = ΔV₁ = ΔV₂. وفي التوالي يتوزع، ΔVtotal = ΔV₁ + ΔV₂.</li><li>الشحنة: في التوازي تتوزع، Qtotal = Q₁ + Q₂. وفي التوالي متساوية، Qtotal = Q₁ = Q₂.</li><li>السعة المكافئة: في التوازي Ceq = C₁ + C₂ + … + Cn. وفي التوالي 1/Ceq = 1/C₁ + 1/C₂ + … + 1/Cn.</li><li>لمتسعتين فقط: في التوازي Ceq = C₁ + C₂. وفي التوالي Ceq = (C₁ × C₂) / (C₁ + C₂)، أي حاصل الضرب على المجموع.</li><li>لعدد n من المتسعات المتماثلة: في التوازي Ceq = nC. وفي التوالي Ceq = C/n.</li><li>مقارنتها بالسعات: في التوازي أكبر من أكبر سعة في المجموعة، وفي التوالي أصغر من أصغر سعة في المجموعة.</li></ul>
+<p>مثال على المتماثلة: ثلاث متسعات سعة كل منها ستة مايكروفاراد. على التوازي: ثلاثة في ستة، أي ثمانية عشر مايكروفاراد. وعلى التوالي: ستة على ثلاثة، أي اثنان مايكروفاراد.</p>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;combo&quot;, &quot;type&quot;: &quot;parallel&quot;, &quot;V&quot;: 12, &quot;n&quot;: 3, &quot;c1&quot;: 6, &quot;c2&quot;: 6, &quot;c3&quot;: 6})">🔬 ثلاث متسعات متماثلة على التوازي: Ceq = nC = 18 µF</button>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;combo&quot;, &quot;type&quot;: &quot;series&quot;, &quot;V&quot;: 12, &quot;n&quot;: 3, &quot;c1&quot;: 6, &quot;c2&quot;: 6, &quot;c3&quot;: 6})">🔬 ثلاث متسعات متماثلة على التوالي: Ceq = C/n = 2 µF</button>
+</section>
+<section>
+<h2>رابعاً: ماذا يحصل عند إضافة متسعة ثانية؟</h2>
+<p>السؤال الوزاري: ربطت المتسعة C₁ بين قطبي بطارية، وضح ماذا يحصل لمقدار كل من فرق الجهد بين صفيحتي C₁ والشحنة المختزنة فيها لو ربطت متسعة أخرى C₂ غير مشحونة مع C₁، مع بقاء البطارية في الدائرة، وكانت طريقة الربط أولاً على التوازي، وثانياً على التوالي.</p>
+<p>الحالة الأولى، التوازي: المتسعة الجديدة تتصل بقطبي البطارية مباشرة كالأولى، فلا تؤثر في الأولى إطلاقاً. فرق جهد الأولى يبقى مساوياً لفرق جهد البطارية، وسعتها لم تتغير، فشحنتها لم تتغير. والبطارية تجهز شحنة إضافية للمتسعة الجديدة فقط. وتشبيه ذلك: إذا أشعلت مصباحاً ثانياً في بيتك على التوازي لا يخفت المصباح الأول.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب أولاً (التوازي): يبقى فرق الجهد ΔV₁ ثابتاً لأن ΔV₁ = ΔV₂ = ΔVbattery، وتبقى الشحنة Q₁ ثابتة لثبوت ΔV₁ و C₁ (Q₁ = C₁ΔV₁).</div>
+<p>الحالة الثانية، التوالي: الآن فرق جهد البطارية يتوزع على المتسعتين، فما يصل إلى الأولى أقل من فرق جهد البطارية، أي يقل فرق جهدها. وبما أن سعتها ثابتة، والشحنة تتناسب طردياً مع فرق الجهد، تقل شحنتها أيضاً.</p>
+<div class="f">ΔV₁ = ΔVbattery − ΔV₂ &lt; ΔVbattery<small>فرق جهد الأولى يساوي فرق جهد البطارية ناقص فرق جهد الثانية، فهو أصغر من فرق جهد البطارية.</small></div>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;combo&quot;, &quot;type&quot;: &quot;series&quot;, &quot;V&quot;: 12, &quot;n&quot;: 2, &quot;c1&quot;: 6, &quot;c2&quot;: 6})">🔬 متسعتان متماثلتان على التوالي: لاحظ أن فرق جهد كل منهما نصف فرق جهد البطارية</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب ثانياً (التوالي): يقل فرق الجهد ΔV₁ لأن جهد البطارية يتوزع على المتسعتين: ΔVbattery = ΔV₁ + ΔV₂، وتقل الشحنة Q₁ بسبب نقصان فرق جهدها (Q₁ = C₁ΔV₁، و Q ∝ ΔV بثبوت السعة).</div>
+</section>
+<section>
+<h2>خامساً: فكّر، أي ربط نختار؟</h2>
+<p>السؤال: ما طريقة ربط مجموعة من المتسعات لكي نحصل على سعة مكافئة كبيرة يمكن بوساطتها تخزين شحنة كبيرة بفرق جهد واطئ؟ والجواب: على التوازي، لأن السعة المكافئة تزداد لزيادة المساحة المتقابلة. ولكي يكون بالإمكان وضع فرق جهد كبير على طرفي المجموعة قد لا تتحمله المتسعة المنفردة؟ والجواب: على التوالي، لأن فرق الجهد الكلي يتوزع على المتسعات، فيكون فرق جهد كل منها أصغر من فرق جهد المجموعة. فمثلاً أربع متسعات متماثلة، تتحمل كل منها مئة فولط، إذا ربطت على التوالي تتحمل المجموعة أربعمئة فولط.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: (a) تربط المتسعات على التوازي (تزداد السعة المكافئة لزيادة المساحة المتقابلة). (b) تربط المتسعات على التوالي (يتوزع فرق الجهد الكلي على المتسعات فيكون فرق جهد كل منها أصغر من فرق جهد المجموعة).</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>التوازي: ΔV متساوٍ و Q تتوزع، Ceq = C₁ + C₂ + …، وللمتماثلة Ceq = nC.</li><li>التوالي: Q متساوية و ΔV يتوزع، 1/Ceq = 1/C₁ + 1/C₂ + …، ولمتسعتين Ceq = C₁C₂/(C₁ + C₂)، وللمتماثلة Ceq = C/n.</li><li>إضافة متسعة على التوازي والبطارية متصلة: لا يتغير ΔV₁ ولا Q₁.</li><li>إضافة متسعة على التوالي: يقل ΔV₁ وتقل Q₁.</li><li>للسعة الكبيرة بفرق جهد واطئ نربط توازياً، ولتحمل فرق جهد كبير نربط توالياً.</li></ul>
+</section>
+<nav><a href="../9/index.html">→ الصفحة 9</a><a href="../11/index.html">الصفحة 11 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 10. اشتقاق السعة المكافئة، والمقارنة بين التوازي والتوالي، وإضافة متسعة ثانية.
+عزيزي الطالب، في الصفحة السابقة فهمنا فكرة الربط ولماذا تزداد السعة في التوازي وتقل في التوالي. في هذه الصفحة نحول الفكرة إلى قوانين: نشتق قانون السعة المكافئة للتوازي وللتوالي، ثم نرتب المقارنة بينهما في جدول، ونحل سؤالاً وزارياً عن إضافة متسعة ثانية إلى دائرة فيها متسعة وبطارية، وننهي بسؤال تفكير عن اختيار طريقة الربط.
+أولاً: اشتقاق السعة المكافئة في ربط التوازي.
+نبدأ من حقيقتين في التوازي: الأولى أن كل متسعة متصلة مباشرة بقطبي البطارية، فيكون فرق الجهد على كل متسعة مساوياً لفرق جهد البطارية. والثانية أن الشحنة التي تجهزها البطارية تتوزع على المتسعات، فالشحنة الكلية تساوي مجموع الشحنات، كما يتوزع الماء الخارج من خزان على عدة أوعية متصلة به.
+الشحنة الكلية تساوي شحنة الأولى زائد شحنة الثانية.
+نعوض عن كل شحنة بالسعة في فرق الجهد، وفرق الجهد واحد للجميع:.
+سي المكافئة في دلتا في تساوي سي واحد في دلتا في زائد سي اثنين في دلتا في، أي مجموع السعتين في دلتا في.
+نقسم الطرفين على فرق الجهد فنحصل على:.
+السعة المكافئة في التوازي تساوي مجموع السعات.
+وهذا يتفق مع ما قلناه سابقاً: التوازي يجمع المساحات، فتجمع السعات.
+ثانياً: اشتقاق السعة المكافئة في ربط التوالي.
+في التوالي الحقيقتان معكوستان: الشحنة متساوية على جميع المتسعات وتساوي الشحنة الكلية، كما أثبتنا بالحث، وفرق جهد البطارية يتوزع على المتسعات، فيكون مجموع فروق الجهد مساوياً لفرق الجهد الكلي، كما يتوزع ارتفاع سلم على درجاته.
+فرق الجهد الكلي يساوي فرق جهد الأولى زائد فرق جهد الثانية.
+نعوض عن كل فرق جهد بالشحنة على السعة، والشحنة واحدة:.
+كيو على السعة المكافئة يساوي كيو على سي واحد زائد كيو على سي اثنين، أي كيو في مجموع مقلوبي السعتين.
+نقسم الطرفين على الشحنة فنحصل على:.
+مقلوب السعة المكافئة في التوالي يساوي مجموع مقلوبات السعات.
+ملاحظة للامتحان: في الامتحان اكتب الاشتقاق بالرموز ∵ (بما أن) و ∴ (إذن) كما في الملزمة، وابدأ دائماً بالحقيقة الأساسية: في التوازي Qtotal = Q₁ + Q₂، وفي التوالي ΔVtotal = ΔV₁ + ΔV₂. وتذكر أن خطأ الطالب الشائع هو أن يبدأ التوالي بجمع الشحنات.
+ثالثاً: المقارنة بين التوازي والتوالي.
+فرق الجهد: في التوازي متساوٍ على جميع المتسعات ويساوي فرق الجهد الكلي، ΔVtotal = ΔV₁ = ΔV₂. وفي التوالي يتوزع، ΔVtotal = ΔV₁ + ΔV₂.
+الشحنة: في التوازي تتوزع، Qtotal = Q₁ + Q₂. وفي التوالي متساوية، Qtotal = Q₁ = Q₂.
+السعة المكافئة: في التوازي Ceq = C₁ + C₂ + … + Cn. وفي التوالي 1/Ceq = 1/C₁ + 1/C₂ + … + 1/Cn.
+لمتسعتين فقط: في التوازي Ceq = C₁ + C₂. وفي التوالي Ceq = (C₁ × C₂) / (C₁ + C₂)، أي حاصل الضرب على المجموع.
+لعدد n من المتسعات المتماثلة: في التوازي Ceq = nC. وفي التوالي Ceq = C/n.
+مقارنتها بالسعات: في التوازي أكبر من أكبر سعة في المجموعة، وفي التوالي أصغر من أصغر سعة في المجموعة.
+مثال على المتماثلة: ثلاث متسعات سعة كل منها ستة مايكروفاراد. على التوازي: ثلاثة في ستة، أي ثمانية عشر مايكروفاراد. وعلى التوالي: ستة على ثلاثة، أي اثنان مايكروفاراد.
+رابعاً: ماذا يحصل عند إضافة متسعة ثانية؟.
+السؤال الوزاري: ربطت المتسعة C₁ بين قطبي بطارية، وضح ماذا يحصل لمقدار كل من فرق الجهد بين صفيحتي C₁ والشحنة المختزنة فيها لو ربطت متسعة أخرى C₂ غير مشحونة مع C₁، مع بقاء البطارية في الدائرة، وكانت طريقة الربط أولاً على التوازي، وثانياً على التوالي.
+الحالة الأولى، التوازي: المتسعة الجديدة تتصل بقطبي البطارية مباشرة كالأولى، فلا تؤثر في الأولى إطلاقاً. فرق جهد الأولى يبقى مساوياً لفرق جهد البطارية، وسعتها لم تتغير، فشحنتها لم تتغير. والبطارية تجهز شحنة إضافية للمتسعة الجديدة فقط. وتشبيه ذلك: إذا أشعلت مصباحاً ثانياً في بيتك على التوازي لا يخفت المصباح الأول.
+ملاحظة للامتحان: الجواب أولاً (التوازي): يبقى فرق الجهد ΔV₁ ثابتاً لأن ΔV₁ = ΔV₂ = ΔVbattery، وتبقى الشحنة Q₁ ثابتة لثبوت ΔV₁ و C₁ (Q₁ = C₁ΔV₁).
+الحالة الثانية، التوالي: الآن فرق جهد البطارية يتوزع على المتسعتين، فما يصل إلى الأولى أقل من فرق جهد البطارية، أي يقل فرق جهدها. وبما أن سعتها ثابتة، والشحنة تتناسب طردياً مع فرق الجهد، تقل شحنتها أيضاً.
+فرق جهد الأولى يساوي فرق جهد البطارية ناقص فرق جهد الثانية، فهو أصغر من فرق جهد البطارية.
+ملاحظة للامتحان: الجواب ثانياً (التوالي): يقل فرق الجهد ΔV₁ لأن جهد البطارية يتوزع على المتسعتين: ΔVbattery = ΔV₁ + ΔV₂، وتقل الشحنة Q₁ بسبب نقصان فرق جهدها (Q₁ = C₁ΔV₁، و Q ∝ ΔV بثبوت السعة).
+خامساً: فكّر، أي ربط نختار؟.
+السؤال: ما طريقة ربط مجموعة من المتسعات لكي نحصل على سعة مكافئة كبيرة يمكن بوساطتها تخزين شحنة كبيرة بفرق جهد واطئ؟ والجواب: على التوازي، لأن السعة المكافئة تزداد لزيادة المساحة المتقابلة. ولكي يكون بالإمكان وضع فرق جهد كبير على طرفي المجموعة قد لا تتحمله المتسعة المنفردة؟ والجواب: على التوالي، لأن فرق الجهد الكلي يتوزع على المتسعات، فيكون فرق جهد كل منها أصغر من فرق جهد المجموعة. فمثلاً أربع متسعات متماثلة، تتحمل كل منها مئة فولط، إذا ربطت على التوالي تتحمل المجموعة أربعمئة فولط.
+ملاحظة للامتحان: الجواب: (a) تربط المتسعات على التوازي (تزداد السعة المكافئة لزيادة المساحة المتقابلة). (b) تربط المتسعات على التوالي (يتوزع فرق الجهد الكلي على المتسعات فيكون فرق جهد كل منها أصغر من فرق جهد المجموعة).
+خلاصة الصفحة.
+التوازي: ΔV متساوٍ و Q تتوزع، Ceq = C₁ + C₂ + …، وللمتماثلة Ceq = nC.
+التوالي: Q متساوية و ΔV يتوزع، 1/Ceq = 1/C₁ + 1/C₂ + …، ولمتسعتين Ceq = C₁C₂/(C₁ + C₂)، وللمتماثلة Ceq = C/n.
+إضافة متسعة على التوازي والبطارية متصلة: لا يتغير ΔV₁ ولا Q₁.
+إضافة متسعة على التوالي: يقل ΔV₁ وتقل Q₁.
+للسعة الكبيرة بفرق جهد واطئ نربط توازياً، ولتحمل فرق جهد كبير نربط توالياً.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

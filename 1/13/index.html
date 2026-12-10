@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص13 · المتسعات</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الأول المتسعات. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الأول · المتسعات · صفحة 13</span>
+<h1>نشاط شحن المتسعة، وتيار الشحن، والمتسعة مفتاح مفتوح</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/13.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، هذه الصفحة من أهم صفحات الفصل، ففيها نشاط شحن المتسعة الذي جاء في الوزاري إحدى عشرة مرة، مع رسم الدائرة ورسم المخطط البياني لتيار الشحن مع الزمن. وفيها أيضاً تعليل مشهور جداً: المتسعة المشحونة في دائرة التيار المستمر تعد مفتاحاً مفتوحاً. سنتابع النشاط خطوة خطوة، ونراه في المختبر.</p>
+</section>
+<section>
+<h2>أولاً: أدوات النشاط وترتيب الدائرة</h2>
+<p>أدوات النشاط: بطارية فولطيتها مناسبة، وكلفانوميتر G صفره في وسط التدريجة، ومتسعة C ذات الصفيحتين المتوازيتين A و B، ومفتاح مزدوج K، ومقاومة ثابتة R، ومصباحان متماثلان L₁ و L₂، وأسلاك توصيل.</p>
+<p>لماذا نستعمل كلفانوميتر صفره في الوسط؟ لأن تيار الشحن وتيار التفريغ متعاكسان في الاتجاه، فنريد جهازاً ينحرف مؤشره يميناً مع أحدهما ويساراً مع الآخر. ولماذا مفتاح مزدوج؟ لأنه بموقعين: الموقع واحد يربط المتسعة بالبطارية للشحن، والموقع اثنان يربط صفيحتي المتسعة ببعضهما للتفريغ. والمصباحان يجعلان مرور التيار مرئياً: L₁ في دائرة الشحن و L₂ في دائرة التفريغ.</p>
+</section>
+<section>
+<h2>ثانياً: خطوات نشاط الشحن</h2>
+<ul><li>الخطوة الأولى: نربط الدائرة كما في الشكل (27) ونجعل المفتاح K في الموقع (1)، وهذا يعني ربط صفيحتي المتسعة بين قطبي البطارية لغرض شحنها.</li><li>الخطوة الثانية: نلاحظ انحراف مؤشر الكلفانوميتر لحظياً على أحد جانبي صفر التدريجة، مثلاً نحو اليمين، ثم يعود بسرعة إلى الصفر. ونلاحظ في الوقت نفسه توهج المصباح L₁ بضوء ساطع لبرهة من الزمن ثم ينطفئ، وكأن البطارية غير مربوطة في الدائرة.</li><li>الخطوة الثالثة: سبب رجوع المؤشر إلى الصفر أنه بعد اكتمال الشحن يتساوى جهد كل صفيحة مع جهد قطب البطارية المتصل بها، فيكون فرق الجهد بين صفيحتي المتسعة مساوياً لفرق جهد البطارية، فلا يتوافر فرق جهد على طرفي المقاومة، فيصبح التيار صفراً. لذا تعد المتسعة في دائرة التيار المستمر مفتاحاً مفتوحاً بعد أن تنشحن.</li><li>الخطوة الرابعة: لأن الصفيحتين معزولتان عن بعضهما، تتراكم الإلكترونات على الصفيحة B المربوطة بالقطب السالب فتشحن بالشحنة −Q، في حين تشحن الصفيحة A المربوطة بالقطب الموجب بالشحنة +Q بالمقدار نفسه بطريقة الحث.</li></ul>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;charge&quot;, &quot;V&quot;: 12, &quot;C&quot;: 1000, &quot;R&quot;: 2, &quot;sw&quot;: &quot;charge&quot;})">🔬 ضع المفتاح في الموقع (1): راقب انحراف الكلفانوميتر وتوهج المصباح L₁ ثم انطفاءه</button>
+<p>وتشبيه ما يحصل: تخيل خزانين متصلين بأنبوب، أحدهما ممتلئ، وهو البطارية، والآخر فارغ، وهو المتسعة. عند فتح الصمام يندفع الماء بقوة في البداية، ثم يقل اندفاعه كلما ارتفع الماء في الخزان الثاني، ويتوقف عندما يتساوى المستويان. والمصباح L₁ مثل عجلة مائية في الأنبوب: تدور بسرعة في البداية ثم تتوقف.</p>
+</section>
+<section>
+<h2>ثالثاً: المخطط البياني لتيار الشحن</h2>
+<p>وجد عملياً أن تيار الشحن يبدأ بمقدار كبير لحظة إغلاق الدائرة، ثم يتناقص بسرعة إلى الصفر عند اكتمال الشحن، كما في الشكل (28). وأعظم تيار يكون لحظة الإغلاق، لأن المتسعة عندها غير مشحونة، فيقع فرق جهد البطارية كله على المقاومة:</p>
+<div class="f">I = ΔVbattery / R<small>تيار الشحن لحظة إغلاق الدائرة يساوي فرق جهد البطارية مقسوماً على المقاومة.</small></div>
+<p>مثال: بطارية اثنا عشر فولطاً ومقاومة ألفا أوم. أعظم تيار شحن يساوي اثني عشر على ألفين، أي ستة مليأمبير. وبعد اكتمال الشحن يصبح التيار صفراً، ويصبح فرق جهد المتسعة اثني عشر فولطاً.</p>
+<p>ولفهم شكل المنحني أعمق، تابع توزيع فرق جهد البطارية في كل لحظة: فرق جهد البطارية يساوي دائماً فرق جهد المقاومة زائد فرق جهد المتسعة. في اللحظة الأولى فرق جهد المتسعة صفر، فيقع كل فرق جهد البطارية على المقاومة، والتيار أعظم. وبعد قليل يصبح فرق جهد المتسعة مثلاً ثمانية فولطات، فيبقى للمقاومة أربعة فولطات فقط، والتيار ثلث قيمته الأولى. وفي النهاية يصبح فرق جهد المتسعة اثني عشر فولطاً، ولا يبقى للمقاومة شيء، والتيار صفر. فالتيار يتناقص لأن المتسعة كلما امتلأت شحنة قاومت دخول شحنة جديدة.</p>
+<div class="f">ΔVbattery = ΔVR + ΔVC<small>فرق جهد البطارية يساوي فرق جهد المقاومة زائد فرق جهد المتسعة.</small></div>
+<p>وما دور المقاومة R؟ إنها تحدد سرعة الشحن: كلما كبرت المقاومة صغر أعظم تيار، فتحتاج المتسعة إلى زمن أطول لتمتلئ. وكذلك كلما كبرت السعة احتاجت إلى شحنة أكبر لتمتلئ، فيطول زمن الشحن. جرب ذلك في المختبر.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الرسم الوزاري: ارسم الدائرة الكهربائية للشحن مع التأشير على الأجزاء: البطارية، والمفتاح المزدوج في الموقع (1)، والمقاومة R، والمتسعة C بصفيحتيها A و B، والكلفانوميتر G، والمصباح L₁. وارسم المخطط البياني: محور أفقي للزمن t، ومحور عمودي للتيار I، ومنحني يبدأ من قيمة كبيرة على المحور العمودي ويتناقص إلى الصفر.</div>
+</section>
+<section>
+<h2>رابعاً: متى يكون تيار الشحن أعظم؟</h2>
+<p>السؤال: متى يكون تيار شحن المتسعة في مقداره الأعظم؟ وهل يستمر بهذا المقدار؟ ولماذا؟</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: لحظة إغلاق الدائرة (I = ΔVbattery/R). لا يستمر، لأن مقداره يهبط إلى الصفر بسرعة بعد اكتمال عملية شحن المتسعة، بسبب تساوي فرق الجهد بين صفيحتي المتسعة مع فرق الجهد بين قطبي البطارية فينعدم فرق الجهد على طرفي المقاومة.</div>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;charge&quot;, &quot;V&quot;: 12, &quot;C&quot;: 1000, &quot;R&quot;: 5, &quot;sw&quot;: &quot;charge&quot;})">🔬 زد المقاومة R ولاحظ أن أعظم تيار يقل والشحن يصبح أبطأ</button>
+</section>
+<section>
+<h2>خامساً: المتسعة المشحونة مفتاح مفتوح</h2>
+<p>هذا التعليل جاء في عشر دورات وزارية. والفكرة: المفتاح المفتوح هو الذي يمنع مرور التيار. والمتسعة المشحونة بكامل شحنتها تفعل الشيء نفسه في دائرة التيار المستمر، لأن فرق جهدها يساوي فرق جهد البطارية ويعاكسه، فلا يبقى فرق جهد يدفع التيار خلال المقاومة. ولاحظ أن المتسعة غير المشحونة لحظة الإغلاق تتصرف عكس ذلك، كأنها سلك موصل، لأنها تسمح بأعظم تيار.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>علل: المتسعة المشحونة الموضوعة في دائرة التيار المستمر تعد مفتاحاً مفتوحاً. الجواب: لأن المتسعة عندما تشحن بكامل شحنتها يكون جهد كل صفيحة منها مساوياً لجهد قطب البطارية المتصل بها، وهذا يعني أن فرق جهد المتسعة ΔVC يساوي فرق جهد البطارية ΔVbattery، وهذا يجعل فرق الجهد بين طرفي المقاومة في الدائرة يساوي صفراً، مما يجعل التيار في الدائرة يساوي صفراً.</div>
+<p>وجاء بصيغة: ما التفسير الفيزيائي؟ المتسعة المشحونة والموضوعة في دائرة التيار المستمر تعد مفتاحاً مفتوحاً. والجواب نفسه.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا جاء السؤال بصيغة: اذكر نشاطاً يوضح كيفية شحن المتسعة مع رسم الدائرة والمخطط البياني، فاكتب: الأدوات، ثم الخطوات الأربع، ثم الاستنتاج، ثم ارسم الدائرة والمخطط. ولا تنس قانون أعظم تيار I = ΔVbattery/R.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>الأدوات: بطارية، وكلفانوميتر صفره في الوسط، ومتسعة، ومفتاح مزدوج، ومقاومة، ومصباحان متماثلان، وأسلاك.</li><li>المفتاح في الموقع (1): ينحرف الكلفانوميتر لحظياً ثم يعود إلى الصفر، ويتوهج L₁ لبرهة ثم ينطفئ.</li><li>يعود المؤشر إلى الصفر لأن فرق جهد المتسعة يصبح مساوياً لفرق جهد البطارية فينعدم فرق الجهد على المقاومة.</li><li>الصفيحة المتصلة بالقطب السالب تشحن −Q، والمتصلة بالموجب +Q بالمقدار نفسه.</li><li>تيار الشحن أعظم لحظة الإغلاق I = ΔVbattery/R ثم يتناقص إلى الصفر.</li><li>المتسعة المشحونة في دائرة التيار المستمر مفتاح مفتوح.</li></ul>
+</section>
+<nav><a href="../12/index.html">→ الصفحة 12</a><a href="../14/index.html">الصفحة 14 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 13. نشاط شحن المتسعة، وتيار الشحن، والمتسعة مفتاح مفتوح.
+عزيزي الطالب، هذه الصفحة من أهم صفحات الفصل، ففيها نشاط شحن المتسعة الذي جاء في الوزاري إحدى عشرة مرة، مع رسم الدائرة ورسم المخطط البياني لتيار الشحن مع الزمن. وفيها أيضاً تعليل مشهور جداً: المتسعة المشحونة في دائرة التيار المستمر تعد مفتاحاً مفتوحاً. سنتابع النشاط خطوة خطوة، ونراه في المختبر.
+أولاً: أدوات النشاط وترتيب الدائرة.
+أدوات النشاط: بطارية فولطيتها مناسبة، وكلفانوميتر G صفره في وسط التدريجة، ومتسعة C ذات الصفيحتين المتوازيتين A و B، ومفتاح مزدوج K، ومقاومة ثابتة R، ومصباحان متماثلان L₁ و L₂، وأسلاك توصيل.
+لماذا نستعمل كلفانوميتر صفره في الوسط؟ لأن تيار الشحن وتيار التفريغ متعاكسان في الاتجاه، فنريد جهازاً ينحرف مؤشره يميناً مع أحدهما ويساراً مع الآخر. ولماذا مفتاح مزدوج؟ لأنه بموقعين: الموقع واحد يربط المتسعة بالبطارية للشحن، والموقع اثنان يربط صفيحتي المتسعة ببعضهما للتفريغ. والمصباحان يجعلان مرور التيار مرئياً: L₁ في دائرة الشحن و L₂ في دائرة التفريغ.
+ثانياً: خطوات نشاط الشحن.
+الخطوة الأولى: نربط الدائرة كما في الشكل (27) ونجعل المفتاح K في الموقع (1)، وهذا يعني ربط صفيحتي المتسعة بين قطبي البطارية لغرض شحنها.
+الخطوة الثانية: نلاحظ انحراف مؤشر الكلفانوميتر لحظياً على أحد جانبي صفر التدريجة، مثلاً نحو اليمين، ثم يعود بسرعة إلى الصفر. ونلاحظ في الوقت نفسه توهج المصباح L₁ بضوء ساطع لبرهة من الزمن ثم ينطفئ، وكأن البطارية غير مربوطة في الدائرة.
+الخطوة الثالثة: سبب رجوع المؤشر إلى الصفر أنه بعد اكتمال الشحن يتساوى جهد كل صفيحة مع جهد قطب البطارية المتصل بها، فيكون فرق الجهد بين صفيحتي المتسعة مساوياً لفرق جهد البطارية، فلا يتوافر فرق جهد على طرفي المقاومة، فيصبح التيار صفراً. لذا تعد المتسعة في دائرة التيار المستمر مفتاحاً مفتوحاً بعد أن تنشحن.
+الخطوة الرابعة: لأن الصفيحتين معزولتان عن بعضهما، تتراكم الإلكترونات على الصفيحة B المربوطة بالقطب السالب فتشحن بالشحنة −Q، في حين تشحن الصفيحة A المربوطة بالقطب الموجب بالشحنة +Q بالمقدار نفسه بطريقة الحث.
+وتشبيه ما يحصل: تخيل خزانين متصلين بأنبوب، أحدهما ممتلئ، وهو البطارية، والآخر فارغ، وهو المتسعة. عند فتح الصمام يندفع الماء بقوة في البداية، ثم يقل اندفاعه كلما ارتفع الماء في الخزان الثاني، ويتوقف عندما يتساوى المستويان. والمصباح L₁ مثل عجلة مائية في الأنبوب: تدور بسرعة في البداية ثم تتوقف.
+ثالثاً: المخطط البياني لتيار الشحن.
+وجد عملياً أن تيار الشحن يبدأ بمقدار كبير لحظة إغلاق الدائرة، ثم يتناقص بسرعة إلى الصفر عند اكتمال الشحن، كما في الشكل (28). وأعظم تيار يكون لحظة الإغلاق، لأن المتسعة عندها غير مشحونة، فيقع فرق جهد البطارية كله على المقاومة:.
+تيار الشحن لحظة إغلاق الدائرة يساوي فرق جهد البطارية مقسوماً على المقاومة.
+مثال: بطارية اثنا عشر فولطاً ومقاومة ألفا أوم. أعظم تيار شحن يساوي اثني عشر على ألفين، أي ستة مليأمبير. وبعد اكتمال الشحن يصبح التيار صفراً، ويصبح فرق جهد المتسعة اثني عشر فولطاً.
+ولفهم شكل المنحني أعمق، تابع توزيع فرق جهد البطارية في كل لحظة: فرق جهد البطارية يساوي دائماً فرق جهد المقاومة زائد فرق جهد المتسعة. في اللحظة الأولى فرق جهد المتسعة صفر، فيقع كل فرق جهد البطارية على المقاومة، والتيار أعظم. وبعد قليل يصبح فرق جهد المتسعة مثلاً ثمانية فولطات، فيبقى للمقاومة أربعة فولطات فقط، والتيار ثلث قيمته الأولى. وفي النهاية يصبح فرق جهد المتسعة اثني عشر فولطاً، ولا يبقى للمقاومة شيء، والتيار صفر. فالتيار يتناقص لأن المتسعة كلما امتلأت شحنة قاومت دخول شحنة جديدة.
+فرق جهد البطارية يساوي فرق جهد المقاومة زائد فرق جهد المتسعة.
+وما دور المقاومة R؟ إنها تحدد سرعة الشحن: كلما كبرت المقاومة صغر أعظم تيار، فتحتاج المتسعة إلى زمن أطول لتمتلئ. وكذلك كلما كبرت السعة احتاجت إلى شحنة أكبر لتمتلئ، فيطول زمن الشحن. جرب ذلك في المختبر.
+ملاحظة للامتحان: الرسم الوزاري: ارسم الدائرة الكهربائية للشحن مع التأشير على الأجزاء: البطارية، والمفتاح المزدوج في الموقع (1)، والمقاومة R، والمتسعة C بصفيحتيها A و B، والكلفانوميتر G، والمصباح L₁. وارسم المخطط البياني: محور أفقي للزمن t، ومحور عمودي للتيار I، ومنحني يبدأ من قيمة كبيرة على المحور العمودي ويتناقص إلى الصفر.
+رابعاً: متى يكون تيار الشحن أعظم؟.
+السؤال: متى يكون تيار شحن المتسعة في مقداره الأعظم؟ وهل يستمر بهذا المقدار؟ ولماذا؟.
+ملاحظة للامتحان: الجواب: لحظة إغلاق الدائرة (I = ΔVbattery/R). لا يستمر، لأن مقداره يهبط إلى الصفر بسرعة بعد اكتمال عملية شحن المتسعة، بسبب تساوي فرق الجهد بين صفيحتي المتسعة مع فرق الجهد بين قطبي البطارية فينعدم فرق الجهد على طرفي المقاومة.
+خامساً: المتسعة المشحونة مفتاح مفتوح.
+هذا التعليل جاء في عشر دورات وزارية. والفكرة: المفتاح المفتوح هو الذي يمنع مرور التيار. والمتسعة المشحونة بكامل شحنتها تفعل الشيء نفسه في دائرة التيار المستمر، لأن فرق جهدها يساوي فرق جهد البطارية ويعاكسه، فلا يبقى فرق جهد يدفع التيار خلال المقاومة. ولاحظ أن المتسعة غير المشحونة لحظة الإغلاق تتصرف عكس ذلك، كأنها سلك موصل، لأنها تسمح بأعظم تيار.
+ملاحظة للامتحان: علل: المتسعة المشحونة الموضوعة في دائرة التيار المستمر تعد مفتاحاً مفتوحاً. الجواب: لأن المتسعة عندما تشحن بكامل شحنتها يكون جهد كل صفيحة منها مساوياً لجهد قطب البطارية المتصل بها، وهذا يعني أن فرق جهد المتسعة ΔVC يساوي فرق جهد البطارية ΔVbattery، وهذا يجعل فرق الجهد بين طرفي المقاومة في الدائرة يساوي صفراً، مما يجعل التيار في الدائرة يساوي صفراً.
+وجاء بصيغة: ما التفسير الفيزيائي؟ المتسعة المشحونة والموضوعة في دائرة التيار المستمر تعد مفتاحاً مفتوحاً. والجواب نفسه.
+ملاحظة للامتحان: إذا جاء السؤال بصيغة: اذكر نشاطاً يوضح كيفية شحن المتسعة مع رسم الدائرة والمخطط البياني، فاكتب: الأدوات، ثم الخطوات الأربع، ثم الاستنتاج، ثم ارسم الدائرة والمخطط. ولا تنس قانون أعظم تيار I = ΔVbattery/R.
+خلاصة الصفحة.
+الأدوات: بطارية، وكلفانوميتر صفره في الوسط، ومتسعة، ومفتاح مزدوج، ومقاومة، ومصباحان متماثلان، وأسلاك.
+المفتاح في الموقع (1): ينحرف الكلفانوميتر لحظياً ثم يعود إلى الصفر، ويتوهج L₁ لبرهة ثم ينطفئ.
+يعود المؤشر إلى الصفر لأن فرق جهد المتسعة يصبح مساوياً لفرق جهد البطارية فينعدم فرق الجهد على المقاومة.
+الصفيحة المتصلة بالقطب السالب تشحن −Q، والمتصلة بالموجب +Q بالمقدار نفسه.
+تيار الشحن أعظم لحظة الإغلاق I = ΔVbattery/R ثم يتناقص إلى الصفر.
+المتسعة المشحونة في دائرة التيار المستمر مفتاح مفتوح.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

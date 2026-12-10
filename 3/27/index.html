@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص27 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 27</span>
+<h1>أسئلة الفصل: وحدة الرادة، ومخططا الرادة مع التردد، وعلاقات الطور، وعلام تعتمد</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/27.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة أسئلة إنشائية متنوعة من أسئلة الفصل: إثبات أن الرادة تقاس بالأوم، ورسم مخططي الرادة مع التردد، وعلاقة الطور في دائرة التوالي في ثلاث حالات، وأثر مضاعفة التردد، ثم ثلاثة أسئلة من نوع علام يعتمد. وكلها وزارية، فسنكتب لكل منها الجواب الذي يريده المصحح.</p>
+</section>
+<section>
+<h2>أولاً: أثبت أن رادة الحث ورادة السعة تقاسان بالأوم (س2)</h2>
+<p>الفكرة البسيطة: الرادة نوع من الإعاقة للتيار، مثل المقاومة، فمن المنطقي أن تكون وحدتها وحدة المقاومة، أي الأوم، والأوم يساوي فولط على أمبير. المطلوب أن نثبت ذلك بالوحدات.</p>
+<p>نبدأ برادة الحث: تساوي اثنين باي في التردد في معامل الحث الذاتي. الاثنان وباي عددان بلا وحدات. والتردد وحدته الهيرتز، والهيرتز يساوي واحداً على الثانية. ومعامل الحث وحدته الهنري. ومن قانون القوة الدافعة المحتثة الذاتية، القوة الدافعة تساوي معامل الحث في المعدل الزمني لتغير التيار، نجد أن الهنري يساوي فولط في ثانية على أمبير.</p>
+<div class="f">XL = 2πfL → Hz × H = (1/s) × (V·s/A) = V/A = Ω<small>رادة الحث وحدتها هيرتز في هنري، أي واحد على ثانية في فولط ثانية على أمبير، فتختصر الثانية ويبقى فولط على أمبير، وهو الأوم.</small></div>
+<p>ثم رادة السعة: تساوي واحداً على اثنين باي في التردد في السعة. والسعة وحدتها الفاراد، والفاراد يساوي كولوم على فولط، والكولوم يساوي أمبير في ثانية، فالفاراد يساوي أمبير ثانية على فولط. نعوض:</p>
+<div class="f">XC = 1/(2πfC) → 1/(Hz × F) = 1/((1/s) × (A·s/V)) = V/A = Ω<small>رادة السعة وحدتها واحد على هيرتز في فاراد، أي ثانية في فولط على أمبير في ثانية، فتختصر الثانية ويبقى فولط على أمبير، وهو الأوم.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في الامتحان اكتب الإثبات بخطوات متسلسلة كما في الملزمة: لأن، إذن، إذن، ثم النتيجة فولط على أمبير يساوي أوم. وجاء في ألفين وثلاثة عشر.</div>
+</section>
+<section>
+<h2>ثانياً: مخططا رادة الحث ورادة السعة مع التردد (س3)</h2>
+<p>رادة الحث تتناسب طردياً مع تردد التيار بثبوت معامل الحث الذاتي. فإذا ضاعفنا التردد تضاعفت الرادة. والعلاقة الطردية المباشرة ترسم خطاً مستقيماً يمر بنقطة الأصل، كما في الشكل (14). والسبب الفيزيائي: كلما زاد التردد زاد المعدل الزمني لتغير التيار، فتزداد القوة الدافعة المحتثة المضادة في المحث، فتزداد الإعاقة.</p>
+<p>أما رادة السعة فتتناسب عكسياً مع تردد الفولطية بثبوت السعة. فالمخطط منحنٍ متناقص، يبدأ عالياً جداً عند الترددات الواطئة، ويقترب من الصفر عند الترددات العالية، من دون أن يمسّ المحورين، كما في الشكل (22). والسبب: عند التردد العالي لا تجد المتسعة وقتاً لتمتلئ، فلا تتراكم شحنة كبيرة تعاكس المصدر.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;L&quot;, &quot;f&quot;: 50, &quot;Vm&quot;: 100})">🔬 مخطط رادة الحث مع التردد: خط مستقيم من نقطة الأصل</button>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;C&quot;, &quot;f&quot;: 50, &quot;Vm&quot;: 100})">🔬 مخطط رادة السعة مع التردد: منحنٍ متناقص</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>عند الرسم اكتب على المحور الأفقي f وعلى العمودي XL أو XC، واكتب تحت كل مخطط العلاقة: XL ∝ f بثبوت L، و XC ∝ 1/f بثبوت C. وجاء في ألفين وأربعة عشر وألفين وستة عشر وألفين وأربعة وعشرين.</div>
+</section>
+<section>
+<h2>ثالثاً: العلاقة بين الفولطية الكلية والتيار في دائرة التوالي (س4)</h2>
+<p>في دائرة التوالي التيار واحد في كل العناصر، فهو محور الإسناد. فولطية المحث تتقدم على التيار بتسعين درجة، وفولطية المتسعة تتأخر عنه بتسعين درجة، فهما متعاكستان، والغالبة منهما تحدد اتجاه ميل الفولطية الكلية.</p>
+<ul><li>الحالة (a) رادة الحث تساوي رادة السعة: متجه الطور للفولطية الكلية ومتجه الطور للتيار بطور واحد، وزاوية فرق الطور صفر، وللدائرة خواص مقاومة صرف، أي أومية، وهي حالة الرنين الكهربائي، الشكل (33-a).</li><li>الحالة (b) رادة الحث أكبر من رادة السعة: متجه الطور للفولطية الكلية يتقدم على متجه الطور للتيار بزاوية فرق طور موجبة، وللدائرة خواص حثية، الشكل (31).</li><li>الحالة (c) رادة الحث أصغر من رادة السعة: متجه الطور للفولطية الكلية يتأخر عن متجه الطور للتيار بزاوية فرق طور سالبة، وللدائرة خواص سعوية، الشكل (32-b).</li></ul>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 40, &quot;L&quot;: 200, &quot;C&quot;: 5, &quot;f&quot;: 159, &quot;Vm&quot;: 100})">🔬 الحالة (a): الرنين والطور واحد</button>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 40, &quot;L&quot;: 200, &quot;C&quot;: 5, &quot;f&quot;: 300, &quot;Vm&quot;: 100})">🔬 الحالة (b): XL أكبر، الفولطية تتقدم</button>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 40, &quot;L&quot;: 200, &quot;C&quot;: 5, &quot;f&quot;: 80, &quot;Vm&quot;: 100})">🔬 الحالة (c): XC أكبر، الفولطية تتأخر</button>
+</section>
+<section>
+<h2>رابعاً: ماذا يحدث إذا تضاعف التردد الزاوي؟ (س5)</h2>
+<p>نفحص كل عنصر بعلاقته مع التردد. المقاومة الصرف لا تعتمد على التردد، فتبقى ثابتة، فالمقاومة تعيق التيار المستمر والمتناوب بالمقدار نفسه. ورادة الحث تساوي أوميغا في L، فتتضاعف بتضاعف التردد الزاوي. ورادة السعة تساوي واحداً على أوميغا في C، فتقل إلى النصف.</p>
+<div class="f">ω → 2ω :  R ثابتة ,  XL → 2XL ,  XC → ½XC<small>عند مضاعفة التردد الزاوي تبقى المقاومة ثابتة، وتتضاعف رادة الحث، وتقل رادة السعة إلى النصف.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: المقاومة لا تتغير لأنها لا تعتمد على التردد، ورادة الحث تتضاعف لأنها تتناسب طردياً مع التردد الزاوي (XL = ωL)، ورادة السعة تقل إلى النصف لأنها تتناسب عكسياً معه (XC = 1/ωC). جاء في ألفين وأربعة عشر وألفين وعشرين وألفين وخمسة وعشرين.</div>
+</section>
+<section>
+<h2>خامساً: علام يعتمد كل مما يأتي؟ (س6)</h2>
+<p>الأول، الممانعة الكلية لدائرة التوالي. من علاقتها، Z تربيع يساوي R تربيع زائد الفرق بين الرادتين تربيع، نرى أنها تعتمد على المقاومة ورادة الحث ورادة السعة. ورادة الحث تعتمد على معامل الحث والتردد، ورادة السعة تعتمد على السعة والتردد. فالجواب: تعتمد على المقاومة R، ومعامل الحث الذاتي L، وسعة المتسعة C، وتردد المصدر f.</p>
+<div class="f">Z = √(R² + (XL − XC)²)<small>الممانعة تساوي الجذر التربيعي لمربع المقاومة زائد مربع الفرق بين رادة الحث ورادة السعة.</small></div>
+<p>الثاني، عامل القدرة في دائرة التوالي. يساوي جيب تمام زاوية فرق الطور، أي R على Z. فهو يعتمد على زاوية فرق الطور بين الفولطية الكلية والتيار، أي على المقاومة والممانعة الكلية، والممانعة بدورها تعتمد على الرادتين والتردد.</p>
+<p>الثالث، عامل النوعية. من علاقته، واحد على R في الجذر التربيعي لـ L على C، يعتمد على المقاومة ومعامل الحث الذاتي وسعة المتسعة. ويتناسب عكسياً مع المقاومة، فالمقاومة الصغيرة تعطي دائرة رنين حادة الانتقاء.</p>
+<div class="f">Qf = (1/R) √(L/C)<small>عامل النوعية يساوي واحداً على المقاومة في الجذر التربيعي لمعامل الحث على السعة.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في أسئلة علام يعتمد اكتب العلاقة الرياضية أولاً، ثم عدّد العوامل التي فيها. فالعلاقة دليلك وتأخذ عليها الدرجة. وأسئلة الممانعة وعامل القدرة وعامل النوعية جاءت في أكثر من عشرين دورة مجتمعة.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>رادة الحث ورادة السعة تقاسان بالأوم، لأن وحدة كل منهما تختصر إلى فولط على أمبير.</li><li>XL ∝ f خط مستقيم من الأصل، و XC ∝ 1/f منحنٍ متناقص.</li><li>في التوالي: XL = XC رنين وطور واحد، XL أكبر خواص حثية والفولطية تتقدم، XC أكبر خواص سعوية والفولطية تتأخر.</li><li>مضاعفة ω: المقاومة ثابتة، و XL تتضاعف، و XC تنصف.</li><li>Z تعتمد على R و L و C و f، و pf على R و Z، و Qf على R و L و C.</li></ul>
+</section>
+<nav><a href="../26/index.html">→ الصفحة 26</a><a href="../28/index.html">الصفحة 28 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 27. أسئلة الفصل: وحدة الرادة، ومخططا الرادة مع التردد، وعلاقات الطور، وعلام تعتمد.
+عزيزي الطالب، في هذه الصفحة أسئلة إنشائية متنوعة من أسئلة الفصل: إثبات أن الرادة تقاس بالأوم، ورسم مخططي الرادة مع التردد، وعلاقة الطور في دائرة التوالي في ثلاث حالات، وأثر مضاعفة التردد، ثم ثلاثة أسئلة من نوع علام يعتمد. وكلها وزارية، فسنكتب لكل منها الجواب الذي يريده المصحح.
+أولاً: أثبت أن رادة الحث ورادة السعة تقاسان بالأوم (س2).
+الفكرة البسيطة: الرادة نوع من الإعاقة للتيار، مثل المقاومة، فمن المنطقي أن تكون وحدتها وحدة المقاومة، أي الأوم، والأوم يساوي فولط على أمبير. المطلوب أن نثبت ذلك بالوحدات.
+نبدأ برادة الحث: تساوي اثنين باي في التردد في معامل الحث الذاتي. الاثنان وباي عددان بلا وحدات. والتردد وحدته الهيرتز، والهيرتز يساوي واحداً على الثانية. ومعامل الحث وحدته الهنري. ومن قانون القوة الدافعة المحتثة الذاتية، القوة الدافعة تساوي معامل الحث في المعدل الزمني لتغير التيار، نجد أن الهنري يساوي فولط في ثانية على أمبير.
+رادة الحث وحدتها هيرتز في هنري، أي واحد على ثانية في فولط ثانية على أمبير، فتختصر الثانية ويبقى فولط على أمبير، وهو الأوم.
+ثم رادة السعة: تساوي واحداً على اثنين باي في التردد في السعة. والسعة وحدتها الفاراد، والفاراد يساوي كولوم على فولط، والكولوم يساوي أمبير في ثانية، فالفاراد يساوي أمبير ثانية على فولط. نعوض:.
+رادة السعة وحدتها واحد على هيرتز في فاراد، أي ثانية في فولط على أمبير في ثانية، فتختصر الثانية ويبقى فولط على أمبير، وهو الأوم.
+ملاحظة للامتحان: في الامتحان اكتب الإثبات بخطوات متسلسلة كما في الملزمة: لأن، إذن، إذن، ثم النتيجة فولط على أمبير يساوي أوم. وجاء في ألفين وثلاثة عشر.
+ثانياً: مخططا رادة الحث ورادة السعة مع التردد (س3).
+رادة الحث تتناسب طردياً مع تردد التيار بثبوت معامل الحث الذاتي. فإذا ضاعفنا التردد تضاعفت الرادة. والعلاقة الطردية المباشرة ترسم خطاً مستقيماً يمر بنقطة الأصل، كما في الشكل (14). والسبب الفيزيائي: كلما زاد التردد زاد المعدل الزمني لتغير التيار، فتزداد القوة الدافعة المحتثة المضادة في المحث، فتزداد الإعاقة.
+أما رادة السعة فتتناسب عكسياً مع تردد الفولطية بثبوت السعة. فالمخطط منحنٍ متناقص، يبدأ عالياً جداً عند الترددات الواطئة، ويقترب من الصفر عند الترددات العالية، من دون أن يمسّ المحورين، كما في الشكل (22). والسبب: عند التردد العالي لا تجد المتسعة وقتاً لتمتلئ، فلا تتراكم شحنة كبيرة تعاكس المصدر.
+ملاحظة للامتحان: عند الرسم اكتب على المحور الأفقي f وعلى العمودي XL أو XC، واكتب تحت كل مخطط العلاقة: XL ∝ f بثبوت L، و XC ∝ 1/f بثبوت C. وجاء في ألفين وأربعة عشر وألفين وستة عشر وألفين وأربعة وعشرين.
+ثالثاً: العلاقة بين الفولطية الكلية والتيار في دائرة التوالي (س4).
+في دائرة التوالي التيار واحد في كل العناصر، فهو محور الإسناد. فولطية المحث تتقدم على التيار بتسعين درجة، وفولطية المتسعة تتأخر عنه بتسعين درجة، فهما متعاكستان، والغالبة منهما تحدد اتجاه ميل الفولطية الكلية.
+الحالة (a) رادة الحث تساوي رادة السعة: متجه الطور للفولطية الكلية ومتجه الطور للتيار بطور واحد، وزاوية فرق الطور صفر، وللدائرة خواص مقاومة صرف، أي أومية، وهي حالة الرنين الكهربائي، الشكل (33-a).
+الحالة (b) رادة الحث أكبر من رادة السعة: متجه الطور للفولطية الكلية يتقدم على متجه الطور للتيار بزاوية فرق طور موجبة، وللدائرة خواص حثية، الشكل (31).
+الحالة (c) رادة الحث أصغر من رادة السعة: متجه الطور للفولطية الكلية يتأخر عن متجه الطور للتيار بزاوية فرق طور سالبة، وللدائرة خواص سعوية، الشكل (32-b).
+رابعاً: ماذا يحدث إذا تضاعف التردد الزاوي؟ (س5).
+نفحص كل عنصر بعلاقته مع التردد. المقاومة الصرف لا تعتمد على التردد، فتبقى ثابتة، فالمقاومة تعيق التيار المستمر والمتناوب بالمقدار نفسه. ورادة الحث تساوي أوميغا في L، فتتضاعف بتضاعف التردد الزاوي. ورادة السعة تساوي واحداً على أوميغا في C، فتقل إلى النصف.
+عند مضاعفة التردد الزاوي تبقى المقاومة ثابتة، وتتضاعف رادة الحث، وتقل رادة السعة إلى النصف.
+ملاحظة للامتحان: الجواب الوزاري: المقاومة لا تتغير لأنها لا تعتمد على التردد، ورادة الحث تتضاعف لأنها تتناسب طردياً مع التردد الزاوي (XL = ωL)، ورادة السعة تقل إلى النصف لأنها تتناسب عكسياً معه (XC = 1/ωC). جاء في ألفين وأربعة عشر وألفين وعشرين وألفين وخمسة وعشرين.
+خامساً: علام يعتمد كل مما يأتي؟ (س6).
+الأول، الممانعة الكلية لدائرة التوالي. من علاقتها، Z تربيع يساوي R تربيع زائد الفرق بين الرادتين تربيع، نرى أنها تعتمد على المقاومة ورادة الحث ورادة السعة. ورادة الحث تعتمد على معامل الحث والتردد، ورادة السعة تعتمد على السعة والتردد. فالجواب: تعتمد على المقاومة R، ومعامل الحث الذاتي L، وسعة المتسعة C، وتردد المصدر f.
+الممانعة تساوي الجذر التربيعي لمربع المقاومة زائد مربع الفرق بين رادة الحث ورادة السعة.
+الثاني، عامل القدرة في دائرة التوالي. يساوي جيب تمام زاوية فرق الطور، أي R على Z. فهو يعتمد على زاوية فرق الطور بين الفولطية الكلية والتيار، أي على المقاومة والممانعة الكلية، والممانعة بدورها تعتمد على الرادتين والتردد.
+الثالث، عامل النوعية. من علاقته، واحد على R في الجذر التربيعي لـ L على C، يعتمد على المقاومة ومعامل الحث الذاتي وسعة المتسعة. ويتناسب عكسياً مع المقاومة، فالمقاومة الصغيرة تعطي دائرة رنين حادة الانتقاء.
+عامل النوعية يساوي واحداً على المقاومة في الجذر التربيعي لمعامل الحث على السعة.
+ملاحظة للامتحان: في أسئلة علام يعتمد اكتب العلاقة الرياضية أولاً، ثم عدّد العوامل التي فيها. فالعلاقة دليلك وتأخذ عليها الدرجة. وأسئلة الممانعة وعامل القدرة وعامل النوعية جاءت في أكثر من عشرين دورة مجتمعة.
+خلاصة الصفحة.
+رادة الحث ورادة السعة تقاسان بالأوم، لأن وحدة كل منهما تختصر إلى فولط على أمبير.
+XL ∝ f خط مستقيم من الأصل، و XC ∝ 1/f منحنٍ متناقص.
+في التوالي: XL = XC رنين وطور واحد، XL أكبر خواص حثية والفولطية تتقدم، XC أكبر خواص سعوية والفولطية تتأخر.
+مضاعفة ω: المقاومة ثابتة، و XL تتضاعف، و XC تنصف.
+Z تعتمد على R و L و C و f، و pf على R و Z، و Qf على R و L و C.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

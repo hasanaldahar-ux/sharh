@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>شرح الفصل الثاني</title>
+<meta name="claude:search" content="فهرس صفحات الشرح المكتوب والصوتي والمحاكاة التفاعلية لفصل الحث الكهرومغناطيسي من ملزمة فيزياء السادس العلمي، كل صفحة تفتح شرحها.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+ ol a{color:var(--pu);text-decoration:none} ol li{background:#fff;border-radius:10px;padding:8px 12px;margin:6px 0}</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div><h1>شرح الفصل الثاني: الحث الكهرومغناطيسي</h1></header>
+<main><ol><li><a href="1/index.html">صفحة 1: مقدمة في المغناطيسية، وحركة الجسيم المشحون في المجالين الكهربائي والمغناطيسي</a></li><li><a href="2/index.html">صفحة 2: قاعدة الكف اليمنى، والعوامل المؤثرة في القوة المغناطيسية، وقوة لورنز، واكتشافا أورستد وفراداي</a></li><li><a href="3/index.html">صفحة 3: شرط توليد التيار المحتث، ونشاط الساق المغناطيسية والأميتر، وتعريف التيار المحتث</a></li><li><a href="4/index.html">صفحة 4: العوامل المؤثرة في التيار المحتث، وتحريك الملف نحو القطب الجنوبي، وتجربة حلقة فراداي</a></li><li><a href="5/index.html">صفحة 5: تعليلات تجربة فراداي، ونشاط (1) لتوضيح ظاهرة الحث الكهرومغناطيسي</a></li><li><a href="6/index.html">صفحة 6: استنتاجات فراداي، والقوة الدافعة الكهربائية الحركية: تعريفها وكيف تتولد واشتقاق علاقتها</a></li><li><a href="7/index.html">صفحة 7: العوامل المؤثرة في القوة الدافعة الحركية، وانعكاس قطبيتها، والتيار المحتث في دائرة الساق والسكة</a></li><li><a href="8/index.html">صفحة 8: القوة الساحبة، والمقارنة بين FB1 و FB2، والساق المتحركة موازية للفيض، والحث ومبدأ حفظ الطاقة</a></li><li><a href="9/index.html">صفحة 9: إثبات تساوي القدرتين، والفيض المغناطيسي وكثافته وكيف يحسب وعلام يعتمد</a></li><li><a href="10/index.html">صفحة 10: الفيض الأعظم والمنعدم ونصف الأعظم، وطرائق تغيير الفيض، والوحدات، ونص قانون فراداي</a></li><li><a href="11/index.html">صفحة 11: الصيغة الرياضية لقانون فراداي، والإشارة السالبة، والعوامل والقطبية، وقانون لنز وحفظ الطاقة</a></li><li><a href="12/index.html">صفحة 12: تطبيق قانون لنز: تقريب القطب الشمالي وإبعاده، والفرق بين B و Bind، والمغناطيس الساقط</a></li><li><a href="13/index.html">صفحة 13: جدول تطبيقات قانون لنز، والتيارات الدوامة: تعريفها وأسبابها ومضارها وتقليلها، وصفيحة النحاس المسحوبة</a></li><li><a href="14/index.html">صفحة 14: الجزء الخارج من المجال والقوة المعرقلة، ونشاط (2) لتقليل التيارات الدوامة، ومصير طاقة الصفيحة</a></li><li><a href="15/index.html">صفحة 15: استثمار التيارات الدوامة في مكابح القطارات وكاشفات المعادن، والمولد الكهربائي ومكونات مولد التيار المتناوب</a></li><li><a href="16/index.html">صفحة 16: الفولطية الآنية في مولد التيار المتناوب: قيمتها العظمى والصفرية، وذروتها، واشتقاق علاقتها</a></li><li><a href="17/index.html">صفحة 17: مولد التيار المتناوب ثلاثي الطور، والمقارنة مع أحادي الطور، ومولد التيار المستمر والمبادل</a></li><li><a href="18/index.html">صفحة 18: تيار مولد التيار المستمر وتنعيمه، ومحرك التيار المستمر، والقوة الدافعة الكهربائية المحتثة المضادة</a></li><li><a href="19/index.html">صفحة 19: العوامل المؤثرة في القوة الدافعة المضادة، وتيار دائرة المحرك، والمحاثة</a></li><li><a href="20/index.html">صفحة 20: تجربة المصباحين لتوضيح المحاثة، والحث الذاتي: تعريفه واشتقاق علاقته وتجربته</a></li><li><a href="21/index.html">صفحة 21: معامل الحث الذاتي ووحدته، وعلامَ يعتمد، والقوة الدافعة المحتثة مع التيار الثابت والمتزايد</a></li><li><a href="22/index.html">صفحة 22: التيار المتناقص في الملف، ونمو التيار وتلاشيه، والطاقة المختزنة في المحث</a></li><li><a href="23/index.html">صفحة 23: نشاط مصباح النيون لتوضيح الحث الذاتي، ومدخل إلى الحث المتبادل</a></li><li><a href="24/index.html">صفحة 24: تفسير الحث المتبادل وتعريفه، واشتقاق εind2، ومعامل الحث المتبادل، وجهاز التحفيز المغناطيسي للدماغ</a></li><li><a href="25/index.html">صفحة 25: المجالات الكهربائية المحتثة، والمجالات المستقرة وغير المستقرة، وبطاقة الائتمان والقيثار الكهربائي</a></li><li><a href="26/index.html">صفحة 26: الطباخ الحثي، وأسئلة الفصل: اختر (السؤالان الأول والثاني)</a></li><li><a href="27/index.html">صفحة 27: أسئلة الاختيار: صح أو خطأ على الشكل ثمانية وخمسين، والأسئلة من الثالث إلى السادس</a></li><li><a href="28/index.html">صفحة 28: أسئلة الاختيار: الصيغة الثانية للسؤال السادس، والأسئلة من السابع إلى الحادي عشر</a></li><li><a href="29/index.html">صفحة 29: السؤالان الثاني عشر والثالث عشر، وأسئلة التعليل، وكشف نوع المجال، واشتقاق دالتي الفيض والقوة الدافعة</a></li><li><a href="30/index.html">صفحة 30: السؤال السابع: المجال الكهربائي داخل الساق، والسؤال الثامن: الحلقة والمغناطيس الكهربائي، والسؤال التاسع</a></li><li><a href="31/index.html">صفحة 31: وحدات القياس، وكبح الصفيحة المهتزة بالتيارات الدوامة، وسحب شريحة النحاس، والسلك والحلقة</a></li><li><a href="32/index.html">صفحة 32: السلك ذو الطول الثابت والمولد، والقلب الحديدي المقسم إلى سيقان معزولة، وقوانين القوة الدافعة الحركية</a></li><li><a href="33/index.html">صفحة 33: مسائل القوة الدافعة الحركية: المثال الأول والسؤال الخامس</a></li><li><a href="34/index.html">صفحة 34: ملاحظات مسائل الفيض وقانون فراداي، والمثال الثاني، والمثال الثالث</a></li><li><a href="35/index.html">صفحة 35: المثال الرابع والسؤال الأول من المسائل: الزاوية مع مستوى الملف</a></li><li><a href="36/index.html">صفحة 36: السؤال الرابع: شد الحلقة وتغير المساحة، وقوانين المولدات، والسؤال الثاني: مولد الدراجة</a></li><li><a href="37/index.html">صفحة 37: السؤال الثالث: الفولطية الآنية للمولد، وقوانين الحث الذاتي، والمثال الخامس</a></li><li><a href="38/index.html">صفحة 38: السؤال السادس: الطاقة ومعامل الحث الذاتي، وقوانين الحث المتبادل، والمثال السادس (المطلوب الأول)</a></li><li><a href="39/index.html">صفحة 39: المثال السادس (باقي المطاليب)، والسؤال السابع: التيار عند ثمانين بالمئة والقوة الدافعة في الثانوي</a></li></ol></main></body></html>

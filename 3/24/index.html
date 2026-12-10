@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص24 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 24</span>
+<h1>التيار الرئيس في دائرة التوازي، وخواص الدائرة حسب IC و IL</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/24.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>في الصفحة السابقة عرفنا أن الفولطية هي محور الإسناد في دائرة التوازي. في هذه الصفحة نعلل لماذا لا يساوي التيار الرئيس مجموع التيارات الفرعية، ونكتب قوانين هذه الدائرة الأربعة، ثم نقارن بين ثلاث حالات حسب مقدار تيار المتسعة وتيار المحث، ونختم بسؤال وزاري عن تيار المقاومة وتيار المتسعة.</p>
+</section>
+<section>
+<h2>أولاً: علل، التيار الرئيس لا يساوي المجموع الجبري للتيارات الفرعية</h2>
+<p>في دائرة التيار المستمر المتوازية، إذا كان في الفرع الأول ثلاثة أمبيرات وفي الثاني أربعة، فالتيار الرئيس سبعة أمبيرات. هذا لأن التيارين يصلان إلى قيمتيهما في الوقت نفسه. أما في التيار المتناوب فكل تيار يتغير جيبياً، ولكل منها لحظة يصل فيها إلى قيمته العظمى تختلف عن الآخر.</p>
+<p>تشبيه بسيط: شخصان يدفعان عربة، أحدهما يدفعها نحو الشرق بقوة ثلاثة نيوتن والآخر نحو الشمال بقوة أربعة نيوتن. القوة المحصلة ليست سبعة نيوتن، بل خمسة، لأننا نجمع جمعاً اتجاهياً. والتيارات المتناوبة في الفروع تشبه ذلك: تيار المقاومة في اتجاه محور الفولطية، وتياري المحث والمتسعة عموديان عليه.</p>
+<p>والسبب الفيزيائي: وجود زاوية فرق في الطور بين كل من متجهات الطور لهذه التيارات ومتجه الطور للفولطية، المنطبق على محور الإسناد الأفقي. فتيار المقاومة بطور الفولطية، وتيار المتسعة يتقدم عليها بزاوية باي على اثنين، وتيار المحث يتأخر عنها بزاوية باي على اثنين. لذلك يحسب التيار الرئيس بالجمع الاتجاهي لمتجهات الطور للتيارات.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري (وزاري ألفين وستة وعشرين، الدور الثالث): بسبب وجود زاوية فرق في الطور بين كل من المتجهات الطورية لهذه التيارات IR و IL و IC ومتجه الطور للفولطية في الدائرة، والذي ينطبق على محور الإسناد الأفقي x، لذا يحسب التيار الرئيس بالجمع الاتجاهي لمتجهات الطور للتيارات.</div>
+</section>
+<section>
+<h2>ثانياً: قوانين الدائرة المتوازية</h2>
+<p>بما أن تيار المتسعة نحو الأعلى وتيار المحث نحو الأسفل، فهما متعاكسان، فنطرح أحدهما من الآخر لنحصل على المحصلة العمودية. ثم نجمع هذه المحصلة مع تيار المقاومة الأفقي بنظرية فيثاغورس:</p>
+<div class="f">IT² = IR² + (IC − IL)²<small>مربع التيار الرئيس يساوي مربع تيار المقاومة زائد مربع الفرق بين تيار المتسعة وتيار المحث.</small></div>
+<p>وزاوية فرق الطور بين التيار الرئيس والفولطية نحسبها من ظل الزاوية في مثلث التيارات: المقابل هو المحصلة العمودية، والمجاور هو تيار المقاومة.</p>
+<div class="f">tanΦ = (IC − IL) / IR<small>ظل زاوية فرق الطور يساوي الفرق بين تيار المتسعة وتيار المحث مقسوماً على تيار المقاومة.</small></div>
+<p>والممانعة الكلية للدائرة هي نسبة فولطية المصدر إلى التيار الرئيس، كما في قانون أوم:</p>
+<div class="f">Z = V / IT<small>الممانعة الكلية تساوي الفولطية على التيار الرئيس.</small></div>
+<p>وعامل القدرة هو جيب تمام زاوية فرق الطور، ومن مثلث التيارات يساوي المجاور على الوتر:</p>
+<div class="f">pf = cosΦ = IR / IT<small>عامل القدرة يساوي جتا فاي، ويساوي تيار المقاومة على التيار الرئيس.</small></div>
+<p>مثال سريع يوضح الفكرة: لو كان تيار المقاومة ثلاثة أمبيرات، وتيار المتسعة ثمانية أمبيرات، وتيار المحث اثني عشر أمبيراً، فإن المجموع الجبري ثلاثة وعشرون أمبيراً، وهذا خطأ. والصحيح أن المحصلة العمودية ثمانية ناقص اثني عشر، أي سالب أربعة أمبيرات، ثم نجمعها مع الثلاثة بفيثاغورس، فيكون التيار الرئيس الجذر التربيعي لتسعة زائد ستة عشر، أي خمسة أمبيرات فقط. وسنحل هذا المثال كاملاً في مسائل الفصل. لاحظ أن التيار الرئيس قد يكون أصغر من تيار أحد الفروع، وهذا مستحيل في دوائر التيار المستمر، لكنه طبيعي هنا، لأن تيار المحث وتيار المتسعة يتبادلان الطاقة فيما بينهما داخل الدائرة.</p>
+<p>لاحظ عزيزي الطالب التشابه مع دائرة التوالي: هناك كان pf يساوي R على Z أو VR على VT، وهنا يساوي IR على IT. وفي التوالي كان المقدار في البسط XL ناقص XC، أما هنا فالبسط IC ناقص IL، لأن تيار المتسعة هو الذي يتقدم نحو الأعلى.</p>
+</section>
+<section>
+<h2>ثالثاً: قارن، خواص الدائرة المتوازية حسب IC و IL</h2>
+<p>الحالة الأولى: تيار المتسعة أكبر من تيار المحث. المحصلة العمودية نحو الأعلى، فيكون للدائرة خواص سعوية، وزاوية فرق الطور موجبة، ومتجه الطور للتيار الكلي يتقدم على متجه الطور للفولطية بزاوية فاي، كما في الشكل (41).</p>
+<p>الحالة الثانية: تيار المتسعة أصغر من تيار المحث. المحصلة العمودية نحو الأسفل، فيكون للدائرة خواص حثية، وزاوية فرق الطور سالبة، ومتجه الطور للتيار الكلي يتأخر عن متجه الطور للفولطية بزاوية فاي، كما في الشكل (42).</p>
+<p>الحالة الثالثة: تيار المتسعة يساوي تيار المحث. يلغي أحدهما الآخر، فيبقى تيار المقاومة وحده، أي يكون التيار الرئيس مساوياً لتيار المقاومة، وزاوية فرق الطور صفراً، ومتجه الطور للتيار الكلي منطبقاً على متجه الطور للفولطية، فيكون للدائرة خواص مقاومة صرف، أي أومية، كما في الشكل (43).</p>
+<p>وانتبه إلى فخ مهم: في التوازي التيار في كل فرع يساوي الفولطية على رادته، فالرادة الأصغر تعطي تياراً أكبر. لذلك إذا كانت رادة السعة أصغر من رادة الحث كان تيار المتسعة أكبر، وكانت الخواص سعوية. وهذا عكس ما في التوالي، حيث كانت الرادة الأكبر هي التي تحدد الخواص.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>اكتب المقارنة في جدول: خواص الدائرة (سعوية، حثية، أومية)، وزاوية فرق الطور (موجبة، سالبة، صفر)، وعلاقة الطور (التيار الكلي يتقدم، يتأخر، ينطبق على الفولطية)، وارسم مخطط التيارات لكل حالة: IC نحو الأعلى، و IL نحو الأسفل، و IR على محور الفولطية.</div>
+</section>
+<section>
+<h2>رابعاً: هل يكون تيار المقاومة وتيار المتسعة بالطور نفسه؟</h2>
+<p>السؤال الوزاري: دائرة تيار متناوب متوازية الربط تحتوي محثاً صرفاً ومتسعة ذات سعة صرف ومقاومة صرفاً، هل يمكن أن يكون فيها التيار خلال المقاومة والتيار خلال المتسعة بالطور نفسه؟ ولماذا؟</p>
+<p>فكر في كل تيار على حدة بالنسبة إلى الفولطية المشتركة. في المقاومة الصرف يصل التيار إلى قيمته العظمى مع الفولطية في اللحظة نفسها، فهما بطور واحد. أما في المتسعة فالتيار يكون أعظم عندما تكون الفولطية صفراً، أي في بداية الشحن، فهو يسبق الفولطية بربع دورة. إذن لا يمكن أن يتطابق طور التيارين أبداً، مهما غيرنا المقادير.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;R&quot;, &quot;f&quot;: 50, &quot;Vm&quot;: 100})">🔬 في المقاومة: التيار والفولطية بطور واحد</button>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;C&quot;, &quot;f&quot;: 50, &quot;Vm&quot;: 100})">🔬 في المتسعة: التيار يسبق الفولطية بتسعين درجة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري (ألفين وعشرين، الدور الثاني): كلا، لا يمكن، لأن متجه الطور للتيار خلال المقاومة يكون بالطور نفسه مع متجه الطور للفولطية في الدائرة، بينما متجه الطور للتيار خلال المتسعة يتقدم على متجه الطور للفولطية بزاوية فرق طور باي على اثنين، فيتقدم تيار المتسعة على تيار المقاومة بزاوية تسعين درجة.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>التيار الرئيس في التوازي يحسب بالجمع الاتجاهي لا الجبري، بسبب فروق الطور بين التيارات والفولطية.</li><li>IT² = IR² + (IC − IL)² ، و tanΦ = (IC − IL)/IR ، و Z = V/IT ، و pf = IR/IT.</li><li>IC أكبر من IL: خواص سعوية، وفاي موجبة، والتيار الكلي يتقدم على الفولطية.</li><li>IC أصغر من IL: خواص حثية، وفاي سالبة، والتيار الكلي يتأخر عن الفولطية.</li><li>IC يساوي IL: خواص أومية، و IT = IR، وفاي صفر.</li><li>تيار المقاومة وتيار المتسعة لا يكونان بالطور نفسه أبداً، فبينهما تسعون درجة.</li></ul>
+</section>
+<nav><a href="../23/index.html">→ الصفحة 23</a><a href="../25/index.html">الصفحة 25 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 24. التيار الرئيس في دائرة التوازي، وخواص الدائرة حسب IC و IL.
+في الصفحة السابقة عرفنا أن الفولطية هي محور الإسناد في دائرة التوازي. في هذه الصفحة نعلل لماذا لا يساوي التيار الرئيس مجموع التيارات الفرعية، ونكتب قوانين هذه الدائرة الأربعة، ثم نقارن بين ثلاث حالات حسب مقدار تيار المتسعة وتيار المحث، ونختم بسؤال وزاري عن تيار المقاومة وتيار المتسعة.
+أولاً: علل، التيار الرئيس لا يساوي المجموع الجبري للتيارات الفرعية.
+في دائرة التيار المستمر المتوازية، إذا كان في الفرع الأول ثلاثة أمبيرات وفي الثاني أربعة، فالتيار الرئيس سبعة أمبيرات. هذا لأن التيارين يصلان إلى قيمتيهما في الوقت نفسه. أما في التيار المتناوب فكل تيار يتغير جيبياً، ولكل منها لحظة يصل فيها إلى قيمته العظمى تختلف عن الآخر.
+تشبيه بسيط: شخصان يدفعان عربة، أحدهما يدفعها نحو الشرق بقوة ثلاثة نيوتن والآخر نحو الشمال بقوة أربعة نيوتن. القوة المحصلة ليست سبعة نيوتن، بل خمسة، لأننا نجمع جمعاً اتجاهياً. والتيارات المتناوبة في الفروع تشبه ذلك: تيار المقاومة في اتجاه محور الفولطية، وتياري المحث والمتسعة عموديان عليه.
+والسبب الفيزيائي: وجود زاوية فرق في الطور بين كل من متجهات الطور لهذه التيارات ومتجه الطور للفولطية، المنطبق على محور الإسناد الأفقي. فتيار المقاومة بطور الفولطية، وتيار المتسعة يتقدم عليها بزاوية باي على اثنين، وتيار المحث يتأخر عنها بزاوية باي على اثنين. لذلك يحسب التيار الرئيس بالجمع الاتجاهي لمتجهات الطور للتيارات.
+ملاحظة للامتحان: الجواب الوزاري (وزاري ألفين وستة وعشرين، الدور الثالث): بسبب وجود زاوية فرق في الطور بين كل من المتجهات الطورية لهذه التيارات IR و IL و IC ومتجه الطور للفولطية في الدائرة، والذي ينطبق على محور الإسناد الأفقي x، لذا يحسب التيار الرئيس بالجمع الاتجاهي لمتجهات الطور للتيارات.
+ثانياً: قوانين الدائرة المتوازية.
+بما أن تيار المتسعة نحو الأعلى وتيار المحث نحو الأسفل، فهما متعاكسان، فنطرح أحدهما من الآخر لنحصل على المحصلة العمودية. ثم نجمع هذه المحصلة مع تيار المقاومة الأفقي بنظرية فيثاغورس:.
+مربع التيار الرئيس يساوي مربع تيار المقاومة زائد مربع الفرق بين تيار المتسعة وتيار المحث.
+وزاوية فرق الطور بين التيار الرئيس والفولطية نحسبها من ظل الزاوية في مثلث التيارات: المقابل هو المحصلة العمودية، والمجاور هو تيار المقاومة.
+ظل زاوية فرق الطور يساوي الفرق بين تيار المتسعة وتيار المحث مقسوماً على تيار المقاومة.
+والممانعة الكلية للدائرة هي نسبة فولطية المصدر إلى التيار الرئيس، كما في قانون أوم:.
+الممانعة الكلية تساوي الفولطية على التيار الرئيس.
+وعامل القدرة هو جيب تمام زاوية فرق الطور، ومن مثلث التيارات يساوي المجاور على الوتر:.
+عامل القدرة يساوي جتا فاي، ويساوي تيار المقاومة على التيار الرئيس.
+مثال سريع يوضح الفكرة: لو كان تيار المقاومة ثلاثة أمبيرات، وتيار المتسعة ثمانية أمبيرات، وتيار المحث اثني عشر أمبيراً، فإن المجموع الجبري ثلاثة وعشرون أمبيراً، وهذا خطأ. والصحيح أن المحصلة العمودية ثمانية ناقص اثني عشر، أي سالب أربعة أمبيرات، ثم نجمعها مع الثلاثة بفيثاغورس، فيكون التيار الرئيس الجذر التربيعي لتسعة زائد ستة عشر، أي خمسة أمبيرات فقط. وسنحل هذا المثال كاملاً في مسائل الفصل. لاحظ أن التيار الرئيس قد يكون أصغر من تيار أحد الفروع، وهذا مستحيل في دوائر التيار المستمر، لكنه طبيعي هنا، لأن تيار المحث وتيار المتسعة يتبادلان الطاقة فيما بينهما داخل الدائرة.
+لاحظ عزيزي الطالب التشابه مع دائرة التوالي: هناك كان pf يساوي R على Z أو VR على VT، وهنا يساوي IR على IT. وفي التوالي كان المقدار في البسط XL ناقص XC، أما هنا فالبسط IC ناقص IL، لأن تيار المتسعة هو الذي يتقدم نحو الأعلى.
+ثالثاً: قارن، خواص الدائرة المتوازية حسب IC و IL.
+الحالة الأولى: تيار المتسعة أكبر من تيار المحث. المحصلة العمودية نحو الأعلى، فيكون للدائرة خواص سعوية، وزاوية فرق الطور موجبة، ومتجه الطور للتيار الكلي يتقدم على متجه الطور للفولطية بزاوية فاي، كما في الشكل (41).
+الحالة الثانية: تيار المتسعة أصغر من تيار المحث. المحصلة العمودية نحو الأسفل، فيكون للدائرة خواص حثية، وزاوية فرق الطور سالبة، ومتجه الطور للتيار الكلي يتأخر عن متجه الطور للفولطية بزاوية فاي، كما في الشكل (42).
+الحالة الثالثة: تيار المتسعة يساوي تيار المحث. يلغي أحدهما الآخر، فيبقى تيار المقاومة وحده، أي يكون التيار الرئيس مساوياً لتيار المقاومة، وزاوية فرق الطور صفراً، ومتجه الطور للتيار الكلي منطبقاً على متجه الطور للفولطية، فيكون للدائرة خواص مقاومة صرف، أي أومية، كما في الشكل (43).
+وانتبه إلى فخ مهم: في التوازي التيار في كل فرع يساوي الفولطية على رادته، فالرادة الأصغر تعطي تياراً أكبر. لذلك إذا كانت رادة السعة أصغر من رادة الحث كان تيار المتسعة أكبر، وكانت الخواص سعوية. وهذا عكس ما في التوالي، حيث كانت الرادة الأكبر هي التي تحدد الخواص.
+ملاحظة للامتحان: اكتب المقارنة في جدول: خواص الدائرة (سعوية، حثية، أومية)، وزاوية فرق الطور (موجبة، سالبة، صفر)، وعلاقة الطور (التيار الكلي يتقدم، يتأخر، ينطبق على الفولطية)، وارسم مخطط التيارات لكل حالة: IC نحو الأعلى، و IL نحو الأسفل، و IR على محور الفولطية.
+رابعاً: هل يكون تيار المقاومة وتيار المتسعة بالطور نفسه؟.
+السؤال الوزاري: دائرة تيار متناوب متوازية الربط تحتوي محثاً صرفاً ومتسعة ذات سعة صرف ومقاومة صرفاً، هل يمكن أن يكون فيها التيار خلال المقاومة والتيار خلال المتسعة بالطور نفسه؟ ولماذا؟.
+فكر في كل تيار على حدة بالنسبة إلى الفولطية المشتركة. في المقاومة الصرف يصل التيار إلى قيمته العظمى مع الفولطية في اللحظة نفسها، فهما بطور واحد. أما في المتسعة فالتيار يكون أعظم عندما تكون الفولطية صفراً، أي في بداية الشحن، فهو يسبق الفولطية بربع دورة. إذن لا يمكن أن يتطابق طور التيارين أبداً، مهما غيرنا المقادير.
+ملاحظة للامتحان: الجواب الوزاري (ألفين وعشرين، الدور الثاني): كلا، لا يمكن، لأن متجه الطور للتيار خلال المقاومة يكون بالطور نفسه مع متجه الطور للفولطية في الدائرة، بينما متجه الطور للتيار خلال المتسعة يتقدم على متجه الطور للفولطية بزاوية فرق طور باي على اثنين، فيتقدم تيار المتسعة على تيار المقاومة بزاوية تسعين درجة.
+خلاصة الصفحة.
+التيار الرئيس في التوازي يحسب بالجمع الاتجاهي لا الجبري، بسبب فروق الطور بين التيارات والفولطية.
+IT² = IR² + (IC − IL)² ، و tanΦ = (IC − IL)/IR ، و Z = V/IT ، و pf = IR/IT.
+IC أكبر من IL: خواص سعوية، وفاي موجبة، والتيار الكلي يتقدم على الفولطية.
+IC أصغر من IL: خواص حثية، وفاي سالبة، والتيار الكلي يتأخر عن الفولطية.
+IC يساوي IL: خواص أومية، و IT = IR، وفاي صفر.
+تيار المقاومة وتيار المتسعة لا يكونان بالطور نفسه أبداً، فبينهما تسعون درجة.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

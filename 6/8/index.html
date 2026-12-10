@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص8 · الفيزياء الحديثة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السادس الفيزياء الحديثة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السادس · الفيزياء الحديثة · صفحة 8</span>
+<h1>اشتقاق السلوك المزدوج للفوتون، والموجات المادية، وفرضية دي برولي، والرزمة الموجية</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/8.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نكمل الاشتقاق الرياضي للسلوك المزدوج للفوتون خطوة خطوة، ثم نقلب السؤال: إذا كان الضوء، وهو موجة، يسلك أحياناً سلوك الجسيمات، فهل يمكن للجسيمات، كالإلكترون، أن تسلك سلوك الموجات؟ هذا ما اقترحه دي برولي، وهو من أجمل الأفكار في الفيزياء.</p>
+</section>
+<section>
+<h2>أولاً: الكتلة المكافئة للفوتون</h2>
+<p>نبدأ بقانونين للطاقة. الأول قانون بلانك لطاقة الفوتون، والثاني قانون أينشتاين لتكافؤ الكتلة والطاقة. وبما أن كليهما يعبر عن طاقة الفوتون نفسه، نساويهما:</p>
+<div class="f">E = h f ,  E = m c²  ⟹  h f = m c²<small>إي تساوي إتش إف، وإي تساوي إم سي تربيع، إذن إتش إف تساوي إم سي تربيع.</small></div>
+<div class="f">m = h f / c²<small>إذن الكتلة المكافئة تساوي إتش إف على سي تربيع.</small></div>
+<p>وهذه العلاقة تدل على أن الضوء يسلك كما لو كانت له كتلة. فالضوء الذي تردده أكبر تكون كتلته المكافئة أكبر.</p>
+</section>
+<section>
+<h2>ثانياً: زخم الفوتون</h2>
+<p>نعوض عن التردد بدلالة الطول الموجي، فالتردد يساوي سرعة الضوء على الطول الموجي. ثم نقسم الطرفين على سرعة الضوء:</p>
+<div class="f">f = c / λ  ⟹  h c / λ = m c²  ⟹  h / λ = m c<small>إف تساوي سي على لامدا، إذن إتش سي على لامدا تساوي إم سي تربيع، وبالقسمة على سي: إتش على لامدا تساوي إم سي.</small></div>
+<p>والمقدار m c هو كتلة في سرعة، أي زخم. إذن:</p>
+<div class="f">p = m c = h / λ<small>زخم الفوتون يساوي إم سي، ويساوي إتش على لامدا.</small></div>
+</section>
+<section>
+<h2>ثالثاً: طول الموجة ومعنى السلوك المزدوج</h2>
+<div class="f">λ = h / p<small>لامدا تساوي إتش على بي.</small></div>
+<p>انظر إلى هذه العلاقة جيداً: في طرفها الأيسر λ، وهي صفة موجية خالصة، فالجسيم ليس له طول موجي. وفي طرفها الأيمن p، الزخم، وهي صفة جسيمية خالصة، فالموجة بمعناها الكلاسيكي ليس لها زخم بهذا المعنى. والعلاقة تربط الصفتين بعلامة مساواة واحدة، فللفوتون سلوك مزدوج.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>اشتق رياضياً أن الفوتون يسلك سلوكاً مزدوجاً (وزاري 2016 و2018 و2019 و2020 و2023)، وجاء بصيغة «كيف يمكننا رياضياً تفسير السلوك المزدوج للفوتون؟». اكتب الخطوات الثلاث: الكتلة المكافئة، ثم الزخم، ثم λ = h/p ، واختم بالجملة: الطرف (λ) يمثل الصفة الموجية والطرف (p) يمثل الصفة الجسيمية، فللفوتون سلوك مزدوج.</div>
+</section>
+<section>
+<h2>رابعاً: العلاقة بين الطول الموجي للفوتون وزخمه</h2>
+<p>سؤال وزاري ألفين وستة وعشرين: ما نوع العلاقة بين الطول الموجي المرافق للفوتون وزخم الفوتون؟ اكتب العلاقة الرياضية. والجواب: علاقة عكسية، λ = h/p ، فكلما زاد زخم الفوتون قصر طوله الموجي. ولهذا فإن فوتونات الأشعة السينية وأشعة غاما، وأطوالها الموجية قصيرة جداً، تحمل زخماً كبيراً.</p>
+</section>
+<section>
+<h2>خامساً: هل للجسيمات سلوك موجي؟ فرضية دي برولي</h2>
+<p>عام ألف وتسعمئة وثلاثة وعشرين طرح العالم الفرنسي دي برولي سؤالاً جريئاً: الطبيعة تحب التناظر، فإذا كان للضوء سلوك مزدوج، فلماذا لا يكون للجسيمات المادية سلوك مزدوج أيضاً؟ واقترح فكرة الطبيعة الثنائية للجسيم مثل الضوء، وهي فكرة هائلة وغير مسبوقة لم يكن لها في ذلك الوقت أي دليل عملي. ثم أثبتت التجارب لاحقاً صحتها، عندما لوحظ حيود الإلكترونات.</p>
+<p>وتنص فرضية دي برولي على أنه في كل نظام ميكانيكي لا بد من وجود موجات ترافق، أي تصاحب، حركة الجسيمات المادية.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;debroglie&quot;, &quot;particle&quot;: &quot;e&quot;, &quot;V&quot;: 100})">🔬 أطلق إلكترونات على بلورة وشاهد نمط الحيود يتكون نقطة بعد نقطة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف فرضية دي برولي (وزاري 2015 و2018): في كل نظام ميكانيكي لا بد من وجود موجات ترافق (تصاحب) حركة الجسيمات المادية. وسؤال «هل تمتلك الجسيمات سلوكاً ثنائياً؟ وماذا اقترح دي برولي؟» (وزاري 2023): نعم، الجسيمات المادية تمتلك سلوكاً مزدوجاً (جسيمي – موجي)، إذ اقترح دي برولي عام 1923 فكرة الطبيعة الثنائية للجسيم مثل الضوء، وهي فكرة هائلة وغير مسبوقة لم يكن لها في ذلك الوقت أي دليل عملي.</div>
+</section>
+<section>
+<h2>سادساً: الموجات المادية</h2>
+<p>الموجات المادية موجات تصاحب حركة الأجسام المادية مثل الإلكترونات والبروتونات، وهي ليست موجات ميكانيكية ولا كهرومغناطيسية، بل نوع جديد من الموجات. فالموجة الميكانيكية تحتاج إلى وسط يهتز، كالماء أو الهواء، والموجة الكهرومغناطيسية مجالان كهربائي ومغناطيسي يهتزان. أما الموجة المادية فلا هذه ولا تلك، وسنعرف في الصفحات القادمة أن الكمية التي تتغير فيها اسمها دالة الموجة.</p>
+<p>وهل الضوء موجة مادية؟ كلا، لأن الموجة المادية ليست ميكانيكية ولا كهرومغناطيسية، بينما الضوء موجة كهرومغناطيسية.</p>
+</section>
+<section>
+<h2>سابعاً: الرزمة الموجية</h2>
+<p>كيف نمثل جسيماً، وهو شيء موجود في مكان محدد، بموجة، والموجة الاعتيادية ممتدة بلا نهاية؟ الحل هو الرزمة الموجية: في الموجة المادية يمثل الجسيم برزمة موجية، وهي موجة ذات مدى محدود في الفضاء، ويمكن الحصول عليها من إضافة وتراكب موجات مختلفة قليلاً بالطول الموجي، كما في الشكل (11).</p>
+<p>تخيل عدة موجات أطوالها متقاربة جداً: في منطقة صغيرة تتفق قممها فتقوي إحداها الأخرى، وفي كل مكان آخر تختلف فتلغي إحداها الأخرى. فلا يبقى إلا نبضة قصيرة محصورة في مكان محدد، وهذه النبضة هي الرزمة، وهي تتحرك مع الجسيم.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف الرزمة الموجية (وزاري 2018 و2024 بدورين): في الموجة المادية يمثل الجسيم برزمة موجية: موجة ذات مدى محدود في الفضاء، ويمكن الحصول عليها من إضافة وتراكب موجات مختلفة قليلاً بالطول الموجي.</div>
+<p>ولماذا نحتاج إلى أطوال موجية مختلفة قليلاً بالضبط؟ لأن موجة واحدة بطول موجي واحد تمتد في الفضاء كله بالشدة نفسها، فلا نستطيع أن نقول أين الجسيم. وكلما أضفنا موجات أكثر بمدى أوسع من الأطوال الموجية صغرت الرزمة وتحدد مكان الجسيم بدقة أكبر، لكن يصبح طوله الموجي، ومن ثم زخمه، أقل تحديداً. وهذه الملاحظة الصغيرة هي بذرة مبدأ اللادقة لهايزنبرك الذي سندرسه بعد صفحات قليلة.</p>
+</section>
+<section>
+<h2>ثامناً: طول موجة دي برولي وعلامَ يعتمد</h2>
+<div class="f">λ = h / p = h / (m v)<small>طول موجة دي برولي يساوي إتش على الزخم، ويساوي إتش على الكتلة في الانطلاق.</small></div>
+<p>هذه هي العلاقة نفسها التي اشتققناها للفوتون، لكننا الآن نطبقها على الجسيمات المادية، فزخم الجسيم هو كتلته في انطلاقه. والعلاقة توضح السلوك الثنائي للجسيم: الجهة اليمنى تحتوي المفهوم الجسيمي، أي الكتلة أو الزخم، والجهة اليسرى تحتوي المفهوم الموجي، أي الطول الموجي.</p>
+<p>ويعتمد طول موجة دي برولي على زخم الجسم، أي على كتلته وانطلاقه، والتناسب عكسي، لذا يقل الطول الموجي المصاحب للإلكترون بزيادة انطلاقه.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;debroglie&quot;, &quot;particle&quot;: &quot;e&quot;, &quot;V&quot;: 1000})">🔬 زد فرق الجهد المعجل للإلكترون: يقصر طوله الموجي وتتقارب حلقات الحيود</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>علامَ يعتمد طول موجة دي برولي المصاحب للأجسام المتحركة؟ (وزاري 2022). الجواب: على زخم الجسم (كتلته وانطلاقه)، تناسب عكسي λ = h/(mv).</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>من hf = mc² نحصل على m = hf/c² ، ثم p = h/λ ، ثم λ = h/p: الطرف λ موجي والطرف p جسيمي.</li><li>الطول الموجي للفوتون يتناسب عكسياً مع زخمه.</li><li>فرضية دي برولي: في كل نظام ميكانيكي لا بد من وجود موجات تصاحب حركة الجسيمات المادية.</li><li>الموجات المادية ليست ميكانيكية ولا كهرومغناطيسية، والضوء ليس موجة مادية.</li><li>الرزمة الموجية: موجة ذات مدى محدود، ناتجة من تراكب موجات مختلفة قليلاً بالطول الموجي.</li><li>λ = h/(mv): يقل الطول الموجي بزيادة الكتلة أو الانطلاق.</li></ul>
+</section>
+<nav><a href="../7/index.html">→ الصفحة 7</a><a href="../9/index.html">الصفحة 9 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 8. اشتقاق السلوك المزدوج للفوتون، والموجات المادية، وفرضية دي برولي، والرزمة الموجية.
+عزيزي الطالب، في هذه الصفحة نكمل الاشتقاق الرياضي للسلوك المزدوج للفوتون خطوة خطوة، ثم نقلب السؤال: إذا كان الضوء، وهو موجة، يسلك أحياناً سلوك الجسيمات، فهل يمكن للجسيمات، كالإلكترون، أن تسلك سلوك الموجات؟ هذا ما اقترحه دي برولي، وهو من أجمل الأفكار في الفيزياء.
+أولاً: الكتلة المكافئة للفوتون.
+نبدأ بقانونين للطاقة. الأول قانون بلانك لطاقة الفوتون، والثاني قانون أينشتاين لتكافؤ الكتلة والطاقة. وبما أن كليهما يعبر عن طاقة الفوتون نفسه، نساويهما:.
+إي تساوي إتش إف، وإي تساوي إم سي تربيع، إذن إتش إف تساوي إم سي تربيع.
+إذن الكتلة المكافئة تساوي إتش إف على سي تربيع.
+وهذه العلاقة تدل على أن الضوء يسلك كما لو كانت له كتلة. فالضوء الذي تردده أكبر تكون كتلته المكافئة أكبر.
+ثانياً: زخم الفوتون.
+نعوض عن التردد بدلالة الطول الموجي، فالتردد يساوي سرعة الضوء على الطول الموجي. ثم نقسم الطرفين على سرعة الضوء:.
+إف تساوي سي على لامدا، إذن إتش سي على لامدا تساوي إم سي تربيع، وبالقسمة على سي: إتش على لامدا تساوي إم سي.
+والمقدار m c هو كتلة في سرعة، أي زخم. إذن:.
+زخم الفوتون يساوي إم سي، ويساوي إتش على لامدا.
+ثالثاً: طول الموجة ومعنى السلوك المزدوج.
+لامدا تساوي إتش على بي.
+انظر إلى هذه العلاقة جيداً: في طرفها الأيسر λ، وهي صفة موجية خالصة، فالجسيم ليس له طول موجي. وفي طرفها الأيمن p، الزخم، وهي صفة جسيمية خالصة، فالموجة بمعناها الكلاسيكي ليس لها زخم بهذا المعنى. والعلاقة تربط الصفتين بعلامة مساواة واحدة، فللفوتون سلوك مزدوج.
+ملاحظة للامتحان: اشتق رياضياً أن الفوتون يسلك سلوكاً مزدوجاً (وزاري 2016 و2018 و2019 و2020 و2023)، وجاء بصيغة «كيف يمكننا رياضياً تفسير السلوك المزدوج للفوتون؟». اكتب الخطوات الثلاث: الكتلة المكافئة، ثم الزخم، ثم λ = h/p ، واختم بالجملة: الطرف (λ) يمثل الصفة الموجية والطرف (p) يمثل الصفة الجسيمية، فللفوتون سلوك مزدوج.
+رابعاً: العلاقة بين الطول الموجي للفوتون وزخمه.
+سؤال وزاري ألفين وستة وعشرين: ما نوع العلاقة بين الطول الموجي المرافق للفوتون وزخم الفوتون؟ اكتب العلاقة الرياضية. والجواب: علاقة عكسية، λ = h/p ، فكلما زاد زخم الفوتون قصر طوله الموجي. ولهذا فإن فوتونات الأشعة السينية وأشعة غاما، وأطوالها الموجية قصيرة جداً، تحمل زخماً كبيراً.
+خامساً: هل للجسيمات سلوك موجي؟ فرضية دي برولي.
+عام ألف وتسعمئة وثلاثة وعشرين طرح العالم الفرنسي دي برولي سؤالاً جريئاً: الطبيعة تحب التناظر، فإذا كان للضوء سلوك مزدوج، فلماذا لا يكون للجسيمات المادية سلوك مزدوج أيضاً؟ واقترح فكرة الطبيعة الثنائية للجسيم مثل الضوء، وهي فكرة هائلة وغير مسبوقة لم يكن لها في ذلك الوقت أي دليل عملي. ثم أثبتت التجارب لاحقاً صحتها، عندما لوحظ حيود الإلكترونات.
+وتنص فرضية دي برولي على أنه في كل نظام ميكانيكي لا بد من وجود موجات ترافق، أي تصاحب، حركة الجسيمات المادية.
+ملاحظة للامتحان: تعريف فرضية دي برولي (وزاري 2015 و2018): في كل نظام ميكانيكي لا بد من وجود موجات ترافق (تصاحب) حركة الجسيمات المادية. وسؤال «هل تمتلك الجسيمات سلوكاً ثنائياً؟ وماذا اقترح دي برولي؟» (وزاري 2023): نعم، الجسيمات المادية تمتلك سلوكاً مزدوجاً (جسيمي – موجي)، إذ اقترح دي برولي عام 1923 فكرة الطبيعة الثنائية للجسيم مثل الضوء، وهي فكرة هائلة وغير مسبوقة لم يكن لها في ذلك الوقت أي دليل عملي.
+سادساً: الموجات المادية.
+الموجات المادية موجات تصاحب حركة الأجسام المادية مثل الإلكترونات والبروتونات، وهي ليست موجات ميكانيكية ولا كهرومغناطيسية، بل نوع جديد من الموجات. فالموجة الميكانيكية تحتاج إلى وسط يهتز، كالماء أو الهواء، والموجة الكهرومغناطيسية مجالان كهربائي ومغناطيسي يهتزان. أما الموجة المادية فلا هذه ولا تلك، وسنعرف في الصفحات القادمة أن الكمية التي تتغير فيها اسمها دالة الموجة.
+وهل الضوء موجة مادية؟ كلا، لأن الموجة المادية ليست ميكانيكية ولا كهرومغناطيسية، بينما الضوء موجة كهرومغناطيسية.
+سابعاً: الرزمة الموجية.
+كيف نمثل جسيماً، وهو شيء موجود في مكان محدد، بموجة، والموجة الاعتيادية ممتدة بلا نهاية؟ الحل هو الرزمة الموجية: في الموجة المادية يمثل الجسيم برزمة موجية، وهي موجة ذات مدى محدود في الفضاء، ويمكن الحصول عليها من إضافة وتراكب موجات مختلفة قليلاً بالطول الموجي، كما في الشكل (11).
+تخيل عدة موجات أطوالها متقاربة جداً: في منطقة صغيرة تتفق قممها فتقوي إحداها الأخرى، وفي كل مكان آخر تختلف فتلغي إحداها الأخرى. فلا يبقى إلا نبضة قصيرة محصورة في مكان محدد، وهذه النبضة هي الرزمة، وهي تتحرك مع الجسيم.
+ملاحظة للامتحان: تعريف الرزمة الموجية (وزاري 2018 و2024 بدورين): في الموجة المادية يمثل الجسيم برزمة موجية: موجة ذات مدى محدود في الفضاء، ويمكن الحصول عليها من إضافة وتراكب موجات مختلفة قليلاً بالطول الموجي.
+ولماذا نحتاج إلى أطوال موجية مختلفة قليلاً بالضبط؟ لأن موجة واحدة بطول موجي واحد تمتد في الفضاء كله بالشدة نفسها، فلا نستطيع أن نقول أين الجسيم. وكلما أضفنا موجات أكثر بمدى أوسع من الأطوال الموجية صغرت الرزمة وتحدد مكان الجسيم بدقة أكبر، لكن يصبح طوله الموجي، ومن ثم زخمه، أقل تحديداً. وهذه الملاحظة الصغيرة هي بذرة مبدأ اللادقة لهايزنبرك الذي سندرسه بعد صفحات قليلة.
+ثامناً: طول موجة دي برولي وعلامَ يعتمد.
+طول موجة دي برولي يساوي إتش على الزخم، ويساوي إتش على الكتلة في الانطلاق.
+هذه هي العلاقة نفسها التي اشتققناها للفوتون، لكننا الآن نطبقها على الجسيمات المادية، فزخم الجسيم هو كتلته في انطلاقه. والعلاقة توضح السلوك الثنائي للجسيم: الجهة اليمنى تحتوي المفهوم الجسيمي، أي الكتلة أو الزخم، والجهة اليسرى تحتوي المفهوم الموجي، أي الطول الموجي.
+ويعتمد طول موجة دي برولي على زخم الجسم، أي على كتلته وانطلاقه، والتناسب عكسي، لذا يقل الطول الموجي المصاحب للإلكترون بزيادة انطلاقه.
+ملاحظة للامتحان: علامَ يعتمد طول موجة دي برولي المصاحب للأجسام المتحركة؟ (وزاري 2022). الجواب: على زخم الجسم (كتلته وانطلاقه)، تناسب عكسي λ = h/(mv).
+خلاصة الصفحة.
+من hf = mc² نحصل على m = hf/c² ، ثم p = h/λ ، ثم λ = h/p: الطرف λ موجي والطرف p جسيمي.
+الطول الموجي للفوتون يتناسب عكسياً مع زخمه.
+فرضية دي برولي: في كل نظام ميكانيكي لا بد من وجود موجات تصاحب حركة الجسيمات المادية.
+الموجات المادية ليست ميكانيكية ولا كهرومغناطيسية، والضوء ليس موجة مادية.
+الرزمة الموجية: موجة ذات مدى محدود، ناتجة من تراكب موجات مختلفة قليلاً بالطول الموجي.
+λ = h/(mv): يقل الطول الموجي بزيادة الكتلة أو الانطلاق.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص32 · الحث الكهرومغناطيسي</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثاني الحث الكهرومغناطيسي. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثاني · الحث الكهرومغناطيسي · صفحة 32</span>
+<h1>السلك ذو الطول الثابت والمولد، والقلب الحديدي المقسم إلى سيقان معزولة، وقوانين القوة الدافعة الحركية</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/32.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة آخر سؤالين من أسئلة الفصل: سؤال تفكير عن صنع أفضل مولد من سلك محدد الطول، وسؤال عن الفائدة من تقسيم القلب الحديدي إلى سيقان معزولة. ثم نبدأ مسائل الفصل الثاني بالمجموعة الأولى: القوة الدافعة الكهربائية الحركية والتيار المحتث والقدرة، ونتعرف على القوانين التي سنستعملها.</p>
+</section>
+<section>
+<h2>أولاً: السؤال الرابع عشر، لفة واحدة أم لفتان أم ثلاث؟</h2>
+<p>عندك سلك طوله ثابت، وتريد أن تصنع منه ملف مولد بسيط يعطي أعظم قوة دافعة عند تدويره بسرعة زاوية معينة في مجال منتظم. هل تلفه لفة واحدة كبيرة، أم لفتين، أم ثلاث؟ قد تظن أن زيادة اللفات أفضل، لأن القوة الدافعة تتناسب مع عدد اللفات. لكن انتظر! الطول ثابت، فكلما زادت اللفات صغرت كل لفة.</p>
+<div class="f">εmax = N B A ω<small>المقدار الأعظم للقوة الدافعة يساوي عدد اللفات في كثافة الفيض في المساحة في السرعة الزاوية.</small></div>
+<p>بثبوت B وأوميغا تتناسب القوة الدافعة مع حاصل ضرب N في A. وطول السلك يساوي عدد اللفات في محيط اللفة، اثنين باي r، فإذا جعلناه لفتين صار نصف قطر اللفة نصف ما كان عليه، وإذا جعلناه ثلاث لفات صار الثلث. والمساحة تتناسب مع مربع نصف القطر:</p>
+<div class="f">ε2/ε1 = (2 × π(½ r1)²) / (1 × π r1²) = 2 × ¼ = ½<small>نسبة القوة الدافعة للفتين إلى لفة واحدة تساوي اثنين في ربع، أي نصفاً.</small></div>
+<div class="f">ε3/ε1 = (3 × π(⅓ r1)²) / (1 × π r1²) = 3 × 1/9 = ⅓<small>نسبة القوة الدافعة لثلاث لفات إلى لفة واحدة تساوي ثلاثة في تسع، أي ثلثاً.</small></div>
+<p>إذن القوة الدافعة تصبح نصف ما كانت عليه للفتين، وثلث ما كانت عليه لثلاث لفات. والسبب أن عدد اللفات يزداد بنسبة N، لكن المساحة تقل بنسبة N تربيع، فالخسارة أكبر من الربح. فاللفة الواحدة تعطي أعظم مقدار.</p>
+<p>ونستطيع أن نعمم النتيجة: إذا جعلنا السلك N لفة، صار نصف القطر واحداً على N من الأصل، وصارت المساحة واحداً على N تربيع، فيكون حاصل ضرب N في A واحداً على N من الأصل. أي إن القوة الدافعة تتناسب عكسياً مع عدد اللفات في هذه الحالة الخاصة، حالة السلك الثابت الطول. وانتبه إلى أن هذا لا يناقض القانون، فالقانون يقول إن القوة الدافعة تزداد بزيادة اللفات إذا بقيت المساحة ثابتة، أما هنا فالمساحة لم تبق ثابتة.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;gen&quot;, &quot;f&quot;: 2, &quot;N&quot;: 1, &quot;B&quot;: 0.5, &quot;A&quot;: 300, &quot;dc&quot;: false})">🔬 لفة واحدة كبيرة: لاحظ ذروة الفولطية</button>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;gen&quot;, &quot;f&quot;: 2, &quot;N&quot;: 2, &quot;B&quot;: 0.5, &quot;A&quot;: 75, &quot;dc&quot;: false})">🔬 السلك نفسه بلفتين: المساحة ربع والذروة نصف</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: نجعله بشكل ملف ذي لفة واحدة، لأن εmax = N B A ω تتناسب مع N A، وبثبوت طول السلك يقل نصف قطر اللفة بزيادة عدد اللفات، والمساحة تتناسب مع مربع نصف القطر، فتصبح القوة الدافعة نصف ما كانت عليه للفتين وثلثها لثلاث لفات.</div>
+</section>
+<section>
+<h2>ثانياً: السؤال الخامس عشر، لماذا يقسم القلب الحديدي إلى سيقان معزولة؟</h2>
+<p>في معظم الملفات، كالمحولات والمحركات، يصنع القلب بشكل سيقان أو صفائح متوازية من الحديد المطاوع، معزولة عن بعضها عزلاً كهربائياً ومكبوسة كبساً شديداً، بدلاً من قطعة حديد واحدة مصمتة. لماذا؟ لأن القلب الحديدي يقع داخل مجال مغناطيسي متغير، فتتولد فيه تيارات دوامة، وهذه التيارات تحول جزءاً من الطاقة إلى حرارة على وفق قانون جول، فتسخن القلب وتضيع الطاقة.</p>
+<p>وعندما نقسم القلب إلى سيقان معزولة، لا تستطيع التيارات الدوامة أن تدور في حلقات كبيرة عبر القلب كله، لأن العازل يقطع طريقها، فتزداد المقاومة الكهربائية إلى حد كبير، فيقل مقدار التيارات الدوامة، فتقل الطاقة المتبددة بشكل حرارة. وتشبيه ذلك: إذا قسمت ساحة كبيرة بجدران كثيرة فإن الناس لا يستطيعون الركض في دوائر واسعة فيها.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;eddy&quot;, &quot;slots&quot;: true})">🔬 الشقوق تقطع طريق التيارات الدوامة كما تقطعها طبقات العزل في القلب</button>
+<p>ولماذا تكبس السيقان كبساً شديداً؟ حتى يبقى حجم الحديد في القلب كبيراً ولا تتكون فجوات هوائية بين السيقان، فيبقى القلب قادراً على تركيز خطوط المجال المغناطيسي، أي نحافظ على فائدة الحديد ونتخلص من ضرر التيارات الدوامة. وهذا ما نراه في المحولات الكهربائية، فقلبها مصنوع من صفائح رقيقة معزولة ومكبوسة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: لتقليل مقدار التيارات الدوامة المتولدة في القلب، إذ تزداد المقاومة الكهربائية إلى حد كبير داخل السيقان المعزولة فيقل تبعاً لذلك مقدار التيارات الدوامة، فيقل مقدار الطاقة المتبددة بشكل حرارة على وفق قانون جول. وزاري ألفين وأربعة عشر وألفين وثلاثة وعشرين وألفين وستة وعشرين.</div>
+<p>تذكر أن التيارات الدوامة ليست ضارة دائماً: فهي مفيدة في الطباخ الحثي والكوابح المغناطيسية، وضارة في قلوب المحولات والمحركات، لأنها تبدد الطاقة وترفع درجة الحرارة.</p>
+</section>
+<section>
+<h2>ثالثاً: مسائل الفصل، المجموعة الأولى: القوانين</h2>
+<p>ساق موصلة تنزلق على سكة موصلة داخل مجال مغناطيسي. نحتاج إلى أربعة قوانين. القانون الأول القوة الدافعة الحركية، وإذا كانت الحركة عمودية على المجال تكون الزاوية تسعين درجة وجيبها واحداً:</p>
+<div class="f">εmotional = v B ℓ sinθ<small>القوة الدافعة الحركية تساوي السرعة في كثافة الفيض في الطول في جيب الزاوية.</small></div>
+<div class="f">εmotional = v B ℓ  (θ = 90°)<small>وعندما تكون الحركة عمودية على المجال تساوي السرعة في كثافة الفيض في الطول.</small></div>
+<p>القانون الثاني التيار المحتث من قانون أوم، والقانون الثالث القوة الساحبة: إذا تحركت الساق بسرعة ثابتة فإن القوة الساحبة تساوي القوة المغناطيسية المعرقلة، لأن محصلة القوى صفر:</p>
+<div class="f">I = εmotional / R = v B ℓ / R<small>التيار المحتث يساوي القوة الدافعة الحركية مقسومة على المقاومة الكلية.</small></div>
+<div class="f">Fpull = FB = I B ℓ<small>القوة الساحبة تساوي القوة المغناطيسية المعرقلة وتساوي التيار في كثافة الفيض في الطول.</small></div>
+<p>والقانون الرابع القدرة: القدرة المكتسبة من الشغل الميكانيكي تساوي القدرة الكهربائية المتبددة في المقاومة، وهذا تطبيق لحفظ الطاقة. فلها أربع صيغ، اختر الأقرب لمعطياتك:</p>
+<div class="f">P = I εmotional = I² R = εmotional² / R = Fpull × v<small>القدرة تساوي التيار في القوة الدافعة، أو مربع التيار في المقاومة، أو مربع القوة الدافعة على المقاومة، أو القوة الساحبة في السرعة.</small></div>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;rod&quot;, &quot;B&quot;: 0.5, &quot;L&quot;: 1, &quot;v&quot;: 2, &quot;R&quot;: 4})">🔬 شاهد القوة الدافعة والتيار والقوة المعرقلة والقدرة معاً</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>ملاحظات المسائل: إذا كانت الساق موازية للفيض فالقوة الدافعة صفر. و R هي المقاومة الكلية للدائرة. وحوّل الأطوال إلى المتر قبل التعويض.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>بسلك ثابت الطول، اللفة الواحدة تعطي أعظم قوة دافعة، لأن المساحة تقل بنسبة N تربيع.</li><li>تقسيم القلب إلى سيقان معزولة يزيد المقاومة فيقلل التيارات الدوامة والحرارة الضائعة.</li><li>εmotional = v B ℓ sinθ و I = ε/R و Fpull = I B ℓ.</li><li>P = I ε = I² R = ε²/R = Fpull v.</li></ul>
+</section>
+<nav><a href="../31/index.html">→ الصفحة 31</a><a href="../33/index.html">الصفحة 33 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 32. السلك ذو الطول الثابت والمولد، والقلب الحديدي المقسم إلى سيقان معزولة، وقوانين القوة الدافعة الحركية.
+عزيزي الطالب، في هذه الصفحة آخر سؤالين من أسئلة الفصل: سؤال تفكير عن صنع أفضل مولد من سلك محدد الطول، وسؤال عن الفائدة من تقسيم القلب الحديدي إلى سيقان معزولة. ثم نبدأ مسائل الفصل الثاني بالمجموعة الأولى: القوة الدافعة الكهربائية الحركية والتيار المحتث والقدرة، ونتعرف على القوانين التي سنستعملها.
+أولاً: السؤال الرابع عشر، لفة واحدة أم لفتان أم ثلاث؟.
+عندك سلك طوله ثابت، وتريد أن تصنع منه ملف مولد بسيط يعطي أعظم قوة دافعة عند تدويره بسرعة زاوية معينة في مجال منتظم. هل تلفه لفة واحدة كبيرة، أم لفتين، أم ثلاث؟ قد تظن أن زيادة اللفات أفضل، لأن القوة الدافعة تتناسب مع عدد اللفات. لكن انتظر! الطول ثابت، فكلما زادت اللفات صغرت كل لفة.
+المقدار الأعظم للقوة الدافعة يساوي عدد اللفات في كثافة الفيض في المساحة في السرعة الزاوية.
+بثبوت B وأوميغا تتناسب القوة الدافعة مع حاصل ضرب N في A. وطول السلك يساوي عدد اللفات في محيط اللفة، اثنين باي r، فإذا جعلناه لفتين صار نصف قطر اللفة نصف ما كان عليه، وإذا جعلناه ثلاث لفات صار الثلث. والمساحة تتناسب مع مربع نصف القطر:.
+نسبة القوة الدافعة للفتين إلى لفة واحدة تساوي اثنين في ربع، أي نصفاً.
+نسبة القوة الدافعة لثلاث لفات إلى لفة واحدة تساوي ثلاثة في تسع، أي ثلثاً.
+إذن القوة الدافعة تصبح نصف ما كانت عليه للفتين، وثلث ما كانت عليه لثلاث لفات. والسبب أن عدد اللفات يزداد بنسبة N، لكن المساحة تقل بنسبة N تربيع، فالخسارة أكبر من الربح. فاللفة الواحدة تعطي أعظم مقدار.
+ونستطيع أن نعمم النتيجة: إذا جعلنا السلك N لفة، صار نصف القطر واحداً على N من الأصل، وصارت المساحة واحداً على N تربيع، فيكون حاصل ضرب N في A واحداً على N من الأصل. أي إن القوة الدافعة تتناسب عكسياً مع عدد اللفات في هذه الحالة الخاصة، حالة السلك الثابت الطول. وانتبه إلى أن هذا لا يناقض القانون، فالقانون يقول إن القوة الدافعة تزداد بزيادة اللفات إذا بقيت المساحة ثابتة، أما هنا فالمساحة لم تبق ثابتة.
+ملاحظة للامتحان: الجواب: نجعله بشكل ملف ذي لفة واحدة، لأن εmax = N B A ω تتناسب مع N A، وبثبوت طول السلك يقل نصف قطر اللفة بزيادة عدد اللفات، والمساحة تتناسب مع مربع نصف القطر، فتصبح القوة الدافعة نصف ما كانت عليه للفتين وثلثها لثلاث لفات.
+ثانياً: السؤال الخامس عشر، لماذا يقسم القلب الحديدي إلى سيقان معزولة؟.
+في معظم الملفات، كالمحولات والمحركات، يصنع القلب بشكل سيقان أو صفائح متوازية من الحديد المطاوع، معزولة عن بعضها عزلاً كهربائياً ومكبوسة كبساً شديداً، بدلاً من قطعة حديد واحدة مصمتة. لماذا؟ لأن القلب الحديدي يقع داخل مجال مغناطيسي متغير، فتتولد فيه تيارات دوامة، وهذه التيارات تحول جزءاً من الطاقة إلى حرارة على وفق قانون جول، فتسخن القلب وتضيع الطاقة.
+وعندما نقسم القلب إلى سيقان معزولة، لا تستطيع التيارات الدوامة أن تدور في حلقات كبيرة عبر القلب كله، لأن العازل يقطع طريقها، فتزداد المقاومة الكهربائية إلى حد كبير، فيقل مقدار التيارات الدوامة، فتقل الطاقة المتبددة بشكل حرارة. وتشبيه ذلك: إذا قسمت ساحة كبيرة بجدران كثيرة فإن الناس لا يستطيعون الركض في دوائر واسعة فيها.
+ولماذا تكبس السيقان كبساً شديداً؟ حتى يبقى حجم الحديد في القلب كبيراً ولا تتكون فجوات هوائية بين السيقان، فيبقى القلب قادراً على تركيز خطوط المجال المغناطيسي، أي نحافظ على فائدة الحديد ونتخلص من ضرر التيارات الدوامة. وهذا ما نراه في المحولات الكهربائية، فقلبها مصنوع من صفائح رقيقة معزولة ومكبوسة.
+ملاحظة للامتحان: الجواب الوزاري: لتقليل مقدار التيارات الدوامة المتولدة في القلب، إذ تزداد المقاومة الكهربائية إلى حد كبير داخل السيقان المعزولة فيقل تبعاً لذلك مقدار التيارات الدوامة، فيقل مقدار الطاقة المتبددة بشكل حرارة على وفق قانون جول. وزاري ألفين وأربعة عشر وألفين وثلاثة وعشرين وألفين وستة وعشرين.
+تذكر أن التيارات الدوامة ليست ضارة دائماً: فهي مفيدة في الطباخ الحثي والكوابح المغناطيسية، وضارة في قلوب المحولات والمحركات، لأنها تبدد الطاقة وترفع درجة الحرارة.
+ثالثاً: مسائل الفصل، المجموعة الأولى: القوانين.
+ساق موصلة تنزلق على سكة موصلة داخل مجال مغناطيسي. نحتاج إلى أربعة قوانين. القانون الأول القوة الدافعة الحركية، وإذا كانت الحركة عمودية على المجال تكون الزاوية تسعين درجة وجيبها واحداً:.
+القوة الدافعة الحركية تساوي السرعة في كثافة الفيض في الطول في جيب الزاوية.
+وعندما تكون الحركة عمودية على المجال تساوي السرعة في كثافة الفيض في الطول.
+القانون الثاني التيار المحتث من قانون أوم، والقانون الثالث القوة الساحبة: إذا تحركت الساق بسرعة ثابتة فإن القوة الساحبة تساوي القوة المغناطيسية المعرقلة، لأن محصلة القوى صفر:.
+التيار المحتث يساوي القوة الدافعة الحركية مقسومة على المقاومة الكلية.
+القوة الساحبة تساوي القوة المغناطيسية المعرقلة وتساوي التيار في كثافة الفيض في الطول.
+والقانون الرابع القدرة: القدرة المكتسبة من الشغل الميكانيكي تساوي القدرة الكهربائية المتبددة في المقاومة، وهذا تطبيق لحفظ الطاقة. فلها أربع صيغ، اختر الأقرب لمعطياتك:.
+القدرة تساوي التيار في القوة الدافعة، أو مربع التيار في المقاومة، أو مربع القوة الدافعة على المقاومة، أو القوة الساحبة في السرعة.
+ملاحظة للامتحان: ملاحظات المسائل: إذا كانت الساق موازية للفيض فالقوة الدافعة صفر. و R هي المقاومة الكلية للدائرة. وحوّل الأطوال إلى المتر قبل التعويض.
+خلاصة الصفحة.
+بسلك ثابت الطول، اللفة الواحدة تعطي أعظم قوة دافعة، لأن المساحة تقل بنسبة N تربيع.
+تقسيم القلب إلى سيقان معزولة يزيد المقاومة فيقلل التيارات الدوامة والحرارة الضائعة.
+εmotional = v B ℓ sinθ و I = ε/R و Fpull = I B ℓ.
+P = I ε = I² R = ε²/R = Fpull v.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

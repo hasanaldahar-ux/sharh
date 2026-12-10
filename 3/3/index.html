@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص3 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 3</span>
+<h1>دائرة تيار متناوب الحمل فيها مقاومة صرف: الفولطية والتيار بطور واحد</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/3.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، نبدأ الآن دراسة أنواع الحمل في دوائر التيار المتناوب واحداً واحداً، وأبسطها الحمل الذي يتكون من مقاومة صرف. في هذه الصفحة نوضح العلاقة بين الفولطية والتيار في هذه الدائرة، ونرسم المخطط البياني والمخطط الطوري، ثم نجيب عن سؤال التفكير في آخر الصفحة.</p>
+</section>
+<section>
+<h2>أولاً: الفكرة البسيطة</h2>
+<p>المقاومة الصرف عنصر بسيط جداً لا يخزن طاقة، لا في مجال مغناطيسي كالمحث، ولا في مجال كهربائي كالمتسعة. كل ما تفعله أنها تعيق التيار وتحول الطاقة الكهربائية إلى حرارة. ولأنها لا تخزن شيئاً، فهي تستجيب للفولطية فوراً: كلما زادت الفولطية زاد التيار في اللحظة نفسها، وكلما قلت قل، وعندما تنعكس تنعكس معها.</p>
+<p>ويمكن أن نشبه ذلك بدفع عربة على أرض رملية خشنة: كلما دفعت بقوة أكبر تحركت أسرع في اللحظة نفسها، وإذا توقفت عن الدفع توقفت العربة فوراً، فلا يوجد تأخير بين الدفع والحركة.</p>
+</section>
+<section>
+<h2>ثانياً: العلاقة بين الفولطية والتيار في المقاومة الصرف</h2>
+<p>السؤال: وضح العلاقة بين الفولطية والتيار في دائرة تيار متناوب الحمل فيها مقاومة صرف، مع ذكر العلاقة الرياضية لكل منهما.</p>
+<p>نربط مقاومة صرفاً R بين قطبي مصدر للفولطية المتناوبة، ويرمز للمصدر المتناوب بالرمز موجة صغيرة داخل دائرة، كما في الشكل خمسة. فنجد أن موجة التيار تتغير بشكل منحنٍ جيبي، وموجة الفولطية تتغير بشكل منحنٍ جيبي أيضاً، وكلاهما يتغيران مع الزمن بالكيفية نفسها: يبدآن من الصفر معاً، ويبلغان القمة معاً، ويرجعان إلى الصفر معاً، فيقال إنهما يتغيران بطور واحد، كما في الشكل ستة.</p>
+<div class="f">VR = Vm sin(ωt)<small>الفولطية عبر المقاومة تساوي في إم في جيب أوميغا تي.</small></div>
+<div class="f">IR = Im sin(ωt)<small>التيار في المقاومة يساوي آي إم في جيب أوميغا تي.</small></div>
+<p>لاحظ أن الزاوية داخل الجيب في العلاقتين واحدة، وهي ωt، ولا يوجد أي زاوية إضافية، وهذا هو المعنى الرياضي لكلمة بطور واحد.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;R&quot;, &quot;f&quot;: 1, &quot;Vm&quot;: 12})">🔬 شاهد منحني الفولطية ومنحني التيار يبلغان القمة معاً</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: إذا ربطنا مقاومة صرفاً R بين قطبي مصدر للفولطية المتناوبة فإن موجة التيار تتغير بشكل منحنٍ جيبي، وموجة الفولطية تتغير بشكل منحنٍ جيبي أيضاً، وكلاهما يتغيران مع الزمن بالكيفية نفسها، فيقال إنهما يتغيران بطور واحد، وتكتب VR = Vm sin(ωt) و IR = Im sin(ωt). ولا تنس رسم الدائرة والمخطط البياني.</div>
+</section>
+<section>
+<h2>ثالثاً: قراءة المخطط البياني، الشكل ستة</h2>
+<p>في المخطط البياني يمثل المحور الأفقي الزمن، ويمثل المحور الشاقولي الفولطية والتيار. منحني الفولطية أطول لأن قمته Vm، ومنحني التيار أقصر لأن قمته Im، لكن المهم أن القمتين تقعان عند الزمن نفسه، وهو ربع الدورة، وأن المنحنيين يقطعان محور الزمن معاً عند نصف الدورة T على اثنين، وعند نهاية الدورة T. إذن لا يسبق أحدهما الآخر.</p>
+</section>
+<section>
+<h2>مثال تطبيقي للتوضيح</h2>
+<p>لنفرض أن مقاومة صرفاً مقدارها أربعة أوم ربطت بمصدر متناوب المقدار الأعظم لفولطيته اثنا عشر فولط. المقدار الأعظم للتيار يساوي Vm على R، أي اثني عشر على أربعة، فيساوي ثلاثة أمبير.</p>
+<div class="f">Im = Vm / R = 12 / 4 = 3 A<small>آي إم تساوي في إم على آر، تساوي اثني عشر على أربعة، تساوي ثلاثة أمبير.</small></div>
+<p>والآن لنحسب المقادير الآنية عندما تكون زاوية الطور ثلاثين درجة. جيب ثلاثين درجة يساوي نصفاً، فتكون الفولطية الآنية ستة فولطات، ويكون التيار الآني واحداً ونصف أمبير. وعند زاوية تسعين درجة تكون الفولطية اثني عشر فولطاً والتيار ثلاثة أمبيرات. وعند مئة وثمانين درجة يكون كلاهما صفراً. لاحظ أن النسبة بين الفولطية الآنية والتيار الآني تبقى أربعة أوم في كل لحظة، وهذا دليل آخر على أنهما بطور واحد.</p>
+<div class="f">VR / IR = 6 / 1.5 = 4 Ω = R<small>في آر على آي آر يساوي ستة على واحد ونصف، يساوي أربعة أوم، وهو مقدار المقاومة.</small></div>
+</section>
+<section>
+<h2>رابعاً: المخطط الطوري والمخطط الاتجاهي</h2>
+<p>السؤال: ما علاقة الطور بين متجه الطور للفولطية ومتجه الطور للتيار في دائرة تيار متناوب تحتوي مقاومة صرفاً؟ وكيف يرسمان للتبسيط؟</p>
+<p>من ملاحظة الشكل سبعة a نجد أن متجه الطور للفولطية Vm ومتجه الطور للتيار Im متطابقان ومتلازمان، أي أحدهما فوق الآخر دائماً. وهذا يعني أنهما يدوران حول نقطة الأصل O بطور واحد، وباتجاه معاكس لدوران عقارب الساعة، أي إن زاوية فرق الطور بينهما صفر. أما زاوية الطور التي يدور بها كل منهما فمتساوية ومقدارها ωt.</p>
+<p>وتخيل عقربين في ساعة يدوران بالسرعة نفسها ومن الموضع نفسه: سيبقيان متطابقين أحدهما فوق الآخر طوال الوقت، وإن اختلف طولاهما. هذا بالضبط حال متجهي الفولطية والتيار في المقاومة الصرف.</p>
+<div class="f">Φ = 0<small>زاوية فرق الطور تساوي صفراً.</small></div>
+<p>وللتبسيط يمكن رسم المتجهين على المحور الأفقي x في اللحظة t تساوي صفراً، أي عند زاوية طور صفر، كما في الشكل سبعة b، ويسمى هذا الرسم المخطط الاتجاهي. فنرسم سهماً قصيراً يمثل Im وسهماً أطول فوقه على المحور نفسه يمثل Vm.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;R&quot;, &quot;f&quot;: 0.3, &quot;Vm&quot;: 12})">🔬 راقب متجهي الفولطية والتيار يدوران متطابقين</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: متجه الطور للفولطية Vm ومتجه الطور للتيار Im متطابقان ومتلازمان، أي يدوران حول نقطة الأصل بطور واحد وباتجاه معاكس لدوران عقارب الساعة، فزاوية فرق الطور بينهما صفر، وزاوية الطور لكل منهما متساوية ومقدارها ωt. وللتبسيط يرسمان على المحور الأفقي x عند t = 0، أي عند ωt = 0.</div>
+</section>
+<section>
+<h2>خامساً: فكّر، متى تكون VR = Vm و IR = Im؟</h2>
+<p>السؤال: ما قياس زاوية الطور ωt لكل من متجه الطور للفولطية ومتجه الطور للتيار في الحالة التي يكون عندها VR مساوياً Vm، وكذلك IR مساوياً Im؟</p>
+<p>الحل خطوة خطوة. نبدأ من العلاقة VR = Vm sin(ωt). لكي تساوي VR المقدار Vm يجب أن يكون جيب الزاوية مساوياً واحداً. والجيب يساوي واحداً عندما تكون الزاوية تسعين درجة، أي باي على اثنين راديان. إذن ωt تساوي باي على اثنين.</p>
+<div class="f">sin(π/2) = 1  ⟹  VR = Vm<small>جيب باي على اثنين يساوي واحداً، إذن في آر تساوي في إم.</small></div>
+<p>والأمر نفسه للتيار، لأن IR = Im sin(ωt)، فعندما تكون الزاوية باي على اثنين يكون IR مساوياً Im. ومعنى ذلك في المخطط الطوري أن المتجهين يكونان في تلك اللحظة على المحور الشاقولي تماماً، فيكون المسقط مساوياً لطول المتجه كله. وهذا يؤكد أن الفولطية والتيار بطور واحد، فيبلغان مقداريهما الأعظمين معاً.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: قياسها ωt = π/2، أي تسعون درجة، لأن VR = Vm sin(ωt)، فعندما ωt = π/2 يكون sin(π/2) = 1 فتكون VR = Vm، وكذلك IR = Im sin(π/2) = Im، فالفولطية والتيار بطور واحد يبلغان مقداريهما الأعظمين معاً.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>في المقاومة الصرف: VR = Vm sin(ωt) و IR = Im sin(ωt).</li><li>الفولطية والتيار يتغيران بطور واحد، فزاوية فرق الطور Φ = 0.</li><li>متجها الطور متطابقان ومتلازمان ويدوران بعكس عقارب الساعة بزاوية ωt.</li><li>للتبسيط يرسمان على المحور الأفقي عند t = 0.</li><li>يبلغ التيار والفولطية مقداريهما الأعظمين معاً عندما ωt = π/2.</li></ul>
+</section>
+<nav><a href="../2/index.html">→ الصفحة 2</a><a href="../4/index.html">الصفحة 4 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 3. دائرة تيار متناوب الحمل فيها مقاومة صرف: الفولطية والتيار بطور واحد.
+عزيزي الطالب، نبدأ الآن دراسة أنواع الحمل في دوائر التيار المتناوب واحداً واحداً، وأبسطها الحمل الذي يتكون من مقاومة صرف. في هذه الصفحة نوضح العلاقة بين الفولطية والتيار في هذه الدائرة، ونرسم المخطط البياني والمخطط الطوري، ثم نجيب عن سؤال التفكير في آخر الصفحة.
+أولاً: الفكرة البسيطة.
+المقاومة الصرف عنصر بسيط جداً لا يخزن طاقة، لا في مجال مغناطيسي كالمحث، ولا في مجال كهربائي كالمتسعة. كل ما تفعله أنها تعيق التيار وتحول الطاقة الكهربائية إلى حرارة. ولأنها لا تخزن شيئاً، فهي تستجيب للفولطية فوراً: كلما زادت الفولطية زاد التيار في اللحظة نفسها، وكلما قلت قل، وعندما تنعكس تنعكس معها.
+ويمكن أن نشبه ذلك بدفع عربة على أرض رملية خشنة: كلما دفعت بقوة أكبر تحركت أسرع في اللحظة نفسها، وإذا توقفت عن الدفع توقفت العربة فوراً، فلا يوجد تأخير بين الدفع والحركة.
+ثانياً: العلاقة بين الفولطية والتيار في المقاومة الصرف.
+السؤال: وضح العلاقة بين الفولطية والتيار في دائرة تيار متناوب الحمل فيها مقاومة صرف، مع ذكر العلاقة الرياضية لكل منهما.
+نربط مقاومة صرفاً R بين قطبي مصدر للفولطية المتناوبة، ويرمز للمصدر المتناوب بالرمز موجة صغيرة داخل دائرة، كما في الشكل خمسة. فنجد أن موجة التيار تتغير بشكل منحنٍ جيبي، وموجة الفولطية تتغير بشكل منحنٍ جيبي أيضاً، وكلاهما يتغيران مع الزمن بالكيفية نفسها: يبدآن من الصفر معاً، ويبلغان القمة معاً، ويرجعان إلى الصفر معاً، فيقال إنهما يتغيران بطور واحد، كما في الشكل ستة.
+الفولطية عبر المقاومة تساوي في إم في جيب أوميغا تي.
+التيار في المقاومة يساوي آي إم في جيب أوميغا تي.
+لاحظ أن الزاوية داخل الجيب في العلاقتين واحدة، وهي ωt، ولا يوجد أي زاوية إضافية، وهذا هو المعنى الرياضي لكلمة بطور واحد.
+ملاحظة للامتحان: الجواب الوزاري: إذا ربطنا مقاومة صرفاً R بين قطبي مصدر للفولطية المتناوبة فإن موجة التيار تتغير بشكل منحنٍ جيبي، وموجة الفولطية تتغير بشكل منحنٍ جيبي أيضاً، وكلاهما يتغيران مع الزمن بالكيفية نفسها، فيقال إنهما يتغيران بطور واحد، وتكتب VR = Vm sin(ωt) و IR = Im sin(ωt). ولا تنس رسم الدائرة والمخطط البياني.
+ثالثاً: قراءة المخطط البياني، الشكل ستة.
+في المخطط البياني يمثل المحور الأفقي الزمن، ويمثل المحور الشاقولي الفولطية والتيار. منحني الفولطية أطول لأن قمته Vm، ومنحني التيار أقصر لأن قمته Im، لكن المهم أن القمتين تقعان عند الزمن نفسه، وهو ربع الدورة، وأن المنحنيين يقطعان محور الزمن معاً عند نصف الدورة T على اثنين، وعند نهاية الدورة T. إذن لا يسبق أحدهما الآخر.
+مثال تطبيقي للتوضيح.
+لنفرض أن مقاومة صرفاً مقدارها أربعة أوم ربطت بمصدر متناوب المقدار الأعظم لفولطيته اثنا عشر فولط. المقدار الأعظم للتيار يساوي Vm على R، أي اثني عشر على أربعة، فيساوي ثلاثة أمبير.
+آي إم تساوي في إم على آر، تساوي اثني عشر على أربعة، تساوي ثلاثة أمبير.
+والآن لنحسب المقادير الآنية عندما تكون زاوية الطور ثلاثين درجة. جيب ثلاثين درجة يساوي نصفاً، فتكون الفولطية الآنية ستة فولطات، ويكون التيار الآني واحداً ونصف أمبير. وعند زاوية تسعين درجة تكون الفولطية اثني عشر فولطاً والتيار ثلاثة أمبيرات. وعند مئة وثمانين درجة يكون كلاهما صفراً. لاحظ أن النسبة بين الفولطية الآنية والتيار الآني تبقى أربعة أوم في كل لحظة، وهذا دليل آخر على أنهما بطور واحد.
+في آر على آي آر يساوي ستة على واحد ونصف، يساوي أربعة أوم، وهو مقدار المقاومة.
+رابعاً: المخطط الطوري والمخطط الاتجاهي.
+السؤال: ما علاقة الطور بين متجه الطور للفولطية ومتجه الطور للتيار في دائرة تيار متناوب تحتوي مقاومة صرفاً؟ وكيف يرسمان للتبسيط؟.
+من ملاحظة الشكل سبعة a نجد أن متجه الطور للفولطية Vm ومتجه الطور للتيار Im متطابقان ومتلازمان، أي أحدهما فوق الآخر دائماً. وهذا يعني أنهما يدوران حول نقطة الأصل O بطور واحد، وباتجاه معاكس لدوران عقارب الساعة، أي إن زاوية فرق الطور بينهما صفر. أما زاوية الطور التي يدور بها كل منهما فمتساوية ومقدارها ωt.
+وتخيل عقربين في ساعة يدوران بالسرعة نفسها ومن الموضع نفسه: سيبقيان متطابقين أحدهما فوق الآخر طوال الوقت، وإن اختلف طولاهما. هذا بالضبط حال متجهي الفولطية والتيار في المقاومة الصرف.
+زاوية فرق الطور تساوي صفراً.
+وللتبسيط يمكن رسم المتجهين على المحور الأفقي x في اللحظة t تساوي صفراً، أي عند زاوية طور صفر، كما في الشكل سبعة b، ويسمى هذا الرسم المخطط الاتجاهي. فنرسم سهماً قصيراً يمثل Im وسهماً أطول فوقه على المحور نفسه يمثل Vm.
+ملاحظة للامتحان: الجواب الوزاري: متجه الطور للفولطية Vm ومتجه الطور للتيار Im متطابقان ومتلازمان، أي يدوران حول نقطة الأصل بطور واحد وباتجاه معاكس لدوران عقارب الساعة، فزاوية فرق الطور بينهما صفر، وزاوية الطور لكل منهما متساوية ومقدارها ωt. وللتبسيط يرسمان على المحور الأفقي x عند t = 0، أي عند ωt = 0.
+خامساً: فكّر، متى تكون VR = Vm و IR = Im؟.
+السؤال: ما قياس زاوية الطور ωt لكل من متجه الطور للفولطية ومتجه الطور للتيار في الحالة التي يكون عندها VR مساوياً Vm، وكذلك IR مساوياً Im؟.
+الحل خطوة خطوة. نبدأ من العلاقة VR = Vm sin(ωt). لكي تساوي VR المقدار Vm يجب أن يكون جيب الزاوية مساوياً واحداً. والجيب يساوي واحداً عندما تكون الزاوية تسعين درجة، أي باي على اثنين راديان. إذن ωt تساوي باي على اثنين.
+جيب باي على اثنين يساوي واحداً، إذن في آر تساوي في إم.
+والأمر نفسه للتيار، لأن IR = Im sin(ωt)، فعندما تكون الزاوية باي على اثنين يكون IR مساوياً Im. ومعنى ذلك في المخطط الطوري أن المتجهين يكونان في تلك اللحظة على المحور الشاقولي تماماً، فيكون المسقط مساوياً لطول المتجه كله. وهذا يؤكد أن الفولطية والتيار بطور واحد، فيبلغان مقداريهما الأعظمين معاً.
+ملاحظة للامتحان: الجواب: قياسها ωt = π/2، أي تسعون درجة، لأن VR = Vm sin(ωt)، فعندما ωt = π/2 يكون sin(π/2) = 1 فتكون VR = Vm، وكذلك IR = Im sin(π/2) = Im، فالفولطية والتيار بطور واحد يبلغان مقداريهما الأعظمين معاً.
+خلاصة الصفحة.
+في المقاومة الصرف: VR = Vm sin(ωt) و IR = Im sin(ωt).
+الفولطية والتيار يتغيران بطور واحد، فزاوية فرق الطور Φ = 0.
+متجها الطور متطابقان ومتلازمان ويدوران بعكس عقارب الساعة بزاوية ωt.
+للتبسيط يرسمان على المحور الأفقي عند t = 0.
+يبلغ التيار والفولطية مقداريهما الأعظمين معاً عندما ωt = π/2.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

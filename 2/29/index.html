@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص29 · الحث الكهرومغناطيسي</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثاني الحث الكهرومغناطيسي. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثاني · الحث الكهرومغناطيسي · صفحة 29</span>
+<h1>السؤالان الثاني عشر والثالث عشر، وأسئلة التعليل، وكشف نوع المجال، واشتقاق دالتي الفيض والقوة الدافعة</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/29.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، نختم في هذه الصفحة أسئلة الاختيار بسؤالين، ثم ننتقل إلى السؤال الثاني الذي يحتوي على ثلاثة تعليلات سبق شرحها، ثم أسئلة مهمة: كيف نعرف عملياً نوع المجال في حيز ما، وكيف نثبت رياضياً أن الفيض دالة جيب تمام والقوة الدافعة دالة جيبية، ثم المجالات غير المستقرة، وتطبيقات التيارات الدوامة.</p>
+<div class="quiz"><div class="simt">📝 اختبر نفسك: اضغط على الإجابة التي تراها صحيحة</div><div class="q"><div class="qq">1. عندما تدور حلقة موصلة حول محور شاقولي موازٍ لوجهها وعمودي على فيض أفقي منتظم، فإن قطبية القوة الدافعة المحتثة تتغير جيبياً وتنعكس مرتين خلال كل:</div><div class="qo"><button data-ok="1">a) دورة واحدة</button><button data-ok="0">b) ربع دورة</button><button data-ok="0">c) نصف دورة</button><button data-ok="0">d) دورتين</button></div><div class="qw">✓ ε = εmax sin(ωt) تنعكس إشارتها عند ωt = π وعند ωt = 2π، أي مرتين في الدورة الواحدة.</div></div><div class="q"><div class="qq">2. معامل الحث الذاتي لملف لا يعتمد على:</div><div class="qo"><button data-ok="0">a) عدد لفات الملف</button><button data-ok="0">b) الشكل الهندسي للملف</button><button data-ok="1">c) المعدل الزمني للتغير في التيار المنساب في الملف</button><button data-ok="0">d) النفوذية المغناطيسية للوسط في جوف الملف</button></div><div class="qw">✓ يتوقف L على عدد اللفات والحجم والشكل الهندسي والنفوذية المغناطيسية لجوف الملف فقط.</div></div></div>
+<p>شرح السؤال الثاني عشر: في نصف الدورة الأول يكون جيب الزاوية موجباً فتكون القوة الدافعة موجبة، وفي نصف الدورة الثاني يكون سالباً. فالإشارة تنقلب عند منتصف الدورة، ثم تنقلب مرة ثانية عند نهايتها لتعود موجبة في الدورة التالية. إذن انعكاسان في كل دورة واحدة، ولهذا يتغير اتجاه التيار المتناوب في بيوتنا مئة مرة في الثانية لأن تردده خمسون هيرتز.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;gen&quot;, &quot;f&quot;: 0.5, &quot;N&quot;: 50, &quot;B&quot;: 0.5, &quot;A&quot;: 100, &quot;dc&quot;: false})">🔬 أبطئ دوران الملف وعدّ مرات انعكاس القطبية في الدورة الواحدة</button>
+<p>وشرح السؤال الثالث عشر نعرفه من الصفحة الحادية والعشرين: معامل الحث الذاتي صفة لبناء الملف، ولا علاقة له بسرعة تغير التيار.</p>
+<p>وتذكر أن هذه الأسئلة تأتي في الامتحان أحياناً بصيغة صح أو خطأ، مثل: معامل الحث الذاتي يزداد بازدياد التيار المنساب في الملف، والجواب خطأ، لأن L لا يعتمد على التيار ولا على معدل تغيره.</p>
+</section>
+<section>
+<h2>السؤال الثاني: علل</h2>
+<p>التعليل الأول: توهج مصباح النيون لحظة فتح المفتاح وعدم توهجه عند إغلاقه، وقد شرحناه مفصلاً مع النشاط: التلاشي السريع للتيار يولد قوة دافعة ذاتية كبيرة فيعمل الملف كمصدر طاقة، أما عند الإغلاق فالنمو بطيء والفولطية غير كافية.</p>
+<p>التعليل الثاني: غليان الماء في الإناء المعدني على الطباخ الحثي دون الإناء الزجاجي، لأن المجال المتناوب يولد تيارات دوامة في قاعدة الإناء المعدني فيسخن، والزجاج عازل لا تتولد فيه تيارات دوامة.</p>
+<p>التعليل الثالث: تغير التيار في أحد ملفين متجاورين يولد تياراً محتثاً في الآخر، لأن تغير تيار الابتدائي يغير الفيض الذي يخترق الثانوي فتتولد فيه قوة دافعة محتثة على وفق قانون فراداي.</p>
+</section>
+<section>
+<h2>السؤال الثالث: كيف تعرف عملياً نوع المجال في حيز معين؟</h2>
+<p>الفكرة الأساسية أن المجال الكهربائي يؤثر في الشحنة سواء كانت ساكنة أم متحركة، أما المجال المغناطيسي فلا يؤثر إلا في الشحنة المتحركة، وبشرط ألا تتحرك موازية لخطوطه. نضع في الحيز شحنة اختبارية ساكنة: فإذا تأثرت بقوة وتحركت، فالمجال كهربائي. وإذا لم تتأثر بقوة وهي ساكنة، نقذفها في الحيز بسرعة معينة: فإذا انحرفت عن مسارها بقوة عمودية على اتجاه سرعتها، فالمجال مغناطيسي.</p>
+<p>تشبيه: المجال الكهربائي يشبه ريحاً تدفع كل شيء في طريقها، الواقف والمتحرك، أما المجال المغناطيسي فيشبه أرضاً مائلة لا تؤثر إلا في من يجري عليها، فتحرفه جانباً.</p>
+<p>ولماذا نشترط أن تقذف الشحنة باتجاه لا يوازي المجال؟ لأن القوة المغناطيسية تساوي q v B sinθ، فإذا تحركت الشحنة موازية لخطوط المجال المغناطيسي كانت الزاوية صفراً والقوة صفراً، فنظن خطأً أنه لا يوجد مجال. لذلك نقذفها بأكثر من اتجاه حتى نتأكد.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>جواب مختصر: نضع شحنة اختبارية ساكنة في الحيز، فإذا تأثرت بقوة فالمجال كهربائي. وإذا لم تتأثر نقذفها بسرعة باتجاه لا يوازي المجال المتوقع، فإذا تأثرت بقوة حرفتها عن مسارها فالمجال مغناطيسي. وهذا السؤال جاء في ثماني دورات وزارية.</div>
+</section>
+<section>
+<h2>السؤال الرابع: لماذا الفيض جيب تمام والقوة الدافعة جيب؟</h2>
+<p>نبدأ من تعريف الفيض الذي يخترق اللفة الواحدة، حيث θ الزاوية بين متجه المساحة ومتجه كثافة الفيض:</p>
+<div class="f">ΦB = A B cosθ<small>الفيض يساوي المساحة في كثافة الفيض في جيب تمام الزاوية.</small></div>
+<p>الملف يدور بسرعة زاوية منتظمة أوميغا، فالزاوية تزداد بانتظام مع الزمن، θ تساوي أوميغا t، فنعوض:</p>
+<div class="f">ΦB = A B cos(ωt)<small>الفيض يساوي A B في جيب تمام أوميغا t، فهو دالة جيب تمام.</small></div>
+<p>والمعدل الزمني لتغير جيب تمام أوميغا t يساوي سالب أوميغا في جيب أوميغا t، فيكون معدل تغير الفيض:</p>
+<div class="f">ΔΦB/Δt = −A B ω sin(ωt)<small>المعدل الزمني لتغير الفيض يساوي سالب A B أوميغا في جيب أوميغا t.</small></div>
+<p>ونعوض في قانون فراداي للملف ذي N لفة، فتلتقي الإشارتان السالبتان وتصبح النتيجة موجبة:</p>
+<div class="f">εind = −N ΔΦB/Δt = N B A ω sin(ωt)<small>القوة الدافعة المحتثة تساوي N B A أوميغا في جيب أوميغا t، فهي دالة جيبية.</small></div>
+<p>ولاحظ المعنى الفيزيائي: عندما يكون الفيض أعظم ما يمكن، أي مستوى الملف عمودي على المجال، يكون معدل تغيره صفراً فتكون القوة الدافعة صفراً. وعندما يكون الفيض صفراً، أي مستوى الملف موازٍ للمجال، يكون معدل تغيره أعظم ما يمكن فتكون القوة الدافعة أعظم ما يمكن.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;gen&quot;, &quot;f&quot;: 1, &quot;N&quot;: 50, &quot;B&quot;: 0.5, &quot;A&quot;: 100, &quot;dc&quot;: false})">🔬 قارن منحني الفيض بمنحني القوة الدافعة: عندما يكون أحدهما أعظم يكون الآخر صفراً</button>
+<p>وهذا الاشتقاق يجيب عن السؤال الوزاري بالصيغة المطلوبة: الفيض دالة جيب تمام لأنه يتناسب مع cos(ωt)، والقوة الدافعة دالة جيبية لأنها تتناسب مع معدل تغير الفيض، ومعدل تغير جيب التمام دالة جيبية. وتذكر أن المقدار الأعظم للقوة الدافعة هو N B A ω، ويحصل عندما يكون جيب أوميغا t مساوياً للواحد، أي عندما تكون الزاوية تسعين درجة.</p>
+</section>
+<section>
+<h2>السؤال الخامس والسؤال السادس</h2>
+<p>السؤال الخامس: ما المقصود بالمجالات الكهربائية غير المستقرة؟ هي المجالات الكهربائية التي تنشأ بوساطة التغيرات الحاصلة في الفيض المغناطيسي، وتسمى المجالات الكهربائية المحتثة.</p>
+<p>السؤال السادس: اذكر بعض المجالات التي تستثمر فيها التيارات الدوامة. ومن أمثلتها الطباخ الحثي الذي شرحناه، والكوابح المغناطيسية في القطارات الحديثة، إذ تولد التيارات الدوامة في الأجزاء المعدنية المتحركة قوة معرقلة للحركة على وفق قانون لنز فتبطئ القطار بلا احتكاك، وأفران الحث التي تصهر المعادن بحرارة التيارات الدوامة، وأجهزة كشف المعادن في المطارات. ارجع إلى البند الحادي عشر من الفصل لتكتب التوضيح الكامل كما في الكتاب.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;eddy&quot;, &quot;slots&quot;: false})">🔬 التيارات الدوامة تكبح حركة الصفيحة كما تكبح القطار</button>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>قطبية القوة الدافعة في المولد تنعكس مرتين في كل دورة واحدة.</li><li>L لا يعتمد على المعدل الزمني لتغير التيار.</li><li>الشحنة الساكنة تتأثر بالمجال الكهربائي فقط، والمتحركة تكشف المجال المغناطيسي.</li><li>ΦB = A B cos(ωt) و εind = N B A ω sin(ωt).</li><li>المجالات غير المستقرة تنشأ من تغير الفيض المغناطيسي.</li><li>تستثمر التيارات الدوامة في الطباخ الحثي والكوابح المغناطيسية وأفران الحث.</li></ul>
+</section>
+<nav><a href="../28/index.html">→ الصفحة 28</a><a href="../30/index.html">الصفحة 30 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 29. السؤالان الثاني عشر والثالث عشر، وأسئلة التعليل، وكشف نوع المجال، واشتقاق دالتي الفيض والقوة الدافعة.
+عزيزي الطالب، نختم في هذه الصفحة أسئلة الاختيار بسؤالين، ثم ننتقل إلى السؤال الثاني الذي يحتوي على ثلاثة تعليلات سبق شرحها، ثم أسئلة مهمة: كيف نعرف عملياً نوع المجال في حيز ما، وكيف نثبت رياضياً أن الفيض دالة جيب تمام والقوة الدافعة دالة جيبية، ثم المجالات غير المستقرة، وتطبيقات التيارات الدوامة.
+الفقرة الأولى: عندما تدور حلقة موصلة حول محور شاقولي موازٍ لوجهها وعمودي على فيض أفقي منتظم، فإن قطبية القوة الدافعة المحتثة تتغير جيبياً وتنعكس مرتين خلال كل. الجواب الصحيح: دورة واحدة. والسبب: ε = εmax sin(ωt) تنعكس إشارتها عند ωt = π وعند ωt = 2π، أي مرتين في الدورة الواحدة.
+الفقرة الثانية: معامل الحث الذاتي لملف لا يعتمد على. الجواب الصحيح: المعدل الزمني للتغير في التيار المنساب في الملف. والسبب: يتوقف L على عدد اللفات والحجم والشكل الهندسي والنفوذية المغناطيسية لجوف الملف فقط.
+شرح السؤال الثاني عشر: في نصف الدورة الأول يكون جيب الزاوية موجباً فتكون القوة الدافعة موجبة، وفي نصف الدورة الثاني يكون سالباً. فالإشارة تنقلب عند منتصف الدورة، ثم تنقلب مرة ثانية عند نهايتها لتعود موجبة في الدورة التالية. إذن انعكاسان في كل دورة واحدة، ولهذا يتغير اتجاه التيار المتناوب في بيوتنا مئة مرة في الثانية لأن تردده خمسون هيرتز.
+وشرح السؤال الثالث عشر نعرفه من الصفحة الحادية والعشرين: معامل الحث الذاتي صفة لبناء الملف، ولا علاقة له بسرعة تغير التيار.
+وتذكر أن هذه الأسئلة تأتي في الامتحان أحياناً بصيغة صح أو خطأ، مثل: معامل الحث الذاتي يزداد بازدياد التيار المنساب في الملف، والجواب خطأ، لأن L لا يعتمد على التيار ولا على معدل تغيره.
+السؤال الثاني: علل.
+التعليل الأول: توهج مصباح النيون لحظة فتح المفتاح وعدم توهجه عند إغلاقه، وقد شرحناه مفصلاً مع النشاط: التلاشي السريع للتيار يولد قوة دافعة ذاتية كبيرة فيعمل الملف كمصدر طاقة، أما عند الإغلاق فالنمو بطيء والفولطية غير كافية.
+التعليل الثاني: غليان الماء في الإناء المعدني على الطباخ الحثي دون الإناء الزجاجي، لأن المجال المتناوب يولد تيارات دوامة في قاعدة الإناء المعدني فيسخن، والزجاج عازل لا تتولد فيه تيارات دوامة.
+التعليل الثالث: تغير التيار في أحد ملفين متجاورين يولد تياراً محتثاً في الآخر، لأن تغير تيار الابتدائي يغير الفيض الذي يخترق الثانوي فتتولد فيه قوة دافعة محتثة على وفق قانون فراداي.
+السؤال الثالث: كيف تعرف عملياً نوع المجال في حيز معين؟.
+الفكرة الأساسية أن المجال الكهربائي يؤثر في الشحنة سواء كانت ساكنة أم متحركة، أما المجال المغناطيسي فلا يؤثر إلا في الشحنة المتحركة، وبشرط ألا تتحرك موازية لخطوطه. نضع في الحيز شحنة اختبارية ساكنة: فإذا تأثرت بقوة وتحركت، فالمجال كهربائي. وإذا لم تتأثر بقوة وهي ساكنة، نقذفها في الحيز بسرعة معينة: فإذا انحرفت عن مسارها بقوة عمودية على اتجاه سرعتها، فالمجال مغناطيسي.
+تشبيه: المجال الكهربائي يشبه ريحاً تدفع كل شيء في طريقها، الواقف والمتحرك، أما المجال المغناطيسي فيشبه أرضاً مائلة لا تؤثر إلا في من يجري عليها، فتحرفه جانباً.
+ولماذا نشترط أن تقذف الشحنة باتجاه لا يوازي المجال؟ لأن القوة المغناطيسية تساوي q v B sinθ، فإذا تحركت الشحنة موازية لخطوط المجال المغناطيسي كانت الزاوية صفراً والقوة صفراً، فنظن خطأً أنه لا يوجد مجال. لذلك نقذفها بأكثر من اتجاه حتى نتأكد.
+ملاحظة للامتحان: جواب مختصر: نضع شحنة اختبارية ساكنة في الحيز، فإذا تأثرت بقوة فالمجال كهربائي. وإذا لم تتأثر نقذفها بسرعة باتجاه لا يوازي المجال المتوقع، فإذا تأثرت بقوة حرفتها عن مسارها فالمجال مغناطيسي. وهذا السؤال جاء في ثماني دورات وزارية.
+السؤال الرابع: لماذا الفيض جيب تمام والقوة الدافعة جيب؟.
+نبدأ من تعريف الفيض الذي يخترق اللفة الواحدة، حيث θ الزاوية بين متجه المساحة ومتجه كثافة الفيض:.
+الفيض يساوي المساحة في كثافة الفيض في جيب تمام الزاوية.
+الملف يدور بسرعة زاوية منتظمة أوميغا، فالزاوية تزداد بانتظام مع الزمن، θ تساوي أوميغا t، فنعوض:.
+الفيض يساوي A B في جيب تمام أوميغا t، فهو دالة جيب تمام.
+والمعدل الزمني لتغير جيب تمام أوميغا t يساوي سالب أوميغا في جيب أوميغا t، فيكون معدل تغير الفيض:.
+المعدل الزمني لتغير الفيض يساوي سالب A B أوميغا في جيب أوميغا t.
+ونعوض في قانون فراداي للملف ذي N لفة، فتلتقي الإشارتان السالبتان وتصبح النتيجة موجبة:.
+القوة الدافعة المحتثة تساوي N B A أوميغا في جيب أوميغا t، فهي دالة جيبية.
+ولاحظ المعنى الفيزيائي: عندما يكون الفيض أعظم ما يمكن، أي مستوى الملف عمودي على المجال، يكون معدل تغيره صفراً فتكون القوة الدافعة صفراً. وعندما يكون الفيض صفراً، أي مستوى الملف موازٍ للمجال، يكون معدل تغيره أعظم ما يمكن فتكون القوة الدافعة أعظم ما يمكن.
+وهذا الاشتقاق يجيب عن السؤال الوزاري بالصيغة المطلوبة: الفيض دالة جيب تمام لأنه يتناسب مع cos(ωt)، والقوة الدافعة دالة جيبية لأنها تتناسب مع معدل تغير الفيض، ومعدل تغير جيب التمام دالة جيبية. وتذكر أن المقدار الأعظم للقوة الدافعة هو N B A ω، ويحصل عندما يكون جيب أوميغا t مساوياً للواحد، أي عندما تكون الزاوية تسعين درجة.
+السؤال الخامس والسؤال السادس.
+السؤال الخامس: ما المقصود بالمجالات الكهربائية غير المستقرة؟ هي المجالات الكهربائية التي تنشأ بوساطة التغيرات الحاصلة في الفيض المغناطيسي، وتسمى المجالات الكهربائية المحتثة.
+السؤال السادس: اذكر بعض المجالات التي تستثمر فيها التيارات الدوامة. ومن أمثلتها الطباخ الحثي الذي شرحناه، والكوابح المغناطيسية في القطارات الحديثة، إذ تولد التيارات الدوامة في الأجزاء المعدنية المتحركة قوة معرقلة للحركة على وفق قانون لنز فتبطئ القطار بلا احتكاك، وأفران الحث التي تصهر المعادن بحرارة التيارات الدوامة، وأجهزة كشف المعادن في المطارات. ارجع إلى البند الحادي عشر من الفصل لتكتب التوضيح الكامل كما في الكتاب.
+خلاصة الصفحة.
+قطبية القوة الدافعة في المولد تنعكس مرتين في كل دورة واحدة.
+L لا يعتمد على المعدل الزمني لتغير التيار.
+الشحنة الساكنة تتأثر بالمجال الكهربائي فقط، والمتحركة تكشف المجال المغناطيسي.
+ΦB = A B cos(ωt) و εind = N B A ω sin(ωt).
+المجالات غير المستقرة تنشأ من تغير الفيض المغناطيسي.
+تستثمر التيارات الدوامة في الطباخ الحثي والكوابح المغناطيسية وأفران الحث.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

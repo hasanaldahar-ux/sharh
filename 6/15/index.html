@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص15 · الفيزياء الحديثة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السادس الفيزياء الحديثة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السادس · الفيزياء الحديثة · صفحة 15</span>
+<h1>تكافؤ الكتلة والطاقة، وسر طاقة النجوم، وأسئلة الاختيار من الأول إلى السادس</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/15.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، نصل في هذه الصفحة إلى أشهر معادلة في تاريخ العلم: E = mc². سنفهم معناها، ونفسر بها سر طاقة النجوم، ثم نبدأ أسئلة الفصل السادس بأسئلة الاختيار من الأول إلى السادس، مع شرح كل خيار.</p>
+</section>
+<section>
+<h2>أولاً: كيف دمج أينشتين قانوني حفظ الطاقة والمادة؟</h2>
+<p>كان العلماء قبل أينشتين يعرفون قانونين منفصلين: قانون حفظ الكتلة، أي إن المادة لا تفنى ولا تستحدث، وقانون حفظ الطاقة. أما أينشتين فدمجهما في قانون واحد، بافتراض أن المادة يمكن أن تتحول إلى طاقة، إذ إن مقداراً ضئيلاً من الكتلة عندما يختفي ينتج عنه كمية كبيرة من الطاقة. فالكتلة والطاقة وجهان لشيء واحد.</p>
+</section>
+<section>
+<h2>ثانياً: مبدأ تكافؤ الكتلة والطاقة</h2>
+<p>الطاقة الناتجة عن كتلة معينة تساوي حاصل ضرب هذه الكتلة في مربع سرعة الضوء:</p>
+<div class="f">E = m c²<small>إي تساوي إم سي تربيع.</small></div>
+<p>وسر ضخامة الطاقة أن مربع سرعة الضوء عدد هائل: تسعة في عشرة أس ستة عشر. فكل كيلوغرام واحد من الكتلة يكافئ تسعين مليون مليار جول. وسنحسب في المسائل أن غراماً واحداً فقط من المادة لو تحول كلياً إلى طاقة لكفى عائلة أكثر من ألفي سنة.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;emc2&quot;, &quot;m&quot;: 0.001})">🔬 حوّل غراماً واحداً من المادة إلى طاقة وقارنها بما تستهلكه عائلة</button>
+<p>وانتبه إلى الوحدات عند استعمال المعادلة: الكتلة بالكيلوغرام دائماً، وسرعة الضوء بالمتر لكل ثانية، فتخرج الطاقة بالجول.</p>
+</section>
+<section>
+<h2>ثالثاً: سر طاقة النجوم وعمرها الطويل</h2>
+<p>الشمس تشع منذ مليارات السنين، فمن أين تأتي بكل هذه الطاقة؟ لو كانت تحترق كما يحترق الفحم لانطفأت منذ زمن بعيد. والجواب على ضوء معادلة أينشتين لتكافؤ الكتلة والطاقة: فالنجوم تفقد مقداراً قليلاً من كتلتها، أي مادتها، لتعطي طاقة تملأ بها الفضاء المحيط بها بأجمعه. وستعرف في الفصل التاسع أن ذلك يحصل بالاندماج النووي، حيث تتحد نوى الهيدروجين لتكوين الهيليوم، وكتلة الناتج أقل قليلاً من كتلة المتفاعلات، وهذا الفرق يتحول إلى طاقة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>كيف تفسر سر طاقة النجوم وعمرها الطويل؟ (وزاري 2020). الجواب: على ضوء معادلة أينشتين الخاصة بتكافؤ الكتلة والطاقة (E = mc²) ، فالنجوم تفقد مقداراً قليلاً من كتلتها (مادتها) لتعطي طاقة تملأ بها الفضاء المحيط بها بأجمعه.</div>
+<p>وقد تسأل: لماذا لا نلاحظ نقصان الكتلة في حياتنا اليومية، عندما نحرق الوقود مثلاً؟ الحقيقة أن كل تفاعل يطلق طاقة يفقد مقداراً من الكتلة، لكن في التفاعلات الكيميائية كالاحتراق يكون هذا المقدار صغيراً جداً، أصغر من أن تقيسه أدق الموازين. أما في التفاعلات النووية فيكون الفرق في الكتلة أكبر بملايين المرات، ولذلك تنتج المفاعلات النووية والنجوم طاقة هائلة. ولاحظ أن المعادلة تعمل في الاتجاهين: فالطاقة يمكن أيضاً أن تتحول إلى كتلة، كما يحصل عندما يتحول فوتون عالي الطاقة إلى إلكترون وبوزترون، وعندما يلتقي إلكترون ببوزترون يفنيان ويظهر بدلهما فوتونان من أشعة غاما.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;emc2&quot;, &quot;m&quot;: 1})">🔬 كيلوغرام واحد من المادة: قارن طاقته بما تنتجه محطة كهرباء في سنة</button>
+</section>
+<section>
+<h2>رابعاً: أسئلة الفصل، س1 اختر العبارة الصحيحة (1 – 6)</h2>
+<div class="quiz"><div class="simt">📝 اختبر نفسك: اضغط على الإجابة التي تراها صحيحة</div><div class="q"><div class="qq">1. عند ارتفاع درجة الحرارة المطلقة فإن ذروة التوزيع الموجي للإشعاع المنبعث من الجسم الأسود تنزاح نحو:</div><div class="qo"><button data-ok="0">a) الطول الموجي الأطول.</button><button data-ok="1">b) الطول الموجي الأقصر.</button><button data-ok="0">c) التردد الأقصر.</button><button data-ok="0">d) ولا واحدة منها.</button></div><div class="qw">✓ لأن λm تتناسب عكسياً مع T حسب قانون الإزاحة لفين.</div></div><div class="q"><div class="qq">2. العبارة «في كل نظام ميكانيكي لا بد من وجود موجات ترافق حركة الجسيمات المادية» هي تعبير عن:</div><div class="qo"><button data-ok="0">a) مبدأ اللادقة لهايزنبرك.</button><button data-ok="0">b) اقتراح بلانك.</button><button data-ok="0">c) قانون لنز.</button><button data-ok="1">d) فرضية دي برولي.</button></div><div class="qw">✓ هذا نص فرضية دي برولي حرفياً.</div></div><div class="q"><div class="qq">3. أي من الكميات التالية تعد ثابتة حسب النظرية النسبية:</div><div class="qo"><button data-ok="1">a) سرعة الضوء.</button><button data-ok="0">b) الزمن.</button><button data-ok="0">c) الكتلة.</button><button data-ok="0">d) الطول.</button></div><div class="qw">✓ سرعة الضوء مقدار ثابت (c = 3×10⁸ m/s) في جميع أطر الإسناد القصورية، أما الزمن والطول والكتلة فتتغير مع السرعة.</div></div><div class="q"><div class="qq">4. إحدى الظواهر التالية تعد أحد الأدلة التي تؤكد أن للضوء سلوكاً جسيمياً:</div><div class="qo"><button data-ok="0">a) الحيود.</button><button data-ok="1">b) الظاهرة الكهروضوئية.</button><button data-ok="0">c) الاستقطاب.</button><button data-ok="0">d) التداخل.</button></div><div class="qw">✓ الحيود والاستقطاب والتداخل أدلة على السلوك الموجي، أما الظاهرة الكهروضوئية فدليل على السلوك الجسيمي.</div></div><div class="q"><div class="qq">5. افترض أنه قيس موضع جسيم بدقة تامة، أي أن Δx = 0 ، فإن أقل لادقة في زخم هذا الجسيم تساوي:</div><div class="qo"><button data-ok="0">a) h/(4π)</button><button data-ok="0">b) h/(2π)</button><button data-ok="1">c) ما لا نهاية.</button><button data-ok="0">d) صفر.</button></div><div class="qw">✓ لأن Δp ≥ h/(4π Δx) ، وعندما Δx = 0 يكون المقام صفراً فتصبح Δp ما لا نهاية.</div></div><div class="q"><div class="qq">6. عند مضاعفة شدة الضوء الساقط بتردد معين مؤثر في سطح معدن معين يتضاعف مقدار:</div><div class="qo"><button data-ok="0">a) الطاقة الحركية العظمى للإلكترونات الضوئية المنبعثة.</button><button data-ok="0">b) جهد الإيقاف.</button><button data-ok="0">c) زخم الفوتون.</button><button data-ok="1">d) تيار الإشباع.</button></div><div class="qw">✓ مضاعفة الشدة تضاعف عدد الفوتونات فيتضاعف عدد الإلكترونات فيتضاعف تيار الإشباع، أما الطاقة الحركية العظمى وجهد الإيقاف وزخم الفوتون فتعتمد على التردد فقط.</div></div></div>
+</section>
+<section>
+<h2>خامساً: شرح الأسئلة الصعبة</h2>
+<p>في السؤال الأول، انتبه إلى الخيار «التردد الأقصر»، وهو فخ: فالذروة تنزاح نحو الطول الموجي الأقصر، وهذا يعني التردد الأعلى، لا الأقصر. وقد جاء في وزاري ألفين وعشرين صح أم خطأ: تنزاح نحو التردد الأقصر، والجواب خطأ، والصحيح الطول الموجي الأقصر.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;blackbody&quot;, &quot;T&quot;: 7000})">🔬 ارفع درجة الحرارة وراقب انزياح الذروة نحو الطول الموجي الأقصر</button>
+<p>وفي السؤال الثاني، جاء بصيغ صح وخطأ: إذا قيل إن العبارة تعبير عن اقتراح بلانك فهي خطأ، والصحيح فرضية دي برولي. وتذكر أن اقتراح بلانك يتحدث عن الطاقة المكماة للجسم الأسود، لا عن الموجات المرافقة للجسيمات.</p>
+<p>وفي السؤال الخامس، كثير من الطلاب يختارون الصفر لأنهم يظنون أن الدقة التامة في الموضع تعطي دقة تامة في كل شيء. لكن العلاقة عكسية: إذا عرفنا الموضع بدقة تامة نفقد كل معرفة بالزخم، فتصبح لادقته ما لا نهاية. والخياران الأول والثاني فيهما ثابت بلانك ليوهماك بأنهما من القانون، لكن h/(4π) هو حاصل الضرب لا قيمة Δp.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;uncert&quot;, &quot;dx&quot;: 0.2})">🔬 ضيّق الشق إلى أقصى حد: انتشار الزخم يكبر جداً</button>
+<p>وفي السؤال الثالث تذكر نتائج النسبية الثلاث: تمدد الزمن، وانكماش الطول، والكتلة النسبية. فهذه الكميات الثلاث كلها تتغير مع السرعة، والشيء الوحيد الثابت لجميع المراقبين هو سرعة الضوء في الفراغ، كما تنص الفرضية الثانية. وفي السؤال الرابع تذكر قاعدة بسيطة: كل ظاهرة تحتاج إلى موجتين تلتقيان أو موجة تنحني أو تهتز في مستوٍ معين هي ظاهرة موجية، أما الظاهرة التي يعطي فيها الضوء طاقته دفعة واحدة لإلكترون واحد فهي ظاهرة جسيمية.</p>
+<p>وفي السؤال السادس، تذكر الجدول الذي حفظناه: الشدة تتحكم في العدد، والتردد يتحكم في الطاقة. وزخم الفوتون يساوي h/λ فلا يتغير بتغير الشدة.</p>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 50, &quot;nm&quot;: 400, &quot;V&quot;: 5, &quot;metal&quot;: &quot;Na&quot;, &quot;graph&quot;: &quot;II&quot;})">🔬 ضاعف الشدة من خمسين إلى مئة في المئة: يتضاعف تيار الإشباع</button>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>دمج أينشتين حفظ الكتلة وحفظ الطاقة بافتراض أن المادة تتحول إلى طاقة.</li><li>تكافؤ الكتلة والطاقة: E = mc² ، و c² = 9×10¹⁶ m²/s².</li><li>النجوم تفقد مقداراً قليلاً من كتلتها لتعطي طاقة هائلة.</li><li>أجوبة الاختيار من الأول إلى السادس: الطول الموجي الأقصر، فرضية دي برولي، سرعة الضوء، الظاهرة الكهروضوئية، ما لا نهاية، تيار الإشباع.</li></ul>
+</section>
+<nav><a href="../14/index.html">→ الصفحة 14</a><a href="../16/index.html">الصفحة 16 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 15. تكافؤ الكتلة والطاقة، وسر طاقة النجوم، وأسئلة الاختيار من الأول إلى السادس.
+عزيزي الطالب، نصل في هذه الصفحة إلى أشهر معادلة في تاريخ العلم: E = mc². سنفهم معناها، ونفسر بها سر طاقة النجوم، ثم نبدأ أسئلة الفصل السادس بأسئلة الاختيار من الأول إلى السادس، مع شرح كل خيار.
+أولاً: كيف دمج أينشتين قانوني حفظ الطاقة والمادة؟.
+كان العلماء قبل أينشتين يعرفون قانونين منفصلين: قانون حفظ الكتلة، أي إن المادة لا تفنى ولا تستحدث، وقانون حفظ الطاقة. أما أينشتين فدمجهما في قانون واحد، بافتراض أن المادة يمكن أن تتحول إلى طاقة، إذ إن مقداراً ضئيلاً من الكتلة عندما يختفي ينتج عنه كمية كبيرة من الطاقة. فالكتلة والطاقة وجهان لشيء واحد.
+ثانياً: مبدأ تكافؤ الكتلة والطاقة.
+الطاقة الناتجة عن كتلة معينة تساوي حاصل ضرب هذه الكتلة في مربع سرعة الضوء:.
+إي تساوي إم سي تربيع.
+وسر ضخامة الطاقة أن مربع سرعة الضوء عدد هائل: تسعة في عشرة أس ستة عشر. فكل كيلوغرام واحد من الكتلة يكافئ تسعين مليون مليار جول. وسنحسب في المسائل أن غراماً واحداً فقط من المادة لو تحول كلياً إلى طاقة لكفى عائلة أكثر من ألفي سنة.
+وانتبه إلى الوحدات عند استعمال المعادلة: الكتلة بالكيلوغرام دائماً، وسرعة الضوء بالمتر لكل ثانية، فتخرج الطاقة بالجول.
+ثالثاً: سر طاقة النجوم وعمرها الطويل.
+الشمس تشع منذ مليارات السنين، فمن أين تأتي بكل هذه الطاقة؟ لو كانت تحترق كما يحترق الفحم لانطفأت منذ زمن بعيد. والجواب على ضوء معادلة أينشتين لتكافؤ الكتلة والطاقة: فالنجوم تفقد مقداراً قليلاً من كتلتها، أي مادتها، لتعطي طاقة تملأ بها الفضاء المحيط بها بأجمعه. وستعرف في الفصل التاسع أن ذلك يحصل بالاندماج النووي، حيث تتحد نوى الهيدروجين لتكوين الهيليوم، وكتلة الناتج أقل قليلاً من كتلة المتفاعلات، وهذا الفرق يتحول إلى طاقة.
+ملاحظة للامتحان: كيف تفسر سر طاقة النجوم وعمرها الطويل؟ (وزاري 2020). الجواب: على ضوء معادلة أينشتين الخاصة بتكافؤ الكتلة والطاقة (E = mc²) ، فالنجوم تفقد مقداراً قليلاً من كتلتها (مادتها) لتعطي طاقة تملأ بها الفضاء المحيط بها بأجمعه.
+وقد تسأل: لماذا لا نلاحظ نقصان الكتلة في حياتنا اليومية، عندما نحرق الوقود مثلاً؟ الحقيقة أن كل تفاعل يطلق طاقة يفقد مقداراً من الكتلة، لكن في التفاعلات الكيميائية كالاحتراق يكون هذا المقدار صغيراً جداً، أصغر من أن تقيسه أدق الموازين. أما في التفاعلات النووية فيكون الفرق في الكتلة أكبر بملايين المرات، ولذلك تنتج المفاعلات النووية والنجوم طاقة هائلة. ولاحظ أن المعادلة تعمل في الاتجاهين: فالطاقة يمكن أيضاً أن تتحول إلى كتلة، كما يحصل عندما يتحول فوتون عالي الطاقة إلى إلكترون وبوزترون، وعندما يلتقي إلكترون ببوزترون يفنيان ويظهر بدلهما فوتونان من أشعة غاما.
+رابعاً: أسئلة الفصل، س1 اختر العبارة الصحيحة (1 – 6).
+الفقرة الأولى: عند ارتفاع درجة الحرارة المطلقة فإن ذروة التوزيع الموجي للإشعاع المنبعث من الجسم الأسود تنزاح نحو. الجواب الصحيح: الطول الموجي الأقصر.. والسبب: لأن λm تتناسب عكسياً مع T حسب قانون الإزاحة لفين.
+الفقرة الثانية: العبارة «في كل نظام ميكانيكي لا بد من وجود موجات ترافق حركة الجسيمات المادية» هي تعبير عن. الجواب الصحيح: فرضية دي برولي.. والسبب: هذا نص فرضية دي برولي حرفياً.
+الفقرة الثالثة: أي من الكميات التالية تعد ثابتة حسب النظرية النسبية. الجواب الصحيح: سرعة الضوء.. والسبب: سرعة الضوء مقدار ثابت (c = 3×10⁸ m/s) في جميع أطر الإسناد القصورية، أما الزمن والطول والكتلة فتتغير مع السرعة.
+الفقرة الرابعة: إحدى الظواهر التالية تعد أحد الأدلة التي تؤكد أن للضوء سلوكاً جسيمياً. الجواب الصحيح: الظاهرة الكهروضوئية.. والسبب: الحيود والاستقطاب والتداخل أدلة على السلوك الموجي، أما الظاهرة الكهروضوئية فدليل على السلوك الجسيمي.
+الفقرة الخامسة: افترض أنه قيس موضع جسيم بدقة تامة، أي أن Δx = 0 ، فإن أقل لادقة في زخم هذا الجسيم تساوي. الجواب الصحيح: ما لا نهاية.. والسبب: لأن Δp ≥ h/(4π Δx) ، وعندما Δx = 0 يكون المقام صفراً فتصبح Δp ما لا نهاية.
+الفقرة السادسة: عند مضاعفة شدة الضوء الساقط بتردد معين مؤثر في سطح معدن معين يتضاعف مقدار. الجواب الصحيح: تيار الإشباع.. والسبب: مضاعفة الشدة تضاعف عدد الفوتونات فيتضاعف عدد الإلكترونات فيتضاعف تيار الإشباع، أما الطاقة الحركية العظمى وجهد الإيقاف وزخم الفوتون فتعتمد على التردد فقط.
+خامساً: شرح الأسئلة الصعبة.
+في السؤال الأول، انتبه إلى الخيار «التردد الأقصر»، وهو فخ: فالذروة تنزاح نحو الطول الموجي الأقصر، وهذا يعني التردد الأعلى، لا الأقصر. وقد جاء في وزاري ألفين وعشرين صح أم خطأ: تنزاح نحو التردد الأقصر، والجواب خطأ، والصحيح الطول الموجي الأقصر.
+وفي السؤال الثاني، جاء بصيغ صح وخطأ: إذا قيل إن العبارة تعبير عن اقتراح بلانك فهي خطأ، والصحيح فرضية دي برولي. وتذكر أن اقتراح بلانك يتحدث عن الطاقة المكماة للجسم الأسود، لا عن الموجات المرافقة للجسيمات.
+وفي السؤال الخامس، كثير من الطلاب يختارون الصفر لأنهم يظنون أن الدقة التامة في الموضع تعطي دقة تامة في كل شيء. لكن العلاقة عكسية: إذا عرفنا الموضع بدقة تامة نفقد كل معرفة بالزخم، فتصبح لادقته ما لا نهاية. والخياران الأول والثاني فيهما ثابت بلانك ليوهماك بأنهما من القانون، لكن h/(4π) هو حاصل الضرب لا قيمة Δp.
+وفي السؤال الثالث تذكر نتائج النسبية الثلاث: تمدد الزمن، وانكماش الطول، والكتلة النسبية. فهذه الكميات الثلاث كلها تتغير مع السرعة، والشيء الوحيد الثابت لجميع المراقبين هو سرعة الضوء في الفراغ، كما تنص الفرضية الثانية. وفي السؤال الرابع تذكر قاعدة بسيطة: كل ظاهرة تحتاج إلى موجتين تلتقيان أو موجة تنحني أو تهتز في مستوٍ معين هي ظاهرة موجية، أما الظاهرة التي يعطي فيها الضوء طاقته دفعة واحدة لإلكترون واحد فهي ظاهرة جسيمية.
+وفي السؤال السادس، تذكر الجدول الذي حفظناه: الشدة تتحكم في العدد، والتردد يتحكم في الطاقة. وزخم الفوتون يساوي h/λ فلا يتغير بتغير الشدة.
+خلاصة الصفحة.
+دمج أينشتين حفظ الكتلة وحفظ الطاقة بافتراض أن المادة تتحول إلى طاقة.
+تكافؤ الكتلة والطاقة: E = mc² ، و c² = 9×10¹⁶ m²/s².
+النجوم تفقد مقداراً قليلاً من كتلتها لتعطي طاقة هائلة.
+أجوبة الاختيار من الأول إلى السادس: الطول الموجي الأقصر، فرضية دي برولي، سرعة الضوء، الظاهرة الكهروضوئية، ما لا نهاية، تيار الإشباع.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

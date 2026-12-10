@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص42 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 42</span>
+<h1>السؤال التاسع: دائرة R-L-C متوازية ذات خواص سعوية</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/42.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة السؤال التاسع، وهو يشبه المثال السابع، لكن بنتيجة معاكسة: هنا تيار المتسعة أكبر من تيار المحث، فتكون للدائرة خواص سعوية. وفيه أيضاً فكرة استخراج تيار المقاومة من القدرة الحقيقية. قارن بين المسألتين وأنت تقرأ، فالمقارنة تثبت الفهم.</p>
+</section>
+<section>
+<h2>أولاً: النص والمعطيات</h2>
+<p>دائرة متوازية تحتوي مقاومة صرفاً ومحثاً صرفاً ومتسعة صرفاً، ومصدراً فرق جهده أربعمئة وثمانون فولطاً بتردد مئة هيرتز. القدرة الحقيقية المستهلكة ألف وتسعمئة وعشرون واط، ورادة السعة اثنان وثلاثون أوماً، ورادة الحث أربعون أوماً. احسب التيار في كل فرع والتيار الرئيس، وارسم المخطط، واحسب الزاوية والخواص، وعامل القدرة، والممانعة الكلية.</p>
+<p>لاحظ أن المقاومة غير معطاة، لكن القدرة الحقيقية معطاة، والقدرة الحقيقية تستهلك كلها في فرع المقاومة، فمنها نجد تيار المقاومة مباشرة. ولاحظ أيضاً أن التردد مئة هيرتز معطى، لكننا لا نحتاجه، لأن الرادتين معطاتان. فليس كل معطى في السؤال يجب أن يستعمل، وهذه مهارة مهمة: لا ترتبك إذا بقي معطى لم تستعمله.</p>
+</section>
+<section>
+<h2>ثانياً: المطلوب الأول، التيارات الفرعية</h2>
+<div class="f">Preal = IR V → 1920 = IR × 480 → IR = 4 A<small>القدرة الحقيقية تساوي تيار المقاومة في الفولطية، ألف وتسعمئة وعشرون تساوي تيار المقاومة في أربعمئة وثمانين، إذن تيار المقاومة أربعة أمبيرات.</small></div>
+<p>وإذا أردت المقاومة نفسها فهي أربعمئة وثمانون على أربعة، أي مئة وعشرون أوماً، وإن لم يطلبها السؤال. ثم تيارا المتسعة والمحث من قانون أوم لكل فرع، والفولطية واحدة على الفروع:</p>
+<div class="f">IC = V/XC = 480/32 = 15 A<small>تيار المتسعة يساوي أربعمئة وثمانين على اثنين وثلاثين، يساوي خمسة عشر أمبيراً.</small></div>
+<div class="f">IL = V/XL = 480/40 = 12 A<small>تيار المحث يساوي أربعمئة وثمانين على أربعين، يساوي اثني عشر أمبيراً.</small></div>
+<p>رادة السعة أصغر من رادة الحث، فتيار المتسعة أكبر. والآن التيار الرئيس:</p>
+<div class="f">IT² = (4)² + (15 − 12)² = 16 + 9 = 25 → IT = 5 A<small>مربع التيار الرئيس يساوي أربعة تربيع زائد خمسة عشر ناقص اثني عشر تربيع، أي ستة عشر زائد تسعة، يساوي خمسة وعشرين، فالتيار الرئيس خمسة أمبيرات.</small></div>
+<p>مرة أخرى المثلث ثلاثة، أربعة، خمسة. ومرة أخرى التيار الرئيس، خمسة أمبيرات، أصغر بكثير من مجموع التيارات الفرعية، واحد وثلاثين أمبيراً، بل أصغر من تيار المتسعة وحده.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;C&quot;, &quot;f&quot;: 100, &quot;Vm&quot;: 679})">🔬 فرع المتسعة: تيار خمسة عشر أمبيراً يتقدم على الفولطية</button>
+</section>
+<section>
+<h2>ثالثاً: المطلوب الثاني، مخطط المتجهات الطورية للتيارات</h2>
+<p>نرسم الفولطية على المحور الأفقي، وتيار المقاومة أربعة أمبيرات عليه أيضاً. تيار المتسعة خمسة عشر نحو الأعلى، وتيار المحث اثنا عشر نحو الأسفل. محصلتهما IX ثلاثة أمبيرات نحو الأعلى، لأن تيار المتسعة أكبر. ثم التيار الرئيس وتر من نقطة الأصل إلى رأس المحصلة، فوق المحور الأفقي، في الربع الأول. قارن هذا بالمثال السابع، حيث كانت المحصلة نحو الأسفل والتيار الرئيس في الربع الرابع.</p>
+</section>
+<section>
+<h2>رابعاً: المطلوب الثالث، الزاوية والخواص</h2>
+<div class="f">tanΦ = (IC − IL)/IR = (15 − 12)/4 = 3/4 → Φ = 37°<small>ظل فاي يساوي خمسة عشر ناقص اثني عشر على أربعة، أي ثلاثة أرباع، إذن فاي سبع وثلاثون درجة.</small></div>
+<p>للدائرة خواص سعوية، لأن تيار المتسعة أكبر من تيار المحث، وزاوية فرق الطور موجبة، فمتجه الطور للتيار الرئيس يتقدم على متجه الطور للفولطية. تذكر: في دائرة التوازي نتحدث عن التيار الذي يتقدم أو يتأخر عن الفولطية، لأن الفولطية هي المرجع، أما في التوالي فنتحدث عن الفولطية الكلية التي تتقدم أو تتأخر عن التيار، لأن التيار هو المرجع.</p>
+</section>
+<section>
+<h2>خامساً: المطلوبان الرابع والخامس، عامل القدرة والممانعة</h2>
+<div class="f">pf = cosΦ = IR/IT = 4/5 = 0.8<small>عامل القدرة يساوي جتا فاي، يساوي تيار المقاومة على التيار الرئيس، أربعة على خمسة، يساوي صفر فاصلة ثمانية.</small></div>
+<div class="f">Z = V/IT = 480/5 = 96 Ω<small>الممانعة الكلية تساوي أربعمئة وثمانين على خمسة، تساوي ستة وتسعين أوماً.</small></div>
+<p>وللتحقق من الاتساق: القدرة الظاهرية تساوي التيار الرئيس في الفولطية، خمسة في أربعمئة وثمانين، أي ألفين وأربعمئة فولط أمبير. والقدرة الحقيقية على الظاهرية، ألف وتسعمئة وعشرون على ألفين وأربعمئة، تساوي صفر فاصلة ثمانية، وهو عامل القدرة نفسه. الحل كله متسق.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>قارن بين المثال السابع والسؤال التاسع: في المثال السابع رادة الحث أصغر، فتيار المحث أكبر، والخواص حثية، والزاوية سالبة. وفي السؤال التاسع رادة السعة أصغر، فتيار المتسعة أكبر، والخواص سعوية، والزاوية موجبة. القاعدة واحدة: في التوازي الخواص للتيار الأكبر.</div>
+</section>
+<section>
+<h2>سادساً: ماذا لو تساوى تيار المتسعة وتيار المحث؟</h2>
+<p>سؤال للتفكير يكمل الفهم: لو غيرنا التردد حتى تتساوى رادة الحث ورادة السعة، لتساوى تيار المحث وتيار المتسعة، فتصبح المحصلة العمودية صفراً، ويصبح التيار الرئيس مساوياً لتيار المقاومة، أربعة أمبيرات فقط، والزاوية صفراً، وعامل القدرة واحداً. وهذا هو الرنين في دائرة التوازي، وفيه يكون التيار الرئيس بأصغر مقدار، عكس دائرة التوالي التي يكون فيها التيار في الرنين بأكبر مقدار. وهي الحالة الثالثة في المقارنة التي درسناها في الشكل (43).</p>
+</section>
+<section>
+<h2>سابعاً: أخطاء شائعة في السؤال التاسع</h2>
+<ul><li>محاولة استعمال التردد مئة هيرتز في الحساب، وهذا غير لازم لأن الرادتين معطاتان.</li><li>حساب تيار المقاومة من القدرة الحقيقية بقسمتها على التيار الرئيس، والصحيح قسمتها على الفولطية.</li><li>وصف الدائرة بأن الفولطية تتقدم على التيار، والصحيح أن التيار الرئيس يتقدم على الفولطية، لأن الفولطية هي المرجع في التوازي.</li><li>نسيان رسم المخطط، وهو مطلوب صريح في السؤال وعليه درجة مستقلة.</li></ul>
+<p>وتذكر أن التيار الرئيس هو ما يقرؤه أميتر موضوع في الخط الرئيس قبل نقطة التفرع، أما التيارات الفرعية فتقرؤها أميترات في الفروع. فلو وضعنا أربعة أميترات في هذه الدائرة لقرأت: أربعة، وخمسة عشر، واثني عشر، وخمسة أمبيرات. ويستغرب الطالب في المختبر أن مجموع قراءات الفروع واحد وثلاثون بينما الرئيس خمسة، وتفسير ذلك هو الجمع الاتجاهي بسبب فروق الطور، وهو جواب سؤال التعليل الذي درسناه في بداية هذا الموضوع.</p>
+<p>وسؤال للتفكير: لو أزلنا المحث من هذه الدائرة لأصبح التيار الرئيس جذر ستة عشر زائد مئتين وخمسة وعشرين، أي نحو خمسة عشر فاصلة خمسة أمبير، أي إن إزالة المحث زادت التيار الرئيس كثيراً، لأن تيار المحث كان يلغي جزءاً كبيراً من تيار المتسعة.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>من Preal = IR V نجد IR = 4 A.</li><li>IC = 15 A و IL = 12 A، و IT = 5 A.</li><li>Φ = 37° موجبة، خواص سعوية، والتيار الرئيس يتقدم على الفولطية.</li><li>pf = 0.8، و Z = 96 Ω.</li><li>في التوازي الخواص للتيار الأكبر، أي للرادة الأصغر.</li></ul>
+</section>
+<nav><a href="../41/index.html">→ الصفحة 41</a><a href="../43/index.html">الصفحة 43 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 42. السؤال التاسع: دائرة R-L-C متوازية ذات خواص سعوية.
+عزيزي الطالب، في هذه الصفحة السؤال التاسع، وهو يشبه المثال السابع، لكن بنتيجة معاكسة: هنا تيار المتسعة أكبر من تيار المحث، فتكون للدائرة خواص سعوية. وفيه أيضاً فكرة استخراج تيار المقاومة من القدرة الحقيقية. قارن بين المسألتين وأنت تقرأ، فالمقارنة تثبت الفهم.
+أولاً: النص والمعطيات.
+دائرة متوازية تحتوي مقاومة صرفاً ومحثاً صرفاً ومتسعة صرفاً، ومصدراً فرق جهده أربعمئة وثمانون فولطاً بتردد مئة هيرتز. القدرة الحقيقية المستهلكة ألف وتسعمئة وعشرون واط، ورادة السعة اثنان وثلاثون أوماً، ورادة الحث أربعون أوماً. احسب التيار في كل فرع والتيار الرئيس، وارسم المخطط، واحسب الزاوية والخواص، وعامل القدرة، والممانعة الكلية.
+لاحظ أن المقاومة غير معطاة، لكن القدرة الحقيقية معطاة، والقدرة الحقيقية تستهلك كلها في فرع المقاومة، فمنها نجد تيار المقاومة مباشرة. ولاحظ أيضاً أن التردد مئة هيرتز معطى، لكننا لا نحتاجه، لأن الرادتين معطاتان. فليس كل معطى في السؤال يجب أن يستعمل، وهذه مهارة مهمة: لا ترتبك إذا بقي معطى لم تستعمله.
+ثانياً: المطلوب الأول، التيارات الفرعية.
+القدرة الحقيقية تساوي تيار المقاومة في الفولطية، ألف وتسعمئة وعشرون تساوي تيار المقاومة في أربعمئة وثمانين، إذن تيار المقاومة أربعة أمبيرات.
+وإذا أردت المقاومة نفسها فهي أربعمئة وثمانون على أربعة، أي مئة وعشرون أوماً، وإن لم يطلبها السؤال. ثم تيارا المتسعة والمحث من قانون أوم لكل فرع، والفولطية واحدة على الفروع:.
+تيار المتسعة يساوي أربعمئة وثمانين على اثنين وثلاثين، يساوي خمسة عشر أمبيراً.
+تيار المحث يساوي أربعمئة وثمانين على أربعين، يساوي اثني عشر أمبيراً.
+رادة السعة أصغر من رادة الحث، فتيار المتسعة أكبر. والآن التيار الرئيس:.
+مربع التيار الرئيس يساوي أربعة تربيع زائد خمسة عشر ناقص اثني عشر تربيع، أي ستة عشر زائد تسعة، يساوي خمسة وعشرين، فالتيار الرئيس خمسة أمبيرات.
+مرة أخرى المثلث ثلاثة، أربعة، خمسة. ومرة أخرى التيار الرئيس، خمسة أمبيرات، أصغر بكثير من مجموع التيارات الفرعية، واحد وثلاثين أمبيراً، بل أصغر من تيار المتسعة وحده.
+ثالثاً: المطلوب الثاني، مخطط المتجهات الطورية للتيارات.
+نرسم الفولطية على المحور الأفقي، وتيار المقاومة أربعة أمبيرات عليه أيضاً. تيار المتسعة خمسة عشر نحو الأعلى، وتيار المحث اثنا عشر نحو الأسفل. محصلتهما IX ثلاثة أمبيرات نحو الأعلى، لأن تيار المتسعة أكبر. ثم التيار الرئيس وتر من نقطة الأصل إلى رأس المحصلة، فوق المحور الأفقي، في الربع الأول. قارن هذا بالمثال السابع، حيث كانت المحصلة نحو الأسفل والتيار الرئيس في الربع الرابع.
+رابعاً: المطلوب الثالث، الزاوية والخواص.
+ظل فاي يساوي خمسة عشر ناقص اثني عشر على أربعة، أي ثلاثة أرباع، إذن فاي سبع وثلاثون درجة.
+للدائرة خواص سعوية، لأن تيار المتسعة أكبر من تيار المحث، وزاوية فرق الطور موجبة، فمتجه الطور للتيار الرئيس يتقدم على متجه الطور للفولطية. تذكر: في دائرة التوازي نتحدث عن التيار الذي يتقدم أو يتأخر عن الفولطية، لأن الفولطية هي المرجع، أما في التوالي فنتحدث عن الفولطية الكلية التي تتقدم أو تتأخر عن التيار، لأن التيار هو المرجع.
+خامساً: المطلوبان الرابع والخامس، عامل القدرة والممانعة.
+عامل القدرة يساوي جتا فاي، يساوي تيار المقاومة على التيار الرئيس، أربعة على خمسة، يساوي صفر فاصلة ثمانية.
+الممانعة الكلية تساوي أربعمئة وثمانين على خمسة، تساوي ستة وتسعين أوماً.
+وللتحقق من الاتساق: القدرة الظاهرية تساوي التيار الرئيس في الفولطية، خمسة في أربعمئة وثمانين، أي ألفين وأربعمئة فولط أمبير. والقدرة الحقيقية على الظاهرية، ألف وتسعمئة وعشرون على ألفين وأربعمئة، تساوي صفر فاصلة ثمانية، وهو عامل القدرة نفسه. الحل كله متسق.
+ملاحظة للامتحان: قارن بين المثال السابع والسؤال التاسع: في المثال السابع رادة الحث أصغر، فتيار المحث أكبر، والخواص حثية، والزاوية سالبة. وفي السؤال التاسع رادة السعة أصغر، فتيار المتسعة أكبر، والخواص سعوية، والزاوية موجبة. القاعدة واحدة: في التوازي الخواص للتيار الأكبر.
+سادساً: ماذا لو تساوى تيار المتسعة وتيار المحث؟.
+سؤال للتفكير يكمل الفهم: لو غيرنا التردد حتى تتساوى رادة الحث ورادة السعة، لتساوى تيار المحث وتيار المتسعة، فتصبح المحصلة العمودية صفراً، ويصبح التيار الرئيس مساوياً لتيار المقاومة، أربعة أمبيرات فقط، والزاوية صفراً، وعامل القدرة واحداً. وهذا هو الرنين في دائرة التوازي، وفيه يكون التيار الرئيس بأصغر مقدار، عكس دائرة التوالي التي يكون فيها التيار في الرنين بأكبر مقدار. وهي الحالة الثالثة في المقارنة التي درسناها في الشكل (43).
+سابعاً: أخطاء شائعة في السؤال التاسع.
+محاولة استعمال التردد مئة هيرتز في الحساب، وهذا غير لازم لأن الرادتين معطاتان.
+حساب تيار المقاومة من القدرة الحقيقية بقسمتها على التيار الرئيس، والصحيح قسمتها على الفولطية.
+وصف الدائرة بأن الفولطية تتقدم على التيار، والصحيح أن التيار الرئيس يتقدم على الفولطية، لأن الفولطية هي المرجع في التوازي.
+نسيان رسم المخطط، وهو مطلوب صريح في السؤال وعليه درجة مستقلة.
+وتذكر أن التيار الرئيس هو ما يقرؤه أميتر موضوع في الخط الرئيس قبل نقطة التفرع، أما التيارات الفرعية فتقرؤها أميترات في الفروع. فلو وضعنا أربعة أميترات في هذه الدائرة لقرأت: أربعة، وخمسة عشر، واثني عشر، وخمسة أمبيرات. ويستغرب الطالب في المختبر أن مجموع قراءات الفروع واحد وثلاثون بينما الرئيس خمسة، وتفسير ذلك هو الجمع الاتجاهي بسبب فروق الطور، وهو جواب سؤال التعليل الذي درسناه في بداية هذا الموضوع.
+وسؤال للتفكير: لو أزلنا المحث من هذه الدائرة لأصبح التيار الرئيس جذر ستة عشر زائد مئتين وخمسة وعشرين، أي نحو خمسة عشر فاصلة خمسة أمبير، أي إن إزالة المحث زادت التيار الرئيس كثيراً، لأن تيار المحث كان يلغي جزءاً كبيراً من تيار المتسعة.
+خلاصة الصفحة.
+من Preal = IR V نجد IR = 4 A.
+IC = 15 A و IL = 12 A، و IT = 5 A.
+Φ = 37° موجبة، خواص سعوية، والتيار الرئيس يتقدم على الفولطية.
+pf = 0.8، و Z = 96 Ω.
+في التوازي الخواص للتيار الأكبر، أي للرادة الأصغر.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

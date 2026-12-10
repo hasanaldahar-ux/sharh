@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص30 · المتسعات</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الأول المتسعات. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الأول · المتسعات · صفحة 30</span>
+<h1>مثال 7: متسعتان على التوالي أدخل العازل في كلتيهما والبطارية متصلة</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/30.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، هذه الصفحة مخصصة للمثال السابع، وهو يجمع كل ما تعلمناه: ربط التوالي، وإدخال العازل والبطارية متصلة، وحساب الطاقة. وسنكتشف في نهايته نتيجة جميلة: فرق الجهد على كل متسعة لم يتغير، مع أن السعة والشحنة والطاقة تضاعفت. فلنفهم السبب بهدوء.</p>
+</section>
+<section>
+<h2>أولاً: نص المثال وتهيئته</h2>
+<p>متسعتان C1 سعتها ثلاثة مايكروفاراد و C2 سعتها ستة مايكروفاراد مربوطتان على التوالي، ومجموعتهما بين قطبي بطارية فرق جهدها أربعة وعشرون فولطاً، والهواء عازل بين صفيحتي كل منهما، الشكل (21). ثم أدخل بين صفيحتي كل منهما لوح عازل ثابت عزله اثنان يملأ الحيز، والمجموعة ما زالت متصلة بالبطارية، الشكل (22). المطلوب: فرق الجهد والطاقة لكل متسعة قبل إدخال العازل وبعده.</p>
+<p>التهيئة: البطارية متصلة، إذن فرق الجهد الكلي يبقى أربعة وعشرين فولطاً بعد العازل. والربط توالٍ، إذن الشحنة متساوية في المتسعتين. والتحويل: نبقي المايكروفاراد في حساب الشحنة وفرق الجهد، ونحوله إلى فاراد عند حساب الطاقة.</p>
+</section>
+<section>
+<h2>ثانياً: قبل إدخال العازل</h2>
+<p>(أ) السعة المكافئة: نجمع المقلوبات بالمقام المشترك ستة:</p>
+<div class="f">1/Ceq = 1/3 + 1/6 = 2/6 + 1/6 = 3/6  ⟹  Ceq = 2 μF<small>واحد على السعة المكافئة يساوي اثنين على ستة زائد واحد على ستة، أي ثلاثة على ستة، إذن السعة المكافئة اثنان مايكروفاراد.</small></div>
+<p>(ب) الشحنة الكلية: السعة المكافئة في فرق الجهد الكلي، وفي التوالي هي شحنة كل متسعة:</p>
+<div class="f">Qtotal = Ceq × ΔVtotal = 2 × 24 = 48 μC = Q1 = Q2<small>الشحنة الكلية تساوي اثنين في أربعة وعشرين، تساوي ثمانية وأربعين مايكروكولوم، وهي شحنة كل متسعة.</small></div>
+<p>(ج) فرق الجهد لكل متسعة: الشحنة على السعة:</p>
+<div class="f">ΔV1 = 48 / 3 = 16 V ,  ΔV2 = 48 / 6 = 8 V<small>دلتا في واحد تساوي ثمانية وأربعين على ثلاثة، تساوي ستة عشر فولطاً، ودلتا في اثنان تساوي ثمانية وأربعين على ستة، تساوي ثمانية فولطات.</small></div>
+<p>والمجموع ستة عشر زائد ثمانية يساوي أربعة وعشرين، فرق جهد البطارية. (د) الطاقة لكل متسعة، بنصف السعة في مربع فرق الجهد، مع تحويل السعة إلى فاراد:</p>
+<div class="f">PE1 = ½ × 3×10⁻⁶ × (16)² = ½ × 3×10⁻⁶ × 256 = 384×10⁻⁶ J<small>طاقة الأولى تساوي نصف في ثلاثة في عشرة أس سالب ستة في مئتين وستة وخمسين، تساوي ثلاثمئة وأربعة وثمانين في عشرة أس سالب ستة جول.</small></div>
+<div class="f">PE2 = ½ × 6×10⁻⁶ × (8)² = ½ × 6×10⁻⁶ × 64 = 192×10⁻⁶ J<small>طاقة الثانية تساوي نصف في ستة في عشرة أس سالب ستة في أربعة وستين، تساوي مئة واثنين وتسعين في عشرة أس سالب ستة جول.</small></div>
+<p>لاحظ أن المتسعة الأصغر سعة خزنت طاقة أكبر في ربط التوالي، لأن فرق جهدها أكبر والشحنة نفسها، فالطاقة نصف الشحنة في فرق الجهد.</p>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;combo&quot;, &quot;type&quot;: &quot;series&quot;, &quot;n&quot;: 2, &quot;c1&quot;: 3, &quot;c2&quot;: 6, &quot;V&quot;: 24})">🔬 قبل العازل: ثلاثة وستة مايكروفاراد على التوالي بأربعة وعشرين فولطاً، تحقق من الشحنة ثمانية وأربعين وفروق الجهد ستة عشر وثمانية</button>
+</section>
+<section>
+<h2>ثالثاً: بعد إدخال العازل</h2>
+<p>(أ) السعتان الجديدتان: كل سعة تضرب في ثابت العزل:</p>
+<div class="f">Ck1 = 2 × 3 = 6 μF ,  Ck2 = 2 × 6 = 12 μF<small>سي كي واحد تساوي اثنين في ثلاثة، تساوي ستة مايكروفاراد، وسي كي اثنان تساوي اثنين في ستة، تساوي اثني عشر مايكروفاراد.</small></div>
+<p>(ب) السعة المكافئة الجديدة، بالمقام المشترك اثني عشر:</p>
+<div class="f">1/Ckeq = 1/6 + 1/12 = 2/12 + 1/12 = 3/12  ⟹  Ckeq = 4 μF<small>واحد على السعة المكافئة الجديدة يساوي ثلاثة على اثني عشر، إذن السعة المكافئة أربعة مايكروفاراد.</small></div>
+<p>(ج) الشحنة الكلية: البطارية ما زالت متصلة، ففرق الجهد الكلي أربعة وعشرون:</p>
+<div class="f">Qk(total) = Ckeq × ΔV = 4 × 24 = 96 μC = Q1k = Q2k<small>الشحنة الكلية الجديدة تساوي أربعة في أربعة وعشرين، تساوي ستة وتسعين مايكروكولوم، وهي شحنة كل متسعة.</small></div>
+<p>(د) فرق الجهد لكل متسعة:</p>
+<div class="f">ΔVk1 = 96 / 6 = 16 V ,  ΔVk2 = 96 / 12 = 8 V<small>دلتا في كي واحد تساوي ستة وتسعين على ستة، تساوي ستة عشر فولطاً، ودلتا في كي اثنان تساوي ستة وتسعين على اثني عشر، تساوي ثمانية فولطات.</small></div>
+<p>(هـ) الطاقة لكل متسعة:</p>
+<div class="f">PE1 = ½ × 6×10⁻⁶ × 256 = 768×10⁻⁶ J ,  PE2 = ½ × 12×10⁻⁶ × 64 = 384×10⁻⁶ J<small>طاقة الأولى سبعمئة وثمانية وستون في عشرة أس سالب ستة جول، وطاقة الثانية ثلاثمئة وأربعة وثمانون في عشرة أس سالب ستة جول.</small></div>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;combo&quot;, &quot;type&quot;: &quot;series&quot;, &quot;n&quot;: 2, &quot;c1&quot;: 6, &quot;c2&quot;: 12, &quot;V&quot;: 24})">🔬 بعد العازل: ستة واثنا عشر مايكروفاراد على التوالي، الشحنة تتضاعف إلى ستة وتسعين وفروق الجهد تبقى ستة عشر وثمانية</button>
+</section>
+<section>
+<h2>رابعاً: لماذا لم يتغير فرق الجهد على كل متسعة؟</h2>
+<p>في ربط التوالي يتوزع فرق الجهد الكلي على المتسعات بنسبة عكسية مع سعاتها. قبل العازل كانت النسبة بين السعتين ثلاثة إلى ستة، أي واحد إلى اثنين، فأخذت الأولى ضعف فرق جهد الثانية. وبعد العازل ضربنا السعتين كلتيهما في العدد نفسه، اثنين، فبقيت النسبة بينهما واحداً إلى اثنين، فبقي التوزيع نفسه: ستة عشر وثمانية. أما الشحنة فتضاعفت لأن السعة المكافئة تضاعفت والبطارية متصلة، وتضاعفت الطاقة لأن السعة تضاعفت وفرق الجهد ثابت على كل متسعة.</p>
+<p>وهذه النتيجة تتفق مع قاعدة المتسعة المتصلة بالبطارية التي درسناها: فرق الجهد ثابت، والشحنة في k، والطاقة في k. فالمجموعة كلها هنا تتصرف كمتسعة واحدة متصلة بالبطارية أدخل فيها عازل ثابته اثنان.</p>
+<p>ومن أين جاءت الطاقة الإضافية؟ الطاقة الكلية قبل العازل ثلاثمئة وأربعة وثمانون زائد مئة واثنين وتسعين، أي خمسمئة وستة وسبعون في عشرة أس سالب ستة جول، وبعده سبعمئة وثمانية وستون زائد ثلاثمئة وأربعة وثمانين، أي ألف ومئة واثنان وخمسون، وهو الضعف تماماً. هذه الزيادة جهزتها البطارية عندما نقلت الشحنة الإضافية، ثمانية وأربعين مايكروكولوم، من صفيحة إلى أخرى.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>انتبه: هذه النتيجة صحيحة فقط لأن العازل نفسه أدخل في المتسعتين كلتيهما. لو أدخل في متسعة واحدة فقط لتغيرت النسبة بين السعتين، فيتغير توزيع فرق الجهد، كما سنرى في السؤال الثالث في الصفحة التالية.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>قبل العازل: Ceq = 2 μF، و Q = 48 μC، و ΔV1 = 16 V، و ΔV2 = 8 V، و PE1 = 384×10⁻⁶ J، و PE2 = 192×10⁻⁶ J.</li><li>بعد العازل في المتسعتين: Ckeq = 4 μF، و Q = 96 μC، وفروق الجهد 16 V و 8 V كما هي.</li><li>الطاقة بعد العازل: PE1 = 768×10⁻⁶ J، و PE2 = 384×10⁻⁶ J، أي الضعف.</li><li>فرق الجهد على كل متسعة لم يتغير لأن نسبة السعتين بقيت ثابتة.</li></ul>
+</section>
+<nav><a href="../29/index.html">→ الصفحة 29</a><a href="../31/index.html">الصفحة 31 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 30. مثال 7: متسعتان على التوالي أدخل العازل في كلتيهما والبطارية متصلة.
+عزيزي الطالب، هذه الصفحة مخصصة للمثال السابع، وهو يجمع كل ما تعلمناه: ربط التوالي، وإدخال العازل والبطارية متصلة، وحساب الطاقة. وسنكتشف في نهايته نتيجة جميلة: فرق الجهد على كل متسعة لم يتغير، مع أن السعة والشحنة والطاقة تضاعفت. فلنفهم السبب بهدوء.
+أولاً: نص المثال وتهيئته.
+متسعتان C1 سعتها ثلاثة مايكروفاراد و C2 سعتها ستة مايكروفاراد مربوطتان على التوالي، ومجموعتهما بين قطبي بطارية فرق جهدها أربعة وعشرون فولطاً، والهواء عازل بين صفيحتي كل منهما، الشكل (21). ثم أدخل بين صفيحتي كل منهما لوح عازل ثابت عزله اثنان يملأ الحيز، والمجموعة ما زالت متصلة بالبطارية، الشكل (22). المطلوب: فرق الجهد والطاقة لكل متسعة قبل إدخال العازل وبعده.
+التهيئة: البطارية متصلة، إذن فرق الجهد الكلي يبقى أربعة وعشرين فولطاً بعد العازل. والربط توالٍ، إذن الشحنة متساوية في المتسعتين. والتحويل: نبقي المايكروفاراد في حساب الشحنة وفرق الجهد، ونحوله إلى فاراد عند حساب الطاقة.
+ثانياً: قبل إدخال العازل.
+(أ) السعة المكافئة: نجمع المقلوبات بالمقام المشترك ستة:.
+واحد على السعة المكافئة يساوي اثنين على ستة زائد واحد على ستة، أي ثلاثة على ستة، إذن السعة المكافئة اثنان مايكروفاراد.
+(ب) الشحنة الكلية: السعة المكافئة في فرق الجهد الكلي، وفي التوالي هي شحنة كل متسعة:.
+الشحنة الكلية تساوي اثنين في أربعة وعشرين، تساوي ثمانية وأربعين مايكروكولوم، وهي شحنة كل متسعة.
+(ج) فرق الجهد لكل متسعة: الشحنة على السعة:.
+دلتا في واحد تساوي ثمانية وأربعين على ثلاثة، تساوي ستة عشر فولطاً، ودلتا في اثنان تساوي ثمانية وأربعين على ستة، تساوي ثمانية فولطات.
+والمجموع ستة عشر زائد ثمانية يساوي أربعة وعشرين، فرق جهد البطارية. (د) الطاقة لكل متسعة، بنصف السعة في مربع فرق الجهد، مع تحويل السعة إلى فاراد:.
+طاقة الأولى تساوي نصف في ثلاثة في عشرة أس سالب ستة في مئتين وستة وخمسين، تساوي ثلاثمئة وأربعة وثمانين في عشرة أس سالب ستة جول.
+طاقة الثانية تساوي نصف في ستة في عشرة أس سالب ستة في أربعة وستين، تساوي مئة واثنين وتسعين في عشرة أس سالب ستة جول.
+لاحظ أن المتسعة الأصغر سعة خزنت طاقة أكبر في ربط التوالي، لأن فرق جهدها أكبر والشحنة نفسها، فالطاقة نصف الشحنة في فرق الجهد.
+ثالثاً: بعد إدخال العازل.
+(أ) السعتان الجديدتان: كل سعة تضرب في ثابت العزل:.
+سي كي واحد تساوي اثنين في ثلاثة، تساوي ستة مايكروفاراد، وسي كي اثنان تساوي اثنين في ستة، تساوي اثني عشر مايكروفاراد.
+(ب) السعة المكافئة الجديدة، بالمقام المشترك اثني عشر:.
+واحد على السعة المكافئة الجديدة يساوي ثلاثة على اثني عشر، إذن السعة المكافئة أربعة مايكروفاراد.
+(ج) الشحنة الكلية: البطارية ما زالت متصلة، ففرق الجهد الكلي أربعة وعشرون:.
+الشحنة الكلية الجديدة تساوي أربعة في أربعة وعشرين، تساوي ستة وتسعين مايكروكولوم، وهي شحنة كل متسعة.
+(د) فرق الجهد لكل متسعة:.
+دلتا في كي واحد تساوي ستة وتسعين على ستة، تساوي ستة عشر فولطاً، ودلتا في كي اثنان تساوي ستة وتسعين على اثني عشر، تساوي ثمانية فولطات.
+(هـ) الطاقة لكل متسعة:.
+طاقة الأولى سبعمئة وثمانية وستون في عشرة أس سالب ستة جول، وطاقة الثانية ثلاثمئة وأربعة وثمانون في عشرة أس سالب ستة جول.
+رابعاً: لماذا لم يتغير فرق الجهد على كل متسعة؟.
+في ربط التوالي يتوزع فرق الجهد الكلي على المتسعات بنسبة عكسية مع سعاتها. قبل العازل كانت النسبة بين السعتين ثلاثة إلى ستة، أي واحد إلى اثنين، فأخذت الأولى ضعف فرق جهد الثانية. وبعد العازل ضربنا السعتين كلتيهما في العدد نفسه، اثنين، فبقيت النسبة بينهما واحداً إلى اثنين، فبقي التوزيع نفسه: ستة عشر وثمانية. أما الشحنة فتضاعفت لأن السعة المكافئة تضاعفت والبطارية متصلة، وتضاعفت الطاقة لأن السعة تضاعفت وفرق الجهد ثابت على كل متسعة.
+وهذه النتيجة تتفق مع قاعدة المتسعة المتصلة بالبطارية التي درسناها: فرق الجهد ثابت، والشحنة في k، والطاقة في k. فالمجموعة كلها هنا تتصرف كمتسعة واحدة متصلة بالبطارية أدخل فيها عازل ثابته اثنان.
+ومن أين جاءت الطاقة الإضافية؟ الطاقة الكلية قبل العازل ثلاثمئة وأربعة وثمانون زائد مئة واثنين وتسعين، أي خمسمئة وستة وسبعون في عشرة أس سالب ستة جول، وبعده سبعمئة وثمانية وستون زائد ثلاثمئة وأربعة وثمانين، أي ألف ومئة واثنان وخمسون، وهو الضعف تماماً. هذه الزيادة جهزتها البطارية عندما نقلت الشحنة الإضافية، ثمانية وأربعين مايكروكولوم، من صفيحة إلى أخرى.
+ملاحظة للامتحان: انتبه: هذه النتيجة صحيحة فقط لأن العازل نفسه أدخل في المتسعتين كلتيهما. لو أدخل في متسعة واحدة فقط لتغيرت النسبة بين السعتين، فيتغير توزيع فرق الجهد، كما سنرى في السؤال الثالث في الصفحة التالية.
+خلاصة الصفحة.
+قبل العازل: Ceq = 2 μF، و Q = 48 μC، و ΔV1 = 16 V، و ΔV2 = 8 V، و PE1 = 384×10⁻⁶ J، و PE2 = 192×10⁻⁶ J.
+بعد العازل في المتسعتين: Ckeq = 4 μF، و Q = 96 μC، وفروق الجهد 16 V و 8 V كما هي.
+الطاقة بعد العازل: PE1 = 768×10⁻⁶ J، و PE2 = 384×10⁻⁶ J، أي الضعف.
+فرق الجهد على كل متسعة لم يتغير لأن نسبة السعتين بقيت ثابتة.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

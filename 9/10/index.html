@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص10 · الفيزياء النووية</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل التاسع الفيزياء النووية. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل التاسع · الفيزياء النووية · صفحة 10</span>
+<h1>الاختيار العاشر، والتعاريف، والجسيمات، وشرط انحلال ألفا، وتعليل كاما والنيوترونات، وطرائق بيتا</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/10.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>في هذه الصفحة ننهي أسئلة الاختيار، ثم ننتقل إلى الأسئلة الإنشائية: التعاريف، وتمييز الجسيمات، وشرط انحلال ألفا، وتعليلين مهمين جداً. هذه الأسئلة قصيرة الإجابة لكنها كثيرة الورود في الامتحانات، فاحفظ صياغتها الوزارية جيداً عزيزي الطالب.</p>
+</section>
+<section>
+<h2>أولاً: الاختيار العاشر</h2>
+<div class="quiz"><div class="simt">📝 اختبر نفسك: اضغط على الإجابة التي تراها صحيحة</div><div class="q"><div class="qq">1. تتم عملية الانشطار النووي لنواة اليورانيوم مئتين وخمسة وثلاثين باستعمال:</div><div class="qo"><button data-ok="0">a) بروتون ذي طاقة صغيرة</button><button data-ok="0">b) جسيمة ألفا ذات طاقة صغيرة</button><button data-ok="1">c) نيوترون بطيء</button><button data-ok="0">d) ولا واحدة منها</button></div><div class="qw">✓ النيوترون متعادل فلا تتنافر معه النواة، وبطيء فيزداد احتمال أسره. أما البروتون وجسيمة ألفا فموجبان، وبطاقة صغيرة لا يستطيعان التغلب على تنافر النواة.</div></div></div>
+<p>لاحظ أن الخيارين الأول والثاني يذكران طاقة صغيرة. البروتون الموجب ذو الطاقة الصغيرة ترده النواة الموجبة قبل أن يقترب منها، كما ترد يد قوية كرة خفيفة. أما النيوترون فلا شيء يرده.</p>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;fission&quot;, &quot;enrich&quot;: 100, &quot;rods&quot;: 1})">🔬 شاهد نيوتروناً بطيئاً يشطر نواة اليورانيوم</button>
+</section>
+<section>
+<h2>ثانياً: السؤال الثاني، ما المقصود بكل مما يأتي؟</h2>
+<p>هذه ست تعاريف درسناها، نجمعها هنا بصياغتها المختصرة. وانتبه: في الامتحان يكفي التعريف بالصياغة الوزارية، لكن اكتبه كاملاً دون حذف قيود مهمة مثل بنيوترون بطيء أو نواتين متوسطتين.</p>
+<ul><li>البوزترون: جسيم يمتلك جميع صفات الإلكترون إلا أن إشارة شحنته موجبة، أي مضاد الإلكترون.</li><li>الانشطار النووي: تفاعل نووي تقسم فيه نواة ثقيلة إلى نواتين متوسطتين بالكتلة بقصفها بنيوترون بطيء.</li><li>طاقة الربط النووية: الطاقة المتحررة عند جمع أعداد مناسبة من البروتونات والنيوترونات لتشكيل نواة معينة.</li><li>التفاعل النووي المتسلسل: التفاعل الذي يجعل عملية انشطار نوى اليورانيوم مئتين وخمسة وثلاثين وغيرها من النوى القابلة للانشطار تستمر.</li><li>الاندماج النووي: تفاعل نووي تدمج فيه نواتان خفيفتان لتكوين نواة أثقل مع تحرر طاقة.</li><li>المفاعل النووي: مجموعة منظومات تسيطر على التفاعل الانشطاري المتسلسل للوقود النووي والطاقة الناتجة منه.</li></ul>
+<p>أما سنوات ورود كل تعريف فقد ذكرت مع بطاقات التعريف في البنود الخاصة بها: طاقة الربط، والبوزترون، والانشطار، والاندماج.</p>
+</section>
+<section>
+<h2>ثالثاً: السؤال الثالث، ما الجسيم الذي...؟</h2>
+<p>هذا السؤال جاء في إحدى عشرة دورة وزارية تقريباً، آخرها ألفين وستة وعشرين، فهو من أهم أسئلة الفصل. والحيلة في فرعه الأول أن تقرأ الرمز: عدد كتلي واحد يعني نيوكليوناً، وعدد ذري صفر يعني بلا شحنة، فهو النيوترون.</p>
+<ul><li>عدده الكتلي يساوي واحداً وعدده الذري يساوي صفراً: النيوترون.</li><li>يطلق عليه مضاد الإلكترون: البوزترون، أي بيتا الموجبة.</li><li>يرافق الإلكترون في انحلال بيتا السالبة التلقائي: مضاد النيوترينو.</li><li>يرافق البوزترون في انحلال بيتا الموجبة التلقائي: النيوترينو.</li></ul>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>قاعدة الحفظ: السالب مع المضاد. الإلكترون، وهو جسيم مادي عادي، يخرج معه مضاد النيوترينو، أما البوزترون، وهو مضاد مادة، فيخرج معه النيوترينو العادي. فكل انحلال يخرج فيه جسيم ومضاد جسيم بطريقة متوازنة.</div>
+</section>
+<section>
+<h2>رابعاً: السؤال الرابع، شرط انحلال ألفا التلقائي</h2>
+<p>النواة تنحل تلقائياً، أي من نفسها دون أن نعطيها طاقة، فقط إذا كانت كتلتها أكبر من مجموع كتلتي النواتج، بحيث يتحول الفرق إلى طاقة حركية. فإذا كانت كتلة النواتج أكبر فلن تنحل وحدها أبداً. مثل كرة على سطح: تتدحرج وحدها نزولاً فقط، أي عندما تتحرر طاقة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري (ألفين وثلاثة عشر وألفين وأربعة وعشرين): أن تكون قيمة طاقة الانحلال Qα موجبة، أي إن Qα أكبر من صفر، إذ Qα = [Mp − Md − Mα] c².</div>
+<div class="f">Qα = [Mp − Md − Mα] c² &gt; 0<small>طاقة انحلال ألفا، كتلة الأم ناقص كتلة الوليدة ناقص كتلة ألفا في مربع سرعة الضوء، يجب أن تكون أكبر من صفر.</small></div>
+</section>
+<section>
+<h2>خامساً: السؤال الخامس، علل</h2>
+<p>الفرع الأول: تنبعث أشعة كاما تلقائياً من نوى بعض العناصر المشعة. هذا التعليل جاء في إحدى عشرة دورة! الفكرة: بعد انحلال ألفا أو بيتا لا تولد النواة الوليدة دائماً في أدنى مستوى طاقة لها، بل كثيراً ما تبقى متهيجة، مثل لاعب أنهى سباقاً فبقي قلبه يخفق بسرعة. فتتخلص من طاقتها الفائضة بإطلاق فوتون كاما.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: لأن بعض النوى غالباً ما تترك في حالة أو مستوى إثارة، أي لديها طاقة فائضة بعد معاناتها انحلال ألفا أو بيتا، فتتخلص من الطاقة الفائضة بانحلال كاما التلقائي وتصل إلى حالة أكثر استقراراً بانبعاث أشعة كاما.</div>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;decay&quot;, &quot;type&quot;: &quot;gamma&quot;, &quot;nuclide&quot;: &quot;Pu-240&quot;})">🔬 شاهد نواة متهيجة تتخلص من طاقتها الفائضة بفوتون كاما</button>
+<p>الفرع الثاني: تعد النيوترونات قذائف مهمة في التفاعلات النووية. لماذا؟ لأن النواة موجبة، وأي قذيفة موجبة، كالبروتون وجسيمة ألفا، تتنافر معها بقوة كولوم، فتحتاج إلى طاقة كبيرة لتقترب. أما النيوترون فشحنته صفر، فلا توجد قوة تنافر بينه وبين النواة، فيدخلها بسهولة جداً حتى لو كان بطيئاً. مثاله أسر اليورانيوم مئتين وثمانية وثلاثين لنيوترون:</p>
+<div class="f">¹₀n + ²³⁸₉₂U → ²³⁹₉₂U + γ<small>نيوترون زائد يورانيوم مئتين وثمانية وثلاثين يعطي يورانيوم مئتين وتسعة وثلاثين زائد أشعة كاما.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري (سبع دورات منها ألفين وخمسة وعشرين): لأن شحنة النيوترون تساوي صفراً فيستطيع أن يدخل إلى النواة بسهولة جداً، أكثر بكثير من جسيمات ألفا أو البروتونات، لعدم وجود قوة كولوم الكهربائية التنافرية بينه وبين النواة.</div>
+</section>
+<section>
+<h2>سادساً: السؤال السادس، طرائق انحلال بيتا</h2>
+<p>جاء في أربع دورات منها ألفين وأربعة وعشرين، والجواب ثلاث نقاط:</p>
+<ul><li>انبعاث جسيمة بيتا السالبة، أي الإلكترون.</li><li>انبعاث جسيمة بيتا الموجبة، أي البوزترون.</li><li>عملية الأسر الإلكتروني.</li></ul>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;decay&quot;, &quot;type&quot;: &quot;beta-&quot;, &quot;nuclide&quot;: &quot;Cu-64&quot;})">🔬 قارن طرائق بيتا: ابدأ ببيتا السالبة ثم غيّر النوع إلى بيتا الموجبة</button>
+</section>
+<section>
+<h2>سابعاً: كيف تميز الجسيمات من رموزها؟</h2>
+<p>أسئلة الجسيمات تصبح سهلة جداً إذا تعلمت قراءة الرمز: العدد الأعلى عدد النيوكليونات، والعدد الأسفل الشحنة بوحدة e. فالبروتون واحد فوق واحد، والنيوترون واحد فوق صفر، والإلكترون صفر فوق سالب واحد، والبوزترون صفر فوق زائد واحد، وجسيمة ألفا أربعة فوق اثنين، أما كاما والنيوترينو ومضاده فكلها صفر فوق صفر، ونميز بينها من نوع الانحلال: كاما مع النواة المتهيجة، والنيوترينو مع بيتا الموجبة والأسر الإلكتروني، ومضاده مع بيتا السالبة.</p>
+<p>ولاحظ العلاقة بين شرط انحلال ألفا والتفاعل المحرر للطاقة: كلاهما يعني أن كتلة ما قبل السهم أكبر من كتلة ما بعده. فالانحلال التلقائي ما هو إلا تفاعل محرر للطاقة يحدث دون قذيفة. ولهذا لا يمكن أن يحدث انحلال تلقائي بطاقة سالبة، تماماً كما لا يصعد الماء وحده من أسفل الوادي إلى أعلاه.</p>
+<p>وفي السؤال الثاني نصيحة عملية: التعاريف الستة مترابطة، فاحفظها كقصة واحدة. طاقة الربط تفسر لماذا تتحرر طاقة، والانشطار يطلق نيوترونات، والنيوترونات تصنع التفاعل المتسلسل، والمفاعل يسيطر على التفاعل المتسلسل، والاندماج هو الطريق المعاكس للانشطار نحو قمة منحني الاستقرار، والبوزترون جسيم نلقاه في انحلال بيتا الموجبة.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>الانشطار يتم بنيوترون بطيء.</li><li>الجسيمات: النيوترون عدده الكتلي واحد والذري صفر، والبوزترون مضاد الإلكترون، ومضاد النيوترينو مع بيتا السالبة، والنيوترينو مع بيتا الموجبة.</li><li>شرط انحلال ألفا التلقائي Qα &gt; 0.</li><li>تنبعث كاما لأن النواة تبقى متهيجة بعد ألفا أو بيتا.</li><li>النيوترونات قذائف مهمة لأنها متعادلة لا تتنافر مع النواة.</li><li>طرائق بيتا: بيتا السالبة، بيتا الموجبة، الأسر الإلكتروني.</li></ul>
+</section>
+<nav><a href="../9/index.html">→ الصفحة 9</a><a href="../11/index.html">الصفحة 11 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 10. الاختيار العاشر، والتعاريف، والجسيمات، وشرط انحلال ألفا، وتعليل كاما والنيوترونات، وطرائق بيتا.
+في هذه الصفحة ننهي أسئلة الاختيار، ثم ننتقل إلى الأسئلة الإنشائية: التعاريف، وتمييز الجسيمات، وشرط انحلال ألفا، وتعليلين مهمين جداً. هذه الأسئلة قصيرة الإجابة لكنها كثيرة الورود في الامتحانات، فاحفظ صياغتها الوزارية جيداً عزيزي الطالب.
+أولاً: الاختيار العاشر.
+الفقرة الأولى: تتم عملية الانشطار النووي لنواة اليورانيوم مئتين وخمسة وثلاثين باستعمال. الجواب الصحيح: نيوترون بطيء. والسبب: النيوترون متعادل فلا تتنافر معه النواة، وبطيء فيزداد احتمال أسره. أما البروتون وجسيمة ألفا فموجبان، وبطاقة صغيرة لا يستطيعان التغلب على تنافر النواة.
+لاحظ أن الخيارين الأول والثاني يذكران طاقة صغيرة. البروتون الموجب ذو الطاقة الصغيرة ترده النواة الموجبة قبل أن يقترب منها، كما ترد يد قوية كرة خفيفة. أما النيوترون فلا شيء يرده.
+ثانياً: السؤال الثاني، ما المقصود بكل مما يأتي؟.
+هذه ست تعاريف درسناها، نجمعها هنا بصياغتها المختصرة. وانتبه: في الامتحان يكفي التعريف بالصياغة الوزارية، لكن اكتبه كاملاً دون حذف قيود مهمة مثل بنيوترون بطيء أو نواتين متوسطتين.
+البوزترون: جسيم يمتلك جميع صفات الإلكترون إلا أن إشارة شحنته موجبة، أي مضاد الإلكترون.
+الانشطار النووي: تفاعل نووي تقسم فيه نواة ثقيلة إلى نواتين متوسطتين بالكتلة بقصفها بنيوترون بطيء.
+طاقة الربط النووية: الطاقة المتحررة عند جمع أعداد مناسبة من البروتونات والنيوترونات لتشكيل نواة معينة.
+التفاعل النووي المتسلسل: التفاعل الذي يجعل عملية انشطار نوى اليورانيوم مئتين وخمسة وثلاثين وغيرها من النوى القابلة للانشطار تستمر.
+الاندماج النووي: تفاعل نووي تدمج فيه نواتان خفيفتان لتكوين نواة أثقل مع تحرر طاقة.
+المفاعل النووي: مجموعة منظومات تسيطر على التفاعل الانشطاري المتسلسل للوقود النووي والطاقة الناتجة منه.
+أما سنوات ورود كل تعريف فقد ذكرت مع بطاقات التعريف في البنود الخاصة بها: طاقة الربط، والبوزترون، والانشطار، والاندماج.
+ثالثاً: السؤال الثالث، ما الجسيم الذي...؟.
+هذا السؤال جاء في إحدى عشرة دورة وزارية تقريباً، آخرها ألفين وستة وعشرين، فهو من أهم أسئلة الفصل. والحيلة في فرعه الأول أن تقرأ الرمز: عدد كتلي واحد يعني نيوكليوناً، وعدد ذري صفر يعني بلا شحنة، فهو النيوترون.
+عدده الكتلي يساوي واحداً وعدده الذري يساوي صفراً: النيوترون.
+يطلق عليه مضاد الإلكترون: البوزترون، أي بيتا الموجبة.
+يرافق الإلكترون في انحلال بيتا السالبة التلقائي: مضاد النيوترينو.
+يرافق البوزترون في انحلال بيتا الموجبة التلقائي: النيوترينو.
+ملاحظة للامتحان: قاعدة الحفظ: السالب مع المضاد. الإلكترون، وهو جسيم مادي عادي، يخرج معه مضاد النيوترينو، أما البوزترون، وهو مضاد مادة، فيخرج معه النيوترينو العادي. فكل انحلال يخرج فيه جسيم ومضاد جسيم بطريقة متوازنة.
+رابعاً: السؤال الرابع، شرط انحلال ألفا التلقائي.
+النواة تنحل تلقائياً، أي من نفسها دون أن نعطيها طاقة، فقط إذا كانت كتلتها أكبر من مجموع كتلتي النواتج، بحيث يتحول الفرق إلى طاقة حركية. فإذا كانت كتلة النواتج أكبر فلن تنحل وحدها أبداً. مثل كرة على سطح: تتدحرج وحدها نزولاً فقط، أي عندما تتحرر طاقة.
+ملاحظة للامتحان: الجواب الوزاري (ألفين وثلاثة عشر وألفين وأربعة وعشرين): أن تكون قيمة طاقة الانحلال Qα موجبة، أي إن Qα أكبر من صفر، إذ Qα = [Mp − Md − Mα] c².
+طاقة انحلال ألفا، كتلة الأم ناقص كتلة الوليدة ناقص كتلة ألفا في مربع سرعة الضوء، يجب أن تكون أكبر من صفر.
+خامساً: السؤال الخامس، علل.
+الفرع الأول: تنبعث أشعة كاما تلقائياً من نوى بعض العناصر المشعة. هذا التعليل جاء في إحدى عشرة دورة! الفكرة: بعد انحلال ألفا أو بيتا لا تولد النواة الوليدة دائماً في أدنى مستوى طاقة لها، بل كثيراً ما تبقى متهيجة، مثل لاعب أنهى سباقاً فبقي قلبه يخفق بسرعة. فتتخلص من طاقتها الفائضة بإطلاق فوتون كاما.
+ملاحظة للامتحان: الجواب الوزاري: لأن بعض النوى غالباً ما تترك في حالة أو مستوى إثارة، أي لديها طاقة فائضة بعد معاناتها انحلال ألفا أو بيتا، فتتخلص من الطاقة الفائضة بانحلال كاما التلقائي وتصل إلى حالة أكثر استقراراً بانبعاث أشعة كاما.
+الفرع الثاني: تعد النيوترونات قذائف مهمة في التفاعلات النووية. لماذا؟ لأن النواة موجبة، وأي قذيفة موجبة، كالبروتون وجسيمة ألفا، تتنافر معها بقوة كولوم، فتحتاج إلى طاقة كبيرة لتقترب. أما النيوترون فشحنته صفر، فلا توجد قوة تنافر بينه وبين النواة، فيدخلها بسهولة جداً حتى لو كان بطيئاً. مثاله أسر اليورانيوم مئتين وثمانية وثلاثين لنيوترون:.
+نيوترون زائد يورانيوم مئتين وثمانية وثلاثين يعطي يورانيوم مئتين وتسعة وثلاثين زائد أشعة كاما.
+ملاحظة للامتحان: الجواب الوزاري (سبع دورات منها ألفين وخمسة وعشرين): لأن شحنة النيوترون تساوي صفراً فيستطيع أن يدخل إلى النواة بسهولة جداً، أكثر بكثير من جسيمات ألفا أو البروتونات، لعدم وجود قوة كولوم الكهربائية التنافرية بينه وبين النواة.
+سادساً: السؤال السادس، طرائق انحلال بيتا.
+جاء في أربع دورات منها ألفين وأربعة وعشرين، والجواب ثلاث نقاط:.
+انبعاث جسيمة بيتا السالبة، أي الإلكترون.
+انبعاث جسيمة بيتا الموجبة، أي البوزترون.
+عملية الأسر الإلكتروني.
+سابعاً: كيف تميز الجسيمات من رموزها؟.
+أسئلة الجسيمات تصبح سهلة جداً إذا تعلمت قراءة الرمز: العدد الأعلى عدد النيوكليونات، والعدد الأسفل الشحنة بوحدة e. فالبروتون واحد فوق واحد، والنيوترون واحد فوق صفر، والإلكترون صفر فوق سالب واحد، والبوزترون صفر فوق زائد واحد، وجسيمة ألفا أربعة فوق اثنين، أما كاما والنيوترينو ومضاده فكلها صفر فوق صفر، ونميز بينها من نوع الانحلال: كاما مع النواة المتهيجة، والنيوترينو مع بيتا الموجبة والأسر الإلكتروني، ومضاده مع بيتا السالبة.
+ولاحظ العلاقة بين شرط انحلال ألفا والتفاعل المحرر للطاقة: كلاهما يعني أن كتلة ما قبل السهم أكبر من كتلة ما بعده. فالانحلال التلقائي ما هو إلا تفاعل محرر للطاقة يحدث دون قذيفة. ولهذا لا يمكن أن يحدث انحلال تلقائي بطاقة سالبة، تماماً كما لا يصعد الماء وحده من أسفل الوادي إلى أعلاه.
+وفي السؤال الثاني نصيحة عملية: التعاريف الستة مترابطة، فاحفظها كقصة واحدة. طاقة الربط تفسر لماذا تتحرر طاقة، والانشطار يطلق نيوترونات، والنيوترونات تصنع التفاعل المتسلسل، والمفاعل يسيطر على التفاعل المتسلسل، والاندماج هو الطريق المعاكس للانشطار نحو قمة منحني الاستقرار، والبوزترون جسيم نلقاه في انحلال بيتا الموجبة.
+خلاصة الصفحة.
+الانشطار يتم بنيوترون بطيء.
+الجسيمات: النيوترون عدده الكتلي واحد والذري صفر، والبوزترون مضاد الإلكترون، ومضاد النيوترينو مع بيتا السالبة، والنيوترينو مع بيتا الموجبة.
+شرط انحلال ألفا التلقائي Qα &gt; 0.
+تنبعث كاما لأن النواة تبقى متهيجة بعد ألفا أو بيتا.
+النيوترونات قذائف مهمة لأنها متعادلة لا تتنافر مع النواة.
+طرائق بيتا: بيتا السالبة، بيتا الموجبة، الأسر الإلكتروني.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

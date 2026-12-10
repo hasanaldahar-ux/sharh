@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص19 · إلكترونيات الحالة الصلبة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السابع إلكترونيات الحالة الصلبة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السابع · إلكترونيات الحالة الصلبة · صفحة 19</span>
+<h1>أسئلة الاختيار من أحد عشر إلى ثمانية عشر، وبداية أسئلة الصح والخطأ</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/19.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>نكمل في هذه الصفحة فقرات الاختيار من الحادية عشرة إلى الثامنة عشرة، ومعها فقرة إضافية وزارية عن مستوى فيرمي في النوع P، ثم نبدأ السؤال الثاني: الصح والخطأ مع تصحيح الخطأ.</p>
+</section>
+<section>
+<h2>أولاً: اختبر نفسك</h2>
+<div class="quiz"><div class="simt">📝 اختبر نفسك: اضغط على الإجابة التي تراها صحيحة</div><div class="q"><div class="qq">1. يسلك السليكون سلوك العازل عندما يكون:</div><div class="qo"><button data-ok="0">a) نقياً</button><button data-ok="0">b) في الظلمة</button><button data-ok="0">c) بدرجة الصفر المطلق</button><button data-ok="1">d) الأجوبة الثلاث مجتمعة</button></div><div class="qw">✓ لا يكفي شرط واحد: يجب أن يكون نقياً حتى لا تعطيه الشوائب حاملات، وفي الظلمة حتى لا يولد الضوء أزواجاً، وعند الصفر المطلق حتى لا تولد الحرارة أزواجاً.</div></div><div class="q"><div class="qq">2. يزداد المعدل الزمني لتوليد الأزواج إلكترون – فجوة في شبه الموصل:</div><div class="qo"><button data-ok="0">a) بإدخال شوائب خماسية التكافؤ</button><button data-ok="0">b) بإدخال شوائب ثلاثية التكافؤ</button><button data-ok="1">c) بارتفاع درجة الحرارة</button><button data-ok="0">d) ولا واحد مما سبق</button></div><div class="qw">✓ الأزواج تتولد بالتأثير الحراري، ومعدلها يعتمد على درجة الحرارة ونوع المادة. أما الشوائب فتعطي حاملاً واحداً لا زوجاً. جاء في خمس دورات.</div></div><div class="q"><div class="qq">3. منطقة القاعدة في الترانزستور تكون:</div><div class="qo"><button data-ok="0">a) واسعة وقليلة الشوائب</button><button data-ok="0">b) واسعة وكثيرة الشوائب</button><button data-ok="1">c) رقيقة وقليلة الشوائب</button><button data-ok="0">d) رقيقة وكثيرة الشوائب</button></div><div class="qw">✓ رقيقة وقليلة الشوائب حتى لا تلتحم فيها إلا نسبة قليلة من الحاملات، فيكون تيار القاعدة صغيراً جداً.</div></div><div class="q"><div class="qq">4. ربح التيار في المضخم pnp ذي الباعث المشترك هو نسبة:</div><div class="qo"><button data-ok="0">a) IE/IC</button><button data-ok="0">b) IB/IC</button><button data-ok="1">c) IC/IB</button><button data-ok="0">d) IC/IE</button></div><div class="qw">✓ في الباعث المشترك تيار الدخول تيار القاعدة وتيار الخروج تيار الجامع، فربح التيار تيار الجامع على تيار القاعدة.</div></div><div class="q"><div class="qq">5. فرق الطور بين الإشارة الخارجة والداخلة في المضخم pnp ذي القاعدة المشتركة يساوي:</div><div class="qo"><button data-ok="1">a) صفراً</button><button data-ok="0">b) π/2 rad</button><button data-ok="0">c) π rad</button><button data-ok="0">d) 3π/2 rad</button></div><div class="qw">✓ الإشارتان بالطور نفسه لأن تيار الجامع يتغير باتجاه تيار الباعث نفسه. أما باي راديان فهو للباعث المشترك.</div></div><div class="q"><div class="qq">6. ربح التيار في دائرة الترانزستور pnp المستعمل كمضخم ذي القاعدة المشتركة يساوي نسبة:</div><div class="qo"><button data-ok="0">a) IE/IB</button><button data-ok="1">b) IC/IE</button><button data-ok="0">c) IC/IB</button><button data-ok="0">d) IB/IE</button></div><div class="qw">✓ في القاعدة المشتركة تيار الدخول تيار الباعث، فربح التيار تيار الجامع على تيار الباعث، وهو أقل من الواحد الصحيح.</div></div><div class="q"><div class="qq">7. يقع مستوى فيرمي في شبه الموصل نوع N عند درجة حرارة الصفر كلفن:</div><div class="qo"><button data-ok="0">a) أسفل المستوى المانح</button><button data-ok="1">b) منتصف المسافة بين قعر حزمة التوصيل والمستوى المانح</button><button data-ok="0">c) في منتصف ثغرة الطاقة</button><button data-ok="0">d) منتصف المسافة بين قمة حزمة التكافؤ والمستوى المانح</button></div><div class="qw">✓ المستوى المانح تحت حزمة التوصيل مباشرة، ومستوى فيرمي يرتفع ويقع عند الصفر المطلق في منتصف المسافة بين قعر حزمة التوصيل والمستوى المانح.</div></div><div class="q"><div class="qq">8. يقع مستوى فيرمي في شبه الموصل نوع P عند درجة حرارة الصفر كلفن:</div><div class="qo"><button data-ok="0">a) أسفل المستوى المانح</button><button data-ok="0">b) منتصف ثغرة الطاقة</button><button data-ok="1">c) منتصف المسافة بين قمة حزمة التكافؤ والمستوى القابل</button><button data-ok="0">d) منتصف المسافة بين قعر حزمة التوصيل والمستوى المانح</button></div><div class="qw">✓ المستوى القابل يقع فوق حزمة التكافؤ مباشرة، فينخفض مستوى فيرمي ويقترب من حزمة التكافؤ. وزاري ألفين وسبعة عشر وألفين وعشرين.</div></div><div class="q"><div class="qq">9. مستوى فيرمي هو:</div><div class="qo"><button data-ok="0">a) معدل قيمة كل مستويات الطاقة</button><button data-ok="0">b) مستوى الطاقة في قمة حزمة التكافؤ</button><button data-ok="0">c) أعلى مستوى طاقة مشغول عند صفر سيليزي</button><button data-ok="1">d) أعلى مستوى طاقة مشغول عند صفر كلفن</button></div><div class="qw">✓ التعريف: أعلى مستوى طاقة مسموح به يمكن أن يشغله الإلكترون عند درجة حرارة الصفر المطلق، أي صفر كلفن لا صفر سيليزي.</div></div></div>
+</section>
+<section>
+<h2>ثانياً: توضيح الفقرات المهمة</h2>
+<p>الفقرة الحادية عشرة من أكثر الفقرات خداعاً: كثير من الطلاب يختارون بدرجة الصفر المطلق وحدها. لكن السليكون المطعم بالأنتيمون عند الصفر المطلق قد يبقى فيه بعض التوصيل، والسليكون النقي في الضوء القوي يوصل. فلا يسلك سلوك العازل إلا باجتماع الشروط الثلاثة.</p>
+<button class="try" onclick="PHYS.open('semi',{&quot;mode&quot;: &quot;pure&quot;, &quot;T&quot;: 0})">🔬 السليكون النقي عند الصفر المطلق: عازل تماماً</button>
+<p>الفقرتان الرابعة عشرة والسادسة عشرة يجب أن تحفظهما معاً: في القاعدة المشتركة تيار الجامع على تيار الباعث، وفي الباعث المشترك تيار الجامع على تيار القاعدة. والقاعدة الذهبية: البسط دائماً تيار الجامع لأنه تيار الخروج، والمقام تيار الدخول، وتيار الدخول هو تيار الطرف غير المشترك. ففي القاعدة المشتركة الدخول من الباعث، وفي الباعث المشترك الدخول من القاعدة.</p>
+<button class="try" onclick="PHYS.open('elec',{&quot;mode&quot;: &quot;trans&quot;, &quot;type&quot;: &quot;pnp&quot;, &quot;cfg&quot;: &quot;CB&quot;, &quot;IB&quot;: 20, &quot;Vin&quot;: 10})">🔬 القاعدة المشتركة: ربح التيار تيار الجامع على تيار الباعث وأقل من واحد</button>
+<button class="try" onclick="PHYS.open('elec',{&quot;mode&quot;: &quot;trans&quot;, &quot;type&quot;: &quot;pnp&quot;, &quot;cfg&quot;: &quot;CE&quot;, &quot;IB&quot;: 20, &quot;Vin&quot;: 10})">🔬 الباعث المشترك: ربح التيار تيار الجامع على تيار القاعدة وأكبر من واحد</button>
+<p>وفي الفقرتين السابعة عشرة والإضافية عن مستوى فيرمي: الكلمة المفتاحية في N هي المستوى المانح وقعر حزمة التوصيل، وفي P هي المستوى القابل وقمة حزمة التكافؤ. ولاحظ أن الخيارات تخلط بين الكلمات لتربكك، فالخيار الذي يذكر المستوى المانح مع حزمة التكافؤ خطأ دائماً، لأن المستوى المانح قريب من حزمة التوصيل.</p>
+<p>وفي الفقرة الثانية عشرة يظن بعض الطلاب أن إدخال الشوائب يزيد معدل توليد الأزواج، لأنه يزيد التوصيل. لكن الشائبة الخماسية تعطي إلكتروناً بلا فجوة، والثلاثية تعطي فجوة بلا إلكترون حر، فلا تولد أي منهما زوجاً. والزوج بالتعريف إلكترون وفجوة يتولدان معاً بالتأثير الحراري. وفي الفقرة الثامنة عشرة الخيار الثالث مصمم لخداعك بكلمة صفر، فتذكر أن الصفر المطلق بالكلفن، وأن صفر سيليزي يساوي مئتين وثلاثاً وسبعين كلفن، وهي درجة تكسر فيها الحرارة بعض الأواصر.</p>
+</section>
+<section>
+<h2>ثالثاً: السؤال الثاني، صح أم خطأ</h2>
+<p>وفي الفقرة الخامسة عشرة تذكر أن فرق الطور صفر في القاعدة المشتركة، وباي راديان في الباعث المشترك، ولا يوجد في منهجك مضخم فرق الطور فيه نصف باي أو ثلاثة أنصاف باي، فهذان الخياران للتمويه فقط.</p>
+<p>الفقرة الأولى: بلورة السليكون نوع n تكون سالبة الشحنة. الجواب: خطأ، والصحيح متعادلة كهربائياً، لأنها تمتلك عدداً من الشحنات السالبة، وهي الإلكترونات في حزمة التوصيل، مساوياً لعدد الشحنات الموجبة، وهي الفجوات والأيونات الموجبة للشوائب خماسية التكافؤ. جاءت في أربع دورات.</p>
+<p>الفقرة الثانية: منطقة الاستنزاف في الثنائي pn تحتوي أيونات موجبة في المنطقة p وأيونات سالبة في المنطقة n. الجواب: خطأ، والصحيح أيونات سالبة في المنطقة p وأيونات موجبة في المنطقة n. والسبب أن الفجوات غادرت p فبقيت ذرات البورون سالبة، والإلكترونات غادرت n فبقيت ذرات الأنتيمون موجبة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>طريقة الإجابة عن الصح والخطأ: اكتب كلمة خطأ، ثم اكتب العبارة الصحيحة كاملة، ولا تغير الكلمات التي تحتها خط في السؤال، بل غير الكلمة الخاطئة فقط.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>السليكون عازل إذا كان نقياً وفي الظلمة وعند الصفر المطلق مجتمعة.</li><li>معدل توليد الأزواج يزداد بارتفاع الحرارة، والقاعدة رقيقة وقليلة الشوائب.</li><li>ربح التيار في القاعدة المشتركة تيار الجامع على تيار الباعث، وفي الباعث المشترك تيار الجامع على تيار القاعدة.</li><li>فرق الطور في القاعدة المشتركة صفر.</li><li>مستوى فيرمي في N بين قعر حزمة التوصيل والمستوى المانح، وفي P بين قمة حزمة التكافؤ والمستوى القابل.</li><li>بلورة n متعادلة، ومنطقة الاستنزاف فيها أيونات سالبة في p وموجبة في n.</li></ul>
+</section>
+<nav><a href="../18/index.html">→ الصفحة 18</a><a href="../20/index.html">الصفحة 20 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 19. أسئلة الاختيار من أحد عشر إلى ثمانية عشر، وبداية أسئلة الصح والخطأ.
+نكمل في هذه الصفحة فقرات الاختيار من الحادية عشرة إلى الثامنة عشرة، ومعها فقرة إضافية وزارية عن مستوى فيرمي في النوع P، ثم نبدأ السؤال الثاني: الصح والخطأ مع تصحيح الخطأ.
+أولاً: اختبر نفسك.
+الفقرة الأولى: يسلك السليكون سلوك العازل عندما يكون. الجواب الصحيح: الأجوبة الثلاث مجتمعة. والسبب: لا يكفي شرط واحد: يجب أن يكون نقياً حتى لا تعطيه الشوائب حاملات، وفي الظلمة حتى لا يولد الضوء أزواجاً، وعند الصفر المطلق حتى لا تولد الحرارة أزواجاً.
+الفقرة الثانية: يزداد المعدل الزمني لتوليد الأزواج إلكترون – فجوة في شبه الموصل. الجواب الصحيح: بارتفاع درجة الحرارة. والسبب: الأزواج تتولد بالتأثير الحراري، ومعدلها يعتمد على درجة الحرارة ونوع المادة. أما الشوائب فتعطي حاملاً واحداً لا زوجاً. جاء في خمس دورات.
+الفقرة الثالثة: منطقة القاعدة في الترانزستور تكون. الجواب الصحيح: رقيقة وقليلة الشوائب. والسبب: رقيقة وقليلة الشوائب حتى لا تلتحم فيها إلا نسبة قليلة من الحاملات، فيكون تيار القاعدة صغيراً جداً.
+الفقرة الرابعة: ربح التيار في المضخم pnp ذي الباعث المشترك هو نسبة. الجواب الصحيح: IC/IB. والسبب: في الباعث المشترك تيار الدخول تيار القاعدة وتيار الخروج تيار الجامع، فربح التيار تيار الجامع على تيار القاعدة.
+الفقرة الخامسة: فرق الطور بين الإشارة الخارجة والداخلة في المضخم pnp ذي القاعدة المشتركة يساوي. الجواب الصحيح: صفراً. والسبب: الإشارتان بالطور نفسه لأن تيار الجامع يتغير باتجاه تيار الباعث نفسه. أما باي راديان فهو للباعث المشترك.
+الفقرة السادسة: ربح التيار في دائرة الترانزستور pnp المستعمل كمضخم ذي القاعدة المشتركة يساوي نسبة. الجواب الصحيح: IC/IE. والسبب: في القاعدة المشتركة تيار الدخول تيار الباعث، فربح التيار تيار الجامع على تيار الباعث، وهو أقل من الواحد الصحيح.
+الفقرة السابعة: يقع مستوى فيرمي في شبه الموصل نوع N عند درجة حرارة الصفر كلفن. الجواب الصحيح: منتصف المسافة بين قعر حزمة التوصيل والمستوى المانح. والسبب: المستوى المانح تحت حزمة التوصيل مباشرة، ومستوى فيرمي يرتفع ويقع عند الصفر المطلق في منتصف المسافة بين قعر حزمة التوصيل والمستوى المانح.
+الفقرة الثامنة: يقع مستوى فيرمي في شبه الموصل نوع P عند درجة حرارة الصفر كلفن. الجواب الصحيح: منتصف المسافة بين قمة حزمة التكافؤ والمستوى القابل. والسبب: المستوى القابل يقع فوق حزمة التكافؤ مباشرة، فينخفض مستوى فيرمي ويقترب من حزمة التكافؤ. وزاري ألفين وسبعة عشر وألفين وعشرين.
+الفقرة التاسعة: مستوى فيرمي هو. الجواب الصحيح: أعلى مستوى طاقة مشغول عند صفر كلفن. والسبب: التعريف: أعلى مستوى طاقة مسموح به يمكن أن يشغله الإلكترون عند درجة حرارة الصفر المطلق، أي صفر كلفن لا صفر سيليزي.
+ثانياً: توضيح الفقرات المهمة.
+الفقرة الحادية عشرة من أكثر الفقرات خداعاً: كثير من الطلاب يختارون بدرجة الصفر المطلق وحدها. لكن السليكون المطعم بالأنتيمون عند الصفر المطلق قد يبقى فيه بعض التوصيل، والسليكون النقي في الضوء القوي يوصل. فلا يسلك سلوك العازل إلا باجتماع الشروط الثلاثة.
+الفقرتان الرابعة عشرة والسادسة عشرة يجب أن تحفظهما معاً: في القاعدة المشتركة تيار الجامع على تيار الباعث، وفي الباعث المشترك تيار الجامع على تيار القاعدة. والقاعدة الذهبية: البسط دائماً تيار الجامع لأنه تيار الخروج، والمقام تيار الدخول، وتيار الدخول هو تيار الطرف غير المشترك. ففي القاعدة المشتركة الدخول من الباعث، وفي الباعث المشترك الدخول من القاعدة.
+وفي الفقرتين السابعة عشرة والإضافية عن مستوى فيرمي: الكلمة المفتاحية في N هي المستوى المانح وقعر حزمة التوصيل، وفي P هي المستوى القابل وقمة حزمة التكافؤ. ولاحظ أن الخيارات تخلط بين الكلمات لتربكك، فالخيار الذي يذكر المستوى المانح مع حزمة التكافؤ خطأ دائماً، لأن المستوى المانح قريب من حزمة التوصيل.
+وفي الفقرة الثانية عشرة يظن بعض الطلاب أن إدخال الشوائب يزيد معدل توليد الأزواج، لأنه يزيد التوصيل. لكن الشائبة الخماسية تعطي إلكتروناً بلا فجوة، والثلاثية تعطي فجوة بلا إلكترون حر، فلا تولد أي منهما زوجاً. والزوج بالتعريف إلكترون وفجوة يتولدان معاً بالتأثير الحراري. وفي الفقرة الثامنة عشرة الخيار الثالث مصمم لخداعك بكلمة صفر، فتذكر أن الصفر المطلق بالكلفن، وأن صفر سيليزي يساوي مئتين وثلاثاً وسبعين كلفن، وهي درجة تكسر فيها الحرارة بعض الأواصر.
+ثالثاً: السؤال الثاني، صح أم خطأ.
+وفي الفقرة الخامسة عشرة تذكر أن فرق الطور صفر في القاعدة المشتركة، وباي راديان في الباعث المشترك، ولا يوجد في منهجك مضخم فرق الطور فيه نصف باي أو ثلاثة أنصاف باي، فهذان الخياران للتمويه فقط.
+الفقرة الأولى: بلورة السليكون نوع n تكون سالبة الشحنة. الجواب: خطأ، والصحيح متعادلة كهربائياً، لأنها تمتلك عدداً من الشحنات السالبة، وهي الإلكترونات في حزمة التوصيل، مساوياً لعدد الشحنات الموجبة، وهي الفجوات والأيونات الموجبة للشوائب خماسية التكافؤ. جاءت في أربع دورات.
+الفقرة الثانية: منطقة الاستنزاف في الثنائي pn تحتوي أيونات موجبة في المنطقة p وأيونات سالبة في المنطقة n. الجواب: خطأ، والصحيح أيونات سالبة في المنطقة p وأيونات موجبة في المنطقة n. والسبب أن الفجوات غادرت p فبقيت ذرات البورون سالبة، والإلكترونات غادرت n فبقيت ذرات الأنتيمون موجبة.
+ملاحظة للامتحان: طريقة الإجابة عن الصح والخطأ: اكتب كلمة خطأ، ثم اكتب العبارة الصحيحة كاملة، ولا تغير الكلمات التي تحتها خط في السؤال، بل غير الكلمة الخاطئة فقط.
+خلاصة الصفحة.
+السليكون عازل إذا كان نقياً وفي الظلمة وعند الصفر المطلق مجتمعة.
+معدل توليد الأزواج يزداد بارتفاع الحرارة، والقاعدة رقيقة وقليلة الشوائب.
+ربح التيار في القاعدة المشتركة تيار الجامع على تيار الباعث، وفي الباعث المشترك تيار الجامع على تيار القاعدة.
+فرق الطور في القاعدة المشتركة صفر.
+مستوى فيرمي في N بين قعر حزمة التوصيل والمستوى المانح، وفي P بين قمة حزمة التكافؤ والمستوى القابل.
+بلورة n متعادلة، ومنطقة الاستنزاف فيها أيونات سالبة في p وموجبة في n.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

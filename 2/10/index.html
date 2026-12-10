@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص10 · الحث الكهرومغناطيسي</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثاني الحث الكهرومغناطيسي. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثاني · الحث الكهرومغناطيسي · صفحة 10</span>
+<h1>الفيض الأعظم والمنعدم ونصف الأعظم، وطرائق تغيير الفيض، والوحدات، ونص قانون فراداي</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/10.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عرفنا في الصفحة السابقة أن الفيض يساوي A B جتا θ. في هذه الصفحة نطبق هذه العلاقة على ثلاث حالات خاصة يكثر السؤال عنها، ثم نتعرف على الطرائق المختلفة لتغيير الفيض، لأن تغيير الفيض هو مفتاح الحث، ثم نذكر الوحدات، وننتهي بنص قانون فراداي.</p>
+</section>
+<section>
+<h2>أولاً: متى يكون الفيض أعظم؟ ومتى ينعدم؟ ومتى يكون نصف الأعظم؟</h2>
+<p>الحالة الأولى، الفيض الأعظم: عندما تكون كثافة الفيض عمودية على مستوى الحلقة، أي موازية لمتجه المساحة، فتكون الزاوية بينهما صفراً، وجتا الصفر واحد، كما في الشكل (19). تخيلها كحلقة أفقية تحت مطر عمودي، تمر خلالها أكبر كمية.</p>
+<div class="f">ΦB = A B cos0° = A B<small>الفيض يساوي إيه بي جتا صفر، أي إيه بي، وهو أعظم قيمة.</small></div>
+<p>الحالة الثانية، الفيض المنعدم: عندما تكون كثافة الفيض موازية لمستوى الحلقة، فتكون الزاوية بين B ومتجه المساحة تسعين درجة، وجتا التسعين صفر، كما في الشكل (20). فالخطوط تمر بجانب الحلقة كلها ولا يخترقها أي خط.</p>
+<div class="f">ΦB = A B cos90° = 0<small>الفيض يساوي إيه بي جتا تسعين، أي صفراً.</small></div>
+<p>الحالة الثالثة، نصف الفيض الأعظم: عندما يصنع متجه المساحة زاوية ستين درجة مع كثافة الفيض، لأن جتا الستين نصف. وانتبه: في هذه الحالة يصنع مستوى الحلقة زاوية ثلاثين درجة مع B، لأن متجه المساحة عمودي على المستوى، والستون والثلاثون مجموعهما تسعون. وهذا فخ متكرر في الأسئلة.</p>
+<div class="f">ΦB = A B cos60° = ½ A B<small>الفيض يساوي إيه بي جتا ستين، أي نصف إيه بي.</small></div>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;gen&quot;, &quot;f&quot;: 0.25, &quot;N&quot;: 1, &quot;B&quot;: 0.5, &quot;A&quot;: 200, &quot;dc&quot;: false})">🔬 راقب الفيض وهو يمر بالقيمة العظمى ثم النصف ثم الصفر في أثناء دوران الحلقة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: يكون الفيض بأعظم مقدار عندما تكون B عمودية على مستوى الحلقة، أي θ = 0، فيكون ΦB = A B. وينعدم عندما تكون B موازية لمستوى الحلقة، أي θ = 90°. ويكون نصف مقداره الأعظم عندما يصنع متجه المساحة زاوية ستين درجة مع B، أي يصنع مستوى الحلقة زاوية ثلاثين درجة مع B.</div>
+</section>
+<section>
+<h2>ثانياً: العامل الأساسي وطرائق تغيير الفيض</h2>
+<p>العامل الأساسي لتوليد القوة الدافعة المحتثة، كما تعلمنا، هو حصول تغير في الفيض الذي يخترق الحلقة أو الملف. والآن بعد أن عرفنا أن الفيض يساوي A B جتا θ، صار واضحاً أن تغيير أي واحد من هذه الثلاثة يغير الفيض. فزيادة على الحركة النسبية بين المغناطيس والحلقة، أي تغيير B، هناك طرائق أخرى:</p>
+<p>الطريقة الأولى، تغيير الزاوية θ بين متجه المساحة ومتجه كثافة الفيض. وأبسط مثال دوران ملف نواة المولد الكهربائي داخل مجال منتظم: B ثابتة والمساحة ثابتة، لكن الزاوية تتغير باستمرار مع الدوران، فيتغير الفيض. وهذا مبدأ عمل كل مولدات محطات الكهرباء.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;gen&quot;, &quot;f&quot;: 1, &quot;N&quot;: 50, &quot;B&quot;: 0.5, &quot;A&quot;: 200, &quot;dc&quot;: false})">🔬 دوران الملف يغير الزاوية فيتغير الفيض وتتولد قوة دافعة محتثة</button>
+<p>الطريقة الثانية، تغيير مساحة الحلقة المواجهة لفيض منتظم. ويتم ذلك مثلاً بكبس الحلقة أو شدها من جانبيها المتقابلين فتقل مساحتها، كما في الشكل (21-a)، أو بإزاحة الساق المنزلقة على السكة نحو اليمين، فتكبر مساحة الدائرة من A0 تساوي x0 L إلى A تساوي x L، كما في الشكل (21-b). ويكون التغير في الفيض:</p>
+<div class="f">ΔA = A − A0 ;  ΔΦB = ΔA B<small>التغير في المساحة يساوي المساحة النهائية ناقص الابتدائية، والتغير في الفيض يساوي التغير في المساحة في كثافة الفيض.</small></div>
+<p>وهنا لاحظ شيئاً جميلاً: الساق المنزلقة التي درسناها في القوة الدافعة الحركية هي نفسها مثال على تغيير المساحة. فالساق في كل ثانية تزيد مساحة الدائرة بمقدار ℓ في v، فيزداد الفيض بمقدار B ℓ v في الثانية، وهذا هو بالضبط v B ℓ. فالقوة الدافعة الحركية ليست شيئاً جديداً، بل هي قانون فراداي نفسه.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;rod&quot;, &quot;B&quot;: 0.5, &quot;L&quot;: 0.4, &quot;v&quot;: 5, &quot;R&quot;: 2})">🔬 الساق المنزلقة تكبر مساحة الدائرة فيتزايد الفيض الذي يخترقها</button>
+<p>الطريقة الثالثة، تحريك الحلقة بمستوٍ عمودي على فيض منتظم، أي دفعها لإدخالها في المجال أو سحبها لإخراجها منه، كما في الشكل (22). في أثناء الدخول يتزايد الفيض الذي يخترقها، وعندما تصبح كلها داخل المجال المنتظم يثبت الفيض فلا يتولد شيء، وفي أثناء الخروج يتناقص الفيض. انتبه إلى المرحلة الوسطى: الحلقة تتحرك لكن لا يتولد تيار، لأن الفيض ثابت.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: العامل الأساسي هو حصول تغير في الفيض الذي يخترق الحلقة أو الملف، ويمكن تحقيق ذلك زيادة على الحركة النسبية بطرائق منها: تغيير الزاوية بين متجه المساحة ومتجه كثافة الفيض كدوران ملف المولد، وتغيير مساحة الحلقة المواجهة للفيض بكبسها أو شدها أو بإزاحة الساق على السكة، وتحريك الحلقة بمستوٍ عمودي على فيض منتظم لإدخالها فيه أو إخراجها منه.</div>
+</section>
+<section>
+<h2>ثالثاً: الوحدات</h2>
+<p>وحدة الفيض المغناطيسي هي الويبر ورمزها Wb. أما المعدل الزمني للتغير في الفيض فوحدته ويبر لكل ثانية. والمدهش أن الويبر لكل ثانية يساوي الفولت تماماً، ولهذا تقاس القوة الدافعة الكهربائية المحتثة الناتجة عن تغير الفيض بوحدة الفولت. وهذا الاتساق في الوحدات يؤكد أن معدل تغير الفيض هو نفسه القوة الدافعة.</p>
+<div class="f">1 Wb/s = 1 V<small>ويبر واحد لكل ثانية يساوي فولتاً واحداً.</small></div>
+<p>مثال سريع: إذا تغير الفيض الذي يخترق حلقة واحدة بمقدار صفر فاصلة صفر اثنين ويبر خلال صفر فاصلة واحد من الثانية، فإن المعدل الزمني للتغير يساوي صفر فاصلة اثنين ويبر لكل ثانية، فتتولد في الحلقة قوة دافعة محتثة مقدارها صفر فاصلة اثنان فولت.</p>
+</section>
+<section>
+<h2>رابعاً: نص قانون فراداي</h2>
+<p>الآن نستطيع أن نجمع كل ما عرفناه في قانون واحد. نص قانون فراداي في الحث الكهرومغناطيسي: مقدار القوة الدافعة الكهربائية المحتثة في حلقة موصلة أو ملف من سلك موصل يتناسب طردياً مع المعدل الزمني للتغير في الفيض المغناطيسي الذي يخترق الحلقة. أي كلما كان تغير الفيض أسرع كانت القوة الدافعة المحتثة أكبر، وهذا يفسر لماذا تعطي الحركة الأسرع للمغناطيس انحرافاً أكبر للمؤشر.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;faraday&quot;, &quot;pole&quot;: &quot;N&quot;, &quot;speed&quot;: 3, &quot;turns&quot;: 200, &quot;motion&quot;: &quot;in&quot;})">🔬 حرك المغناطيس بسرعة أكبر: الفيض يتغير أسرع فتكبر القوة الدافعة المحتثة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري لنص قانون فراداي: مقدار القوة الدافعة الكهربائية المحتثة في حلقة موصلة أو ملف من سلك موصل يتناسب طردياً مع المعدل الزمني للتغير في الفيض المغناطيسي الذي يخترق الحلقة.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>الفيض أعظم عند θ = 0 ويساوي A B، ومنعدم عند θ = 90°، ونصف الأعظم عند θ = 60° أي مستوى الحلقة يصنع ثلاثين درجة مع B.</li><li>طرائق تغيير الفيض: الحركة النسبية، وتغيير الزاوية كدوران ملف المولد، وتغيير المساحة، وإدخال الحلقة في المجال أو إخراجها منه.</li><li>وحدة الفيض الويبر، ووحدة معدل تغيره ويبر لكل ثانية وتساوي الفولت.</li><li>قانون فراداي: εind تتناسب طردياً مع المعدل الزمني لتغير الفيض.</li></ul>
+</section>
+<nav><a href="../9/index.html">→ الصفحة 9</a><a href="../11/index.html">الصفحة 11 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 10. الفيض الأعظم والمنعدم ونصف الأعظم، وطرائق تغيير الفيض، والوحدات، ونص قانون فراداي.
+عرفنا في الصفحة السابقة أن الفيض يساوي A B جتا θ. في هذه الصفحة نطبق هذه العلاقة على ثلاث حالات خاصة يكثر السؤال عنها، ثم نتعرف على الطرائق المختلفة لتغيير الفيض، لأن تغيير الفيض هو مفتاح الحث، ثم نذكر الوحدات، وننتهي بنص قانون فراداي.
+أولاً: متى يكون الفيض أعظم؟ ومتى ينعدم؟ ومتى يكون نصف الأعظم؟.
+الحالة الأولى، الفيض الأعظم: عندما تكون كثافة الفيض عمودية على مستوى الحلقة، أي موازية لمتجه المساحة، فتكون الزاوية بينهما صفراً، وجتا الصفر واحد، كما في الشكل (19). تخيلها كحلقة أفقية تحت مطر عمودي، تمر خلالها أكبر كمية.
+الفيض يساوي إيه بي جتا صفر، أي إيه بي، وهو أعظم قيمة.
+الحالة الثانية، الفيض المنعدم: عندما تكون كثافة الفيض موازية لمستوى الحلقة، فتكون الزاوية بين B ومتجه المساحة تسعين درجة، وجتا التسعين صفر، كما في الشكل (20). فالخطوط تمر بجانب الحلقة كلها ولا يخترقها أي خط.
+الفيض يساوي إيه بي جتا تسعين، أي صفراً.
+الحالة الثالثة، نصف الفيض الأعظم: عندما يصنع متجه المساحة زاوية ستين درجة مع كثافة الفيض، لأن جتا الستين نصف. وانتبه: في هذه الحالة يصنع مستوى الحلقة زاوية ثلاثين درجة مع B، لأن متجه المساحة عمودي على المستوى، والستون والثلاثون مجموعهما تسعون. وهذا فخ متكرر في الأسئلة.
+الفيض يساوي إيه بي جتا ستين، أي نصف إيه بي.
+ملاحظة للامتحان: الجواب: يكون الفيض بأعظم مقدار عندما تكون B عمودية على مستوى الحلقة، أي θ = 0، فيكون ΦB = A B. وينعدم عندما تكون B موازية لمستوى الحلقة، أي θ = 90°. ويكون نصف مقداره الأعظم عندما يصنع متجه المساحة زاوية ستين درجة مع B، أي يصنع مستوى الحلقة زاوية ثلاثين درجة مع B.
+ثانياً: العامل الأساسي وطرائق تغيير الفيض.
+العامل الأساسي لتوليد القوة الدافعة المحتثة، كما تعلمنا، هو حصول تغير في الفيض الذي يخترق الحلقة أو الملف. والآن بعد أن عرفنا أن الفيض يساوي A B جتا θ، صار واضحاً أن تغيير أي واحد من هذه الثلاثة يغير الفيض. فزيادة على الحركة النسبية بين المغناطيس والحلقة، أي تغيير B، هناك طرائق أخرى:.
+الطريقة الأولى، تغيير الزاوية θ بين متجه المساحة ومتجه كثافة الفيض. وأبسط مثال دوران ملف نواة المولد الكهربائي داخل مجال منتظم: B ثابتة والمساحة ثابتة، لكن الزاوية تتغير باستمرار مع الدوران، فيتغير الفيض. وهذا مبدأ عمل كل مولدات محطات الكهرباء.
+الطريقة الثانية، تغيير مساحة الحلقة المواجهة لفيض منتظم. ويتم ذلك مثلاً بكبس الحلقة أو شدها من جانبيها المتقابلين فتقل مساحتها، كما في الشكل (21-a)، أو بإزاحة الساق المنزلقة على السكة نحو اليمين، فتكبر مساحة الدائرة من A0 تساوي x0 L إلى A تساوي x L، كما في الشكل (21-b). ويكون التغير في الفيض:.
+التغير في المساحة يساوي المساحة النهائية ناقص الابتدائية، والتغير في الفيض يساوي التغير في المساحة في كثافة الفيض.
+وهنا لاحظ شيئاً جميلاً: الساق المنزلقة التي درسناها في القوة الدافعة الحركية هي نفسها مثال على تغيير المساحة. فالساق في كل ثانية تزيد مساحة الدائرة بمقدار ℓ في v، فيزداد الفيض بمقدار B ℓ v في الثانية، وهذا هو بالضبط v B ℓ. فالقوة الدافعة الحركية ليست شيئاً جديداً، بل هي قانون فراداي نفسه.
+الطريقة الثالثة، تحريك الحلقة بمستوٍ عمودي على فيض منتظم، أي دفعها لإدخالها في المجال أو سحبها لإخراجها منه، كما في الشكل (22). في أثناء الدخول يتزايد الفيض الذي يخترقها، وعندما تصبح كلها داخل المجال المنتظم يثبت الفيض فلا يتولد شيء، وفي أثناء الخروج يتناقص الفيض. انتبه إلى المرحلة الوسطى: الحلقة تتحرك لكن لا يتولد تيار، لأن الفيض ثابت.
+ملاحظة للامتحان: الجواب الوزاري: العامل الأساسي هو حصول تغير في الفيض الذي يخترق الحلقة أو الملف، ويمكن تحقيق ذلك زيادة على الحركة النسبية بطرائق منها: تغيير الزاوية بين متجه المساحة ومتجه كثافة الفيض كدوران ملف المولد، وتغيير مساحة الحلقة المواجهة للفيض بكبسها أو شدها أو بإزاحة الساق على السكة، وتحريك الحلقة بمستوٍ عمودي على فيض منتظم لإدخالها فيه أو إخراجها منه.
+ثالثاً: الوحدات.
+وحدة الفيض المغناطيسي هي الويبر ورمزها Wb. أما المعدل الزمني للتغير في الفيض فوحدته ويبر لكل ثانية. والمدهش أن الويبر لكل ثانية يساوي الفولت تماماً، ولهذا تقاس القوة الدافعة الكهربائية المحتثة الناتجة عن تغير الفيض بوحدة الفولت. وهذا الاتساق في الوحدات يؤكد أن معدل تغير الفيض هو نفسه القوة الدافعة.
+ويبر واحد لكل ثانية يساوي فولتاً واحداً.
+مثال سريع: إذا تغير الفيض الذي يخترق حلقة واحدة بمقدار صفر فاصلة صفر اثنين ويبر خلال صفر فاصلة واحد من الثانية، فإن المعدل الزمني للتغير يساوي صفر فاصلة اثنين ويبر لكل ثانية، فتتولد في الحلقة قوة دافعة محتثة مقدارها صفر فاصلة اثنان فولت.
+رابعاً: نص قانون فراداي.
+الآن نستطيع أن نجمع كل ما عرفناه في قانون واحد. نص قانون فراداي في الحث الكهرومغناطيسي: مقدار القوة الدافعة الكهربائية المحتثة في حلقة موصلة أو ملف من سلك موصل يتناسب طردياً مع المعدل الزمني للتغير في الفيض المغناطيسي الذي يخترق الحلقة. أي كلما كان تغير الفيض أسرع كانت القوة الدافعة المحتثة أكبر، وهذا يفسر لماذا تعطي الحركة الأسرع للمغناطيس انحرافاً أكبر للمؤشر.
+ملاحظة للامتحان: الجواب الوزاري لنص قانون فراداي: مقدار القوة الدافعة الكهربائية المحتثة في حلقة موصلة أو ملف من سلك موصل يتناسب طردياً مع المعدل الزمني للتغير في الفيض المغناطيسي الذي يخترق الحلقة.
+خلاصة الصفحة.
+الفيض أعظم عند θ = 0 ويساوي A B، ومنعدم عند θ = 90°، ونصف الأعظم عند θ = 60° أي مستوى الحلقة يصنع ثلاثين درجة مع B.
+طرائق تغيير الفيض: الحركة النسبية، وتغيير الزاوية كدوران ملف المولد، وتغيير المساحة، وإدخال الحلقة في المجال أو إخراجها منه.
+وحدة الفيض الويبر، ووحدة معدل تغيره ويبر لكل ثانية وتساوي الفولت.
+قانون فراداي: εind تتناسب طردياً مع المعدل الزمني لتغير الفيض.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

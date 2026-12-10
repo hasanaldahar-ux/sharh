@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص10 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 10</span>
+<h1>دائرة الحمل فيها متسعة ذات سعة صرف: رادة السعة واشتقاق معادلة التيار</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/10.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، وصلنا إلى الحمل الثالث: المتسعة ذات السعة الصرف. وسترى أن المتسعة تفعل عكس المحث تماماً: في المحث تسبق الفولطية التيار، وفي المتسعة يسبق التيار الفولطية. في هذه الصفحة نعرّف رادة السعة، ونوضح علاقة الطور، ونشتق معادلة التيار، وهو اشتقاق وزاري مهم.</p>
+</section>
+<section>
+<h2>أولاً: الفكرة البسيطة</h2>
+<p>تذكر من الفصل الأول أن المتسعة صفيحتان بينهما عازل، فلا يمر خلالها تيار مستمر. فكيف يمر التيار المتناوب في دائرتها؟ الجواب أن الشحنات لا تعبر العازل، بل تتجمع على الصفيحتين ثم تعود، فالمتسعة تنشحن ثم تتفرغ، ثم تنشحن بالاتجاه المعاكس ثم تتفرغ، وهكذا. وهذه الحركة ذهاباً وإياباً في الأسلاك هي التيار المتناوب الذي يقرؤه الأميتر.</p>
+<p>وتشبيه بسيط: خزان ماء مرن في منتصف أنبوب. لا يعبر الماء الغشاء المرن، لكن عندما تدفع الماء من جهة ينتفخ الغشاء، وعندما تسحبه يرجع. فيتحرك الماء في الأنبوب ذهاباً وإياباً.</p>
+</section>
+<section>
+<h2>ثانياً: تعريف رادة السعة</h2>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>رادة السعة XC: هي المعاكسة التي تبديها المتسعة للتغير في فولطية الدائرة، وتقاس بوحدة الأوم، والتي تجعل متجه الطور للفولطية الكلية يتأخر عن متجه الطور للتيار الكلي بزاوية فرق طور π/2.</div>
+<div class="f">XC = 1 / (ωC) = 1 / (2πf C)<small>رادة السعة تساوي واحداً على أوميغا سي، أي واحداً على اثنين باي إف سي.</small></div>
+<p>لاحظ أن رادة السعة تتناسب عكسياً مع التردد ومع السعة، عكس رادة الحث. مثال: متسعة سعتها مئة مايكروفاراد في دائرة ترددها خمسون هيرتز. رادة السعة تساوي واحداً مقسوماً على اثنين في ثلاثة وأربعة عشر بالمئة في خمسين في مئة في عشرة أس سالب ستة، فتساوي نحو واحد وثلاثين وثمانية أعشار أوم.</p>
+<div class="f">XC = 1 / (2 × 3.14 × 50 × 100×10⁻⁶) ≈ 31.8 Ω<small>رادة السعة تساوي واحداً على اثنين في ثلاثة فاصلة أربعة عشر في خمسين في مئة في عشرة أس سالب ستة، تساوي تقريباً واحداً وثلاثين فاصلة ثمانية أوم.</small></div>
+</section>
+<section>
+<h2>ثالثاً: علاقة الطور بين التيار والفولطية في المتسعة</h2>
+<p>من العلاقة IC = Im sin(ωt + π/2)، التي سنشتقها بعد قليل، يتبين أن متجه الطور للتيار Im يتقدم على متجه الطور للفولطية Vm بزاوية فرق طور باي على اثنين، أي ربع دورة، كما في الشكل عشرين، الذي يمثل المخطط الطوري، والشكل تسعة عشر b الذي يمثل المنحنيين.</p>
+<p>ولماذا يسبق التيار الفولطية؟ في بداية الشحن تكون المتسعة فارغة، والفولطية عبرها صفر، لكن التيار يكون في أكبر مقدار له لأن الشحنات تتدفق بسهولة إلى صفيحتين فارغتين. ومع تراكم الشحنات تزداد الفولطية ويقل التيار، حتى تمتلئ المتسعة فتبلغ الفولطية قمتها ويصبح التيار صفراً. إذن التيار يبلغ قمته أولاً ثم الفولطية بعد ربع دورة. ولكي تتذكر استعمل كلمة آيسي، ICE: في المتسعة C يأتي التيار I قبل الفولطية E.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;C&quot;, &quot;f&quot;: 1, &quot;Vm&quot;: 10})">🔬 شاهد التيار في المتسعة يبلغ قمته قبل الفولطية بربع دورة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: من العلاقة IC = Im sin(ωt + π/2) يتبين أن متجه الطور للتيار Im يتقدم عن متجه الطور للفولطية Vm بزاوية فرق طور Φ = π/2 أو ربع دورة، ويرسم المخطط الطوري كما في الشكل عشرين.</div>
+</section>
+<section>
+<h2>رابعاً: ماذا يحصل عند ربط متسعة بمصدر متناوب؟</h2>
+<p>السؤال، وزاري ألفين وأربعة عشر: ماذا يحصل عند ربط صفيحتي متسعة بين طرفي مصدر ذي فولطية متناوبة؟ الجواب: تنشحن المتسعة وتتفرغ بالتعاقب وبصورة دورية، فينساب في دائرتها تيار متناوب يتقدم على الفولطية بزاوية فرق طور تسعين درجة.</p>
+</section>
+<section>
+<h2>خامساً: المقارنة بين المقاومة والرادة السعوية في فرق الطور</h2>
+<p>سؤال وزاري، ألفين وتسعة عشر: قارن بين المقاومة والرادة السعوية من حيث تأثيرها في فرق الطور بين الفولطية والتيار. المقاومة تجعل الفولطية والتيار بطور واحد، أي زاوية فرق الطور صفر. أما الرادة السعوية فتجعل التيار يتقدم على الفولطية بزاوية فرق طور تسعين درجة.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;R&quot;, &quot;f&quot;: 1, &quot;Vm&quot;: 10})">🔬 قارن: في المقاومة لا يوجد فرق طور</button>
+</section>
+<section>
+<h2>سادساً: اشتقاق معادلة التيار في دائرة المتسعة</h2>
+<p>السؤال الوزاري، جاء في ألفين وتسعة عشر، وألفين وثلاثة وعشرين، وألفين وخمسة وعشرين: اشتق معادلة التيار لدائرة تيار متناوب تحتوي مصدراً للفولطية المتناوبة ومتسعة ذات سعة صرف فقط، الشكل تسعة عشر a. أو بصيغة: أثبت أن IC = Im sin(ωt + π/2).</p>
+<p>الخطوة الأولى، فرق الجهد عبر المتسعة: المتسعة مربوطة مباشرة بين طرفي المصدر، إذن فرق الجهد عبرها هو فولطية المصدر:</p>
+<div class="f">VC = Vm sin(ωt)<small>فرق الجهد عبر المتسعة يساوي في إم في جيب أوميغا تي.</small></div>
+<p>الخطوة الثانية، شحنة المتسعة: نعرف من الفصل الأول أن الشحنة تساوي السعة في فرق الجهد، فنعوض:</p>
+<div class="f">Q = C VC = C Vm sin(ωt)<small>الشحنة تساوي السعة في فرق الجهد، أي سي في إم في جيب أوميغا تي.</small></div>
+<p>الخطوة الثالثة، التيار: التيار هو المعدل الزمني لتغير الشحنة، أي دلتا Q على دلتا t. والمقداران C و Vm ثابتان، والذي يتغير هو جيب أوميغا تي. ومعدل تغير جيب أوميغا تي بالنسبة للزمن يساوي أوميغا في جيب تمام أوميغا تي:</p>
+<div class="f">IC = ΔQ / Δt = ωC Vm cos(ωt)<small>التيار يساوي دلتا كيو على دلتا تي، يساوي أوميغا سي في إم في جيب تمام أوميغا تي.</small></div>
+<p>الخطوة الرابعة: جيب التمام لأية زاوية يساوي جيب تلك الزاوية مضافاً إليها باي على اثنين، فنكتب:</p>
+<div class="f">IC = ωC Vm sin(ωt + π/2)<small>التيار يساوي أوميغا سي في إم في جيب أوميغا تي زائد باي على اثنين.</small></div>
+<p>الخطوة الخامسة: بما أن أوميغا سي تساوي واحداً على رادة السعة، نعوض فنحصل على Vm على XC، وهذا هو المقدار الأعظم للتيار Im:</p>
+<div class="f">IC = (Vm / XC) sin(ωt + π/2) ,  Im = Vm / XC<small>التيار يساوي في إم على إكس سي في جيب أوميغا تي زائد باي على اثنين، والمقدار الأعظم للتيار يساوي في إم على إكس سي.</small></div>
+<div class="f">IC = Im sin(ωt + π/2)<small>التيار في المتسعة يساوي آي إم في جيب أوميغا تي زائد باي على اثنين.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في الاشتقاق رتب الخطوات: VC = Vm sin(ωt)، ثم Q = C VC = C Vm sin(ωt)، ثم IC = ΔQ/Δt = ωC Vm cos(ωt) = ωC Vm sin(ωt + π/2)، ثم ωC = 1/XC فتكون Im = Vm/XC، وأخيراً IC = Im sin(ωt + π/2). ولا تنس رسم الدائرة: مصدر متناوب ومتسعة وأميتر.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>رادة السعة: المعاكسة التي تبديها المتسعة للتغير في فولطية الدائرة، وتقاس بالأوم.</li><li>XC = 1/(ωC) = 1/(2πfC)، تتناسب عكسياً مع التردد والسعة.</li><li>في المتسعة الصرف يتقدم التيار على الفولطية بزاوية π/2.</li><li>المتسعة في دائرة متناوبة تنشحن وتتفرغ بالتعاقب فينساب تيار متناوب.</li><li>الاشتقاق: Q = C Vm sin(ωt) ومنه IC = Im sin(ωt + π/2) حيث Im = Vm/XC.</li></ul>
+</section>
+<nav><a href="../9/index.html">→ الصفحة 9</a><a href="../11/index.html">الصفحة 11 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 10. دائرة الحمل فيها متسعة ذات سعة صرف: رادة السعة واشتقاق معادلة التيار.
+عزيزي الطالب، وصلنا إلى الحمل الثالث: المتسعة ذات السعة الصرف. وسترى أن المتسعة تفعل عكس المحث تماماً: في المحث تسبق الفولطية التيار، وفي المتسعة يسبق التيار الفولطية. في هذه الصفحة نعرّف رادة السعة، ونوضح علاقة الطور، ونشتق معادلة التيار، وهو اشتقاق وزاري مهم.
+أولاً: الفكرة البسيطة.
+تذكر من الفصل الأول أن المتسعة صفيحتان بينهما عازل، فلا يمر خلالها تيار مستمر. فكيف يمر التيار المتناوب في دائرتها؟ الجواب أن الشحنات لا تعبر العازل، بل تتجمع على الصفيحتين ثم تعود، فالمتسعة تنشحن ثم تتفرغ، ثم تنشحن بالاتجاه المعاكس ثم تتفرغ، وهكذا. وهذه الحركة ذهاباً وإياباً في الأسلاك هي التيار المتناوب الذي يقرؤه الأميتر.
+وتشبيه بسيط: خزان ماء مرن في منتصف أنبوب. لا يعبر الماء الغشاء المرن، لكن عندما تدفع الماء من جهة ينتفخ الغشاء، وعندما تسحبه يرجع. فيتحرك الماء في الأنبوب ذهاباً وإياباً.
+ثانياً: تعريف رادة السعة.
+ملاحظة للامتحان: رادة السعة XC: هي المعاكسة التي تبديها المتسعة للتغير في فولطية الدائرة، وتقاس بوحدة الأوم، والتي تجعل متجه الطور للفولطية الكلية يتأخر عن متجه الطور للتيار الكلي بزاوية فرق طور π/2.
+رادة السعة تساوي واحداً على أوميغا سي، أي واحداً على اثنين باي إف سي.
+لاحظ أن رادة السعة تتناسب عكسياً مع التردد ومع السعة، عكس رادة الحث. مثال: متسعة سعتها مئة مايكروفاراد في دائرة ترددها خمسون هيرتز. رادة السعة تساوي واحداً مقسوماً على اثنين في ثلاثة وأربعة عشر بالمئة في خمسين في مئة في عشرة أس سالب ستة، فتساوي نحو واحد وثلاثين وثمانية أعشار أوم.
+رادة السعة تساوي واحداً على اثنين في ثلاثة فاصلة أربعة عشر في خمسين في مئة في عشرة أس سالب ستة، تساوي تقريباً واحداً وثلاثين فاصلة ثمانية أوم.
+ثالثاً: علاقة الطور بين التيار والفولطية في المتسعة.
+من العلاقة IC = Im sin(ωt + π/2)، التي سنشتقها بعد قليل، يتبين أن متجه الطور للتيار Im يتقدم على متجه الطور للفولطية Vm بزاوية فرق طور باي على اثنين، أي ربع دورة، كما في الشكل عشرين، الذي يمثل المخطط الطوري، والشكل تسعة عشر b الذي يمثل المنحنيين.
+ولماذا يسبق التيار الفولطية؟ في بداية الشحن تكون المتسعة فارغة، والفولطية عبرها صفر، لكن التيار يكون في أكبر مقدار له لأن الشحنات تتدفق بسهولة إلى صفيحتين فارغتين. ومع تراكم الشحنات تزداد الفولطية ويقل التيار، حتى تمتلئ المتسعة فتبلغ الفولطية قمتها ويصبح التيار صفراً. إذن التيار يبلغ قمته أولاً ثم الفولطية بعد ربع دورة. ولكي تتذكر استعمل كلمة آيسي، ICE: في المتسعة C يأتي التيار I قبل الفولطية E.
+ملاحظة للامتحان: الجواب الوزاري: من العلاقة IC = Im sin(ωt + π/2) يتبين أن متجه الطور للتيار Im يتقدم عن متجه الطور للفولطية Vm بزاوية فرق طور Φ = π/2 أو ربع دورة، ويرسم المخطط الطوري كما في الشكل عشرين.
+رابعاً: ماذا يحصل عند ربط متسعة بمصدر متناوب؟.
+السؤال، وزاري ألفين وأربعة عشر: ماذا يحصل عند ربط صفيحتي متسعة بين طرفي مصدر ذي فولطية متناوبة؟ الجواب: تنشحن المتسعة وتتفرغ بالتعاقب وبصورة دورية، فينساب في دائرتها تيار متناوب يتقدم على الفولطية بزاوية فرق طور تسعين درجة.
+خامساً: المقارنة بين المقاومة والرادة السعوية في فرق الطور.
+سؤال وزاري، ألفين وتسعة عشر: قارن بين المقاومة والرادة السعوية من حيث تأثيرها في فرق الطور بين الفولطية والتيار. المقاومة تجعل الفولطية والتيار بطور واحد، أي زاوية فرق الطور صفر. أما الرادة السعوية فتجعل التيار يتقدم على الفولطية بزاوية فرق طور تسعين درجة.
+سادساً: اشتقاق معادلة التيار في دائرة المتسعة.
+السؤال الوزاري، جاء في ألفين وتسعة عشر، وألفين وثلاثة وعشرين، وألفين وخمسة وعشرين: اشتق معادلة التيار لدائرة تيار متناوب تحتوي مصدراً للفولطية المتناوبة ومتسعة ذات سعة صرف فقط، الشكل تسعة عشر a. أو بصيغة: أثبت أن IC = Im sin(ωt + π/2).
+الخطوة الأولى، فرق الجهد عبر المتسعة: المتسعة مربوطة مباشرة بين طرفي المصدر، إذن فرق الجهد عبرها هو فولطية المصدر:.
+فرق الجهد عبر المتسعة يساوي في إم في جيب أوميغا تي.
+الخطوة الثانية، شحنة المتسعة: نعرف من الفصل الأول أن الشحنة تساوي السعة في فرق الجهد، فنعوض:.
+الشحنة تساوي السعة في فرق الجهد، أي سي في إم في جيب أوميغا تي.
+الخطوة الثالثة، التيار: التيار هو المعدل الزمني لتغير الشحنة، أي دلتا Q على دلتا t. والمقداران C و Vm ثابتان، والذي يتغير هو جيب أوميغا تي. ومعدل تغير جيب أوميغا تي بالنسبة للزمن يساوي أوميغا في جيب تمام أوميغا تي:.
+التيار يساوي دلتا كيو على دلتا تي، يساوي أوميغا سي في إم في جيب تمام أوميغا تي.
+الخطوة الرابعة: جيب التمام لأية زاوية يساوي جيب تلك الزاوية مضافاً إليها باي على اثنين، فنكتب:.
+التيار يساوي أوميغا سي في إم في جيب أوميغا تي زائد باي على اثنين.
+الخطوة الخامسة: بما أن أوميغا سي تساوي واحداً على رادة السعة، نعوض فنحصل على Vm على XC، وهذا هو المقدار الأعظم للتيار Im:.
+التيار يساوي في إم على إكس سي في جيب أوميغا تي زائد باي على اثنين، والمقدار الأعظم للتيار يساوي في إم على إكس سي.
+التيار في المتسعة يساوي آي إم في جيب أوميغا تي زائد باي على اثنين.
+ملاحظة للامتحان: في الاشتقاق رتب الخطوات: VC = Vm sin(ωt)، ثم Q = C VC = C Vm sin(ωt)، ثم IC = ΔQ/Δt = ωC Vm cos(ωt) = ωC Vm sin(ωt + π/2)، ثم ωC = 1/XC فتكون Im = Vm/XC، وأخيراً IC = Im sin(ωt + π/2). ولا تنس رسم الدائرة: مصدر متناوب ومتسعة وأميتر.
+خلاصة الصفحة.
+رادة السعة: المعاكسة التي تبديها المتسعة للتغير في فولطية الدائرة، وتقاس بالأوم.
+XC = 1/(ωC) = 1/(2πfC)، تتناسب عكسياً مع التردد والسعة.
+في المتسعة الصرف يتقدم التيار على الفولطية بزاوية π/2.
+المتسعة في دائرة متناوبة تنشحن وتتفرغ بالتعاقب فينساب تيار متناوب.
+الاشتقاق: Q = C Vm sin(ωt) ومنه IC = Im sin(ωt + π/2) حيث Im = Vm/XC.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

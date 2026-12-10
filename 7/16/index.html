@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص16 · إلكترونيات الحالة الصلبة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السابع إلكترونيات الحالة الصلبة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السابع · إلكترونيات الحالة الصلبة · صفحة 16</span>
+<h1>تيار الجامع وتيار القاعدة، والعمل الأساس للترانزستور، والمضخم ذو القاعدة المشتركة</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/16.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>في هذه الصفحة نعرف لماذا يكون تيار القاعدة صغيراً جداً، ثم نصل إلى العمل الأساس للترانزستور وهو التضخيم، وندرس أول نوع من المضخمات: المضخم ذو القاعدة المشتركة، مع قوانينه الثلاثة التي ستحتاجها في المسائل.</p>
+</section>
+<section>
+<h2>أولاً: علل تيار الجامع أقل من تيار الباعث بمقدار تيار القاعدة</h2>
+<p>عندما تعبر الحاملات من الباعث إلى القاعدة، يلتقي بعضها بالحاملات الأغلبية الموجودة في القاعدة فتلتحم معها وتختفي. ففي pnp مثلاً تلتحم بعض الفجوات القادمة من الباعث بإلكترونات القاعدة n. وهذه الحاملات المفقودة يعوضها تيار القاعدة. أما الباقي فيصل إلى الجامع.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري (ألفين وخمسة عشر): بسبب حصول عملية إعادة الالتحام في منطقة القاعدة بين الفجوات والإلكترونات، فيكون تيار الجامع يساوي تيار الباعث ناقصاً تيار القاعدة. وجاء بصيغة: هل يمكن أن يكون تيار الجامع أكبر من تيار الباعث في ترانزستور npn ذي القاعدة المشتركة؟ الجواب: كلا لا يمكن، للسبب نفسه.</div>
+</section>
+<section>
+<h2>ثانياً: لماذا يكون تيار القاعدة صغيراً جداً؟</h2>
+<p>لأن منطقة القاعدة رقيقة ونسبة تطعيمها بالشوائب قليلة. فكونها رقيقة يعني أن الحاملات تعبرها بسرعة قبل أن تجد فرصة للالتحام، وكونها قليلة الشوائب يعني أن الحاملات الأغلبية فيها قليلة فلا تجد الحاملات العابرة من تلتحم به إلا نادراً. فإذا كان تيار القاعدة مثلاً واحداً في المئة من تيار الباعث، يكون تيار الجامع حوالي تسعة وتسعين في المئة من تيار الباعث.</p>
+<p>تشبيه: مئة شخص يعبرون ممراً ضيقاً قصيراً فيه بائع واحد. بما أن الممر قصير والبائع واحد، فلا يتوقف عنده إلا شخص واحد تقريباً، ويصل تسعة وتسعون إلى الطرف الآخر.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في الاختيار (ألفين وثلاثة عشر وألفين وخمسة وعشرين): منطقة القاعدة في الترانزستور تكون رقيقة وقليلة الشوائب. وفي الصح والخطأ: منطقة القاعدة تكون دائماً رقيقة ونسبة الشوائب قليلة، صح.</div>
+</section>
+<section>
+<h2>ثالثاً: العمل الأساس للترانزستور، واختيار نوعه، وأنواع المضخمات</h2>
+<ul><li>العمل الأساس: تضخيم الإشارة الداخلة فيه.</li><li>يعتمد اختيار شكل ونوع الترانزستور لتطبيق معين اعتماداً كبيراً على ممانعة الدخول وممانعة الخروج.</li><li>من هذه المضخمات: المضخم pnp ذو القاعدة المشتركة، أي القاعدة المؤرضة، والمضخم pnp ذو الباعث المشترك، أي الباعث المؤرض.</li></ul>
+<p>ومعنى القاعدة المشتركة أن طرف القاعدة مشترك بين دائرة الدخول ودائرة الخروج، وموصول بالأرض. وكذلك الباعث المشترك يعني أن الباعث مشترك بين الدائرتين.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري (ألفين وخمسة وعشرين): العمل الأساس تضخيم الإشارة الداخلة، ويعتمد الاختيار اعتماداً كبيراً على ممانعة الدخول وممانعة الخروج، ومن المضخمات المضخم pnp ذو القاعدة المشتركة والمضخم pnp ذو الباعث المشترك.</div>
+</section>
+<section>
+<h2>رابعاً: علامَ تعتمد عملية التضخيم؟</h2>
+<p>تعتمد على سيطرة دائرة الدخول ذات القدرة الواطئة على دائرة الخروج ذات القدرة العالية. تشبيه: صنبور الماء في بيتك، تديره بإصبع واحدة بقوة صغيرة، فيتحكم في تدفق ماء كبير يأتي من خزان عالٍ. فالطاقة لا تأتي من إصبعك بل من الخزان، وإصبعك يتحكم فقط. كذلك الترانزستور: الإشارة الضعيفة تتحكم، والطاقة تأتي من بطارية دائرة الخروج.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: تعتمد عملية التضخيم على سيطرة دائرة الدخول ذات القدرة الواطئة على دائرة الخروج ذات القدرة العالية.</div>
+<p>ومثال من حياتك: الميكروفون في قاعة الاحتفالات يعطي إشارة كهربائية ضعيفة جداً لا تكفي لتشغيل سماعة كبيرة. فندخل هذه الإشارة إلى مضخم فيه ترانزستورات، فتخرج منه إشارة بالشكل نفسه لكن بقدرة أكبر بمئات المرات، تكفي لتهز السماعات فيسمع الجميع. والقدرة الإضافية لم تخلق من العدم، بل جاءت من مجهز القدرة في المضخم، والترانزستور فقط جعلها تتبع شكل الإشارة الضعيفة.</p>
+</section>
+<section>
+<h2>خامساً: مميزات المضخم pnp ذي القاعدة المشتركة</h2>
+<p>من الشكل (39) نجد أن ملتقى الباعث – قاعدة محيز بالاتجاه الأمامي، وملتقى الجامع – قاعدة محيز بالاتجاه العكسي. ودائرة الدخول هي دائرة الباعث، وتيار الدخول تيار الباعث، ودائرة الخروج هي دائرة الجامع، وتيار الخروج تيار الجامع. ويتميز بخمس صفات:</p>
+<ul><li>دائرة الدخول، الباعث – قاعدة، ممانعتها صغيرة جداً لأن ملتقاها محيز أمامياً، ودائرة الخروج، الجامع – قاعدة، ممانعتها كبيرة جداً لأن ملتقاها محيز عكسياً.</li><li>ربح الفولطية كبير، لأن فولطية انحياز دائرة الدخول صغيرة جداً وفولطية انحياز دائرة الخروج كبيرة جداً.</li><li>ربح التيار أقل من الواحد الصحيح، وهو نسبة تيار الخروج، أي تيار الجامع، إلى تيار الدخول، أي تيار الباعث.</li><li>ربح القدرة متوسط، وهو نسبة القدرة الخارجة إلى القدرة الداخلة، ويساوي ربح التيار في ربح الفولطية.</li><li>الإشارة الخارجة بالطور نفسه مع الإشارة الداخلة، أي فرق الطور بينهما صفر، لأن تيار الجامع يتغير باتجاه تيار الباعث نفسه.</li></ul>
+<div class="f">A_V = V_out / V_in<small>ربح الفولطية يساوي فولطية الخروج مقسومة على فولطية الدخول.</small></div>
+<div class="f">α = I_C / I_E<small>ربح التيار في القاعدة المشتركة يساوي تيار الجامع مقسوماً على تيار الباعث.</small></div>
+<div class="f">G = P_out / P_in = α × A_V<small>ربح القدرة يساوي القدرة الخارجة على القدرة الداخلة، ويساوي ربح التيار في ربح الفولطية.</small></div>
+<p>لماذا ربح الفولطية كبير مع أن ربح التيار أقل من واحد؟ لأن التيار نفسه تقريباً يمر في مقاومة دخول صغيرة وفي مقاومة خروج كبيرة جداً. وفرق الجهد يساوي التيار في المقاومة، فالمقاومة الكبيرة تعطي فرق جهد كبيراً. لذلك تكون فولطية الخروج أكبر بكثير من فولطية الدخول.</p>
+<div class="f">V_in = I_E R_in ،  V_out = I_C R_out<small>فولطية الدخول تساوي تيار الباعث في مقاومة الدخول، وفولطية الخروج تساوي تيار الجامع في مقاومة الخروج.</small></div>
+<p>مثال سريع: إذا كان ربح التيار صفر فاصلة ثمانية وتسعين، وربح الفولطية سبعمئة وأربعة وثمانين، فإن ربح القدرة يساوي حاصل ضربهما، أي نحو سبعمئة وثمانية وستين. لاحظ أن ربح القدرة أقل قليلاً من ربح الفولطية، لأن ربح التيار أقل من واحد، ولهذا وصفناه بأنه متوسط. وسنحل مسائل كاملة على هذه القوانين في نهاية الفصل.</p>
+<button class="try" onclick="PHYS.open('elec',{&quot;mode&quot;: &quot;trans&quot;, &quot;type&quot;: &quot;pnp&quot;, &quot;cfg&quot;: &quot;CB&quot;, &quot;IB&quot;: 20, &quot;Vin&quot;: 10})">🔬 المضخم ذو القاعدة المشتركة: لاحظ أن ربح التيار أقل من واحد والإشارتان بالطور نفسه</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري (ألفين وعشرين وألفين وستة وعشرين): ملتقى الباعث – قاعدة محيز أمامياً وملتقى الجامع – قاعدة محيز عكسياً، ويتميز بأن ممانعة دائرة الدخول صغيرة جداً وممانعة دائرة الخروج كبيرة جداً، وربح الفولطية كبير، وربح التيار أقل من الواحد الصحيح، وربح القدرة متوسط، والإشارة الخارجة بالطور نفسه مع الإشارة الداخلة. واكتب القوانين الثلاثة مع الجواب.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>تيار الجامع أقل من تيار الباعث بسبب إعادة الالتحام في القاعدة.</li><li>تيار القاعدة صغير جداً لأن القاعدة رقيقة وقليلة الشوائب.</li><li>العمل الأساس للترانزستور التضخيم، ويعتمد على سيطرة دائرة الدخول الواطئة القدرة على دائرة الخروج العالية القدرة.</li><li>في القاعدة المشتركة: ربح الفولطية كبير، وربح التيار أقل من واحد، وربح القدرة متوسط، والطور نفسه.</li><li>القوانين: ربح الفولطية فولطية الخروج على فولطية الدخول، وربح التيار تيار الجامع على تيار الباعث، وربح القدرة ربح التيار في ربح الفولطية.</li></ul>
+</section>
+<nav><a href="../15/index.html">→ الصفحة 15</a><a href="../17/index.html">الصفحة 17 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 16. تيار الجامع وتيار القاعدة، والعمل الأساس للترانزستور، والمضخم ذو القاعدة المشتركة.
+في هذه الصفحة نعرف لماذا يكون تيار القاعدة صغيراً جداً، ثم نصل إلى العمل الأساس للترانزستور وهو التضخيم، وندرس أول نوع من المضخمات: المضخم ذو القاعدة المشتركة، مع قوانينه الثلاثة التي ستحتاجها في المسائل.
+أولاً: علل تيار الجامع أقل من تيار الباعث بمقدار تيار القاعدة.
+عندما تعبر الحاملات من الباعث إلى القاعدة، يلتقي بعضها بالحاملات الأغلبية الموجودة في القاعدة فتلتحم معها وتختفي. ففي pnp مثلاً تلتحم بعض الفجوات القادمة من الباعث بإلكترونات القاعدة n. وهذه الحاملات المفقودة يعوضها تيار القاعدة. أما الباقي فيصل إلى الجامع.
+ملاحظة للامتحان: الجواب الوزاري (ألفين وخمسة عشر): بسبب حصول عملية إعادة الالتحام في منطقة القاعدة بين الفجوات والإلكترونات، فيكون تيار الجامع يساوي تيار الباعث ناقصاً تيار القاعدة. وجاء بصيغة: هل يمكن أن يكون تيار الجامع أكبر من تيار الباعث في ترانزستور npn ذي القاعدة المشتركة؟ الجواب: كلا لا يمكن، للسبب نفسه.
+ثانياً: لماذا يكون تيار القاعدة صغيراً جداً؟.
+لأن منطقة القاعدة رقيقة ونسبة تطعيمها بالشوائب قليلة. فكونها رقيقة يعني أن الحاملات تعبرها بسرعة قبل أن تجد فرصة للالتحام، وكونها قليلة الشوائب يعني أن الحاملات الأغلبية فيها قليلة فلا تجد الحاملات العابرة من تلتحم به إلا نادراً. فإذا كان تيار القاعدة مثلاً واحداً في المئة من تيار الباعث، يكون تيار الجامع حوالي تسعة وتسعين في المئة من تيار الباعث.
+تشبيه: مئة شخص يعبرون ممراً ضيقاً قصيراً فيه بائع واحد. بما أن الممر قصير والبائع واحد، فلا يتوقف عنده إلا شخص واحد تقريباً، ويصل تسعة وتسعون إلى الطرف الآخر.
+ملاحظة للامتحان: في الاختيار (ألفين وثلاثة عشر وألفين وخمسة وعشرين): منطقة القاعدة في الترانزستور تكون رقيقة وقليلة الشوائب. وفي الصح والخطأ: منطقة القاعدة تكون دائماً رقيقة ونسبة الشوائب قليلة، صح.
+ثالثاً: العمل الأساس للترانزستور، واختيار نوعه، وأنواع المضخمات.
+العمل الأساس: تضخيم الإشارة الداخلة فيه.
+يعتمد اختيار شكل ونوع الترانزستور لتطبيق معين اعتماداً كبيراً على ممانعة الدخول وممانعة الخروج.
+من هذه المضخمات: المضخم pnp ذو القاعدة المشتركة، أي القاعدة المؤرضة، والمضخم pnp ذو الباعث المشترك، أي الباعث المؤرض.
+ومعنى القاعدة المشتركة أن طرف القاعدة مشترك بين دائرة الدخول ودائرة الخروج، وموصول بالأرض. وكذلك الباعث المشترك يعني أن الباعث مشترك بين الدائرتين.
+ملاحظة للامتحان: الجواب الوزاري (ألفين وخمسة وعشرين): العمل الأساس تضخيم الإشارة الداخلة، ويعتمد الاختيار اعتماداً كبيراً على ممانعة الدخول وممانعة الخروج، ومن المضخمات المضخم pnp ذو القاعدة المشتركة والمضخم pnp ذو الباعث المشترك.
+رابعاً: علامَ تعتمد عملية التضخيم؟.
+تعتمد على سيطرة دائرة الدخول ذات القدرة الواطئة على دائرة الخروج ذات القدرة العالية. تشبيه: صنبور الماء في بيتك، تديره بإصبع واحدة بقوة صغيرة، فيتحكم في تدفق ماء كبير يأتي من خزان عالٍ. فالطاقة لا تأتي من إصبعك بل من الخزان، وإصبعك يتحكم فقط. كذلك الترانزستور: الإشارة الضعيفة تتحكم، والطاقة تأتي من بطارية دائرة الخروج.
+ملاحظة للامتحان: الجواب: تعتمد عملية التضخيم على سيطرة دائرة الدخول ذات القدرة الواطئة على دائرة الخروج ذات القدرة العالية.
+ومثال من حياتك: الميكروفون في قاعة الاحتفالات يعطي إشارة كهربائية ضعيفة جداً لا تكفي لتشغيل سماعة كبيرة. فندخل هذه الإشارة إلى مضخم فيه ترانزستورات، فتخرج منه إشارة بالشكل نفسه لكن بقدرة أكبر بمئات المرات، تكفي لتهز السماعات فيسمع الجميع. والقدرة الإضافية لم تخلق من العدم، بل جاءت من مجهز القدرة في المضخم، والترانزستور فقط جعلها تتبع شكل الإشارة الضعيفة.
+خامساً: مميزات المضخم pnp ذي القاعدة المشتركة.
+من الشكل (39) نجد أن ملتقى الباعث – قاعدة محيز بالاتجاه الأمامي، وملتقى الجامع – قاعدة محيز بالاتجاه العكسي. ودائرة الدخول هي دائرة الباعث، وتيار الدخول تيار الباعث، ودائرة الخروج هي دائرة الجامع، وتيار الخروج تيار الجامع. ويتميز بخمس صفات:.
+دائرة الدخول، الباعث – قاعدة، ممانعتها صغيرة جداً لأن ملتقاها محيز أمامياً، ودائرة الخروج، الجامع – قاعدة، ممانعتها كبيرة جداً لأن ملتقاها محيز عكسياً.
+ربح الفولطية كبير، لأن فولطية انحياز دائرة الدخول صغيرة جداً وفولطية انحياز دائرة الخروج كبيرة جداً.
+ربح التيار أقل من الواحد الصحيح، وهو نسبة تيار الخروج، أي تيار الجامع، إلى تيار الدخول، أي تيار الباعث.
+ربح القدرة متوسط، وهو نسبة القدرة الخارجة إلى القدرة الداخلة، ويساوي ربح التيار في ربح الفولطية.
+الإشارة الخارجة بالطور نفسه مع الإشارة الداخلة، أي فرق الطور بينهما صفر، لأن تيار الجامع يتغير باتجاه تيار الباعث نفسه.
+ربح الفولطية يساوي فولطية الخروج مقسومة على فولطية الدخول.
+ربح التيار في القاعدة المشتركة يساوي تيار الجامع مقسوماً على تيار الباعث.
+ربح القدرة يساوي القدرة الخارجة على القدرة الداخلة، ويساوي ربح التيار في ربح الفولطية.
+لماذا ربح الفولطية كبير مع أن ربح التيار أقل من واحد؟ لأن التيار نفسه تقريباً يمر في مقاومة دخول صغيرة وفي مقاومة خروج كبيرة جداً. وفرق الجهد يساوي التيار في المقاومة، فالمقاومة الكبيرة تعطي فرق جهد كبيراً. لذلك تكون فولطية الخروج أكبر بكثير من فولطية الدخول.
+فولطية الدخول تساوي تيار الباعث في مقاومة الدخول، وفولطية الخروج تساوي تيار الجامع في مقاومة الخروج.
+مثال سريع: إذا كان ربح التيار صفر فاصلة ثمانية وتسعين، وربح الفولطية سبعمئة وأربعة وثمانين، فإن ربح القدرة يساوي حاصل ضربهما، أي نحو سبعمئة وثمانية وستين. لاحظ أن ربح القدرة أقل قليلاً من ربح الفولطية، لأن ربح التيار أقل من واحد، ولهذا وصفناه بأنه متوسط. وسنحل مسائل كاملة على هذه القوانين في نهاية الفصل.
+ملاحظة للامتحان: الجواب الوزاري (ألفين وعشرين وألفين وستة وعشرين): ملتقى الباعث – قاعدة محيز أمامياً وملتقى الجامع – قاعدة محيز عكسياً، ويتميز بأن ممانعة دائرة الدخول صغيرة جداً وممانعة دائرة الخروج كبيرة جداً، وربح الفولطية كبير، وربح التيار أقل من الواحد الصحيح، وربح القدرة متوسط، والإشارة الخارجة بالطور نفسه مع الإشارة الداخلة. واكتب القوانين الثلاثة مع الجواب.
+خلاصة الصفحة.
+تيار الجامع أقل من تيار الباعث بسبب إعادة الالتحام في القاعدة.
+تيار القاعدة صغير جداً لأن القاعدة رقيقة وقليلة الشوائب.
+العمل الأساس للترانزستور التضخيم، ويعتمد على سيطرة دائرة الدخول الواطئة القدرة على دائرة الخروج العالية القدرة.
+في القاعدة المشتركة: ربح الفولطية كبير، وربح التيار أقل من واحد، وربح القدرة متوسط، والطور نفسه.
+القوانين: ربح الفولطية فولطية الخروج على فولطية الدخول، وربح التيار تيار الجامع على تيار الباعث، وربح القدرة ربح التيار في ربح الفولطية.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

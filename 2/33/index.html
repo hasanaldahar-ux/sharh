@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص33 · الحث الكهرومغناطيسي</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثاني الحث الكهرومغناطيسي. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثاني · الحث الكهرومغناطيسي · صفحة 33</span>
+<h1>مسائل القوة الدافعة الحركية: المثال الأول والسؤال الخامس</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/33.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، الآن نطبق قوانين المجموعة الأولى على مسألتين وزاريتين. في كل مسألة سنتبع الخطوات نفسها: نكتب المعطيات، ثم نختار القانون، ثم نعوض، ثم نكتب النتيجة مع وحدتها، ونفهم لماذا اخترنا كل قانون.</p>
+</section>
+<section>
+<h2>أولاً: المثال الأول</h2>
+<p>نص المسألة: ساق موصلة طولها واحد فاصلة ستة من المتر، انزلقت على سكة موصلة بانطلاق خمسة أمتار لكل ثانية باتجاه عمودي على مجال مغناطيسي منتظم كثافة فيضه صفر فاصلة ثمانية تسلا، ومقاومة المصباح المربوط مع السكة على التوالي مئة وثمانية وعشرون أوم. أهمل مقاومة الساق والسكة، واحسب القوة الدافعة الكهربائية الحركية، والتيار المحتث، والقدرة المجهزة للمصباح.</p>
+<ul><li>المعطيات: ℓ = 1.6 m</li><li>v = 5 m/s</li><li>B = 0.8 T</li><li>R = 128 Ω</li><li>الحركة عمودية على المجال، أي θ = 90°، والمقاومة الكلية هي مقاومة المصباح فقط لأن مقاومة الساق والسكة مهملة.</li></ul>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;rod&quot;, &quot;B&quot;: 0.8, &quot;L&quot;: 1.6, &quot;v&quot;: 5, &quot;R&quot;: 128})">🔬 شغّل المثال الأول في المختبر وتحقق من النتائج</button>
+</section>
+<section>
+<h2>المطلوب الأول: القوة الدافعة الكهربائية الحركية</h2>
+<p>الساق تتحرك عمودياً على المجال، فجيب الزاوية واحد، ونستعمل القانون المختصر:</p>
+<div class="f">εmotional = v B ℓ = 5 × 0.8 × 1.6 = 6.4 V<small>القوة الدافعة الحركية تساوي خمسة في صفر فاصلة ثمانية في واحد فاصلة ستة، وتساوي ستة فاصلة أربعة فولط.</small></div>
+<p>طريقة حساب سريعة: خمسة في صفر فاصلة ثمانية تساوي أربعة، وأربعة في واحد فاصلة ستة تساوي ستة فاصلة أربعة. ابحث دائماً عن أسهل ترتيب للضرب.</p>
+</section>
+<section>
+<h2>المطلوب الثاني: التيار المحتث</h2>
+<p>ولماذا استعملنا القانون المختصر v B ℓ؟ لأن نص المسألة قال باتجاه عمودي على مجال مغناطيسي، فالزاوية بين السرعة والمجال تسعون درجة وجيبها واحد. ولو كانت الحركة موازية للمجال لكانت القوة الدافعة صفراً، ولو كانت بزاوية أخرى لضربنا في جيبها.</p>
+<p>الساق تعمل كبطارية قوتها الدافعة ستة فاصلة أربعة فولط، والمصباح هو المقاومة الوحيدة، فنطبق قانون أوم:</p>
+<div class="f">Iind = εmotional / R = 6.4 / 128 = 0.05 A<small>التيار المحتث يساوي ستة فاصلة أربعة مقسوماً على مئة وثمانية وعشرين، ويساوي صفر فاصلة صفر خمسة أمبير.</small></div>
+</section>
+<section>
+<h2>المطلوب الثالث: القدرة المجهزة للمصباح</h2>
+<p>القدرة المجهزة للمصباح هي القدرة المتبددة في مقاومة الدائرة. ونستطيع استعمال أي صيغة، والكتاب استعمل مربع التيار في المقاومة:</p>
+<div class="f">P = I² R = (0.05)² × 128 = 0.32 W<small>القدرة تساوي مربع صفر فاصلة صفر خمسة في مئة وثمانية وعشرين، وتساوي صفر فاصلة ثلاثة اثنين واط.</small></div>
+<p>وللتحقق نستعمل صيغة أخرى: التيار في القوة الدافعة يساوي صفر فاصلة صفر خمسة في ستة فاصلة أربعة، وهو صفر فاصلة ثلاثة اثنين واط أيضاً. وهذا التحقق مفيد في الامتحان لاكتشاف الأخطاء الحسابية.</p>
+<div class="f">P = I εmotional = 0.05 × 6.4 = 0.32 W<small>التحقق: التيار في القوة الدافعة يساوي صفر فاصلة ثلاثة اثنين واط.</small></div>
+<p>وسؤال للتفكير: من أين جاءت هذه القدرة؟ من الشخص الذي يسحب الساق، فهو يبذل شغلاً ضد القوة المغناطيسية المعرقلة، وهذا الشغل يتحول إلى طاقة كهربائية ثم إلى ضوء وحرارة في المصباح.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>المثال الأول جاء في وزاري ألفين وعشرين وألفين وستة وعشرين. الأجوبة: ستة فاصلة أربعة فولط، وصفر فاصلة صفر خمسة أمبير، وصفر فاصلة ثلاثة اثنين واط.</div>
+<p>خطوات الحل التي اتبعناها يا عزيزي الطالب تتكرر في كل مسائل الساق المتحركة: أولاً القوة الدافعة من v B ℓ، ثانياً التيار من قانون أوم، ثالثاً القوة من I ℓ B، رابعاً القدرة بأي صيغة مناسبة. احفظ هذا الترتيب، فكل مطلوب يعتمد على الذي قبله.</p>
+</section>
+<section>
+<h2>ثانياً: السؤال الخامس من مسائل الفصل</h2>
+<p>نص المسألة: ساق موصلة طولها صفر فاصلة واحد من المتر، تتحرك بسرعة اثنين فاصلة خمسة متر لكل ثانية، والمقاومة الكلية للدائرة صفر فاصلة صفر ثلاثة أوم، وكثافة الفيض صفر فاصلة ستة تسلا. احسب القوة الدافعة، والتيار المحتث، والقوة الساحبة، والقدرة المتبددة.</p>
+<ul><li>المعطيات: ℓ = 0.1 m</li><li>v = 2.5 m/s</li><li>R = 0.03 Ω</li><li>B = 0.6 T</li></ul>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;rod&quot;, &quot;B&quot;: 0.6, &quot;L&quot;: 0.1, &quot;v&quot;: 2.5, &quot;R&quot;: 0.03})">🔬 شغّل السؤال الخامس في المختبر ولاحظ التيار الكبير مع المقاومة الصغيرة</button>
+</section>
+<section>
+<h2>المطلوب الأول: القوة الدافعة على طرفي الساق</h2>
+<div class="f">εmotional = v B ℓ = 2.5 × 0.6 × 0.1 = 0.15 V<small>القوة الدافعة تساوي اثنين فاصلة خمسة في صفر فاصلة ستة في صفر فاصلة واحد، وتساوي صفر فاصلة خمسة عشر فولط.</small></div>
+</section>
+<section>
+<h2>المطلوب الثاني: التيار المحتث</h2>
+<div class="f">I = εmotional / R = 0.15 / 0.03 = 5 A<small>التيار يساوي صفر فاصلة خمسة عشر مقسوماً على صفر فاصلة صفر ثلاثة، ويساوي خمسة أمبيرات.</small></div>
+<p>لاحظ أن القوة الدافعة صغيرة، لكن المقاومة صغيرة جداً، فالتيار كبير نسبياً.</p>
+</section>
+<section>
+<h2>المطلوب الثالث: القوة الساحبة</h2>
+<p>لم يذكر في المسألة تسارع، فنفترض أن الساق تتحرك بسرعة ثابتة، أي إن محصلة القوى عليها صفر، فالقوة الساحبة تساوي القوة المغناطيسية المعرقلة المؤثرة في الساق التي ينساب فيها التيار:</p>
+<div class="f">Fpull = FB = I ℓ B = 5 × 0.1 × 0.6 = 0.3 N<small>القوة الساحبة تساوي خمسة في صفر فاصلة واحد في صفر فاصلة ستة، وتساوي صفر فاصلة ثلاثة نيوتن.</small></div>
+<p>وتأمل معنى هذه القوة: الساق ينساب فيها تيار خمسة أمبيرات وهي داخل مجال مغناطيسي، فتتأثر بقوة مغناطيسية تعاكس حركتها على وفق قانون لنز. فإذا أردنا أن تبقى سرعتها ثابتة وجب أن نسحبها بقوة مساوية لهذه القوة ومعاكسة لها. ولو توقفنا عن السحب لتباطأت الساق ثم توقفت، كما تتوقف الصفيحة المهتزة بالتيارات الدوامة.</p>
+</section>
+<section>
+<h2>المطلوب الرابع: القدرة المتبددة</h2>
+<div class="f">P = I² R = (5)² × 0.03 = 0.75 W<small>القدرة المتبددة تساوي خمسة وعشرين في صفر فاصلة صفر ثلاثة، وتساوي صفر فاصلة خمسة وسبعين واط.</small></div>
+<div class="f">P = Fpull × v = 0.3 × 2.5 = 0.75 W<small>أو القوة الساحبة في السرعة تساوي صفر فاصلة خمسة وسبعين واط.</small></div>
+<p>تطابق النتيجتين يؤكد حفظ الطاقة: القدرة الميكانيكية التي يبذلها الساحب تساوي تماماً القدرة الكهربائية المتبددة بشكل حرارة في مقاومة الدائرة.</p>
+<p>تنبيه للامتحان: في السؤال الخامس أعطيت المقاومة الكلية للدائرة، الساق والسكة معاً، فلا نضيف إليها شيئاً. أما في المثال الأول فقد أهملنا مقاومة الساق والسكة، فكانت المقاومة الكلية هي مقاومة المصباح. اقرأ دائماً ما المقصود بالمقاومة في نص المسألة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>السؤال الخامس جاء في وزاري ألفين وثمانية عشر. الأجوبة: صفر فاصلة خمسة عشر فولط، وخمسة أمبيرات، وصفر فاصلة ثلاثة نيوتن، وصفر فاصلة خمسة وسبعون واط.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>المثال الأول: ε = 6.4 V و I = 0.05 A و P = 0.32 W.</li><li>السؤال الخامس: ε = 0.15 V و I = 5 A و Fpull = 0.3 N و P = 0.75 W.</li><li>عند السرعة الثابتة القوة الساحبة تساوي القوة المعرقلة I ℓ B.</li><li>القدرة الميكانيكية Fpull v تساوي القدرة الكهربائية I² R، وهذا حفظ للطاقة.</li></ul>
+</section>
+<nav><a href="../32/index.html">→ الصفحة 32</a><a href="../34/index.html">الصفحة 34 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 33. مسائل القوة الدافعة الحركية: المثال الأول والسؤال الخامس.
+عزيزي الطالب، الآن نطبق قوانين المجموعة الأولى على مسألتين وزاريتين. في كل مسألة سنتبع الخطوات نفسها: نكتب المعطيات، ثم نختار القانون، ثم نعوض، ثم نكتب النتيجة مع وحدتها، ونفهم لماذا اخترنا كل قانون.
+أولاً: المثال الأول.
+نص المسألة: ساق موصلة طولها واحد فاصلة ستة من المتر، انزلقت على سكة موصلة بانطلاق خمسة أمتار لكل ثانية باتجاه عمودي على مجال مغناطيسي منتظم كثافة فيضه صفر فاصلة ثمانية تسلا، ومقاومة المصباح المربوط مع السكة على التوالي مئة وثمانية وعشرون أوم. أهمل مقاومة الساق والسكة، واحسب القوة الدافعة الكهربائية الحركية، والتيار المحتث، والقدرة المجهزة للمصباح.
+المعطيات: ℓ = 1.6 m.
+v = 5 m/s.
+B = 0.8 T.
+R = 128 Ω.
+الحركة عمودية على المجال، أي θ = 90°، والمقاومة الكلية هي مقاومة المصباح فقط لأن مقاومة الساق والسكة مهملة.
+المطلوب الأول: القوة الدافعة الكهربائية الحركية.
+الساق تتحرك عمودياً على المجال، فجيب الزاوية واحد، ونستعمل القانون المختصر:.
+القوة الدافعة الحركية تساوي خمسة في صفر فاصلة ثمانية في واحد فاصلة ستة، وتساوي ستة فاصلة أربعة فولط.
+طريقة حساب سريعة: خمسة في صفر فاصلة ثمانية تساوي أربعة، وأربعة في واحد فاصلة ستة تساوي ستة فاصلة أربعة. ابحث دائماً عن أسهل ترتيب للضرب.
+المطلوب الثاني: التيار المحتث.
+ولماذا استعملنا القانون المختصر v B ℓ؟ لأن نص المسألة قال باتجاه عمودي على مجال مغناطيسي، فالزاوية بين السرعة والمجال تسعون درجة وجيبها واحد. ولو كانت الحركة موازية للمجال لكانت القوة الدافعة صفراً، ولو كانت بزاوية أخرى لضربنا في جيبها.
+الساق تعمل كبطارية قوتها الدافعة ستة فاصلة أربعة فولط، والمصباح هو المقاومة الوحيدة، فنطبق قانون أوم:.
+التيار المحتث يساوي ستة فاصلة أربعة مقسوماً على مئة وثمانية وعشرين، ويساوي صفر فاصلة صفر خمسة أمبير.
+المطلوب الثالث: القدرة المجهزة للمصباح.
+القدرة المجهزة للمصباح هي القدرة المتبددة في مقاومة الدائرة. ونستطيع استعمال أي صيغة، والكتاب استعمل مربع التيار في المقاومة:.
+القدرة تساوي مربع صفر فاصلة صفر خمسة في مئة وثمانية وعشرين، وتساوي صفر فاصلة ثلاثة اثنين واط.
+وللتحقق نستعمل صيغة أخرى: التيار في القوة الدافعة يساوي صفر فاصلة صفر خمسة في ستة فاصلة أربعة، وهو صفر فاصلة ثلاثة اثنين واط أيضاً. وهذا التحقق مفيد في الامتحان لاكتشاف الأخطاء الحسابية.
+التحقق: التيار في القوة الدافعة يساوي صفر فاصلة ثلاثة اثنين واط.
+وسؤال للتفكير: من أين جاءت هذه القدرة؟ من الشخص الذي يسحب الساق، فهو يبذل شغلاً ضد القوة المغناطيسية المعرقلة، وهذا الشغل يتحول إلى طاقة كهربائية ثم إلى ضوء وحرارة في المصباح.
+ملاحظة للامتحان: المثال الأول جاء في وزاري ألفين وعشرين وألفين وستة وعشرين. الأجوبة: ستة فاصلة أربعة فولط، وصفر فاصلة صفر خمسة أمبير، وصفر فاصلة ثلاثة اثنين واط.
+خطوات الحل التي اتبعناها يا عزيزي الطالب تتكرر في كل مسائل الساق المتحركة: أولاً القوة الدافعة من v B ℓ، ثانياً التيار من قانون أوم، ثالثاً القوة من I ℓ B، رابعاً القدرة بأي صيغة مناسبة. احفظ هذا الترتيب، فكل مطلوب يعتمد على الذي قبله.
+ثانياً: السؤال الخامس من مسائل الفصل.
+نص المسألة: ساق موصلة طولها صفر فاصلة واحد من المتر، تتحرك بسرعة اثنين فاصلة خمسة متر لكل ثانية، والمقاومة الكلية للدائرة صفر فاصلة صفر ثلاثة أوم، وكثافة الفيض صفر فاصلة ستة تسلا. احسب القوة الدافعة، والتيار المحتث، والقوة الساحبة، والقدرة المتبددة.
+المعطيات: ℓ = 0.1 m.
+v = 2.5 m/s.
+R = 0.03 Ω.
+B = 0.6 T.
+المطلوب الأول: القوة الدافعة على طرفي الساق.
+القوة الدافعة تساوي اثنين فاصلة خمسة في صفر فاصلة ستة في صفر فاصلة واحد، وتساوي صفر فاصلة خمسة عشر فولط.
+المطلوب الثاني: التيار المحتث.
+التيار يساوي صفر فاصلة خمسة عشر مقسوماً على صفر فاصلة صفر ثلاثة، ويساوي خمسة أمبيرات.
+لاحظ أن القوة الدافعة صغيرة، لكن المقاومة صغيرة جداً، فالتيار كبير نسبياً.
+المطلوب الثالث: القوة الساحبة.
+لم يذكر في المسألة تسارع، فنفترض أن الساق تتحرك بسرعة ثابتة، أي إن محصلة القوى عليها صفر، فالقوة الساحبة تساوي القوة المغناطيسية المعرقلة المؤثرة في الساق التي ينساب فيها التيار:.
+القوة الساحبة تساوي خمسة في صفر فاصلة واحد في صفر فاصلة ستة، وتساوي صفر فاصلة ثلاثة نيوتن.
+وتأمل معنى هذه القوة: الساق ينساب فيها تيار خمسة أمبيرات وهي داخل مجال مغناطيسي، فتتأثر بقوة مغناطيسية تعاكس حركتها على وفق قانون لنز. فإذا أردنا أن تبقى سرعتها ثابتة وجب أن نسحبها بقوة مساوية لهذه القوة ومعاكسة لها. ولو توقفنا عن السحب لتباطأت الساق ثم توقفت، كما تتوقف الصفيحة المهتزة بالتيارات الدوامة.
+المطلوب الرابع: القدرة المتبددة.
+القدرة المتبددة تساوي خمسة وعشرين في صفر فاصلة صفر ثلاثة، وتساوي صفر فاصلة خمسة وسبعين واط.
+أو القوة الساحبة في السرعة تساوي صفر فاصلة خمسة وسبعين واط.
+تطابق النتيجتين يؤكد حفظ الطاقة: القدرة الميكانيكية التي يبذلها الساحب تساوي تماماً القدرة الكهربائية المتبددة بشكل حرارة في مقاومة الدائرة.
+تنبيه للامتحان: في السؤال الخامس أعطيت المقاومة الكلية للدائرة، الساق والسكة معاً، فلا نضيف إليها شيئاً. أما في المثال الأول فقد أهملنا مقاومة الساق والسكة، فكانت المقاومة الكلية هي مقاومة المصباح. اقرأ دائماً ما المقصود بالمقاومة في نص المسألة.
+ملاحظة للامتحان: السؤال الخامس جاء في وزاري ألفين وثمانية عشر. الأجوبة: صفر فاصلة خمسة عشر فولط، وخمسة أمبيرات، وصفر فاصلة ثلاثة نيوتن، وصفر فاصلة خمسة وسبعون واط.
+خلاصة الصفحة.
+المثال الأول: ε = 6.4 V و I = 0.05 A و P = 0.32 W.
+السؤال الخامس: ε = 0.15 V و I = 5 A و Fpull = 0.3 N و P = 0.75 W.
+عند السرعة الثابتة القوة الساحبة تساوي القوة المعرقلة I ℓ B.
+القدرة الميكانيكية Fpull v تساوي القدرة الكهربائية I² R، وهذا حفظ للطاقة.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

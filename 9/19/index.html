@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص19 · الفيزياء النووية</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل التاسع الفيزياء النووية. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل التاسع · الفيزياء النووية · صفحة 19</span>
+<h1>عدد نوى اليورانيوم اللازمة لتحرير طاقة معينة، ومراجعة شاملة لمسائل الفصل</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/19.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>هذه آخر صفحة في الفصل التاسع، وفيها مسألة واحدة على الانشطار النووي، وهي مسألة قصيرة لكنها وزارية. سنحلها بالتفصيل، ثم نتأمل معنى الناتج، ونختم بمراجعة شاملة لكل أنواع مسائل الفصل وقوانينه، لتكون مرجعك السريع قبل الامتحان.</p>
+</section>
+<section>
+<h2>أولاً: السؤال الحادي عشر</h2>
+<p>نص المسألة: إذا افترضنا أن طاقة مقدارها مئتا MeV تتحرر عند انشطار نواة واحدة من اليورانيوم مئتين وخمسة وثلاثين، جد عدد نوى اليورانيوم اللازمة لتحرير طاقة مقدارها ثلاثة واثنان من عشرة في عشرة أس اثني عشر جولاً. وجاءت في ألفين وخمسة عشر وألفين وتسعة عشر.</p>
+<p>الفكرة بسيطة جداً، مثل حساب عدد العلب: إذا كانت كل علبة فيها مئتا غرام، وأردت ستمئة غرام، فأنت تحتاج إلى ستمئة على مئتين، أي ثلاث علب. هنا كل نواة تعطي مئتي MeV، ونريد طاقة كلية معينة، فعدد النوى يساوي الطاقة الكلية على طاقة النواة الواحدة. لكن انتبه: الطاقتان بوحدتين مختلفتين، الأولى بـ MeV والثانية بالجول، ولا يجوز أن نقسم بوحدتين مختلفتين.</p>
+<p>المعطيات: طاقة النواة الواحدة E1 مئتا MeV، والطاقة الكلية ثلاثة واثنان من عشرة في عشرة أس اثني عشر جولاً. التحويل: نحول طاقة النواة الواحدة إلى الجول:</p>
+<div class="f">E1 = 200 × 1.6×10⁻¹³ = 3.2×10⁻¹¹ J<small>طاقة انشطار النواة الواحدة تساوي مئتين في واحد وستة من عشرة في عشرة أس سالب ثلاثة عشر، أي ثلاثة واثنين من عشرة في عشرة أس سالب أحد عشر جولاً.</small></div>
+<p>والمطلوب عدد النوى N. نقسم الطاقة الكلية على طاقة النواة الواحدة:</p>
+<div class="f">N = Etotal / E1 = 3.2×10¹² / 3.2×10⁻¹¹ = 10²³<small>عدد النوى يساوي ثلاثة واثنين من عشرة في عشرة أس اثني عشر على ثلاثة واثنين من عشرة في عشرة أس سالب أحد عشر، أي عشرة أس ثلاثة وعشرين نواة.</small></div>
+<p>الثلاثة واثنان من عشرة تختصر مع مثيلتها، وعند قسمة القوى نطرح الأسس: اثنا عشر ناقص سالب أحد عشر يساوي ثلاثة وعشرين. النتيجة: عدد النوى اللازمة عشرة أس ثلاثة وعشرين نواة. ولاحظ أن الناتج عدد مجرد بلا وحدة، لأنه عدد نوى، كما تنبه الملزمة: عدد نوى لا عدد نيوكليونات.</p>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;fission&quot;, &quot;enrich&quot;: 3, &quot;rods&quot;: 0.5})">🔬 شاهد المفاعل يطلق مئتي MeV مع كل انشطار وتراكم الطاقة الكلية</button>
+</section>
+<section>
+<h2>ثانياً: تأمل في معنى الناتج</h2>
+<p>عشرة أس ثلاثة وعشرين عدد يبدو ضخماً، فكم هو بالغرامات؟ نعرف من الكيمياء أن مول اليورانيوم مئتين وخمسة وثلاثين كتلته مئتان وخمسة وثلاثون غراماً تقريباً، ويحتوي على عدد أفوكادرو من الذرات، أي ستة واثنين من مئة في عشرة أس ثلاثة وعشرين. فعشرة أس ثلاثة وعشرين نواة تساوي نحو سدس مول، أي نحو تسعة وثلاثين غراماً فقط من اليورانيوم مئتين وخمسة وثلاثين. هذه الكمية الصغيرة، التي تحملها في كف يدك، تعطي ثلاثة واثنين من عشرة في عشرة أس اثني عشر جولاً، أي ما يعادل حرق مئة طن تقريباً من الفحم! وهذا يوضح لماذا قلنا في أول الفصل إن النواة مخزن واسع للطاقة.</p>
+<p>وهذا الحساب لا تطلبه الملزمة، لكنه يساعدك على الإحساس بالأرقام، وعلى فهم لماذا يكفي المفاعل النووي قليل من الوقود سنوات طويلة، بينما تحتاج محطة الفحم إلى قطارات من الوقود كل يوم.</p>
+</section>
+<section>
+<h2>ثالثاً: مراجعة شاملة لمسائل الفصل التاسع</h2>
+<p>عزيزي الطالب، كل مسائل هذا الفصل تقع في أربع مجموعات، ولكل مجموعة قوانين قليلة وخطوات ثابتة. راجعها هكذا:</p>
+<ul><li>المجموعة الأولى، خصائص النواة: الشحنة q = Ze بالعدد الأسفل، ونصف القطر R = 1.2 ∛A فيرمي بالعدد الأعلى، والنسبة R1/R2 = ∛(A1/A2) مع تكعيب الطرفين، والحجم V = (4/3)π r0³ A.</li><li>المجموعة الثانية، الكتلة والطاقة وطاقة الربط: الكتلة بالكيلوغرام في مربع سرعة الضوء تعطي الجول، والكتلة بوحدة u في تسعمئة وواحد وثلاثين تعطي MeV. ولطاقة الربط: N ثم Δm = Z MH + N mn − M ثم Eb ثم E′b = Eb/A.</li><li>المجموعة الثالثة، ألفا وكاما: المعادلة أولاً، ثم Qα = [Mp − Md − Mα] × 931، والموجبة تعني انحلالاً تلقائياً. ولكاما Δm = E/931، و λ = hc/E بعد التحويل إلى الجول.</li><li>المجموعة الرابعة، التفاعلات والانشطار: الموازنة لإيجاد المجهول، ثم Q = [Ma + MX − MY − Mb] × 931 وإشارتها تحدد النوع، والكتلة المجهولة بقسمة Q على تسعمئة وواحد وثلاثين أولاً، وعدد النوى N = Etotal/E1 بعد توحيد الوحدات.</li></ul>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>أهم الثوابت التي يجب أن تحفظها لأن الأسئلة قد لا تعطيها: كتلة ذرة الهيدروجين 1.007825 u، وكتلة النيوترون 1.008665 u، وكتلة ألفا 4.002603 u، و c² = 931 MeV/u، و 1 MeV = 1.6×10⁻¹³ J، و 1 u = 1.66×10⁻²⁷ kg، و r0 = 1.2×10⁻¹⁵ m، و e = 1.6×10⁻¹⁹ C، و h = 6.63×10⁻³⁴ J·s.</div>
+<p>وأخيراً ثلاث نصائح من تجربة تصحيح الامتحانات: أولاً، اكتب القانون بالرموز قبل التعويض، فله درجة مستقلة. ثانياً، اكتب الوحدة مع كل ناتج، والإشارة السالبة إن وجدت. ثالثاً، عند الطرح في الكتل لا تقرب الأرقام قبل النهاية، لأن النقص الكتلي صغير جداً وأي تقريب مبكر يفسد الجواب.</p>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;binding&quot;, &quot;A&quot;: 235})">🔬 راجع منحني طاقة الربط مرة أخيرة: الانشطار من اليمين والاندماج من اليسار</button>
+</section>
+<section>
+<h2>رابعاً: تطبيق من الواقع، كم انشطاراً في الثانية؟</h2>
+<p>محطة كهرباء نووية متوسطة تنتج نحو ألف ميغاواط، أي عشرة أس تسعة جولات في كل ثانية. فكم نواة يجب أن تنشطر في الثانية؟ نطبق القانون نفسه: عشرة أس تسعة على ثلاثة واثنين من عشرة في عشرة أس سالب أحد عشر، أي نحو ثلاثة في عشرة أس تسعة عشر انشطاراً في كل ثانية. رقم هائل، لكنه في الكتلة صغير جداً، ولذلك يعمل المفاعل شهوراً طويلة بالوقود نفسه. وقارن ذلك بالتفاعلات الكيميائية: احتراق جزيء واحد من الوقود يعطي بضعة إلكترون فولت فقط، أما انشطار نواة واحدة فيعطي مئتي مليون إلكترون فولت، أي أكثر بعشرات الملايين من المرات.</p>
+<div class="f">N = 10⁹ / 3.2×10⁻¹¹ ≈ 3.1×10¹⁹<small>عدد الانشطارات في الثانية يساوي عشرة أس تسعة على ثلاثة واثنين من عشرة في عشرة أس سالب أحد عشر، أي نحو ثلاثة وواحد من عشرة في عشرة أس تسعة عشر.</small></div>
+<p>وتذكر عزيزي الطالب أن هذا الفصل هو قمة ما درسته في الفيزياء الحديثة: فيه تلتقي النسبية في تكافؤ الكتلة والطاقة، والكم في فوتونات كاما، والكهربائية في قوة كولوم، ومع ذلك فمسائله قليلة القوانين. فراجعها بهدوء، وحل كل مسألة مرتين دون النظر إلى الحل، وستجد أنها من أسهل فصول الكتاب درجاتٍ.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>لإيجاد عدد النوى نحول طاقة النواة الواحدة إلى الجول ثم نقسم: N = Etotal/E1.</li><li>مئتا MeV تساوي 3.2×10⁻¹¹ J، وعدد النوى المطلوب 10²³ نواة.</li><li>الناتج عدد نوى لا نيوكليونات، ولا وحدة له.</li><li>عشرة أس ثلاثة وعشرين نواة يورانيوم كتلتها نحو تسعة وثلاثين غراماً فقط.</li><li>مسائل الفصل أربع مجموعات: خصائص النواة، وطاقة الربط، وألفا وكاما، والتفاعلات والانشطار.</li></ul>
+</section>
+<nav><a href="../18/index.html">→ الصفحة 18</a><a href="../index.html">فهرس الفصل</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 19. عدد نوى اليورانيوم اللازمة لتحرير طاقة معينة، ومراجعة شاملة لمسائل الفصل.
+هذه آخر صفحة في الفصل التاسع، وفيها مسألة واحدة على الانشطار النووي، وهي مسألة قصيرة لكنها وزارية. سنحلها بالتفصيل، ثم نتأمل معنى الناتج، ونختم بمراجعة شاملة لكل أنواع مسائل الفصل وقوانينه، لتكون مرجعك السريع قبل الامتحان.
+أولاً: السؤال الحادي عشر.
+نص المسألة: إذا افترضنا أن طاقة مقدارها مئتا MeV تتحرر عند انشطار نواة واحدة من اليورانيوم مئتين وخمسة وثلاثين، جد عدد نوى اليورانيوم اللازمة لتحرير طاقة مقدارها ثلاثة واثنان من عشرة في عشرة أس اثني عشر جولاً. وجاءت في ألفين وخمسة عشر وألفين وتسعة عشر.
+الفكرة بسيطة جداً، مثل حساب عدد العلب: إذا كانت كل علبة فيها مئتا غرام، وأردت ستمئة غرام، فأنت تحتاج إلى ستمئة على مئتين، أي ثلاث علب. هنا كل نواة تعطي مئتي MeV، ونريد طاقة كلية معينة، فعدد النوى يساوي الطاقة الكلية على طاقة النواة الواحدة. لكن انتبه: الطاقتان بوحدتين مختلفتين، الأولى بـ MeV والثانية بالجول، ولا يجوز أن نقسم بوحدتين مختلفتين.
+المعطيات: طاقة النواة الواحدة E1 مئتا MeV، والطاقة الكلية ثلاثة واثنان من عشرة في عشرة أس اثني عشر جولاً. التحويل: نحول طاقة النواة الواحدة إلى الجول:.
+طاقة انشطار النواة الواحدة تساوي مئتين في واحد وستة من عشرة في عشرة أس سالب ثلاثة عشر، أي ثلاثة واثنين من عشرة في عشرة أس سالب أحد عشر جولاً.
+والمطلوب عدد النوى N. نقسم الطاقة الكلية على طاقة النواة الواحدة:.
+عدد النوى يساوي ثلاثة واثنين من عشرة في عشرة أس اثني عشر على ثلاثة واثنين من عشرة في عشرة أس سالب أحد عشر، أي عشرة أس ثلاثة وعشرين نواة.
+الثلاثة واثنان من عشرة تختصر مع مثيلتها، وعند قسمة القوى نطرح الأسس: اثنا عشر ناقص سالب أحد عشر يساوي ثلاثة وعشرين. النتيجة: عدد النوى اللازمة عشرة أس ثلاثة وعشرين نواة. ولاحظ أن الناتج عدد مجرد بلا وحدة، لأنه عدد نوى، كما تنبه الملزمة: عدد نوى لا عدد نيوكليونات.
+ثانياً: تأمل في معنى الناتج.
+عشرة أس ثلاثة وعشرين عدد يبدو ضخماً، فكم هو بالغرامات؟ نعرف من الكيمياء أن مول اليورانيوم مئتين وخمسة وثلاثين كتلته مئتان وخمسة وثلاثون غراماً تقريباً، ويحتوي على عدد أفوكادرو من الذرات، أي ستة واثنين من مئة في عشرة أس ثلاثة وعشرين. فعشرة أس ثلاثة وعشرين نواة تساوي نحو سدس مول، أي نحو تسعة وثلاثين غراماً فقط من اليورانيوم مئتين وخمسة وثلاثين. هذه الكمية الصغيرة، التي تحملها في كف يدك، تعطي ثلاثة واثنين من عشرة في عشرة أس اثني عشر جولاً، أي ما يعادل حرق مئة طن تقريباً من الفحم! وهذا يوضح لماذا قلنا في أول الفصل إن النواة مخزن واسع للطاقة.
+وهذا الحساب لا تطلبه الملزمة، لكنه يساعدك على الإحساس بالأرقام، وعلى فهم لماذا يكفي المفاعل النووي قليل من الوقود سنوات طويلة، بينما تحتاج محطة الفحم إلى قطارات من الوقود كل يوم.
+ثالثاً: مراجعة شاملة لمسائل الفصل التاسع.
+عزيزي الطالب، كل مسائل هذا الفصل تقع في أربع مجموعات، ولكل مجموعة قوانين قليلة وخطوات ثابتة. راجعها هكذا:.
+المجموعة الأولى، خصائص النواة: الشحنة q = Ze بالعدد الأسفل، ونصف القطر R = 1.2 ∛A فيرمي بالعدد الأعلى، والنسبة R1/R2 = ∛(A1/A2) مع تكعيب الطرفين، والحجم V = (4/3)π r0³ A.
+المجموعة الثانية، الكتلة والطاقة وطاقة الربط: الكتلة بالكيلوغرام في مربع سرعة الضوء تعطي الجول، والكتلة بوحدة u في تسعمئة وواحد وثلاثين تعطي MeV. ولطاقة الربط: N ثم Δm = Z MH + N mn − M ثم Eb ثم E′b = Eb/A.
+المجموعة الثالثة، ألفا وكاما: المعادلة أولاً، ثم Qα = [Mp − Md − Mα] × 931، والموجبة تعني انحلالاً تلقائياً. ولكاما Δm = E/931، و λ = hc/E بعد التحويل إلى الجول.
+المجموعة الرابعة، التفاعلات والانشطار: الموازنة لإيجاد المجهول، ثم Q = [Ma + MX − MY − Mb] × 931 وإشارتها تحدد النوع، والكتلة المجهولة بقسمة Q على تسعمئة وواحد وثلاثين أولاً، وعدد النوى N = Etotal/E1 بعد توحيد الوحدات.
+ملاحظة للامتحان: أهم الثوابت التي يجب أن تحفظها لأن الأسئلة قد لا تعطيها: كتلة ذرة الهيدروجين 1.007825 u، وكتلة النيوترون 1.008665 u، وكتلة ألفا 4.002603 u، و c² = 931 MeV/u، و 1 MeV = 1.6×10⁻¹³ J، و 1 u = 1.66×10⁻²⁷ kg، و r0 = 1.2×10⁻¹⁵ m، و e = 1.6×10⁻¹⁹ C، و h = 6.63×10⁻³⁴ J·s.
+وأخيراً ثلاث نصائح من تجربة تصحيح الامتحانات: أولاً، اكتب القانون بالرموز قبل التعويض، فله درجة مستقلة. ثانياً، اكتب الوحدة مع كل ناتج، والإشارة السالبة إن وجدت. ثالثاً، عند الطرح في الكتل لا تقرب الأرقام قبل النهاية، لأن النقص الكتلي صغير جداً وأي تقريب مبكر يفسد الجواب.
+رابعاً: تطبيق من الواقع، كم انشطاراً في الثانية؟.
+محطة كهرباء نووية متوسطة تنتج نحو ألف ميغاواط، أي عشرة أس تسعة جولات في كل ثانية. فكم نواة يجب أن تنشطر في الثانية؟ نطبق القانون نفسه: عشرة أس تسعة على ثلاثة واثنين من عشرة في عشرة أس سالب أحد عشر، أي نحو ثلاثة في عشرة أس تسعة عشر انشطاراً في كل ثانية. رقم هائل، لكنه في الكتلة صغير جداً، ولذلك يعمل المفاعل شهوراً طويلة بالوقود نفسه. وقارن ذلك بالتفاعلات الكيميائية: احتراق جزيء واحد من الوقود يعطي بضعة إلكترون فولت فقط، أما انشطار نواة واحدة فيعطي مئتي مليون إلكترون فولت، أي أكثر بعشرات الملايين من المرات.
+عدد الانشطارات في الثانية يساوي عشرة أس تسعة على ثلاثة واثنين من عشرة في عشرة أس سالب أحد عشر، أي نحو ثلاثة وواحد من عشرة في عشرة أس تسعة عشر.
+وتذكر عزيزي الطالب أن هذا الفصل هو قمة ما درسته في الفيزياء الحديثة: فيه تلتقي النسبية في تكافؤ الكتلة والطاقة، والكم في فوتونات كاما، والكهربائية في قوة كولوم، ومع ذلك فمسائله قليلة القوانين. فراجعها بهدوء، وحل كل مسألة مرتين دون النظر إلى الحل، وستجد أنها من أسهل فصول الكتاب درجاتٍ.
+خلاصة الصفحة.
+لإيجاد عدد النوى نحول طاقة النواة الواحدة إلى الجول ثم نقسم: N = Etotal/E1.
+مئتا MeV تساوي 3.2×10⁻¹¹ J، وعدد النوى المطلوب 10²³ نواة.
+الناتج عدد نوى لا نيوكليونات، ولا وحدة له.
+عشرة أس ثلاثة وعشرين نواة يورانيوم كتلتها نحو تسعة وثلاثين غراماً فقط.
+مسائل الفصل أربع مجموعات: خصائص النواة، وطاقة الربط، وألفا وكاما، والتفاعلات والانشطار.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

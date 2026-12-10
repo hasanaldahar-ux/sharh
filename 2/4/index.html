@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص4 · الحث الكهرومغناطيسي</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثاني الحث الكهرومغناطيسي. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثاني · الحث الكهرومغناطيسي · صفحة 4</span>
+<h1>العوامل المؤثرة في التيار المحتث، وتحريك الملف نحو القطب الجنوبي، وتجربة حلقة فراداي</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/4.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عرفنا أن تغير الفيض يولد تياراً محتثاً. والسؤال الطبيعي التالي: كيف نجعل هذا التيار أكبر؟ في هذه الصفحة نتعرف على العوامل الأربعة التي يزداد بها التيار المحتث، ثم نجيب عن سؤال فكّر المهم عن تحريك الملف بدلاً من المغناطيس، وننتهي بتجربة فراداي الشهيرة بالحلقة الحديدية والملفين، وهي التجربة التي ولدت منها فكرة المحولة الكهربائية.</p>
+</section>
+<section>
+<h2>أولاً: بازدياد أي العوامل يزداد مقدار التيار المحتث؟</h2>
+<p>وجد عملياً أن مقدار التيار المحتث يزداد بازدياد أربعة عوامل، ولكل منها تفسير بسيط إذا تذكرت أن المهم هو سرعة تغير الفيض وعدد اللفات التي يتغير خلالها:</p>
+<ul><li>سرعة الحركة النسبية بين القطب المغناطيسي والملف: الحركة الأسرع تجعل الفيض يتغير بمقدار أكبر في الثانية الواحدة، فيكبر المعدل الزمني للتغير.</li><li>عدد لفات الملف: كل لفة تتولد فيها قوة دافعة محتثة، واللفات مربوطة على التوالي، فتجمع قواها الدافعة كما تجمع بطاريات متتالية.</li><li>مقدار الفيض المغناطيسي الذي يخترق الملف: المغناطيس الأقوى يعطي فيضاً أكبر، فيكون تغيره عند الحركة أكبر.</li><li>النفوذية المغناطيسية لمادة جوف الملف: إدخال قلب من الحديد المطاوع في جوف الملف بدلاً من الهواء يزيد كثافة الفيض المغناطيسي داخله.</li></ul>
+<p>والعامل الرابع يحتاج إلى توضيح. الحديد المطاوع مادة تتمغنط بسهولة، فهي تجمع خطوط المجال وتمررها خلالها كما يجمع القمع الماء ويمرره في فتحته الضيقة. فإذا وضعناه في جوف الملف تكاثفت خطوط المجال داخله، فازدادت كثافة الفيض، وازداد تغيره عند الحركة، وازداد التيار المحتث.</p>
+<p>ويمكنك تلخيص العوامل الأربعة بجملة واحدة: كل ما يجعل الفيض يتغير بمقدار أكبر في زمن أقل، أو يجعل عدد اللفات التي يتغير فيها الفيض أكبر، يزيد التيار المحتث. فالسرعة تقلل الزمن، وقوة المغناطيس والحديد المطاوع يكبران الفيض نفسه، وعدد اللفات يضاعف النتيجة. وتذكر أن هذه العوامل وجدت عملياً بالتجربة، ثم جاء قانون فراداي ليجمعها في علاقة رياضية واحدة سندرسها لاحقاً.</p>
+<p>جرب العاملين الأولين في المختبر: حرك المغناطيس بسرعة كبيرة ولاحظ انحراف المؤشر، ثم ضاعف عدد اللفات وكرر.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;faraday&quot;, &quot;pole&quot;: &quot;N&quot;, &quot;speed&quot;: 3, &quot;turns&quot;: 200, &quot;motion&quot;: &quot;in&quot;})">🔬 أدخل القطب الشمالي بسرعة كبيرة ولاحظ ازدياد انحراف المؤشر</button>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;faraday&quot;, &quot;pole&quot;: &quot;N&quot;, &quot;speed&quot;: 2, &quot;turns&quot;: 500, &quot;motion&quot;: &quot;in&quot;})">🔬 زد عدد اللفات إلى خمسمئة لفة ولاحظ ازدياد التيار المحتث</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: يزداد مقدار التيار المحتث بازدياد: سرعة الحركة النسبية بين القطب المغناطيسي والملف، وعدد لفات الملف، ومقدار الفيض المغناطيسي الذي يخترق الملف، والنفوذية المغناطيسية لمادة جوف الملف، أي إدخال قلب من الحديد المطاوع بدلاً من الهواء يزيد كثافة الفيض.</div>
+</section>
+<section>
+<h2>ثانياً: فكّر، ماذا لو حركنا الملف نحو مغناطيس ثابت قطبه جنوبي؟</h2>
+<p>السؤال: لو ثبتت الساق المغناطيسية وقطبها الجنوبي مواجه لأحد وجهي الملف، ثم دفع الملف نحو الساق بموازاة محوره، أينعكس اتجاه التيار المحتث أم يبقى كما كان عند دفع الساق ذات القطب الشمالي نحو الملف؟</p>
+<p>لنفصل السؤال إلى تغييرين. التغيير الأول: صار الملف هو المتحرك بدلاً من المغناطيس. هذا التغيير لا يؤثر في شيء، لأن المهم هو الحركة النسبية. فكر في القطار: إذا جلست في قطار ساكن وتحرك القطار المجاور، تشعر أن قطارك هو الذي يتحرك. فاقتراب الملف من المغناطيس يكافئ تماماً اقتراب المغناطيس من الملف، والفيض في الحالتين يتزايد.</p>
+<p>التغيير الثاني: صار القطب المواجه جنوبياً بدلاً من الشمالي. وهذا هو التغيير المؤثر، لأن خطوط المجال تخرج من القطب الشمالي وتدخل في القطب الجنوبي، فاتجاه الفيض الذي يخترق الملف ينعكس. فالفيض يتزايد كما في السابق، لكن باتجاه معاكس، فيتولد في وجه الملف المقابل للقطب قطب جنوبي بدلاً من الشمالي، ليتنافر مع القطب الجنوبي المقترب منه على وفق قانون لنز الذي سندرسه لاحقاً. والنتيجة أن التيار المحتث ينعكس.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;faraday&quot;, &quot;pole&quot;: &quot;S&quot;, &quot;speed&quot;: 2, &quot;turns&quot;: 200, &quot;motion&quot;: &quot;in&quot;})">🔬 قرّب القطب الجنوبي وقارن اتجاه التيار بحالة القطب الشمالي</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: ينعكس اتجاه التيار المحتث؛ فدفع الملف نحو الساق الساكنة يكافئ دفع الساق نحو الملف، فيتزايد الفيض في الحالتين، ولكن القطب المواجه هنا جنوبي فينعكس اتجاه الفيض المتزايد، فيتولد في وجه الملف المقابل قطب جنوبي يتنافر مع القطب المقترب منه على وفق قانون لنز، أي ينساب التيار المحتث باتجاه معاكس.</div>
+</section>
+<section>
+<h2>ثالثاً: تجربة فراداي الشهيرة بالحلقة الحديدية</h2>
+<p>في هذه التجربة لم يحرك فراداي أي مغناطيس، ومع ذلك حصل على تيار محتث. كيف؟ استعمل مغناطيساً كهربائياً يشتغل وينطفئ.</p>
+<p>الأدوات: حلقة مقفلة من الحديد المطاوع، وملفان من سلكين معزولين ملفوفين حول الحلقة، وبطارية، ومفتاح، وجهاز حساس للتيارات الصغيرة صفره في وسط التدريجة، لكي يستطيع مؤشره الانحراف يميناً أو يساراً بحسب اتجاه التيار.</p>
+<p>الخطوة الأولى: نربط أحد الملفين على التوالي مع البطارية والمفتاح، وتسمى هذه الدائرة دائرة الملف الابتدائي، ونربط الملف الآخر بين طرفي المقياس، وتسمى دائرة الملف الثانوي. لاحظ أن الدائرتين منفصلتان كهربائياً تماماً، ولا يربط بينهما إلا قلب الحديد.</p>
+<p>الخطوة الثانية، لحظة إغلاق المفتاح: ينحرف مؤشر المقياس على أحد جانبي الصفر ثم يرجع إلى الصفر، كما في الشكل (10-a). وهذا الانحراف هو الدليل القاطع على انسياب تيار في دائرة الملف الثانوي، سمي بالتيار المحتث، على الرغم من عدم توافر بطارية في هذه الدائرة. والسبب أن التيار في الابتدائي ينمو من الصفر، فيتزايد الفيض في قلب الحديد، وهذا الفيض المتزايد يخترق الملف الثانوي.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;mutual&quot;, &quot;sw&quot;: &quot;on&quot;})">🔬 أغلق مفتاح الملف الابتدائي ولاحظ انحراف المؤشر لحظياً ثم عودته إلى الصفر</button>
+<p>الخطوة الثالثة، والمفتاح مغلق: يعود المؤشر إلى الصفر ويبقى عليه، كما في الشكل (10-b)، لأن التيار في الابتدائي ثبت مقداره، فثبت الفيض، فلا يتغير الفيض الذي يخترق الثانوي لوحدة الزمن. فالتيار الثابت في الابتدائي، مهما كبر، لا يحث شيئاً.</p>
+<p>الخطوة الرابعة، لحظة فتح المفتاح: ينحرف المؤشر ثانية لكن إلى الجانب الآخر من الصفر، ثم يعود إلى الصفر، كما في الشكل (10-c)، لأن التيار يتلاشى فيتناقص الفيض.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;mutual&quot;, &quot;sw&quot;: &quot;off&quot;})">🔬 افتح المفتاح ولاحظ انحراف المؤشر إلى الجانب الآخر</button>
+<p>نستنتج أن التيار انساب في الثانوي فقط خلال مرحلتي نمو التيار وتلاشيه في الابتدائي، وهاتان المرحلتان تسببان تزايد الفيض وتناقصه في قلب الحديد. ومن هنا استنتج فراداي أنه يتولد تيار محتث في دائرة مقفلة فقط عندما يحصل تغير في الفيض المغناطيسي الذي يخترق تلك الدائرة لوحدة الزمن.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الاستنتاج الوزاري للتجربة: يتولد تيار محتث في دائرة كهربائية مقفلة، مثل ملف سلكي أو حلقة موصلة، فقط عندما يحصل تغير في الفيض المغناطيسي الذي يخترق تلك الدائرة لوحدة الزمن. ولاحظ أن المقياس صفره في وسط التدريجة كي يبين اتجاهي التيار.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>يزداد التيار المحتث بازدياد سرعة الحركة النسبية، وعدد اللفات، ومقدار الفيض، والنفوذية المغناطيسية لجوف الملف.</li><li>المهم الحركة النسبية: تحريك الملف نحو المغناطيس يكافئ تحريك المغناطيس نحو الملف.</li><li>تغيير القطب المواجه من شمالي إلى جنوبي يعكس اتجاه التيار المحتث.</li><li>في حلقة فراداي: لحظة الإغلاق انحراف، والمفتاح مغلق لا انحراف، ولحظة الفتح انحراف معاكس.</li><li>التيار المحتث يتولد فقط عند تغير الفيض لوحدة الزمن.</li></ul>
+</section>
+<nav><a href="../3/index.html">→ الصفحة 3</a><a href="../5/index.html">الصفحة 5 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 4. العوامل المؤثرة في التيار المحتث، وتحريك الملف نحو القطب الجنوبي، وتجربة حلقة فراداي.
+عرفنا أن تغير الفيض يولد تياراً محتثاً. والسؤال الطبيعي التالي: كيف نجعل هذا التيار أكبر؟ في هذه الصفحة نتعرف على العوامل الأربعة التي يزداد بها التيار المحتث، ثم نجيب عن سؤال فكّر المهم عن تحريك الملف بدلاً من المغناطيس، وننتهي بتجربة فراداي الشهيرة بالحلقة الحديدية والملفين، وهي التجربة التي ولدت منها فكرة المحولة الكهربائية.
+أولاً: بازدياد أي العوامل يزداد مقدار التيار المحتث؟.
+وجد عملياً أن مقدار التيار المحتث يزداد بازدياد أربعة عوامل، ولكل منها تفسير بسيط إذا تذكرت أن المهم هو سرعة تغير الفيض وعدد اللفات التي يتغير خلالها:.
+سرعة الحركة النسبية بين القطب المغناطيسي والملف: الحركة الأسرع تجعل الفيض يتغير بمقدار أكبر في الثانية الواحدة، فيكبر المعدل الزمني للتغير.
+عدد لفات الملف: كل لفة تتولد فيها قوة دافعة محتثة، واللفات مربوطة على التوالي، فتجمع قواها الدافعة كما تجمع بطاريات متتالية.
+مقدار الفيض المغناطيسي الذي يخترق الملف: المغناطيس الأقوى يعطي فيضاً أكبر، فيكون تغيره عند الحركة أكبر.
+النفوذية المغناطيسية لمادة جوف الملف: إدخال قلب من الحديد المطاوع في جوف الملف بدلاً من الهواء يزيد كثافة الفيض المغناطيسي داخله.
+والعامل الرابع يحتاج إلى توضيح. الحديد المطاوع مادة تتمغنط بسهولة، فهي تجمع خطوط المجال وتمررها خلالها كما يجمع القمع الماء ويمرره في فتحته الضيقة. فإذا وضعناه في جوف الملف تكاثفت خطوط المجال داخله، فازدادت كثافة الفيض، وازداد تغيره عند الحركة، وازداد التيار المحتث.
+ويمكنك تلخيص العوامل الأربعة بجملة واحدة: كل ما يجعل الفيض يتغير بمقدار أكبر في زمن أقل، أو يجعل عدد اللفات التي يتغير فيها الفيض أكبر، يزيد التيار المحتث. فالسرعة تقلل الزمن، وقوة المغناطيس والحديد المطاوع يكبران الفيض نفسه، وعدد اللفات يضاعف النتيجة. وتذكر أن هذه العوامل وجدت عملياً بالتجربة، ثم جاء قانون فراداي ليجمعها في علاقة رياضية واحدة سندرسها لاحقاً.
+جرب العاملين الأولين في المختبر: حرك المغناطيس بسرعة كبيرة ولاحظ انحراف المؤشر، ثم ضاعف عدد اللفات وكرر.
+ملاحظة للامتحان: الجواب: يزداد مقدار التيار المحتث بازدياد: سرعة الحركة النسبية بين القطب المغناطيسي والملف، وعدد لفات الملف، ومقدار الفيض المغناطيسي الذي يخترق الملف، والنفوذية المغناطيسية لمادة جوف الملف، أي إدخال قلب من الحديد المطاوع بدلاً من الهواء يزيد كثافة الفيض.
+ثانياً: فكّر، ماذا لو حركنا الملف نحو مغناطيس ثابت قطبه جنوبي؟.
+السؤال: لو ثبتت الساق المغناطيسية وقطبها الجنوبي مواجه لأحد وجهي الملف، ثم دفع الملف نحو الساق بموازاة محوره، أينعكس اتجاه التيار المحتث أم يبقى كما كان عند دفع الساق ذات القطب الشمالي نحو الملف؟.
+لنفصل السؤال إلى تغييرين. التغيير الأول: صار الملف هو المتحرك بدلاً من المغناطيس. هذا التغيير لا يؤثر في شيء، لأن المهم هو الحركة النسبية. فكر في القطار: إذا جلست في قطار ساكن وتحرك القطار المجاور، تشعر أن قطارك هو الذي يتحرك. فاقتراب الملف من المغناطيس يكافئ تماماً اقتراب المغناطيس من الملف، والفيض في الحالتين يتزايد.
+التغيير الثاني: صار القطب المواجه جنوبياً بدلاً من الشمالي. وهذا هو التغيير المؤثر، لأن خطوط المجال تخرج من القطب الشمالي وتدخل في القطب الجنوبي، فاتجاه الفيض الذي يخترق الملف ينعكس. فالفيض يتزايد كما في السابق، لكن باتجاه معاكس، فيتولد في وجه الملف المقابل للقطب قطب جنوبي بدلاً من الشمالي، ليتنافر مع القطب الجنوبي المقترب منه على وفق قانون لنز الذي سندرسه لاحقاً. والنتيجة أن التيار المحتث ينعكس.
+ملاحظة للامتحان: الجواب: ينعكس اتجاه التيار المحتث؛ فدفع الملف نحو الساق الساكنة يكافئ دفع الساق نحو الملف، فيتزايد الفيض في الحالتين، ولكن القطب المواجه هنا جنوبي فينعكس اتجاه الفيض المتزايد، فيتولد في وجه الملف المقابل قطب جنوبي يتنافر مع القطب المقترب منه على وفق قانون لنز، أي ينساب التيار المحتث باتجاه معاكس.
+ثالثاً: تجربة فراداي الشهيرة بالحلقة الحديدية.
+في هذه التجربة لم يحرك فراداي أي مغناطيس، ومع ذلك حصل على تيار محتث. كيف؟ استعمل مغناطيساً كهربائياً يشتغل وينطفئ.
+الأدوات: حلقة مقفلة من الحديد المطاوع، وملفان من سلكين معزولين ملفوفين حول الحلقة، وبطارية، ومفتاح، وجهاز حساس للتيارات الصغيرة صفره في وسط التدريجة، لكي يستطيع مؤشره الانحراف يميناً أو يساراً بحسب اتجاه التيار.
+الخطوة الأولى: نربط أحد الملفين على التوالي مع البطارية والمفتاح، وتسمى هذه الدائرة دائرة الملف الابتدائي، ونربط الملف الآخر بين طرفي المقياس، وتسمى دائرة الملف الثانوي. لاحظ أن الدائرتين منفصلتان كهربائياً تماماً، ولا يربط بينهما إلا قلب الحديد.
+الخطوة الثانية، لحظة إغلاق المفتاح: ينحرف مؤشر المقياس على أحد جانبي الصفر ثم يرجع إلى الصفر، كما في الشكل (10-a). وهذا الانحراف هو الدليل القاطع على انسياب تيار في دائرة الملف الثانوي، سمي بالتيار المحتث، على الرغم من عدم توافر بطارية في هذه الدائرة. والسبب أن التيار في الابتدائي ينمو من الصفر، فيتزايد الفيض في قلب الحديد، وهذا الفيض المتزايد يخترق الملف الثانوي.
+الخطوة الثالثة، والمفتاح مغلق: يعود المؤشر إلى الصفر ويبقى عليه، كما في الشكل (10-b)، لأن التيار في الابتدائي ثبت مقداره، فثبت الفيض، فلا يتغير الفيض الذي يخترق الثانوي لوحدة الزمن. فالتيار الثابت في الابتدائي، مهما كبر، لا يحث شيئاً.
+الخطوة الرابعة، لحظة فتح المفتاح: ينحرف المؤشر ثانية لكن إلى الجانب الآخر من الصفر، ثم يعود إلى الصفر، كما في الشكل (10-c)، لأن التيار يتلاشى فيتناقص الفيض.
+نستنتج أن التيار انساب في الثانوي فقط خلال مرحلتي نمو التيار وتلاشيه في الابتدائي، وهاتان المرحلتان تسببان تزايد الفيض وتناقصه في قلب الحديد. ومن هنا استنتج فراداي أنه يتولد تيار محتث في دائرة مقفلة فقط عندما يحصل تغير في الفيض المغناطيسي الذي يخترق تلك الدائرة لوحدة الزمن.
+ملاحظة للامتحان: الاستنتاج الوزاري للتجربة: يتولد تيار محتث في دائرة كهربائية مقفلة، مثل ملف سلكي أو حلقة موصلة، فقط عندما يحصل تغير في الفيض المغناطيسي الذي يخترق تلك الدائرة لوحدة الزمن. ولاحظ أن المقياس صفره في وسط التدريجة كي يبين اتجاهي التيار.
+خلاصة الصفحة.
+يزداد التيار المحتث بازدياد سرعة الحركة النسبية، وعدد اللفات، ومقدار الفيض، والنفوذية المغناطيسية لجوف الملف.
+المهم الحركة النسبية: تحريك الملف نحو المغناطيس يكافئ تحريك المغناطيس نحو الملف.
+تغيير القطب المواجه من شمالي إلى جنوبي يعكس اتجاه التيار المحتث.
+في حلقة فراداي: لحظة الإغلاق انحراف، والمفتاح مغلق لا انحراف، ولحظة الفتح انحراف معاكس.
+التيار المحتث يتولد فقط عند تغير الفيض لوحدة الزمن.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

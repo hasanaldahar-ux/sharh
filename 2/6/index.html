@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص6 · الحث الكهرومغناطيسي</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثاني الحث الكهرومغناطيسي. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثاني · الحث الكهرومغناطيسي · صفحة 6</span>
+<h1>استنتاجات فراداي، والقوة الدافعة الكهربائية الحركية: تعريفها وكيف تتولد واشتقاق علاقتها</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/6.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>في هذه الصفحة نلخص ما استنتجه فراداي من تجاربه، ثم ندخل موضوعاً جديداً ومهماً جداً: القوة الدافعة الكهربائية الحركية. وهي حالة خاصة من الحث تحدث عندما تتحرك ساق موصلة داخل مجال مغناطيسي. سنعرّفها، ونفهم من الداخل كيف تتولد بفصل الشحنات، ثم نشتق علاقتها خطوة خطوة، وهذا الاشتقاق مطلوب في الامتحان.</p>
+</section>
+<section>
+<h2>أولاً: ماذا استنتج فراداي من تجاربه؟</h2>
+<p>استنتج فراداي أمرين. الأول قاعدة الحث نفسها: يتولد تيار محتث في دائرة كهربائية مقفلة، مثل ملف سلكي أو حلقة موصلة، فقط عندما يحصل تغير في الفيض المغناطيسي الذي يخترق تلك الدائرة لوحدة الزمن. والثاني أنه فسر لماذا فشل من سبقه: لأن محاولاتهم كانت تعتمد على المجالات المغناطيسية الثابتة فقط. وهكذا لم يكتشف فراداي الظاهرة فحسب، بل شرح أيضاً سبب غيابها في تجارب غيره، وهذا ما يجعل الاكتشاف العلمي مكتملاً.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: استنتج فراداي أولاً: يتولد تيار محتث في دائرة كهربائية مقفلة فقط عندما يحصل تغير في الفيض المغناطيسي الذي يخترقها لوحدة الزمن. وثانياً: أعطى تفسيراً فيزيائياً لفشل المحاولات السابقة في توليد تيار بوساطة مجال مغناطيسي، لأنها كانت تعتمد على المجالات المغناطيسية الثابتة فقط.</div>
+</section>
+<section>
+<h2>ثانياً: تعريف القوة الدافعة الكهربائية الحركية</h2>
+<p>حتى الآن رأينا مغناطيساً يتحرك وملفاً ثابتاً. والآن نعكس الصورة: المجال ثابت ومنتظم، وساق موصلة مستقيمة تتحرك خلاله. فيتولد بين طرفي الساق فرق جهد كهربائي نسميه القوة الدافعة الكهربائية الحركية، لأن سببها حركة الساق.</p>
+<p>وتعريفها: هي فرق الجهد الكهربائي المتولد بين طرفي ساق موصلة نتيجة حركة الساق داخل مجال مغناطيسي منتظم، وتعد حالة خاصة من حالات الحث الكهرومغناطيسي، وتقاس بوحدة الفولت. وقانونها العام:</p>
+<div class="f">εmotional = v B ℓ sinθ<small>القوة الدافعة الكهربائية الحركية تساوي السرعة في كثافة الفيض في طول الساق في جيب الزاوية ثيتا.</small></div>
+<p>حيث v سرعة الساق، و B كثافة الفيض المغناطيسي، و ℓ طول الساق، و θ الزاوية بين متجه السرعة ومتجه كثافة الفيض. وعندما تتحرك الساق عمودياً على الفيض تصبح الزاوية تسعين درجة، وجيبها واحد، فتبسط العلاقة إلى v B ℓ.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;rod&quot;, &quot;B&quot;: 0.5, &quot;L&quot;: 0.4, &quot;v&quot;: 5, &quot;R&quot;: 2})">🔬 حرك الساق داخل المجال وراقب فرق الجهد المتولد بين طرفيها</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: القوة الدافعة الكهربائية الحركية هي فرق الجهد الكهربائي المتولد بين طرفي ساق موصلة نتيجة حركة الساق داخل مجال مغناطيسي منتظم، وتعد حالة خاصة من حالات الحث الكهرومغناطيسي وتقاس بوحدة الفولت.</div>
+</section>
+<section>
+<h2>ثالثاً: كيف تتولد القوة الدافعة الحركية على طرفي الساق؟</h2>
+<p>الساق الموصلة مملوءة بشحنات حرة. وعندما تتحرك الساق تتحرك معها هذه الشحنات بسرعة الساق نفسها v. وتذكر من الصفحة الأولى أن الشحنة المتحركة داخل مجال مغناطيسي تتأثر بقوة مغناطيسية. فكل شحنة موجبة في الساق تتأثر بقوة نسميها القوة المغناطيسية الأولى:</p>
+<div class="f">FB1 = q v B<small>القوة المغناطيسية الأولى تساوي الشحنة في السرعة في كثافة الفيض.</small></div>
+<p>وبقاعدة الكف اليمنى نجد أن هذه القوة تؤثر باتجاه موازٍ لمحور الساق، أي على طولها. فتدفع الشحنات الموجبة نحو أحد طرفي الساق، وتدفع الشحنات السالبة نحو الطرف الآخر، فتنفصل الشحنات: يصبح أحد الطرفين موجباً والآخر سالباً، كما في الشكل (12-a).</p>
+<p>تخيل حافلة مزدحمة تنعطف فجأة: الركاب الواقفون يندفعون جميعاً نحو جانب واحد منها. الساق كالحافلة، والشحنات كالركاب، والقوة المغناطيسية هي التي تدفعهم نحو الطرف. ويستمر تجمع الشحنات المختلفة في الطرفين ما دامت الساق تتحرك داخل المجال، فيتولد فرق جهد كهربائي بين طرفي الساق، هو القوة الدافعة الكهربائية الحركية.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: عندما تتحرك ساق موصلة عمودياً داخل المجال المغناطيسي تتأثر شحناتها الموجبة بقوة مغناطيسية FB1 = q v B بموازاة محور الساق، فتفصل الشحنات الموجبة عن السالبة؛ فتتجمع الموجبة في أحد طرفي الساق والسالبة في طرفها الآخر على وفق قاعدة الكف اليمنى، ومع استمرار الحركة يتولد فرق جهد بين طرفي الساق يسمى القوة الدافعة الكهربائية الحركية.</div>
+</section>
+<section>
+<h2>رابعاً: لماذا يتوقف تجمع الشحنات؟ حالة الاتزان</h2>
+<p>قد تسأل: هل تتجمع الشحنات في الطرفين بلا نهاية؟ لا. فالشحنات المتجمعة نفسها تولد داخل الساق مجالاً كهربائياً E يتجه من الطرف الموجب نحو الطرف السالب، كما في الشكل (12-b). وهذا المجال يؤثر في كل شحنة جديدة بقوة كهربائية FE = q E معاكسة للقوة المغناطيسية، فهو يحاول إعادة الشحنات إلى مكانها. وكلما ازداد التجمع ازداد المجال الكهربائي وازدادت قوته، حتى تتساوى القوتان، فتتوقف الشحنات عن التجمع، وهذه حالة الاتزان، الشكل (12-c).</p>
+</section>
+<section>
+<h2>خامساً: اشتقاق علاقة القوة الدافعة الكهربائية الحركية</h2>
+<p>المطلوب: اشتق علاقة القوة الدافعة الحركية على طرفي ساق طولها ℓ تتحرك بسرعة v عمودياً على فيض منتظم كثافته B. نبدأ من حالة الاتزان:</p>
+<div class="f">FE = FB1<small>في حالة الاتزان القوة الكهربائية تساوي القوة المغناطيسية الأولى.</small></div>
+<p>نعوض عن كل قوة بقانونها: القوة الكهربائية q E، والقوة المغناطيسية q v B:</p>
+<div class="f">q E = q v B  ⟹  E = v B<small>كيو إي تساوي كيو في بي، وبحذف الشحنة من الطرفين يكون المجال الكهربائي مساوياً للسرعة في كثافة الفيض.</small></div>
+<p>لاحظ لماذا نستطيع حذف q: لأنها موجودة في الطرفين، ومعنى ذلك أن النتيجة لا تعتمد على مقدار الشحنة. والآن نتذكر العلاقة بين المجال الكهربائي المنتظم وفرق الجهد من الفصل الأول: المجال يساوي فرق الجهد مقسوماً على المسافة، والمسافة هنا طول الساق:</p>
+<div class="f">E = ΔV / ℓ  ⟹  ΔV / ℓ = v B<small>المجال يساوي فرق الجهد على طول الساق، إذن فرق الجهد على طول الساق يساوي السرعة في كثافة الفيض.</small></div>
+<p>نضرب الطرفين في طول الساق، ونسمي فرق الجهد هذا القوة الدافعة الكهربائية الحركية:</p>
+<div class="f">ΔV = v B ℓ  ⟹  εmotional = v B ℓ<small>فرق الجهد يساوي السرعة في كثافة الفيض في الطول، وهذا هو مقدار القوة الدافعة الكهربائية الحركية.</small></div>
+<p>مثال عددي سريع لتثبيت الفكرة: ساق طولها أربعون سنتيمتراً، أي صفر فاصلة أربعة من المتر، تتحرك بسرعة خمسة أمتار في الثانية عمودياً على مجال كثافته صفر فاصلة خمسة تسلا. القوة الدافعة الحركية تساوي خمسة في نصف في صفر فاصلة أربعة، أي فولت واحد. جرب هذه القيم نفسها في المختبر وتحقق من القراءة.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;rod&quot;, &quot;B&quot;: 0.5, &quot;L&quot;: 0.4, &quot;v&quot;: 5, &quot;R&quot;: 2})">🔬 تحقق من المثال: B = 0.5 T و ℓ = 0.4 m و v = 5 m/s تعطي فولتاً واحداً</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>نصيحة للاشتقاق: اكتب العنوان حالة الاتزان، ثم FE = FB1، ثم q E = q v B، ثم E = v B، ثم E = ΔV على ℓ، ثم ΔV = v B ℓ، ثم εmotional = v B ℓ. ولا تنس أن تذكر أن الساق تتحرك عمودياً على الفيض.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>استنتج فراداي أن التيار المحتث يتولد فقط عند تغير الفيض لوحدة الزمن، وفسر فشل المحاولات السابقة.</li><li>القوة الدافعة الحركية: فرق جهد بين طرفي ساق موصلة تتحرك في مجال منتظم، εmotional = v B ℓ sinθ.</li><li>تتولد بفصل الشحنات بالقوة المغناطيسية FB1 = q v B الموازية لمحور الساق.</li><li>يتوقف التجمع عند الاتزان: FE = FB1.</li><li>الاشتقاق: q E = q v B، ثم E = ΔV/ℓ، فتكون εmotional = v B ℓ.</li></ul>
+</section>
+<nav><a href="../5/index.html">→ الصفحة 5</a><a href="../7/index.html">الصفحة 7 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 6. استنتاجات فراداي، والقوة الدافعة الكهربائية الحركية: تعريفها وكيف تتولد واشتقاق علاقتها.
+في هذه الصفحة نلخص ما استنتجه فراداي من تجاربه، ثم ندخل موضوعاً جديداً ومهماً جداً: القوة الدافعة الكهربائية الحركية. وهي حالة خاصة من الحث تحدث عندما تتحرك ساق موصلة داخل مجال مغناطيسي. سنعرّفها، ونفهم من الداخل كيف تتولد بفصل الشحنات، ثم نشتق علاقتها خطوة خطوة، وهذا الاشتقاق مطلوب في الامتحان.
+أولاً: ماذا استنتج فراداي من تجاربه؟.
+استنتج فراداي أمرين. الأول قاعدة الحث نفسها: يتولد تيار محتث في دائرة كهربائية مقفلة، مثل ملف سلكي أو حلقة موصلة، فقط عندما يحصل تغير في الفيض المغناطيسي الذي يخترق تلك الدائرة لوحدة الزمن. والثاني أنه فسر لماذا فشل من سبقه: لأن محاولاتهم كانت تعتمد على المجالات المغناطيسية الثابتة فقط. وهكذا لم يكتشف فراداي الظاهرة فحسب، بل شرح أيضاً سبب غيابها في تجارب غيره، وهذا ما يجعل الاكتشاف العلمي مكتملاً.
+ملاحظة للامتحان: الجواب: استنتج فراداي أولاً: يتولد تيار محتث في دائرة كهربائية مقفلة فقط عندما يحصل تغير في الفيض المغناطيسي الذي يخترقها لوحدة الزمن. وثانياً: أعطى تفسيراً فيزيائياً لفشل المحاولات السابقة في توليد تيار بوساطة مجال مغناطيسي، لأنها كانت تعتمد على المجالات المغناطيسية الثابتة فقط.
+ثانياً: تعريف القوة الدافعة الكهربائية الحركية.
+حتى الآن رأينا مغناطيساً يتحرك وملفاً ثابتاً. والآن نعكس الصورة: المجال ثابت ومنتظم، وساق موصلة مستقيمة تتحرك خلاله. فيتولد بين طرفي الساق فرق جهد كهربائي نسميه القوة الدافعة الكهربائية الحركية، لأن سببها حركة الساق.
+وتعريفها: هي فرق الجهد الكهربائي المتولد بين طرفي ساق موصلة نتيجة حركة الساق داخل مجال مغناطيسي منتظم، وتعد حالة خاصة من حالات الحث الكهرومغناطيسي، وتقاس بوحدة الفولت. وقانونها العام:.
+القوة الدافعة الكهربائية الحركية تساوي السرعة في كثافة الفيض في طول الساق في جيب الزاوية ثيتا.
+حيث v سرعة الساق، و B كثافة الفيض المغناطيسي، و ℓ طول الساق، و θ الزاوية بين متجه السرعة ومتجه كثافة الفيض. وعندما تتحرك الساق عمودياً على الفيض تصبح الزاوية تسعين درجة، وجيبها واحد، فتبسط العلاقة إلى v B ℓ.
+ملاحظة للامتحان: الجواب الوزاري: القوة الدافعة الكهربائية الحركية هي فرق الجهد الكهربائي المتولد بين طرفي ساق موصلة نتيجة حركة الساق داخل مجال مغناطيسي منتظم، وتعد حالة خاصة من حالات الحث الكهرومغناطيسي وتقاس بوحدة الفولت.
+ثالثاً: كيف تتولد القوة الدافعة الحركية على طرفي الساق؟.
+الساق الموصلة مملوءة بشحنات حرة. وعندما تتحرك الساق تتحرك معها هذه الشحنات بسرعة الساق نفسها v. وتذكر من الصفحة الأولى أن الشحنة المتحركة داخل مجال مغناطيسي تتأثر بقوة مغناطيسية. فكل شحنة موجبة في الساق تتأثر بقوة نسميها القوة المغناطيسية الأولى:.
+القوة المغناطيسية الأولى تساوي الشحنة في السرعة في كثافة الفيض.
+وبقاعدة الكف اليمنى نجد أن هذه القوة تؤثر باتجاه موازٍ لمحور الساق، أي على طولها. فتدفع الشحنات الموجبة نحو أحد طرفي الساق، وتدفع الشحنات السالبة نحو الطرف الآخر، فتنفصل الشحنات: يصبح أحد الطرفين موجباً والآخر سالباً، كما في الشكل (12-a).
+تخيل حافلة مزدحمة تنعطف فجأة: الركاب الواقفون يندفعون جميعاً نحو جانب واحد منها. الساق كالحافلة، والشحنات كالركاب، والقوة المغناطيسية هي التي تدفعهم نحو الطرف. ويستمر تجمع الشحنات المختلفة في الطرفين ما دامت الساق تتحرك داخل المجال، فيتولد فرق جهد كهربائي بين طرفي الساق، هو القوة الدافعة الكهربائية الحركية.
+ملاحظة للامتحان: الجواب: عندما تتحرك ساق موصلة عمودياً داخل المجال المغناطيسي تتأثر شحناتها الموجبة بقوة مغناطيسية FB1 = q v B بموازاة محور الساق، فتفصل الشحنات الموجبة عن السالبة؛ فتتجمع الموجبة في أحد طرفي الساق والسالبة في طرفها الآخر على وفق قاعدة الكف اليمنى، ومع استمرار الحركة يتولد فرق جهد بين طرفي الساق يسمى القوة الدافعة الكهربائية الحركية.
+رابعاً: لماذا يتوقف تجمع الشحنات؟ حالة الاتزان.
+قد تسأل: هل تتجمع الشحنات في الطرفين بلا نهاية؟ لا. فالشحنات المتجمعة نفسها تولد داخل الساق مجالاً كهربائياً E يتجه من الطرف الموجب نحو الطرف السالب، كما في الشكل (12-b). وهذا المجال يؤثر في كل شحنة جديدة بقوة كهربائية FE = q E معاكسة للقوة المغناطيسية، فهو يحاول إعادة الشحنات إلى مكانها. وكلما ازداد التجمع ازداد المجال الكهربائي وازدادت قوته، حتى تتساوى القوتان، فتتوقف الشحنات عن التجمع، وهذه حالة الاتزان، الشكل (12-c).
+خامساً: اشتقاق علاقة القوة الدافعة الكهربائية الحركية.
+المطلوب: اشتق علاقة القوة الدافعة الحركية على طرفي ساق طولها ℓ تتحرك بسرعة v عمودياً على فيض منتظم كثافته B. نبدأ من حالة الاتزان:.
+في حالة الاتزان القوة الكهربائية تساوي القوة المغناطيسية الأولى.
+نعوض عن كل قوة بقانونها: القوة الكهربائية q E، والقوة المغناطيسية q v B:.
+كيو إي تساوي كيو في بي، وبحذف الشحنة من الطرفين يكون المجال الكهربائي مساوياً للسرعة في كثافة الفيض.
+لاحظ لماذا نستطيع حذف q: لأنها موجودة في الطرفين، ومعنى ذلك أن النتيجة لا تعتمد على مقدار الشحنة. والآن نتذكر العلاقة بين المجال الكهربائي المنتظم وفرق الجهد من الفصل الأول: المجال يساوي فرق الجهد مقسوماً على المسافة، والمسافة هنا طول الساق:.
+المجال يساوي فرق الجهد على طول الساق، إذن فرق الجهد على طول الساق يساوي السرعة في كثافة الفيض.
+نضرب الطرفين في طول الساق، ونسمي فرق الجهد هذا القوة الدافعة الكهربائية الحركية:.
+فرق الجهد يساوي السرعة في كثافة الفيض في الطول، وهذا هو مقدار القوة الدافعة الكهربائية الحركية.
+مثال عددي سريع لتثبيت الفكرة: ساق طولها أربعون سنتيمتراً، أي صفر فاصلة أربعة من المتر، تتحرك بسرعة خمسة أمتار في الثانية عمودياً على مجال كثافته صفر فاصلة خمسة تسلا. القوة الدافعة الحركية تساوي خمسة في نصف في صفر فاصلة أربعة، أي فولت واحد. جرب هذه القيم نفسها في المختبر وتحقق من القراءة.
+ملاحظة للامتحان: نصيحة للاشتقاق: اكتب العنوان حالة الاتزان، ثم FE = FB1، ثم q E = q v B، ثم E = v B، ثم E = ΔV على ℓ، ثم ΔV = v B ℓ، ثم εmotional = v B ℓ. ولا تنس أن تذكر أن الساق تتحرك عمودياً على الفيض.
+خلاصة الصفحة.
+استنتج فراداي أن التيار المحتث يتولد فقط عند تغير الفيض لوحدة الزمن، وفسر فشل المحاولات السابقة.
+القوة الدافعة الحركية: فرق جهد بين طرفي ساق موصلة تتحرك في مجال منتظم، εmotional = v B ℓ sinθ.
+تتولد بفصل الشحنات بالقوة المغناطيسية FB1 = q v B الموازية لمحور الساق.
+يتوقف التجمع عند الاتزان: FE = FB1.
+الاشتقاق: q E = q v B، ثم E = ΔV/ℓ، فتكون εmotional = v B ℓ.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

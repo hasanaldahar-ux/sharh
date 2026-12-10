@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص18 · الفيزياء الحديثة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السادس الفيزياء الحديثة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السادس · الفيزياء الحديثة · صفحة 18</span>
+<h1>مسائل قانون فين: جسم الإنسان ونجم بعيد، ومسائل طاقة الفوتون وزخمه</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/18.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نحل أول مسألتين في الفصل على قانون الإزاحة لفين: جسم الإنسان، ونجم بعيد. ثم ننتقل إلى المجموعة الثانية من المسائل، مسائل الفوتون، فنتعرف على قوانينها وملاحظاتها ونحل مسألة زخم الفوتون. وسنسير في كل مسألة على الخطوات نفسها: المعطيات، ثم التحويلات، ثم المطلوب، ثم القانون، ثم التعويض، ثم النتيجة بوحدتها.</p>
+</section>
+<section>
+<h2>أولاً: مثال 1: ذروة إشعاع جسم الإنسان</h2>
+<p>السؤال: جد الطول الموجي المقابل لذروة الإشعاع المنبعث من جسم الإنسان عندما تكون درجة حرارة جلده خمساً وثلاثين درجة سيليزية. افترض أن جسم الإنسان يشع كجسم أسود. (وزاري ألفين واثنين وعشرين، وورد مشابه في ألفين وأربعة وعشرين بدرجة حرارة سبع وثلاثين).</p>
+<p>المعطيات: درجة الحرارة خمس وثلاثون درجة سيليزية. الخطوة الأولى التحويل إلى الكلفن، لأن قانون فين يعمل بدرجة الحرارة المطلقة فقط:</p>
+<div class="f">T = 35 + 273 = 308 K<small>تي تساوي خمسة وثلاثين زائد مئتين وثلاثة وسبعين، تساوي ثلاثمئة وثمانية كلفن.</small></div>
+<p>المطلوب: الطول الموجي المقابل لذروة الإشعاع. نكتب قانون فين ونجعل λm موضوع القانون بقسمة الطرفين على T:</p>
+<div class="f">λm = 2.898×10⁻³ / T = 2.898×10⁻³ / 308<small>لامدا إم تساوي اثنين فاصلة ثمانية تسعة ثمانية في عشرة أس سالب ثلاثة، مقسوماً على ثلاثمئة وثمانية.</small></div>
+<div class="f">λm = 0.009409×10⁻³ m = 9.409×10⁻⁶ m = 9.409 μm<small>لامدا إم تساوي تسعة فاصلة أربعة صفر تسعة في عشرة أس سالب ستة متر، أي تسعة فاصلة أربعة صفر تسعة مايكرومتر.</small></div>
+<p>معنى النتيجة: تسعة مايكرومترات تقريباً تقع في منطقة الأشعة تحت الحمراء، ولهذا لا نرى أجسامنا تتوهج في الظلام، لكن الكاميرات الحرارية التي تحس بالأشعة تحت الحمراء ترى الإنسان بوضوح في الليل. ولو كانت درجة الحرارة سبعاً وثلاثين لصارت ثلاثمئة وعشرة كلفن، وصار الطول الموجي تسعة فاصلة ثلاثة صفر ثمانية مايكرومتر تقريباً، أي أقصر قليلاً لأن الجسم أسخن قليلاً.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;blackbody&quot;, &quot;T&quot;: 1000})">🔬 اخفض درجة الحرارة إلى أدنى قيمة: الذروة تبتعد نحو الأشعة تحت الحمراء، وجسم الإنسان أبرد كثيراً</button>
+</section>
+<section>
+<h2>ثانياً: س1 درجة حرارة سطح نجم بعيد</h2>
+<p>السؤال: إذا علمت أن الطول الموجي المقابل لذروة الإشعاع المنبعث من نجم بعيد يساوي أربعمئة وثمانين نانومتراً، فما درجة حرارة سطحه؟ اعتبر النجم يشع كجسم أسود. (وزاري ألفين وعشرين).</p>
+<p>المعطيات: الطول الموجي للذروة أربعمئة وثمانون نانومتراً، ونحوله إلى المتر بالضرب في عشرة أس سالب تسعة:</p>
+<div class="f">λm = 480 nm = 480×10⁻⁹ m<small>لامدا إم تساوي أربعمئة وثمانين نانومتراً، تساوي أربعمئة وثمانين في عشرة أس سالب تسعة متر.</small></div>
+<p>المطلوب: درجة حرارة سطح النجم. نجعل T موضوع القانون بقسمة الطرفين على λm:</p>
+<div class="f">T = 2.898×10⁻³ / λm = 2.898×10⁻³ / (480×10⁻⁹)<small>تي تساوي اثنين فاصلة ثمانية تسعة ثمانية في عشرة أس سالب ثلاثة، مقسوماً على أربعمئة وثمانين في عشرة أس سالب تسعة.</small></div>
+<p>عند القسمة نقسم الأعداد على الأعداد، والأسس على الأسس بطرحها: عشرة أس سالب ثلاثة على عشرة أس سالب تسعة يساوي عشرة أس ستة.</p>
+<div class="f">T = 0.0060375×10⁶ K = 6037.5 K<small>تي تساوي ستة آلاف وسبعة وثلاثين فاصلة خمسة كلفن.</small></div>
+<p>النتيجة نحو ستة آلاف كلفن، وهي قريبة جداً من درجة حرارة سطح الشمس، والطول الموجي أربعمئة وثمانون نانومتراً يقع في منطقة الضوء الأزرق المخضر من الطيف المرئي. فهذا النجم يشبه شمسنا.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;blackbody&quot;, &quot;T&quot;: 6000})">🔬 جسم أسود عند ستة آلاف كلفن تقريباً: تحقق أن الذروة قرب أربعمئة وثمانين نانومتراً</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في مسائل قانون فين اكتب دائماً: المعطيات، ثم التحويلات (إلى الكلفن أو إلى المتر)، ثم القانون، ثم اجعل المجهول موضوع القانون، ثم التعويض، ثم الناتج بوحدته. وإذا خرج الجواب بصيغة مثل 0.009409×10⁻³ فحوله إلى صيغة علمية مرتبة 9.409×10⁻⁶ m.</div>
+</section>
+<section>
+<h2>ثالثاً: المجموعة الثانية: الفوتون، طاقته وزخمه</h2>
+<div class="f">E = h f = h c / λ<small>طاقة الفوتون تساوي إتش إف، وتساوي إتش سي على لامدا.</small></div>
+<div class="f">p = h / λ = E / c ,  λ = h / p<small>زخم الفوتون يساوي إتش على لامدا، ويساوي طاقته على سي، ولامدا تساوي إتش على بي.</small></div>
+<p>والرموز ووحداتها: E طاقة الفوتون بالجول، و h ثابت بلانك ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين جول في ثانية، و f التردد بالهيرتز، و c سرعة الضوء ثلاثة في عشرة أس ثمانية متر في الثانية، و λ الطول الموجي بالمتر، و p زخم الفوتون بالكيلوغرام متر لكل ثانية.</p>
+</section>
+<section>
+<h2>رابعاً: ملاحظات مسائل الفوتون</h2>
+<ul><li>التحويلات: النانومتر في عشرة أس سالب تسعة يساوي متراً، والأنكستروم في عشرة أس سالب عشرة يساوي متراً.</li><li>لتحويل الإلكترون فولط إلى الجول نضرب في واحد فاصلة ستة في عشرة أس سالب تسعة عشر، وللعكس نقسم عليه.</li><li>يفيد حفظ حاصل ضرب h في c ، ويساوي تسعة عشر فاصلة ثمانية تسعة في عشرة أس سالب ستة وعشرين جول متر، فيختصر خطوة في كل مسألة.</li><li>للفوتون نستعمل p = h/λ ، وليس p = mv ، لأن الفوتون ليست له كتلة سكونية.</li></ul>
+<div class="f">h c = 6.63×10⁻³⁴ × 3×10⁸ = 19.89×10⁻²⁶ J·m<small>إتش في سي يساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، في ثلاثة في عشرة أس ثمانية، يساوي تسعة عشر فاصلة ثمانية تسعة في عشرة أس سالب ستة وعشرين جول متر.</small></div>
+</section>
+<section>
+<h2>خامساً: س2 زخم فوتون طوله الموجي ثلاثة نانومترات</h2>
+<p>السؤال: فوتون طوله الموجي ثلاثة نانومترات، احسب مقدار زخمه. (وزاري ألفين وتسعة عشر). المعطيات: الطول الموجي ثلاثة نانومترات، ونحوله إلى ثلاثة في عشرة أس سالب تسعة متر. المطلوب: الزخم. والقانون المناسب p = h/λ ، لأننا نعرف الطول الموجي مباشرة:</p>
+<div class="f">p = h / λ = 6.63×10⁻³⁴ / (3×10⁻⁹)<small>بي تساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، مقسوماً على ثلاثة في عشرة أس سالب تسعة.</small></div>
+<p>نقسم ستة فاصلة ستة ثلاثة على ثلاثة فنحصل على اثنين فاصلة اثنين واحد، ونطرح الأسس: سالب أربعة وثلاثين ناقص سالب تسعة يساوي سالب خمسة وعشرين.</p>
+<div class="f">p = 2.21×10⁻²⁵ kg·m/s<small>بي تساوي اثنين فاصلة اثنين واحد في عشرة أس سالب خمسة وعشرين، كيلوغرام متر لكل ثانية.</small></div>
+<p>الطول الموجي ثلاثة نانومترات قصير جداً، ويقع في منطقة الأشعة السينية الضعيفة. ومع ذلك فزخمه صغير جداً بمقاييسنا، لكنه كافٍ ليحرك إلكتروناً، كما رأينا في تجربة مشاهدة الإلكترون بالمجهر.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في مسائل الزخم انتبه إلى أن وحدة الزخم kg·m/s ، وإذا أعطيت طاقة الفوتون بدلاً من الطول الموجي فاستعمل p = E/c مباشرة بعد تحويل الطاقة إلى الجول.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>مثال 1: T = 308 K ، و λm = 9.409×10⁻⁶ m ، أي في الأشعة تحت الحمراء.</li><li>س1: λm = 480×10⁻⁹ m ، و T = 6037.5 K.</li><li>قوانين الفوتون: E = hf = hc/λ ، و p = h/λ = E/c ، و hc = 19.89×10⁻²⁶ J·m.</li><li>س2: p = h/λ = 2.21×10⁻²⁵ kg·m/s.</li></ul>
+</section>
+<nav><a href="../17/index.html">→ الصفحة 17</a><a href="../19/index.html">الصفحة 19 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 18. مسائل قانون فين: جسم الإنسان ونجم بعيد، ومسائل طاقة الفوتون وزخمه.
+عزيزي الطالب، في هذه الصفحة نحل أول مسألتين في الفصل على قانون الإزاحة لفين: جسم الإنسان، ونجم بعيد. ثم ننتقل إلى المجموعة الثانية من المسائل، مسائل الفوتون، فنتعرف على قوانينها وملاحظاتها ونحل مسألة زخم الفوتون. وسنسير في كل مسألة على الخطوات نفسها: المعطيات، ثم التحويلات، ثم المطلوب، ثم القانون، ثم التعويض، ثم النتيجة بوحدتها.
+أولاً: مثال 1: ذروة إشعاع جسم الإنسان.
+السؤال: جد الطول الموجي المقابل لذروة الإشعاع المنبعث من جسم الإنسان عندما تكون درجة حرارة جلده خمساً وثلاثين درجة سيليزية. افترض أن جسم الإنسان يشع كجسم أسود. (وزاري ألفين واثنين وعشرين، وورد مشابه في ألفين وأربعة وعشرين بدرجة حرارة سبع وثلاثين).
+المعطيات: درجة الحرارة خمس وثلاثون درجة سيليزية. الخطوة الأولى التحويل إلى الكلفن، لأن قانون فين يعمل بدرجة الحرارة المطلقة فقط:.
+تي تساوي خمسة وثلاثين زائد مئتين وثلاثة وسبعين، تساوي ثلاثمئة وثمانية كلفن.
+المطلوب: الطول الموجي المقابل لذروة الإشعاع. نكتب قانون فين ونجعل λm موضوع القانون بقسمة الطرفين على T:.
+لامدا إم تساوي اثنين فاصلة ثمانية تسعة ثمانية في عشرة أس سالب ثلاثة، مقسوماً على ثلاثمئة وثمانية.
+لامدا إم تساوي تسعة فاصلة أربعة صفر تسعة في عشرة أس سالب ستة متر، أي تسعة فاصلة أربعة صفر تسعة مايكرومتر.
+معنى النتيجة: تسعة مايكرومترات تقريباً تقع في منطقة الأشعة تحت الحمراء، ولهذا لا نرى أجسامنا تتوهج في الظلام، لكن الكاميرات الحرارية التي تحس بالأشعة تحت الحمراء ترى الإنسان بوضوح في الليل. ولو كانت درجة الحرارة سبعاً وثلاثين لصارت ثلاثمئة وعشرة كلفن، وصار الطول الموجي تسعة فاصلة ثلاثة صفر ثمانية مايكرومتر تقريباً، أي أقصر قليلاً لأن الجسم أسخن قليلاً.
+ثانياً: س1 درجة حرارة سطح نجم بعيد.
+السؤال: إذا علمت أن الطول الموجي المقابل لذروة الإشعاع المنبعث من نجم بعيد يساوي أربعمئة وثمانين نانومتراً، فما درجة حرارة سطحه؟ اعتبر النجم يشع كجسم أسود. (وزاري ألفين وعشرين).
+المعطيات: الطول الموجي للذروة أربعمئة وثمانون نانومتراً، ونحوله إلى المتر بالضرب في عشرة أس سالب تسعة:.
+لامدا إم تساوي أربعمئة وثمانين نانومتراً، تساوي أربعمئة وثمانين في عشرة أس سالب تسعة متر.
+المطلوب: درجة حرارة سطح النجم. نجعل T موضوع القانون بقسمة الطرفين على λm:.
+تي تساوي اثنين فاصلة ثمانية تسعة ثمانية في عشرة أس سالب ثلاثة، مقسوماً على أربعمئة وثمانين في عشرة أس سالب تسعة.
+عند القسمة نقسم الأعداد على الأعداد، والأسس على الأسس بطرحها: عشرة أس سالب ثلاثة على عشرة أس سالب تسعة يساوي عشرة أس ستة.
+تي تساوي ستة آلاف وسبعة وثلاثين فاصلة خمسة كلفن.
+النتيجة نحو ستة آلاف كلفن، وهي قريبة جداً من درجة حرارة سطح الشمس، والطول الموجي أربعمئة وثمانون نانومتراً يقع في منطقة الضوء الأزرق المخضر من الطيف المرئي. فهذا النجم يشبه شمسنا.
+ملاحظة للامتحان: في مسائل قانون فين اكتب دائماً: المعطيات، ثم التحويلات (إلى الكلفن أو إلى المتر)، ثم القانون، ثم اجعل المجهول موضوع القانون، ثم التعويض، ثم الناتج بوحدته. وإذا خرج الجواب بصيغة مثل 0.009409×10⁻³ فحوله إلى صيغة علمية مرتبة 9.409×10⁻⁶ m.
+ثالثاً: المجموعة الثانية: الفوتون، طاقته وزخمه.
+طاقة الفوتون تساوي إتش إف، وتساوي إتش سي على لامدا.
+زخم الفوتون يساوي إتش على لامدا، ويساوي طاقته على سي، ولامدا تساوي إتش على بي.
+والرموز ووحداتها: E طاقة الفوتون بالجول، و h ثابت بلانك ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين جول في ثانية، و f التردد بالهيرتز، و c سرعة الضوء ثلاثة في عشرة أس ثمانية متر في الثانية، و λ الطول الموجي بالمتر، و p زخم الفوتون بالكيلوغرام متر لكل ثانية.
+رابعاً: ملاحظات مسائل الفوتون.
+التحويلات: النانومتر في عشرة أس سالب تسعة يساوي متراً، والأنكستروم في عشرة أس سالب عشرة يساوي متراً.
+لتحويل الإلكترون فولط إلى الجول نضرب في واحد فاصلة ستة في عشرة أس سالب تسعة عشر، وللعكس نقسم عليه.
+يفيد حفظ حاصل ضرب h في c ، ويساوي تسعة عشر فاصلة ثمانية تسعة في عشرة أس سالب ستة وعشرين جول متر، فيختصر خطوة في كل مسألة.
+للفوتون نستعمل p = h/λ ، وليس p = mv ، لأن الفوتون ليست له كتلة سكونية.
+إتش في سي يساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، في ثلاثة في عشرة أس ثمانية، يساوي تسعة عشر فاصلة ثمانية تسعة في عشرة أس سالب ستة وعشرين جول متر.
+خامساً: س2 زخم فوتون طوله الموجي ثلاثة نانومترات.
+السؤال: فوتون طوله الموجي ثلاثة نانومترات، احسب مقدار زخمه. (وزاري ألفين وتسعة عشر). المعطيات: الطول الموجي ثلاثة نانومترات، ونحوله إلى ثلاثة في عشرة أس سالب تسعة متر. المطلوب: الزخم. والقانون المناسب p = h/λ ، لأننا نعرف الطول الموجي مباشرة:.
+بي تساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، مقسوماً على ثلاثة في عشرة أس سالب تسعة.
+نقسم ستة فاصلة ستة ثلاثة على ثلاثة فنحصل على اثنين فاصلة اثنين واحد، ونطرح الأسس: سالب أربعة وثلاثين ناقص سالب تسعة يساوي سالب خمسة وعشرين.
+بي تساوي اثنين فاصلة اثنين واحد في عشرة أس سالب خمسة وعشرين، كيلوغرام متر لكل ثانية.
+الطول الموجي ثلاثة نانومترات قصير جداً، ويقع في منطقة الأشعة السينية الضعيفة. ومع ذلك فزخمه صغير جداً بمقاييسنا، لكنه كافٍ ليحرك إلكتروناً، كما رأينا في تجربة مشاهدة الإلكترون بالمجهر.
+ملاحظة للامتحان: في مسائل الزخم انتبه إلى أن وحدة الزخم kg·m/s ، وإذا أعطيت طاقة الفوتون بدلاً من الطول الموجي فاستعمل p = E/c مباشرة بعد تحويل الطاقة إلى الجول.
+خلاصة الصفحة.
+مثال 1: T = 308 K ، و λm = 9.409×10⁻⁶ m ، أي في الأشعة تحت الحمراء.
+س1: λm = 480×10⁻⁹ m ، و T = 6037.5 K.
+قوانين الفوتون: E = hf = hc/λ ، و p = h/λ = E/c ، و hc = 19.89×10⁻²⁶ J·m.
+س2: p = h/λ = 2.21×10⁻²⁵ kg·m/s.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

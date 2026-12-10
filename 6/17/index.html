@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص17 · الفيزياء الحديثة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السادس الفيزياء الحديثة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السادس · الفيزياء الحديثة · صفحة 17</span>
+<h1>نافذة الكوارتز، والنظرة الحديثة لطبيعة الضوء، والألمنيوم والبلاتين، ومدخل مسائل قانون فين</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/17.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، نختم في هذه الصفحة أسئلة الفصل بثلاثة أسئلة مهمة: نافذة الكوارتز، والنظرة الحديثة لطبيعة الضوء، وسؤال تفسيري عن معدني الألمنيوم والبلاتين. ثم نبدأ قسم المسائل، وأول مجموعة فيه مسائل إشعاع الجسم الأسود وقانون الإزاحة لفين، فنتعرف على قوانينها وملاحظاتها قبل أن نحل الأمثلة في الصفحة التالية.</p>
+</section>
+<section>
+<h2>أولاً: س6 لماذا تفضل نافذة الكوارتز على الزجاج؟</h2>
+<p>الزجاج الاعتيادي شفاف للضوء المرئي، لكنه يمتص معظم الأشعة فوق البنفسجية، ولهذا لا تسبب لك الشمس حروقاً وأنت خلف زجاج السيارة. أما الكوارتز فيمرر الأشعة فوق البنفسجية زيادة على الضوء المرئي. والأشعة فوق البنفسجية تردداتها عالية، وفوتوناتها ذات طاقة كبيرة، وهي ضرورية لتحرير الإلكترونات من معادن كثيرة دالة شغلها كبيرة، مثل الخارصين والنحاس والبلاتين، فلا يحررها الضوء المرئي أصلاً.</p>
+<p>فإذا استعملنا نافذة من الكوارتز أصبح مدى الترددات التي نستطيع تجربتها أوسع، فنستطيع أن ندرس معادن أكثر، وأن نرسم مخطط الطاقة الحركية العظمى مع التردد لمدى أكبر.</p>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 70, &quot;nm&quot;: 220, &quot;V&quot;: 1, &quot;metal&quot;: &quot;Cu&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 ضوء فوق بنفسجي على النحاس: يحرر الإلكترونات، ولا يصل إليه إلا عبر نافذة كوارتز</button>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 70, &quot;nm&quot;: 450, &quot;V&quot;: 1, &quot;metal&quot;: &quot;Cu&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 ضوء مرئي على النحاس: لا انبعاث، فالزجاج وحده لا يكفي لدراسة هذا المعدن</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>س6 من أكثر الأسئلة تكراراً (تسع دورات، وجاء بصيغة علل). الجواب: لكي تمرر النافذة المصنوعة من الكوارتز الأشعة فوق البنفسجية زيادة على الضوء المرئي (الزجاج الاعتيادي يمرر المرئي فقط)، فيكون مدى الترددات المستعملة في التجربة أوسع.</div>
+</section>
+<section>
+<h2>ثانياً: س7 النظرة الحديثة لطبيعة الضوء</h2>
+<p>بعد كل ما درسناه نستطيع أن نجمع الصورة الكاملة: الضوء ليس موجة فقط كما ظن الكلاسيكيون، وليس جسيمات فقط. فالنظرة الحديثة لطبيعة الضوء تأخذ السلوك الثنائي، أي المزدوج: طاقة الإشعاع تنبعث بشكل فوتونات يقودها باتجاه سيرها مجال موجي، والضوء في ظرف معين يظهر إما بصفة جسيمية أو بصفة موجية، ولكن ليس كلاهما في آن واحد. أي إن النظريتين الموجية والجسيمية تكمل إحداهما الأخرى، لا تلغي إحداهما الأخرى.</p>
+<p>تشبيه: الأسطوانة إذا نظرت إليها من الأعلى رأيتها دائرة، وإذا نظرت إليها من الجانب رأيتها مستطيلاً. والذي يقول إنها دائرة على حق، والذي يقول إنها مستطيل على حق، لكن الحقيقة الكاملة أنها شيء ثالث يجمع الصورتين. كذلك الضوء: تجربة يونك ترينا وجهه الموجي، والخلية الكهروضوئية ترينا وجهه الجسيمي.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>س7 (ثماني دورات وزارية). الجواب: تأخذ السلوك الثنائي (المزدوج): طاقة الإشعاع تنبعث بشكل فوتونات يقودها باتجاه سيرها مجال موجي، والضوء في ظرف معين يظهر إما بصفة جسيمية أو بصفة موجية ولكن ليس كلاهما في آن واحد، أي إن النظريتين الموجية والجسيمية تكمل إحداهما الأخرى.</div>
+</section>
+<section>
+<h2>ثالثاً: س8 ضوء طاقته خمسة إلكترون فولط على الألمنيوم والبلاتين</h2>
+<p>السؤال (وزاري ألفين وستة وعشرين): سقط ضوء طاقته خمسة إلكترون فولط على معدن الألمنيوم فانبعثت إلكترونات ضوئية، وعند سقوط الضوء نفسه على البلاتين لم تنبعث إلكترونات. فسر ذلك إذا علمت أن دالة الشغل للألمنيوم أربعة فاصلة صفر ثمانية إلكترون فولط، وللبلاتين ستة فاصلة ثلاثة خمسة إلكترون فولط.</p>
+<p>الفكرة: نقارن طاقة الفوتون بدالة الشغل لكل معدن. في الألمنيوم طاقة الفوتون أكبر من دالة الشغل، فيستطيع الفوتون أن يدفع ثمن تحرير الإلكترون ويبقى منه شيء يظهر طاقة حركية:</p>
+<div class="f">KEmax = E − w = 5 − 4.08 = 0.92 eV<small>الطاقة الحركية العظمى تساوي خمسة ناقص أربعة فاصلة صفر ثمانية، تساوي صفر فاصلة تسعة اثنين إلكترون فولط.</small></div>
+<p>أما في البلاتين فطاقة الفوتون، وهي خمسة، أقل من دالة الشغل، وهي ستة فاصلة ثلاثة خمسة، فلا يستطيع الفوتون تحرير الإلكترون، ولا تنبعث إلكترونات ضوئية مهما كانت شدة الضوء، لأن الإلكترون لا يجمع طاقة فوتونين.</p>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 70, &quot;nm&quot;: 248, &quot;V&quot;: 1, &quot;metal&quot;: &quot;Zn&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 فوتونات طاقتها خمسة إلكترون فولط على معدن دالة شغله قريبة من الألمنيوم: يحصل انبعاث</button>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 100, &quot;nm&quot;: 248, &quot;V&quot;: 1, &quot;metal&quot;: &quot;Pt&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 الفوتونات نفسها بأقصى شدة على البلاتين: لا انبعاث</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>اكتب الجواب في نقطتين: 1. الألمنيوم: طاقة الفوتون (5 eV) أكبر من دالة الشغل (4.08 eV) فتنبعث إلكترونات بطاقة حركية عظمى KEmax = E − w = 0.92 eV. 2. البلاتين: طاقة الفوتون (5 eV) أقل من دالة الشغل (6.35 eV) فلا تنبعث إلكترونات ضوئية مهما كانت شدة الضوء.</div>
+<p>وانتبه إلى أن السؤال لا يحتاج إلى حساب طويل، بل إلى مقارنة واضحة بين طاقة الفوتون ودالة الشغل لكل معدن، ثم ذكر النتيجة والسبب. وإضافة قيمة الطاقة الحركية العظمى للألمنيوم تجعل جوابك كاملاً.</p>
+</section>
+<section>
+<h2>رابعاً: مسائل الفصل، المجموعة الأولى: قانون الإزاحة لفين</h2>
+<p>قبل أن نحل أي مسألة نرتب القوانين التي نحتاجها. القانون الأول تحويل درجة الحرارة إلى الكلفن، والقانون الثاني قانون الإزاحة لفين، ومنه نستخرج الطول الموجي للذروة إذا عرفنا درجة الحرارة، أو درجة الحرارة إذا عرفنا الطول الموجي:</p>
+<div class="f">T = °C + 273<small>درجة الحرارة المطلقة تساوي الدرجة السيليزية زائد مئتين وثلاثة وسبعين.</small></div>
+<div class="f">λm T = 2.898×10⁻³ m·K<small>لامدا إم في تي يساوي اثنين فاصلة ثمانية تسعة ثمانية في عشرة أس سالب ثلاثة، متر في كلفن.</small></div>
+<div class="f">λm = 2.898×10⁻³ / T ,  T = 2.898×10⁻³ / λm<small>لامدا إم تساوي الثابت مقسوماً على تي، وتي تساوي الثابت مقسوماً على لامدا إم.</small></div>
+<p>والرموز: λm الطول الموجي المقابل لذروة الإشعاع بالمتر، و T درجة الحرارة المطلقة بالكلفن.</p>
+</section>
+<section>
+<h2>خامساً: ملاحظات مهمة قبل الحل</h2>
+<ul><li>نحول درجة الحرارة إلى الكلفن دائماً، مثلاً خمس وثلاثون درجة سيليزية تساوي ثلاثمئة وثمانية كلفن.</li><li>تكتب وحدة الكلفن K بلا علامة الدرجة.</li><li>نحول الطول الموجي إلى المتر: النانومتر في عشرة أس سالب تسعة، والمايكرومتر في عشرة أس سالب ستة. مثلاً أربعمئة وثمانون نانومتراً تساوي أربعمئة وثمانين في عشرة أس سالب تسعة متر.</li><li>الطول الموجي للذروة يتناسب عكسياً مع درجة الحرارة: الجسم الأسخن ذروته أقصر.</li></ul>
+<p>وأكثر خطأ يقع فيه الطلاب في هذه المسائل نسيان التحويل إلى الكلفن، فيقسم الثابت على خمسة وثلاثين بدلاً من ثلاثمئة وثمانية، فيخرج الجواب أكبر بنحو تسع مرات. ونصيحة أخرى: بعد الحل تأكد من معقولية الجواب، فجسم الإنسان يشع في منطقة الأشعة تحت الحمراء، أي بضعة مايكرومترات، والنجوم تشع في المرئي أو فوق البنفسجي، أي مئات النانومترات.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;blackbody&quot;, &quot;T&quot;: 1000})">🔬 أبرد درجة في المحاكي: الذروة في الأشعة تحت الحمراء البعيدة</button>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>الكوارتز يمرر الأشعة فوق البنفسجية زيادة على المرئي، فيصبح مدى الترددات أوسع.</li><li>النظرة الحديثة: سلوك مزدوج، فوتونات يقودها مجال موجي، ولا تظهر الصفتان في آن واحد، والنظريتان تكمل إحداهما الأخرى.</li><li>الألمنيوم: 5 أكبر من 4.08 فانبعاث بطاقة 0.92 eV. البلاتين: 5 أقل من 6.35 فلا انبعاث.</li><li>مسائل فين: T = °C + 273 ، و λm T = 2.898×10⁻³ m·K ، والطول بالمتر دائماً.</li></ul>
+</section>
+<nav><a href="../16/index.html">→ الصفحة 16</a><a href="../18/index.html">الصفحة 18 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 17. نافذة الكوارتز، والنظرة الحديثة لطبيعة الضوء، والألمنيوم والبلاتين، ومدخل مسائل قانون فين.
+عزيزي الطالب، نختم في هذه الصفحة أسئلة الفصل بثلاثة أسئلة مهمة: نافذة الكوارتز، والنظرة الحديثة لطبيعة الضوء، وسؤال تفسيري عن معدني الألمنيوم والبلاتين. ثم نبدأ قسم المسائل، وأول مجموعة فيه مسائل إشعاع الجسم الأسود وقانون الإزاحة لفين، فنتعرف على قوانينها وملاحظاتها قبل أن نحل الأمثلة في الصفحة التالية.
+أولاً: س6 لماذا تفضل نافذة الكوارتز على الزجاج؟.
+الزجاج الاعتيادي شفاف للضوء المرئي، لكنه يمتص معظم الأشعة فوق البنفسجية، ولهذا لا تسبب لك الشمس حروقاً وأنت خلف زجاج السيارة. أما الكوارتز فيمرر الأشعة فوق البنفسجية زيادة على الضوء المرئي. والأشعة فوق البنفسجية تردداتها عالية، وفوتوناتها ذات طاقة كبيرة، وهي ضرورية لتحرير الإلكترونات من معادن كثيرة دالة شغلها كبيرة، مثل الخارصين والنحاس والبلاتين، فلا يحررها الضوء المرئي أصلاً.
+فإذا استعملنا نافذة من الكوارتز أصبح مدى الترددات التي نستطيع تجربتها أوسع، فنستطيع أن ندرس معادن أكثر، وأن نرسم مخطط الطاقة الحركية العظمى مع التردد لمدى أكبر.
+ملاحظة للامتحان: س6 من أكثر الأسئلة تكراراً (تسع دورات، وجاء بصيغة علل). الجواب: لكي تمرر النافذة المصنوعة من الكوارتز الأشعة فوق البنفسجية زيادة على الضوء المرئي (الزجاج الاعتيادي يمرر المرئي فقط)، فيكون مدى الترددات المستعملة في التجربة أوسع.
+ثانياً: س7 النظرة الحديثة لطبيعة الضوء.
+بعد كل ما درسناه نستطيع أن نجمع الصورة الكاملة: الضوء ليس موجة فقط كما ظن الكلاسيكيون، وليس جسيمات فقط. فالنظرة الحديثة لطبيعة الضوء تأخذ السلوك الثنائي، أي المزدوج: طاقة الإشعاع تنبعث بشكل فوتونات يقودها باتجاه سيرها مجال موجي، والضوء في ظرف معين يظهر إما بصفة جسيمية أو بصفة موجية، ولكن ليس كلاهما في آن واحد. أي إن النظريتين الموجية والجسيمية تكمل إحداهما الأخرى، لا تلغي إحداهما الأخرى.
+تشبيه: الأسطوانة إذا نظرت إليها من الأعلى رأيتها دائرة، وإذا نظرت إليها من الجانب رأيتها مستطيلاً. والذي يقول إنها دائرة على حق، والذي يقول إنها مستطيل على حق، لكن الحقيقة الكاملة أنها شيء ثالث يجمع الصورتين. كذلك الضوء: تجربة يونك ترينا وجهه الموجي، والخلية الكهروضوئية ترينا وجهه الجسيمي.
+ملاحظة للامتحان: س7 (ثماني دورات وزارية). الجواب: تأخذ السلوك الثنائي (المزدوج): طاقة الإشعاع تنبعث بشكل فوتونات يقودها باتجاه سيرها مجال موجي، والضوء في ظرف معين يظهر إما بصفة جسيمية أو بصفة موجية ولكن ليس كلاهما في آن واحد، أي إن النظريتين الموجية والجسيمية تكمل إحداهما الأخرى.
+ثالثاً: س8 ضوء طاقته خمسة إلكترون فولط على الألمنيوم والبلاتين.
+السؤال (وزاري ألفين وستة وعشرين): سقط ضوء طاقته خمسة إلكترون فولط على معدن الألمنيوم فانبعثت إلكترونات ضوئية، وعند سقوط الضوء نفسه على البلاتين لم تنبعث إلكترونات. فسر ذلك إذا علمت أن دالة الشغل للألمنيوم أربعة فاصلة صفر ثمانية إلكترون فولط، وللبلاتين ستة فاصلة ثلاثة خمسة إلكترون فولط.
+الفكرة: نقارن طاقة الفوتون بدالة الشغل لكل معدن. في الألمنيوم طاقة الفوتون أكبر من دالة الشغل، فيستطيع الفوتون أن يدفع ثمن تحرير الإلكترون ويبقى منه شيء يظهر طاقة حركية:.
+الطاقة الحركية العظمى تساوي خمسة ناقص أربعة فاصلة صفر ثمانية، تساوي صفر فاصلة تسعة اثنين إلكترون فولط.
+أما في البلاتين فطاقة الفوتون، وهي خمسة، أقل من دالة الشغل، وهي ستة فاصلة ثلاثة خمسة، فلا يستطيع الفوتون تحرير الإلكترون، ولا تنبعث إلكترونات ضوئية مهما كانت شدة الضوء، لأن الإلكترون لا يجمع طاقة فوتونين.
+ملاحظة للامتحان: اكتب الجواب في نقطتين: 1. الألمنيوم: طاقة الفوتون (5 eV) أكبر من دالة الشغل (4.08 eV) فتنبعث إلكترونات بطاقة حركية عظمى KEmax = E − w = 0.92 eV. 2. البلاتين: طاقة الفوتون (5 eV) أقل من دالة الشغل (6.35 eV) فلا تنبعث إلكترونات ضوئية مهما كانت شدة الضوء.
+وانتبه إلى أن السؤال لا يحتاج إلى حساب طويل، بل إلى مقارنة واضحة بين طاقة الفوتون ودالة الشغل لكل معدن، ثم ذكر النتيجة والسبب. وإضافة قيمة الطاقة الحركية العظمى للألمنيوم تجعل جوابك كاملاً.
+رابعاً: مسائل الفصل، المجموعة الأولى: قانون الإزاحة لفين.
+قبل أن نحل أي مسألة نرتب القوانين التي نحتاجها. القانون الأول تحويل درجة الحرارة إلى الكلفن، والقانون الثاني قانون الإزاحة لفين، ومنه نستخرج الطول الموجي للذروة إذا عرفنا درجة الحرارة، أو درجة الحرارة إذا عرفنا الطول الموجي:.
+درجة الحرارة المطلقة تساوي الدرجة السيليزية زائد مئتين وثلاثة وسبعين.
+لامدا إم في تي يساوي اثنين فاصلة ثمانية تسعة ثمانية في عشرة أس سالب ثلاثة، متر في كلفن.
+لامدا إم تساوي الثابت مقسوماً على تي، وتي تساوي الثابت مقسوماً على لامدا إم.
+والرموز: λm الطول الموجي المقابل لذروة الإشعاع بالمتر، و T درجة الحرارة المطلقة بالكلفن.
+خامساً: ملاحظات مهمة قبل الحل.
+نحول درجة الحرارة إلى الكلفن دائماً، مثلاً خمس وثلاثون درجة سيليزية تساوي ثلاثمئة وثمانية كلفن.
+تكتب وحدة الكلفن K بلا علامة الدرجة.
+نحول الطول الموجي إلى المتر: النانومتر في عشرة أس سالب تسعة، والمايكرومتر في عشرة أس سالب ستة. مثلاً أربعمئة وثمانون نانومتراً تساوي أربعمئة وثمانين في عشرة أس سالب تسعة متر.
+الطول الموجي للذروة يتناسب عكسياً مع درجة الحرارة: الجسم الأسخن ذروته أقصر.
+وأكثر خطأ يقع فيه الطلاب في هذه المسائل نسيان التحويل إلى الكلفن، فيقسم الثابت على خمسة وثلاثين بدلاً من ثلاثمئة وثمانية، فيخرج الجواب أكبر بنحو تسع مرات. ونصيحة أخرى: بعد الحل تأكد من معقولية الجواب، فجسم الإنسان يشع في منطقة الأشعة تحت الحمراء، أي بضعة مايكرومترات، والنجوم تشع في المرئي أو فوق البنفسجي، أي مئات النانومترات.
+خلاصة الصفحة.
+الكوارتز يمرر الأشعة فوق البنفسجية زيادة على المرئي، فيصبح مدى الترددات أوسع.
+النظرة الحديثة: سلوك مزدوج، فوتونات يقودها مجال موجي، ولا تظهر الصفتان في آن واحد، والنظريتان تكمل إحداهما الأخرى.
+الألمنيوم: 5 أكبر من 4.08 فانبعاث بطاقة 0.92 eV. البلاتين: 5 أقل من 6.35 فلا انبعاث.
+مسائل فين: T = °C + 273 ، و λm T = 2.898×10⁻³ m·K ، والطول بالمتر دائماً.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

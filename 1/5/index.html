@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص5 · المتسعات</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الأول المتسعات. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الأول · المتسعات · صفحة 5</span>
+<h1>ثابت العزل الكهربائي، وتجربة فراداي في تأثير العازل في فرق الجهد والسعة</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/5.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نكمل أسئلة تأثير العازل في المجال، ونتعرف على الكمية التي تقيس قدرة العازل على إضعاف المجال، وهي ثابت العزل الكهربائي k، ثم ندرس نشاطاً وزارياً مهماً جداً هو تجربة فراداي، التي تبين أن إدخال العازل يقلل فرق الجهد ويزيد السعة.</p>
+</section>
+<section>
+<h2>أولاً: ماذا يحصل للمجال عند إدخال عازل؟ ولماذا؟</h2>
+<p>جاء السؤال في خمس دورات: ماذا يحصل لمقدار المجال الكهربائي بين صفيحتي متسعة عند إدخال مادة عازلة بين صفيحتيها؟ ولماذا؟ والجواب كما عرفنا: يقل المجال المحصل، لأن العازل يستقطب ويولد مجالاً معاكساً.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: يقل المجال المحصل بسبب تولد مجال داخل العازل (Ed) يعاكس المجال بين الصفيحتين (E)، فيكون Ek = E − Ed أي Ek = E/k.</div>
+<p>لكن انتبه إلى الملاحظة المهمة: هذا الجواب صحيح عندما تكون المتسعة مفصولة عن المصدر. أما إذا بقيت المتسعة متصلة بالبطارية، فإن فرق الجهد بين الصفيحتين يبقى ثابتاً يساوي فولطية البطارية، والبعد ثابت، ومن العلاقة E = ΔV/d يبقى المجال ثابتاً. وما الذي يحصل فعلاً؟ عند إدخال العازل يميل المجال إلى النقصان، فتضخ البطارية شحنة إضافية إلى الصفيحتين حتى يعود فرق الجهد إلى قيمة فولطيتها، فتزداد الشحنة ويبقى المجال ثابتاً.</p>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;geom&quot;, &quot;A&quot;: 200, &quot;d&quot;: 2, &quot;V&quot;: 120, &quot;mat&quot;: &quot;glass&quot;, &quot;ins&quot;: 0, &quot;conn&quot;: true})">🔬 المتسعة متصلة بالبطارية: أدخل العازل ولاحظ ثبوت المجال وازدياد الشحنة</button>
+</section>
+<section>
+<h2>ثانياً: في أي نوع من العوازل تظهر شحنة سطحية؟</h2>
+<p>سؤال وزاري ألفين وأربعة عشر: في أي نوع من أنواع العوازل الكهربائية تظهر شحنة سطحية على وجهيه؟ ذاكراً العلاقة الرياضية للمجال الكهربائي المتولد من هذه الشحنات. والجواب حسب الكتاب: في العوازل غير القطبية، وقد شرحنا ذلك في الصفحة السابقة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: في العوازل غير القطبية؛ تظهر شحنة سطحية موجبة على وجه العازل المقابل للصفيحة السالبة وشحنة سطحية سالبة على وجه العازل المقابل للصفيحة الموجبة، فتولدان مجالاً داخل العازل (Ed) يعاكس المجال المؤثر (E)، فيقل المجال المحصل: Ek = E − Ed ، Ek = E/k.</div>
+</section>
+<section>
+<h2>ثالثاً: ثابت العزل الكهربائي k</h2>
+<p>عرفنا أن العازل يقلل المجال، لكن بأي مقدار؟ هذا يختلف من مادة إلى أخرى. فالماء النقي يقلل المجال كثيراً، والهواء يكاد لا يؤثر فيه. والمقياس الذي يعبر عن ذلك هو ثابت العزل الكهربائي. ويعرّف بدلالة السعة:</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف ثابت العزل الكهربائي (k) للمادة العازلة: النسبة بين سعة المتسعة بوجود العازل (Ck) وسعتها بوجود الفراغ أو الهواء (C).</div>
+<div class="f">k = Ck / C  ⟹  Ck = k C<small>ثابت العزل يساوي السعة بوجود العازل مقسومة على السعة بوجود الفراغ، ومنها السعة بوجود العازل تساوي كاف في سي.</small></div>
+<p>وعلام يعتمد ثابت العزل؟ يعتمد على نوع المادة العازلة فقط. فثابت عزل الفراغ يساوي واحداً، والهواء يقارب الواحد، ولبقية المواد أكبر من واحد. ومن أمثلته: الورق المشمع نحو ثلاثة فاصلة سبعة، والبولي أثيلين نحو اثنين فاصلة ثلاثة، والزجاج نحو خمسة فاصلة ستة، والمايكا نحو ستة، والماء النقي نحو ثمانين.</p>
+<p>ولماذا ليس له وحدة؟ لأنه نسبة بين كميتين متماثلتين، سعة مقسومة على سعة، فتختصر الوحدتان، ويبقى عدداً مجرداً. وهذا مثل قولنا إن طول أحمد ضعف طول أخيه؛ فكلمة ضعف ليس لها وحدة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>علام يعتمد ثابت العزل؟ ولماذا ليس له وحدة؟ الجواب: يعتمد على نوع المادة العازلة؛ فثابت عزل الفراغ (1) وللهواء يقارب (1) ولبقية المواد أكبر من (1). وليس له وحدة لأنه نسبة بين كميتين متماثلتين (k = Ck/C).</div>
+</section>
+<section>
+<h2>رابعاً: نشاط فراداي، تأثير العازل في فرق الجهد والسعة</h2>
+<p>هذا النشاط جاء في الوزاري سبع مرات، ويجب أن تحفظه بأدواته وخطواته واستنتاجه. وفكرته: نشحن متسعة، ثم نفصلها حتى تبقى شحنتها ثابتة، ثم نقيس فرق الجهد قبل إدخال العازل وبعده.</p>
+<p>أدوات النشاط: متسعة ذات الصفيحتين المتوازيتين والعازل بينهما هواء غير مشحونة، وبطارية فولطيتها مناسبة، وجهاز فولطميتر، وأسلاك توصيل، ولوح من مادة عازلة كهربائياً ثابت عزلها k.</p>
+<ul><li>الخطوة الأولى: نربط أحد قطبي البطارية بإحدى الصفيحتين والقطب الآخر بالصفيحة الثانية، فتنشحن إحداهما بالشحنة +Q والأخرى بالشحنة −Q، الشكل (10-a).</li><li>الخطوة الثانية: نفصل البطارية عن الصفيحتين، فتبقى الشحنة ثابتة.</li><li>الخطوة الثالثة: نربط الطرف الموجب للفولطميتر بالصفيحة الموجبة وطرفه السالب بالصفيحة السالبة، فنلاحظ انحراف المؤشر عند قراءة معينة، وهذا يعني تولد فرق جهد ΔV بين الصفيحتين والهواء عازل بينهما، الشكل (10-b).</li><li>الخطوة الرابعة: ندخل اللوح العازل بين الصفيحتين، فنلاحظ نقصان قراءة الفولطميتر، الشكل (10-c).</li></ul>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;geom&quot;, &quot;A&quot;: 200, &quot;d&quot;: 2, &quot;V&quot;: 120, &quot;mat&quot;: &quot;glass&quot;, &quot;ins&quot;: 0, &quot;conn&quot;: false})">🔬 نفّذ نشاط فراداي: المتسعة مشحونة ومفصولة، أدخل اللوح وراقب الفولطميتر</button>
+<p>والاستنتاج: إدخال العازل يقلل فرق الجهد بنسبة ثابت العزل. ولأن الشحنة ثابتة، فمن العلاقة C = Q/ΔV إذا قل المقام زادت النتيجة، فتزداد السعة بالعامل k نفسه.</p>
+<div class="f">ΔVk = ΔV / k<small>فرق الجهد بوجود العازل يساوي فرق الجهد من دون عازل مقسوماً على كاف.</small></div>
+<div class="f">Ck = k C<small>السعة بوجود العازل تساوي كاف في السعة من دون عازل.</small></div>
+<p>مثال عددي: لو كانت قراءة الفولطميتر مئة وعشرين فولطاً، وأدخلنا عازلاً ثابت عزله أربعة، تصبح القراءة ثلاثين فولطاً، وتصبح السعة أربعة أمثال ما كانت عليه، والشحنة ثابتة.</p>
+<p>ولماذا يقل فرق الجهد من الناحية الفيزيائية؟ تذكر أن فرق الجهد بين صفيحتين بينهما مجال منتظم يساوي المجال مضروباً في البعد، أي ΔV يساوي E في d. والبعد لم يتغير، أما المجال المحصل فقد قل بنسبة k بسبب استقطاب العازل كما عرفنا، فيقل فرق الجهد بالنسبة نفسها. وهكذا ترتبط أجزاء الموضوع ببعضها: استقطاب العازل يقلل المجال، ونقصان المجال يقلل فرق الجهد، ونقصان فرق الجهد مع ثبوت الشحنة يزيد السعة. ولاحظ أيضاً أهمية الخطوة الثانية في النشاط، أي فصل البطارية: فلو بقيت البطارية متصلة لبقي فرق الجهد ثابتاً ولما تغيرت قراءة الفولطميتر، ولما استطعنا أن نرى تأثير العازل في فرق الجهد. لذلك إذا سئلت: لماذا نفصل البطارية في نشاط فراداي؟ فالجواب: لكي تبقى الشحنة ثابتة، فيظهر تأثير العازل في فرق الجهد.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>نستنتج من النشاط: إدخال مادة عازلة كهربائياً ثابت عزلها (k) بين صفيحتي المتسعة المشحونة يتسبب في إنقاص فرق الجهد الكهربائي بينهما بنسبة مقدارها ثابت العزل (k) فتكون ΔVk = ΔV/k. ونتيجة لنقصان فرق الجهد بين الصفيحتين تزداد سعة المتسعة طبقاً للمعادلة C = Q/ΔV بثبوت مقدار الشحنة Q، أي إن سعة المتسعة بوجود العازل الكهربائي تزداد بالعامل (k) فتكون: Ck = k C.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>في المتسعة المفصولة يقل المجال عند إدخال العازل، أما المتصلة بالبطارية فيبقى مجالها ثابتاً لثبوت ΔV و d.</li><li>ثابت العزل k = Ck/C، يعتمد على نوع المادة العازلة فقط، ولا وحدة له.</li><li>k للفراغ واحد، وللهواء يقارب الواحد، ولبقية المواد أكبر من واحد.</li><li>نشاط فراداي: نشحن، نفصل، نقيس ΔV، ندخل العازل فتقل القراءة.</li><li>الاستنتاج: ΔVk = ΔV/k و Ck = kC بثبوت Q.</li></ul>
+</section>
+<nav><a href="../4/index.html">→ الصفحة 4</a><a href="../6/index.html">الصفحة 6 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 5. ثابت العزل الكهربائي، وتجربة فراداي في تأثير العازل في فرق الجهد والسعة.
+عزيزي الطالب، في هذه الصفحة نكمل أسئلة تأثير العازل في المجال، ونتعرف على الكمية التي تقيس قدرة العازل على إضعاف المجال، وهي ثابت العزل الكهربائي k، ثم ندرس نشاطاً وزارياً مهماً جداً هو تجربة فراداي، التي تبين أن إدخال العازل يقلل فرق الجهد ويزيد السعة.
+أولاً: ماذا يحصل للمجال عند إدخال عازل؟ ولماذا؟.
+جاء السؤال في خمس دورات: ماذا يحصل لمقدار المجال الكهربائي بين صفيحتي متسعة عند إدخال مادة عازلة بين صفيحتيها؟ ولماذا؟ والجواب كما عرفنا: يقل المجال المحصل، لأن العازل يستقطب ويولد مجالاً معاكساً.
+ملاحظة للامتحان: الجواب: يقل المجال المحصل بسبب تولد مجال داخل العازل (Ed) يعاكس المجال بين الصفيحتين (E)، فيكون Ek = E − Ed أي Ek = E/k.
+لكن انتبه إلى الملاحظة المهمة: هذا الجواب صحيح عندما تكون المتسعة مفصولة عن المصدر. أما إذا بقيت المتسعة متصلة بالبطارية، فإن فرق الجهد بين الصفيحتين يبقى ثابتاً يساوي فولطية البطارية، والبعد ثابت، ومن العلاقة E = ΔV/d يبقى المجال ثابتاً. وما الذي يحصل فعلاً؟ عند إدخال العازل يميل المجال إلى النقصان، فتضخ البطارية شحنة إضافية إلى الصفيحتين حتى يعود فرق الجهد إلى قيمة فولطيتها، فتزداد الشحنة ويبقى المجال ثابتاً.
+ثانياً: في أي نوع من العوازل تظهر شحنة سطحية؟.
+سؤال وزاري ألفين وأربعة عشر: في أي نوع من أنواع العوازل الكهربائية تظهر شحنة سطحية على وجهيه؟ ذاكراً العلاقة الرياضية للمجال الكهربائي المتولد من هذه الشحنات. والجواب حسب الكتاب: في العوازل غير القطبية، وقد شرحنا ذلك في الصفحة السابقة.
+ملاحظة للامتحان: الجواب: في العوازل غير القطبية؛ تظهر شحنة سطحية موجبة على وجه العازل المقابل للصفيحة السالبة وشحنة سطحية سالبة على وجه العازل المقابل للصفيحة الموجبة، فتولدان مجالاً داخل العازل (Ed) يعاكس المجال المؤثر (E)، فيقل المجال المحصل: Ek = E − Ed ، Ek = E/k.
+ثالثاً: ثابت العزل الكهربائي k.
+عرفنا أن العازل يقلل المجال، لكن بأي مقدار؟ هذا يختلف من مادة إلى أخرى. فالماء النقي يقلل المجال كثيراً، والهواء يكاد لا يؤثر فيه. والمقياس الذي يعبر عن ذلك هو ثابت العزل الكهربائي. ويعرّف بدلالة السعة:.
+ملاحظة للامتحان: تعريف ثابت العزل الكهربائي (k) للمادة العازلة: النسبة بين سعة المتسعة بوجود العازل (Ck) وسعتها بوجود الفراغ أو الهواء (C).
+ثابت العزل يساوي السعة بوجود العازل مقسومة على السعة بوجود الفراغ، ومنها السعة بوجود العازل تساوي كاف في سي.
+وعلام يعتمد ثابت العزل؟ يعتمد على نوع المادة العازلة فقط. فثابت عزل الفراغ يساوي واحداً، والهواء يقارب الواحد، ولبقية المواد أكبر من واحد. ومن أمثلته: الورق المشمع نحو ثلاثة فاصلة سبعة، والبولي أثيلين نحو اثنين فاصلة ثلاثة، والزجاج نحو خمسة فاصلة ستة، والمايكا نحو ستة، والماء النقي نحو ثمانين.
+ولماذا ليس له وحدة؟ لأنه نسبة بين كميتين متماثلتين، سعة مقسومة على سعة، فتختصر الوحدتان، ويبقى عدداً مجرداً. وهذا مثل قولنا إن طول أحمد ضعف طول أخيه؛ فكلمة ضعف ليس لها وحدة.
+ملاحظة للامتحان: علام يعتمد ثابت العزل؟ ولماذا ليس له وحدة؟ الجواب: يعتمد على نوع المادة العازلة؛ فثابت عزل الفراغ (1) وللهواء يقارب (1) ولبقية المواد أكبر من (1). وليس له وحدة لأنه نسبة بين كميتين متماثلتين (k = Ck/C).
+رابعاً: نشاط فراداي، تأثير العازل في فرق الجهد والسعة.
+هذا النشاط جاء في الوزاري سبع مرات، ويجب أن تحفظه بأدواته وخطواته واستنتاجه. وفكرته: نشحن متسعة، ثم نفصلها حتى تبقى شحنتها ثابتة، ثم نقيس فرق الجهد قبل إدخال العازل وبعده.
+أدوات النشاط: متسعة ذات الصفيحتين المتوازيتين والعازل بينهما هواء غير مشحونة، وبطارية فولطيتها مناسبة، وجهاز فولطميتر، وأسلاك توصيل، ولوح من مادة عازلة كهربائياً ثابت عزلها k.
+الخطوة الأولى: نربط أحد قطبي البطارية بإحدى الصفيحتين والقطب الآخر بالصفيحة الثانية، فتنشحن إحداهما بالشحنة +Q والأخرى بالشحنة −Q، الشكل (10-a).
+الخطوة الثانية: نفصل البطارية عن الصفيحتين، فتبقى الشحنة ثابتة.
+الخطوة الثالثة: نربط الطرف الموجب للفولطميتر بالصفيحة الموجبة وطرفه السالب بالصفيحة السالبة، فنلاحظ انحراف المؤشر عند قراءة معينة، وهذا يعني تولد فرق جهد ΔV بين الصفيحتين والهواء عازل بينهما، الشكل (10-b).
+الخطوة الرابعة: ندخل اللوح العازل بين الصفيحتين، فنلاحظ نقصان قراءة الفولطميتر، الشكل (10-c).
+والاستنتاج: إدخال العازل يقلل فرق الجهد بنسبة ثابت العزل. ولأن الشحنة ثابتة، فمن العلاقة C = Q/ΔV إذا قل المقام زادت النتيجة، فتزداد السعة بالعامل k نفسه.
+فرق الجهد بوجود العازل يساوي فرق الجهد من دون عازل مقسوماً على كاف.
+السعة بوجود العازل تساوي كاف في السعة من دون عازل.
+مثال عددي: لو كانت قراءة الفولطميتر مئة وعشرين فولطاً، وأدخلنا عازلاً ثابت عزله أربعة، تصبح القراءة ثلاثين فولطاً، وتصبح السعة أربعة أمثال ما كانت عليه، والشحنة ثابتة.
+ولماذا يقل فرق الجهد من الناحية الفيزيائية؟ تذكر أن فرق الجهد بين صفيحتين بينهما مجال منتظم يساوي المجال مضروباً في البعد، أي ΔV يساوي E في d. والبعد لم يتغير، أما المجال المحصل فقد قل بنسبة k بسبب استقطاب العازل كما عرفنا، فيقل فرق الجهد بالنسبة نفسها. وهكذا ترتبط أجزاء الموضوع ببعضها: استقطاب العازل يقلل المجال، ونقصان المجال يقلل فرق الجهد، ونقصان فرق الجهد مع ثبوت الشحنة يزيد السعة. ولاحظ أيضاً أهمية الخطوة الثانية في النشاط، أي فصل البطارية: فلو بقيت البطارية متصلة لبقي فرق الجهد ثابتاً ولما تغيرت قراءة الفولطميتر، ولما استطعنا أن نرى تأثير العازل في فرق الجهد. لذلك إذا سئلت: لماذا نفصل البطارية في نشاط فراداي؟ فالجواب: لكي تبقى الشحنة ثابتة، فيظهر تأثير العازل في فرق الجهد.
+ملاحظة للامتحان: نستنتج من النشاط: إدخال مادة عازلة كهربائياً ثابت عزلها (k) بين صفيحتي المتسعة المشحونة يتسبب في إنقاص فرق الجهد الكهربائي بينهما بنسبة مقدارها ثابت العزل (k) فتكون ΔVk = ΔV/k. ونتيجة لنقصان فرق الجهد بين الصفيحتين تزداد سعة المتسعة طبقاً للمعادلة C = Q/ΔV بثبوت مقدار الشحنة Q، أي إن سعة المتسعة بوجود العازل الكهربائي تزداد بالعامل (k) فتكون: Ck = k C.
+خلاصة الصفحة.
+في المتسعة المفصولة يقل المجال عند إدخال العازل، أما المتصلة بالبطارية فيبقى مجالها ثابتاً لثبوت ΔV و d.
+ثابت العزل k = Ck/C، يعتمد على نوع المادة العازلة فقط، ولا وحدة له.
+k للفراغ واحد، وللهواء يقارب الواحد، ولبقية المواد أكبر من واحد.
+نشاط فراداي: نشحن، نفصل، نقيس ΔV، ندخل العازل فتقل القراءة.
+الاستنتاج: ΔVk = ΔV/k و Ck = kC بثبوت Q.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

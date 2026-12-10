@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص4 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 4</span>
+<h1>القدرة في دائرة المقاومة الصرف، وبداية المقدار المؤثر للتيار المتناوب</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/4.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، عرفنا في الصفحة السابقة أن الفولطية والتيار في المقاومة الصرف يتغيران بطور واحد. والسؤال الطبيعي الآن: كيف تكون القدرة في هذه الدائرة؟ هل هي ثابتة؟ هل تكون سالبة أحياناً؟ ثم نبدأ موضوعاً مهماً جداً هو المقدار المؤثر للتيار المتناوب، ونفهم لماذا لا يكافئ التيار المتناوب تياراً مستمراً له المقدار الأعظم نفسه.</p>
+</section>
+<section>
+<h2>أولاً: منحني القدرة الآنية في المقاومة الصرف</h2>
+<p>السؤال الوزاري: بماذا يمتاز منحني القدرة الآنية لدائرة تيار متناوب تحتوي مقاومة صرفاً؟ ارسم هذا المنحني. وقد جاء في وزاري ألفين واثنين وعشرين.</p>
+<p>القدرة الآنية هي القدرة في لحظة معينة، وتساوي حاصل ضرب التيار الآني في الفولطية الآنية:</p>
+<div class="f">P = IR VR<small>القدرة الآنية تساوي التيار الآني في الفولطية الآنية.</small></div>
+<p>وبما أن IR تساوي Im sin(ωt)، و VR تساوي Vm sin(ωt)، فإن القدرة الآنية تساوي Im Vm في مربع جيب أوميغا تي. ومربع أي عدد موجب دائماً، سواء كان العدد موجباً أم سالباً. فعندما يكون التيار موجباً تكون الفولطية موجبة، وحاصل ضربهما موجب، وعندما يكون التيار سالباً تكون الفولطية سالبة أيضاً، وسالب في سالب يعطي موجباً.</p>
+<p>ويمتاز هذا المنحني، كما في الشكل ثمانية، بالخصائص الآتية:</p>
+<ul><li>منحنٍ موجب دائماً.</li><li>بشكل منحني جيب تمام، أي cosine، لكنه مزاح إلى الأعلى فلا ينزل تحت الصفر.</li><li>يتغير بين المقدار الأعظم للقدرة Pmax الذي يساوي Im Vm، وبين الصفر.</li><li>القدرة المتوسطة Pav تساوي نصف القدرة العظمى.</li></ul>
+<div class="f">Pmax = Im Vm<small>القدرة العظمى تساوي آي إم في في إم.</small></div>
+<div class="f">Pav = ½ Pmax = ½ Im Vm<small>القدرة المتوسطة تساوي نصف القدرة العظمى، أي نصف آي إم في في إم.</small></div>
+<p>ولماذا المتوسط نصف القمة؟ لأن المنحني متماثل حول الخط الأفقي الذي يقع في منتصف المسافة بين الصفر و Pmax، فالأجزاء التي تعلو هذا الخط تملأ تماماً الفراغات التي تحته، فيكون المتوسط في المنتصف. ولاحظ أيضاً أن منحني القدرة يكمل دورتين في الوقت الذي يكمل فيه التيار دورة واحدة، أي إن تردد القدرة ضعف تردد التيار.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;power&quot;, &quot;R&quot;: 20, &quot;L&quot;: 100, &quot;C&quot;: 101.3, &quot;f&quot;: 50})">🔬 دائرة تتصرف كمقاومة صرف (رادتاها متساويتان): منحني القدرة موجب دائماً</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: بما أن الفولطية والتيار يتغيران بطور واحد فإن القدرة الآنية P = IR VR، ومنحنيها يمتاز بأنه: أولاً منحنٍ موجب دائماً، ثانياً بشكل منحني جيب تمام، ثالثاً يتغير بين المقدار الأعظم Pmax = Im Vm والصفر، رابعاً القدرة المتوسطة تساوي نصف القدرة العظمى. ولا تنس الرسم، فالسؤال يطلبه.</div>
+</section>
+<section>
+<h2>ثانياً: ماذا يعني أن منحني القدرة موجب دائماً؟ ولماذا؟</h2>
+<p>هذا سؤال وزاري تكرر في الأعوام ألفين وأربعة عشر، وألفين وسبعة عشر، وألفين وتسعة عشر، وألفين وعشرين. والسؤال فيه شقان: الأول ماذا يعني، والثاني لماذا.</p>
+<p>القدرة الموجبة تعني أن الطاقة تنتقل من المصدر إلى الحمل. والقدرة السالبة، لو حصلت، تعني أن الحمل يعيد طاقة إلى المصدر. والمقاومة لا تخزن طاقة حتى تعيدها، فكل ما يصلها من طاقة تحوله إلى حرارة، مثل المدفأة الكهربائية التي لا تعيد الحرارة إلى المحطة أبداً.</p>
+<p>إذن معنى أن المنحني موجب دائماً: أن القدرة في الدائرة تستهلك بأجمعها في المقاومة بشكل حرارة. وسبب كونه موجباً: أن الفولطية والتيار يتغيران بطور واحد، فيكونان موجبين معاً أو سالبين معاً، وحاصل ضربهما موجب دائماً.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: يعني أن القدرة في الدائرة تستهلك بأجمعها في المقاومة بشكل حرارة، ويكون موجباً دائماً لأن الفولطية والتيار يتغيران بطور واحد، أي يكونان موجبين معاً أو سالبين معاً، فحاصل ضربهما P = IR VR موجب دائماً. وإذا جاء بصيغة علل فاكتب الشق الثاني.</div>
+</section>
+<section>
+<h2>ثالثاً: القدرة في دائرة التيار المستمر</h2>
+<p>نبدأ الآن البند الخامس: المقدار المؤثر للتيار المتناوب. ولكي نفهمه نرجع أولاً إلى التيار المستمر. السؤال: علامَ تعتمد القدرة المتبددة في دائرة تيار مستمر تحتوي مقاومة صرفاً؟ وهل تعتمد على اتجاه التيار؟</p>
+<p>في دائرة التيار المستمر يكون التيار ثابتاً، فتكون القدرة المتبددة ثابتة المقدار، وتتناسب طردياً مع مربع التيار المنساب فيها، كما في الشكل تسعة:</p>
+<div class="f">P = I² R<small>القدرة تساوي مربع التيار في المقاومة.</small></div>
+<p>ولأن التيار مربع في هذه العلاقة، فلا فرق بين أن يكون التيار موجباً أو سالباً، أي باتجاه أو بالاتجاه المعاكس. فالسخان الكهربائي يسخن بالمقدار نفسه مهما كان اتجاه التيار فيه. إذن القدرة المتبددة في مقاومة صرف لا تعتمد على اتجاه التيار.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: تكون القدرة ثابتة المقدار وتتناسب طردياً مع مربع التيار المنساب فيها، P = I²R، لذا فإن القدرة المتبددة في مقاومة صرف لا تعتمد على اتجاه التيار.</div>
+</section>
+<section>
+<h2>رابعاً: لماذا لا يكافئ التيار المتناوب تياراً مستمراً له المقدار الأعظم نفسه؟</h2>
+<p>التعليل الوزاري: القدرة المتبددة بوساطة تيار متناوب له مقدار أعظم Im لا تساوي القدرة التي ينتجها تيار مستمر يمتلك المقدار نفسه. وقد جاء في الأعوام ألفين وسبعة عشر، وألفين وتسعة عشر، وألفين وعشرين، وألفين واثنين وعشرين، وألفين وخمسة وعشرين.</p>
+<p>تخيل سيارتين على طريق: الأولى تسير طوال الوقت بسرعة مئة كيلومتر في الساعة، والثانية تتسارع إلى مئة ثم تبطئ إلى الصفر ثم تتسارع ثانية، وهكذا. أكبر سرعة للسيارتين متساوية، لكن الأولى تقطع مسافة أكبر بكثير في الساعة نفسها، لأن الثانية لا تبلغ المئة إلا لحظة واحدة في كل مرة.</p>
+<p>كذلك التيار المتناوب: يتغير دورياً مع الزمن بين موجب Im وسالب Im، كما في الشكل عشرة a. ومقداره في أية لحظة لا يساوي دائماً مقداره الأعظم، وإنما يساويه فقط في لحظة معينة من الدورة، بينما التيار المستمر مقداره ثابت طوال الوقت. لذا فإن جميع التأثيرات الناتجة عن التيار المتناوب تتغير دورياً مع الزمن أيضاً، ومنها التأثيرات الحرارية، فيكون متوسط الحرارة المتولدة أقل.</p>
+<p>والشكل عشرة b يوضح الفكرة رياضياً: إذا رسمنا مربع التيار مع الزمن نجده يتغير بين الصفر و Im تربيع، ومتوسطه نصف Im تربيع. أما التيار المستمر الذي مقداره Im فمربعه Im تربيع طوال الوقت. إذن حرارة التيار المتناوب نصف حرارة التيار المستمر ذي المقدار نفسه.</p>
+<div class="f">(I²)av = ½ Im²<small>متوسط مربع التيار يساوي نصف مربع المقدار الأعظم.</small></div>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;R&quot;, &quot;f&quot;: 1, &quot;Vm&quot;: 10})">🔬 لاحظ أن التيار لا يبلغ مقداره الأعظم إلا لحظة في كل نصف دورة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: لأن التيار المتناوب يتغير دورياً مع الزمن بين +Im و −Im، ومقداره عند أية لحظة لا يساوي دائماً مقداره الأعظم وإنما فقط عند لحظة معينة يساوي مقداره الأعظم، في حين أن التيار المستمر مقداره ثابت، لذا فإن جميع التأثيرات الناتجة عن التيار المتناوب تتغير دورياً مع الزمن أيضاً ومنها التأثيرات الحرارية.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>القدرة الآنية في المقاومة الصرف P = IR VR، ومنحنيها موجب دائماً بشكل جيب تمام، بين Pmax = Im Vm والصفر.</li><li>القدرة المتوسطة في المقاومة الصرف تساوي نصف القدرة العظمى.</li><li>المنحني الموجب يعني أن القدرة تستهلك بأجمعها في المقاومة بشكل حرارة، لأن الفولطية والتيار بطور واحد.</li><li>في التيار المستمر P = I²R ثابتة ولا تعتمد على اتجاه التيار.</li><li>التيار المتناوب لا يبلغ Im إلا لحظياً، فتأثيره الحراري أقل من تيار مستمر مقداره Im.</li></ul>
+</section>
+<nav><a href="../3/index.html">→ الصفحة 3</a><a href="../5/index.html">الصفحة 5 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 4. القدرة في دائرة المقاومة الصرف، وبداية المقدار المؤثر للتيار المتناوب.
+عزيزي الطالب، عرفنا في الصفحة السابقة أن الفولطية والتيار في المقاومة الصرف يتغيران بطور واحد. والسؤال الطبيعي الآن: كيف تكون القدرة في هذه الدائرة؟ هل هي ثابتة؟ هل تكون سالبة أحياناً؟ ثم نبدأ موضوعاً مهماً جداً هو المقدار المؤثر للتيار المتناوب، ونفهم لماذا لا يكافئ التيار المتناوب تياراً مستمراً له المقدار الأعظم نفسه.
+أولاً: منحني القدرة الآنية في المقاومة الصرف.
+السؤال الوزاري: بماذا يمتاز منحني القدرة الآنية لدائرة تيار متناوب تحتوي مقاومة صرفاً؟ ارسم هذا المنحني. وقد جاء في وزاري ألفين واثنين وعشرين.
+القدرة الآنية هي القدرة في لحظة معينة، وتساوي حاصل ضرب التيار الآني في الفولطية الآنية:.
+القدرة الآنية تساوي التيار الآني في الفولطية الآنية.
+وبما أن IR تساوي Im sin(ωt)، و VR تساوي Vm sin(ωt)، فإن القدرة الآنية تساوي Im Vm في مربع جيب أوميغا تي. ومربع أي عدد موجب دائماً، سواء كان العدد موجباً أم سالباً. فعندما يكون التيار موجباً تكون الفولطية موجبة، وحاصل ضربهما موجب، وعندما يكون التيار سالباً تكون الفولطية سالبة أيضاً، وسالب في سالب يعطي موجباً.
+ويمتاز هذا المنحني، كما في الشكل ثمانية، بالخصائص الآتية:.
+منحنٍ موجب دائماً.
+بشكل منحني جيب تمام، أي cosine، لكنه مزاح إلى الأعلى فلا ينزل تحت الصفر.
+يتغير بين المقدار الأعظم للقدرة Pmax الذي يساوي Im Vm، وبين الصفر.
+القدرة المتوسطة Pav تساوي نصف القدرة العظمى.
+القدرة العظمى تساوي آي إم في في إم.
+القدرة المتوسطة تساوي نصف القدرة العظمى، أي نصف آي إم في في إم.
+ولماذا المتوسط نصف القمة؟ لأن المنحني متماثل حول الخط الأفقي الذي يقع في منتصف المسافة بين الصفر و Pmax، فالأجزاء التي تعلو هذا الخط تملأ تماماً الفراغات التي تحته، فيكون المتوسط في المنتصف. ولاحظ أيضاً أن منحني القدرة يكمل دورتين في الوقت الذي يكمل فيه التيار دورة واحدة، أي إن تردد القدرة ضعف تردد التيار.
+ملاحظة للامتحان: الجواب الوزاري: بما أن الفولطية والتيار يتغيران بطور واحد فإن القدرة الآنية P = IR VR، ومنحنيها يمتاز بأنه: أولاً منحنٍ موجب دائماً، ثانياً بشكل منحني جيب تمام، ثالثاً يتغير بين المقدار الأعظم Pmax = Im Vm والصفر، رابعاً القدرة المتوسطة تساوي نصف القدرة العظمى. ولا تنس الرسم، فالسؤال يطلبه.
+ثانياً: ماذا يعني أن منحني القدرة موجب دائماً؟ ولماذا؟.
+هذا سؤال وزاري تكرر في الأعوام ألفين وأربعة عشر، وألفين وسبعة عشر، وألفين وتسعة عشر، وألفين وعشرين. والسؤال فيه شقان: الأول ماذا يعني، والثاني لماذا.
+القدرة الموجبة تعني أن الطاقة تنتقل من المصدر إلى الحمل. والقدرة السالبة، لو حصلت، تعني أن الحمل يعيد طاقة إلى المصدر. والمقاومة لا تخزن طاقة حتى تعيدها، فكل ما يصلها من طاقة تحوله إلى حرارة، مثل المدفأة الكهربائية التي لا تعيد الحرارة إلى المحطة أبداً.
+إذن معنى أن المنحني موجب دائماً: أن القدرة في الدائرة تستهلك بأجمعها في المقاومة بشكل حرارة. وسبب كونه موجباً: أن الفولطية والتيار يتغيران بطور واحد، فيكونان موجبين معاً أو سالبين معاً، وحاصل ضربهما موجب دائماً.
+ملاحظة للامتحان: الجواب الوزاري: يعني أن القدرة في الدائرة تستهلك بأجمعها في المقاومة بشكل حرارة، ويكون موجباً دائماً لأن الفولطية والتيار يتغيران بطور واحد، أي يكونان موجبين معاً أو سالبين معاً، فحاصل ضربهما P = IR VR موجب دائماً. وإذا جاء بصيغة علل فاكتب الشق الثاني.
+ثالثاً: القدرة في دائرة التيار المستمر.
+نبدأ الآن البند الخامس: المقدار المؤثر للتيار المتناوب. ولكي نفهمه نرجع أولاً إلى التيار المستمر. السؤال: علامَ تعتمد القدرة المتبددة في دائرة تيار مستمر تحتوي مقاومة صرفاً؟ وهل تعتمد على اتجاه التيار؟.
+في دائرة التيار المستمر يكون التيار ثابتاً، فتكون القدرة المتبددة ثابتة المقدار، وتتناسب طردياً مع مربع التيار المنساب فيها، كما في الشكل تسعة:.
+القدرة تساوي مربع التيار في المقاومة.
+ولأن التيار مربع في هذه العلاقة، فلا فرق بين أن يكون التيار موجباً أو سالباً، أي باتجاه أو بالاتجاه المعاكس. فالسخان الكهربائي يسخن بالمقدار نفسه مهما كان اتجاه التيار فيه. إذن القدرة المتبددة في مقاومة صرف لا تعتمد على اتجاه التيار.
+ملاحظة للامتحان: الجواب: تكون القدرة ثابتة المقدار وتتناسب طردياً مع مربع التيار المنساب فيها، P = I²R، لذا فإن القدرة المتبددة في مقاومة صرف لا تعتمد على اتجاه التيار.
+رابعاً: لماذا لا يكافئ التيار المتناوب تياراً مستمراً له المقدار الأعظم نفسه؟.
+التعليل الوزاري: القدرة المتبددة بوساطة تيار متناوب له مقدار أعظم Im لا تساوي القدرة التي ينتجها تيار مستمر يمتلك المقدار نفسه. وقد جاء في الأعوام ألفين وسبعة عشر، وألفين وتسعة عشر، وألفين وعشرين، وألفين واثنين وعشرين، وألفين وخمسة وعشرين.
+تخيل سيارتين على طريق: الأولى تسير طوال الوقت بسرعة مئة كيلومتر في الساعة، والثانية تتسارع إلى مئة ثم تبطئ إلى الصفر ثم تتسارع ثانية، وهكذا. أكبر سرعة للسيارتين متساوية، لكن الأولى تقطع مسافة أكبر بكثير في الساعة نفسها، لأن الثانية لا تبلغ المئة إلا لحظة واحدة في كل مرة.
+كذلك التيار المتناوب: يتغير دورياً مع الزمن بين موجب Im وسالب Im، كما في الشكل عشرة a. ومقداره في أية لحظة لا يساوي دائماً مقداره الأعظم، وإنما يساويه فقط في لحظة معينة من الدورة، بينما التيار المستمر مقداره ثابت طوال الوقت. لذا فإن جميع التأثيرات الناتجة عن التيار المتناوب تتغير دورياً مع الزمن أيضاً، ومنها التأثيرات الحرارية، فيكون متوسط الحرارة المتولدة أقل.
+والشكل عشرة b يوضح الفكرة رياضياً: إذا رسمنا مربع التيار مع الزمن نجده يتغير بين الصفر و Im تربيع، ومتوسطه نصف Im تربيع. أما التيار المستمر الذي مقداره Im فمربعه Im تربيع طوال الوقت. إذن حرارة التيار المتناوب نصف حرارة التيار المستمر ذي المقدار نفسه.
+متوسط مربع التيار يساوي نصف مربع المقدار الأعظم.
+ملاحظة للامتحان: الجواب الوزاري: لأن التيار المتناوب يتغير دورياً مع الزمن بين +Im و −Im، ومقداره عند أية لحظة لا يساوي دائماً مقداره الأعظم وإنما فقط عند لحظة معينة يساوي مقداره الأعظم، في حين أن التيار المستمر مقداره ثابت، لذا فإن جميع التأثيرات الناتجة عن التيار المتناوب تتغير دورياً مع الزمن أيضاً ومنها التأثيرات الحرارية.
+خلاصة الصفحة.
+القدرة الآنية في المقاومة الصرف P = IR VR، ومنحنيها موجب دائماً بشكل جيب تمام، بين Pmax = Im Vm والصفر.
+القدرة المتوسطة في المقاومة الصرف تساوي نصف القدرة العظمى.
+المنحني الموجب يعني أن القدرة تستهلك بأجمعها في المقاومة بشكل حرارة، لأن الفولطية والتيار بطور واحد.
+في التيار المستمر P = I²R ثابتة ولا تعتمد على اتجاه التيار.
+التيار المتناوب لا يبلغ Im إلا لحظياً، فتأثيره الحراري أقل من تيار مستمر مقداره Im.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

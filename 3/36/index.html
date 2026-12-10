@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص36 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 36</span>
+<h1>السؤال الثامن: فولطيات العناصر في دائرة سعوية، وقوانين الاهتزاز والرنين وعامل النوعية</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/36.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>في هذه الصفحة آخر مسألة من مسائل دائرة التوالي غير الرنينية، وهي السؤال الثامن، وفيه مطلوب جديد: حساب الفولطية عبر كل عنصر. ثم نبدأ المجموعة الرابعة من المسائل: الاهتزاز الكهرومغناطيسي والرنين وعامل النوعية، ونراجع قوانينها.</p>
+</section>
+<section>
+<h2>أولاً: السؤال الثامن، النص والمعطيات</h2>
+<p>مصدر تردده الزاوي أربعمئة راديان لكل ثانية وفرق جهده خمسمئة فولط، ربط على التوالي مع متسعة سعتها عشرة مايكروفاراد، وملف معامل حثه صفر فاصلة مئة وخمسة وعشرين هنري ومقاومته مئة وخمسون أوماً. احسب الممانعة والتيار، والفولطية عبر كل عنصر، وزاوية الطور والخصائص، وعامل القدرة. وهو وزاري في ألفين وأربعة عشر وألفين وعشرين وألفين وخمسة وعشرين.</p>
+<p>لاحظ أن المعطى هو التردد الزاوي مباشرة، فنستعمل صيغتي الرادة بدلالة أوميغا، ولا نحتاج إلى اثنين باي. والتحويل: السعة عشرة في عشرة أس سالب ستة فاراد.</p>
+</section>
+<section>
+<h2>ثانياً: المطلوب الأول، الممانعة والتيار</h2>
+<div class="f">XL = ωL = 400 × 0.125 = 50 Ω<small>رادة الحث تساوي أربعمئة في صفر فاصلة مئة وخمسة وعشرين، تساوي خمسين أوماً.</small></div>
+<div class="f">XC = 1/(ωC) = 1/(400 × 10×10⁻⁶) = 250 Ω<small>رادة السعة تساوي واحداً على أربعمئة في عشرة في عشرة أس سالب ستة، تساوي مئتين وخمسين أوماً.</small></div>
+<div class="f">Z² = (150)² + (50 − 250)² = 22500 + 40000 = 62500 → Z = 250 Ω<small>مربع الممانعة يساوي مئة وخمسين تربيع زائد سالب مئتين تربيع، أي اثنين وعشرين ألفاً وخمسمئة زائد أربعين ألفاً، يساوي اثنين وستين ألفاً وخمسمئة، فالممانعة مئتان وخمسون أوماً.</small></div>
+<p>لاحظ أن مربع العدد السالب موجب، فلا يهم ترتيب الطرح داخل المربع. وهذا أيضاً المثلث ثلاثة، أربعة، خمسة، مضروباً في خمسين.</p>
+<div class="f">I = VT / Z = 500/250 = 2 A<small>التيار يساوي خمسمئة على مئتين وخمسين، يساوي اثنين أمبير.</small></div>
+</section>
+<section>
+<h2>ثالثاً: المطلوب الثاني، الفولطية عبر كل عنصر</h2>
+<p>التيار واحد في دائرة التوالي، فنضربه في إعاقة كل عنصر:</p>
+<div class="f">VR = I R = 2 × 150 = 300 V<small>فولطية المقاومة تساوي اثنين في مئة وخمسين، تساوي ثلاثمئة فولط.</small></div>
+<div class="f">VL = I XL = 2 × 50 = 100 V<small>فولطية المحث تساوي اثنين في خمسين، تساوي مئة فولط.</small></div>
+<div class="f">VC = I XC = 2 × 250 = 500 V<small>فولطية المتسعة تساوي اثنين في مئتين وخمسين، تساوي خمسمئة فولط.</small></div>
+<p>قد تتعجب: مجموع الفولطيات تسعمئة فولط، والمصدر خمسمئة فقط! والسبب أنها لا تجمع جمعاً جبرياً، بل اتجاهياً، لأن بينها فروقاً في الطور. تحقق: الجذر التربيعي لثلاثمئة تربيع زائد مئة ناقص خمسمئة تربيع، أي تسعين ألفاً زائد مئة وستين ألفاً، يساوي جذر مئتين وخمسين ألفاً، أي خمسمئة فولط تماماً. ولاحظ أن فولطية المتسعة وحدها تساوي فولطية المصدر، وهذا ممكن في التيار المتناوب.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 150, &quot;L&quot;: 125, &quot;C&quot;: 10, &quot;f&quot;: 63.66, &quot;Vm&quot;: 707})">🔬 السؤال الثامن: VR = 300 و VL = 100 و VC = 500 فولط</button>
+</section>
+<section>
+<h2>رابعاً: المطلوب الثالث والرابع، الزاوية والخصائص وعامل القدرة</h2>
+<div class="f">tanΦ = (50 − 250)/150 = −200/150 = −4/3 → Φ = −53°<small>ظل فاي يساوي خمسين ناقص مئتين وخمسين على مئة وخمسين، أي سالب أربعة أثلاث، إذن فاي سالب ثلاث وخمسين درجة.</small></div>
+<p>للدائرة خصائص سعوية لأن رادة السعة أكبر من رادة الحث، وزاوية فرق الطور سالبة، فمتجه الطور للفولطية الكلية يتأخر عن متجه الطور للتيار.</p>
+<div class="f">pf = cosΦ = R/Z = 150/250 = 0.6<small>عامل القدرة يساوي مئة وخمسين على مئتين وخمسين، يساوي صفر فاصلة ستة.</small></div>
+</section>
+<section>
+<h2>خامساً: قوانين الاهتزاز الكهرومغناطيسي والرنين</h2>
+<p>دائرة الاهتزاز، محث ومتسعة، لها تردد طبيعي تتذبذب به الطاقة بين المتسعة والمحث، مثل البندول الذي له تردد طبيعي يعتمد على طوله. وإذا أجبرناها بمذبذب تردده يساوي ترددها الطبيعي حدث الرنين. والتردد الرنيني هو الذي تتساوى عنده رادة الحث ورادة السعة، ومن هذا التساوي نستنتج القانون:</p>
+<div class="f">fr = 1/(2π√(LC)) ,  ωr = 1/√(LC)<small>التردد الرنيني يساوي واحداً على اثنين باي في الجذر التربيعي لـ L في C، والتردد الزاوي الرنيني يساوي واحداً على الجذر التربيعي لـ L في C.</small></div>
+<div class="f">XL = XC ,  Z = R ,  I = V/R<small>شرط الرنين: رادة الحث تساوي رادة السعة، والممانعة تساوي المقاومة، والتيار يساوي الفولطية على المقاومة.</small></div>
+<div class="f">Δω = R/L = ω2 − ω1<small>نطاق التردد الزاوي يساوي المقاومة على معامل الحث، ويساوي أوميغا اثنين ناقص أوميغا واحد.</small></div>
+<div class="f">Qf = ωr/Δω = (1/R)√(L/C)<small>عامل النوعية يساوي التردد الزاوي الرنيني على نطاق التردد الزاوي، ويساوي واحداً على المقاومة في جذر L على C.</small></div>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;reson&quot;, &quot;R&quot;: 40, &quot;L&quot;: 200, &quot;C&quot;: 5, &quot;f&quot;: 159})">🔬 منحني الرنين: التردد الرنيني ونطاق التردد وعامل النوعية</button>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;lc&quot;, &quot;L&quot;: 200, &quot;C&quot;: 5})">🔬 دائرة الاهتزاز وترددها الطبيعي</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>ملاحظات الملزمة: في حالة الرنين فاي صفر، وعامل القدرة واحد، والقدرة الحقيقية تساوي الظاهرية. والتحويلات: الملي هنري في عشرة أس سالب ثلاثة، والمايكروفاراد في عشرة أس سالب ستة، والنانوفاراد في عشرة أس سالب تسعة.</div>
+<p>وسؤال للتفكير عن السؤال الثامن: ما التردد الزاوي الذي يجعل هذه الدائرة في حالة رنين؟ نطبق القانون: واحد على جذر صفر فاصلة مئة وخمسة وعشرين في عشرة في عشرة أس سالب ستة، أي واحد على جذر واحد فاصلة خمسة وعشرين في عشرة أس سالب ستة، أي نحو ثمانمئة وأربعة وتسعين راديان لكل ثانية. والتردد الزاوي المعطى أربعمئة فقط، أي أصغر من الرنيني، لذلك كانت الخصائص سعوية. هذا يربط مسائل التوالي بمسائل الرنين: تحت الرنين سعوية، وفوقه حثية.</p>
+</section>
+<section>
+<h2>سادساً: معنى نطاق التردد الزاوي وعامل النوعية</h2>
+<p>نطاق التردد الزاوي هو عرض منحني القدرة المتوسطة عند نصف ارتفاعه، أي الفرق بين الترددين الزاويين اللذين تكون عندهما القدرة المتوسطة نصف مقدارها الأعظم. وكلما كان النطاق ضيقاً كانت الدائرة أكثر انتقاءً. وعامل النوعية يقيس هذه الحدة: نقسم التردد الزاوي الرنيني على النطاق، فإذا كان الناتج كبيراً فالمنحني حاد ضيق. وجهاز الراديو الجيد له عامل نوعية كبير، فيلتقط محطة واحدة ولا تتداخل معها المحطات المجاورة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في مطلوب الفولطية عبر كل عنصر اضرب التيار في إعاقة العنصر نفسه: المقاومة لفولطية المقاومة، ورادة الحث لفولطية المحث، ورادة السعة لفولطية المتسعة. ولا تستعمل الممانعة إلا لحساب الفولطية الكلية. وإذا طلب السؤال الفولطية عبر الملف كله، أي مقاومته ومحثه معاً، فاجمع فولطيتي المقاومة والمحث بفيثاغورس لا جمعاً جبرياً.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>السؤال الثامن: XL = 50 Ω و XC = 250 Ω و Z = 250 Ω و I = 2 A.</li><li>VR = 300 V و VL = 100 V و VC = 500 V، وتجمع اتجاهياً فتعطي 500 V.</li><li>Φ = −53° خصائص سعوية، و pf = 0.6.</li><li>ωr = 1/√(LC)، و Δω = R/L، و Qf = (1/R)√(L/C).</li></ul>
+</section>
+<nav><a href="../35/index.html">→ الصفحة 35</a><a href="../37/index.html">الصفحة 37 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 36. السؤال الثامن: فولطيات العناصر في دائرة سعوية، وقوانين الاهتزاز والرنين وعامل النوعية.
+في هذه الصفحة آخر مسألة من مسائل دائرة التوالي غير الرنينية، وهي السؤال الثامن، وفيه مطلوب جديد: حساب الفولطية عبر كل عنصر. ثم نبدأ المجموعة الرابعة من المسائل: الاهتزاز الكهرومغناطيسي والرنين وعامل النوعية، ونراجع قوانينها.
+أولاً: السؤال الثامن، النص والمعطيات.
+مصدر تردده الزاوي أربعمئة راديان لكل ثانية وفرق جهده خمسمئة فولط، ربط على التوالي مع متسعة سعتها عشرة مايكروفاراد، وملف معامل حثه صفر فاصلة مئة وخمسة وعشرين هنري ومقاومته مئة وخمسون أوماً. احسب الممانعة والتيار، والفولطية عبر كل عنصر، وزاوية الطور والخصائص، وعامل القدرة. وهو وزاري في ألفين وأربعة عشر وألفين وعشرين وألفين وخمسة وعشرين.
+لاحظ أن المعطى هو التردد الزاوي مباشرة، فنستعمل صيغتي الرادة بدلالة أوميغا، ولا نحتاج إلى اثنين باي. والتحويل: السعة عشرة في عشرة أس سالب ستة فاراد.
+ثانياً: المطلوب الأول، الممانعة والتيار.
+رادة الحث تساوي أربعمئة في صفر فاصلة مئة وخمسة وعشرين، تساوي خمسين أوماً.
+رادة السعة تساوي واحداً على أربعمئة في عشرة في عشرة أس سالب ستة، تساوي مئتين وخمسين أوماً.
+مربع الممانعة يساوي مئة وخمسين تربيع زائد سالب مئتين تربيع، أي اثنين وعشرين ألفاً وخمسمئة زائد أربعين ألفاً، يساوي اثنين وستين ألفاً وخمسمئة، فالممانعة مئتان وخمسون أوماً.
+لاحظ أن مربع العدد السالب موجب، فلا يهم ترتيب الطرح داخل المربع. وهذا أيضاً المثلث ثلاثة، أربعة، خمسة، مضروباً في خمسين.
+التيار يساوي خمسمئة على مئتين وخمسين، يساوي اثنين أمبير.
+ثالثاً: المطلوب الثاني، الفولطية عبر كل عنصر.
+التيار واحد في دائرة التوالي، فنضربه في إعاقة كل عنصر:.
+فولطية المقاومة تساوي اثنين في مئة وخمسين، تساوي ثلاثمئة فولط.
+فولطية المحث تساوي اثنين في خمسين، تساوي مئة فولط.
+فولطية المتسعة تساوي اثنين في مئتين وخمسين، تساوي خمسمئة فولط.
+قد تتعجب: مجموع الفولطيات تسعمئة فولط، والمصدر خمسمئة فقط! والسبب أنها لا تجمع جمعاً جبرياً، بل اتجاهياً، لأن بينها فروقاً في الطور. تحقق: الجذر التربيعي لثلاثمئة تربيع زائد مئة ناقص خمسمئة تربيع، أي تسعين ألفاً زائد مئة وستين ألفاً، يساوي جذر مئتين وخمسين ألفاً، أي خمسمئة فولط تماماً. ولاحظ أن فولطية المتسعة وحدها تساوي فولطية المصدر، وهذا ممكن في التيار المتناوب.
+رابعاً: المطلوب الثالث والرابع، الزاوية والخصائص وعامل القدرة.
+ظل فاي يساوي خمسين ناقص مئتين وخمسين على مئة وخمسين، أي سالب أربعة أثلاث، إذن فاي سالب ثلاث وخمسين درجة.
+للدائرة خصائص سعوية لأن رادة السعة أكبر من رادة الحث، وزاوية فرق الطور سالبة، فمتجه الطور للفولطية الكلية يتأخر عن متجه الطور للتيار.
+عامل القدرة يساوي مئة وخمسين على مئتين وخمسين، يساوي صفر فاصلة ستة.
+خامساً: قوانين الاهتزاز الكهرومغناطيسي والرنين.
+دائرة الاهتزاز، محث ومتسعة، لها تردد طبيعي تتذبذب به الطاقة بين المتسعة والمحث، مثل البندول الذي له تردد طبيعي يعتمد على طوله. وإذا أجبرناها بمذبذب تردده يساوي ترددها الطبيعي حدث الرنين. والتردد الرنيني هو الذي تتساوى عنده رادة الحث ورادة السعة، ومن هذا التساوي نستنتج القانون:.
+التردد الرنيني يساوي واحداً على اثنين باي في الجذر التربيعي لـ L في C، والتردد الزاوي الرنيني يساوي واحداً على الجذر التربيعي لـ L في C.
+شرط الرنين: رادة الحث تساوي رادة السعة، والممانعة تساوي المقاومة، والتيار يساوي الفولطية على المقاومة.
+نطاق التردد الزاوي يساوي المقاومة على معامل الحث، ويساوي أوميغا اثنين ناقص أوميغا واحد.
+عامل النوعية يساوي التردد الزاوي الرنيني على نطاق التردد الزاوي، ويساوي واحداً على المقاومة في جذر L على C.
+ملاحظة للامتحان: ملاحظات الملزمة: في حالة الرنين فاي صفر، وعامل القدرة واحد، والقدرة الحقيقية تساوي الظاهرية. والتحويلات: الملي هنري في عشرة أس سالب ثلاثة، والمايكروفاراد في عشرة أس سالب ستة، والنانوفاراد في عشرة أس سالب تسعة.
+وسؤال للتفكير عن السؤال الثامن: ما التردد الزاوي الذي يجعل هذه الدائرة في حالة رنين؟ نطبق القانون: واحد على جذر صفر فاصلة مئة وخمسة وعشرين في عشرة في عشرة أس سالب ستة، أي واحد على جذر واحد فاصلة خمسة وعشرين في عشرة أس سالب ستة، أي نحو ثمانمئة وأربعة وتسعين راديان لكل ثانية. والتردد الزاوي المعطى أربعمئة فقط، أي أصغر من الرنيني، لذلك كانت الخصائص سعوية. هذا يربط مسائل التوالي بمسائل الرنين: تحت الرنين سعوية، وفوقه حثية.
+سادساً: معنى نطاق التردد الزاوي وعامل النوعية.
+نطاق التردد الزاوي هو عرض منحني القدرة المتوسطة عند نصف ارتفاعه، أي الفرق بين الترددين الزاويين اللذين تكون عندهما القدرة المتوسطة نصف مقدارها الأعظم. وكلما كان النطاق ضيقاً كانت الدائرة أكثر انتقاءً. وعامل النوعية يقيس هذه الحدة: نقسم التردد الزاوي الرنيني على النطاق، فإذا كان الناتج كبيراً فالمنحني حاد ضيق. وجهاز الراديو الجيد له عامل نوعية كبير، فيلتقط محطة واحدة ولا تتداخل معها المحطات المجاورة.
+ملاحظة للامتحان: في مطلوب الفولطية عبر كل عنصر اضرب التيار في إعاقة العنصر نفسه: المقاومة لفولطية المقاومة، ورادة الحث لفولطية المحث، ورادة السعة لفولطية المتسعة. ولا تستعمل الممانعة إلا لحساب الفولطية الكلية. وإذا طلب السؤال الفولطية عبر الملف كله، أي مقاومته ومحثه معاً، فاجمع فولطيتي المقاومة والمحث بفيثاغورس لا جمعاً جبرياً.
+خلاصة الصفحة.
+السؤال الثامن: XL = 50 Ω و XC = 250 Ω و Z = 250 Ω و I = 2 A.
+VR = 300 V و VL = 100 V و VC = 500 V، وتجمع اتجاهياً فتعطي 500 V.
+Φ = −53° خصائص سعوية، و pf = 0.6.
+ωr = 1/√(LC)، و Δω = R/L، و Qf = (1/R)√(L/C).</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص35 · الحث الكهرومغناطيسي</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثاني الحث الكهرومغناطيسي. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثاني · الحث الكهرومغناطيسي · صفحة 35</span>
+<h1>المثال الرابع والسؤال الأول من المسائل: الزاوية مع مستوى الملف</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/35.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، المسألتان في هذه الصفحة تدوران حول نقطة واحدة يخطئ فيها كثير من الطلاب: الزاوية المعطاة مع مستوى الملف لا مع متجه المساحة. سنحلهما خطوة خطوة، ونبين كيف نحول الزاوية، وكيف نتعامل مع معدل تغير كثافة الفيض عندما يعطى مباشرة.</p>
+</section>
+<section>
+<h2>أولاً: تذكير بمعنى الزاوية</h2>
+<p>متجه المساحة A سهم عمودي على مستوى الملف، كأنه عصا مغروسة في وسطه. والزاوية θ في قانون الفيض هي بين هذا السهم وبين خطوط المجال B. فإذا قال السؤال إن المجال يصنع ثلاثين درجة مع مستوى الملف، فإن الزاوية بين المجال والسهم العمودي على المستوى تساوي تسعين ناقص ثلاثين، أي ستين درجة. والقاعدة: الزاويتان مجموعهما تسعون درجة دائماً.</p>
+<div class="f">θ = 90° − θ′<small>الزاوية بين متجه المساحة والمجال تساوي تسعين درجة ناقص الزاوية بين المجال ومستوى الملف.</small></div>
+<p>ومثال من الحياة: إذا وقفت تحت الشمس وقت الظهيرة سقطت الأشعة عمودية على سطح الأرض، فتستقبل الأرض أكبر كمية منها، أما في الصباح فالأشعة مائلة، فيقل ما تستقبله المساحة نفسها. والفيض المغناطيسي كذلك يعتمد على ميل المجال بالنسبة إلى السطح.</p>
+</section>
+<section>
+<h2>ثانياً: المثال الرابع</h2>
+<p>نص المسألة: ملف سلكي من خمسمئة لفة دائرية قطرها أربعة سنتمترات، وضع بين قطبي مغناطيس ذي فيض منتظم، والفيض يصنع زاوية ثلاثين درجة مع مستوى اللفة. تناقصت كثافة الفيض بمعدل صفر فاصلة اثنين تسلا لكل ثانية. احسب معدل القوة الدافعة الكهربائية المحتثة على طرفي الملف.</p>
+<ul><li>المعطيات: N = 500</li><li>القطر أربعة سنتمترات، فنصف القطر r = 2 cm = 2×10⁻² m</li><li>الزاوية بين B ومستوى اللفة ثلاثون درجة، فالزاوية θ = 90° − 30° = 60°</li><li>ΔB/Δt = −0.2 T/s، والإشارة سالبة لأن كثافة الفيض تتناقص.</li></ul>
+<p>التهيئة الأولى، المساحة:</p>
+<div class="f">A = π r² = 3.14 × (2×10⁻²)² = 12.56×10⁻⁴ m²<small>المساحة تساوي ثلاثة فاصلة واحد أربعة في مربع اثنين في عشرة أس سالب اثنين، وتساوي اثني عشر فاصلة ستة وخمسين في عشرة أس سالب أربعة متر مربع.</small></div>
+<p>الحل: الذي يتغير كثافة الفيض فقط، والمعدل معطى مباشرة، فلا نحتاج إلى قسمة على الزمن:</p>
+<div class="f">εind = −N A (ΔB/Δt) cosθ<small>القوة الدافعة تساوي سالب N A في معدل تغير B في جيب تمام الزاوية.</small></div>
+<div class="f">εind = −500 × 12.56×10⁻⁴ × (−0.2) × cos60° = +0.0628 V<small>القوة الدافعة تساوي سالب خمسمئة في اثني عشر فاصلة ستة وخمسين في عشرة أس سالب أربعة في سالب صفر فاصلة اثنين في نصف، وتساوي موجب صفر فاصلة صفر ستة اثنين ثمانية فولط.</small></div>
+<p>خطوات الحساب: خمسمئة في اثني عشر فاصلة ستة وخمسين في عشرة أس سالب أربعة يساوي صفر فاصلة ستة اثنين ثمانية. نضربه في صفر فاصلة اثنين فيصبح صفر فاصلة واحد اثنين خمسة ستة. ثم في نصف، وهو جيب تمام ستين درجة، فيصبح صفر فاصلة صفر ستة اثنين ثمانية. والإشارتان السالبتان تتحدان فيكون الناتج موجباً.</p>
+<p>ولماذا الناتج موجب؟ لأن الفيض يتناقص، والقوة الدافعة المحتثة تحاول أن تعوض النقص، فتكون موجبة. قارن ذلك بالمثال الثالث حيث كان الفيض يتزايد فكانت الإشارة سالبة. وتذكر أن الإشارة في قانون فراداي تعبر عن قانون لنز.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;faraday&quot;, &quot;pole&quot;: &quot;N&quot;, &quot;speed&quot;: 1, &quot;turns&quot;: 500, &quot;motion&quot;: &quot;out&quot;})">🔬 ملف من خمسمئة لفة يتناقص فيه الفيض: لاحظ أن التيار ينعكس مقارنة بحالة التزايد</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الخطأ الشائع: التعويض بثلاثين درجة مباشرة، فيكون الجواب صفر فاصلة واحد صفر تسعة فولط وهو خطأ. ابحث دائماً في نص السؤال عن كلمة «مستوى»، فإذا وجدتها فاطرح الزاوية من تسعين.</div>
+<p>مقارنة مفيدة: لو كان المجال عمودياً على مستوى الملف لكانت الزاوية صفراً وجيب تمامها واحداً، ولكانت القوة الدافعة ضعف الناتج، أي صفر فاصلة واحد اثنين خمسة ستة فولط. فميل المجال بحيث يصنع ثلاثين درجة مع المستوى قلل الفيض الذي يخترق الملف إلى النصف، فقلت القوة الدافعة إلى النصف أيضاً.</p>
+</section>
+<section>
+<h2>ثالثاً: السؤال الأول من مسائل الفصل</h2>
+<p>نص المسألة: ملف دائري عدد لفاته أربعون، ونصف قطره ثلاثون سنتمتراً، بين قطبي مغناطيس كهربائي. تغيرت كثافة الفيض من صفر إلى صفر فاصلة خمسة تسلا خلال أربع ثوانٍ. ما مقدار القوة الدافعة المحتثة عندما يكون: a متجه المساحة موازياً لمتجه كثافة الفيض، و b متجه كثافة الفيض يصنع زاوية ثلاثين درجة مع مستوى الملف؟ وقد جاء في وزاري ألفين وخمسة وعشرين.</p>
+<ul><li>المعطيات: N = 40</li><li>r = 30 cm = 0.3 m</li><li>B1 = 0.0 T و B2 = 0.5 T</li><li>Δt = 4 s</li></ul>
+<p>التهيئة: نحسب المساحة ثم معدل تغير كثافة الفيض، لأنه مشترك بين الفرعين، وهذا يوفر الوقت:</p>
+<div class="f">A = π r² = 3.14 × (0.3)² = 0.2826 m²<small>المساحة تساوي ثلاثة فاصلة واحد أربعة في صفر فاصلة صفر تسعة، وتساوي صفر فاصلة اثنين ثمانية اثنين ستة متر مربع.</small></div>
+<div class="f">ΔB/Δt = (0.5 − 0.0) / 4 = 0.125 T/s<small>معدل تغير كثافة الفيض يساوي صفر فاصلة خمسة مقسوماً على أربعة، ويساوي صفر فاصلة واحد اثنين خمسة تسلا لكل ثانية.</small></div>
+<p>الفرع a: المتجهان متوازيان، فالزاوية صفر وجيب تمامها واحد:</p>
+<div class="f">εind = −40 × 0.2826 × 0.125 × cos0° = −1.413 V<small>القوة الدافعة تساوي سالب أربعين في صفر فاصلة اثنين ثمانية اثنين ستة في صفر فاصلة واحد اثنين خمسة، وتساوي سالب واحد فاصلة أربعة واحد ثلاثة فولط.</small></div>
+<p>الفرع b: الزاوية ثلاثون مع مستوى الملف، فالزاوية بين متجه المساحة ومتجه كثافة الفيض ستون درجة، وجيب تمامها نصف. فالنتيجة نصف نتيجة الفرع a:</p>
+<div class="f">εind = −1.413 × cos60° = −1.413 × 0.5 = −0.7065 V<small>القوة الدافعة تساوي سالب واحد فاصلة أربعة واحد ثلاثة في نصف، وتساوي سالب صفر فاصلة سبعة صفر ستة خمسة فولط.</small></div>
+<p>لاحظ الذكاء في الحل: بدلاً من إعادة الحساب من البداية، استعملنا نتيجة الفرع a وضربناها في جيب تمام ستين. والإشارة السالبة في الفرعين لأن الفيض يتزايد من صفر إلى صفر فاصلة خمسة.</p>
+<p>وسؤال قد يأتي في الامتحان: كم يكون التيار إذا كانت مقاومة الملف معلومة؟ عندئذ نقسم مقدار القوة الدافعة على المقاومة كما فعلنا في المثال الثالث. وسؤال آخر: متى تكون القوة الدافعة صفراً؟ عندما يكون المجال موازياً لمستوى الملف، فالزاوية تسعون وجيب تمامها صفر، فلا يخترق الملف أي فيض مهما تغيرت كثافته.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;faraday&quot;, &quot;pole&quot;: &quot;N&quot;, &quot;speed&quot;: 1, &quot;turns&quot;: 50, &quot;motion&quot;: &quot;in&quot;})">🔬 الفيض يتزايد ببطء: القوة الدافعة سالبة على وفق قانون لنز</button>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>الزاوية مع مستوى الملف تطرح من تسعين لنحصل على θ.</li><li>إذا أعطي معدل تغير B مباشرة فلا نقسم على الزمن.</li><li>المثال الرابع: موجب صفر فاصلة صفر ستة اثنين ثمانية فولط، موجبة لأن الفيض يتناقص.</li><li>السؤال الأول: سالب واحد فاصلة أربعة واحد ثلاثة فولط، ثم سالب صفر فاصلة سبعة صفر ستة خمسة فولط.</li></ul>
+</section>
+<nav><a href="../34/index.html">→ الصفحة 34</a><a href="../36/index.html">الصفحة 36 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 35. المثال الرابع والسؤال الأول من المسائل: الزاوية مع مستوى الملف.
+عزيزي الطالب، المسألتان في هذه الصفحة تدوران حول نقطة واحدة يخطئ فيها كثير من الطلاب: الزاوية المعطاة مع مستوى الملف لا مع متجه المساحة. سنحلهما خطوة خطوة، ونبين كيف نحول الزاوية، وكيف نتعامل مع معدل تغير كثافة الفيض عندما يعطى مباشرة.
+أولاً: تذكير بمعنى الزاوية.
+متجه المساحة A سهم عمودي على مستوى الملف، كأنه عصا مغروسة في وسطه. والزاوية θ في قانون الفيض هي بين هذا السهم وبين خطوط المجال B. فإذا قال السؤال إن المجال يصنع ثلاثين درجة مع مستوى الملف، فإن الزاوية بين المجال والسهم العمودي على المستوى تساوي تسعين ناقص ثلاثين، أي ستين درجة. والقاعدة: الزاويتان مجموعهما تسعون درجة دائماً.
+الزاوية بين متجه المساحة والمجال تساوي تسعين درجة ناقص الزاوية بين المجال ومستوى الملف.
+ومثال من الحياة: إذا وقفت تحت الشمس وقت الظهيرة سقطت الأشعة عمودية على سطح الأرض، فتستقبل الأرض أكبر كمية منها، أما في الصباح فالأشعة مائلة، فيقل ما تستقبله المساحة نفسها. والفيض المغناطيسي كذلك يعتمد على ميل المجال بالنسبة إلى السطح.
+ثانياً: المثال الرابع.
+نص المسألة: ملف سلكي من خمسمئة لفة دائرية قطرها أربعة سنتمترات، وضع بين قطبي مغناطيس ذي فيض منتظم، والفيض يصنع زاوية ثلاثين درجة مع مستوى اللفة. تناقصت كثافة الفيض بمعدل صفر فاصلة اثنين تسلا لكل ثانية. احسب معدل القوة الدافعة الكهربائية المحتثة على طرفي الملف.
+المعطيات: N = 500.
+القطر أربعة سنتمترات، فنصف القطر r = 2 cm = 2×10⁻² m.
+الزاوية بين B ومستوى اللفة ثلاثون درجة، فالزاوية θ = 90° − 30° = 60°.
+ΔB/Δt = −0.2 T/s، والإشارة سالبة لأن كثافة الفيض تتناقص.
+التهيئة الأولى، المساحة:.
+المساحة تساوي ثلاثة فاصلة واحد أربعة في مربع اثنين في عشرة أس سالب اثنين، وتساوي اثني عشر فاصلة ستة وخمسين في عشرة أس سالب أربعة متر مربع.
+الحل: الذي يتغير كثافة الفيض فقط، والمعدل معطى مباشرة، فلا نحتاج إلى قسمة على الزمن:.
+القوة الدافعة تساوي سالب N A في معدل تغير B في جيب تمام الزاوية.
+القوة الدافعة تساوي سالب خمسمئة في اثني عشر فاصلة ستة وخمسين في عشرة أس سالب أربعة في سالب صفر فاصلة اثنين في نصف، وتساوي موجب صفر فاصلة صفر ستة اثنين ثمانية فولط.
+خطوات الحساب: خمسمئة في اثني عشر فاصلة ستة وخمسين في عشرة أس سالب أربعة يساوي صفر فاصلة ستة اثنين ثمانية. نضربه في صفر فاصلة اثنين فيصبح صفر فاصلة واحد اثنين خمسة ستة. ثم في نصف، وهو جيب تمام ستين درجة، فيصبح صفر فاصلة صفر ستة اثنين ثمانية. والإشارتان السالبتان تتحدان فيكون الناتج موجباً.
+ولماذا الناتج موجب؟ لأن الفيض يتناقص، والقوة الدافعة المحتثة تحاول أن تعوض النقص، فتكون موجبة. قارن ذلك بالمثال الثالث حيث كان الفيض يتزايد فكانت الإشارة سالبة. وتذكر أن الإشارة في قانون فراداي تعبر عن قانون لنز.
+ملاحظة للامتحان: الخطأ الشائع: التعويض بثلاثين درجة مباشرة، فيكون الجواب صفر فاصلة واحد صفر تسعة فولط وهو خطأ. ابحث دائماً في نص السؤال عن كلمة «مستوى»، فإذا وجدتها فاطرح الزاوية من تسعين.
+مقارنة مفيدة: لو كان المجال عمودياً على مستوى الملف لكانت الزاوية صفراً وجيب تمامها واحداً، ولكانت القوة الدافعة ضعف الناتج، أي صفر فاصلة واحد اثنين خمسة ستة فولط. فميل المجال بحيث يصنع ثلاثين درجة مع المستوى قلل الفيض الذي يخترق الملف إلى النصف، فقلت القوة الدافعة إلى النصف أيضاً.
+ثالثاً: السؤال الأول من مسائل الفصل.
+نص المسألة: ملف دائري عدد لفاته أربعون، ونصف قطره ثلاثون سنتمتراً، بين قطبي مغناطيس كهربائي. تغيرت كثافة الفيض من صفر إلى صفر فاصلة خمسة تسلا خلال أربع ثوانٍ. ما مقدار القوة الدافعة المحتثة عندما يكون: a متجه المساحة موازياً لمتجه كثافة الفيض، و b متجه كثافة الفيض يصنع زاوية ثلاثين درجة مع مستوى الملف؟ وقد جاء في وزاري ألفين وخمسة وعشرين.
+المعطيات: N = 40.
+r = 30 cm = 0.3 m.
+B1 = 0.0 T و B2 = 0.5 T.
+Δt = 4 s.
+التهيئة: نحسب المساحة ثم معدل تغير كثافة الفيض، لأنه مشترك بين الفرعين، وهذا يوفر الوقت:.
+المساحة تساوي ثلاثة فاصلة واحد أربعة في صفر فاصلة صفر تسعة، وتساوي صفر فاصلة اثنين ثمانية اثنين ستة متر مربع.
+معدل تغير كثافة الفيض يساوي صفر فاصلة خمسة مقسوماً على أربعة، ويساوي صفر فاصلة واحد اثنين خمسة تسلا لكل ثانية.
+الفرع a: المتجهان متوازيان، فالزاوية صفر وجيب تمامها واحد:.
+القوة الدافعة تساوي سالب أربعين في صفر فاصلة اثنين ثمانية اثنين ستة في صفر فاصلة واحد اثنين خمسة، وتساوي سالب واحد فاصلة أربعة واحد ثلاثة فولط.
+الفرع b: الزاوية ثلاثون مع مستوى الملف، فالزاوية بين متجه المساحة ومتجه كثافة الفيض ستون درجة، وجيب تمامها نصف. فالنتيجة نصف نتيجة الفرع a:.
+القوة الدافعة تساوي سالب واحد فاصلة أربعة واحد ثلاثة في نصف، وتساوي سالب صفر فاصلة سبعة صفر ستة خمسة فولط.
+لاحظ الذكاء في الحل: بدلاً من إعادة الحساب من البداية، استعملنا نتيجة الفرع a وضربناها في جيب تمام ستين. والإشارة السالبة في الفرعين لأن الفيض يتزايد من صفر إلى صفر فاصلة خمسة.
+وسؤال قد يأتي في الامتحان: كم يكون التيار إذا كانت مقاومة الملف معلومة؟ عندئذ نقسم مقدار القوة الدافعة على المقاومة كما فعلنا في المثال الثالث. وسؤال آخر: متى تكون القوة الدافعة صفراً؟ عندما يكون المجال موازياً لمستوى الملف، فالزاوية تسعون وجيب تمامها صفر، فلا يخترق الملف أي فيض مهما تغيرت كثافته.
+خلاصة الصفحة.
+الزاوية مع مستوى الملف تطرح من تسعين لنحصل على θ.
+إذا أعطي معدل تغير B مباشرة فلا نقسم على الزمن.
+المثال الرابع: موجب صفر فاصلة صفر ستة اثنين ثمانية فولط، موجبة لأن الفيض يتناقص.
+السؤال الأول: سالب واحد فاصلة أربعة واحد ثلاثة فولط، ثم سالب صفر فاصلة سبعة صفر ستة خمسة فولط.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص38 · الحث الكهرومغناطيسي</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثاني الحث الكهرومغناطيسي. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثاني · الحث الكهرومغناطيسي · صفحة 38</span>
+<h1>السؤال السادس: الطاقة ومعامل الحث الذاتي، وقوانين الحث المتبادل، والمثال السادس (المطلوب الأول)</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/38.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، نحل في هذه الصفحة مسألة نحسب فيها معامل الحث الذاتي من الطاقة المختزنة، ثم ندخل المجموعة الخامسة والأخيرة من المسائل: الحث المتبادل، فنتعرف على قوانينها وملاحظاتها، ونبدأ المثال السادس بحساب المعدل الزمني لتغير التيار لحظة إغلاق الدائرة.</p>
+</section>
+<section>
+<h2>أولاً: السؤال السادس</h2>
+<p>نص المسألة: الطاقة المغناطيسية المختزنة في ملف ثلاثمئة وستون جولاً عندما كان التيار فيه عشرين أمبيراً. احسب معامل الحث الذاتي، ومعدل القوة الدافعة المحتثة إذا انعكس التيار خلال صفر فاصلة واحد من الثانية.</p>
+<ul><li>المعطيات: PE = 360 J</li><li>I = 20 A</li><li>Δt = 0.1 s</li></ul>
+<p>المطلوب الأول: القانون الذي يربط الطاقة بالتيار و L هو قانون الطاقة المختزنة، فنعوض فيه ونستخرج L:</p>
+<div class="f">360 = ½ × L × (20)² = 200 L  ⟹  L = 1.8 H<small>ثلاثمئة وستون يساوي نصفاً في L في أربعمئة، أي مئتين L، فمعامل الحث الذاتي يساوي واحد فاصلة ثمانية هنري.</small></div>
+<p>خطوات الحساب: مربع عشرين أربعمئة، ونصف أربعمئة مئتان، فيكون ثلاثمئة وستون مقسوماً على مئتين، وهو واحد فاصلة ثمانية هنري. وهذا معامل حث كبير، يعني ملفاً كبيراً بقلب حديدي.</p>
+<p>المطلوب الثاني: انعكاس التيار، فالتغير من موجب عشرين إلى سالب عشرين:</p>
+<div class="f">ΔI = (−20) − (20) = −40 A<small>التغير في التيار يساوي سالب عشرين ناقص عشرين، ويساوي سالب أربعين أمبيراً.</small></div>
+<div class="f">εind = −L ΔI/Δt = −1.8 × (−40 / 0.1) = 720 V<small>القوة الدافعة تساوي سالب واحد فاصلة ثمانية في سالب أربعين على صفر فاصلة واحد، وتساوي سبعمئة وعشرين فولطاً.</small></div>
+<p>قيمة كبيرة جداً! سالب أربعين على صفر فاصلة واحد يساوي سالب أربعمئة أمبير لكل ثانية، وفي واحد فاصلة ثمانية يعطي سبعمئة وعشرين. وهذا يوضح لماذا تكون القوة الدافعة الذاتية خطيرة في الملفات الكبيرة عند تغير التيار بسرعة، كما رأينا في نشاط مصباح النيون.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;self&quot;, &quot;L&quot;: 1.8, &quot;R&quot;: 1, &quot;V&quot;: 20, &quot;sw&quot;: &quot;on&quot;})">🔬 ملف معامل حثه واحد فاصلة ثمانية هنري وتياره الثابت عشرون أمبيراً: راقب الطاقة المختزنة</button>
+<p>ملاحظة على الإشارة: القوة الدافعة هنا موجبة، لأن التغير في التيار سالب، والسالب في السالب موجب. ومعناها الفيزيائي أن الملف يحاول أن يحافظ على التيار باتجاهه الأصلي، فيقاوم انعكاسه. وتذكر أن المقصود بالمعدل في نص السؤال هو المعدل الزمني، أي إننا نفترض أن التيار تغير بانتظام خلال صفر فاصلة واحد من الثانية.</p>
+<p>وسؤال إضافي للتدريب: ما الفيض الكلي المرتبط بالملف عندما يكون التيار عشرين أمبيراً؟ من العلاقة N ΦB تساوي L I، يكون الفيض الكلي واحد فاصلة ثمانية في عشرين، أي ستة وثلاثين ويبر. ولو أعطينا عدد اللفات لقسمنا عليه لنحصل على الفيض الذي يخترق اللفة الواحدة، كما فعلنا في المثال الخامس.</p>
+</section>
+<section>
+<h2>ثانياً: المجموعة الخامسة، قوانين الحث المتبادل</h2>
+<p>عندنا قانونان رئيسان. الأول القوة الدافعة المحتثة في الملف الثانوي، والثاني معامل الحث المتبادل في حالة الترابط المغناطيسي التام:</p>
+<div class="f">εind2 = −M ΔI1/Δt<small>القوة الدافعة في الملف الثانوي تساوي سالب M في المعدل الزمني لتغير تيار الملف الابتدائي.</small></div>
+<div class="f">M = √(L1 × L2)<small>معامل الحث المتبادل يساوي الجذر التربيعي لحاصل ضرب L1 في L2.</small></div>
+<ul><li>M واحد للملفين، ويقاس بالهنري.</li><li>لا تتولد قوة دافعة في الملف الثانوي إلا عند تغير تيار الملف الابتدائي.</li><li>القانون M = √(L1 L2) للترابط المغناطيسي التام فقط، كالملفين على حلقة حديد مقفلة.</li><li>نحسب معدل تغير تيار الابتدائي من دائرة الابتدائي، باستعمال معادلة الدائرة، ثم نعوضه في قانون الثانوي.</li><li>إذا أعطيت القوة الدافعة في الثانوي عند تزايد تيار الابتدائي فنعوضها بإشارة سالبة.</li></ul>
+<p>والفكرة العامة: الملف الابتدائي يعامل كأنه ملف حث ذاتي عادي مع بطارية ومقاومة، فنطبق عليه قوانين المجموعة الرابعة، ثم نأخذ معدل تغير تياره وننقله إلى الملف الثانوي عبر M. فالمسألة جسر بين دائرتين.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;mutual&quot;, &quot;sw&quot;: &quot;on&quot;})">🔬 الملف الابتدائي مع بطارية، والملف الثانوي يتأثر لحظة الإغلاق فقط</button>
+<p>ومن أهم تطبيقات الحث المتبادل المحولة الكهربائية، التي ستدرسها لاحقاً، فهي ملفان على قلب حديدي مقفل، يغذى الابتدائي بتيار متناوب فيتولد في الثانوي تيار متناوب. ولو غذيناه بتيار مستمر ثابت لما تولد في الثانوي شيء، لأن التيار الثابت لا يغير الفيض.</p>
+</section>
+<section>
+<h2>ثالثاً: المثال السادس، المطلوب الأول</h2>
+<p>نص المسألة: ملفان متجاوران ملفوفان حول حلقة مقفلة من الحديد المطاوع. ربط بين طرفي الملف الابتدائي بطارية فرق جهدها مئة فولط ومفتاح على التوالي. معامل الحث الذاتي للملف الابتدائي صفر فاصلة خمسة هنري ومقاومته عشرون أوم. احسب: المعدل الزمني لتغير التيار في الابتدائي لحظة إغلاق الدائرة، ومعامل الحث المتبادل إذا تولدت في الثانوي قوة دافعة أربعون فولطاً لحظة الإغلاق، والتيار الثابت في الابتدائي، ومعامل الحث الذاتي للملف الثانوي.</p>
+<ul><li>المعطيات: Vapp = 100 V</li><li>L1 = 0.5 H</li><li>R = 20 Ω</li><li>εind2 = 40 V لحظة الإغلاق</li><li>الملفان على حلقة حديد مقفلة، أي ترابط مغناطيسي تام.</li></ul>
+<p>التهيئة: لحظة إغلاق الدائرة يكون التيار الآني صفراً، لأن الملف يمنع التيار من القفز فجأة، فيكون فرق الجهد على المقاومة صفراً، وتكون الفولطية كلها على الملف.</p>
+<p>المطلوب الأول: نطبق معادلة دائرة الملف الابتدائي:</p>
+<div class="f">Vapp = L1 ΔI1/Δt + Iinst R  ⟹  100 = 0.5 × ΔI1/Δt + 0<small>الفولطية الموضوعة تساوي L1 في معدل تغير التيار زائد التيار الآني في المقاومة، فمئة يساوي صفر فاصلة خمسة في معدل تغير التيار زائد صفر.</small></div>
+<div class="f">ΔI1/Δt = 100 / 0.5 = 200 A/s<small>معدل تغير التيار يساوي مئة مقسوماً على صفر فاصلة خمسة، ويساوي مئتي أمبير لكل ثانية.</small></div>
+<p>تشبيه للتوضيح: تخيل سيارة متوقفة عند إشارة المرور، فلحظة انطلاقها تكون سرعتها صفراً لكن تسارعها أكبر ما يمكن. وكذلك التيار لحظة الإغلاق: مقداره صفر، لكن معدل تغيره أكبر ما يمكن. فلا تخلط بين مقدار التيار ومعدل تغيره.</p>
+<p>هذا هو أكبر معدل لتغير التيار في الدائرة كلها، لأنه لحظة الإغلاق تكون الفولطية كلها مسخرة لتغيير التيار، وبعدها يأخذ فرق الجهد على المقاومة جزءاً منها فيقل المعدل تدريجياً حتى يصبح صفراً عند ثبوت التيار. وسنكمل باقي المطاليب في الصفحة القادمة.</p>
+<p>ولماذا لا نستعمل قانون أوم هنا فنقسم مئة على عشرين؟ لأن قانون أوم بهذه الصورة يعطي التيار الثابت فقط، بعد أن تنتهي مرحلة النمو، أما لحظة الإغلاق فالتيار صفر، والملف هو الذي يأخذ الفولطية كلها. وسنستعمل قانون أوم في المطلوب الثالث عندما نسأل عن التيار الثابت.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;self&quot;, &quot;L&quot;: 0.5, &quot;R&quot;: 20, &quot;V&quot;: 100, &quot;sw&quot;: &quot;on&quot;})">🔬 دائرة الملف الابتدائي: معدل تغير التيار لحظة الإغلاق مئتا أمبير لكل ثانية</button>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>السؤال السادس: L = 1.8 H و εind = 720 V عند انعكاس التيار.</li><li>قوانين الحث المتبادل: εind2 = −M ΔI1/Δt و M = √(L1 L2) للترابط التام.</li><li>لحظة الإغلاق التيار الآني صفر، فمعدل تغير التيار يساوي Vapp/L1.</li><li>المثال السادس المطلوب الأول: مئتا أمبير لكل ثانية.</li></ul>
+</section>
+<nav><a href="../37/index.html">→ الصفحة 37</a><a href="../39/index.html">الصفحة 39 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 38. السؤال السادس: الطاقة ومعامل الحث الذاتي، وقوانين الحث المتبادل، والمثال السادس (المطلوب الأول).
+عزيزي الطالب، نحل في هذه الصفحة مسألة نحسب فيها معامل الحث الذاتي من الطاقة المختزنة، ثم ندخل المجموعة الخامسة والأخيرة من المسائل: الحث المتبادل، فنتعرف على قوانينها وملاحظاتها، ونبدأ المثال السادس بحساب المعدل الزمني لتغير التيار لحظة إغلاق الدائرة.
+أولاً: السؤال السادس.
+نص المسألة: الطاقة المغناطيسية المختزنة في ملف ثلاثمئة وستون جولاً عندما كان التيار فيه عشرين أمبيراً. احسب معامل الحث الذاتي، ومعدل القوة الدافعة المحتثة إذا انعكس التيار خلال صفر فاصلة واحد من الثانية.
+المعطيات: PE = 360 J.
+I = 20 A.
+Δt = 0.1 s.
+المطلوب الأول: القانون الذي يربط الطاقة بالتيار و L هو قانون الطاقة المختزنة، فنعوض فيه ونستخرج L:.
+ثلاثمئة وستون يساوي نصفاً في L في أربعمئة، أي مئتين L، فمعامل الحث الذاتي يساوي واحد فاصلة ثمانية هنري.
+خطوات الحساب: مربع عشرين أربعمئة، ونصف أربعمئة مئتان، فيكون ثلاثمئة وستون مقسوماً على مئتين، وهو واحد فاصلة ثمانية هنري. وهذا معامل حث كبير، يعني ملفاً كبيراً بقلب حديدي.
+المطلوب الثاني: انعكاس التيار، فالتغير من موجب عشرين إلى سالب عشرين:.
+التغير في التيار يساوي سالب عشرين ناقص عشرين، ويساوي سالب أربعين أمبيراً.
+القوة الدافعة تساوي سالب واحد فاصلة ثمانية في سالب أربعين على صفر فاصلة واحد، وتساوي سبعمئة وعشرين فولطاً.
+قيمة كبيرة جداً! سالب أربعين على صفر فاصلة واحد يساوي سالب أربعمئة أمبير لكل ثانية، وفي واحد فاصلة ثمانية يعطي سبعمئة وعشرين. وهذا يوضح لماذا تكون القوة الدافعة الذاتية خطيرة في الملفات الكبيرة عند تغير التيار بسرعة، كما رأينا في نشاط مصباح النيون.
+ملاحظة على الإشارة: القوة الدافعة هنا موجبة، لأن التغير في التيار سالب، والسالب في السالب موجب. ومعناها الفيزيائي أن الملف يحاول أن يحافظ على التيار باتجاهه الأصلي، فيقاوم انعكاسه. وتذكر أن المقصود بالمعدل في نص السؤال هو المعدل الزمني، أي إننا نفترض أن التيار تغير بانتظام خلال صفر فاصلة واحد من الثانية.
+وسؤال إضافي للتدريب: ما الفيض الكلي المرتبط بالملف عندما يكون التيار عشرين أمبيراً؟ من العلاقة N ΦB تساوي L I، يكون الفيض الكلي واحد فاصلة ثمانية في عشرين، أي ستة وثلاثين ويبر. ولو أعطينا عدد اللفات لقسمنا عليه لنحصل على الفيض الذي يخترق اللفة الواحدة، كما فعلنا في المثال الخامس.
+ثانياً: المجموعة الخامسة، قوانين الحث المتبادل.
+عندنا قانونان رئيسان. الأول القوة الدافعة المحتثة في الملف الثانوي، والثاني معامل الحث المتبادل في حالة الترابط المغناطيسي التام:.
+القوة الدافعة في الملف الثانوي تساوي سالب M في المعدل الزمني لتغير تيار الملف الابتدائي.
+معامل الحث المتبادل يساوي الجذر التربيعي لحاصل ضرب L1 في L2.
+M واحد للملفين، ويقاس بالهنري.
+لا تتولد قوة دافعة في الملف الثانوي إلا عند تغير تيار الملف الابتدائي.
+القانون M = √(L1 L2) للترابط المغناطيسي التام فقط، كالملفين على حلقة حديد مقفلة.
+نحسب معدل تغير تيار الابتدائي من دائرة الابتدائي، باستعمال معادلة الدائرة، ثم نعوضه في قانون الثانوي.
+إذا أعطيت القوة الدافعة في الثانوي عند تزايد تيار الابتدائي فنعوضها بإشارة سالبة.
+والفكرة العامة: الملف الابتدائي يعامل كأنه ملف حث ذاتي عادي مع بطارية ومقاومة، فنطبق عليه قوانين المجموعة الرابعة، ثم نأخذ معدل تغير تياره وننقله إلى الملف الثانوي عبر M. فالمسألة جسر بين دائرتين.
+ومن أهم تطبيقات الحث المتبادل المحولة الكهربائية، التي ستدرسها لاحقاً، فهي ملفان على قلب حديدي مقفل، يغذى الابتدائي بتيار متناوب فيتولد في الثانوي تيار متناوب. ولو غذيناه بتيار مستمر ثابت لما تولد في الثانوي شيء، لأن التيار الثابت لا يغير الفيض.
+ثالثاً: المثال السادس، المطلوب الأول.
+نص المسألة: ملفان متجاوران ملفوفان حول حلقة مقفلة من الحديد المطاوع. ربط بين طرفي الملف الابتدائي بطارية فرق جهدها مئة فولط ومفتاح على التوالي. معامل الحث الذاتي للملف الابتدائي صفر فاصلة خمسة هنري ومقاومته عشرون أوم. احسب: المعدل الزمني لتغير التيار في الابتدائي لحظة إغلاق الدائرة، ومعامل الحث المتبادل إذا تولدت في الثانوي قوة دافعة أربعون فولطاً لحظة الإغلاق، والتيار الثابت في الابتدائي، ومعامل الحث الذاتي للملف الثانوي.
+المعطيات: Vapp = 100 V.
+L1 = 0.5 H.
+R = 20 Ω.
+εind2 = 40 V لحظة الإغلاق.
+الملفان على حلقة حديد مقفلة، أي ترابط مغناطيسي تام.
+التهيئة: لحظة إغلاق الدائرة يكون التيار الآني صفراً، لأن الملف يمنع التيار من القفز فجأة، فيكون فرق الجهد على المقاومة صفراً، وتكون الفولطية كلها على الملف.
+المطلوب الأول: نطبق معادلة دائرة الملف الابتدائي:.
+الفولطية الموضوعة تساوي L1 في معدل تغير التيار زائد التيار الآني في المقاومة، فمئة يساوي صفر فاصلة خمسة في معدل تغير التيار زائد صفر.
+معدل تغير التيار يساوي مئة مقسوماً على صفر فاصلة خمسة، ويساوي مئتي أمبير لكل ثانية.
+تشبيه للتوضيح: تخيل سيارة متوقفة عند إشارة المرور، فلحظة انطلاقها تكون سرعتها صفراً لكن تسارعها أكبر ما يمكن. وكذلك التيار لحظة الإغلاق: مقداره صفر، لكن معدل تغيره أكبر ما يمكن. فلا تخلط بين مقدار التيار ومعدل تغيره.
+هذا هو أكبر معدل لتغير التيار في الدائرة كلها، لأنه لحظة الإغلاق تكون الفولطية كلها مسخرة لتغيير التيار، وبعدها يأخذ فرق الجهد على المقاومة جزءاً منها فيقل المعدل تدريجياً حتى يصبح صفراً عند ثبوت التيار. وسنكمل باقي المطاليب في الصفحة القادمة.
+ولماذا لا نستعمل قانون أوم هنا فنقسم مئة على عشرين؟ لأن قانون أوم بهذه الصورة يعطي التيار الثابت فقط، بعد أن تنتهي مرحلة النمو، أما لحظة الإغلاق فالتيار صفر، والملف هو الذي يأخذ الفولطية كلها. وسنستعمل قانون أوم في المطلوب الثالث عندما نسأل عن التيار الثابت.
+خلاصة الصفحة.
+السؤال السادس: L = 1.8 H و εind = 720 V عند انعكاس التيار.
+قوانين الحث المتبادل: εind2 = −M ΔI1/Δt و M = √(L1 L2) للترابط التام.
+لحظة الإغلاق التيار الآني صفر، فمعدل تغير التيار يساوي Vapp/L1.
+المثال السادس المطلوب الأول: مئتا أمبير لكل ثانية.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

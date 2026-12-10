@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص39 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 39</span>
+<h1>السؤال الحادي عشر: السعة التي تجعل الفولطية تتأخر بزاوية π/4، وقوانين دائرة R-L-C المتوازية</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/39.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نحل المطلوب الأخير من السؤال الحادي عشر، وهو مطلوب ذكي يغير السعة فيخرج الدائرة من الرنين إلى خصائص سعوية. ثم ننتقل إلى المجموعة الخامسة والأخيرة من المسائل: دائرة R-L-C المتوازية، ونراجع قوانينها الستة.</p>
+</section>
+<section>
+<h2>أولاً: المطلوب الخامس، فهم السؤال</h2>
+<p>المطلوب: سعة المتسعة التي تجعل متجه الطور للفولطية الكلية يتأخر عن متجه الطور للتيار بزاوية باي على أربعة. نترجم ذلك فيزيائياً: الفولطية تتأخر عن التيار يعني خصائص سعوية، أي زاوية فرق الطور سالبة. وباي على أربعة راديان تساوي خمساً وأربعين درجة. إذن فاي تساوي سالب خمس وأربعين درجة.</p>
+<p>وما الذي تغير وما الذي بقي ثابتاً؟ تغيرت السعة فقط، فتغيرت رادة السعة. أما رادة الحث فتبقى ألفي أوم، لأن التردد الزاوي ثابت ومعامل الحث ثابت. والمقاومة ثابتة خمسمئة أوم. هذا التمييز بين الثابت والمتغير هو سر هذا النوع من المطاليب.</p>
+</section>
+<section>
+<h2>ثانياً: الحل خطوة خطوة</h2>
+<p>نستعمل ظل الزاوية، لأنه يربط الرادتين بالمقاومة مباشرة، وظل سالب خمس وأربعين يساوي سالب واحد.</p>
+<div class="f">tanΦ = (XL − XC)/R → tan(−45°) = (2000 − XC)/500 → −1 = (2000 − XC)/500<small>ظل فاي يساوي رادة الحث ناقص رادة السعة على المقاومة، وظل سالب خمس وأربعين يساوي ألفين ناقص رادة السعة على خمسمئة، أي سالب واحد.</small></div>
+<div class="f">2000 − XC = −500 → XC = 2500 Ω<small>ألفان ناقص رادة السعة يساوي سالب خمسمئة، إذن رادة السعة ألفان وخمسمئة أوم.</small></div>
+<p>منطقي: رادة السعة أصبحت أكبر من رادة الحث، فالخصائص سعوية كما طلب السؤال. ثم نحسب السعة:</p>
+<div class="f">XC = 1/(ωC) → 2500 = 1/(10⁴ × C) → C = 1/(25×10⁶) = 4×10⁻⁸ F = 40 nF<small>رادة السعة تساوي واحداً على أوميغا في السعة، ألفان وخمسمئة تساوي واحداً على عشرة أس أربعة في السعة، إذن السعة واحد على خمسة وعشرين في عشرة أس ستة، تساوي أربعة في عشرة أس سالب ثمانية فاراد، أي أربعين نانوفاراد.</small></div>
+<p>لاحظ: السعة قلّت من خمسين إلى أربعين نانوفاراد، فازدادت رادة السعة، لأن رادة السعة تتناسب عكسياً مع السعة. وفي زاوية خمس وأربعين درجة يكون مقدار الرادة المحصلة مساوياً للمقاومة، خمسمئة أوم، فمثلث الممانعة متساوي الساقين.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 500, &quot;L&quot;: 200, &quot;C&quot;: 0.05, &quot;f&quot;: 1591.5, &quot;Vm&quot;: 566})">🔬 قبل التغيير: سعة خمسين نانوفاراد ورنين</button>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 500, &quot;L&quot;: 200, &quot;C&quot;: 0.04, &quot;f&quot;: 1591.5, &quot;Vm&quot;: 566})">🔬 بعد التغيير: سعة أربعين نانوفاراد والفولطية تتأخر بخمس وأربعين درجة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>انتبه لكلمتي يتقدم ويتأخر: الفولطية تتقدم على التيار تعني فاي موجبة وخصائص حثية، والفولطية تتأخر عن التيار تعني فاي سالبة وخصائص سعوية. ولو أخذت الزاوية موجبة هنا لخرجت رادة السعة ألفاً وخمسمئة، وهذا جواب خاطئ.</div>
+</section>
+<section>
+<h2>ثالثاً: قوانين دائرة R-L-C المتوازية</h2>
+<p>ننتقل الآن إلى التوازي. تذكر الفكرة الأساسية: الفولطية واحدة على كل الفروع، فهي المحور المرجعي، والتيارات تختلف. لذلك نبدأ دائماً بحساب تيار كل فرع من قانون أوم:</p>
+<div class="f">IR = V/R ,  IL = V/XL ,  IC = V/XC<small>تيار المقاومة يساوي الفولطية على المقاومة، وتيار المحث يساوي الفولطية على رادة الحث، وتيار المتسعة يساوي الفولطية على رادة السعة.</small></div>
+<p>ثم التيار الرئيس بالجمع الاتجاهي، وزاوية الطور من مثلث التيارات:</p>
+<div class="f">IT² = IR² + (IC − IL)²<small>مربع التيار الرئيس يساوي مربع تيار المقاومة زائد مربع تيار المتسعة ناقص تيار المحث.</small></div>
+<div class="f">tanΦ = (IC − IL)/IR<small>ظل زاوية فرق الطور يساوي تيار المتسعة ناقص تيار المحث على تيار المقاومة.</small></div>
+<div class="f">Z = V/IT<small>الممانعة الكلية تساوي الفولطية على التيار الرئيس.</small></div>
+<div class="f">pf = cosΦ = IR/IT<small>عامل القدرة يساوي جتا فاي، يساوي تيار المقاومة على التيار الرئيس.</small></div>
+<p>والقدرة الحقيقية تستهلك في فرع المقاومة فقط، أما الظاهرية فهي المجهزة من المصدر للدائرة كلها:</p>
+<div class="f">Preal = IT V cosΦ = IR² R = V²/R ,  Papp = IT V<small>القدرة الحقيقية تساوي التيار الرئيس في الفولطية في جتا فاي، وتساوي مربع تيار المقاومة في المقاومة، وتساوي مربع الفولطية على المقاومة، والقدرة الظاهرية تساوي التيار الرئيس في الفولطية.</small></div>
+<p>ومن هذه القوانين نستنتج علاقة مفيدة جداً في المسائل: القدرة الحقيقية تساوي تيار المقاومة في الفولطية، لأن التيار الرئيس في جتا فاي يساوي تيار المقاومة. وسنستعملها في السؤالين السادس والتاسع.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>ملاحظات الملزمة: في التوازي الفولطية واحدة على جميع الفروع فهي المحور المرجعي. وإذا كان تيار المتسعة أكبر من تيار المحث فالخصائص سعوية، والعكس حثية. واكتب cosΦ ثم عوض الزاوية. ولا تنس أن البسط في الظل هو IC ناقص IL، عكس ترتيب دائرة التوالي.</div>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;R&quot;, &quot;f&quot;: 50, &quot;Vm&quot;: 340})">🔬 الفرع الأول: تيار المقاومة بطور الفولطية</button>
+</section>
+<section>
+<h2>رابعاً: لماذا تختلف دائرة التوازي عن دائرة التوالي؟</h2>
+<p>في التوالي كان التيار يمر في العناصر الثلاثة واحداً بعد الآخر، فهو الكمية المشتركة، وكانت الفولطيات تختلف في الطور. أما في التوازي فكل عنصر في فرع مستقل موصول مباشرة بالمصدر، فالفولطية مشتركة، والتيارات تختلف في الطور. لذلك تتبادل الكميات أدوارها: ما كان فولطية في التوالي يصبح تياراً في التوازي، وما كان رادة في المقام يصبح في البسط. فمثلاً، ظل الزاوية في التوالي هو XL ناقص XC على R، أما في التوازي فهو IC ناقص IL على IR. وفي التوالي الرنين يعطي أكبر تيار، وفي التوازي يعطي أصغر تيار رئيس.</p>
+<p>وانتبه عزيزي الطالب إلى أن عامل القدرة في الحالتين يساوي جيب تمام الزاوية بين الفولطية والتيار، فمعناه الفيزيائي واحد: نسبة ما يستهلك فعلاً إلى ما يجهز من المصدر.</p>
+<p>وتذكر أن رادة الحث ورادة السعة في دائرة التوازي تحسبان بالقوانين نفسها التي في التوالي: اثنين باي في التردد في معامل الحث، وواحد على اثنين باي في التردد في السعة. فالرادة خاصية العنصر نفسه، ولا تتغير بطريقة الربط. الذي يتغير هو طريقة جمع النتائج فقط.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في المطلوب الخامس من السؤال الحادي عشر، اكتب دائماً جملة: رادة الحث لا تتغير لثبوت التردد الزاوي ومعامل الحث الذاتي. هذه الجملة تبين للمصحح أنك فهمت لماذا عوضت ألفي أوم، وتحميك من الخطأ.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>تتأخر الفولطية عن التيار بزاوية π/4 يعني Φ = −45° وخصائص سعوية.</li><li>رادة الحث ثابتة 2000 Ω، فنجد XC = 2500 Ω و C = 40 nF.</li><li>قوانين التوازي: IR = V/R و IL = V/XL و IC = V/XC، و IT² = IR² + (IC − IL)².</li><li>tanΦ = (IC − IL)/IR، و Z = V/IT، و pf = IR/IT.</li><li>Preal = IR V = IR² R، و Papp = IT V.</li></ul>
+</section>
+<nav><a href="../38/index.html">→ الصفحة 38</a><a href="../40/index.html">الصفحة 40 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 39. السؤال الحادي عشر: السعة التي تجعل الفولطية تتأخر بزاوية π/4، وقوانين دائرة R-L-C المتوازية.
+عزيزي الطالب، في هذه الصفحة نحل المطلوب الأخير من السؤال الحادي عشر، وهو مطلوب ذكي يغير السعة فيخرج الدائرة من الرنين إلى خصائص سعوية. ثم ننتقل إلى المجموعة الخامسة والأخيرة من المسائل: دائرة R-L-C المتوازية، ونراجع قوانينها الستة.
+أولاً: المطلوب الخامس، فهم السؤال.
+المطلوب: سعة المتسعة التي تجعل متجه الطور للفولطية الكلية يتأخر عن متجه الطور للتيار بزاوية باي على أربعة. نترجم ذلك فيزيائياً: الفولطية تتأخر عن التيار يعني خصائص سعوية، أي زاوية فرق الطور سالبة. وباي على أربعة راديان تساوي خمساً وأربعين درجة. إذن فاي تساوي سالب خمس وأربعين درجة.
+وما الذي تغير وما الذي بقي ثابتاً؟ تغيرت السعة فقط، فتغيرت رادة السعة. أما رادة الحث فتبقى ألفي أوم، لأن التردد الزاوي ثابت ومعامل الحث ثابت. والمقاومة ثابتة خمسمئة أوم. هذا التمييز بين الثابت والمتغير هو سر هذا النوع من المطاليب.
+ثانياً: الحل خطوة خطوة.
+نستعمل ظل الزاوية، لأنه يربط الرادتين بالمقاومة مباشرة، وظل سالب خمس وأربعين يساوي سالب واحد.
+ظل فاي يساوي رادة الحث ناقص رادة السعة على المقاومة، وظل سالب خمس وأربعين يساوي ألفين ناقص رادة السعة على خمسمئة، أي سالب واحد.
+ألفان ناقص رادة السعة يساوي سالب خمسمئة، إذن رادة السعة ألفان وخمسمئة أوم.
+منطقي: رادة السعة أصبحت أكبر من رادة الحث، فالخصائص سعوية كما طلب السؤال. ثم نحسب السعة:.
+رادة السعة تساوي واحداً على أوميغا في السعة، ألفان وخمسمئة تساوي واحداً على عشرة أس أربعة في السعة، إذن السعة واحد على خمسة وعشرين في عشرة أس ستة، تساوي أربعة في عشرة أس سالب ثمانية فاراد، أي أربعين نانوفاراد.
+لاحظ: السعة قلّت من خمسين إلى أربعين نانوفاراد، فازدادت رادة السعة، لأن رادة السعة تتناسب عكسياً مع السعة. وفي زاوية خمس وأربعين درجة يكون مقدار الرادة المحصلة مساوياً للمقاومة، خمسمئة أوم، فمثلث الممانعة متساوي الساقين.
+ملاحظة للامتحان: انتبه لكلمتي يتقدم ويتأخر: الفولطية تتقدم على التيار تعني فاي موجبة وخصائص حثية، والفولطية تتأخر عن التيار تعني فاي سالبة وخصائص سعوية. ولو أخذت الزاوية موجبة هنا لخرجت رادة السعة ألفاً وخمسمئة، وهذا جواب خاطئ.
+ثالثاً: قوانين دائرة R-L-C المتوازية.
+ننتقل الآن إلى التوازي. تذكر الفكرة الأساسية: الفولطية واحدة على كل الفروع، فهي المحور المرجعي، والتيارات تختلف. لذلك نبدأ دائماً بحساب تيار كل فرع من قانون أوم:.
+تيار المقاومة يساوي الفولطية على المقاومة، وتيار المحث يساوي الفولطية على رادة الحث، وتيار المتسعة يساوي الفولطية على رادة السعة.
+ثم التيار الرئيس بالجمع الاتجاهي، وزاوية الطور من مثلث التيارات:.
+مربع التيار الرئيس يساوي مربع تيار المقاومة زائد مربع تيار المتسعة ناقص تيار المحث.
+ظل زاوية فرق الطور يساوي تيار المتسعة ناقص تيار المحث على تيار المقاومة.
+الممانعة الكلية تساوي الفولطية على التيار الرئيس.
+عامل القدرة يساوي جتا فاي، يساوي تيار المقاومة على التيار الرئيس.
+والقدرة الحقيقية تستهلك في فرع المقاومة فقط، أما الظاهرية فهي المجهزة من المصدر للدائرة كلها:.
+القدرة الحقيقية تساوي التيار الرئيس في الفولطية في جتا فاي، وتساوي مربع تيار المقاومة في المقاومة، وتساوي مربع الفولطية على المقاومة، والقدرة الظاهرية تساوي التيار الرئيس في الفولطية.
+ومن هذه القوانين نستنتج علاقة مفيدة جداً في المسائل: القدرة الحقيقية تساوي تيار المقاومة في الفولطية، لأن التيار الرئيس في جتا فاي يساوي تيار المقاومة. وسنستعملها في السؤالين السادس والتاسع.
+ملاحظة للامتحان: ملاحظات الملزمة: في التوازي الفولطية واحدة على جميع الفروع فهي المحور المرجعي. وإذا كان تيار المتسعة أكبر من تيار المحث فالخصائص سعوية، والعكس حثية. واكتب cosΦ ثم عوض الزاوية. ولا تنس أن البسط في الظل هو IC ناقص IL، عكس ترتيب دائرة التوالي.
+رابعاً: لماذا تختلف دائرة التوازي عن دائرة التوالي؟.
+في التوالي كان التيار يمر في العناصر الثلاثة واحداً بعد الآخر، فهو الكمية المشتركة، وكانت الفولطيات تختلف في الطور. أما في التوازي فكل عنصر في فرع مستقل موصول مباشرة بالمصدر، فالفولطية مشتركة، والتيارات تختلف في الطور. لذلك تتبادل الكميات أدوارها: ما كان فولطية في التوالي يصبح تياراً في التوازي، وما كان رادة في المقام يصبح في البسط. فمثلاً، ظل الزاوية في التوالي هو XL ناقص XC على R، أما في التوازي فهو IC ناقص IL على IR. وفي التوالي الرنين يعطي أكبر تيار، وفي التوازي يعطي أصغر تيار رئيس.
+وانتبه عزيزي الطالب إلى أن عامل القدرة في الحالتين يساوي جيب تمام الزاوية بين الفولطية والتيار، فمعناه الفيزيائي واحد: نسبة ما يستهلك فعلاً إلى ما يجهز من المصدر.
+وتذكر أن رادة الحث ورادة السعة في دائرة التوازي تحسبان بالقوانين نفسها التي في التوالي: اثنين باي في التردد في معامل الحث، وواحد على اثنين باي في التردد في السعة. فالرادة خاصية العنصر نفسه، ولا تتغير بطريقة الربط. الذي يتغير هو طريقة جمع النتائج فقط.
+ملاحظة للامتحان: في المطلوب الخامس من السؤال الحادي عشر، اكتب دائماً جملة: رادة الحث لا تتغير لثبوت التردد الزاوي ومعامل الحث الذاتي. هذه الجملة تبين للمصحح أنك فهمت لماذا عوضت ألفي أوم، وتحميك من الخطأ.
+خلاصة الصفحة.
+تتأخر الفولطية عن التيار بزاوية π/4 يعني Φ = −45° وخصائص سعوية.
+رادة الحث ثابتة 2000 Ω، فنجد XC = 2500 Ω و C = 40 nF.
+قوانين التوازي: IR = V/R و IL = V/XL و IC = V/XC، و IT² = IR² + (IC − IL)².
+tanΦ = (IC − IL)/IR، و Z = V/IT، و pf = IR/IT.
+Preal = IR V = IR² R، و Papp = IT V.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

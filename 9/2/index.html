@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص2 · الفيزياء النووية</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل التاسع الفيزياء النووية. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل التاسع · الفيزياء النووية · صفحة 2</span>
+<h1>النوى الثقيلة والخفيفة، وتكافؤ الكتلة والطاقة، وشحنة النواة ونصف قطرها وكثافتها</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/2.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>في هذه الصفحة نتعرف على خصائص النواة واحدة بعد الأخرى: ماذا نقصد بالنواة الثقيلة والخفيفة؟ وكيف تتحول الكتلة إلى طاقة؟ وما شحنة النواة؟ وما نصف قطرها وحجمها؟ ثم نختم بنتيجة مدهشة: كثافة النواة ثابتة تقريباً لجميع النوى، وهي أكبر من كثافة الماء بمئتين وثلاثين ألف مليار مرة تقريباً.</p>
+</section>
+<section>
+<h2>أولاً: النواة الثقيلة والمتوسطة والخفيفة</h2>
+<p>هذه أوصاف بسيطة لكنها جاءت وزارياً. عندما نقول إن النواة ثقيلة نقصد أن عددها الكتلي أو كتلتها كبيرة، مثل اليورانيوم والرصاص. وعندما نقول متوسطة نقصد أن عددها الكتلي متوسط، مثل الحديد. وعندما نقول خفيفة نقصد أن عددها الكتلي صغير، مثل الهيدروجين والهيليوم.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري (ألفين وواحد وعشرين، الدور الثالث، تطبيقي): المقصود أن عددها الكتلي، أو كتلتها، كبير أو متوسط أو صغير على التوالي.</div>
+</section>
+<section>
+<h2>ثانياً: العلاقة بين الكتلة والطاقة</h2>
+<p>تذكر من فصل النسبية علاقة أينشتاين الشهيرة في تكافؤ الكتلة والطاقة. هذه العلاقة تقول إن الكتلة شكل من أشكال الطاقة، فيمكن أن تتحول الكتلة إلى طاقة، والعكس صحيح أيضاً. ومثلها كمثل العملة: الدينار والدولار عملتان مختلفتان، لكن بينهما سعر صرف ثابت. وسعر الصرف بين الكتلة والطاقة هو مربع سرعة الضوء، وهو عدد ضخم جداً، لذلك فإن كتلة صغيرة جداً تكافئ طاقة هائلة.</p>
+<div class="f">E = m c²<small>الطاقة تساوي الكتلة في مربع سرعة الضوء.</small></div>
+<p>حيث c سرعة الضوء في الفراغ، وتساوي ثلاثة في عشرة أس ثمانية متر لكل ثانية. وفي الفيزياء النووية نستعمل الكتل بوحدة u، والطاقة بوحدة المليون إلكترون فولت MeV. وقد وجد أن الطاقة المكافئة لكتلة مقدارها وحدة كتلة ذرية واحدة تساوي تقريباً تسعمئة وواحداً وثلاثين مليون إلكترون فولت. لذلك نكتب مربع سرعة الضوء بهذه الصورة العملية:</p>
+<div class="f">c² = 931 MeV/u<small>مربع سرعة الضوء يساوي تسعمئة وواحداً وثلاثين مليون إلكترون فولت لكل وحدة كتلة ذرية.</small></div>
+<p>وهذا يسهل الحسابات كثيراً: إذا كانت الكتلة بوحدة u نضربها في تسعمئة وواحد وثلاثين فنحصل مباشرة على الطاقة بوحدة MeV. أما إذا كانت الكتلة بالكيلوغرام فنضربها في مربع ثلاثة في عشرة أس ثمانية فنحصل على الطاقة بالجول. وللتحويل بين الوحدتين:</p>
+<div class="f">1 MeV = 10⁶ eV = 1.6×10⁻¹³ J<small>المليون إلكترون فولت يساوي عشرة أس ستة إلكترون فولت، ويساوي واحداً وستة من عشرة في عشرة أس سالب ثلاثة عشر جولاً.</small></div>
+</section>
+<section>
+<h2>ثالثاً: شحنة النواة</h2>
+<p>النواة فيها بروتونات ونيوترونات، والنيوترون شحنته صفر، فلا يسهم في الشحنة. إذن شحنة النواة هي مجموع شحنات بروتوناتها فقط. وكل بروتون شحنته موجبة تساوي e، أي واحداً وستة من عشرة في عشرة أس سالب تسعة عشر كولوم. فإذا كان في النواة Z من البروتونات تكون شحنتها:</p>
+<div class="f">q = Z e<small>شحنة النواة تساوي العدد الذري في شحنة البروتون.</small></div>
+<p>ولهذا السبب تكون نواة أي ذرة موجبة الشحنة دائماً. فنواة الألمنيوم مثلاً شحنتها ثلاثة عشر مضروبة في شحنة البروتون. وانتبه في المسائل: نستعمل العدد الأسفل Z للشحنة، لا العدد الأعلى.</p>
+</section>
+<section>
+<h2>رابعاً: نصف قطر النواة وحجمها</h2>
+<p>كيف نقيس شيئاً لا نراه؟ أجرى رذرفورد أول تجربة لتقدير حجم النواة ونصف قطرها، عن طريق استطارة جسيمات ألفا من نوى ذرات الذهب: قذف رقيقة ذهب بجسيمات ألفا ودرس كيف ترتد وتنحرف، ومن مدى اقترابها من النواة قدر حجمها. وتوصل من تجربته ومن تجارب أخرى إلى أن معظم النوى ذوات شكل كروي تقريباً، وأن نصف قطر النواة يتناسب طردياً مع الجذر التكعيبي للعدد الكتلي:</p>
+<div class="f">R = r0 ∛A ، r0 = 1.2×10⁻¹⁵ m<small>نصف قطر النواة يساوي ثابت نصف القطر في الجذر التكعيبي للعدد الكتلي، وثابت نصف القطر يساوي واحداً واثنين من عشرة في عشرة أس سالب خمسة عشر متراً.</small></div>
+<p>ولماذا الجذر التكعيبي؟ تخيل أنك تجمع كرات زجاجية صغيرة متلاصقة لتصنع كرة كبيرة. إذا ضاعفت عدد الكرات ثماني مرات يتضاعف حجم الكرة الكبيرة ثماني مرات، لكن نصف قطرها يتضاعف مرتين فقط، لأن الحجم يتناسب مع مكعب نصف القطر. وهذا بالضبط حال النواة، فالنيوكليونات متراصة فيها كالكرات المتلاصقة.</p>
+<p>ولأن الأبعاد النووية صغيرة جداً، بحدود عشرة أس سالب خمسة عشر متراً، نستعمل وحدة خاصة اسمها الفيمتومتر أو الفيرمي، ويرمز لها F، وهي تساوي عشرة أس سالب خمسة عشر متراً. فيمكن كتابة القانون بالمتر أو بالفيرمي:</p>
+<div class="f">R = 1.2×10⁻¹⁵ ∛A (m) ، R = 1.2 ∛A (F)<small>نصف القطر بالمتر يساوي واحداً واثنين من عشرة في عشرة أس سالب خمسة عشر في الجذر التكعيبي للعدد الكتلي، وبالفيرمي يساوي واحداً واثنين من عشرة في الجذر التكعيبي للعدد الكتلي.</small></div>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;nucleus&quot;, &quot;Z&quot;: 29, &quot;A&quot;: 64})">🔬 شاهد نصف قطر نواة النحاس ثم غيّر العدد الكتلي ولاحظ نمو نصف القطر ببطء</button>
+</section>
+<section>
+<h2>خامساً: اشتقاق حجم النواة وكثافتها</h2>
+<p>هذا اشتقاق مطلوب: اشتق علاقة حجم النواة بدلالة عددها الكتلي، ثم بيّن أن كثافة النواة التقريبية لا تعتمد على العدد الكتلي. النواة كرة، وحجم الكرة أربعة أثلاث باي في مكعب نصف القطر:</p>
+<div class="f">V = (4/3) π R³<small>الحجم يساوي أربعة على ثلاثة في باي في مكعب نصف القطر.</small></div>
+<p>وبما أن R يساوي r0 في الجذر التكعيبي لـ A، فعند تكعيب الطرفين يختفي الجذر التكعيبي ويصبح مكعب نصف القطر يساوي مكعب r0 في A. نعوض في قانون الحجم:</p>
+<div class="f">V = (4/3) π r0³ A<small>حجم النواة يساوي أربعة على ثلاثة في باي في مكعب ثابت نصف القطر في العدد الكتلي.</small></div>
+<p>إذن حجم النواة يتناسب طردياً مع العدد الكتلي. والآن الكثافة تساوي الكتلة على الحجم. والكتلة التقريبية للنواة A في u. نعوض الكتلة والحجم:</p>
+<div class="f">ρ = m′/V = A u / ((4/3) π r0³ A) = u / ((4/3) π r0³)<small>الكثافة تساوي العدد الكتلي في وحدة الكتلة الذرية مقسوماً على أربعة أثلاث باي في مكعب ثابت نصف القطر في العدد الكتلي، فيختصر العدد الكتلي من البسط والمقام.</small></div>
+<p>لاحظ أن A اختصر من البسط والمقام! أي إن الكثافة لا تعتمد على العدد الكتلي، فكل النوى، صغيرة كانت أو كبيرة، لها الكثافة نفسها تقريباً. وهذا منطقي إذا تذكرنا الكرات المتلاصقة: كيس فيه عشر كرات وكيس فيه ألف كرة من النوع نفسه لهما الكثافة نفسها. والآن نعوض الأرقام: البسط واحد وستة وستون من مئة في عشرة أس سالب سبعة وعشرين، والمقام أربعة أثلاث في ثلاثة وأربعة عشر من مئة في مكعب واحد واثنين من عشرة في عشرة أس سالب خمسة عشر، ويساوي سبعة واثنين وثلاثين من مئة تقريباً في عشرة أس سالب خمسة وأربعين.</p>
+<div class="f">ρ = 1.66×10⁻²⁷ / 7.235×10⁻⁴⁵ ≈ 2.3×10¹⁷ kg/m³<small>الكثافة تساوي واحداً وستة وستين من مئة في عشرة أس سالب سبعة وعشرين على سبعة ومئتين وخمسة وثلاثين من ألف في عشرة أس سالب خمسة وأربعين، أي اثنين وثلاثة من عشرة في عشرة أس سبعة عشر كيلوغراماً لكل متر مكعب تقريباً.</small></div>
+<p>كم هذه الكثافة كبيرة؟ كثافة الماء ألف كيلوغرام لكل متر مكعب، فكثافة النواة أكبر من كثافة الماء بنحو اثنين وثلاثة من عشرة في عشرة أس أربعة عشر مرة. ولو ملأنا ملعقة شاي صغيرة بمادة نووية لكانت كتلتها نحو مليار طن!</p>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;nucleus&quot;, &quot;Z&quot;: 92, &quot;A&quot;: 238})">🔬 ابنِ نواة اليورانيوم وقارن نصف قطرها بنصف قطر النحاس: العدد الكتلي تضاعف نحو أربع مرات ونصف القطر أقل من الضعف</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في الامتحان اكتب الاشتقاق بالتسلسل: قانون حجم الكرة، ثم تكعيب R، ثم التعويض، ثم الكثافة m′ على V، ثم اختصار A، ثم الجملة الختامية: الكثافة لا تعتمد على العدد الكتلي، وتساوي تقريباً اثنين وثلاثة من عشرة في عشرة أس سبعة عشر كيلوغراماً لكل متر مكعب.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>ثقيلة ومتوسطة وخفيفة تعني أن العدد الكتلي كبير ومتوسط وصغير على التوالي.</li><li>E = mc²، ووحدة الكتلة الذرية تكافئ تسعمئة وواحداً وثلاثين MeV.</li><li>شحنة النواة q = Ze، وهي موجبة دائماً.</li><li>نصف القطر R = r0 ∛A، والحجم V = (4/3)π r0³ A يتناسب طردياً مع A.</li><li>كثافة النواة ثابتة لا تعتمد على A، وتساوي تقريباً 2.3×10¹⁷ kg/m³.</li></ul>
+</section>
+<nav><a href="../1/index.html">→ الصفحة 1</a><a href="../3/index.html">الصفحة 3 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 2. النوى الثقيلة والخفيفة، وتكافؤ الكتلة والطاقة، وشحنة النواة ونصف قطرها وكثافتها.
+في هذه الصفحة نتعرف على خصائص النواة واحدة بعد الأخرى: ماذا نقصد بالنواة الثقيلة والخفيفة؟ وكيف تتحول الكتلة إلى طاقة؟ وما شحنة النواة؟ وما نصف قطرها وحجمها؟ ثم نختم بنتيجة مدهشة: كثافة النواة ثابتة تقريباً لجميع النوى، وهي أكبر من كثافة الماء بمئتين وثلاثين ألف مليار مرة تقريباً.
+أولاً: النواة الثقيلة والمتوسطة والخفيفة.
+هذه أوصاف بسيطة لكنها جاءت وزارياً. عندما نقول إن النواة ثقيلة نقصد أن عددها الكتلي أو كتلتها كبيرة، مثل اليورانيوم والرصاص. وعندما نقول متوسطة نقصد أن عددها الكتلي متوسط، مثل الحديد. وعندما نقول خفيفة نقصد أن عددها الكتلي صغير، مثل الهيدروجين والهيليوم.
+ملاحظة للامتحان: الجواب الوزاري (ألفين وواحد وعشرين، الدور الثالث، تطبيقي): المقصود أن عددها الكتلي، أو كتلتها، كبير أو متوسط أو صغير على التوالي.
+ثانياً: العلاقة بين الكتلة والطاقة.
+تذكر من فصل النسبية علاقة أينشتاين الشهيرة في تكافؤ الكتلة والطاقة. هذه العلاقة تقول إن الكتلة شكل من أشكال الطاقة، فيمكن أن تتحول الكتلة إلى طاقة، والعكس صحيح أيضاً. ومثلها كمثل العملة: الدينار والدولار عملتان مختلفتان، لكن بينهما سعر صرف ثابت. وسعر الصرف بين الكتلة والطاقة هو مربع سرعة الضوء، وهو عدد ضخم جداً، لذلك فإن كتلة صغيرة جداً تكافئ طاقة هائلة.
+الطاقة تساوي الكتلة في مربع سرعة الضوء.
+حيث c سرعة الضوء في الفراغ، وتساوي ثلاثة في عشرة أس ثمانية متر لكل ثانية. وفي الفيزياء النووية نستعمل الكتل بوحدة u، والطاقة بوحدة المليون إلكترون فولت MeV. وقد وجد أن الطاقة المكافئة لكتلة مقدارها وحدة كتلة ذرية واحدة تساوي تقريباً تسعمئة وواحداً وثلاثين مليون إلكترون فولت. لذلك نكتب مربع سرعة الضوء بهذه الصورة العملية:.
+مربع سرعة الضوء يساوي تسعمئة وواحداً وثلاثين مليون إلكترون فولت لكل وحدة كتلة ذرية.
+وهذا يسهل الحسابات كثيراً: إذا كانت الكتلة بوحدة u نضربها في تسعمئة وواحد وثلاثين فنحصل مباشرة على الطاقة بوحدة MeV. أما إذا كانت الكتلة بالكيلوغرام فنضربها في مربع ثلاثة في عشرة أس ثمانية فنحصل على الطاقة بالجول. وللتحويل بين الوحدتين:.
+المليون إلكترون فولت يساوي عشرة أس ستة إلكترون فولت، ويساوي واحداً وستة من عشرة في عشرة أس سالب ثلاثة عشر جولاً.
+ثالثاً: شحنة النواة.
+النواة فيها بروتونات ونيوترونات، والنيوترون شحنته صفر، فلا يسهم في الشحنة. إذن شحنة النواة هي مجموع شحنات بروتوناتها فقط. وكل بروتون شحنته موجبة تساوي e، أي واحداً وستة من عشرة في عشرة أس سالب تسعة عشر كولوم. فإذا كان في النواة Z من البروتونات تكون شحنتها:.
+شحنة النواة تساوي العدد الذري في شحنة البروتون.
+ولهذا السبب تكون نواة أي ذرة موجبة الشحنة دائماً. فنواة الألمنيوم مثلاً شحنتها ثلاثة عشر مضروبة في شحنة البروتون. وانتبه في المسائل: نستعمل العدد الأسفل Z للشحنة، لا العدد الأعلى.
+رابعاً: نصف قطر النواة وحجمها.
+كيف نقيس شيئاً لا نراه؟ أجرى رذرفورد أول تجربة لتقدير حجم النواة ونصف قطرها، عن طريق استطارة جسيمات ألفا من نوى ذرات الذهب: قذف رقيقة ذهب بجسيمات ألفا ودرس كيف ترتد وتنحرف، ومن مدى اقترابها من النواة قدر حجمها. وتوصل من تجربته ومن تجارب أخرى إلى أن معظم النوى ذوات شكل كروي تقريباً، وأن نصف قطر النواة يتناسب طردياً مع الجذر التكعيبي للعدد الكتلي:.
+نصف قطر النواة يساوي ثابت نصف القطر في الجذر التكعيبي للعدد الكتلي، وثابت نصف القطر يساوي واحداً واثنين من عشرة في عشرة أس سالب خمسة عشر متراً.
+ولماذا الجذر التكعيبي؟ تخيل أنك تجمع كرات زجاجية صغيرة متلاصقة لتصنع كرة كبيرة. إذا ضاعفت عدد الكرات ثماني مرات يتضاعف حجم الكرة الكبيرة ثماني مرات، لكن نصف قطرها يتضاعف مرتين فقط، لأن الحجم يتناسب مع مكعب نصف القطر. وهذا بالضبط حال النواة، فالنيوكليونات متراصة فيها كالكرات المتلاصقة.
+ولأن الأبعاد النووية صغيرة جداً، بحدود عشرة أس سالب خمسة عشر متراً، نستعمل وحدة خاصة اسمها الفيمتومتر أو الفيرمي، ويرمز لها F، وهي تساوي عشرة أس سالب خمسة عشر متراً. فيمكن كتابة القانون بالمتر أو بالفيرمي:.
+نصف القطر بالمتر يساوي واحداً واثنين من عشرة في عشرة أس سالب خمسة عشر في الجذر التكعيبي للعدد الكتلي، وبالفيرمي يساوي واحداً واثنين من عشرة في الجذر التكعيبي للعدد الكتلي.
+خامساً: اشتقاق حجم النواة وكثافتها.
+هذا اشتقاق مطلوب: اشتق علاقة حجم النواة بدلالة عددها الكتلي، ثم بيّن أن كثافة النواة التقريبية لا تعتمد على العدد الكتلي. النواة كرة، وحجم الكرة أربعة أثلاث باي في مكعب نصف القطر:.
+الحجم يساوي أربعة على ثلاثة في باي في مكعب نصف القطر.
+وبما أن R يساوي r0 في الجذر التكعيبي لـ A، فعند تكعيب الطرفين يختفي الجذر التكعيبي ويصبح مكعب نصف القطر يساوي مكعب r0 في A. نعوض في قانون الحجم:.
+حجم النواة يساوي أربعة على ثلاثة في باي في مكعب ثابت نصف القطر في العدد الكتلي.
+إذن حجم النواة يتناسب طردياً مع العدد الكتلي. والآن الكثافة تساوي الكتلة على الحجم. والكتلة التقريبية للنواة A في u. نعوض الكتلة والحجم:.
+الكثافة تساوي العدد الكتلي في وحدة الكتلة الذرية مقسوماً على أربعة أثلاث باي في مكعب ثابت نصف القطر في العدد الكتلي، فيختصر العدد الكتلي من البسط والمقام.
+لاحظ أن A اختصر من البسط والمقام! أي إن الكثافة لا تعتمد على العدد الكتلي، فكل النوى، صغيرة كانت أو كبيرة، لها الكثافة نفسها تقريباً. وهذا منطقي إذا تذكرنا الكرات المتلاصقة: كيس فيه عشر كرات وكيس فيه ألف كرة من النوع نفسه لهما الكثافة نفسها. والآن نعوض الأرقام: البسط واحد وستة وستون من مئة في عشرة أس سالب سبعة وعشرين، والمقام أربعة أثلاث في ثلاثة وأربعة عشر من مئة في مكعب واحد واثنين من عشرة في عشرة أس سالب خمسة عشر، ويساوي سبعة واثنين وثلاثين من مئة تقريباً في عشرة أس سالب خمسة وأربعين.
+الكثافة تساوي واحداً وستة وستين من مئة في عشرة أس سالب سبعة وعشرين على سبعة ومئتين وخمسة وثلاثين من ألف في عشرة أس سالب خمسة وأربعين، أي اثنين وثلاثة من عشرة في عشرة أس سبعة عشر كيلوغراماً لكل متر مكعب تقريباً.
+كم هذه الكثافة كبيرة؟ كثافة الماء ألف كيلوغرام لكل متر مكعب، فكثافة النواة أكبر من كثافة الماء بنحو اثنين وثلاثة من عشرة في عشرة أس أربعة عشر مرة. ولو ملأنا ملعقة شاي صغيرة بمادة نووية لكانت كتلتها نحو مليار طن!.
+ملاحظة للامتحان: في الامتحان اكتب الاشتقاق بالتسلسل: قانون حجم الكرة، ثم تكعيب R، ثم التعويض، ثم الكثافة m′ على V، ثم اختصار A، ثم الجملة الختامية: الكثافة لا تعتمد على العدد الكتلي، وتساوي تقريباً اثنين وثلاثة من عشرة في عشرة أس سبعة عشر كيلوغراماً لكل متر مكعب.
+خلاصة الصفحة.
+ثقيلة ومتوسطة وخفيفة تعني أن العدد الكتلي كبير ومتوسط وصغير على التوالي.
+E = mc²، ووحدة الكتلة الذرية تكافئ تسعمئة وواحداً وثلاثين MeV.
+شحنة النواة q = Ze، وهي موجبة دائماً.
+نصف القطر R = r0 ∛A، والحجم V = (4/3)π r0³ A يتناسب طردياً مع A.
+كثافة النواة ثابتة لا تعتمد على A، وتساوي تقريباً 2.3×10¹⁷ kg/m³.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

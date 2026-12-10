@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>شرح الفصل السابع</title>
+<meta name="claude:search" content="فهرس صفحات الشرح المكتوب والصوتي والمحاكاة التفاعلية لفصل إلكترونيات الحالة الصلبة من ملزمة فيزياء السادس العلمي، كل صفحة تفتح شرحها.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+ ol a{color:var(--pu);text-decoration:none} ol li{background:#fff;border-radius:10px;padding:8px 12px;margin:6px 0}</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div><h1>شرح الفصل السابع: إلكترونيات الحالة الصلبة</h1></header>
+<main><ol><li><a href="1/index.html">صفحة 1: مقدمة الفصل، وأغلفة التكافؤ، ومستوى الطاقة الصفري في ذرة الهيدروجين</a></li><li><a href="2/index.html">صفحة 2: الموصلات والعوازل وأشباه الموصلات، وحزم الطاقة، وثغرة الطاقة المحظورة</a></li><li><a href="3/index.html">صفحة 3: حزم الطاقة في الموصلات والعوازل، وأثر الحرارة في توصيل المعادن، وانهيار العازل</a></li><li><a href="4/index.html">صفحة 4: شبه الموصل عند الصفر المطلق، وبلورة السليكون، والفجوة، والزوج إلكترون – فجوة</a></li><li><a href="5/index.html">صفحة 5: معدل توليد الأزواج، وأثر الحرارة في التوصيل وفي ثغرة الطاقة، وتيار الإلكترونات والفجوات</a></li><li><a href="6/index.html">صفحة 6: مستوى فيرمي، ولماذا نطعم أشباه الموصلات، والتطعيم، وبلورة النوع N والذرة المانحة</a></li><li><a href="7/index.html">صفحة 7: الأيون الموجب، والمستوى المانح، والحاملات الأغلبية والأقلية في النوع N، وتعادل البلورة</a></li><li><a href="8/index.html">صفحة 8: الأيون الموجب والفجوة، وبلورة النوع P والذرة القابلة، والمستوى القابل، وتعادل البلورة</a></li><li><a href="9/index.html">صفحة 9: مقارنة النوعين N و P، والثنائي البلوري pn، والملتقى، ومنطقة الاستنزاف</a></li><li><a href="10/index.html">صفحة 10: توقف الانتشار وحاجز الجهد، وعوامله، وفولطية الانحياز، والربط الأمامي</a></li><li><a href="11/index.html">صفحة 11: ماذا يحصل في الانحياز الأمامي والعكسي، والتيار الأمامي والتيار العكسي</a></li><li><a href="12/index.html">صفحة 12: مقارنة الانحياز الأمامي والعكسي، ورمز الثنائي ودائرتاه، والعلاقة بين الفولطية والتيار</a></li><li><a href="13/index.html">صفحة 13: التحكم بالتوصيل بالضوء، والثنائي المتحسس للضوء، والخلية الشمسية</a></li><li><a href="14/index.html">صفحة 14: الثنائي الباعث للضوء، ولون الضوء وشدته، والشاشات الرقمية، والثنائي المعدل للتيار</a></li><li><a href="15/index.html">صفحة 15: الترانزستور: تعريفه وأنواعه، وانحياز الباعث والجامع، ومقارنتهما، وتيارات الترانزستور</a></li><li><a href="16/index.html">صفحة 16: تيار الجامع وتيار القاعدة، والعمل الأساس للترانزستور، والمضخم ذو القاعدة المشتركة</a></li><li><a href="17/index.html">صفحة 17: طور الإشارة وممانعة الملتقيين، والمضخم ذو الباعث المشترك ومميزاته</a></li><li><a href="18/index.html">صفحة 18: أسئلة الفصل السابع: الاختيار من متعدد، الفقرات من واحد إلى عشرة</a></li><li><a href="19/index.html">صفحة 19: أسئلة الاختيار من أحد عشر إلى ثمانية عشر، وبداية أسئلة الصح والخطأ</a></li><li><a href="20/index.html">صفحة 20: أسئلة الصح والخطأ من ثلاثة إلى أربعة عشر، والسؤال الثالث: ما الفرق</a></li><li><a href="21/index.html">صفحة 21: السؤال الرابع علل، والسؤال الخامس ما المقصود، والسؤال السادس علامَ يعتمد</a></li><li><a href="22/index.html">صفحة 22: السؤالان السابع والثامن، وقوانين المضخم ذي القاعدة المشتركة وملاحظات الحل</a></li><li><a href="23/index.html">صفحة 23: حل المثالين الأول والثاني للمضخم ذي القاعدة المشتركة، مع الأسئلة الوزارية المشابهة</a></li><li><a href="24/index.html">صفحة 24: المضخم ذو الباعث المشترك: ملاحظات الحل، وحل السؤالين التاسع والعاشر ومشابهاتهما</a></li></ol></main></body></html>

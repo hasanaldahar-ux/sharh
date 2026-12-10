@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص22 · الفيزياء الحديثة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السادس الفيزياء الحديثة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السادس · الفيزياء الحديثة · صفحة 22</span>
+<h1>إلكترون معجل بمئة فولط، وقوانين مسائل مبدأ اللادقة، ومثال 5</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/22.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نحل آخر مسألة على الموجات المادية، وهي مسألة الإلكترون المعجل بفرق جهد، وهي الطريقة الحقيقية التي تستعمل في المجهر الإلكتروني وفي تجارب حيود الإلكترونات. ثم ننتقل إلى المجموعة الخامسة من المسائل، مبدأ اللادقة لهايزنبرك، ونحل المثال الخامس.</p>
+</section>
+<section>
+<h2>أولاً: س6 إلكترون معجل خلال فرق جهد مئة فولط</h2>
+<p>السؤال: جد طول موجة دي برولي المرافقة لإلكترون تم تعجيله خلال فرق جهد مقداره مئة فولط. (وزاري ألفين وأربعة عشر وألفين وسبعة عشر وألفين وثلاثة وعشرين). المعطيات: فرق الجهد مئة فولط، وكتلة الإلكترون تسعة فاصلة واحد واحد في عشرة أس سالب واحد وثلاثين كيلوغرام، وشحنته واحد فاصلة ستة في عشرة أس سالب تسعة عشر كولوم.</p>
+<p>خطة الحل: الإلكترون يبدأ ساكناً تقريباً، والمجال الكهربائي ينجز عليه شغلاً يساوي شحنته في فرق الجهد، فيتحول هذا الشغل إلى طاقة حركية. إذن الطاقة الحركية أولاً، ثم الانطلاق، ثم الطول الموجي.</p>
+<p>الخطوة الأولى: الطاقة الحركية للإلكترون:</p>
+<div class="f">KE = e ΔV = 1.6×10⁻¹⁹ × 100 = 1.6×10⁻¹⁷ J<small>الطاقة الحركية تساوي إي دلتا في، تساوي واحداً فاصلة ستة في عشرة أس سالب تسعة عشر في مئة، تساوي واحداً فاصلة ستة في عشرة أس سالب سبعة عشر جول.</small></div>
+<p>الخطوة الثانية: انطلاق الإلكترون. نجعل مربع الانطلاق موضوع القانون ثم نأخذ الجذر:</p>
+<div class="f">v² = 2 KE / me = (2 × 1.6×10⁻¹⁷) / (9.11×10⁻³¹) = 3.51×10¹³<small>مربع الانطلاق يساوي اثنين في واحد فاصلة ستة في عشرة أس سالب سبعة عشر، على تسعة فاصلة واحد واحد في عشرة أس سالب واحد وثلاثين، يساوي ثلاثة فاصلة خمسة واحد في عشرة أس ثلاثة عشر.</small></div>
+<p>والأس ثلاثة عشر فردي، فلأخذ الجذر بسهولة نكتبه خمسة وثلاثين فاصلة واحد في عشرة أس اثني عشر، وجذر خمسة وثلاثين فاصلة واحد نحو خمسة فاصلة تسعة ثلاثة، وجذر عشرة أس اثني عشر عشرة أس ستة:</p>
+<div class="f">v = √(35.1×10¹²) ≈ 5.93×10⁶ m/s<small>الانطلاق يساوي جذر خمسة وثلاثين فاصلة واحد في عشرة أس اثني عشر، يساوي خمسة فاصلة تسعة ثلاثة في عشرة أس ستة متر لكل ثانية تقريباً.</small></div>
+<p>الخطوة الثالثة: طول موجة دي برولي:</p>
+<div class="f">λ = h / (me v) = 6.63×10⁻³⁴ / (9.11×10⁻³¹ × 5.93×10⁶) = 6.63×10⁻³⁴ / (54.02×10⁻²⁵)<small>لامدا تساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، على تسعة فاصلة واحد واحد في عشرة أس سالب واحد وثلاثين في خمسة فاصلة تسعة ثلاثة في عشرة أس ستة، أي على أربعة وخمسين فاصلة صفر اثنين في عشرة أس سالب خمسة وعشرين.</small></div>
+<div class="f">λ = 1.23×10⁻¹⁰ m<small>لامدا تساوي واحداً فاصلة اثنين ثلاثة في عشرة أس سالب عشرة متر.</small></div>
+<p>أي نحو صفر فاصلة واحد اثنين ثلاثة نانومتر، وهو قريب جداً من نتيجة المثال الرابع لأن الانطلاقين متقاربان. وهذا الطول يساوي تقريباً المسافة بين ذرات البلورة، ولذلك استعمل العالمان دافيسون وجيرمر إلكترونات معجلة بجهد قريب من هذا فلاحظا حيودها على بلورة نيكل، وكان ذلك أول دليل عملي على صحة فرضية دي برولي.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;debroglie&quot;, &quot;particle&quot;: &quot;e&quot;, &quot;V&quot;: 100})">🔬 إلكترون معجل بمئة فولط: طول موجته نحو واحد فاصلة اثنين ثلاثة في عشرة أس سالب عشرة متر</button>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;debroglie&quot;, &quot;particle&quot;: &quot;e&quot;, &quot;V&quot;: 400})">🔬 ضاعف الجهد أربع مرات: يتضاعف الانطلاق مرتين فيقصر الطول الموجي إلى النصف</button>
+</section>
+<section>
+<h2>ثانياً: المجموعة الخامسة: مبدأ اللادقة</h2>
+<div class="f">Δx Δp = h / (4π) ,  Δx = h / (4π Δp)<small>دلتا إكس في دلتا بي يساوي إتش على أربعة باي لأقل لادقة، ومنها دلتا إكس تساوي إتش على أربعة باي دلتا بي.</small></div>
+<div class="f">Δp = m Δv<small>دلتا بي تساوي إم دلتا في.</small></div>
+<div class="f">KE = ½ m v² ,  p = m v<small>الطاقة الحركية تساوي نصف إم في تربيع، والزخم يساوي إم في.</small></div>
+<p>والرموز: Δx اللادقة في الموضع بالمتر، و Δp اللادقة في الزخم بالكيلوغرام متر لكل ثانية، و Δv اللادقة في الانطلاق بالمتر لكل ثانية، و m كتلة الجسيم بالكيلوغرام.</p>
+<ul><li>عبارة «أقل لادقة» تعني استعمال المساواة بدلاً من أكبر من أو يساوي.</li><li>أربعة باي يساوي أربعة في ثلاثة فاصلة واحد أربعة، أي اثني عشر فاصلة خمسة ستة.</li><li>النسبة المئوية تقسم على مئة، فخمسة في المئة تساوي صفر فاصلة صفر خمسة.</li><li>إذا أعطيت الطاقة الحركية نحسب الانطلاق ثم الزخم.</li><li>Δx و Δp متعاكستان، و Δx تساوي صفراً يعني Δp ما لا نهاية.</li></ul>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;uncert&quot;, &quot;dx&quot;: 0.5})">🔬 غيّر عرض الشق وتحقق أن حاصل ضرب Δx في Δp لا يقل عن h/4π</button>
+<p>ولماذا نحتاج أحياناً إلى حساب الانطلاق ثم الزخم؟ لأن السؤال قد يعطيك الطاقة الحركية أو النسبة المئوية للادقة بدلاً من Δp مباشرة، فتصل إليها خطوة بعد خطوة كما سنرى في مسألة البروتون في الصفحة التالية.</p>
+</section>
+<section>
+<h2>ثالثاً: مثال 5: اللادقة في موضع إلكترون</h2>
+<p>السؤال: إذا كانت اللادقة في زخم إلكترون تساوي ثلاثة فاصلة خمسة في عشرة أس سالب أربعة وعشرين كيلوغرام متر لكل ثانية، جد اللادقة في موضع الإلكترون، علماً أن ثابت بلانك يساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين جول في ثانية. (وزاري ألفين وسبعة عشر وألفين وتسعة عشر).</p>
+<p>المعطيات: اللادقة في الزخم. المطلوب: اللادقة في الموضع. نكتب مبدأ اللادقة ونجعل Δx موضوع القانون بقسمة الطرفين على Δp ، ونبقي الإشارة أكبر من أو يساوي لأن السؤال لم يقل «أقل لادقة»:</p>
+<div class="f">Δx ≥ h / (4π Δp) = 6.63×10⁻³⁴ / (4 × 3.14 × 3.5×10⁻²⁴)<small>دلتا إكس أكبر من أو يساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، على أربعة في ثلاثة فاصلة واحد أربعة في ثلاثة فاصلة خمسة في عشرة أس سالب أربعة وعشرين.</small></div>
+<p>نحسب المقام: اثنا عشر فاصلة خمسة ستة في ثلاثة فاصلة خمسة يساوي ثلاثة وأربعين فاصلة تسعة ستة:</p>
+<div class="f">Δx ≥ 6.63×10⁻³⁴ / (43.96×10⁻²⁴) ≈ 1.508×10⁻¹¹ m<small>دلتا إكس أكبر من أو يساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين على ثلاثة وأربعين فاصلة تسعة ستة في عشرة أس سالب أربعة وعشرين، أي أكبر من أو يساوي واحداً فاصلة خمسة صفر ثمانية في عشرة أس سالب أحد عشر متر.</small></div>
+<p>معنى النتيجة: لا يمكن تحديد موضع هذا الإلكترون بدقة أفضل من نحو عشرة أس سالب أحد عشر متراً، وهذا يقارب ربع نصف قطر ذرة الهيدروجين. فلو أردنا معرفة موضعه داخل الذرة بدقة أكبر لزادت اللادقة في زخمه أكثر.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في مسائل اللادقة حافظ على الإشارة كما في السؤال: إذا قال «جد اللادقة» فاكتب ≥ ، وإذا قال «أقل لادقة» فاكتب =. واستعمل π = 3.14 كما في الملزمة.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>س6: KE = eΔV = 1.6×10⁻¹⁷ J ، و v ≈ 5.93×10⁶ m/s ، و λ = 1.23×10⁻¹⁰ m.</li><li>قوانين اللادقة: Δx Δp = h/(4π) لأقل لادقة، و Δp = m Δv ، و 4π = 12.56.</li><li>مثال 5: Δx ≥ h/(4π Δp) ≈ 1.508×10⁻¹¹ m.</li></ul>
+</section>
+<nav><a href="../21/index.html">→ الصفحة 21</a><a href="../23/index.html">الصفحة 23 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 22. إلكترون معجل بمئة فولط، وقوانين مسائل مبدأ اللادقة، ومثال 5.
+عزيزي الطالب، في هذه الصفحة نحل آخر مسألة على الموجات المادية، وهي مسألة الإلكترون المعجل بفرق جهد، وهي الطريقة الحقيقية التي تستعمل في المجهر الإلكتروني وفي تجارب حيود الإلكترونات. ثم ننتقل إلى المجموعة الخامسة من المسائل، مبدأ اللادقة لهايزنبرك، ونحل المثال الخامس.
+أولاً: س6 إلكترون معجل خلال فرق جهد مئة فولط.
+السؤال: جد طول موجة دي برولي المرافقة لإلكترون تم تعجيله خلال فرق جهد مقداره مئة فولط. (وزاري ألفين وأربعة عشر وألفين وسبعة عشر وألفين وثلاثة وعشرين). المعطيات: فرق الجهد مئة فولط، وكتلة الإلكترون تسعة فاصلة واحد واحد في عشرة أس سالب واحد وثلاثين كيلوغرام، وشحنته واحد فاصلة ستة في عشرة أس سالب تسعة عشر كولوم.
+خطة الحل: الإلكترون يبدأ ساكناً تقريباً، والمجال الكهربائي ينجز عليه شغلاً يساوي شحنته في فرق الجهد، فيتحول هذا الشغل إلى طاقة حركية. إذن الطاقة الحركية أولاً، ثم الانطلاق، ثم الطول الموجي.
+الخطوة الأولى: الطاقة الحركية للإلكترون:.
+الطاقة الحركية تساوي إي دلتا في، تساوي واحداً فاصلة ستة في عشرة أس سالب تسعة عشر في مئة، تساوي واحداً فاصلة ستة في عشرة أس سالب سبعة عشر جول.
+الخطوة الثانية: انطلاق الإلكترون. نجعل مربع الانطلاق موضوع القانون ثم نأخذ الجذر:.
+مربع الانطلاق يساوي اثنين في واحد فاصلة ستة في عشرة أس سالب سبعة عشر، على تسعة فاصلة واحد واحد في عشرة أس سالب واحد وثلاثين، يساوي ثلاثة فاصلة خمسة واحد في عشرة أس ثلاثة عشر.
+والأس ثلاثة عشر فردي، فلأخذ الجذر بسهولة نكتبه خمسة وثلاثين فاصلة واحد في عشرة أس اثني عشر، وجذر خمسة وثلاثين فاصلة واحد نحو خمسة فاصلة تسعة ثلاثة، وجذر عشرة أس اثني عشر عشرة أس ستة:.
+الانطلاق يساوي جذر خمسة وثلاثين فاصلة واحد في عشرة أس اثني عشر، يساوي خمسة فاصلة تسعة ثلاثة في عشرة أس ستة متر لكل ثانية تقريباً.
+الخطوة الثالثة: طول موجة دي برولي:.
+لامدا تساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، على تسعة فاصلة واحد واحد في عشرة أس سالب واحد وثلاثين في خمسة فاصلة تسعة ثلاثة في عشرة أس ستة، أي على أربعة وخمسين فاصلة صفر اثنين في عشرة أس سالب خمسة وعشرين.
+لامدا تساوي واحداً فاصلة اثنين ثلاثة في عشرة أس سالب عشرة متر.
+أي نحو صفر فاصلة واحد اثنين ثلاثة نانومتر، وهو قريب جداً من نتيجة المثال الرابع لأن الانطلاقين متقاربان. وهذا الطول يساوي تقريباً المسافة بين ذرات البلورة، ولذلك استعمل العالمان دافيسون وجيرمر إلكترونات معجلة بجهد قريب من هذا فلاحظا حيودها على بلورة نيكل، وكان ذلك أول دليل عملي على صحة فرضية دي برولي.
+ثانياً: المجموعة الخامسة: مبدأ اللادقة.
+دلتا إكس في دلتا بي يساوي إتش على أربعة باي لأقل لادقة، ومنها دلتا إكس تساوي إتش على أربعة باي دلتا بي.
+دلتا بي تساوي إم دلتا في.
+الطاقة الحركية تساوي نصف إم في تربيع، والزخم يساوي إم في.
+والرموز: Δx اللادقة في الموضع بالمتر، و Δp اللادقة في الزخم بالكيلوغرام متر لكل ثانية، و Δv اللادقة في الانطلاق بالمتر لكل ثانية، و m كتلة الجسيم بالكيلوغرام.
+عبارة «أقل لادقة» تعني استعمال المساواة بدلاً من أكبر من أو يساوي.
+أربعة باي يساوي أربعة في ثلاثة فاصلة واحد أربعة، أي اثني عشر فاصلة خمسة ستة.
+النسبة المئوية تقسم على مئة، فخمسة في المئة تساوي صفر فاصلة صفر خمسة.
+إذا أعطيت الطاقة الحركية نحسب الانطلاق ثم الزخم.
+Δx و Δp متعاكستان، و Δx تساوي صفراً يعني Δp ما لا نهاية.
+ولماذا نحتاج أحياناً إلى حساب الانطلاق ثم الزخم؟ لأن السؤال قد يعطيك الطاقة الحركية أو النسبة المئوية للادقة بدلاً من Δp مباشرة، فتصل إليها خطوة بعد خطوة كما سنرى في مسألة البروتون في الصفحة التالية.
+ثالثاً: مثال 5: اللادقة في موضع إلكترون.
+السؤال: إذا كانت اللادقة في زخم إلكترون تساوي ثلاثة فاصلة خمسة في عشرة أس سالب أربعة وعشرين كيلوغرام متر لكل ثانية، جد اللادقة في موضع الإلكترون، علماً أن ثابت بلانك يساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين جول في ثانية. (وزاري ألفين وسبعة عشر وألفين وتسعة عشر).
+المعطيات: اللادقة في الزخم. المطلوب: اللادقة في الموضع. نكتب مبدأ اللادقة ونجعل Δx موضوع القانون بقسمة الطرفين على Δp ، ونبقي الإشارة أكبر من أو يساوي لأن السؤال لم يقل «أقل لادقة»:.
+دلتا إكس أكبر من أو يساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، على أربعة في ثلاثة فاصلة واحد أربعة في ثلاثة فاصلة خمسة في عشرة أس سالب أربعة وعشرين.
+نحسب المقام: اثنا عشر فاصلة خمسة ستة في ثلاثة فاصلة خمسة يساوي ثلاثة وأربعين فاصلة تسعة ستة:.
+دلتا إكس أكبر من أو يساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين على ثلاثة وأربعين فاصلة تسعة ستة في عشرة أس سالب أربعة وعشرين، أي أكبر من أو يساوي واحداً فاصلة خمسة صفر ثمانية في عشرة أس سالب أحد عشر متر.
+معنى النتيجة: لا يمكن تحديد موضع هذا الإلكترون بدقة أفضل من نحو عشرة أس سالب أحد عشر متراً، وهذا يقارب ربع نصف قطر ذرة الهيدروجين. فلو أردنا معرفة موضعه داخل الذرة بدقة أكبر لزادت اللادقة في زخمه أكثر.
+ملاحظة للامتحان: في مسائل اللادقة حافظ على الإشارة كما في السؤال: إذا قال «جد اللادقة» فاكتب ≥ ، وإذا قال «أقل لادقة» فاكتب =. واستعمل π = 3.14 كما في الملزمة.
+خلاصة الصفحة.
+س6: KE = eΔV = 1.6×10⁻¹⁷ J ، و v ≈ 5.93×10⁶ m/s ، و λ = 1.23×10⁻¹⁰ m.
+قوانين اللادقة: Δx Δp = h/(4π) لأقل لادقة، و Δp = m Δv ، و 4π = 12.56.
+مثال 5: Δx ≥ h/(4π Δp) ≈ 1.508×10⁻¹¹ m.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

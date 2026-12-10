@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص2 · الفيزياء الحديثة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السادس الفيزياء الحديثة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السادس · الفيزياء الحديثة · صفحة 2</span>
+<h1>شدة إشعاع الجسم الأسود، وقانون الإزاحة لفين، وفرضية بلانك، وتعريف الظاهرة الكهروضوئية</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/2.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في الصفحة السابقة رسمنا منحنيات إشعاع الجسم الأسود واستنتجنا منها قانونين. في هذه الصفحة نكمل قانون ستيفان – بولتزمان ووحدته، ثم ندرس قانون الإزاحة لفين بالتفصيل، ثم نصل إلى الفكرة التي غيرت الفيزياء كلها، وهي فرضية بلانك وطاقة الفوتون، وأخيراً نعرّف الظاهرة الكهروضوئية التي سنقضي معها عدة صفحات.</p>
+</section>
+<section>
+<h2>أولاً: علامَ تعتمد شدة إشعاع الجسم الأسود؟</h2>
+<p>شدة الإشعاع هي المعدل الزمني للطاقة التي يشعها الجسم الأسود لوحدة المساحة، أي كم جولاً يخرج كل ثانية من كل متر مربع من سطحه. ومن قانون ستيفان – بولتزمان نعرف أنها تعتمد على الأس الرابع لدرجة الحرارة المطلقة، عدا الصفر المطلق، والتناسب طردي.</p>
+<div class="f">I ∝ T⁴<small>الشدة تتناسب طردياً مع تي أس أربعة.</small></div>
+<p>ولاحظ أن درجة الحرارة هنا مطلقة، أي بالكلفن، وليست بالدرجات السيليزية. فلو كتبت درجة الحرارة بالسيليزية لحصلت على نتائج خاطئة تماماً.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>علامَ يعتمد المعدل الزمني للطاقة التي يشعها الجسم الأسود لوحدة المساحة؟ (وزاري 2019 بدورين). الجواب: على الأس الرابع لدرجة الحرارة المطلقة (عدا الصفر المطلق)، تناسب طردي: I ∝ T⁴.</div>
+</section>
+<section>
+<h2>ثانياً: الكمية التي تقاس بوحدة واط لكل متر مربع</h2>
+<p>الواط يعني جولاً لكل ثانية، أي قدرة، فإذا قسمناه على المتر المربع حصلنا على قدرة لكل وحدة مساحة، وهذه هي الشدة. لذلك فإن الكمية الفيزيائية التي تقاس بوحدة W/m² هي شدة الإشعاع I المنبعث من الجسم الأسود.</p>
+<div class="f">I = σ T⁴ ,  σ = 5.67×10⁻⁸ W/m²·K⁴<small>الشدة تساوي سيغما في تي أس أربعة، وسيغما ثابت ستيفان يساوي خمسة فاصلة ستة سبعة في عشرة أس سالب ثمانية، واط لكل متر مربع لكل كلفن أس أربعة.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>سؤال «ما الكمية الفيزيائية التي تقاس بوحدة W/m²؟» ورد في 2016 و2023 و2024. الجواب: شدة الإشعاع (I) المنبعث من الجسم الأسود.</div>
+</section>
+<section>
+<h2>ثالثاً: صح أم خطأ</h2>
+<p>جاء في وزاري ألفين وعشرين العبارة الآتية: شدة الإشعاع المنبعث من الجسم الأسود تتناسب طردياً مع الأس الرابع لدرجة الحرارة المطلقة ويعبر عن ذلك بقانون الإزاحة لفين. العبارة خاطئة، لأن هذا الكلام هو قانون ستيفان – بولتزمان. أما قانون فين فيتحدث عن موقع الذروة، لا عن الشدة الكلية. ولكي لا تخلط بينهما تذكر: ستيفان للمساحة، وفين للذروة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: خطأ، والصحيح: قانون ستيفان – بولتزمان.</div>
+</section>
+<section>
+<h2>رابعاً: قانون الإزاحة لفين</h2>
+<p>لاحظنا في المخطط أن ذروة المنحني تتحرك يساراً، أي نحو الأطوال الموجية الأقصر، كلما سخن الجسم. وهذا ما نراه في الحياة: قطعة الحديد في يد الحداد تتوهج أولاً بالأحمر، وهو أطول الأطوال الموجية المرئية، ثم بالأصفر ثم بالأبيض المائل إلى الأزرق عند الحرارة العالية جداً. والنجوم الزرقاء أسخن من النجوم الحمراء للسبب نفسه.</p>
+<p>وينص قانون الإزاحة لفين على أن ذروة التوزيع الموجي للإشعاع المنبعث من الجسم الأسود تنزاح نحو الطول الموجي الأقصر عند ارتفاع درجة الحرارة المطلقة، والتناسب عكسي، ويعبر عنه بالعلاقة:</p>
+<div class="f">λm T = 2.898×10⁻³ m·K<small>لامدا إم في تي يساوي اثنين فاصلة ثمانية تسعة ثمانية في عشرة أس سالب ثلاثة، متر في كلفن.</small></div>
+<p>حيث λm الطول الموجي المقابل لأقصى شدة إشعاع، أي الذروة، و T درجة الحرارة المطلقة. وبما أن حاصل ضربهما ثابت، فإذا زادت إحداهما نقصت الأخرى. ولأن درجة الحرارة يجب أن تكون بالكلفن نحولها من السيليزية بإضافة مئتين وثلاثة وسبعين:</p>
+<div class="f">T = °C + 273<small>درجة الحرارة المطلقة تساوي الدرجة السيليزية زائد مئتين وثلاثة وسبعين.</small></div>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;blackbody&quot;, &quot;T&quot;: 4000})">🔬 حرّك درجة الحرارة من أربعة آلاف إلى أعلى وراقب انزياح الذروة نحو الأقصر</button>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;blackbody&quot;, &quot;T&quot;: 12000})">🔬 نجم أزرق حار جداً: الذروة في منطقة الأشعة فوق البنفسجية</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف قانون الإزاحة لفين من أكثر الأسئلة تكراراً (2016 و2017 و2021 و2023 و2024 بدورين). الجواب: ذروة التوزيع الموجي للإشعاع المنبعث من الجسم الأسود تنزاح نحو الطول الموجي الأقصر عند ارتفاع درجة الحرارة المطلقة (تناسب عكسي)، ويعبر عنه بالعلاقة λm T = 2.898×10⁻³ m·K. وجاء بصيغة: «ماذا يحصل لذروة التوزيع الموجي عند ارتفاع درجة الحرارة المطلقة؟» والجواب نفسه مع ذكر العلاقة.</div>
+<p>ومن الأسئلة القريبة: علامَ يعتمد الطول الموجي المقابل لأقصى شدة إشعاع منبعث من الجسم الأسود؟ والجواب: على درجة الحرارة المطلقة، والعلاقة عكسية. وكذلك سؤال: ما العلاقة بين ذروة التوزيع الموجي ودرجة الحرارة المطلقة؟ والجواب: علاقة عكسية.</p>
+<div class="f">λm ∝ 1 / T<small>لامدا إم تتناسب عكسياً مع درجة الحرارة المطلقة.</small></div>
+</section>
+<section>
+<h2>خامساً: اقتراح ماكس بلانك</h2>
+<p>تخيل أنك تشتري الماء: الفيزياء الكلاسيكية كانت تظن أن الطاقة تشبه ماء الحنفية، تستطيع أن تأخذ منه أي كمية تريدها مهما كانت صغيرة. أما بلانك فقال: لا، الطاقة تشبه قناني الماء المعبأة، لا تستطيع أن تشتري نصف قنينة، بل قنينة كاملة أو قنينتين أو ثلاثاً. هذه القناني هي الكمات.</p>
+<p>أدى فشل الفيزياء الكلاسيكية بالعالم ماكس بلانك عام ألف وتسعمئة إلى أن يقترح أن الجسم الأسود يشع ويمتص الطاقة بشكل كمات محددة ومستقلة تعرف باسم الفوتونات، أي إن الطاقة مكماة. وطاقة الفوتون الواحد تعطى بالعلاقة:</p>
+<div class="f">E = h f = h c / λ<small>طاقة الفوتون تساوي ثابت بلانك في التردد، وتساوي ثابت بلانك في سرعة الضوء مقسوماً على الطول الموجي.</small></div>
+<div class="f">h = 6.63×10⁻³⁴ J·s<small>ثابت بلانك يساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين جول في ثانية.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>فرضية بلانك وردت في ست دورات وزارية على الأقل. الجواب: أدى فشل الفيزياء الكلاسيكية بماكس بلانك عام 1900 إلى أن يقترح أن الجسم الأسود يشع ويمتص الطاقة بشكل كمات محددة ومستقلة تعرف باسم الفوتونات، أي إن الطاقة مكماة، وطاقة الفوتون E = hf.</div>
+</section>
+<section>
+<h2>سادساً: علامَ تعتمد طاقة الفوتون؟</h2>
+<p>من العلاقة نرى أن طاقة الفوتون تعتمد على تردد الإشعاع، والتناسب طردي، أو على طول موجته، والتناسب عكسي. لذلك فإن فوتون الضوء البنفسجي، وتردده كبير وطوله الموجي قصير، يحمل طاقة أكبر من فوتون الضوء الأحمر. وفوتون الأشعة فوق البنفسجية أقوى من كليهما، ولهذا تسبب حروق الشمس بينما لا يسببها الضوء الأحمر مهما طال التعرض له.</p>
+</section>
+<section>
+<h2>سابعاً: تعريف الظاهرة الكهروضوئية</h2>
+<p>الظاهرة الكهروضوئية هي ظاهرة انبعاث الإلكترونات من سطوح معادن معينة نتيجة إضاءتها بإشعاع كهرومغناطيسي ذي تردد معين مؤثر، وتسمى الإلكترونات المنبعثة الإلكترونات الضوئية. وأول من لاحظها عملياً العالم هيرتز عام ألف وثمانمئة وسبعة وثمانين، كما في الشكل (3). لاحظ كلمة «تردد مؤثر»: ليس كل ضوء يحرر الإلكترونات، بل الضوء الذي تردده كافٍ، وسنعرف السبب لاحقاً.</p>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 60, &quot;nm&quot;: 400, &quot;V&quot;: 1, &quot;metal&quot;: &quot;Na&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 أسقط ضوءاً بنفسجياً على الصوديوم وشاهد الإلكترونات الضوئية تتحرر</button>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>شدة إشعاع الجسم الأسود تتناسب طردياً مع T⁴ ، ووحدتها W/m².</li><li>قانون فين: λm T = 2.898×10⁻³ m·K ، والذروة تنزاح نحو الأقصر بارتفاع الحرارة (علاقة عكسية).</li><li>نحول درجة الحرارة دائماً إلى الكلفن: T = °C + 273.</li><li>بلانك: الطاقة تشع وتمتص بشكل كمات (فوتونات)، وطاقة الفوتون E = hf = hc/λ.</li><li>الظاهرة الكهروضوئية: انبعاث إلكترونات من سطوح معادن عند إضاءتها بتردد مؤثر، ولاحظها هيرتز عام 1887.</li></ul>
+</section>
+<nav><a href="../1/index.html">→ الصفحة 1</a><a href="../3/index.html">الصفحة 3 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 2. شدة إشعاع الجسم الأسود، وقانون الإزاحة لفين، وفرضية بلانك، وتعريف الظاهرة الكهروضوئية.
+عزيزي الطالب، في الصفحة السابقة رسمنا منحنيات إشعاع الجسم الأسود واستنتجنا منها قانونين. في هذه الصفحة نكمل قانون ستيفان – بولتزمان ووحدته، ثم ندرس قانون الإزاحة لفين بالتفصيل، ثم نصل إلى الفكرة التي غيرت الفيزياء كلها، وهي فرضية بلانك وطاقة الفوتون، وأخيراً نعرّف الظاهرة الكهروضوئية التي سنقضي معها عدة صفحات.
+أولاً: علامَ تعتمد شدة إشعاع الجسم الأسود؟.
+شدة الإشعاع هي المعدل الزمني للطاقة التي يشعها الجسم الأسود لوحدة المساحة، أي كم جولاً يخرج كل ثانية من كل متر مربع من سطحه. ومن قانون ستيفان – بولتزمان نعرف أنها تعتمد على الأس الرابع لدرجة الحرارة المطلقة، عدا الصفر المطلق، والتناسب طردي.
+الشدة تتناسب طردياً مع تي أس أربعة.
+ولاحظ أن درجة الحرارة هنا مطلقة، أي بالكلفن، وليست بالدرجات السيليزية. فلو كتبت درجة الحرارة بالسيليزية لحصلت على نتائج خاطئة تماماً.
+ملاحظة للامتحان: علامَ يعتمد المعدل الزمني للطاقة التي يشعها الجسم الأسود لوحدة المساحة؟ (وزاري 2019 بدورين). الجواب: على الأس الرابع لدرجة الحرارة المطلقة (عدا الصفر المطلق)، تناسب طردي: I ∝ T⁴.
+ثانياً: الكمية التي تقاس بوحدة واط لكل متر مربع.
+الواط يعني جولاً لكل ثانية، أي قدرة، فإذا قسمناه على المتر المربع حصلنا على قدرة لكل وحدة مساحة، وهذه هي الشدة. لذلك فإن الكمية الفيزيائية التي تقاس بوحدة W/m² هي شدة الإشعاع I المنبعث من الجسم الأسود.
+الشدة تساوي سيغما في تي أس أربعة، وسيغما ثابت ستيفان يساوي خمسة فاصلة ستة سبعة في عشرة أس سالب ثمانية، واط لكل متر مربع لكل كلفن أس أربعة.
+ملاحظة للامتحان: سؤال «ما الكمية الفيزيائية التي تقاس بوحدة W/m²؟» ورد في 2016 و2023 و2024. الجواب: شدة الإشعاع (I) المنبعث من الجسم الأسود.
+ثالثاً: صح أم خطأ.
+جاء في وزاري ألفين وعشرين العبارة الآتية: شدة الإشعاع المنبعث من الجسم الأسود تتناسب طردياً مع الأس الرابع لدرجة الحرارة المطلقة ويعبر عن ذلك بقانون الإزاحة لفين. العبارة خاطئة، لأن هذا الكلام هو قانون ستيفان – بولتزمان. أما قانون فين فيتحدث عن موقع الذروة، لا عن الشدة الكلية. ولكي لا تخلط بينهما تذكر: ستيفان للمساحة، وفين للذروة.
+ملاحظة للامتحان: الجواب: خطأ، والصحيح: قانون ستيفان – بولتزمان.
+رابعاً: قانون الإزاحة لفين.
+لاحظنا في المخطط أن ذروة المنحني تتحرك يساراً، أي نحو الأطوال الموجية الأقصر، كلما سخن الجسم. وهذا ما نراه في الحياة: قطعة الحديد في يد الحداد تتوهج أولاً بالأحمر، وهو أطول الأطوال الموجية المرئية، ثم بالأصفر ثم بالأبيض المائل إلى الأزرق عند الحرارة العالية جداً. والنجوم الزرقاء أسخن من النجوم الحمراء للسبب نفسه.
+وينص قانون الإزاحة لفين على أن ذروة التوزيع الموجي للإشعاع المنبعث من الجسم الأسود تنزاح نحو الطول الموجي الأقصر عند ارتفاع درجة الحرارة المطلقة، والتناسب عكسي، ويعبر عنه بالعلاقة:.
+لامدا إم في تي يساوي اثنين فاصلة ثمانية تسعة ثمانية في عشرة أس سالب ثلاثة، متر في كلفن.
+حيث λm الطول الموجي المقابل لأقصى شدة إشعاع، أي الذروة، و T درجة الحرارة المطلقة. وبما أن حاصل ضربهما ثابت، فإذا زادت إحداهما نقصت الأخرى. ولأن درجة الحرارة يجب أن تكون بالكلفن نحولها من السيليزية بإضافة مئتين وثلاثة وسبعين:.
+درجة الحرارة المطلقة تساوي الدرجة السيليزية زائد مئتين وثلاثة وسبعين.
+ملاحظة للامتحان: تعريف قانون الإزاحة لفين من أكثر الأسئلة تكراراً (2016 و2017 و2021 و2023 و2024 بدورين). الجواب: ذروة التوزيع الموجي للإشعاع المنبعث من الجسم الأسود تنزاح نحو الطول الموجي الأقصر عند ارتفاع درجة الحرارة المطلقة (تناسب عكسي)، ويعبر عنه بالعلاقة λm T = 2.898×10⁻³ m·K. وجاء بصيغة: «ماذا يحصل لذروة التوزيع الموجي عند ارتفاع درجة الحرارة المطلقة؟» والجواب نفسه مع ذكر العلاقة.
+ومن الأسئلة القريبة: علامَ يعتمد الطول الموجي المقابل لأقصى شدة إشعاع منبعث من الجسم الأسود؟ والجواب: على درجة الحرارة المطلقة، والعلاقة عكسية. وكذلك سؤال: ما العلاقة بين ذروة التوزيع الموجي ودرجة الحرارة المطلقة؟ والجواب: علاقة عكسية.
+لامدا إم تتناسب عكسياً مع درجة الحرارة المطلقة.
+خامساً: اقتراح ماكس بلانك.
+تخيل أنك تشتري الماء: الفيزياء الكلاسيكية كانت تظن أن الطاقة تشبه ماء الحنفية، تستطيع أن تأخذ منه أي كمية تريدها مهما كانت صغيرة. أما بلانك فقال: لا، الطاقة تشبه قناني الماء المعبأة، لا تستطيع أن تشتري نصف قنينة، بل قنينة كاملة أو قنينتين أو ثلاثاً. هذه القناني هي الكمات.
+أدى فشل الفيزياء الكلاسيكية بالعالم ماكس بلانك عام ألف وتسعمئة إلى أن يقترح أن الجسم الأسود يشع ويمتص الطاقة بشكل كمات محددة ومستقلة تعرف باسم الفوتونات، أي إن الطاقة مكماة. وطاقة الفوتون الواحد تعطى بالعلاقة:.
+طاقة الفوتون تساوي ثابت بلانك في التردد، وتساوي ثابت بلانك في سرعة الضوء مقسوماً على الطول الموجي.
+ثابت بلانك يساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين جول في ثانية.
+ملاحظة للامتحان: فرضية بلانك وردت في ست دورات وزارية على الأقل. الجواب: أدى فشل الفيزياء الكلاسيكية بماكس بلانك عام 1900 إلى أن يقترح أن الجسم الأسود يشع ويمتص الطاقة بشكل كمات محددة ومستقلة تعرف باسم الفوتونات، أي إن الطاقة مكماة، وطاقة الفوتون E = hf.
+سادساً: علامَ تعتمد طاقة الفوتون؟.
+من العلاقة نرى أن طاقة الفوتون تعتمد على تردد الإشعاع، والتناسب طردي، أو على طول موجته، والتناسب عكسي. لذلك فإن فوتون الضوء البنفسجي، وتردده كبير وطوله الموجي قصير، يحمل طاقة أكبر من فوتون الضوء الأحمر. وفوتون الأشعة فوق البنفسجية أقوى من كليهما، ولهذا تسبب حروق الشمس بينما لا يسببها الضوء الأحمر مهما طال التعرض له.
+سابعاً: تعريف الظاهرة الكهروضوئية.
+الظاهرة الكهروضوئية هي ظاهرة انبعاث الإلكترونات من سطوح معادن معينة نتيجة إضاءتها بإشعاع كهرومغناطيسي ذي تردد معين مؤثر، وتسمى الإلكترونات المنبعثة الإلكترونات الضوئية. وأول من لاحظها عملياً العالم هيرتز عام ألف وثمانمئة وسبعة وثمانين، كما في الشكل (3). لاحظ كلمة «تردد مؤثر»: ليس كل ضوء يحرر الإلكترونات، بل الضوء الذي تردده كافٍ، وسنعرف السبب لاحقاً.
+خلاصة الصفحة.
+شدة إشعاع الجسم الأسود تتناسب طردياً مع T⁴ ، ووحدتها W/m².
+قانون فين: λm T = 2.898×10⁻³ m·K ، والذروة تنزاح نحو الأقصر بارتفاع الحرارة (علاقة عكسية).
+نحول درجة الحرارة دائماً إلى الكلفن: T = °C + 273.
+بلانك: الطاقة تشع وتمتص بشكل كمات (فوتونات)، وطاقة الفوتون E = hf = hc/λ.
+الظاهرة الكهروضوئية: انبعاث إلكترونات من سطوح معادن عند إضاءتها بتردد مؤثر، ولاحظها هيرتز عام 1887.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

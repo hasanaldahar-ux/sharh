@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص16 · المتسعات</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الأول المتسعات. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الأول · المتسعات · صفحة 16</span>
+<h1>لوحة المفاتيح وفائدة المتسعة، وأسئلة الفصل: الاختيارات من الأول إلى الرابع</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/16.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، نكمل في بداية هذه الصفحة أسئلة لوحة مفاتيح الحاسوب، ونلخص الفائدة الرئيسة من المتسعة في التطبيقات. ثم نبدأ حل أسئلة الفصل الأول، السؤال الأول: اختر العبارة الصحيحة. وسنحل كل فقرة بالتفصيل، مع بيان سبب الاختيار وسبب خطأ البدائل، لأن الوزارة تعيد هذه الفقرات بأرقام مختلفة.</p>
+</section>
+<section>
+<h2>أولاً: ماذا يحصل عند الضغط على مفتاح في لوحة الحاسوب؟</h2>
+<p>جاء هذا السؤال في أربع دورات بصيغ مختلفة: ماذا يحصل عند الضغط على أحد المفاتيح؟ وما الفائدة العملية للمتسعة في لوحة المفاتيح؟ وكيف يمكن للدوائر الإلكترونية التعرف على المفتاح الذي ضغط؟ ووضح كيف تعمل المتسعة في لوحة المفاتيح؟ وجميعها جوابها واحد.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: عند الضغط على المفتاح يقل البعد بين صفيحتي المتسعة فتزداد سعتها، وهذا يجعل الدوائر الإلكترونية الخارجية تتعرف على المفتاح الذي تم الضغط عليه.</div>
+<p>وسؤال: ما العامل الذي يتغير في المتسعة الموضوعة في لوحة المفاتيح أثناء استعمالها؟ والجواب: يتغير البعد بين الصفيحتين، فعند الضغط يقل البعد فتزداد سعة المتسعة تحت ذلك المفتاح. لاحظ التشابه مع اللاقطة الصوتية: في الحالتين العامل المتغير هو البعد d، والفرق أن الصوت يحرك الصفيحة في اللاقطة، وإصبعك يحركها في لوحة المفاتيح.</p>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;geom&quot;, &quot;A&quot;: 50, &quot;d&quot;: 3, &quot;V&quot;: 5, &quot;mat&quot;: &quot;air&quot;, &quot;ins&quot;: 0, &quot;conn&quot;: true})">🔬 اضغط المفتاح: قلل d من 3 إلى 1 مم ولاحظ أن السعة تصبح ثلاثة أمثال</button>
+</section>
+<section>
+<h2>ثانياً: تذكّر، أين تبرز فائدة المتسعة؟</h2>
+<p>تبرز الفائدة من استعمال المتسعة في التطبيقات العملية بصورة رئيسة في مقدرتها على تخزين مقادير كبيرة جداً من الطاقة الكهربائية، وإمكانية تفريغ هذه الطاقة بسرعة كبيرة جداً وبكميات هائلة عند الحاجة إليها، كما في المصباح الومضي في آلة التصوير، وجهاز تنظيم حركة عضلات القلب. فالبطارية تعطي طاقتها ببطء، والمتسعة تعطيها دفعة واحدة.</p>
+</section>
+<section>
+<h2>ثالثاً: أسئلة الفصل، السؤال الأول: اختر العبارة الصحيحة</h2>
+<div class="quiz"><div class="simt">📝 اختبر نفسك: اضغط على الإجابة التي تراها صحيحة</div><div class="q"><div class="qq">1. متسعة ذات الصفيحتين المتوازيتين، مشحونة ومفصولة عن البطارية، الهواء يملأ الحيز بين صفيحتيها، أدخلت مادة عازلة ثابت عزلها (k = 2) ملأت الحيز بين الصفيحتين، فإن مقدار المجال الكهربائي (Ek) بين صفيحتيها بوجود المادة العازلة مقارنة مع مقداره (E) في حالة الهواء، يصير:</div><div class="qo"><button data-ok="0">a) E/4</button><button data-ok="0">b) 2E</button><button data-ok="0">c) E</button><button data-ok="1">d) E/2</button></div><div class="qw">✓ المتسعة مفصولة، والعازل يولد مجالاً معاكساً فيقل المجال بنسبة k: Ek = E/k = E/2.</div></div><div class="q"><div class="qq">2. وحدة (Farad) تستعمل لقياس سعة المتسعة وهي لا تكافئ إحدى الوحدات الآتية:</div><div class="qo"><button data-ok="0">a) Coulomb²/J</button><button data-ok="0">b) Coulomb/V</button><button data-ok="1">c) Coulomb × V²</button><button data-ok="0">d) J/V²</button></div><div class="qw">✓ من C = Q/ΔV نحصل على C/V، ومن C = 2PE/ΔV² نحصل على J/V²، ومن C = Q²/2PE نحصل على C²/J؛ أما Coulomb × V² فلا تكافئ الفاراد.</div></div><div class="q"><div class="qq">3. متسعة ذات الصفيحتين المتوازيتين، سعتها C، قربت صفيحتاها من بعضهما حتى صار البعد بينهما (⅓) ما كان عليه، فإن مقدار سعتها الجديدة يساوي:</div><div class="qo"><button data-ok="0">a) ⅓C</button><button data-ok="0">b) 1/9 C</button><button data-ok="1">c) 3C</button><button data-ok="0">d) 9C</button></div><div class="qw">✓ السعة تتناسب عكسياً مع البعد C ∝ 1/d، فإذا صار البعد ثلثاً صارت السعة ثلاثة أمثال.</div></div><div class="q"><div class="qq">4. متسعة مقدار سعتها (20μF)، لكي تختزن طاقة في مجالها الكهربائي مقدارها (2.5J) يتطلب ربطها بمصدر فرق جهده مستمر يساوي:</div><div class="qo"><button data-ok="0">a) 150 V</button><button data-ok="0">b) 350 V</button><button data-ok="1">c) 500 V</button><button data-ok="0">d) 250 kV</button></div><div class="qw">✓ (ΔV)² = 2PE/C = 2×2.5/(20×10⁻⁶) = 25×10⁴، فيكون ΔV = 500 V.</div></div><div class="q"><div class="qq">5. متسعة سعتها (20nF)، لكي تختزن طاقة في مجالها الكهربائي مقدارها (256×10⁻⁸ J) يتطلب ربطها بمصدر فرق جهده مستمر يساوي:</div><div class="qo"><button data-ok="0">a) 500 V</button><button data-ok="0">b) 150 V</button><button data-ok="1">c) 16 V</button><button data-ok="0">d) 12 V</button></div><div class="qw">✓ (ΔV)² = 2×256×10⁻⁸/(20×10⁻⁹) = 256، فيكون ΔV = 16 V.</div></div></div>
+</section>
+<section>
+<h2>رابعاً: شرح الفقرة الأولى</h2>
+<p>الكلمة المفتاح في السؤال: مفصولة. إذن الشحنة ثابتة، والعازل يستقطب ويولد مجالاً معاكساً، فيقل المجال بنسبة ثابت العزل. وثابت العزل اثنان، فالمجال يصبح نصف ما كان. أما الخيار E فهو جواب المتسعة المتصلة بالبطارية، وهو فخ لمن لم ينتبه لكلمة مفصولة. والخيار 2E خطأ لأن العازل لا يزيد المجال أبداً.</p>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;geom&quot;, &quot;A&quot;: 200, &quot;d&quot;: 2, &quot;V&quot;: 120, &quot;mat&quot;: &quot;poly&quot;, &quot;ins&quot;: 0, &quot;conn&quot;: false})">🔬 متسعة مفصولة: أدخل البولي أثيلين (k ≈ 2.3) ولاحظ أن المجال يقل بنسبة k تقريباً</button>
+</section>
+<section>
+<h2>خامساً: شرح الفقرة الثانية، وحدة الفاراد</h2>
+<p>هنا نبحث عن الوحدة التي لا تكافئ الفاراد. نكتب ثلاث صيغ للسعة. من تعريفها: السعة تساوي الشحنة على فرق الجهد، فوحدتها كولوم لكل فولط، وهذا الخيار b. ومن قانون الطاقة PE = ½ C ΔV² نجد أن السعة تساوي اثنين في الطاقة على مربع فرق الجهد، فوحدتها جول لكل فولط تربيع، وهذا الخيار d. ومن القانون PE = ½ Q²/C نجد أن السعة تساوي مربع الشحنة على اثنين في الطاقة، فوحدتها كولوم تربيع لكل جول، وهذا الخيار a. يبقى الخيار c، كولوم في فولط تربيع، لا يكافئ الفاراد، فهو الجواب. والعدد اثنان لا يؤثر في الوحدة لأنه عدد مجرد.</p>
+<div class="f">C = Q/ΔV → C/V ، C = 2PE/(ΔV)² → J/V² ، C = Q²/(2PE) → C²/J<small>من التعريف كولوم لكل فولط، ومن قانون الطاقة الثاني جول لكل فولط تربيع، ومن الثالث كولوم تربيع لكل جول.</small></div>
+</section>
+<section>
+<h2>سادساً: شرح الفقرة الثالثة</h2>
+<p>السعة تتناسب عكسياً مع البعد. والبعد صار ثلث ما كان، فالسعة الجديدة تساوي البعد القديم على الجديد في السعة القديمة، أي d على ثلث d، في C، فتساوي ثلاثة C. قارنها بالسؤال الذي حللناه في الصفحة السابعة، حيث أبعدت الصفيحتان إلى ثلاثة أمثال فصارت السعة ثلثاً. فاقرأ السؤال جيداً: قربت أم أبعدت؟</p>
+</section>
+<section>
+<h2>سابعاً: شرح الفقرة الرابعة خطوة خطوة</h2>
+<p>المعطيات: السعة عشرون مايكروفاراد، أي عشرون في عشرة أس سالب ستة فاراد، والطاقة اثنان فاصلة خمسة جول. والمطلوب فرق الجهد. القانون المناسب هو الذي يجمع السعة والطاقة وفرق الجهد: PE = ½ C ΔV². نجعل فرق الجهد موضوع القانون:</p>
+<div class="f">(ΔV)² = 2PE / C = (2 × 2.5) / (20×10⁻⁶) = 25×10⁴<small>مربع فرق الجهد يساوي اثنين في الطاقة على السعة، أي اثنين في اثنين ونصف على عشرين في عشرة أس سالب ستة، يساوي خمسة وعشرين في عشرة أس أربعة.</small></div>
+<div class="f">ΔV = 5×10² = 500 V<small>نأخذ الجذر فيكون فرق الجهد خمسمئة فولط.</small></div>
+<p>ولماذا الجذر سهل؟ لأن الخمسة والعشرين مربع كامل، وعشرة أس أربعة جذرها عشرة أس اثنين. وانتبه إلى الخيار مئتين وخمسين كيلوفولط، فهو ناتج من نسي أن يأخذ الجذر.</p>
+</section>
+<section>
+<h2>ثامناً: شرح الفقرة الإضافية، عشرون نانوفاراد</h2>
+<p>المعطيات: السعة عشرون نانوفاراد، أي عشرون في عشرة أس سالب تسعة فاراد، والطاقة مئتان وستة وخمسون في عشرة أس سالب ثمانية جول. نعوض: اثنان في مئتين وستة وخمسين في عشرة أس سالب ثمانية، أي خمسمئة واثنا عشر في عشرة أس سالب ثمانية، مقسوماً على عشرين في عشرة أس سالب تسعة، أي اثنين في عشرة أس سالب ثمانية، فيكون الناتج مئتين وستة وخمسين. وجذره ستة عشر فولطاً.</p>
+<div class="f">(ΔV)² = (2 × 256×10⁻⁸) / (20×10⁻⁹) = 256 ⟹ ΔV = 16 V<small>مربع فرق الجهد يساوي مئتين وستة وخمسين، فيكون فرق الجهد ستة عشر فولطاً.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>قاعدة المسائل من هذا النوع: (ΔV)² = 2PE/C، ثم خذ الجذر. حوّل السعة إلى الفاراد قبل التعويض، ورتب الأسس بحيث يكون الأس زوجياً ليسهل الجذر.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>لوحة المفاتيح: الضغط يقلل d فتزداد C فتتعرف الدوائر على المفتاح، والعامل المتغير هو البعد.</li><li>فائدة المتسعة: تخزين طاقة كبيرة وتفريغها بسرعة كبيرة عند الحاجة.</li><li>مفصولة ودخل عازل k = 2: Ek = E/2.</li><li>الفاراد يكافئ C/V و J/V² و C²/J، ولا يكافئ C × V².</li><li>صار البعد ثلثاً: صارت السعة ثلاثة أمثال.</li><li>لإيجاد فرق الجهد من الطاقة: (ΔV)² = 2PE/C، وفي المثالين 500 V و 16 V.</li></ul>
+</section>
+<nav><a href="../15/index.html">→ الصفحة 15</a><a href="../17/index.html">الصفحة 17 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 16. لوحة المفاتيح وفائدة المتسعة، وأسئلة الفصل: الاختيارات من الأول إلى الرابع.
+عزيزي الطالب، نكمل في بداية هذه الصفحة أسئلة لوحة مفاتيح الحاسوب، ونلخص الفائدة الرئيسة من المتسعة في التطبيقات. ثم نبدأ حل أسئلة الفصل الأول، السؤال الأول: اختر العبارة الصحيحة. وسنحل كل فقرة بالتفصيل، مع بيان سبب الاختيار وسبب خطأ البدائل، لأن الوزارة تعيد هذه الفقرات بأرقام مختلفة.
+أولاً: ماذا يحصل عند الضغط على مفتاح في لوحة الحاسوب؟.
+جاء هذا السؤال في أربع دورات بصيغ مختلفة: ماذا يحصل عند الضغط على أحد المفاتيح؟ وما الفائدة العملية للمتسعة في لوحة المفاتيح؟ وكيف يمكن للدوائر الإلكترونية التعرف على المفتاح الذي ضغط؟ ووضح كيف تعمل المتسعة في لوحة المفاتيح؟ وجميعها جوابها واحد.
+ملاحظة للامتحان: الجواب: عند الضغط على المفتاح يقل البعد بين صفيحتي المتسعة فتزداد سعتها، وهذا يجعل الدوائر الإلكترونية الخارجية تتعرف على المفتاح الذي تم الضغط عليه.
+وسؤال: ما العامل الذي يتغير في المتسعة الموضوعة في لوحة المفاتيح أثناء استعمالها؟ والجواب: يتغير البعد بين الصفيحتين، فعند الضغط يقل البعد فتزداد سعة المتسعة تحت ذلك المفتاح. لاحظ التشابه مع اللاقطة الصوتية: في الحالتين العامل المتغير هو البعد d، والفرق أن الصوت يحرك الصفيحة في اللاقطة، وإصبعك يحركها في لوحة المفاتيح.
+ثانياً: تذكّر، أين تبرز فائدة المتسعة؟.
+تبرز الفائدة من استعمال المتسعة في التطبيقات العملية بصورة رئيسة في مقدرتها على تخزين مقادير كبيرة جداً من الطاقة الكهربائية، وإمكانية تفريغ هذه الطاقة بسرعة كبيرة جداً وبكميات هائلة عند الحاجة إليها، كما في المصباح الومضي في آلة التصوير، وجهاز تنظيم حركة عضلات القلب. فالبطارية تعطي طاقتها ببطء، والمتسعة تعطيها دفعة واحدة.
+ثالثاً: أسئلة الفصل، السؤال الأول: اختر العبارة الصحيحة.
+الفقرة الأولى: متسعة ذات الصفيحتين المتوازيتين، مشحونة ومفصولة عن البطارية، الهواء يملأ الحيز بين صفيحتيها، أدخلت مادة عازلة ثابت عزلها (k = 2) ملأت الحيز بين الصفيحتين، فإن مقدار المجال الكهربائي (Ek) بين صفيحتيها بوجود المادة العازلة مقارنة مع مقداره (E) في حالة الهواء، يصير. الجواب الصحيح: E/2. والسبب: المتسعة مفصولة، والعازل يولد مجالاً معاكساً فيقل المجال بنسبة k: Ek = E/k = E/2.
+الفقرة الثانية: وحدة (Farad) تستعمل لقياس سعة المتسعة وهي لا تكافئ إحدى الوحدات الآتية. الجواب الصحيح: Coulomb × V². والسبب: من C = Q/ΔV نحصل على C/V، ومن C = 2PE/ΔV² نحصل على J/V²، ومن C = Q²/2PE نحصل على C²/J؛ أما Coulomb × V² فلا تكافئ الفاراد.
+الفقرة الثالثة: متسعة ذات الصفيحتين المتوازيتين، سعتها C، قربت صفيحتاها من بعضهما حتى صار البعد بينهما (⅓) ما كان عليه، فإن مقدار سعتها الجديدة يساوي. الجواب الصحيح: 3C. والسبب: السعة تتناسب عكسياً مع البعد C ∝ 1/d، فإذا صار البعد ثلثاً صارت السعة ثلاثة أمثال.
+الفقرة الرابعة: متسعة مقدار سعتها (20μF)، لكي تختزن طاقة في مجالها الكهربائي مقدارها (2.5J) يتطلب ربطها بمصدر فرق جهده مستمر يساوي. الجواب الصحيح: 500 V. والسبب: (ΔV)² = 2PE/C = 2×2.5/(20×10⁻⁶) = 25×10⁴، فيكون ΔV = 500 V.
+الفقرة الخامسة: متسعة سعتها (20nF)، لكي تختزن طاقة في مجالها الكهربائي مقدارها (256×10⁻⁸ J) يتطلب ربطها بمصدر فرق جهده مستمر يساوي. الجواب الصحيح: 16 V. والسبب: (ΔV)² = 2×256×10⁻⁸/(20×10⁻⁹) = 256، فيكون ΔV = 16 V.
+رابعاً: شرح الفقرة الأولى.
+الكلمة المفتاح في السؤال: مفصولة. إذن الشحنة ثابتة، والعازل يستقطب ويولد مجالاً معاكساً، فيقل المجال بنسبة ثابت العزل. وثابت العزل اثنان، فالمجال يصبح نصف ما كان. أما الخيار E فهو جواب المتسعة المتصلة بالبطارية، وهو فخ لمن لم ينتبه لكلمة مفصولة. والخيار 2E خطأ لأن العازل لا يزيد المجال أبداً.
+خامساً: شرح الفقرة الثانية، وحدة الفاراد.
+هنا نبحث عن الوحدة التي لا تكافئ الفاراد. نكتب ثلاث صيغ للسعة. من تعريفها: السعة تساوي الشحنة على فرق الجهد، فوحدتها كولوم لكل فولط، وهذا الخيار b. ومن قانون الطاقة PE = ½ C ΔV² نجد أن السعة تساوي اثنين في الطاقة على مربع فرق الجهد، فوحدتها جول لكل فولط تربيع، وهذا الخيار d. ومن القانون PE = ½ Q²/C نجد أن السعة تساوي مربع الشحنة على اثنين في الطاقة، فوحدتها كولوم تربيع لكل جول، وهذا الخيار a. يبقى الخيار c، كولوم في فولط تربيع، لا يكافئ الفاراد، فهو الجواب. والعدد اثنان لا يؤثر في الوحدة لأنه عدد مجرد.
+من التعريف كولوم لكل فولط، ومن قانون الطاقة الثاني جول لكل فولط تربيع، ومن الثالث كولوم تربيع لكل جول.
+سادساً: شرح الفقرة الثالثة.
+السعة تتناسب عكسياً مع البعد. والبعد صار ثلث ما كان، فالسعة الجديدة تساوي البعد القديم على الجديد في السعة القديمة، أي d على ثلث d، في C، فتساوي ثلاثة C. قارنها بالسؤال الذي حللناه في الصفحة السابعة، حيث أبعدت الصفيحتان إلى ثلاثة أمثال فصارت السعة ثلثاً. فاقرأ السؤال جيداً: قربت أم أبعدت؟.
+سابعاً: شرح الفقرة الرابعة خطوة خطوة.
+المعطيات: السعة عشرون مايكروفاراد، أي عشرون في عشرة أس سالب ستة فاراد، والطاقة اثنان فاصلة خمسة جول. والمطلوب فرق الجهد. القانون المناسب هو الذي يجمع السعة والطاقة وفرق الجهد: PE = ½ C ΔV². نجعل فرق الجهد موضوع القانون:.
+مربع فرق الجهد يساوي اثنين في الطاقة على السعة، أي اثنين في اثنين ونصف على عشرين في عشرة أس سالب ستة، يساوي خمسة وعشرين في عشرة أس أربعة.
+نأخذ الجذر فيكون فرق الجهد خمسمئة فولط.
+ولماذا الجذر سهل؟ لأن الخمسة والعشرين مربع كامل، وعشرة أس أربعة جذرها عشرة أس اثنين. وانتبه إلى الخيار مئتين وخمسين كيلوفولط، فهو ناتج من نسي أن يأخذ الجذر.
+ثامناً: شرح الفقرة الإضافية، عشرون نانوفاراد.
+المعطيات: السعة عشرون نانوفاراد، أي عشرون في عشرة أس سالب تسعة فاراد، والطاقة مئتان وستة وخمسون في عشرة أس سالب ثمانية جول. نعوض: اثنان في مئتين وستة وخمسين في عشرة أس سالب ثمانية، أي خمسمئة واثنا عشر في عشرة أس سالب ثمانية، مقسوماً على عشرين في عشرة أس سالب تسعة، أي اثنين في عشرة أس سالب ثمانية، فيكون الناتج مئتين وستة وخمسين. وجذره ستة عشر فولطاً.
+مربع فرق الجهد يساوي مئتين وستة وخمسين، فيكون فرق الجهد ستة عشر فولطاً.
+ملاحظة للامتحان: قاعدة المسائل من هذا النوع: (ΔV)² = 2PE/C، ثم خذ الجذر. حوّل السعة إلى الفاراد قبل التعويض، ورتب الأسس بحيث يكون الأس زوجياً ليسهل الجذر.
+خلاصة الصفحة.
+لوحة المفاتيح: الضغط يقلل d فتزداد C فتتعرف الدوائر على المفتاح، والعامل المتغير هو البعد.
+فائدة المتسعة: تخزين طاقة كبيرة وتفريغها بسرعة كبيرة عند الحاجة.
+مفصولة ودخل عازل k = 2: Ek = E/2.
+الفاراد يكافئ C/V و J/V² و C²/J، ولا يكافئ C × V².
+صار البعد ثلثاً: صارت السعة ثلاثة أمثال.
+لإيجاد فرق الجهد من الطاقة: (ΔV)² = 2PE/C، وفي المثالين 500 V و 16 V.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

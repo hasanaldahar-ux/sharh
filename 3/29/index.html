@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص29 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 29</span>
+<h1>مسائل الفصل (1): المقاومة الصرف والمقدار المؤثر، المثال الأول والسؤال الأول</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/29.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، نبدأ الآن مسائل الفصل الثالث. قسمت الملزمة المسائل إلى خمس مجموعات، وأولها مسائل المقاومة الصرف والمقدار المؤثر. سنراجع القوانين أولاً، ثم نحل المثال الأول والسؤال الأول خطوة خطوة، مع شرح سبب كل خطوة.</p>
+</section>
+<section>
+<h2>أولاً: القوانين التي نحتاجها</h2>
+<p>الفولطية المتناوبة تتغير مع الزمن تغيراً جيبياً، والتيار في المقاومة الصرف يتبعها بالطور نفسه:</p>
+<div class="f">V = Vm sin(ωt) ,  I = Im sin(ωt)<small>الفولطية الآنية تساوي الفولطية العظمى في جيب أوميغا تي، والتيار الآني يساوي التيار الأعظم في جيب أوميغا تي.</small></div>
+<p>والتردد الزاوي يرتبط بالتردد الاعتيادي بالعلاقة:</p>
+<div class="f">ω = 2π f<small>التردد الزاوي يساوي اثنين باي في التردد.</small></div>
+<p>والمقدار المؤثر هو ما تقرؤه أجهزة القياس، ويساوي المقدار الأعظم مقسوماً على جذر اثنين:</p>
+<div class="f">Ieff = Im/√2 = 0.707 Im ,  Veff = Vm/√2 = 0.707 Vm<small>التيار المؤثر يساوي التيار الأعظم على جذر اثنين، والفولطية المؤثرة تساوي الفولطية العظمى على جذر اثنين، وكلاهما صفر فاصلة سبعمئة وسبعة من المقدار الأعظم.</small></div>
+<p>وقانون أوم يطبق على المقادير المؤثرة معاً أو العظمى معاً، ولا نخلط بينهما:</p>
+<div class="f">R = Veff / Ieff ,  Im = Vm / R<small>المقاومة تساوي الفولطية المؤثرة على التيار المؤثر، والتيار الأعظم يساوي الفولطية العظمى على المقاومة.</small></div>
+<p>والقدرة المتوسطة في المقاومة نصف القدرة العظمى، ونحسبها بالمقادير المؤثرة:</p>
+<div class="f">Pav = ½ Pmax = Ieff² R = Veff² / R<small>القدرة المتوسطة تساوي نصف القدرة العظمى، وتساوي مربع التيار المؤثر في المقاومة، وتساوي مربع الفولطية المؤثرة على المقاومة.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>ثلاث ملاحظات ذهبية من الملزمة: العدد الذي يسبق sin هو المقدار الأعظم، ومعامل الزمن داخل القوس هو التردد الزاوي ω. وأجهزة القياس تقرأ المقدار المؤثر. وفي المقاومة الصرف التيار والفولطية بطور واحد، فزاوية فرق الطور صفر وعامل القدرة واحد.</div>
+</section>
+<section>
+<h2>ثانياً: لماذا نحتاج المقدار المؤثر؟</h2>
+<p>تخيل أنك تسأل: كم تيار المدفأة الكهربائية؟ التيار المتناوب يتغير في كل لحظة، فيصعد إلى قيمة عظمى ثم ينزل إلى الصفر ثم يصبح سالباً. متوسطه الحسابي صفر، وهذا لا يفيدنا، لأن المدفأة تسخن فعلاً. لذلك نبحث عن تيار مستمر ثابت يعطي الحرارة نفسها في المقاومة نفسها وفي الزمن نفسه، وهذا هو المقدار المؤثر. وبالحساب نجد أنه يساوي التيار الأعظم مقسوماً على جذر اثنين. وفولطية بيوتنا مئتان وعشرون فولطاً مؤثراً، أما قيمتها العظمى فنحو ثلاثمئة وأحد عشر فولطاً.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;R&quot;, &quot;f&quot;: 50, &quot;Vm&quot;: 424.2})">🔬 المثال الأول في المختبر: Vm = 424.2 V ولاحظ القيمة المؤثرة</button>
+</section>
+<section>
+<h2>ثالثاً: المثال الأول</h2>
+<p>نص المسألة: مصدر للفولطية المتناوبة ربط بين طرفيه مقاومة صرف مقدارها مئة أوم، والفولطية تعطى بالعلاقة VR تساوي أربعمئة وأربعة وعشرين فاصلة اثنين في جيب أوميغا تي. احسب المقدار المؤثر للفولطية، والمقدار المؤثر للتيار، والقدرة المتوسطة.</p>
+<p>المعطيات: المقاومة مئة أوم، ومعادلة الفولطية. التهيئة: نقارن المعادلة المعطاة بالصيغة العامة V تساوي Vm جيب أوميغا تي، فالعدد الذي قبل الجيب هو المقدار الأعظم، إذن الفولطية العظمى أربعمئة وأربعة وعشرون فاصلة اثنان فولط.</p>
+<p>المطلوب الأول، الفولطية المؤثرة: نقسم المقدار الأعظم على جذر اثنين، وجذر اثنين يساوي واحداً فاصلة أربعمئة وأربعة عشر.</p>
+<div class="f">Veff = Vm/√2 = 424.2/1.414 = 300 V<small>الفولطية المؤثرة تساوي أربعمئة وأربعة وعشرين فاصلة اثنين على واحد فاصلة أربعمئة وأربعة عشر، تساوي ثلاثمئة فولط.</small></div>
+<p>لاحظ أن العدد أربعمئة وأربعة وعشرين فاصلة اثنين اختير بعناية ليساوي ثلاثمئة في جذر اثنين، فيخرج الناتج عدداً صحيحاً. هذه علامة تطمئنك أن الحل صحيح.</p>
+<p>المطلوب الثاني، التيار المؤثر: نطبق قانون أوم على المقادير المؤثرة، فنقسم الفولطية المؤثرة على المقاومة.</p>
+<div class="f">Ieff = Veff / R = 300/100 = 3 A<small>التيار المؤثر يساوي ثلاثمئة على مئة، يساوي ثلاثة أمبيرات.</small></div>
+<p>المطلوب الثالث، القدرة المتوسطة: نستعمل مربع التيار المؤثر في المقاومة. لماذا المؤثر وليس الأعظم؟ لأن المقدار المؤثر عُرّف أصلاً بأنه يعطي الأثر الحراري نفسه، فهو المناسب لحساب القدرة المتوسطة.</p>
+<div class="f">Pav = Ieff² R = (3)² × 100 = 900 W<small>القدرة المتوسطة تساوي ثلاثة تربيع في مئة، تساوي تسعمئة واط.</small></div>
+<p>وطريقة ثانية للتحقق: القدرة المتوسطة في المقاومة الصرف تساوي التيار المؤثر في الفولطية المؤثرة، أي ثلاثة في ثلاثمئة، تساوي تسعمئة واط، والنتيجة نفسها. وهذا ممكن لأن عامل القدرة في المقاومة الصرف واحد.</p>
+</section>
+<section>
+<h2>رابعاً: السؤال الأول (المطلوبان الأول والثاني)</h2>
+<p>نص المسألة: مصدر للفولطية المتناوبة ربطت بين طرفيه مقاومة صرف مقدارها مئتان وخمسون أوماً، وفرق الجهد بين طرفي المصدر يعطى بالعلاقة VR تساوي خمسمئة في جيب مئتي باي تي. اكتب العلاقة التي يعطى بها التيار، واحسب المقدار المؤثر للفولطية والتيار، وتردد المصدر والتردد الزاوي. وهذا السؤال وزاري، جاء في ألفين وثمانية عشر وألفين وتسعة عشر وألفين وخمسة وعشرين.</p>
+<p>التهيئة: بالمقارنة مع الصيغة العامة، العدد قبل الجيب خمسمئة، إذن الفولطية العظمى خمسمئة فولط. ومعامل الزمن داخل القوس مئتا باي، إذن التردد الزاوي مئتا باي راديان لكل ثانية.</p>
+<p>المطلوب الأول، علاقة التيار: نحسب التيار الأعظم من قانون أوم بالمقادير العظمى، ثم نكتب العلاقة بالتردد الزاوي نفسه، ومن دون زاوية طور إضافية، لأن التيار في المقاومة الصرف بطور الفولطية نفسه.</p>
+<div class="f">Im = Vm / R = 500/250 = 2 A<small>التيار الأعظم يساوي خمسمئة على مئتين وخمسين، يساوي اثنين أمبير.</small></div>
+<div class="f">IR = 2 sin(200πt)<small>علاقة التيار: التيار يساوي اثنين في جيب مئتي باي تي.</small></div>
+<p>المطلوب الثاني، المقداران المؤثران: نضرب كلاً من المقدارين الأعظمين في صفر فاصلة سبعمئة وسبعة.</p>
+<div class="f">Veff = 0.707 × 500 = 353.5 V<small>الفولطية المؤثرة تساوي صفر فاصلة سبعمئة وسبعة في خمسمئة، تساوي ثلاثمئة وثلاثة وخمسين فاصلة خمسة فولط.</small></div>
+<div class="f">Ieff = 0.707 × 2 = 1.414 A<small>التيار المؤثر يساوي صفر فاصلة سبعمئة وسبعة في اثنين، يساوي واحداً فاصلة أربعمئة وأربعة عشر أمبير.</small></div>
+<p>وللتحقق: الفولطية المؤثرة على التيار المؤثر، ثلاثمئة وثلاثة وخمسون فاصلة خمسة على واحد فاصلة أربعمئة وأربعة عشر، تساوي مئتين وخمسين أوماً تقريباً، وهي المقاومة نفسها. أما المطلوب الثالث، التردد، فنكمله في الصفحة القادمة.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;R&quot;, &quot;f&quot;: 100, &quot;Vm&quot;: 500})">🔬 السؤال الأول: Vm = 500 V بتردد مئة هيرتز</button>
+</section>
+<section>
+<h2>خامساً: أخطاء شائعة في هذه المسائل</h2>
+<ul><li>الخلط بين المقدار الأعظم والمؤثر: إذا قال السؤال فرق جهد المصدر كذا من دون ذكر الأعظم فهو مؤثر، لأن أجهزة القياس تقرأ المؤثر.</li><li>تطبيق قانون أوم على أعظم مع مؤثر، مثل قسمة الفولطية العظمى على المقاومة ثم تسمية الناتج تياراً مؤثراً.</li><li>حساب القدرة المتوسطة بمربع التيار الأعظم في المقاومة، وهذا يعطي القدرة العظمى، وهي ضعف القدرة المتوسطة.</li><li>نسيان كتابة الوحدات في الناتج النهائي، والمصحح يخصم عليها.</li></ul>
+<p>تذكر عزيزي الطالب أن القدرة العظمى في المثال الأول تساوي الفولطية العظمى في التيار الأعظم، أي أربعمئة وأربعة وعشرين فاصلة اثنين في أربعة فاصلة اثنين وأربعين تقريباً، وهي نحو ألف وثمانمئة واط، ونصفها تسعمئة واط، وهو ما حصلنا عليه. فالقانونان متوافقان.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>العدد قبل sin هو المقدار الأعظم، ومعامل t هو ω.</li><li>المقدار المؤثر = المقدار الأعظم على √2 = 0.707 من الأعظم، وهو ما تقرؤه أجهزة القياس.</li><li>قانون أوم: مؤثر مع مؤثر، أو أعظم مع أعظم.</li><li>القدرة المتوسطة في المقاومة: Ieff² R أو Ieff Veff.</li><li>المثال الأول: 300 V و 3 A و 900 W. والسؤال الأول: IR = 2 sin(200πt)، و 353.5 V، و 1.414 A.</li></ul>
+</section>
+<nav><a href="../28/index.html">→ الصفحة 28</a><a href="../30/index.html">الصفحة 30 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 29. مسائل الفصل (1): المقاومة الصرف والمقدار المؤثر، المثال الأول والسؤال الأول.
+عزيزي الطالب، نبدأ الآن مسائل الفصل الثالث. قسمت الملزمة المسائل إلى خمس مجموعات، وأولها مسائل المقاومة الصرف والمقدار المؤثر. سنراجع القوانين أولاً، ثم نحل المثال الأول والسؤال الأول خطوة خطوة، مع شرح سبب كل خطوة.
+أولاً: القوانين التي نحتاجها.
+الفولطية المتناوبة تتغير مع الزمن تغيراً جيبياً، والتيار في المقاومة الصرف يتبعها بالطور نفسه:.
+الفولطية الآنية تساوي الفولطية العظمى في جيب أوميغا تي، والتيار الآني يساوي التيار الأعظم في جيب أوميغا تي.
+والتردد الزاوي يرتبط بالتردد الاعتيادي بالعلاقة:.
+التردد الزاوي يساوي اثنين باي في التردد.
+والمقدار المؤثر هو ما تقرؤه أجهزة القياس، ويساوي المقدار الأعظم مقسوماً على جذر اثنين:.
+التيار المؤثر يساوي التيار الأعظم على جذر اثنين، والفولطية المؤثرة تساوي الفولطية العظمى على جذر اثنين، وكلاهما صفر فاصلة سبعمئة وسبعة من المقدار الأعظم.
+وقانون أوم يطبق على المقادير المؤثرة معاً أو العظمى معاً، ولا نخلط بينهما:.
+المقاومة تساوي الفولطية المؤثرة على التيار المؤثر، والتيار الأعظم يساوي الفولطية العظمى على المقاومة.
+والقدرة المتوسطة في المقاومة نصف القدرة العظمى، ونحسبها بالمقادير المؤثرة:.
+القدرة المتوسطة تساوي نصف القدرة العظمى، وتساوي مربع التيار المؤثر في المقاومة، وتساوي مربع الفولطية المؤثرة على المقاومة.
+ملاحظة للامتحان: ثلاث ملاحظات ذهبية من الملزمة: العدد الذي يسبق sin هو المقدار الأعظم، ومعامل الزمن داخل القوس هو التردد الزاوي ω. وأجهزة القياس تقرأ المقدار المؤثر. وفي المقاومة الصرف التيار والفولطية بطور واحد، فزاوية فرق الطور صفر وعامل القدرة واحد.
+ثانياً: لماذا نحتاج المقدار المؤثر؟.
+تخيل أنك تسأل: كم تيار المدفأة الكهربائية؟ التيار المتناوب يتغير في كل لحظة، فيصعد إلى قيمة عظمى ثم ينزل إلى الصفر ثم يصبح سالباً. متوسطه الحسابي صفر، وهذا لا يفيدنا، لأن المدفأة تسخن فعلاً. لذلك نبحث عن تيار مستمر ثابت يعطي الحرارة نفسها في المقاومة نفسها وفي الزمن نفسه، وهذا هو المقدار المؤثر. وبالحساب نجد أنه يساوي التيار الأعظم مقسوماً على جذر اثنين. وفولطية بيوتنا مئتان وعشرون فولطاً مؤثراً، أما قيمتها العظمى فنحو ثلاثمئة وأحد عشر فولطاً.
+ثالثاً: المثال الأول.
+نص المسألة: مصدر للفولطية المتناوبة ربط بين طرفيه مقاومة صرف مقدارها مئة أوم، والفولطية تعطى بالعلاقة VR تساوي أربعمئة وأربعة وعشرين فاصلة اثنين في جيب أوميغا تي. احسب المقدار المؤثر للفولطية، والمقدار المؤثر للتيار، والقدرة المتوسطة.
+المعطيات: المقاومة مئة أوم، ومعادلة الفولطية. التهيئة: نقارن المعادلة المعطاة بالصيغة العامة V تساوي Vm جيب أوميغا تي، فالعدد الذي قبل الجيب هو المقدار الأعظم، إذن الفولطية العظمى أربعمئة وأربعة وعشرون فاصلة اثنان فولط.
+المطلوب الأول، الفولطية المؤثرة: نقسم المقدار الأعظم على جذر اثنين، وجذر اثنين يساوي واحداً فاصلة أربعمئة وأربعة عشر.
+الفولطية المؤثرة تساوي أربعمئة وأربعة وعشرين فاصلة اثنين على واحد فاصلة أربعمئة وأربعة عشر، تساوي ثلاثمئة فولط.
+لاحظ أن العدد أربعمئة وأربعة وعشرين فاصلة اثنين اختير بعناية ليساوي ثلاثمئة في جذر اثنين، فيخرج الناتج عدداً صحيحاً. هذه علامة تطمئنك أن الحل صحيح.
+المطلوب الثاني، التيار المؤثر: نطبق قانون أوم على المقادير المؤثرة، فنقسم الفولطية المؤثرة على المقاومة.
+التيار المؤثر يساوي ثلاثمئة على مئة، يساوي ثلاثة أمبيرات.
+المطلوب الثالث، القدرة المتوسطة: نستعمل مربع التيار المؤثر في المقاومة. لماذا المؤثر وليس الأعظم؟ لأن المقدار المؤثر عُرّف أصلاً بأنه يعطي الأثر الحراري نفسه، فهو المناسب لحساب القدرة المتوسطة.
+القدرة المتوسطة تساوي ثلاثة تربيع في مئة، تساوي تسعمئة واط.
+وطريقة ثانية للتحقق: القدرة المتوسطة في المقاومة الصرف تساوي التيار المؤثر في الفولطية المؤثرة، أي ثلاثة في ثلاثمئة، تساوي تسعمئة واط، والنتيجة نفسها. وهذا ممكن لأن عامل القدرة في المقاومة الصرف واحد.
+رابعاً: السؤال الأول (المطلوبان الأول والثاني).
+نص المسألة: مصدر للفولطية المتناوبة ربطت بين طرفيه مقاومة صرف مقدارها مئتان وخمسون أوماً، وفرق الجهد بين طرفي المصدر يعطى بالعلاقة VR تساوي خمسمئة في جيب مئتي باي تي. اكتب العلاقة التي يعطى بها التيار، واحسب المقدار المؤثر للفولطية والتيار، وتردد المصدر والتردد الزاوي. وهذا السؤال وزاري، جاء في ألفين وثمانية عشر وألفين وتسعة عشر وألفين وخمسة وعشرين.
+التهيئة: بالمقارنة مع الصيغة العامة، العدد قبل الجيب خمسمئة، إذن الفولطية العظمى خمسمئة فولط. ومعامل الزمن داخل القوس مئتا باي، إذن التردد الزاوي مئتا باي راديان لكل ثانية.
+المطلوب الأول، علاقة التيار: نحسب التيار الأعظم من قانون أوم بالمقادير العظمى، ثم نكتب العلاقة بالتردد الزاوي نفسه، ومن دون زاوية طور إضافية، لأن التيار في المقاومة الصرف بطور الفولطية نفسه.
+التيار الأعظم يساوي خمسمئة على مئتين وخمسين، يساوي اثنين أمبير.
+علاقة التيار: التيار يساوي اثنين في جيب مئتي باي تي.
+المطلوب الثاني، المقداران المؤثران: نضرب كلاً من المقدارين الأعظمين في صفر فاصلة سبعمئة وسبعة.
+الفولطية المؤثرة تساوي صفر فاصلة سبعمئة وسبعة في خمسمئة، تساوي ثلاثمئة وثلاثة وخمسين فاصلة خمسة فولط.
+التيار المؤثر يساوي صفر فاصلة سبعمئة وسبعة في اثنين، يساوي واحداً فاصلة أربعمئة وأربعة عشر أمبير.
+وللتحقق: الفولطية المؤثرة على التيار المؤثر، ثلاثمئة وثلاثة وخمسون فاصلة خمسة على واحد فاصلة أربعمئة وأربعة عشر، تساوي مئتين وخمسين أوماً تقريباً، وهي المقاومة نفسها. أما المطلوب الثالث، التردد، فنكمله في الصفحة القادمة.
+خامساً: أخطاء شائعة في هذه المسائل.
+الخلط بين المقدار الأعظم والمؤثر: إذا قال السؤال فرق جهد المصدر كذا من دون ذكر الأعظم فهو مؤثر، لأن أجهزة القياس تقرأ المؤثر.
+تطبيق قانون أوم على أعظم مع مؤثر، مثل قسمة الفولطية العظمى على المقاومة ثم تسمية الناتج تياراً مؤثراً.
+حساب القدرة المتوسطة بمربع التيار الأعظم في المقاومة، وهذا يعطي القدرة العظمى، وهي ضعف القدرة المتوسطة.
+نسيان كتابة الوحدات في الناتج النهائي، والمصحح يخصم عليها.
+تذكر عزيزي الطالب أن القدرة العظمى في المثال الأول تساوي الفولطية العظمى في التيار الأعظم، أي أربعمئة وأربعة وعشرين فاصلة اثنين في أربعة فاصلة اثنين وأربعين تقريباً، وهي نحو ألف وثمانمئة واط، ونصفها تسعمئة واط، وهو ما حصلنا عليه. فالقانونان متوافقان.
+خلاصة الصفحة.
+العدد قبل sin هو المقدار الأعظم، ومعامل t هو ω.
+المقدار المؤثر = المقدار الأعظم على √2 = 0.707 من الأعظم، وهو ما تقرؤه أجهزة القياس.
+قانون أوم: مؤثر مع مؤثر، أو أعظم مع أعظم.
+القدرة المتوسطة في المقاومة: Ieff² R أو Ieff Veff.
+المثال الأول: 300 V و 3 A و 900 W. والسؤال الأول: IR = 2 sin(200πt)، و 353.5 V، و 1.414 A.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

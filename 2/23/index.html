@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص23 · الحث الكهرومغناطيسي</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثاني الحث الكهرومغناطيسي. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثاني · الحث الكهرومغناطيسي · صفحة 23</span>
+<h1>نشاط مصباح النيون لتوضيح الحث الذاتي، ومدخل إلى الحث المتبادل</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/23.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، هذه الصفحة تحتوي على واحد من أشهر الأنشطة في الفصل الثاني، وقد جاء في الامتحانات الوزارية أكثر من عشر مرات: نشاط مصباح النيون الذي يوضح تولد القوة الدافعة الكهربائية المحتثة الذاتية. ثم نبدأ موضوعاً جديداً هو الحث المتبادل بين ملفين متجاورين.</p>
+</section>
+<section>
+<h2>أولاً: الفكرة من البداية</h2>
+<p>مصباح النيون مصباح خاص لا يتوهج إلا إذا وضعت على طرفيه فولطية كبيرة، نحو ثمانين فولطاً. فكيف نجعله يتوهج ونحن لا نملك إلا بطارية فولطيتها تسعة فولطات فقط؟ هنا يأتي دور الملف: لقد تعلمنا أن التيار يتلاشى بسرعة كبيرة لحظة فتح المفتاح، وأن معدل التغير الكبير يولد قوة دافعة محتثة كبيرة جداً. إذن الملف يستطيع أن يولد لحظة فتح المفتاح فولطية أكبر بكثير من فولطية البطارية.</p>
+<p>تشبيه بسيط: الماء الجاري في أنبوب طويل إذا أغلقت صنبوره فجأة يصطدم بالصنبور بقوة كبيرة، ويسمع صوت طرق في الأنابيب. والتيار في الملف يشبه هذا الماء، فإيقافه المفاجئ يولد دفعة كبيرة من الفولطية.</p>
+</section>
+<section>
+<h2>ثانياً: أدوات النشاط</h2>
+<ul><li>بطارية فولطيتها تسعة فولطات.</li><li>مفتاح.</li><li>ملف سلكي في جوفه قلب من الحديد المطاوع، والقلب الحديدي يزيد معامل الحث الذاتي كثيراً.</li><li>مصباح نيون يحتاج إلى ثمانين فولطاً ليتوهج.</li></ul>
+</section>
+<section>
+<h2>ثالثاً: خطوات النشاط</h2>
+<ul><li>نربط الملف والمفتاح والبطارية على التوالي مع بعض.</li><li>نربط مصباح النيون على التوازي مع الملف، كما في الشكل ثمانية وأربعين.</li><li>نغلق دائرة الملف والبطارية بوساطة المفتاح، فلا نلاحظ توهج المصباح.</li><li>نفتح دائرة الملف والبطارية بوساطة المفتاح، فنلاحظ توهج مصباح النيون بضوء ساطع لبرهة قصيرة من الزمن، على الرغم من فصل البطارية عن الدائرة.</li></ul>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;self&quot;, &quot;L&quot;: 10, &quot;R&quot;: 20, &quot;V&quot;: 9, &quot;sw&quot;: &quot;on&quot;})">🔬 أغلق المفتاح: المصباح لا يتوهج لأن فولطيته لا تتجاوز تسعة فولطات</button>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;self&quot;, &quot;L&quot;: 10, &quot;R&quot;: 20, &quot;V&quot;: 9, &quot;sw&quot;: &quot;off&quot;})">🔬 افتح المفتاح: لاحظ الومضة الساطعة لمصباح النيون</button>
+</section>
+<section>
+<h2>رابعاً: الاستنتاج من النشاط</h2>
+<p>أولاً لحظة إغلاق المفتاح: لم يتوهج مصباح النيون لأن الفولطية الموضوعة على طرفيه لم تكن كافية لتوهجه. فالمصباح مربوط على التوازي مع الملف، والفولطية على طرفيه لا تزيد على فولطية البطارية، أي تسعة فولطات، وهي أقل بكثير من ثمانين فولطاً. يضاف إلى ذلك أن نمو التيار من الصفر إلى مقداره الثابت يكون بطيئاً، نتيجة لتولد قوة دافعة كهربائية محتثة في الملف تعرقل المسبب لها على وفق قانون لنز، فمعدل التغير صغير ولا تتولد فولطية كبيرة.</p>
+<p>ثانياً لحظة فتح المفتاح: توهج المصباح لأنه تولدت على طرفيه فولطية كبيرة تكفي لتوهجه. وتفسير ذلك أن التيار خلال الملف يتلاشى بسرعة كبيرة جداً، فمعدل تغير التيار كبير جداً، وبحسب العلاقة εind تساوي سالب L في معدل تغير التيار تتولد على طرفي الملف قوة دافعة كهربائية محتثة ذاتية كبيرة المقدار. وفي هذه اللحظة يعمل الملف كمصدر للطاقة، يجهز المصباح بفولطية تكفي لتوهجه، والطاقة التي يجهزها هي الطاقة المغناطيسية التي كانت مختزنة فيه، نصف L I تربيع. ولأن هذه الطاقة محدودة يتوهج المصباح لبرهة قصيرة فقط.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>صيغ وزارية للنشاط: «اشرح نشاطاً يوضح تولد القوة الدافعة الكهربائية المحتثة الذاتية على طرفي الملف» و«اشرح تجربة توضح ظاهرة الحث الذاتي لمحث». تكتب الأدوات ثم الخطوات الأربع ثم الاستنتاجين. جاء في أكثر من عشر دورات وزارية بين ألفين وخمسة عشر وألفين وأربعة وعشرين.</div>
+</section>
+<section>
+<h2>خامساً: التعليل الوزاري لتوهج المصباح</h2>
+<p>السؤال: علل يتوهج مصباح النيون المربوط على التوازي مع ملف بضوء ساطع لبرهة قصيرة من الزمن لحظة فتح المفتاح على الرغم من فصل البطارية عن الدائرة، ولا يتوهج عند إغلاق المفتاح. هذا التعليل يجمع الاستنتاجين معاً، فاحفظه كاملاً.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: يتوهج لحظة فتح المفتاح نتيجة التلاشي السريع للتيار خلال الملف، فتتولد على طرفي الملف قوة دافعة كهربائية محتثة ذاتية كبيرة المقدار، فيعمل الملف كمصدر طاقة يجهز المصباح بفولطية تكفي لتوهجه. ولا يتوهج لحظة إغلاق المفتاح لأن الفولطية الموضوعة على طرفيه لم تكن كافية لتوهجه، إذ يكون نمو التيار من الصفر إلى مقداره الثابت بطيئاً نتيجة لتولد قوة دافعة كهربائية محتثة في الملف تعرقل المسبب لها على وفق قانون لنز.</div>
+</section>
+<section>
+<h2>أسئلة للتفكير حول النشاط</h2>
+<p>لماذا وضعنا في جوف الملف قلباً من الحديد المطاوع؟ لأن الحديد المطاوع يزيد النفوذية المغناطيسية لجوف الملف، فيزداد معامل الحث الذاتي L كثيراً. وبما أن القوة الدافعة المحتثة تساوي L في معدل تغير التيار، فإن زيادة L تجعل القوة الدافعة لحظة الفتح أكبر بكثير، وتجعل الطاقة المختزنة في الملف، نصف L I تربيع، أكبر أيضاً، فتكون الومضة أسطع. ولو أزلنا القلب الحديدي لربما لم تكف الفولطية لتوهج المصباح.</p>
+<p>ولماذا ربطنا المصباح على التوازي مع الملف لا على التوالي؟ لأن المصباح المربوط على التوازي يأخذ الفولطية نفسها الموجودة على طرفي الملف، فعندما يولد الملف فولطيته الكبيرة لحظة الفتح تظهر هذه الفولطية كاملة على طرفي المصباح، ويكون المصباح هو الطريق الوحيد الذي يستطيع التيار أن يكمل فيه دورته بعد انفتاح المفتاح. أما لحظة الإغلاق فالفولطية على المصباح هي فولطية البطارية فقط.</p>
+<p>وسؤال أخير: من أين جاءت طاقة الومضة والبطارية مفصولة؟ جاءت من الطاقة المغناطيسية المختزنة في المجال المغناطيسي للملف خلال المدة التي كان فيها التيار ثابتاً، وهذا ما درسناه في الصفحة السابقة.</p>
+<p>ملاحظة مهمة: هذه الظاهرة هي نفسها سبب الشرارة التي نراها أحياناً عند سحب قابس جهاز فيه محرك أو ملف من المقبس الكهربائي، فالفولطية الكبيرة لحظة قطع الدائرة تكفي لتأيين الهواء بين طرفي القاطع.</p>
+</section>
+<section>
+<h2>سادساً: مدخل إلى الحث المتبادل</h2>
+<p>حتى الآن درسنا ملفاً واحداً يؤثر في نفسه. والآن نضع ملفين متجاورين، كما في الشكل تسعة وأربعين: الملف الأول موصول بمجهز قدرة، ويسمى الملف الابتدائي، والملف الثاني موصول بكلفانوميتر، ويسمى الملف الثانوي، وكثيراً ما يلفان حول قلب من الحديد المطاوع. والسؤال الوزاري: ماذا يحصل لو تغير التيار المنساب في أحد ملفين متجاورين، أو حلقتين موصلتين مقفلتين متجاورتين؟ ولماذا؟</p>
+<p>الجواب المختصر: التغير في التيار المنساب في أحد الملفين يحث تياراً في الملف الآخر. والتفسير الكامل نكمله في الصفحة القادمة، لكن جربه الآن بنفسك في المختبر: أغلق المفتاح في دائرة الملف الابتدائي وراقب مؤشر الكلفانوميتر في دائرة الملف الثانوي.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;mutual&quot;, &quot;sw&quot;: &quot;on&quot;})">🔬 أغلق المفتاح في الملف الابتدائي وراقب انحراف الكلفانوميتر في الملف الثانوي</button>
+<p>ستلاحظ أن المؤشر ينحرف لحظة الإغلاق فقط، ثم يعود إلى الصفر رغم استمرار التيار في الملف الابتدائي، لأن التيار صار ثابتاً ففيضه ثابت. وهذا يؤكد مرة أخرى أن الحث يحتاج إلى تغير لا إلى وجود الفيض فقط.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>نشاط النيون: بطارية تسعة فولطات، مفتاح، ملف بقلب حديدي، مصباح نيون يحتاج ثمانين فولطاً مربوط على التوازي مع الملف.</li><li>عند الإغلاق لا يتوهج المصباح: الفولطية غير كافية، ونمو التيار بطيء بسبب القوة الدافعة المضادة.</li><li>عند الفتح يتوهج لبرهة: التلاشي السريع للتيار يولد قوة دافعة ذاتية كبيرة، والملف يعمل كمصدر طاقة.</li><li>تغير التيار في أحد ملفين متجاورين يحث تياراً في الملف الآخر، وهذا هو الحث المتبادل.</li></ul>
+</section>
+<nav><a href="../22/index.html">→ الصفحة 22</a><a href="../24/index.html">الصفحة 24 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 23. نشاط مصباح النيون لتوضيح الحث الذاتي، ومدخل إلى الحث المتبادل.
+عزيزي الطالب، هذه الصفحة تحتوي على واحد من أشهر الأنشطة في الفصل الثاني، وقد جاء في الامتحانات الوزارية أكثر من عشر مرات: نشاط مصباح النيون الذي يوضح تولد القوة الدافعة الكهربائية المحتثة الذاتية. ثم نبدأ موضوعاً جديداً هو الحث المتبادل بين ملفين متجاورين.
+أولاً: الفكرة من البداية.
+مصباح النيون مصباح خاص لا يتوهج إلا إذا وضعت على طرفيه فولطية كبيرة، نحو ثمانين فولطاً. فكيف نجعله يتوهج ونحن لا نملك إلا بطارية فولطيتها تسعة فولطات فقط؟ هنا يأتي دور الملف: لقد تعلمنا أن التيار يتلاشى بسرعة كبيرة لحظة فتح المفتاح، وأن معدل التغير الكبير يولد قوة دافعة محتثة كبيرة جداً. إذن الملف يستطيع أن يولد لحظة فتح المفتاح فولطية أكبر بكثير من فولطية البطارية.
+تشبيه بسيط: الماء الجاري في أنبوب طويل إذا أغلقت صنبوره فجأة يصطدم بالصنبور بقوة كبيرة، ويسمع صوت طرق في الأنابيب. والتيار في الملف يشبه هذا الماء، فإيقافه المفاجئ يولد دفعة كبيرة من الفولطية.
+ثانياً: أدوات النشاط.
+بطارية فولطيتها تسعة فولطات.
+مفتاح.
+ملف سلكي في جوفه قلب من الحديد المطاوع، والقلب الحديدي يزيد معامل الحث الذاتي كثيراً.
+مصباح نيون يحتاج إلى ثمانين فولطاً ليتوهج.
+ثالثاً: خطوات النشاط.
+نربط الملف والمفتاح والبطارية على التوالي مع بعض.
+نربط مصباح النيون على التوازي مع الملف، كما في الشكل ثمانية وأربعين.
+نغلق دائرة الملف والبطارية بوساطة المفتاح، فلا نلاحظ توهج المصباح.
+نفتح دائرة الملف والبطارية بوساطة المفتاح، فنلاحظ توهج مصباح النيون بضوء ساطع لبرهة قصيرة من الزمن، على الرغم من فصل البطارية عن الدائرة.
+رابعاً: الاستنتاج من النشاط.
+أولاً لحظة إغلاق المفتاح: لم يتوهج مصباح النيون لأن الفولطية الموضوعة على طرفيه لم تكن كافية لتوهجه. فالمصباح مربوط على التوازي مع الملف، والفولطية على طرفيه لا تزيد على فولطية البطارية، أي تسعة فولطات، وهي أقل بكثير من ثمانين فولطاً. يضاف إلى ذلك أن نمو التيار من الصفر إلى مقداره الثابت يكون بطيئاً، نتيجة لتولد قوة دافعة كهربائية محتثة في الملف تعرقل المسبب لها على وفق قانون لنز، فمعدل التغير صغير ولا تتولد فولطية كبيرة.
+ثانياً لحظة فتح المفتاح: توهج المصباح لأنه تولدت على طرفيه فولطية كبيرة تكفي لتوهجه. وتفسير ذلك أن التيار خلال الملف يتلاشى بسرعة كبيرة جداً، فمعدل تغير التيار كبير جداً، وبحسب العلاقة εind تساوي سالب L في معدل تغير التيار تتولد على طرفي الملف قوة دافعة كهربائية محتثة ذاتية كبيرة المقدار. وفي هذه اللحظة يعمل الملف كمصدر للطاقة، يجهز المصباح بفولطية تكفي لتوهجه، والطاقة التي يجهزها هي الطاقة المغناطيسية التي كانت مختزنة فيه، نصف L I تربيع. ولأن هذه الطاقة محدودة يتوهج المصباح لبرهة قصيرة فقط.
+ملاحظة للامتحان: صيغ وزارية للنشاط: «اشرح نشاطاً يوضح تولد القوة الدافعة الكهربائية المحتثة الذاتية على طرفي الملف» و«اشرح تجربة توضح ظاهرة الحث الذاتي لمحث». تكتب الأدوات ثم الخطوات الأربع ثم الاستنتاجين. جاء في أكثر من عشر دورات وزارية بين ألفين وخمسة عشر وألفين وأربعة وعشرين.
+خامساً: التعليل الوزاري لتوهج المصباح.
+السؤال: علل يتوهج مصباح النيون المربوط على التوازي مع ملف بضوء ساطع لبرهة قصيرة من الزمن لحظة فتح المفتاح على الرغم من فصل البطارية عن الدائرة، ولا يتوهج عند إغلاق المفتاح. هذا التعليل يجمع الاستنتاجين معاً، فاحفظه كاملاً.
+ملاحظة للامتحان: الجواب الوزاري: يتوهج لحظة فتح المفتاح نتيجة التلاشي السريع للتيار خلال الملف، فتتولد على طرفي الملف قوة دافعة كهربائية محتثة ذاتية كبيرة المقدار، فيعمل الملف كمصدر طاقة يجهز المصباح بفولطية تكفي لتوهجه. ولا يتوهج لحظة إغلاق المفتاح لأن الفولطية الموضوعة على طرفيه لم تكن كافية لتوهجه، إذ يكون نمو التيار من الصفر إلى مقداره الثابت بطيئاً نتيجة لتولد قوة دافعة كهربائية محتثة في الملف تعرقل المسبب لها على وفق قانون لنز.
+أسئلة للتفكير حول النشاط.
+لماذا وضعنا في جوف الملف قلباً من الحديد المطاوع؟ لأن الحديد المطاوع يزيد النفوذية المغناطيسية لجوف الملف، فيزداد معامل الحث الذاتي L كثيراً. وبما أن القوة الدافعة المحتثة تساوي L في معدل تغير التيار، فإن زيادة L تجعل القوة الدافعة لحظة الفتح أكبر بكثير، وتجعل الطاقة المختزنة في الملف، نصف L I تربيع، أكبر أيضاً، فتكون الومضة أسطع. ولو أزلنا القلب الحديدي لربما لم تكف الفولطية لتوهج المصباح.
+ولماذا ربطنا المصباح على التوازي مع الملف لا على التوالي؟ لأن المصباح المربوط على التوازي يأخذ الفولطية نفسها الموجودة على طرفي الملف، فعندما يولد الملف فولطيته الكبيرة لحظة الفتح تظهر هذه الفولطية كاملة على طرفي المصباح، ويكون المصباح هو الطريق الوحيد الذي يستطيع التيار أن يكمل فيه دورته بعد انفتاح المفتاح. أما لحظة الإغلاق فالفولطية على المصباح هي فولطية البطارية فقط.
+وسؤال أخير: من أين جاءت طاقة الومضة والبطارية مفصولة؟ جاءت من الطاقة المغناطيسية المختزنة في المجال المغناطيسي للملف خلال المدة التي كان فيها التيار ثابتاً، وهذا ما درسناه في الصفحة السابقة.
+ملاحظة مهمة: هذه الظاهرة هي نفسها سبب الشرارة التي نراها أحياناً عند سحب قابس جهاز فيه محرك أو ملف من المقبس الكهربائي، فالفولطية الكبيرة لحظة قطع الدائرة تكفي لتأيين الهواء بين طرفي القاطع.
+سادساً: مدخل إلى الحث المتبادل.
+حتى الآن درسنا ملفاً واحداً يؤثر في نفسه. والآن نضع ملفين متجاورين، كما في الشكل تسعة وأربعين: الملف الأول موصول بمجهز قدرة، ويسمى الملف الابتدائي، والملف الثاني موصول بكلفانوميتر، ويسمى الملف الثانوي، وكثيراً ما يلفان حول قلب من الحديد المطاوع. والسؤال الوزاري: ماذا يحصل لو تغير التيار المنساب في أحد ملفين متجاورين، أو حلقتين موصلتين مقفلتين متجاورتين؟ ولماذا؟.
+الجواب المختصر: التغير في التيار المنساب في أحد الملفين يحث تياراً في الملف الآخر. والتفسير الكامل نكمله في الصفحة القادمة، لكن جربه الآن بنفسك في المختبر: أغلق المفتاح في دائرة الملف الابتدائي وراقب مؤشر الكلفانوميتر في دائرة الملف الثانوي.
+ستلاحظ أن المؤشر ينحرف لحظة الإغلاق فقط، ثم يعود إلى الصفر رغم استمرار التيار في الملف الابتدائي، لأن التيار صار ثابتاً ففيضه ثابت. وهذا يؤكد مرة أخرى أن الحث يحتاج إلى تغير لا إلى وجود الفيض فقط.
+خلاصة الصفحة.
+نشاط النيون: بطارية تسعة فولطات، مفتاح، ملف بقلب حديدي، مصباح نيون يحتاج ثمانين فولطاً مربوط على التوازي مع الملف.
+عند الإغلاق لا يتوهج المصباح: الفولطية غير كافية، ونمو التيار بطيء بسبب القوة الدافعة المضادة.
+عند الفتح يتوهج لبرهة: التلاشي السريع للتيار يولد قوة دافعة ذاتية كبيرة، والملف يعمل كمصدر طاقة.
+تغير التيار في أحد ملفين متجاورين يحث تياراً في الملف الآخر، وهذا هو الحث المتبادل.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

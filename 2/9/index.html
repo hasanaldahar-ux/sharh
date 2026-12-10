@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص9 · الحث الكهرومغناطيسي</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثاني الحث الكهرومغناطيسي. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثاني · الحث الكهرومغناطيسي · صفحة 9</span>
+<h1>إثبات تساوي القدرتين، والفيض المغناطيسي وكثافته وكيف يحسب وعلام يعتمد</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/9.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>في هذه الصفحة نثبت رياضياً ما ذكرناه في الصفحة السابقة: أن القدرة المكتسبة من القوة الساحبة تساوي القدرة المتبددة في المقاومة. ثم ننتقل إلى مفهوم أساسي استعملناه كثيراً ولم نعرّفه تعريفاً دقيقاً حتى الآن: الفيض المغناطيسي، وكثافته، وكيف نحسبه، وعلام يعتمد.</p>
+</section>
+<section>
+<h2>أولاً: إثبات أن القدرة المكتسبة تساوي القدرة المتبددة</h2>
+<p>القدرة هي المعدل الزمني للشغل المنجز، أي الشغل مقسوماً على الزمن. والشغل يساوي القوة في الإزاحة، فالقدرة تساوي القوة في الإزاحة على الزمن، والإزاحة على الزمن هي السرعة. إذن قدرة القوة الساحبة تساوي القوة في السرعة. وهذا منطقي: من يدفع عربة بقوة أكبر أو بسرعة أكبر يبذل قدرة أكبر.</p>
+<p>الخطوة الأولى، القدرة المكتسبة من القوة الساحبة:</p>
+<div class="f">P = Fpull × v<small>القدرة تساوي القوة الساحبة في السرعة.</small></div>
+<p>وقد وجدنا في الصفحة السابقة أن القوة الساحبة تساوي v B² ℓ² على R، فنعوضها:</p>
+<div class="f">P = (v B² ℓ² / R) × v = v² B² ℓ² / R   (1)<small>القدرة تساوي في تربيع في بي تربيع في ل تربيع مقسوماً على آر، وهذه العلاقة رقم واحد.</small></div>
+<p>الخطوة الثانية، القدرة المتبددة في المقاومة: من دراستك للكهربائية تعرف أن القدرة المتبددة في مقاومة تساوي مربع التيار في المقاومة. والتيار المحتث يساوي v B ℓ على R، فنعوضه:</p>
+<div class="f">Pdissipated = I² R = (v B ℓ / R)² × R = v² B² ℓ² / R   (2)<small>القدرة المتبددة تساوي آي تربيع آر، وبالتعويض تساوي في تربيع بي تربيع ل تربيع على آر، وهذه العلاقة رقم اثنين.</small></div>
+<p>لاحظ في الخطوة الأخيرة أن مربع R في المقام يختصر مع R في البسط فتبقى R واحدة في المقام. والآن قارن العلاقتين واحد واثنين، تجدهما متطابقتين تماماً:</p>
+<div class="f">P = Pdissipated<small>القدرة المكتسبة تساوي القدرة المتبددة.</small></div>
+<p>وماذا يعني ذلك؟ يعني أن المعدل الزمني للشغل المنجز في تحريك الساق خلال المجال يساوي بالضبط القدرة المتبددة في المقاومة الكلية للدائرة بشكل حرارة، أو بشكل أي نوع من القدرة في الحمل، كالضوء في المصباح أو الحركة في محرك صغير. وهذا تطبيق لقانون حفظ الطاقة. ولنتحقق بالأرقام: في مثالنا السابق القوة الساحبة صفر فاصلة واحد نيوتن والسرعة خمسة أمتار في الثانية، فالقدرة نصف واط. والتيار نصف أمبير والمقاومة أومان، فمربع التيار في المقاومة ربع في اثنين، أي نصف واط أيضاً. تطابق تام.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;rod&quot;, &quot;B&quot;: 0.5, &quot;L&quot;: 0.4, &quot;v&quot;: 5, &quot;R&quot;: 2})">🔬 تحقق بالأرقام: القدرة الميكانيكية نصف واط تساوي القدرة المتبددة في المقاومة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: القدرة المكتسبة P = Fpull × v = v² B² ℓ² / R، والقدرة المتبددة Pdissipated = I² R = v² B² ℓ² / R، فالعلاقتان متساويتان، وهذا يعني أن المعدل الزمني للشغل المنجز في تحريك الساق يساوي بالضبط القدرة المتبددة في المقاومة الكلية للدائرة، وهذا تطبيق لقانون حفظ الطاقة.</div>
+</section>
+<section>
+<h2>ثانياً: تعريف الفيض المغناطيسي</h2>
+<p>تخيل حلقة سلكية تمسكها في يدك تحت المطر. عدد القطرات التي تمر من خلال الحلقة يعتمد على شدة المطر، وعلى مساحة الحلقة، وعلى ميلها. الفيض المغناطيسي هو الشيء نفسه لكن مع خطوط المجال المغناطيسي بدلاً من قطرات المطر.</p>
+<p>التعريف: الفيض المغناطيسي هو عدد خطوط المجال المغناطيسي التي تخترق مساحة معينة، حلقة أو ملف، ويساوي الضرب النقطي لمتجه كثافة الفيض المغناطيسي في متجه المساحة. رمزه ΦB، ويقاس بوحدة الويبر ورمزها Wb.</p>
+<div class="f">ΦB = A · B = A B cosθ<small>الفيض المغناطيسي يساوي الضرب النقطي لمتجه المساحة في متجه كثافة الفيض، أي إيه بي جتا ثيتا.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: الفيض المغناطيسي هو عدد خطوط المجال المغناطيسي التي تخترق مساحة معينة، ويساوي الضرب النقطي لمتجه كثافة الفيض المغناطيسي في متجه المساحة، ويقاس بوحدة الويبر.</div>
+</section>
+<section>
+<h2>ثالثاً: تعريف كثافة الفيض المغناطيسي</h2>
+<p>كثافة الفيض المغناطيسي هي الفيض المغناطيسي الذي يخترق وحدة المساحة الموضوعة عمودياً على خطوط المجال. فهي تخبرك كم هي متقاربة خطوط المجال في ذلك المكان. رمزها B، وتقاس بوحدة الويبر لكل متر مربع، وتسمى التسلا ورمزها T.</p>
+<div class="f">B = ΦB / A<small>كثافة الفيض تساوي الفيض مقسوماً على المساحة العمودية عليه.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: كثافة الفيض المغناطيسي هي الفيض المغناطيسي الذي يخترق وحدة المساحة الموضوعة عمودياً على خطوط المجال، وتقاس بوحدة ويبر لكل متر مربع وتسمى التسلا.</div>
+</section>
+<section>
+<h2>رابعاً: كيف يحسب الفيض؟ ومتجه المساحة</h2>
+<p>قد تستغرب: كيف تكون المساحة متجهاً؟ نتفق على أن متجه المساحة A يمثله العمود المقام على سطح الحلقة، وطوله يساوي مساحتها. فإذا صنع متجه المساحة زاوية θ مع متجه كثافة الفيض، كما في الشكل (18)، كان الفيض يساوي A B جتا θ. وانتبه جيداً: الزاوية هنا بين B والعمود على الحلقة، لا بين B ومستوى الحلقة. وهذا أكثر خطأ يقع فيه الطلاب في المسائل.</p>
+<p>مثال للتوضيح: حلقة مساحتها صفر فاصلة صفر اثنان متر مربع في مجال كثافته صفر فاصلة خمسة تسلا. إذا كان متجه مساحتها موازياً للمجال كان الفيض صفر فاصلة صفر اثنين في صفر فاصلة خمسة، أي صفر فاصلة صفر واحد ويبر. وإذا أدرناها حتى صار متجه مساحتها عمودياً على المجال صار الفيض صفراً. لاحظ أن المجال لم يتغير والمساحة لم تتغير، بل تغيرت الزاوية فقط، ومع ذلك تغير الفيض كله. وهذا التغير بالدوران هو أساس عمل المولد الكهربائي.</p>
+</section>
+<section>
+<h2>خامساً: علام يعتمد مقدار الفيض؟ وما الذي يحدده؟</h2>
+<ul><li>كثافة الفيض المغناطيسي B.</li><li>مساحة الحلقة A المواجهة للفيض.</li><li>قياس الزاوية θ بين متجه المساحة ومتجه كثافة الفيض.</li></ul>
+<p>وأما ما يحدد مقدار الفيض الذي يخترق الحلقة فهو مركبة كثافة الفيض العمودية على مستوى الحلقة، أي B جتا θ. فالمركبة الموازية لمستوى الحلقة تمر بجانبها ولا تخترقها، كما يمر المطر المائل بجانب الحلقة المائلة. ويمكنك أن ترى ذلك في مختبر المولد، حيث يدور الملف فتتغير الزاوية ويتغير الفيض الذي يخترقه.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;gen&quot;, &quot;f&quot;: 0.25, &quot;N&quot;: 1, &quot;B&quot;: 0.5, &quot;A&quot;: 200, &quot;dc&quot;: false})">🔬 دوّر الحلقة ببطء ولاحظ تغير الفيض مع تغير الزاوية بين B ومتجه المساحة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: يعتمد الفيض على كثافة الفيض، ومساحة الحلقة المواجهة للفيض، والزاوية بين متجه المساحة ومتجه كثافة الفيض. والذي يحدد مقداره هو مركبة كثافة الفيض B cosθ العمودية على مستوى الحلقة.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>P = Fpull × v = v² B² ℓ² / R و Pdissipated = I² R = v² B² ℓ² / R، فهما متساويتان تطبيقاً لحفظ الطاقة.</li><li>الفيض: عدد خطوط المجال التي تخترق مساحة، ΦB = A B cosθ، ووحدته الويبر.</li><li>كثافة الفيض: الفيض لوحدة المساحة العمودية، B = ΦB / A، ووحدتها التسلا.</li><li>θ هي الزاوية بين B والعمود على الحلقة، والمركبة B cosθ العمودية على المستوى هي التي تحدد الفيض.</li></ul>
+</section>
+<nav><a href="../8/index.html">→ الصفحة 8</a><a href="../10/index.html">الصفحة 10 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 9. إثبات تساوي القدرتين، والفيض المغناطيسي وكثافته وكيف يحسب وعلام يعتمد.
+في هذه الصفحة نثبت رياضياً ما ذكرناه في الصفحة السابقة: أن القدرة المكتسبة من القوة الساحبة تساوي القدرة المتبددة في المقاومة. ثم ننتقل إلى مفهوم أساسي استعملناه كثيراً ولم نعرّفه تعريفاً دقيقاً حتى الآن: الفيض المغناطيسي، وكثافته، وكيف نحسبه، وعلام يعتمد.
+أولاً: إثبات أن القدرة المكتسبة تساوي القدرة المتبددة.
+القدرة هي المعدل الزمني للشغل المنجز، أي الشغل مقسوماً على الزمن. والشغل يساوي القوة في الإزاحة، فالقدرة تساوي القوة في الإزاحة على الزمن، والإزاحة على الزمن هي السرعة. إذن قدرة القوة الساحبة تساوي القوة في السرعة. وهذا منطقي: من يدفع عربة بقوة أكبر أو بسرعة أكبر يبذل قدرة أكبر.
+الخطوة الأولى، القدرة المكتسبة من القوة الساحبة:.
+القدرة تساوي القوة الساحبة في السرعة.
+وقد وجدنا في الصفحة السابقة أن القوة الساحبة تساوي v B² ℓ² على R، فنعوضها:.
+القدرة تساوي في تربيع في بي تربيع في ل تربيع مقسوماً على آر، وهذه العلاقة رقم واحد.
+الخطوة الثانية، القدرة المتبددة في المقاومة: من دراستك للكهربائية تعرف أن القدرة المتبددة في مقاومة تساوي مربع التيار في المقاومة. والتيار المحتث يساوي v B ℓ على R، فنعوضه:.
+القدرة المتبددة تساوي آي تربيع آر، وبالتعويض تساوي في تربيع بي تربيع ل تربيع على آر، وهذه العلاقة رقم اثنين.
+لاحظ في الخطوة الأخيرة أن مربع R في المقام يختصر مع R في البسط فتبقى R واحدة في المقام. والآن قارن العلاقتين واحد واثنين، تجدهما متطابقتين تماماً:.
+القدرة المكتسبة تساوي القدرة المتبددة.
+وماذا يعني ذلك؟ يعني أن المعدل الزمني للشغل المنجز في تحريك الساق خلال المجال يساوي بالضبط القدرة المتبددة في المقاومة الكلية للدائرة بشكل حرارة، أو بشكل أي نوع من القدرة في الحمل، كالضوء في المصباح أو الحركة في محرك صغير. وهذا تطبيق لقانون حفظ الطاقة. ولنتحقق بالأرقام: في مثالنا السابق القوة الساحبة صفر فاصلة واحد نيوتن والسرعة خمسة أمتار في الثانية، فالقدرة نصف واط. والتيار نصف أمبير والمقاومة أومان، فمربع التيار في المقاومة ربع في اثنين، أي نصف واط أيضاً. تطابق تام.
+ملاحظة للامتحان: الجواب الوزاري: القدرة المكتسبة P = Fpull × v = v² B² ℓ² / R، والقدرة المتبددة Pdissipated = I² R = v² B² ℓ² / R، فالعلاقتان متساويتان، وهذا يعني أن المعدل الزمني للشغل المنجز في تحريك الساق يساوي بالضبط القدرة المتبددة في المقاومة الكلية للدائرة، وهذا تطبيق لقانون حفظ الطاقة.
+ثانياً: تعريف الفيض المغناطيسي.
+تخيل حلقة سلكية تمسكها في يدك تحت المطر. عدد القطرات التي تمر من خلال الحلقة يعتمد على شدة المطر، وعلى مساحة الحلقة، وعلى ميلها. الفيض المغناطيسي هو الشيء نفسه لكن مع خطوط المجال المغناطيسي بدلاً من قطرات المطر.
+التعريف: الفيض المغناطيسي هو عدد خطوط المجال المغناطيسي التي تخترق مساحة معينة، حلقة أو ملف، ويساوي الضرب النقطي لمتجه كثافة الفيض المغناطيسي في متجه المساحة. رمزه ΦB، ويقاس بوحدة الويبر ورمزها Wb.
+الفيض المغناطيسي يساوي الضرب النقطي لمتجه المساحة في متجه كثافة الفيض، أي إيه بي جتا ثيتا.
+ملاحظة للامتحان: الجواب الوزاري: الفيض المغناطيسي هو عدد خطوط المجال المغناطيسي التي تخترق مساحة معينة، ويساوي الضرب النقطي لمتجه كثافة الفيض المغناطيسي في متجه المساحة، ويقاس بوحدة الويبر.
+ثالثاً: تعريف كثافة الفيض المغناطيسي.
+كثافة الفيض المغناطيسي هي الفيض المغناطيسي الذي يخترق وحدة المساحة الموضوعة عمودياً على خطوط المجال. فهي تخبرك كم هي متقاربة خطوط المجال في ذلك المكان. رمزها B، وتقاس بوحدة الويبر لكل متر مربع، وتسمى التسلا ورمزها T.
+كثافة الفيض تساوي الفيض مقسوماً على المساحة العمودية عليه.
+ملاحظة للامتحان: الجواب الوزاري: كثافة الفيض المغناطيسي هي الفيض المغناطيسي الذي يخترق وحدة المساحة الموضوعة عمودياً على خطوط المجال، وتقاس بوحدة ويبر لكل متر مربع وتسمى التسلا.
+رابعاً: كيف يحسب الفيض؟ ومتجه المساحة.
+قد تستغرب: كيف تكون المساحة متجهاً؟ نتفق على أن متجه المساحة A يمثله العمود المقام على سطح الحلقة، وطوله يساوي مساحتها. فإذا صنع متجه المساحة زاوية θ مع متجه كثافة الفيض، كما في الشكل (18)، كان الفيض يساوي A B جتا θ. وانتبه جيداً: الزاوية هنا بين B والعمود على الحلقة، لا بين B ومستوى الحلقة. وهذا أكثر خطأ يقع فيه الطلاب في المسائل.
+مثال للتوضيح: حلقة مساحتها صفر فاصلة صفر اثنان متر مربع في مجال كثافته صفر فاصلة خمسة تسلا. إذا كان متجه مساحتها موازياً للمجال كان الفيض صفر فاصلة صفر اثنين في صفر فاصلة خمسة، أي صفر فاصلة صفر واحد ويبر. وإذا أدرناها حتى صار متجه مساحتها عمودياً على المجال صار الفيض صفراً. لاحظ أن المجال لم يتغير والمساحة لم تتغير، بل تغيرت الزاوية فقط، ومع ذلك تغير الفيض كله. وهذا التغير بالدوران هو أساس عمل المولد الكهربائي.
+خامساً: علام يعتمد مقدار الفيض؟ وما الذي يحدده؟.
+كثافة الفيض المغناطيسي B.
+مساحة الحلقة A المواجهة للفيض.
+قياس الزاوية θ بين متجه المساحة ومتجه كثافة الفيض.
+وأما ما يحدد مقدار الفيض الذي يخترق الحلقة فهو مركبة كثافة الفيض العمودية على مستوى الحلقة، أي B جتا θ. فالمركبة الموازية لمستوى الحلقة تمر بجانبها ولا تخترقها، كما يمر المطر المائل بجانب الحلقة المائلة. ويمكنك أن ترى ذلك في مختبر المولد، حيث يدور الملف فتتغير الزاوية ويتغير الفيض الذي يخترقه.
+ملاحظة للامتحان: الجواب: يعتمد الفيض على كثافة الفيض، ومساحة الحلقة المواجهة للفيض، والزاوية بين متجه المساحة ومتجه كثافة الفيض. والذي يحدد مقداره هو مركبة كثافة الفيض B cosθ العمودية على مستوى الحلقة.
+خلاصة الصفحة.
+P = Fpull × v = v² B² ℓ² / R و Pdissipated = I² R = v² B² ℓ² / R، فهما متساويتان تطبيقاً لحفظ الطاقة.
+الفيض: عدد خطوط المجال التي تخترق مساحة، ΦB = A B cosθ، ووحدته الويبر.
+كثافة الفيض: الفيض لوحدة المساحة العمودية، B = ΦB / A، ووحدتها التسلا.
+θ هي الزاوية بين B والعمود على الحلقة، والمركبة B cosθ العمودية على المستوى هي التي تحدد الفيض.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

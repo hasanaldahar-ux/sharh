@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص5 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 5</span>
+<h1>اشتقاق المقدار المؤثر للتيار المتناوب، وماذا تقيس أجهزة التيار المتناوب</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/5.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، هذه الصفحة من أهم صفحات الفصل، ففيها اشتقاق وزاري، وتعريف وزاري، وتعليل جاء في سبع دورات تقريباً. سنشتق علاقة المقدار المؤثر للتيار خطوة خطوة، ثم نعرفه، ثم نفهم ماذا نقصد بقولنا إن التيار في البيت عشرة أمبيرات، ولماذا لا تصلح أجهزة التيار المستمر لقياس التيار المتناوب.</p>
+</section>
+<section>
+<h2>أولاً: الفكرة قبل الاشتقاق</h2>
+<p>عرفنا في الصفحة السابقة أن التيار المتناوب الذي مقداره الأعظم Im لا يولد الحرارة نفسها التي يولدها تيار مستمر مقداره Im. فالسؤال الذكي هو: ما مقدار التيار المستمر الذي يولد الحرارة نفسها التي يولدها التيار المتناوب؟ هذا التيار المستمر المكافئ هو ما نسميه المقدار المؤثر للتيار المتناوب، ويرمز له Ieff.</p>
+<p>تخيل أنك تقارن بين مدفأتين متماثلتين: الأولى موصولة بتيار متناوب، والثانية بتيار مستمر نتحكم بمقداره. نرفع التيار المستمر شيئاً فشيئاً حتى تصبح حرارة المدفأتين متساوية في الزمن نفسه. عندها نقول إن مقدار التيار المستمر هذا هو المقدار المؤثر للتيار المتناوب.</p>
+</section>
+<section>
+<h2>ثانياً: اشتقاق علاقة المقدار المؤثر</h2>
+<p>السؤال الوزاري: اشتق علاقة لحساب المقدار المؤثر للتيار المتناوب Ieff بدلالة مقداره الأعظم Im. وقد جاء في وزاري ألفين وواحد وعشرين، وألفين وستة وعشرين بصيغة: أثبت أن المقدار المؤثر يساوي صفراً وسبعمئة وسبعة من مقداره الأعظم.</p>
+<p>الخطوة الأولى: قدرة التيار المتناوب. نبدأ من قانون القدرة في المقاومة، ونعوض التيار الآني:</p>
+<div class="f">P = I² R = Im² sin²(ωt) R<small>القدرة تساوي مربع التيار في المقاومة، أي آي إم تربيع في جيب تربيع أوميغا تي في آر.</small></div>
+<p>الخطوة الثانية: نأخذ المتوسط لدورة كاملة. المقداران Im و R ثابتان، والذي يتغير هو مربع الجيب فقط، ومتوسطه لدورة كاملة يساوي نصفاً، لأنه يتأرجح بين الصفر والواحد بشكل متماثل. إذن:</p>
+<div class="f">Pav = ½ Im² R<small>القدرة المتوسطة تساوي نصف آي إم تربيع في آر.</small></div>
+<p>الخطوة الثالثة: قدرة التيار المستمر في المقاومة نفسها هي Idc تربيع في R. ونشترط أن تتساوى القدرتان، أي أن يتولد التأثير الحراري نفسه:</p>
+<div class="f">Idc² R = ½ Im² R<small>آي دي سي تربيع في آر يساوي نصف آي إم تربيع في آر.</small></div>
+<p>الخطوة الرابعة: هذا التيار المستمر المكافئ هو المقدار المؤثر بحسب التعريف، أي Idc يساوي Ieff. فنكتب Ieff تربيع في R يساوي نصف Im تربيع في R، ونحذف R من الطرفين:</p>
+<div class="f">Ieff² = ½ Im²<small>آي إف تربيع يساوي نصف آي إم تربيع.</small></div>
+<p>الخطوة الخامسة: نأخذ الجذر التربيعي للطرفين:</p>
+<div class="f">Ieff = Im / √2 = 0.707 Im<small>آي إف يساوي آي إم على جذر اثنين، أي صفر وسبعمئة وسبعة في آي إم.</small></div>
+<p>علماً بأن صفراً وسبعمئة وسبعة يساوي واحداً على جذر اثنين. ولأننا ربّعنا التيار، ثم أخذنا المتوسط، ثم أخذنا الجذر، يسمى المقدار المؤثر جذر معدل مربع التيار، بالإنجليزية root mean square، ويرمز له Irms. وبالطريقة نفسها نحصل على المقدار المؤثر للفولطية:</p>
+<div class="f">Veff = Vm / √2 = 0.707 Vm<small>في إف يساوي في إم على جذر اثنين، أي صفر وسبعمئة وسبعة في في إم.</small></div>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;R&quot;, &quot;f&quot;: 1, &quot;Vm&quot;: 311})">🔬 قارن المقدار الأعظم بالمقدار المؤثر المعروض في المحاكاة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في الاشتقاق اكتب الخطوات الخمس بالترتيب: P = Im² sin²(ωt) R، متوسط sin² يساوي نصفاً فتكون Pav = ½ Im² R، ثم تساوي القدرتين Idc² R = ½ Im² R، ثم Idc = Ieff فيكون Ieff² = ½ Im²، وأخيراً Ieff = Im/√2 = 0.707 Im.</div>
+</section>
+<section>
+<h2>ثالثاً: تعريف المقدار المؤثر للتيار المتناوب</h2>
+<p>هذا تعريف وزاري جاء في الأعوام ألفين وسبعة عشر، وألفين وثمانية عشر، وألفين وعشرين، وألفين وواحد وعشرين. ونصه:</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>المقدار المؤثر للتيار المتناوب: هو مقدار التيار المتناوب المساوي للتيار المستمر الذي لو انساب خلال مقاومة معينة فإنه يولد التأثير الحراري نفسه الذي يولده التيار المتناوب المنساب خلال المقاومة نفسها والفترة الزمنية نفسها.</div>
+<p>ومثال تطبيقي: فولطية البيت في العراق مقدارها المؤثر مئتان وعشرون فولطاً. فما مقدارها الأعظم؟ نقسم المقدار المؤثر على صفر وسبعمئة وسبعة، فنحصل على نحو ثلاثمئة وأحد عشر فولطاً. إذن الفولطية في المقبس تصل لحظياً إلى ثلاثمئة وأحد عشر فولطاً تقريباً.</p>
+</section>
+<section>
+<h2>رابعاً: ماذا تعني عبارة «التيار يساوي واحد أمبير»؟</h2>
+<p>السؤال الوزاري، ألفين واثنين وعشرين: ماذا تعني العبارة الآتية: إن مقدار التيار المتناوب في الدائرة يساوي واحد أمبير؟ بالتأكيد لا يعني ذلك المقدار الأعظم للتيار، وإنما تعني العبارة أن المقدار المؤثر للتيار يساوي واحد أمبير. فكلما ذكر مقدار تيار متناوب أو فولطية متناوبة دون توضيح، فالمقصود المقدار المؤثر.</p>
+</section>
+<section>
+<h2>خامساً: صح أم خطأ</h2>
+<p>العبارة، وزاري ألفين وعشرين: في دائرة التيار المتناوب يعطى المقدار المؤثر للفولطية بالعلاقة Veff تساوي واحداً ونصفاً في Vmax. الجواب: خطأ، والصحيح أن Veff تساوي Vm على جذر اثنين، أي صفراً وسبعمئة وسبعة في Vm. وتذكر أن المقدار المؤثر أصغر دائماً من المقدار الأعظم، فلا يمكن أن يكون أكبر منه بمرة ونصف.</p>
+</section>
+<section>
+<h2>سادساً: ماذا تقيس مقاييس التيار المتناوب؟</h2>
+<p>هذا السؤال جاء في سبع دورات وزارية. إن معظم مقاييس التيار المتناوب، مثل الأميترات والفولطميترات، تعمل على قياس المقادير المؤثرة للتيار والفولطية. أما أجهزة قياس التيار المستمر فلا يمكن استعمالها في دوائر التيار المتناوب، لأن معظمها يقيس المقدار المتوسط للتيار، ومتوسط التيار المتناوب لدورة كاملة يساوي صفراً، فنصف الدورة موجب ونصفها سالب بالمقدار نفسه. لذا يقف مؤشرها عند تدريجة الصفر.</p>
+<p>وبعبارة أبسط: مؤشر جهاز التيار المستمر يحاول أن يتحرك يميناً في نصف الدورة الأول، ثم يساراً في النصف الثاني، وذلك خمسين مرة في الثانية، فلا يستطيع بسبب قصوره الذاتي أن يتبع هذا التغير السريع، فيبقى في المنتصف عند الصفر.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: معظم مقاييس التيار المتناوب تقيس المقادير المؤثرة للتيار والفولطية، ولا يمكن استعمال أجهزة قياس التيار المستمر لأن معظمها يقيس المقدار المتوسط للتيار المتناوب، ومتوسطه لدورة كاملة يساوي صفراً، لذا يقف مؤشرها عند تدريجة الصفر عند وضعها في دائرة التيار المتناوب.</div>
+<p>وتطبيق آخر للفكرة نفسها: إذا قرأ الأميتر في دائرة تيار متناوب خمسة أمبيرات، فهذا هو المقدار المؤثر، والمقدار الأعظم يساوي خمسة مقسومة على صفر وسبعمئة وسبعة، أي نحو سبعة أمبيرات، أي خمسة في جذر اثنين.</p>
+<div class="f">Im = √2 Ieff = 1.414 × 5 ≈ 7.07 A<small>آي إم يساوي جذر اثنين في آي إف، أي واحد فاصلة أربعمئة وأربعة عشر في خمسة، يساوي تقريباً سبعة فاصلة صفر سبعة أمبير.</small></div>
+</section>
+<section>
+<h2>سابعاً: فكّر، هل يتذبذب التيار المؤثر؟</h2>
+<p>يقول زميلك: إن التيار المؤثر يتذبذب كالدالة الجيبية. العبارة خاطئة؛ فالذي يتذبذب كالدالة الجيبية هو التيار الآني I = Im sin(ωt)، أما التيار المؤثر فمقداره ثابت لا يتغير مع الزمن، ويساوي صفراً وسبعمئة وسبعة في Im، لأنه يساوي مقدار التيار المستمر الذي يولد التأثير الحراري نفسه في المقاومة نفسها وللفترة الزمنية نفسها.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>Ieff = Im/√2 = 0.707 Im و Veff = Vm/√2 = 0.707 Vm، ويسمى أيضاً Irms.</li><li>المقدار المؤثر: التيار المستمر الذي يولد التأثير الحراري نفسه في المقاومة نفسها وللفترة نفسها.</li><li>عند ذكر مقدار تيار متناوب دون توضيح فالمقصود المقدار المؤثر.</li><li>أجهزة التيار المتناوب تقيس المقادير المؤثرة، وأجهزة التيار المستمر تقرأ صفراً لأنها تقيس المتوسط.</li><li>التيار المؤثر ثابت، والتيار الآني هو الذي يتذبذب جيبياً.</li></ul>
+</section>
+<nav><a href="../4/index.html">→ الصفحة 4</a><a href="../6/index.html">الصفحة 6 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 5. اشتقاق المقدار المؤثر للتيار المتناوب، وماذا تقيس أجهزة التيار المتناوب.
+عزيزي الطالب، هذه الصفحة من أهم صفحات الفصل، ففيها اشتقاق وزاري، وتعريف وزاري، وتعليل جاء في سبع دورات تقريباً. سنشتق علاقة المقدار المؤثر للتيار خطوة خطوة، ثم نعرفه، ثم نفهم ماذا نقصد بقولنا إن التيار في البيت عشرة أمبيرات، ولماذا لا تصلح أجهزة التيار المستمر لقياس التيار المتناوب.
+أولاً: الفكرة قبل الاشتقاق.
+عرفنا في الصفحة السابقة أن التيار المتناوب الذي مقداره الأعظم Im لا يولد الحرارة نفسها التي يولدها تيار مستمر مقداره Im. فالسؤال الذكي هو: ما مقدار التيار المستمر الذي يولد الحرارة نفسها التي يولدها التيار المتناوب؟ هذا التيار المستمر المكافئ هو ما نسميه المقدار المؤثر للتيار المتناوب، ويرمز له Ieff.
+تخيل أنك تقارن بين مدفأتين متماثلتين: الأولى موصولة بتيار متناوب، والثانية بتيار مستمر نتحكم بمقداره. نرفع التيار المستمر شيئاً فشيئاً حتى تصبح حرارة المدفأتين متساوية في الزمن نفسه. عندها نقول إن مقدار التيار المستمر هذا هو المقدار المؤثر للتيار المتناوب.
+ثانياً: اشتقاق علاقة المقدار المؤثر.
+السؤال الوزاري: اشتق علاقة لحساب المقدار المؤثر للتيار المتناوب Ieff بدلالة مقداره الأعظم Im. وقد جاء في وزاري ألفين وواحد وعشرين، وألفين وستة وعشرين بصيغة: أثبت أن المقدار المؤثر يساوي صفراً وسبعمئة وسبعة من مقداره الأعظم.
+الخطوة الأولى: قدرة التيار المتناوب. نبدأ من قانون القدرة في المقاومة، ونعوض التيار الآني:.
+القدرة تساوي مربع التيار في المقاومة، أي آي إم تربيع في جيب تربيع أوميغا تي في آر.
+الخطوة الثانية: نأخذ المتوسط لدورة كاملة. المقداران Im و R ثابتان، والذي يتغير هو مربع الجيب فقط، ومتوسطه لدورة كاملة يساوي نصفاً، لأنه يتأرجح بين الصفر والواحد بشكل متماثل. إذن:.
+القدرة المتوسطة تساوي نصف آي إم تربيع في آر.
+الخطوة الثالثة: قدرة التيار المستمر في المقاومة نفسها هي Idc تربيع في R. ونشترط أن تتساوى القدرتان، أي أن يتولد التأثير الحراري نفسه:.
+آي دي سي تربيع في آر يساوي نصف آي إم تربيع في آر.
+الخطوة الرابعة: هذا التيار المستمر المكافئ هو المقدار المؤثر بحسب التعريف، أي Idc يساوي Ieff. فنكتب Ieff تربيع في R يساوي نصف Im تربيع في R، ونحذف R من الطرفين:.
+آي إف تربيع يساوي نصف آي إم تربيع.
+الخطوة الخامسة: نأخذ الجذر التربيعي للطرفين:.
+آي إف يساوي آي إم على جذر اثنين، أي صفر وسبعمئة وسبعة في آي إم.
+علماً بأن صفراً وسبعمئة وسبعة يساوي واحداً على جذر اثنين. ولأننا ربّعنا التيار، ثم أخذنا المتوسط، ثم أخذنا الجذر، يسمى المقدار المؤثر جذر معدل مربع التيار، بالإنجليزية root mean square، ويرمز له Irms. وبالطريقة نفسها نحصل على المقدار المؤثر للفولطية:.
+في إف يساوي في إم على جذر اثنين، أي صفر وسبعمئة وسبعة في في إم.
+ملاحظة للامتحان: في الاشتقاق اكتب الخطوات الخمس بالترتيب: P = Im² sin²(ωt) R، متوسط sin² يساوي نصفاً فتكون Pav = ½ Im² R، ثم تساوي القدرتين Idc² R = ½ Im² R، ثم Idc = Ieff فيكون Ieff² = ½ Im²، وأخيراً Ieff = Im/√2 = 0.707 Im.
+ثالثاً: تعريف المقدار المؤثر للتيار المتناوب.
+هذا تعريف وزاري جاء في الأعوام ألفين وسبعة عشر، وألفين وثمانية عشر، وألفين وعشرين، وألفين وواحد وعشرين. ونصه:.
+ملاحظة للامتحان: المقدار المؤثر للتيار المتناوب: هو مقدار التيار المتناوب المساوي للتيار المستمر الذي لو انساب خلال مقاومة معينة فإنه يولد التأثير الحراري نفسه الذي يولده التيار المتناوب المنساب خلال المقاومة نفسها والفترة الزمنية نفسها.
+ومثال تطبيقي: فولطية البيت في العراق مقدارها المؤثر مئتان وعشرون فولطاً. فما مقدارها الأعظم؟ نقسم المقدار المؤثر على صفر وسبعمئة وسبعة، فنحصل على نحو ثلاثمئة وأحد عشر فولطاً. إذن الفولطية في المقبس تصل لحظياً إلى ثلاثمئة وأحد عشر فولطاً تقريباً.
+رابعاً: ماذا تعني عبارة «التيار يساوي واحد أمبير»؟.
+السؤال الوزاري، ألفين واثنين وعشرين: ماذا تعني العبارة الآتية: إن مقدار التيار المتناوب في الدائرة يساوي واحد أمبير؟ بالتأكيد لا يعني ذلك المقدار الأعظم للتيار، وإنما تعني العبارة أن المقدار المؤثر للتيار يساوي واحد أمبير. فكلما ذكر مقدار تيار متناوب أو فولطية متناوبة دون توضيح، فالمقصود المقدار المؤثر.
+خامساً: صح أم خطأ.
+العبارة، وزاري ألفين وعشرين: في دائرة التيار المتناوب يعطى المقدار المؤثر للفولطية بالعلاقة Veff تساوي واحداً ونصفاً في Vmax. الجواب: خطأ، والصحيح أن Veff تساوي Vm على جذر اثنين، أي صفراً وسبعمئة وسبعة في Vm. وتذكر أن المقدار المؤثر أصغر دائماً من المقدار الأعظم، فلا يمكن أن يكون أكبر منه بمرة ونصف.
+سادساً: ماذا تقيس مقاييس التيار المتناوب؟.
+هذا السؤال جاء في سبع دورات وزارية. إن معظم مقاييس التيار المتناوب، مثل الأميترات والفولطميترات، تعمل على قياس المقادير المؤثرة للتيار والفولطية. أما أجهزة قياس التيار المستمر فلا يمكن استعمالها في دوائر التيار المتناوب، لأن معظمها يقيس المقدار المتوسط للتيار، ومتوسط التيار المتناوب لدورة كاملة يساوي صفراً، فنصف الدورة موجب ونصفها سالب بالمقدار نفسه. لذا يقف مؤشرها عند تدريجة الصفر.
+وبعبارة أبسط: مؤشر جهاز التيار المستمر يحاول أن يتحرك يميناً في نصف الدورة الأول، ثم يساراً في النصف الثاني، وذلك خمسين مرة في الثانية، فلا يستطيع بسبب قصوره الذاتي أن يتبع هذا التغير السريع، فيبقى في المنتصف عند الصفر.
+ملاحظة للامتحان: الجواب الوزاري: معظم مقاييس التيار المتناوب تقيس المقادير المؤثرة للتيار والفولطية، ولا يمكن استعمال أجهزة قياس التيار المستمر لأن معظمها يقيس المقدار المتوسط للتيار المتناوب، ومتوسطه لدورة كاملة يساوي صفراً، لذا يقف مؤشرها عند تدريجة الصفر عند وضعها في دائرة التيار المتناوب.
+وتطبيق آخر للفكرة نفسها: إذا قرأ الأميتر في دائرة تيار متناوب خمسة أمبيرات، فهذا هو المقدار المؤثر، والمقدار الأعظم يساوي خمسة مقسومة على صفر وسبعمئة وسبعة، أي نحو سبعة أمبيرات، أي خمسة في جذر اثنين.
+آي إم يساوي جذر اثنين في آي إف، أي واحد فاصلة أربعمئة وأربعة عشر في خمسة، يساوي تقريباً سبعة فاصلة صفر سبعة أمبير.
+سابعاً: فكّر، هل يتذبذب التيار المؤثر؟.
+يقول زميلك: إن التيار المؤثر يتذبذب كالدالة الجيبية. العبارة خاطئة؛ فالذي يتذبذب كالدالة الجيبية هو التيار الآني I = Im sin(ωt)، أما التيار المؤثر فمقداره ثابت لا يتغير مع الزمن، ويساوي صفراً وسبعمئة وسبعة في Im، لأنه يساوي مقدار التيار المستمر الذي يولد التأثير الحراري نفسه في المقاومة نفسها وللفترة الزمنية نفسها.
+خلاصة الصفحة.
+Ieff = Im/√2 = 0.707 Im و Veff = Vm/√2 = 0.707 Vm، ويسمى أيضاً Irms.
+المقدار المؤثر: التيار المستمر الذي يولد التأثير الحراري نفسه في المقاومة نفسها وللفترة نفسها.
+عند ذكر مقدار تيار متناوب دون توضيح فالمقصود المقدار المؤثر.
+أجهزة التيار المتناوب تقيس المقادير المؤثرة، وأجهزة التيار المستمر تقرأ صفراً لأنها تقيس المتوسط.
+التيار المؤثر ثابت، والتيار الآني هو الذي يتذبذب جيبياً.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

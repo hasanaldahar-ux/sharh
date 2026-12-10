@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص8 · الأطياف الذرية والليزر</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثامن الأطياف الذرية والليزر. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثامن · الأطياف الذرية والليزر · صفحة 8</span>
+<h1>أشعة التوقف، وأعظم تردد وأقصر طول موجي، وتطبيقات الأشعة السينية</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/8.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في الصفحة السابقة شرحنا النوع الأول من طيف الأشعة السينية، وهو الأشعة المميزة. في هذه الصفحة نشرح النوع الثاني، أشعة التوقف ذات الطيف المستمر، ثم نشتق علاقتين مهمتين جداً للمسائل: أعظم تردد وأقصر طول موجي لفوتون الأشعة السينية، ثم نتعرف على مجالات استثمار الأشعة السينية في الطب والصناعة والأمن، وكيف نميز بها بين اللوحات الحقيقية والمزيفة.</p>
+</section>
+<section>
+<h2>أولاً: الأشعة السينية ذات الطيف المستمر، أشعة التوقف</h2>
+<p>تخيل سيارة مسرعة تضغط على الفرامل: إذا ضغطت قليلاً تفقد جزءاً صغيراً من سرعتها، وإذا ضغطت بقوة تتوقف تماماً وتفقد كل طاقة حركتها. والإلكترون السريع يفعل الشيء نفسه عندما يقترب من نواة في الهدف: المجال الكهربائي القوي للنواة يبطئه بمعدل كبير، أي يكبحه، والطاقة التي يفقدها تخرج على شكل فوتون أشعة سينية. ولأن الإلكترونات تقترب من النوى بمسافات مختلفة، فبعضها يفقد قليلاً من طاقته، وبعضها يفقد كثيراً، فتخرج فوتونات بترددات مختلفة، فيكون الطيف مستمراً. ولهذا تسمى أشعة التوقف، أو أشعة الكبح.</p>
+<p>والجواب كما في الملزمة: ينتج عن اصطدام الإلكترونات المعجلة مع ذرات الهدف، فتتباطأ حركتها بمعدل كبير بتأثير المجال الكهربائي لنوى مادة الهدف، فتفقد جميع طاقتها، وتظهر بشكل فوتونات أشعة سينية بترددات مختلفة.</p>
+<p>والفرق المهم بين النوعين: الأشعة المميزة تعتمد على مادة الهدف، فإذا غيرت الهدف تغيرت مواقع قممها. أما أشعة التوقف فشكلها العام لا يعتمد على نوع الهدف بقدر ما يعتمد على فرق الجهد، فإذا زدت فرق الجهد امتد الطيف المستمر نحو أطوال موجية أقصر.</p>
+<button class="try" onclick="PHYS.open('atom',{&quot;mode&quot;: &quot;xray&quot;, &quot;V&quot;: 25, &quot;I&quot;: 10, &quot;target&quot;: &quot;W&quot;})">🔬 شاهد الطيف المستمر لأشعة التوقف وبدايته عند λmin</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا سئلت «كيف ينتج الطيف المستمر في الأشعة السينية؟» فاكتب الفقرة الثانية فقط: اصطدام الإلكترونات المعجلة مع ذرات الهدف، وتباطؤها بمعدل كبير بتأثير المجال الكهربائي لنوى الهدف، فتفقد طاقتها وتظهر فوتونات بترددات مختلفة.</div>
+</section>
+<section>
+<h2>ثانياً: علامَ يتوقف أعظم تردد لفوتون الأشعة السينية؟ اشتقاق</h2>
+<p>الإلكترون ينطلق من الكاثود بسرعة تقارب الصفر، ثم يعجله فرق الجهد V بين القطبين. والشغل الذي يبذله المجال على الإلكترون يساوي شحنته في فرق الجهد، وهذا الشغل يتحول إلى طاقة حركية. إذن الطاقة الحركية العظمى للإلكترون عند وصوله إلى الهدف:</p>
+<div class="f">KEmax = e V<small>الطاقة الحركية العظمى تساوي شحنة الإلكترون في فرق الجهد.</small></div>
+<p>والآن ما أكبر طاقة يمكن أن يحملها فوتون واحد؟ أكبر طاقة تحصل عندما يفقد الإلكترون كل طاقته الحركية دفعة واحدة في تصادم واحد، فتتحول كلها إلى فوتون واحد. عندئذ تكون طاقة هذا الفوتون أعظم ما يمكن، وتردده أعظم تردد:</p>
+<div class="f">h fmax = KEmax<small>إتش في أعظم تردد يساوي الطاقة الحركية العظمى.</small></div>
+<div class="f">h fmax = e V<small>إتش في أعظم تردد يساوي إي في.</small></div>
+<div class="f">fmax = e V / h<small>أعظم تردد يساوي إي في مقسوماً على إتش.</small></div>
+<p>وبما أن e و h ثابتان، فإن أعظم تردد يتناسب طردياً مع فرق الجهد. فإذا ضاعفنا فرق الجهد يتضاعف أعظم تردد.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: يتوقف على فرق الجهد V المسلط على طرفي الأنبوب، والتناسب طردي. ثم اكتب الاشتقاق بالخطوات الثلاث: KEmax = eV، و h fmax = KEmax، إذن fmax = eV/h. وجاء أيضاً بصيغة «علام يعتمد أعظم تردد لفوتون الأشعة السينية؟».</div>
+</section>
+<section>
+<h2>ثالثاً: أقصر طول موجي λmin، اشتقاق</h2>
+<p>الطول الموجي يتناسب عكسياً مع التردد، فأعظم تردد يقابله أقصر طول موجي:</p>
+<div class="f">fmax = c / λmin<small>أعظم تردد يساوي سرعة الضوء مقسومة على أقصر طول موجي.</small></div>
+<p>نساوي هذا المقدار مع المقدار الذي اشتققناه لأعظم تردد:</p>
+<div class="f">c / λmin = e V / h<small>سي على لامدا الصغرى يساوي إي في على إتش.</small></div>
+<div class="f">λmin = h c / e V<small>أقصر طول موجي يساوي إتش سي مقسوماً على إي في.</small></div>
+<p>إذن أقصر طول موجي يتناسب عكسياً مع فرق الجهد: كلما زاد فرق الجهد قصر أقصر طول موجي، أي ازدادت الأشعة نفاذية، وتسمى الأشعة عندئذ أشعة صلدة. وهذا هو المكان الذي يبدأ منه المنحنى في الشكل (18)، فلا يوجد فوتون طوله الموجي أقصر من λmin، لأنه يحتاج طاقة أكبر من كل طاقة الإلكترون.</p>
+<button class="try" onclick="PHYS.open('atom',{&quot;mode&quot;: &quot;xray&quot;, &quot;V&quot;: 20, &quot;I&quot;: 10, &quot;target&quot;: &quot;W&quot;})">🔬 فرق جهد عشرون كيلو فولط: لاحظ موقع λmin</button>
+<button class="try" onclick="PHYS.open('atom',{&quot;mode&quot;: &quot;xray&quot;, &quot;V&quot;: 40, &quot;I&quot;: 10, &quot;target&quot;: &quot;W&quot;})">🔬 ضاعف فرق الجهد إلى أربعين كيلو فولط: λmin يقل إلى النصف</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>اشتقاق λmin جاء وزارياً: «علام يعتمد مقدار أقصر طول موجي لفوتون الأشعة السينية؟ اشتق علاقته». الجواب: على فرق الجهد، والتناسب عكسي، ثم الاشتقاق. واحفظ القانونين معاً: fmax = eV/h و λmin = hc/eV.</div>
+</section>
+<section>
+<h2>رابعاً: مجالات استثمار الأشعة السينية</h2>
+<p>قدرة الأشعة السينية على النفاذ خلال المواد بنسب مختلفة جعلتها عيناً ترى ما لا تراه العين. فالمواد الكثيفة أو ذات العدد الذري الكبير تمتصها أكثر، والمواد الخفيفة تمتصها أقل. ومن هنا جاءت تطبيقاتها:</p>
+<ul><li>المجال الطبي: تعطي صوراً واضحة للعظام التي تظهر فاتحة، والأنسجة التي تظهر أغمق، للكشف عن تسوس الأسنان وكسور العظام، وتحديد مواقع الأجسام الصلبة كالشظايا أو الرصاص، والكشف عن بعض الأورام وعلاجها، وتعقيم المعدات الطبية كالقفازات الجراحية اللدنة أو المطاطية والمحاقن التي تتلف بالحرارة الشديدة فلا يمكن تعقيمها بالغليان.</li><li>المجال الصناعي: الكشف عن الهنات والشقوق في القوالب المعدنية والأخشاب المستعملة في صناعة الزوارق، والكشف عن العناصر الداخلة في تركيب المواد وتحليلها بدراسة طيف امتصاصها، ودراسة خصائص الجوامد والتركيب البلوري.</li><li>المجال الأمني: مراقبة حقائب المسافرين في المطارات، والتعرف على أساليب الرسامين والتمييز بين اللوحات الحقيقية والمزيفة.</li></ul>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>قد يأتي السؤال عن مجال واحد فقط: «ما المجالات التي تستثمر فيها الأشعة السينية في المجال الطبي؟» فاكتب الفقرة الأولى، أو «ما أهم استعمالات الأشعة السينية في المجال الأمني؟» فاكتب الفقرة الثالثة. لا تكتب الثلاث إلا إذا طلبت كلها.</div>
+</section>
+<section>
+<h2>خامساً: التمييز بين اللوحات الحقيقية والمزيفة</h2>
+<p>اللوحات الفنية القديمة لكبار الرسامين ثمنها كبير جداً، ولذلك يحاول المزورون تقليدها. كيف نكشفهم؟ الرسامون القدماء استعملوا ألواناً مصنوعة من مركبات معدنية، مثل أملاح الرصاص، وهذه تمتص الأشعة السينية بشدة. أما الألوان الحديثة فمركبات عضوية تمتص الأشعة السينية بنسبة أقل. فإذا صورنا اللوحة بالأشعة السينية ظهرت مناطق الألوان المعدنية واضحة في اللوحة القديمة، بينما تبدو اللوحة الحديثة باهتة شفافة تقريباً. بل يمكن أحياناً أن نرى رسوماً أولية تحت الطبقة الظاهرة، فنتعرف على أسلوب الرسام في العمل.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري (تكرر في ثماني دورات): الألوان المستعملة في اللوحات القديمة الحقيقية تحتوي على كثير من المركبات المعدنية التي تمتص الأشعة السينية، أما الألوان المستعملة في اللوحات الحديثة المزيفة فهي مركبات عضوية تمتص الأشعة السينية بنسبة أقل.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>أشعة التوقف: تباطؤ الإلكترونات بمعدل كبير بتأثير مجال النوى، فتظهر فوتونات بترددات مختلفة، طيف مستمر.</li><li>KEmax = eV ، و fmax = eV/h ، وأعظم تردد يتناسب طردياً مع فرق الجهد.</li><li>λmin = hc/eV ، وأقصر طول موجي يتناسب عكسياً مع فرق الجهد.</li><li>المجالات: طبي، وصناعي، وأمني.</li><li>اللوحات القديمة ألوانها معدنية تمتص الأشعة السينية أكثر من الألوان العضوية الحديثة.</li></ul>
+</section>
+<nav><a href="../7/index.html">→ الصفحة 7</a><a href="../9/index.html">الصفحة 9 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 8. أشعة التوقف، وأعظم تردد وأقصر طول موجي، وتطبيقات الأشعة السينية.
+عزيزي الطالب، في الصفحة السابقة شرحنا النوع الأول من طيف الأشعة السينية، وهو الأشعة المميزة. في هذه الصفحة نشرح النوع الثاني، أشعة التوقف ذات الطيف المستمر، ثم نشتق علاقتين مهمتين جداً للمسائل: أعظم تردد وأقصر طول موجي لفوتون الأشعة السينية، ثم نتعرف على مجالات استثمار الأشعة السينية في الطب والصناعة والأمن، وكيف نميز بها بين اللوحات الحقيقية والمزيفة.
+أولاً: الأشعة السينية ذات الطيف المستمر، أشعة التوقف.
+تخيل سيارة مسرعة تضغط على الفرامل: إذا ضغطت قليلاً تفقد جزءاً صغيراً من سرعتها، وإذا ضغطت بقوة تتوقف تماماً وتفقد كل طاقة حركتها. والإلكترون السريع يفعل الشيء نفسه عندما يقترب من نواة في الهدف: المجال الكهربائي القوي للنواة يبطئه بمعدل كبير، أي يكبحه، والطاقة التي يفقدها تخرج على شكل فوتون أشعة سينية. ولأن الإلكترونات تقترب من النوى بمسافات مختلفة، فبعضها يفقد قليلاً من طاقته، وبعضها يفقد كثيراً، فتخرج فوتونات بترددات مختلفة، فيكون الطيف مستمراً. ولهذا تسمى أشعة التوقف، أو أشعة الكبح.
+والجواب كما في الملزمة: ينتج عن اصطدام الإلكترونات المعجلة مع ذرات الهدف، فتتباطأ حركتها بمعدل كبير بتأثير المجال الكهربائي لنوى مادة الهدف، فتفقد جميع طاقتها، وتظهر بشكل فوتونات أشعة سينية بترددات مختلفة.
+والفرق المهم بين النوعين: الأشعة المميزة تعتمد على مادة الهدف، فإذا غيرت الهدف تغيرت مواقع قممها. أما أشعة التوقف فشكلها العام لا يعتمد على نوع الهدف بقدر ما يعتمد على فرق الجهد، فإذا زدت فرق الجهد امتد الطيف المستمر نحو أطوال موجية أقصر.
+ملاحظة للامتحان: إذا سئلت «كيف ينتج الطيف المستمر في الأشعة السينية؟» فاكتب الفقرة الثانية فقط: اصطدام الإلكترونات المعجلة مع ذرات الهدف، وتباطؤها بمعدل كبير بتأثير المجال الكهربائي لنوى الهدف، فتفقد طاقتها وتظهر فوتونات بترددات مختلفة.
+ثانياً: علامَ يتوقف أعظم تردد لفوتون الأشعة السينية؟ اشتقاق.
+الإلكترون ينطلق من الكاثود بسرعة تقارب الصفر، ثم يعجله فرق الجهد V بين القطبين. والشغل الذي يبذله المجال على الإلكترون يساوي شحنته في فرق الجهد، وهذا الشغل يتحول إلى طاقة حركية. إذن الطاقة الحركية العظمى للإلكترون عند وصوله إلى الهدف:.
+الطاقة الحركية العظمى تساوي شحنة الإلكترون في فرق الجهد.
+والآن ما أكبر طاقة يمكن أن يحملها فوتون واحد؟ أكبر طاقة تحصل عندما يفقد الإلكترون كل طاقته الحركية دفعة واحدة في تصادم واحد، فتتحول كلها إلى فوتون واحد. عندئذ تكون طاقة هذا الفوتون أعظم ما يمكن، وتردده أعظم تردد:.
+إتش في أعظم تردد يساوي الطاقة الحركية العظمى.
+إتش في أعظم تردد يساوي إي في.
+أعظم تردد يساوي إي في مقسوماً على إتش.
+وبما أن e و h ثابتان، فإن أعظم تردد يتناسب طردياً مع فرق الجهد. فإذا ضاعفنا فرق الجهد يتضاعف أعظم تردد.
+ملاحظة للامتحان: الجواب الوزاري: يتوقف على فرق الجهد V المسلط على طرفي الأنبوب، والتناسب طردي. ثم اكتب الاشتقاق بالخطوات الثلاث: KEmax = eV، و h fmax = KEmax، إذن fmax = eV/h. وجاء أيضاً بصيغة «علام يعتمد أعظم تردد لفوتون الأشعة السينية؟».
+ثالثاً: أقصر طول موجي λmin، اشتقاق.
+الطول الموجي يتناسب عكسياً مع التردد، فأعظم تردد يقابله أقصر طول موجي:.
+أعظم تردد يساوي سرعة الضوء مقسومة على أقصر طول موجي.
+نساوي هذا المقدار مع المقدار الذي اشتققناه لأعظم تردد:.
+سي على لامدا الصغرى يساوي إي في على إتش.
+أقصر طول موجي يساوي إتش سي مقسوماً على إي في.
+إذن أقصر طول موجي يتناسب عكسياً مع فرق الجهد: كلما زاد فرق الجهد قصر أقصر طول موجي، أي ازدادت الأشعة نفاذية، وتسمى الأشعة عندئذ أشعة صلدة. وهذا هو المكان الذي يبدأ منه المنحنى في الشكل (18)، فلا يوجد فوتون طوله الموجي أقصر من λmin، لأنه يحتاج طاقة أكبر من كل طاقة الإلكترون.
+ملاحظة للامتحان: اشتقاق λmin جاء وزارياً: «علام يعتمد مقدار أقصر طول موجي لفوتون الأشعة السينية؟ اشتق علاقته». الجواب: على فرق الجهد، والتناسب عكسي، ثم الاشتقاق. واحفظ القانونين معاً: fmax = eV/h و λmin = hc/eV.
+رابعاً: مجالات استثمار الأشعة السينية.
+قدرة الأشعة السينية على النفاذ خلال المواد بنسب مختلفة جعلتها عيناً ترى ما لا تراه العين. فالمواد الكثيفة أو ذات العدد الذري الكبير تمتصها أكثر، والمواد الخفيفة تمتصها أقل. ومن هنا جاءت تطبيقاتها:.
+المجال الطبي: تعطي صوراً واضحة للعظام التي تظهر فاتحة، والأنسجة التي تظهر أغمق، للكشف عن تسوس الأسنان وكسور العظام، وتحديد مواقع الأجسام الصلبة كالشظايا أو الرصاص، والكشف عن بعض الأورام وعلاجها، وتعقيم المعدات الطبية كالقفازات الجراحية اللدنة أو المطاطية والمحاقن التي تتلف بالحرارة الشديدة فلا يمكن تعقيمها بالغليان.
+المجال الصناعي: الكشف عن الهنات والشقوق في القوالب المعدنية والأخشاب المستعملة في صناعة الزوارق، والكشف عن العناصر الداخلة في تركيب المواد وتحليلها بدراسة طيف امتصاصها، ودراسة خصائص الجوامد والتركيب البلوري.
+المجال الأمني: مراقبة حقائب المسافرين في المطارات، والتعرف على أساليب الرسامين والتمييز بين اللوحات الحقيقية والمزيفة.
+ملاحظة للامتحان: قد يأتي السؤال عن مجال واحد فقط: «ما المجالات التي تستثمر فيها الأشعة السينية في المجال الطبي؟» فاكتب الفقرة الأولى، أو «ما أهم استعمالات الأشعة السينية في المجال الأمني؟» فاكتب الفقرة الثالثة. لا تكتب الثلاث إلا إذا طلبت كلها.
+خامساً: التمييز بين اللوحات الحقيقية والمزيفة.
+اللوحات الفنية القديمة لكبار الرسامين ثمنها كبير جداً، ولذلك يحاول المزورون تقليدها. كيف نكشفهم؟ الرسامون القدماء استعملوا ألواناً مصنوعة من مركبات معدنية، مثل أملاح الرصاص، وهذه تمتص الأشعة السينية بشدة. أما الألوان الحديثة فمركبات عضوية تمتص الأشعة السينية بنسبة أقل. فإذا صورنا اللوحة بالأشعة السينية ظهرت مناطق الألوان المعدنية واضحة في اللوحة القديمة، بينما تبدو اللوحة الحديثة باهتة شفافة تقريباً. بل يمكن أحياناً أن نرى رسوماً أولية تحت الطبقة الظاهرة، فنتعرف على أسلوب الرسام في العمل.
+ملاحظة للامتحان: الجواب الوزاري (تكرر في ثماني دورات): الألوان المستعملة في اللوحات القديمة الحقيقية تحتوي على كثير من المركبات المعدنية التي تمتص الأشعة السينية، أما الألوان المستعملة في اللوحات الحديثة المزيفة فهي مركبات عضوية تمتص الأشعة السينية بنسبة أقل.
+خلاصة الصفحة.
+أشعة التوقف: تباطؤ الإلكترونات بمعدل كبير بتأثير مجال النوى، فتظهر فوتونات بترددات مختلفة، طيف مستمر.
+KEmax = eV ، و fmax = eV/h ، وأعظم تردد يتناسب طردياً مع فرق الجهد.
+λmin = hc/eV ، وأقصر طول موجي يتناسب عكسياً مع فرق الجهد.
+المجالات: طبي، وصناعي، وأمني.
+اللوحات القديمة ألوانها معدنية تمتص الأشعة السينية أكثر من الألوان العضوية الحديثة.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

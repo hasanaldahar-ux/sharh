@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص26 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 26</span>
+<h1>أسئلة الفصل الثالث: الاختيار من متعدد (5 إلى 10)</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/26.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>نكمل أسئلة الاختيار من متعدد، وفي هذه الصفحة ستة أسئلة، أربعة منها عن دائرة التوالي والرنين وعامل القدرة، وسؤال عن دائرة التوازي، وسؤال عن الفولطية المحتثة في المولد. أجب أولاً، ثم اقرأ الشرح، وانتبه إلى الفخاخ في الخيارات.</p>
+</section>
+<section>
+<h2>أولاً: أسئلة الاختيار</h2>
+<div class="quiz"><div class="simt">📝 اختبر نفسك: اضغط على الإجابة التي تراها صحيحة</div><div class="q"><div class="qq">1. دائرة تيار متناوب متوالية الربط تحتوي محثاً صرفاً ومتسعة ذات سعة صرف ومقاومة صرفاً، فإن جميع القدرة في هذه الدائرة:</div><div class="qo"><button data-ok="1">a) تتبدد خلال المقاومة</button><button data-ok="0">b) تتبدد خلال المتسعة</button><button data-ok="0">c) تتبدد خلال المحث</button><button data-ok="0">d) تتبدد خلال العناصر الثلاثة</button></div><div class="qw">✓ المقاومة وحدها تحول الطاقة الكهربائية إلى حرارة، أما المحث الصرف والمتسعة الصرف فيختزنان الطاقة ثم يعيدانها إلى المصدر.</div></div><div class="q"><div class="qq">2. دائرة توالي L-C-R ومذبذب، عندما يكون تردد المذبذب أصغر من التردد الرنيني، فإنها تمتلك:</div><div class="qo"><button data-ok="0">a) خواص حثية، بسبب XL &gt; XC</button><button data-ok="0">b) خواص سعوية، بسبب XC &lt; XL</button><button data-ok="0">c) خواص أومية خالصة، بسبب XL = XC</button><button data-ok="1">d) خواص سعوية، بسبب XC &gt; XL</button></div><div class="qw">✓ تحت التردد الرنيني تقل XL لأنها تتناسب طردياً مع f، وتزداد XC لأنها تتناسب عكسياً معه، فتكون XC أكبر من XL والخواص سعوية.</div></div><div class="q"><div class="qq">3. دائرة توالي L-C-R، عندما تكون الممانعة بأصغر مقدار والتيار بأكبر مقدار، فإن عامل القدرة فيها:</div><div class="qo"><button data-ok="0">a) أكبر من الواحد الصحيح</button><button data-ok="0">b) أقل من الواحد الصحيح</button><button data-ok="0">c) يساوي صفراً</button><button data-ok="1">d) يساوي واحداً صحيحاً</button></div><div class="qw">✓ هذه حالة الرنين: Z = R و Φ = 0، فيكون pf = cos0 = 1.</div></div><div class="q"><div class="qq">4. دائرة توالي تحتوي ملفاً غير مهمل المقاومة L-R، لجعل عامل القدرة يساوي الواحد الصحيح تربط فيها متسعة على:</div><div class="qo"><button data-ok="0">a) التوالي بشرط XL أصغر من XC</button><button data-ok="0">b) التوازي بشرط XL = XC</button><button data-ok="0">c) التوالي بشرط XL أكبر من XC</button><button data-ok="1">d) التوالي بشرط XL = XC</button></div><div class="qw">✓ بالتوالي ومع تساوي الرادتين تصبح الدائرة في رنين، فالرادة المحصلة صفر و Z = R و pf = R/Z = 1.</div></div><div class="q"><div class="qq">5. دائرة متوازية الربط L-C-R، تكون لها خواص حثية إذا كانت:</div><div class="qo"><button data-ok="0">a) XL أكبر من XC</button><button data-ok="1">b) XC أكبر من XL</button><button data-ok="0">c) XL تساوي XC</button><button data-ok="0">d) XC أصغر من المقاومة</button></div><div class="qw">✓ في التوازي الفولطية واحدة، والتيار في الفرع يساوي V/X، فالرادة الأكبر تعطي تياراً أصغر. فإذا كانت XC أكبر كان IC أصغر من IL، فالخواص حثية.</div></div><div class="q"><div class="qq">6. عند دوران ملف بسرعة زاوية منتظمة داخل مجال مغناطيسي منتظم، تكون الفولطية المحتثة بأعظم مقدار عندما تكون زاوية الطور ωt تساوي:</div><div class="qo"><button data-ok="0">a) π/√2</button><button data-ok="1">b) π/2</button><button data-ok="0">c) π</button><button data-ok="0">d) 2π</button></div><div class="qw">✓ V = Vm sin(ωt)، و sin(π/2) = 1، فتكون V = Vm. أما عند π و 2π فالجيب صفر.</div></div></div>
+</section>
+<section>
+<h2>ثانياً: أين تتبدد القدرة؟ (السؤال الخامس)</h2>
+<p>تخيل أنك تدفع أرجوحة ثم تمسكها وهي ترجع إليك: الطاقة التي أعطيتها تعود إليك. هذا ما يفعله المحث والمتسعة: في ربع دورة يأخذان الطاقة من المصدر ويختزنانها، المحث في مجاله المغناطيسي والمتسعة في مجالها الكهربائي، وفي الربع التالي يعيدانها كاملة إلى المصدر. لذلك القدرة المتوسطة في كل منهما صفر. أما المقاومة فتشبه الاحتكاك: الطاقة التي تدخلها تتحول إلى حرارة ولا تعود.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;power&quot;, &quot;R&quot;: 40, &quot;L&quot;: 382, &quot;C&quot;: 35, &quot;f&quot;: 50})">🔬 منحني القدرة الآنية في دائرة التوالي: القدرة المتوسطة كلها في المقاومة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: تتبدد خلال المقاومة. جاء في ألفين وثمانية عشر وألفين واثنين وعشرين وألفين وأربعة وعشرين.</div>
+</section>
+<section>
+<h2>ثالثاً: تحت التردد الرنيني وفي الرنين (السؤالان السادس والسابع)</h2>
+<p>رادة الحث تتناسب طردياً مع التردد، ورادة السعة تتناسب عكسياً معه. عند التردد الرنيني تتساويان. فإذا نقصنا التردد عن الرنيني نقصت رادة الحث وازدادت رادة السعة، فتغلب رادة السعة، وتكون الخواص سعوية، والفولطية الكلية تتأخر عن التيار.</p>
+<p>وانتبه إلى فخ ذكي في الخيار الثاني: يقول خواص سعوية، وهذا صحيح، لكن السبب المكتوب XC أصغر من XL، وهذا خطأ. لذلك لا تقرأ أول الخيار فقط، بل اقرأ الخيار كاملاً حتى السبب. والجواب الصحيح هو الخيار الرابع.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 40, &quot;L&quot;: 200, &quot;C&quot;: 5, &quot;f&quot;: 80, &quot;Vm&quot;: 100})">🔬 تردد أصغر من الرنيني (حوالي مئة وتسعة وخمسين هيرتز): XC أكبر والخواص سعوية</button>
+<p>وفي السؤال السابع، أصغر ممانعة وأكبر تيار هما علامتا الرنين، لأن الممانعة Z تساوي الجذر التربيعي لـ R تربيع زائد الفرق بين الرادتين تربيع، وأصغر قيمة لها عندما يكون الفرق صفراً، فتكون Z مساوية لـ R. وعندها زاوية فرق الطور صفر، فعامل القدرة يساوي واحداً صحيحاً. ولا يمكن أن يكون أكبر من الواحد أبداً، لأن جيب التمام لا يزيد على الواحد.</p>
+<div class="f">Z² = R² + (XL − XC)² ,  pf = R / Z<small>مربع الممانعة يساوي مربع المقاومة زائد مربع الفرق بين رادة الحث ورادة السعة، وعامل القدرة يساوي المقاومة على الممانعة.</small></div>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 40, &quot;L&quot;: 200, &quot;C&quot;: 5, &quot;f&quot;: 159, &quot;Vm&quot;: 100})">🔬 في الرنين: Z = R وزاوية الطور صفر</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>صيغة الصح والخطأ الوزارية: «في الدائرة نفسها فإن مقدار عامل القدرة فيها أكبر من الواحد الصحيح». الجواب: خطأ، والصحيح يساوي الواحد الصحيح. وجاءت في ألفين وتسعة عشر وألفين وعشرين.</div>
+</section>
+<section>
+<h2>رابعاً: تصحيح عامل القدرة بمتسعة (السؤال الثامن)</h2>
+<p>الملف الذي له مقاومة يجعل التيار يتأخر عن الفولطية، فعامل القدرة أقل من واحد. لنجعله واحداً يجب أن نلغي أثر رادة الحث. نضيف متسعة على التوالي، لأن رادتها تطرح من رادة الحث في دائرة التوالي، ونختار سعتها بحيث تكون رادة السعة مساوية لرادة الحث، فتصبح الرادة المحصلة صفراً والممانعة مساوية للمقاومة، أي تصبح الدائرة في حالة رنين.</p>
+<p>الخيار الأول والثالث فيهما ربط على التوالي لكن مع عدم تساوي الرادتين، فتبقى رادة محصلة. والخيار الثاني ربط على التوازي، وهذا ليس من دائرة التوالي المقصودة. فالجواب الخيار الرابع.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;power&quot;, &quot;R&quot;: 150, &quot;L&quot;: 200, &quot;C&quot;: 5, &quot;f&quot;: 159})">🔬 بعد إضافة المتسعة المناسبة: عامل القدرة يساوي واحداً</button>
+</section>
+<section>
+<h2>خامساً: الخواص الحثية في دائرة التوازي (السؤال التاسع)</h2>
+<p>هذا السؤال فيه الفخ الذي ذكرناه سابقاً. الطالب المتعجل يتذكر دائرة التوالي فيختار XL أكبر من XC. لكن في التوازي الفولطية ثابتة على الفروع، والتيار في كل فرع يساوي الفولطية على الرادة. فإذا كانت رادة السعة أكبر من رادة الحث كان تيار المتسعة أصغر من تيار المحث، فتغلب المركبة الحثية، ويتأخر التيار الرئيس عن الفولطية، وتكون للدائرة خواص حثية. الجواب الخيار الثاني.</p>
+<div class="f">IL = V / XL ,  IC = V / XC<small>تيار المحث يساوي الفولطية على رادة الحث، وتيار المتسعة يساوي الفولطية على رادة السعة.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>قاعدة الحفظ: في التوالي الخواص للرادة الأكبر، وفي التوازي الخواص للتيار الأكبر، أي للرادة الأصغر. جاء السؤال في ألفين وسبعة عشر وألفين وتسعة عشر.</div>
+</section>
+<section>
+<h2>سادساً: أعظم فولطية محتثة (السؤال العاشر)</h2>
+<p>الملف الدوار في المولد يعطي فولطية جيبية V تساوي Vm في جيب الزاوية ωt. والجيب يبلغ أعظم قيمة له، وهي الواحد، عند الزاوية تسعين درجة، أي باي على اثنين. وعندها يكون مستوى الملف موازياً للمجال، فيقطع أكبر عدد من خطوط الفيض في وحدة الزمن. أما عند الزاوية صفر أو باي أو اثنين باي فالجيب صفر، والفولطية صفر. والخيار الأول π/√2 لا معنى له هنا، وهو تضليل بالعدد جذر اثنين الذي يرتبط بالمقدار المؤثر.</p>
+<div class="f">V = Vm sin(ωt) ,  sin(π/2) = 1<small>الفولطية تساوي المقدار الأعظم في جيب أوميغا تي، وجيب باي على اثنين يساوي واحداً.</small></div>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;gen&quot;, &quot;f&quot;: 1, &quot;N&quot;: 100, &quot;B&quot;: 0.5, &quot;A&quot;: 100, &quot;dc&quot;: false})">🔬 شاهد الملف الدوار: الفولطية عظمى عند ربع الدورة</button>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>القدرة في دائرة التوالي تتبدد كلها في المقاومة.</li><li>تحت التردد الرنيني: XC أكبر من XL، والخواص سعوية.</li><li>أصغر ممانعة وأكبر تيار يعنيان الرنين، و pf = 1، ولا يزيد على الواحد أبداً.</li><li>لجعل pf = 1 في دائرة ملف نضيف متسعة على التوالي بحيث XL = XC.</li><li>في التوازي: XC أكبر من XL تعني IC أصغر من IL، فالخواص حثية.</li><li>الفولطية المحتثة عظمى عند ωt = π/2.</li></ul>
+</section>
+<nav><a href="../25/index.html">→ الصفحة 25</a><a href="../27/index.html">الصفحة 27 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 26. أسئلة الفصل الثالث: الاختيار من متعدد (5 إلى 10).
+نكمل أسئلة الاختيار من متعدد، وفي هذه الصفحة ستة أسئلة، أربعة منها عن دائرة التوالي والرنين وعامل القدرة، وسؤال عن دائرة التوازي، وسؤال عن الفولطية المحتثة في المولد. أجب أولاً، ثم اقرأ الشرح، وانتبه إلى الفخاخ في الخيارات.
+أولاً: أسئلة الاختيار.
+الفقرة الأولى: دائرة تيار متناوب متوالية الربط تحتوي محثاً صرفاً ومتسعة ذات سعة صرف ومقاومة صرفاً، فإن جميع القدرة في هذه الدائرة. الجواب الصحيح: تتبدد خلال المقاومة. والسبب: المقاومة وحدها تحول الطاقة الكهربائية إلى حرارة، أما المحث الصرف والمتسعة الصرف فيختزنان الطاقة ثم يعيدانها إلى المصدر.
+الفقرة الثانية: دائرة توالي L-C-R ومذبذب، عندما يكون تردد المذبذب أصغر من التردد الرنيني، فإنها تمتلك. الجواب الصحيح: خواص سعوية، بسبب XC &gt; XL. والسبب: تحت التردد الرنيني تقل XL لأنها تتناسب طردياً مع f، وتزداد XC لأنها تتناسب عكسياً معه، فتكون XC أكبر من XL والخواص سعوية.
+الفقرة الثالثة: دائرة توالي L-C-R، عندما تكون الممانعة بأصغر مقدار والتيار بأكبر مقدار، فإن عامل القدرة فيها. الجواب الصحيح: يساوي واحداً صحيحاً. والسبب: هذه حالة الرنين: Z = R و Φ = 0، فيكون pf = cos0 = 1.
+الفقرة الرابعة: دائرة توالي تحتوي ملفاً غير مهمل المقاومة L-R، لجعل عامل القدرة يساوي الواحد الصحيح تربط فيها متسعة على. الجواب الصحيح: التوالي بشرط XL = XC. والسبب: بالتوالي ومع تساوي الرادتين تصبح الدائرة في رنين، فالرادة المحصلة صفر و Z = R و pf = R/Z = 1.
+الفقرة الخامسة: دائرة متوازية الربط L-C-R، تكون لها خواص حثية إذا كانت. الجواب الصحيح: XC أكبر من XL. والسبب: في التوازي الفولطية واحدة، والتيار في الفرع يساوي V/X، فالرادة الأكبر تعطي تياراً أصغر. فإذا كانت XC أكبر كان IC أصغر من IL، فالخواص حثية.
+الفقرة السادسة: عند دوران ملف بسرعة زاوية منتظمة داخل مجال مغناطيسي منتظم، تكون الفولطية المحتثة بأعظم مقدار عندما تكون زاوية الطور ωt تساوي. الجواب الصحيح: π/2. والسبب: V = Vm sin(ωt)، و sin(π/2) = 1، فتكون V = Vm. أما عند π و 2π فالجيب صفر.
+ثانياً: أين تتبدد القدرة؟ (السؤال الخامس).
+تخيل أنك تدفع أرجوحة ثم تمسكها وهي ترجع إليك: الطاقة التي أعطيتها تعود إليك. هذا ما يفعله المحث والمتسعة: في ربع دورة يأخذان الطاقة من المصدر ويختزنانها، المحث في مجاله المغناطيسي والمتسعة في مجالها الكهربائي، وفي الربع التالي يعيدانها كاملة إلى المصدر. لذلك القدرة المتوسطة في كل منهما صفر. أما المقاومة فتشبه الاحتكاك: الطاقة التي تدخلها تتحول إلى حرارة ولا تعود.
+ملاحظة للامتحان: الجواب: تتبدد خلال المقاومة. جاء في ألفين وثمانية عشر وألفين واثنين وعشرين وألفين وأربعة وعشرين.
+ثالثاً: تحت التردد الرنيني وفي الرنين (السؤالان السادس والسابع).
+رادة الحث تتناسب طردياً مع التردد، ورادة السعة تتناسب عكسياً معه. عند التردد الرنيني تتساويان. فإذا نقصنا التردد عن الرنيني نقصت رادة الحث وازدادت رادة السعة، فتغلب رادة السعة، وتكون الخواص سعوية، والفولطية الكلية تتأخر عن التيار.
+وانتبه إلى فخ ذكي في الخيار الثاني: يقول خواص سعوية، وهذا صحيح، لكن السبب المكتوب XC أصغر من XL، وهذا خطأ. لذلك لا تقرأ أول الخيار فقط، بل اقرأ الخيار كاملاً حتى السبب. والجواب الصحيح هو الخيار الرابع.
+وفي السؤال السابع، أصغر ممانعة وأكبر تيار هما علامتا الرنين، لأن الممانعة Z تساوي الجذر التربيعي لـ R تربيع زائد الفرق بين الرادتين تربيع، وأصغر قيمة لها عندما يكون الفرق صفراً، فتكون Z مساوية لـ R. وعندها زاوية فرق الطور صفر، فعامل القدرة يساوي واحداً صحيحاً. ولا يمكن أن يكون أكبر من الواحد أبداً، لأن جيب التمام لا يزيد على الواحد.
+مربع الممانعة يساوي مربع المقاومة زائد مربع الفرق بين رادة الحث ورادة السعة، وعامل القدرة يساوي المقاومة على الممانعة.
+ملاحظة للامتحان: صيغة الصح والخطأ الوزارية: «في الدائرة نفسها فإن مقدار عامل القدرة فيها أكبر من الواحد الصحيح». الجواب: خطأ، والصحيح يساوي الواحد الصحيح. وجاءت في ألفين وتسعة عشر وألفين وعشرين.
+رابعاً: تصحيح عامل القدرة بمتسعة (السؤال الثامن).
+الملف الذي له مقاومة يجعل التيار يتأخر عن الفولطية، فعامل القدرة أقل من واحد. لنجعله واحداً يجب أن نلغي أثر رادة الحث. نضيف متسعة على التوالي، لأن رادتها تطرح من رادة الحث في دائرة التوالي، ونختار سعتها بحيث تكون رادة السعة مساوية لرادة الحث، فتصبح الرادة المحصلة صفراً والممانعة مساوية للمقاومة، أي تصبح الدائرة في حالة رنين.
+الخيار الأول والثالث فيهما ربط على التوالي لكن مع عدم تساوي الرادتين، فتبقى رادة محصلة. والخيار الثاني ربط على التوازي، وهذا ليس من دائرة التوالي المقصودة. فالجواب الخيار الرابع.
+خامساً: الخواص الحثية في دائرة التوازي (السؤال التاسع).
+هذا السؤال فيه الفخ الذي ذكرناه سابقاً. الطالب المتعجل يتذكر دائرة التوالي فيختار XL أكبر من XC. لكن في التوازي الفولطية ثابتة على الفروع، والتيار في كل فرع يساوي الفولطية على الرادة. فإذا كانت رادة السعة أكبر من رادة الحث كان تيار المتسعة أصغر من تيار المحث، فتغلب المركبة الحثية، ويتأخر التيار الرئيس عن الفولطية، وتكون للدائرة خواص حثية. الجواب الخيار الثاني.
+تيار المحث يساوي الفولطية على رادة الحث، وتيار المتسعة يساوي الفولطية على رادة السعة.
+ملاحظة للامتحان: قاعدة الحفظ: في التوالي الخواص للرادة الأكبر، وفي التوازي الخواص للتيار الأكبر، أي للرادة الأصغر. جاء السؤال في ألفين وسبعة عشر وألفين وتسعة عشر.
+سادساً: أعظم فولطية محتثة (السؤال العاشر).
+الملف الدوار في المولد يعطي فولطية جيبية V تساوي Vm في جيب الزاوية ωt. والجيب يبلغ أعظم قيمة له، وهي الواحد، عند الزاوية تسعين درجة، أي باي على اثنين. وعندها يكون مستوى الملف موازياً للمجال، فيقطع أكبر عدد من خطوط الفيض في وحدة الزمن. أما عند الزاوية صفر أو باي أو اثنين باي فالجيب صفر، والفولطية صفر. والخيار الأول π/√2 لا معنى له هنا، وهو تضليل بالعدد جذر اثنين الذي يرتبط بالمقدار المؤثر.
+الفولطية تساوي المقدار الأعظم في جيب أوميغا تي، وجيب باي على اثنين يساوي واحداً.
+خلاصة الصفحة.
+القدرة في دائرة التوالي تتبدد كلها في المقاومة.
+تحت التردد الرنيني: XC أكبر من XL، والخواص سعوية.
+أصغر ممانعة وأكبر تيار يعنيان الرنين، و pf = 1، ولا يزيد على الواحد أبداً.
+لجعل pf = 1 في دائرة ملف نضيف متسعة على التوالي بحيث XL = XC.
+في التوازي: XC أكبر من XL تعني IC أصغر من IL، فالخواص حثية.
+الفولطية المحتثة عظمى عند ωt = π/2.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

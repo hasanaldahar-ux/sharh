@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص16 · الأطياف الذرية والليزر</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثامن الأطياف الذرية والليزر. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثامن · الأطياف الذرية والليزر · صفحة 16</span>
+<h1>أسئلة الاختيار: سلاسل الهيدروجين، وبولتزمان، وكومبتن، والضخ</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/16.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نكمل أسئلة الاختيار من الفقرة الثالثة إلى الفقرة الثامنة، ومعها سؤالان وزاريان إضافيان عن سلسلة باشن. أجب عن كل سؤال بنفسك أولاً، ثم اقرأ التوضيح. وتذكر أن الطريقة الصحيحة في أسئلة الاختيار ليست حفظ الحرف، بل فهم السبب، لأن الوزاري يغير ترتيب الخيارات أحياناً.</p>
+</section>
+<section>
+<h2>أولاً: أسئلة الاختيار</h2>
+<div class="quiz"><div class="simt">📝 اختبر نفسك: اضغط على الإجابة التي تراها صحيحة</div><div class="q"><div class="qq">1. نحصل على سلسلة لايمان في طيف الهيدروجين عند انتقال:</div><div class="qo"><button data-ok="1">a) إلكترون ذرة الهيدروجين من مستويات الطاقة (E2 , E3 , E4 , E5) إلى المستوى الأول للطاقة.</button><button data-ok="0">b) إلكترون ذرة الهيدروجين من مستويات الطاقة العليا (E2 , E3 , E4 , E5) إلى المستوى الثاني للطاقة.</button><button data-ok="0">c) إلكترون ذرة الهيدروجين من مستويات الطاقة العليا إلى المستوى الثالث للطاقة.</button></div><div class="qw">✓ سلسلة لايمان تنتهي عند المستوى الأول n = 1، وتقع في المنطقة فوق البنفسجية.</div></div><div class="q"><div class="qq">2. نحصل على سلسلة باشن في طيف الهيدروجين عند انتقال:</div><div class="qo"><button data-ok="0">a) إلكترون ذرة الهيدروجين من مستويات الطاقة (E2 , E3 , E4 , E5) إلى المستوى الأول للطاقة.</button><button data-ok="0">b) إلكترون ذرة الهيدروجين من مستويات الطاقة العليا (E3 , E4 , E5) إلى المستوى الثاني للطاقة.</button><button data-ok="1">c) إلكترون ذرة الهيدروجين من مستويات الطاقة (E4 , E5) إلى المستوى الثالث للطاقة.</button></div><div class="qw">✓ سلسلة باشن تنتهي عند المستوى الثالث n = 3، والانتقال إليه يأتي من المستويات الأعلى منه فقط، أي E4 و E5 وما فوقهما.</div></div><div class="q"><div class="qq">3. عندما ينتقل إلكترون ذرة الهيدروجين من المستويات العليا إلى مستوى الطاقة الثالث (n = 3) فإنه يبعث فوتوناً يقع ضمن سلسلة:</div><div class="qo"><button data-ok="1">a) باشن</button><button data-ok="0">b) لايمان</button><button data-ok="0">c) براكت</button><button data-ok="0">d) فوند</button></div><div class="qw">✓ الانتقال إلى n = 3 يعطي سلسلة باشن، وتقع في المنطقة تحت الحمراء.</div></div><div class="q"><div class="qq">4. في الحالة الطبيعية للمادة وحسب توزيع بولتزمان تكون:</div><div class="qo"><button data-ok="0">a) معظم الذرات في المستويات العليا للطاقة.</button><button data-ok="1">b) معظم الذرات في المستويات الواطئة للطاقة.</button><button data-ok="0">c) عدد الذرات في المستوى الأرضي أقل من عدد الذرات في المستويات الأعلى للطاقة.</button><button data-ok="0">d) عدد الذرات في مستوى التهيج أكبر من عدد الذرات في المستوى الأرضي.</button></div><div class="qw">✓ في الاتزان الحراري معظم الذرات في المستويات الواطئة، أي N1 &gt; N2. والخيارات الأخرى تصف التوزيع المعكوس.</div></div><div class="q"><div class="qq">5. طيف ذرة الهيدروجين هو طيف:</div><div class="qo"><button data-ok="0">a) مستمر.</button><button data-ok="0">b) امتصاص خطي.</button><button data-ok="1">c) خطي.</button><button data-ok="0">d) حزمي.</button></div><div class="qw">✓ طيف ذرة الهيدروجين طيف خطي براق، لأن الهيدروجين غاز يتوهج عند ضغط واطئ في أنبوبة التفريغ.</div></div><div class="q"><div class="qq">6. مقدار الزيادة في الطول الموجي لفوتونات الأشعة السينية المستطارة بوساطة الإلكترونات الحرة تعتمد على:</div><div class="qo"><button data-ok="0">a) طول موجة الفوتون الساقط.</button><button data-ok="0">b) سرعة الضوء.</button><button data-ok="0">c) كتلة الإلكترون.</button><button data-ok="1">d) زاوية الاستطارة.</button></div><div class="qw">✓ λ′ − λ = (h/me c)(1 − cosθ)، والمتغير الوحيد فيها زاوية الاستطارة.</div></div><div class="q"><div class="qq">7. تكون قدرة الضخ عالية عندما تعمل منظومة الليزر بنظام:</div><div class="qo"><button data-ok="1">a) ثلاثة مستويات.</button><button data-ok="0">b) مستويين.</button><button data-ok="0">c) أربعة مستويات.</button><button data-ok="0">d) أي عدد من المستويات.</button></div><div class="qw">✓ في المنظومة الثلاثية يجب رفع أكثر من نصف ذرات المستوى الأرضي لتحقيق التوزيع المعكوس، فتحتاج قدرة ضخ عالية.</div></div><div class="q"><div class="qq">8. يمكن استعمال عملية الضخ الكهربائي عندما يكون الوسط الفعال في الحالة:</div><div class="qo"><button data-ok="0">a) الصلبة.</button><button data-ok="1">b) الغازية.</button><button data-ok="0">c) السائلة.</button><button data-ok="0">d) أي وسط فعال.</button></div><div class="qw">✓ الضخ الكهربائي يتم بالتفريغ الكهربائي خلال الغاز، فيستعمل غالباً في الليزرات الغازية.</div></div></div>
+</section>
+<section>
+<h2>ثانياً: توضيح الفقرات الصعبة</h2>
+<p>سلاسل الهيدروجين: القاعدة الذهبية أن السلسلة تعرف من المستوى النهائي. واحفظ الترتيب: لايمان إلى الأول، بالمر إلى الثاني، باشن إلى الثالث، براكت إلى الرابع، فوند إلى الخامس. وفي سؤال باشن انتبه إلى فخ الخيار الثاني: المستويات المذكورة فيه صحيحة الشكل لكنه ينتهي بالمستوى الثاني، فهو بالمر لا باشن. وانتبه أيضاً إلى أن الانتقال إلى المستوى الثالث لا يمكن أن يبدأ من E2، لأن E2 أوطأ من E3، والانبعاث يكون من الأعلى إلى الأوطأ دائماً.</p>
+<button class="try" onclick="PHYS.open('atom',{&quot;mode&quot;: &quot;bohr&quot;, &quot;Z&quot;: 1, &quot;n_from&quot;: 5, &quot;n_to&quot;: 3})">🔬 انتقال من E5 إلى E3: خط من سلسلة باشن تحت الحمراء</button>
+<p>بولتزمان: الكلمة المفتاحية في السؤال هي الحالة الطبيعية، أي حالة الاتزان الحراري. فإذا رأيتها فاعلم أن الأكثرية في الأسفل. أما الخيارات الثلاثة الأخرى فهي بصيغ مختلفة تصف التوزيع المعكوس، وهو حالة غير طبيعية تحتاج ضخاً.</p>
+<button class="try" onclick="PHYS.open('atom',{&quot;mode&quot;: &quot;boltz&quot;, &quot;T&quot;: 300, &quot;dE&quot;: 0.05})">🔬 الحالة الطبيعية: معظم الذرات في المستوى الواطئ</button>
+<p>طيف الهيدروجين: هذه الفقرة جاءت في ثماني دورات وزارية. الخيار الثاني، امتصاص خطي، يغري الطالب لأن فيه كلمة خطي، لكن طيف الامتصاص يحتاج ضوءاً مستمراً يمر خلال الغاز، أما طيف ذرة الهيدروجين المقصود فهو طيف الانبعاث من الغاز المتوهج. والصيغة الأخرى للسؤال: ما نوع طيف ذرة الهيدروجين؟ والجواب: طيف خطي براق.</p>
+<p>كومبتن: في الملزمة خيار خامس هو نوع المعدن المستطير، وهو خيار خاطئ أيضاً، فالزيادة لا تعتمد على مادة الهدف. والخيارات الثلاثة الأولى، طول موجة الفوتون الساقط وسرعة الضوء وكتلة الإلكترون، خاطئة لأن الطول الموجي الساقط غير موجود في القانون، وسرعة الضوء وكتلة الإلكترون ثوابت لا تتغير، فلا نقول إن الزيادة تعتمد عليها. إذن الجواب زاوية الاستطارة فقط.</p>
+<button class="try" onclick="PHYS.open('atom',{&quot;mode&quot;: &quot;compton&quot;, &quot;angle&quot;: 120, &quot;E&quot;: 30})">🔬 غيّر الزاوية فقط وراقب تغير الزيادة في الطول الموجي</button>
+<p>قدرة الضخ: هذه الفقرة جاءت في تسع دورات، وجاءت أيضاً بصيغة صح أو خطأ: تكون قدرة الضخ عالية عندما تعمل منظومة الليزر بنظام ثلاثة مستويات، والجواب صح. والسبب أن المستوى السفلي لليزر في المنظومة الثلاثية هو المستوى الأرضي الممتلئ بالذرات. ولماذا ليس الخيار مستويين؟ لأن منظومة المستويين لا يمكن أن يتحقق فيها توزيع معكوس أصلاً بالضخ، فلا تعمل ليزراً.</p>
+<button class="try" onclick="PHYS.open('atom',{&quot;mode&quot;: &quot;laser&quot;, &quot;type&quot;: &quot;ruby&quot;, &quot;pump&quot;: 95, &quot;mirrors&quot;: true})">🔬 المنظومة الثلاثية تحتاج ضخاً عالياً جداً</button>
+<p>الضخ الكهربائي: يعتمد على تمرير تيار خلال الغاز بالتفريغ الكهربائي، حيث تتعجل الإلكترونات وتصطدم بذرات الغاز فتهيجها، وهذا يحتاج وسطاً غازياً. والخيار أي وسط فعال خاطئ، لأن البلورة الصلبة كالياقوت لا يمر فيها تفريغ كهربائي، فتضخ ضوئياً. وأما ليزر أشباه الموصلات فحالة خاصة يمر فيها تيار في الوصلة، لكن المنهج يعتمد في هذا السؤال الجواب: الغازية.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>نصيحة عامة لأسئلة الاختيار في هذا الفصل: إذا كان السؤال عن سلسلة فابحث عن المستوى النهائي، وإذا كان عن الحالة الطبيعية فتذكر أن الأكثرية في الأسفل، وإذا كان عن كومبتن فالجواب الزاوية، وإذا كان عن الضخ العالي فالمنظومة الثلاثية، وإذا كان عن الضخ الكهربائي فالوسط الغازي. وفي الامتحان اكتب الحرف ثم العبارة كاملة، فبعض المصححين لا يقبلون الحرف وحده.</div>
+<p>وقبل أن تنتقل إلى الصفحة التالية، جرب أن تكتب سؤال اختيار من عندك عن سلسلة براكت أو فوند، وضع له أربعة خيارات، أحدها صحيح وثلاثة مضللة. هذه الطريقة من أفضل طرائق المراجعة، لأنها تجعلك تفكر كما يفكر واضع الأسئلة.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>لايمان إلى n = 1، وباشن إلى n = 3 من E4 و E5 وما فوقهما.</li><li>في الحالة الطبيعية حسب بولتزمان معظم الذرات في المستويات الواطئة.</li><li>طيف ذرة الهيدروجين طيف خطي براق.</li><li>زيادة الطول الموجي في كومبتن تعتمد على زاوية الاستطارة فقط.</li><li>قدرة الضخ عالية في منظومة المستويات الثلاثة، والضخ الكهربائي للوسط الغازي.</li></ul>
+</section>
+<nav><a href="../15/index.html">→ الصفحة 15</a><a href="../17/index.html">الصفحة 17 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 16. أسئلة الاختيار: سلاسل الهيدروجين، وبولتزمان، وكومبتن، والضخ.
+عزيزي الطالب، في هذه الصفحة نكمل أسئلة الاختيار من الفقرة الثالثة إلى الفقرة الثامنة، ومعها سؤالان وزاريان إضافيان عن سلسلة باشن. أجب عن كل سؤال بنفسك أولاً، ثم اقرأ التوضيح. وتذكر أن الطريقة الصحيحة في أسئلة الاختيار ليست حفظ الحرف، بل فهم السبب، لأن الوزاري يغير ترتيب الخيارات أحياناً.
+أولاً: أسئلة الاختيار.
+الفقرة الأولى: نحصل على سلسلة لايمان في طيف الهيدروجين عند انتقال. الجواب الصحيح: إلكترون ذرة الهيدروجين من مستويات الطاقة (E2 , E3 , E4 , E5) إلى المستوى الأول للطاقة.. والسبب: سلسلة لايمان تنتهي عند المستوى الأول n = 1، وتقع في المنطقة فوق البنفسجية.
+الفقرة الثانية: نحصل على سلسلة باشن في طيف الهيدروجين عند انتقال. الجواب الصحيح: إلكترون ذرة الهيدروجين من مستويات الطاقة (E4 , E5) إلى المستوى الثالث للطاقة.. والسبب: سلسلة باشن تنتهي عند المستوى الثالث n = 3، والانتقال إليه يأتي من المستويات الأعلى منه فقط، أي E4 و E5 وما فوقهما.
+الفقرة الثالثة: عندما ينتقل إلكترون ذرة الهيدروجين من المستويات العليا إلى مستوى الطاقة الثالث (n = 3) فإنه يبعث فوتوناً يقع ضمن سلسلة. الجواب الصحيح: باشن. والسبب: الانتقال إلى n = 3 يعطي سلسلة باشن، وتقع في المنطقة تحت الحمراء.
+الفقرة الرابعة: في الحالة الطبيعية للمادة وحسب توزيع بولتزمان تكون. الجواب الصحيح: معظم الذرات في المستويات الواطئة للطاقة.. والسبب: في الاتزان الحراري معظم الذرات في المستويات الواطئة، أي N1 &gt; N2. والخيارات الأخرى تصف التوزيع المعكوس.
+الفقرة الخامسة: طيف ذرة الهيدروجين هو طيف. الجواب الصحيح: خطي.. والسبب: طيف ذرة الهيدروجين طيف خطي براق، لأن الهيدروجين غاز يتوهج عند ضغط واطئ في أنبوبة التفريغ.
+الفقرة السادسة: مقدار الزيادة في الطول الموجي لفوتونات الأشعة السينية المستطارة بوساطة الإلكترونات الحرة تعتمد على. الجواب الصحيح: زاوية الاستطارة.. والسبب: λ′ − λ = (h/me c)(1 − cosθ)، والمتغير الوحيد فيها زاوية الاستطارة.
+الفقرة السابعة: تكون قدرة الضخ عالية عندما تعمل منظومة الليزر بنظام. الجواب الصحيح: ثلاثة مستويات.. والسبب: في المنظومة الثلاثية يجب رفع أكثر من نصف ذرات المستوى الأرضي لتحقيق التوزيع المعكوس، فتحتاج قدرة ضخ عالية.
+الفقرة الثامنة: يمكن استعمال عملية الضخ الكهربائي عندما يكون الوسط الفعال في الحالة. الجواب الصحيح: الغازية.. والسبب: الضخ الكهربائي يتم بالتفريغ الكهربائي خلال الغاز، فيستعمل غالباً في الليزرات الغازية.
+ثانياً: توضيح الفقرات الصعبة.
+سلاسل الهيدروجين: القاعدة الذهبية أن السلسلة تعرف من المستوى النهائي. واحفظ الترتيب: لايمان إلى الأول، بالمر إلى الثاني، باشن إلى الثالث، براكت إلى الرابع، فوند إلى الخامس. وفي سؤال باشن انتبه إلى فخ الخيار الثاني: المستويات المذكورة فيه صحيحة الشكل لكنه ينتهي بالمستوى الثاني، فهو بالمر لا باشن. وانتبه أيضاً إلى أن الانتقال إلى المستوى الثالث لا يمكن أن يبدأ من E2، لأن E2 أوطأ من E3، والانبعاث يكون من الأعلى إلى الأوطأ دائماً.
+بولتزمان: الكلمة المفتاحية في السؤال هي الحالة الطبيعية، أي حالة الاتزان الحراري. فإذا رأيتها فاعلم أن الأكثرية في الأسفل. أما الخيارات الثلاثة الأخرى فهي بصيغ مختلفة تصف التوزيع المعكوس، وهو حالة غير طبيعية تحتاج ضخاً.
+طيف الهيدروجين: هذه الفقرة جاءت في ثماني دورات وزارية. الخيار الثاني، امتصاص خطي، يغري الطالب لأن فيه كلمة خطي، لكن طيف الامتصاص يحتاج ضوءاً مستمراً يمر خلال الغاز، أما طيف ذرة الهيدروجين المقصود فهو طيف الانبعاث من الغاز المتوهج. والصيغة الأخرى للسؤال: ما نوع طيف ذرة الهيدروجين؟ والجواب: طيف خطي براق.
+كومبتن: في الملزمة خيار خامس هو نوع المعدن المستطير، وهو خيار خاطئ أيضاً، فالزيادة لا تعتمد على مادة الهدف. والخيارات الثلاثة الأولى، طول موجة الفوتون الساقط وسرعة الضوء وكتلة الإلكترون، خاطئة لأن الطول الموجي الساقط غير موجود في القانون، وسرعة الضوء وكتلة الإلكترون ثوابت لا تتغير، فلا نقول إن الزيادة تعتمد عليها. إذن الجواب زاوية الاستطارة فقط.
+قدرة الضخ: هذه الفقرة جاءت في تسع دورات، وجاءت أيضاً بصيغة صح أو خطأ: تكون قدرة الضخ عالية عندما تعمل منظومة الليزر بنظام ثلاثة مستويات، والجواب صح. والسبب أن المستوى السفلي لليزر في المنظومة الثلاثية هو المستوى الأرضي الممتلئ بالذرات. ولماذا ليس الخيار مستويين؟ لأن منظومة المستويين لا يمكن أن يتحقق فيها توزيع معكوس أصلاً بالضخ، فلا تعمل ليزراً.
+الضخ الكهربائي: يعتمد على تمرير تيار خلال الغاز بالتفريغ الكهربائي، حيث تتعجل الإلكترونات وتصطدم بذرات الغاز فتهيجها، وهذا يحتاج وسطاً غازياً. والخيار أي وسط فعال خاطئ، لأن البلورة الصلبة كالياقوت لا يمر فيها تفريغ كهربائي، فتضخ ضوئياً. وأما ليزر أشباه الموصلات فحالة خاصة يمر فيها تيار في الوصلة، لكن المنهج يعتمد في هذا السؤال الجواب: الغازية.
+ملاحظة للامتحان: نصيحة عامة لأسئلة الاختيار في هذا الفصل: إذا كان السؤال عن سلسلة فابحث عن المستوى النهائي، وإذا كان عن الحالة الطبيعية فتذكر أن الأكثرية في الأسفل، وإذا كان عن كومبتن فالجواب الزاوية، وإذا كان عن الضخ العالي فالمنظومة الثلاثية، وإذا كان عن الضخ الكهربائي فالوسط الغازي. وفي الامتحان اكتب الحرف ثم العبارة كاملة، فبعض المصححين لا يقبلون الحرف وحده.
+وقبل أن تنتقل إلى الصفحة التالية، جرب أن تكتب سؤال اختيار من عندك عن سلسلة براكت أو فوند، وضع له أربعة خيارات، أحدها صحيح وثلاثة مضللة. هذه الطريقة من أفضل طرائق المراجعة، لأنها تجعلك تفكر كما يفكر واضع الأسئلة.
+خلاصة الصفحة.
+لايمان إلى n = 1، وباشن إلى n = 3 من E4 و E5 وما فوقهما.
+في الحالة الطبيعية حسب بولتزمان معظم الذرات في المستويات الواطئة.
+طيف ذرة الهيدروجين طيف خطي براق.
+زيادة الطول الموجي في كومبتن تعتمد على زاوية الاستطارة فقط.
+قدرة الضخ عالية في منظومة المستويات الثلاثة، والضخ الكهربائي للوسط الغازي.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

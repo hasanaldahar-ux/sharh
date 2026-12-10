@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص5 · الفيزياء الحديثة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السادس الفيزياء الحديثة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السادس · الفيزياء الحديثة · صفحة 5</span>
+<h1>عجز النظرية الموجية، وتردد العتبة، ومعادلة أينشتاين، ودالة الشغل</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/5.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في الصفحتين السابقتين جمعنا نتائج التجربة. وفي هذه الصفحة نضع هذه النتائج أمام النظرية الموجية للضوء لنرى أين عجزت، ثم نتعرف على التفسير الناجح الذي قدمه أينشتاين، وعلى مفهومين أساسيين في كل مسائل هذا الفصل: تردد العتبة ودالة الشغل.</p>
+</section>
+<section>
+<h2>أولاً: الحقائق التي عجزت النظرية الموجية عن تفسيرها</h2>
+<p>النظرية الموجية تتصور الضوء موجة متصلة تنتشر طاقتها على السطح كله كالماء الذي يغمر الشاطئ. ووفق هذا التصور كان يجب أن يحصل ما يأتي، لكن التجربة أظهرت شيئاً آخر في أربعة أمور:</p>
+<ul><li>من حيث تردد الضوء الساقط: التجربة تقول لا تنبعث إلكترونات إذا كان التردد أقل من تردد العتبة f0، ولكل معدن تردد عتبة خاص به. والنظرية الموجية تقول تحصل الظاهرة عند جميع الترددات بشرط أن تكون الشدة عالية.</li><li>من حيث KEmax وشدة الضوء: التجربة تقول لا تعتمد على شدة الضوء الساقط. والنظرية الموجية تقول الضوء الشديد يحمل طاقة أكثر فتكتسب الإلكترونات طاقة حركية أكبر.</li><li>من حيث KEmax وتردد الضوء: التجربة تقول تزداد بزيادة التردد. والنظرية الموجية تقول لا علاقة بين طاقة الإلكترونات وتردد الضوء.</li><li>من حيث زمن الانبعاث: التجربة تقول تنبعث الإلكترونات آنياً، في أقل من جزء من مليار جزء من الثانية، حتى لو كانت الشدة قليلة. والنظرية الموجية تقول تحتاج الإلكترونات بعض الوقت لتمتص طاقة كافية للهروب من المعدن.</li></ul>
+<p>خذ مثال الزمن: لو كانت الطاقة موزعة على السطح كله كالمطر الخفيف، لاحتاج الإلكترون الواحد وقتاً طويلاً ليجمع ما يكفيه من طاقة، كما يحتاج الدلو الصغير وقتاً ليمتلئ تحت رذاذ خفيف. لكن التجربة تقول إن الإلكترون يخرج فوراً، وكأن الطاقة جاءته دفعة واحدة. وهذه هي فكرة الفوتون.</p>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 5, &quot;nm&quot;: 300, &quot;V&quot;: 2, &quot;metal&quot;: &quot;Na&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 شدة ضعيفة جداً بتردد عالٍ: الإلكترونات تنبعث فوراً</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>سؤال المقارنة يأتي بصيغة: «ما الحقائق التي اتضحت من تجربة الظاهرة الكهروضوئية وعجزت الفيزياء الكلاسيكية عن تفسيرها؟». اكتبه جدولاً من ثلاثة أعمدة: من حيث، نتائج التجربة، رأي النظرية الموجية، وفي أربعة صفوف: التردد، و KEmax والشدة، و KEmax والتردد، وزمن الانبعاث.</div>
+</section>
+<section>
+<h2>ثانياً: معنى زيادة الشدة عند كل نظرية</h2>
+<p>سؤال وزاري ألفين وتسعة عشر: ماذا تعني زيادة شدة الضوء لتردد معين مؤثر حسب رأي نظرية الكم وحسب رأي النظرية الموجية؟ في نظرية الكم يزداد عدد الفوتونات، فيزداد عدد الإلكترونات الضوئية المنبعثة لا طاقتها. وفي النظرية الموجية تزداد الطاقة الحركية العظمى للإلكترونات المنبعثة، وهذا ما نفته التجربة.</p>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 100, &quot;nm&quot;: 400, &quot;V&quot;: -0.5, &quot;metal&quot;: &quot;Na&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 ضاعف الشدة وراقب عداد KEmax: لا يتغير</button>
+</section>
+<section>
+<h2>ثالثاً: تردد العتبة</h2>
+<p>تردد العتبة هو أقل تردد للضوء الساقط يولد الانبعاث الكهروضوئي لمعدن معين، وهو خاصية مميزة للمعدن المضاء ويقاس بالهيرتز، ويعتمد على نوع المعدن. تخيل لعبة في مدينة الألعاب تحتاج إلى قطعة نقدية من فئة معينة لتعمل: إذا أدخلت قطعاً أصغر منها لا تعمل اللعبة مهما أدخلت منها، أما القطعة المطلوبة فتشغلها فوراً. الفوتون هو القطعة النقدية، وتردد العتبة هو الفئة المطلوبة.</p>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 100, &quot;nm&quot;: 650, &quot;V&quot;: 2, &quot;metal&quot;: &quot;Na&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 ضوء أحمر بأقصى شدة على الصوديوم: لا انبعاث لأن التردد أقل من تردد العتبة</button>
+</section>
+<section>
+<h2>رابعاً: تفسير أينشتاين الناجح</h2>
+<p>العالم الذي قدم تفسيراً ناجحاً للظاهرة الكهروضوئية هو أينشتاين عام ألف وتسعمئة وخمسة، واعتمد على مبدأ الكم لماكس بلانك، أي إن الموجات الكهرومغناطيسية مكماة. واقترح أن الضوء سيل من الفوتونات، كل منها طاقته E = hf. فكل إلكترون يمتص طاقة فوتون واحد، ينجز منها شغلاً مقداره دالة الشغل w ليتحرر من المعدن، والباقي يظهر طاقة حركية عظمى، كما في الشكل (7).</p>
+<div class="f">KEmax = h f − w<small>الطاقة الحركية العظمى تساوي إتش في إف ناقص دالة الشغل.</small></div>
+<p>مثال من الحياة: تخيل أنك تشتري تذكرة دخول إلى حديقة بخمسة آلاف دينار، ومعك عشرة آلاف. تدفع ثمن التذكرة وهو دالة الشغل، ويبقى معك خمسة آلاف تصرفها داخل الحديقة، وهي الطاقة الحركية. فإذا كان معك أقل من ثمن التذكرة لن تدخل، وكثرة الأشخاص الذين معهم مبالغ صغيرة لا تنفع، لأن كل شخص يدفع عن نفسه.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>من هو العالم الذي قدم تفسيراً ناجحاً للظاهرة الكهروضوئية؟ وعلى ماذا اعتمد؟ (وزاري 2017). الجواب: أينشتاين عام 1905، اعتمد على مبدأ الكم لماكس بلانك (الموجات الكهرومغناطيسية مكماة)، واقترح أن الضوء سيل من الفوتونات كل منها طاقته E = hf ، فكل إلكترون يمتص طاقة فوتون واحد، ينجز منها شغلاً مقداره دالة الشغل ليتحرر، والباقي يظهر طاقة حركية KEmax.</div>
+</section>
+<section>
+<h2>خامساً: دالة الشغل</h2>
+<p>دالة الشغل لمعدن هي أقل طاقة يرتبط بها الإلكترون بالمعدن، قيمتها بحدود بضعة إلكترون فولط، ولكل معدن دالة شغل خاصة به، وتعتمد على نوع المعدن. وكلمة «أقل» مهمة: فالإلكترونات القريبة من السطح تحتاج أقل طاقة، وهي التي تخرج بالطاقة الحركية العظمى. وترتبط دالة الشغل بتردد العتبة وطول موجة العتبة بالعلاقة:</p>
+<div class="f">w = h f0 = h c / λ0<small>دالة الشغل تساوي إتش في تردد العتبة، وتساوي إتش سي على طول موجة العتبة.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف دالة الشغل ورد في 2015 و2020 و2022: أقل طاقة يرتبط بها الإلكترون بالمعدن، قيمتها بحدود بضعة إلكترون–فولط (eV)، ولكل معدن دالة شغل خاصة به، وتعتمد على نوع المعدن: w = hf0 = hc/λ0.</div>
+</section>
+<section>
+<h2>سادساً: جدول دالة الشغل لبعض المعادن</h2>
+<p>الجدول واحد ستة في الملزمة يعطي قيماً بالإلكترون فولط: الفضة أربعة فاصلة سبعة ثلاثة، والألمنيوم أربعة فاصلة صفر ثمانية، والنحاس أربعة فاصلة سبعة، والحديد أربعة فاصلة خمسة، والصوديوم اثنان فاصلة أربعة ستة، والرصاص أربعة فاصلة واحد أربعة، والبلاتين ستة فاصلة ثلاثة خمسة، والخارصين أربعة فاصلة ثلاثة واحد. لاحظ أن الصوديوم أسهل المعادن تحريراً للإلكترونات، فالضوء المرئي يكفيه، أما البلاتين فهو أصعبها ويحتاج إلى أشعة فوق بنفسجية قوية.</p>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 60, &quot;nm&quot;: 250, &quot;V&quot;: 1, &quot;metal&quot;: &quot;Pt&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 ضوء فوق بنفسجي على البلاتين: دالة الشغل كبيرة فلا انبعاث</button>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 60, &quot;nm&quot;: 250, &quot;V&quot;: 1, &quot;metal&quot;: &quot;Cs&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 الضوء نفسه على السيزيوم: دالة شغل صغيرة وانبعاث بطاقة كبيرة</button>
+</section>
+<section>
+<h2>سابعاً: علامَ تعتمد الطاقة الحركية العظمى؟</h2>
+<p>من معادلة أينشتاين مباشرة: تعتمد على تردد الضوء الساقط، وعلى دالة الشغل أو تردد العتبة للمعدن. ولا تعتمد على شدة الضوء، لأن الشدة غير موجودة في المعادلة أصلاً.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>علامَ تعتمد الطاقة الحركية العظمى للإلكترونات الضوئية المنبعثة من سطح معين؟ (وزاري 2018 و2020 و2021). الجواب: 1. تردد الضوء الساقط. 2. دالة الشغل (أو تردد العتبة) للمعدن. ولا تعتمد على شدة الضوء.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>عجزت النظرية الموجية في أربعة أمور: تردد العتبة، وعدم اعتماد KEmax على الشدة، واعتمادها على التردد، والانبعاث الآني.</li><li>زيادة الشدة في نظرية الكم تعني زيادة عدد الفوتونات، فيزداد عدد الإلكترونات لا طاقتها.</li><li>تردد العتبة: أقل تردد يولد الانبعاث، ويعتمد على نوع المعدن.</li><li>معادلة أينشتاين: KEmax = hf − w ، وكل إلكترون يمتص فوتوناً واحداً.</li><li>دالة الشغل: أقل طاقة يرتبط بها الإلكترون بالمعدن، w = hf0 = hc/λ0.</li></ul>
+</section>
+<nav><a href="../4/index.html">→ الصفحة 4</a><a href="../6/index.html">الصفحة 6 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 5. عجز النظرية الموجية، وتردد العتبة، ومعادلة أينشتاين، ودالة الشغل.
+عزيزي الطالب، في الصفحتين السابقتين جمعنا نتائج التجربة. وفي هذه الصفحة نضع هذه النتائج أمام النظرية الموجية للضوء لنرى أين عجزت، ثم نتعرف على التفسير الناجح الذي قدمه أينشتاين، وعلى مفهومين أساسيين في كل مسائل هذا الفصل: تردد العتبة ودالة الشغل.
+أولاً: الحقائق التي عجزت النظرية الموجية عن تفسيرها.
+النظرية الموجية تتصور الضوء موجة متصلة تنتشر طاقتها على السطح كله كالماء الذي يغمر الشاطئ. ووفق هذا التصور كان يجب أن يحصل ما يأتي، لكن التجربة أظهرت شيئاً آخر في أربعة أمور:.
+من حيث تردد الضوء الساقط: التجربة تقول لا تنبعث إلكترونات إذا كان التردد أقل من تردد العتبة f0، ولكل معدن تردد عتبة خاص به. والنظرية الموجية تقول تحصل الظاهرة عند جميع الترددات بشرط أن تكون الشدة عالية.
+من حيث KEmax وشدة الضوء: التجربة تقول لا تعتمد على شدة الضوء الساقط. والنظرية الموجية تقول الضوء الشديد يحمل طاقة أكثر فتكتسب الإلكترونات طاقة حركية أكبر.
+من حيث KEmax وتردد الضوء: التجربة تقول تزداد بزيادة التردد. والنظرية الموجية تقول لا علاقة بين طاقة الإلكترونات وتردد الضوء.
+من حيث زمن الانبعاث: التجربة تقول تنبعث الإلكترونات آنياً، في أقل من جزء من مليار جزء من الثانية، حتى لو كانت الشدة قليلة. والنظرية الموجية تقول تحتاج الإلكترونات بعض الوقت لتمتص طاقة كافية للهروب من المعدن.
+خذ مثال الزمن: لو كانت الطاقة موزعة على السطح كله كالمطر الخفيف، لاحتاج الإلكترون الواحد وقتاً طويلاً ليجمع ما يكفيه من طاقة، كما يحتاج الدلو الصغير وقتاً ليمتلئ تحت رذاذ خفيف. لكن التجربة تقول إن الإلكترون يخرج فوراً، وكأن الطاقة جاءته دفعة واحدة. وهذه هي فكرة الفوتون.
+ملاحظة للامتحان: سؤال المقارنة يأتي بصيغة: «ما الحقائق التي اتضحت من تجربة الظاهرة الكهروضوئية وعجزت الفيزياء الكلاسيكية عن تفسيرها؟». اكتبه جدولاً من ثلاثة أعمدة: من حيث، نتائج التجربة، رأي النظرية الموجية، وفي أربعة صفوف: التردد، و KEmax والشدة، و KEmax والتردد، وزمن الانبعاث.
+ثانياً: معنى زيادة الشدة عند كل نظرية.
+سؤال وزاري ألفين وتسعة عشر: ماذا تعني زيادة شدة الضوء لتردد معين مؤثر حسب رأي نظرية الكم وحسب رأي النظرية الموجية؟ في نظرية الكم يزداد عدد الفوتونات، فيزداد عدد الإلكترونات الضوئية المنبعثة لا طاقتها. وفي النظرية الموجية تزداد الطاقة الحركية العظمى للإلكترونات المنبعثة، وهذا ما نفته التجربة.
+ثالثاً: تردد العتبة.
+تردد العتبة هو أقل تردد للضوء الساقط يولد الانبعاث الكهروضوئي لمعدن معين، وهو خاصية مميزة للمعدن المضاء ويقاس بالهيرتز، ويعتمد على نوع المعدن. تخيل لعبة في مدينة الألعاب تحتاج إلى قطعة نقدية من فئة معينة لتعمل: إذا أدخلت قطعاً أصغر منها لا تعمل اللعبة مهما أدخلت منها، أما القطعة المطلوبة فتشغلها فوراً. الفوتون هو القطعة النقدية، وتردد العتبة هو الفئة المطلوبة.
+رابعاً: تفسير أينشتاين الناجح.
+العالم الذي قدم تفسيراً ناجحاً للظاهرة الكهروضوئية هو أينشتاين عام ألف وتسعمئة وخمسة، واعتمد على مبدأ الكم لماكس بلانك، أي إن الموجات الكهرومغناطيسية مكماة. واقترح أن الضوء سيل من الفوتونات، كل منها طاقته E = hf. فكل إلكترون يمتص طاقة فوتون واحد، ينجز منها شغلاً مقداره دالة الشغل w ليتحرر من المعدن، والباقي يظهر طاقة حركية عظمى، كما في الشكل (7).
+الطاقة الحركية العظمى تساوي إتش في إف ناقص دالة الشغل.
+مثال من الحياة: تخيل أنك تشتري تذكرة دخول إلى حديقة بخمسة آلاف دينار، ومعك عشرة آلاف. تدفع ثمن التذكرة وهو دالة الشغل، ويبقى معك خمسة آلاف تصرفها داخل الحديقة، وهي الطاقة الحركية. فإذا كان معك أقل من ثمن التذكرة لن تدخل، وكثرة الأشخاص الذين معهم مبالغ صغيرة لا تنفع، لأن كل شخص يدفع عن نفسه.
+ملاحظة للامتحان: من هو العالم الذي قدم تفسيراً ناجحاً للظاهرة الكهروضوئية؟ وعلى ماذا اعتمد؟ (وزاري 2017). الجواب: أينشتاين عام 1905، اعتمد على مبدأ الكم لماكس بلانك (الموجات الكهرومغناطيسية مكماة)، واقترح أن الضوء سيل من الفوتونات كل منها طاقته E = hf ، فكل إلكترون يمتص طاقة فوتون واحد، ينجز منها شغلاً مقداره دالة الشغل ليتحرر، والباقي يظهر طاقة حركية KEmax.
+خامساً: دالة الشغل.
+دالة الشغل لمعدن هي أقل طاقة يرتبط بها الإلكترون بالمعدن، قيمتها بحدود بضعة إلكترون فولط، ولكل معدن دالة شغل خاصة به، وتعتمد على نوع المعدن. وكلمة «أقل» مهمة: فالإلكترونات القريبة من السطح تحتاج أقل طاقة، وهي التي تخرج بالطاقة الحركية العظمى. وترتبط دالة الشغل بتردد العتبة وطول موجة العتبة بالعلاقة:.
+دالة الشغل تساوي إتش في تردد العتبة، وتساوي إتش سي على طول موجة العتبة.
+ملاحظة للامتحان: تعريف دالة الشغل ورد في 2015 و2020 و2022: أقل طاقة يرتبط بها الإلكترون بالمعدن، قيمتها بحدود بضعة إلكترون–فولط (eV)، ولكل معدن دالة شغل خاصة به، وتعتمد على نوع المعدن: w = hf0 = hc/λ0.
+سادساً: جدول دالة الشغل لبعض المعادن.
+الجدول واحد ستة في الملزمة يعطي قيماً بالإلكترون فولط: الفضة أربعة فاصلة سبعة ثلاثة، والألمنيوم أربعة فاصلة صفر ثمانية، والنحاس أربعة فاصلة سبعة، والحديد أربعة فاصلة خمسة، والصوديوم اثنان فاصلة أربعة ستة، والرصاص أربعة فاصلة واحد أربعة، والبلاتين ستة فاصلة ثلاثة خمسة، والخارصين أربعة فاصلة ثلاثة واحد. لاحظ أن الصوديوم أسهل المعادن تحريراً للإلكترونات، فالضوء المرئي يكفيه، أما البلاتين فهو أصعبها ويحتاج إلى أشعة فوق بنفسجية قوية.
+سابعاً: علامَ تعتمد الطاقة الحركية العظمى؟.
+من معادلة أينشتاين مباشرة: تعتمد على تردد الضوء الساقط، وعلى دالة الشغل أو تردد العتبة للمعدن. ولا تعتمد على شدة الضوء، لأن الشدة غير موجودة في المعادلة أصلاً.
+ملاحظة للامتحان: علامَ تعتمد الطاقة الحركية العظمى للإلكترونات الضوئية المنبعثة من سطح معين؟ (وزاري 2018 و2020 و2021). الجواب: 1. تردد الضوء الساقط. 2. دالة الشغل (أو تردد العتبة) للمعدن. ولا تعتمد على شدة الضوء.
+خلاصة الصفحة.
+عجزت النظرية الموجية في أربعة أمور: تردد العتبة، وعدم اعتماد KEmax على الشدة، واعتمادها على التردد، والانبعاث الآني.
+زيادة الشدة في نظرية الكم تعني زيادة عدد الفوتونات، فيزداد عدد الإلكترونات لا طاقتها.
+تردد العتبة: أقل تردد يولد الانبعاث، ويعتمد على نوع المعدن.
+معادلة أينشتاين: KEmax = hf − w ، وكل إلكترون يمتص فوتوناً واحداً.
+دالة الشغل: أقل طاقة يرتبط بها الإلكترون بالمعدن، w = hf0 = hc/λ0.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

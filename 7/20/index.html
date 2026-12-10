@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص20 · إلكترونيات الحالة الصلبة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السابع إلكترونيات الحالة الصلبة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السابع · إلكترونيات الحالة الصلبة · صفحة 20</span>
+<h1>أسئلة الصح والخطأ من ثلاثة إلى أربعة عشر، والسؤال الثالث: ما الفرق</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/20.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>نكمل في هذه الصفحة فقرات الصح والخطأ، ثم نجيب عن السؤال الثالث الذي يطلب الفرق بين مفاهيم درسناها. سأعطيك الجواب مع سبب مختصر لكل فقرة، لأن فهم السبب يحميك من النسيان.</p>
+</section>
+<section>
+<h2>أولاً: صح أم خطأ</h2>
+<ul><li>الفقرة الثالثة: تزداد قابلية التوصيل في شبه الموصل النقي بارتفاع درجة حرارته. صح، لأن الحرارة تزيد تولد الأزواج.</li><li>الفقرة الرابعة: الثنائي الباعث للضوء يحيز باتجاه أمامي. صح.</li><li>الفقرة الخامسة: مقدار ثغرة الطاقة في الجرمانيوم واحد فاصلة واحد إلكترون فولط عند ثلاثمئة كلفن. خطأ، والصحيح صفر فاصلة اثنان وسبعون إلكترون فولط، أما واحد فاصلة واحد فللسليكون.</li><li>الفقرة السادسة: يزداد حاجز الجهد عندما يكون الثنائي محيزاً بالاتجاه الأمامي. خطأ، والصحيح يقل، لأن مجال البطارية معاكس لمجال الحاجز وأكبر منه.</li><li>فقرة إضافية: يزداد عرض منطقة الاستنزاف عندما تحيز الوصلة بالاتجاه الأمامي. خطأ، والصحيح بالاتجاه العكسي.</li><li>الفقرة السابعة: يحيز الباعث في الترانزستور دائماً بانحياز أمامي. صح.</li><li>الفقرة الثامنة: في الموصلات وعند الصفر كلفن تكون مستويات الطاقة التي تحت مستوى فيرمي مشغولة بالإلكترونات. صح.</li><li>الفقرة التاسعة: ربح القدرة في المضخم ذي القاعدة المشتركة كبير جداً. خطأ، والصحيح متوسط.</li><li>الفقرة العاشرة: تتولد الأزواج نتيجة إعادة الالتحام. خطأ، والصحيح التأثير الحراري.</li><li>الفقرة الحادية عشرة: منطقة القاعدة تكون دائماً رقيقة ونسبة الشوائب قليلة. صح.</li><li>الفقرة الثانية عشرة: في الترانزستور npn ذي القاعدة المشتركة يكون تيار الباعث أكبر من تيار الجامع. صح، لأن تيار الباعث يساوي تيار القاعدة زائداً تيار الجامع.</li><li>الفقرة الثالثة عشرة: في الترانزستور ذي الباعث المشترك تكون الإشارتان بالطور نفسه. خطأ، والصحيح بطور معاكس، فرق الطور باي راديان.</li><li>الفقرة الرابعة عشرة: في بلورة الجرمانيوم نوع p تكون الفجوات هي الحاملات الأغلبية. صح.</li></ul>
+<p>لاحظ في الفقرة التاسعة الفرق بين النوعين: ربح القدرة في القاعدة المشتركة متوسط لأن ربح التيار أقل من واحد، فيكون ربح القدرة أقل قليلاً من ربح الفولطية. أما في الباعث المشترك فربح التيار كبير وربح الفولطية كبير، فحاصل ضربهما كبير جداً. فالكلمة كبير جداً تخص الباعث المشترك.</p>
+<button class="try" onclick="PHYS.open('elec',{&quot;mode&quot;: &quot;bands&quot;, &quot;mat&quot;: &quot;semi&quot;, &quot;T&quot;: 450})">🔬 ارفع درجة الحرارة وتحقق من صحة الفقرة الثالثة</button>
+<button class="try" onclick="PHYS.open('diode',{&quot;mode&quot;: &quot;bias&quot;, &quot;V&quot;: -4})">🔬 تحقق من الفقرة الإضافية: منطقة الاستنزاف تتسع في الانحياز العكسي</button>
+<p>وفي الفقرة الثانية عشرة انتبه إلى أن نوع الترانزستور، سواء أكان npn أم pnp، لا يغير القانون، فتيار الباعث أكبر دائماً من تيار الجامع في كل الأنواع وكل طرائق الربط، والفرق بينهما هو تيار القاعدة.</p>
+<p>وأما الفقرة الثامنة فتعتمد على تعريف مستوى فيرمي مباشرة: هو أعلى مستوى يشغله الإلكترون عند الصفر المطلق، إذن كل ما تحته مشغول وكل ما فوقه فارغ، فالعبارة صحيحة. وتذكر تشبيه الكأس: كل ما تحت سطح الماء مملوء. وفي الفقرة الرابعة عشرة لا يهم أن البلورة من الجرمانيوم بدل السليكون، فالمهم نوع الشائبة: p تعني شائبة ثلاثية، فالفجوات أغلبية.</p>
+<p>وفي الفقرة الخامسة احفظ أرقام الجدول بهذه الطريقة: السليكون أرقامه أكبر من واحد، واحد فاصلة اثنان عند الصفر المطلق وواحد فاصلة واحد عند ثلاثمئة كلفن، والجرمانيوم أرقامه أصغر من واحد، صفر فاصلة ثمانية وسبعون ثم صفر فاصلة اثنان وسبعون. وفي الحالتين تقل الثغرة قليلاً بارتفاع الحرارة. وقد تأتي الفقرة معكوسة: ثغرة السليكون صفر فاصلة اثنان وسبعون، فتصححها بأنها واحد فاصلة واحد.</p>
+<p>وفي الفقرة العاشرة تذكر أن إعادة الالتحام هي عكس التوليد تماماً: في التوليد يصعد الإلكترون من حزمة التكافؤ إلى حزمة التوصيل فيولد زوجاً، وفي إعادة الالتحام يسقط الإلكترون من حزمة التوصيل إلى فجوة في حزمة التكافؤ فيختفي الزوج. وفي التوازن الحراري يتساوى المعدلان، لذلك يبقى عدد الأزواج ثابتاً عند درجة حرارة ثابتة.</p>
+</section>
+<section>
+<h2>ثانياً: السؤال الثالث، ما الفرق بين كل مما يأتي</h2>
+<p>خلاصة طريقة التفكير في الصح والخطأ: اقرأ العبارة واسأل نفسك عن الكلمة المفتاحية فيها، مثل يزداد أو يقل، أمامي أو عكسي، موجبة أو سالبة، السليكون أو الجرمانيوم. ثم قارنها بالقاعدة التي تحفظها. فإذا خالفتها فالعبارة خطأ، وتصحيحها يكون بوضع الكلمة الصحيحة مكان الخاطئة.</p>
+<p>الفرع الأول: الأيون الموجب والفجوة. وهو أكثر الفروع تكراراً، عشر دورات:</p>
+<p>وقبل أن تكتب الجدول تذكر الفكرة الجامعة: كلاهما شحنة موجبة، لكن الأيون شحنة مقيدة والفجوة شحنة حرة. فكل صفوف الجدول تتفرع من هذه الفكرة: الأيون مقيد فلا يتحرك فلا يوصل، والفجوة حرة فتتحرك فتوصل.</p>
+<ul><li>التولد: الأيون الموجب من ذرة شائبة مانحة خماسية التكافؤ فقدت إلكترونها الخامس. والفجوة موقع خالٍ نشأ من انتزاع إلكترون من ذرة السليكون أو الجرمانيوم بتأثير حراري، أو بالتطعيم بشائب قابل.</li><li>الحركة: الأيون الموجب مرتبط بالهيكل البلوري ارتباطاً وثيقاً فلا يتحرك. والفجوة حرة الحركة.</li><li>التوصيل: الأيون الموجب لا يعد من حاملات الشحنة. والفجوة من حاملات الشحنة، رئيسة في P وثانوية في N.</li></ul>
+<p>الفرع الثاني: الثنائي الباعث للضوء والثنائي المتحسس للضوء:</p>
+<ul><li>العمل: الباعث يحول الطاقة الكهربائية إلى ضوئية، والمتحسس يحول الطاقة الضوئية إلى كهربائية.</li><li>التحيز: الباعث أمامي، والمتحسس عكسي.</li><li>الاستعمال: الباعث في الحاسبات والساعات الرقمية لإظهار الأرقام، والمتحسس في كاشفات الضوء وكمقياس لشدة الضوء.</li></ul>
+<p>الفرع الثالث: شبه الموصل نوع n ونوع p:</p>
+<ul><li>نوع الشائبة: n خماسية التكافؤ كالأنتيمون، و p ثلاثية التكافؤ كالبورون.</li><li>الحاملات الأغلبية والأقلية: في n الإلكترونات أغلبية والفجوات أقلية، وفي p الفجوات أغلبية والإلكترونات أقلية.</li><li>المستوى وموقعه: في n المستوى المانح ضمن الثغرة تحت حزمة التوصيل مباشرة، وفي p المستوى القابل ضمن الثغرة فوق حزمة التكافؤ مباشرة.</li></ul>
+<p>الفرع الرابع: الباعث والجامع في الترانزستور:</p>
+<ul><li>جمع الحاملات أو إرسالها: الباعث يرسل الحاملات إلى الجامع خلال القاعدة، والجامع يجمعها.</li><li>طريقة الانحياز: الباعث أمامي دائماً، والجامع عكسي دائماً.</li><li>ممانعة الملتقى: الباعث ممانعته صغيرة، والجامع ممانعته كبيرة.</li><li>نسبة الشوائب: الباعث عالية، والجامع متوسطة.</li></ul>
+<button class="try" onclick="PHYS.open('elec',{&quot;mode&quot;: &quot;trans&quot;, &quot;type&quot;: &quot;npn&quot;, &quot;cfg&quot;: &quot;CE&quot;, &quot;IB&quot;: 20, &quot;Vin&quot;: 10})">🔬 راجع دور الباعث في الإرسال ودور الجامع في الجمع</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>نصيحة الامتحان: اكتب أسئلة الفرق على شكل جدول من عمودين، وابدأ كل صف بوجه المقارنة. فالجدول أوضح للمصحح، ويمنعك من نسيان أحد الطرفين.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>ثغرة الجرمانيوم صفر فاصلة اثنان وسبعون، وثغرة السليكون واحد فاصلة واحد إلكترون فولط عند ثلاثمئة كلفن.</li><li>في الانحياز الأمامي يقل الحاجز وتضيق منطقة الاستنزاف، وفي العكسي يزداد وتتسع.</li><li>ربح القدرة متوسط في القاعدة المشتركة، وكبير جداً في الباعث المشترك.</li><li>الأزواج تتولد بالتأثير الحراري لا بإعادة الالتحام.</li><li>فروق السؤال الثالث: الأيون والفجوة، الباعث للضوء والمتحسس، النوع n والنوع p، الباعث والجامع.</li></ul>
+</section>
+<nav><a href="../19/index.html">→ الصفحة 19</a><a href="../21/index.html">الصفحة 21 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 20. أسئلة الصح والخطأ من ثلاثة إلى أربعة عشر، والسؤال الثالث: ما الفرق.
+نكمل في هذه الصفحة فقرات الصح والخطأ، ثم نجيب عن السؤال الثالث الذي يطلب الفرق بين مفاهيم درسناها. سأعطيك الجواب مع سبب مختصر لكل فقرة، لأن فهم السبب يحميك من النسيان.
+أولاً: صح أم خطأ.
+الفقرة الثالثة: تزداد قابلية التوصيل في شبه الموصل النقي بارتفاع درجة حرارته. صح، لأن الحرارة تزيد تولد الأزواج.
+الفقرة الرابعة: الثنائي الباعث للضوء يحيز باتجاه أمامي. صح.
+الفقرة الخامسة: مقدار ثغرة الطاقة في الجرمانيوم واحد فاصلة واحد إلكترون فولط عند ثلاثمئة كلفن. خطأ، والصحيح صفر فاصلة اثنان وسبعون إلكترون فولط، أما واحد فاصلة واحد فللسليكون.
+الفقرة السادسة: يزداد حاجز الجهد عندما يكون الثنائي محيزاً بالاتجاه الأمامي. خطأ، والصحيح يقل، لأن مجال البطارية معاكس لمجال الحاجز وأكبر منه.
+فقرة إضافية: يزداد عرض منطقة الاستنزاف عندما تحيز الوصلة بالاتجاه الأمامي. خطأ، والصحيح بالاتجاه العكسي.
+الفقرة السابعة: يحيز الباعث في الترانزستور دائماً بانحياز أمامي. صح.
+الفقرة الثامنة: في الموصلات وعند الصفر كلفن تكون مستويات الطاقة التي تحت مستوى فيرمي مشغولة بالإلكترونات. صح.
+الفقرة التاسعة: ربح القدرة في المضخم ذي القاعدة المشتركة كبير جداً. خطأ، والصحيح متوسط.
+الفقرة العاشرة: تتولد الأزواج نتيجة إعادة الالتحام. خطأ، والصحيح التأثير الحراري.
+الفقرة الحادية عشرة: منطقة القاعدة تكون دائماً رقيقة ونسبة الشوائب قليلة. صح.
+الفقرة الثانية عشرة: في الترانزستور npn ذي القاعدة المشتركة يكون تيار الباعث أكبر من تيار الجامع. صح، لأن تيار الباعث يساوي تيار القاعدة زائداً تيار الجامع.
+الفقرة الثالثة عشرة: في الترانزستور ذي الباعث المشترك تكون الإشارتان بالطور نفسه. خطأ، والصحيح بطور معاكس، فرق الطور باي راديان.
+الفقرة الرابعة عشرة: في بلورة الجرمانيوم نوع p تكون الفجوات هي الحاملات الأغلبية. صح.
+لاحظ في الفقرة التاسعة الفرق بين النوعين: ربح القدرة في القاعدة المشتركة متوسط لأن ربح التيار أقل من واحد، فيكون ربح القدرة أقل قليلاً من ربح الفولطية. أما في الباعث المشترك فربح التيار كبير وربح الفولطية كبير، فحاصل ضربهما كبير جداً. فالكلمة كبير جداً تخص الباعث المشترك.
+وفي الفقرة الثانية عشرة انتبه إلى أن نوع الترانزستور، سواء أكان npn أم pnp، لا يغير القانون، فتيار الباعث أكبر دائماً من تيار الجامع في كل الأنواع وكل طرائق الربط، والفرق بينهما هو تيار القاعدة.
+وأما الفقرة الثامنة فتعتمد على تعريف مستوى فيرمي مباشرة: هو أعلى مستوى يشغله الإلكترون عند الصفر المطلق، إذن كل ما تحته مشغول وكل ما فوقه فارغ، فالعبارة صحيحة. وتذكر تشبيه الكأس: كل ما تحت سطح الماء مملوء. وفي الفقرة الرابعة عشرة لا يهم أن البلورة من الجرمانيوم بدل السليكون، فالمهم نوع الشائبة: p تعني شائبة ثلاثية، فالفجوات أغلبية.
+وفي الفقرة الخامسة احفظ أرقام الجدول بهذه الطريقة: السليكون أرقامه أكبر من واحد، واحد فاصلة اثنان عند الصفر المطلق وواحد فاصلة واحد عند ثلاثمئة كلفن، والجرمانيوم أرقامه أصغر من واحد، صفر فاصلة ثمانية وسبعون ثم صفر فاصلة اثنان وسبعون. وفي الحالتين تقل الثغرة قليلاً بارتفاع الحرارة. وقد تأتي الفقرة معكوسة: ثغرة السليكون صفر فاصلة اثنان وسبعون، فتصححها بأنها واحد فاصلة واحد.
+وفي الفقرة العاشرة تذكر أن إعادة الالتحام هي عكس التوليد تماماً: في التوليد يصعد الإلكترون من حزمة التكافؤ إلى حزمة التوصيل فيولد زوجاً، وفي إعادة الالتحام يسقط الإلكترون من حزمة التوصيل إلى فجوة في حزمة التكافؤ فيختفي الزوج. وفي التوازن الحراري يتساوى المعدلان، لذلك يبقى عدد الأزواج ثابتاً عند درجة حرارة ثابتة.
+ثانياً: السؤال الثالث، ما الفرق بين كل مما يأتي.
+خلاصة طريقة التفكير في الصح والخطأ: اقرأ العبارة واسأل نفسك عن الكلمة المفتاحية فيها، مثل يزداد أو يقل، أمامي أو عكسي، موجبة أو سالبة، السليكون أو الجرمانيوم. ثم قارنها بالقاعدة التي تحفظها. فإذا خالفتها فالعبارة خطأ، وتصحيحها يكون بوضع الكلمة الصحيحة مكان الخاطئة.
+الفرع الأول: الأيون الموجب والفجوة. وهو أكثر الفروع تكراراً، عشر دورات:.
+وقبل أن تكتب الجدول تذكر الفكرة الجامعة: كلاهما شحنة موجبة، لكن الأيون شحنة مقيدة والفجوة شحنة حرة. فكل صفوف الجدول تتفرع من هذه الفكرة: الأيون مقيد فلا يتحرك فلا يوصل، والفجوة حرة فتتحرك فتوصل.
+التولد: الأيون الموجب من ذرة شائبة مانحة خماسية التكافؤ فقدت إلكترونها الخامس. والفجوة موقع خالٍ نشأ من انتزاع إلكترون من ذرة السليكون أو الجرمانيوم بتأثير حراري، أو بالتطعيم بشائب قابل.
+الحركة: الأيون الموجب مرتبط بالهيكل البلوري ارتباطاً وثيقاً فلا يتحرك. والفجوة حرة الحركة.
+التوصيل: الأيون الموجب لا يعد من حاملات الشحنة. والفجوة من حاملات الشحنة، رئيسة في P وثانوية في N.
+الفرع الثاني: الثنائي الباعث للضوء والثنائي المتحسس للضوء:.
+العمل: الباعث يحول الطاقة الكهربائية إلى ضوئية، والمتحسس يحول الطاقة الضوئية إلى كهربائية.
+التحيز: الباعث أمامي، والمتحسس عكسي.
+الاستعمال: الباعث في الحاسبات والساعات الرقمية لإظهار الأرقام، والمتحسس في كاشفات الضوء وكمقياس لشدة الضوء.
+الفرع الثالث: شبه الموصل نوع n ونوع p:.
+نوع الشائبة: n خماسية التكافؤ كالأنتيمون، و p ثلاثية التكافؤ كالبورون.
+الحاملات الأغلبية والأقلية: في n الإلكترونات أغلبية والفجوات أقلية، وفي p الفجوات أغلبية والإلكترونات أقلية.
+المستوى وموقعه: في n المستوى المانح ضمن الثغرة تحت حزمة التوصيل مباشرة، وفي p المستوى القابل ضمن الثغرة فوق حزمة التكافؤ مباشرة.
+الفرع الرابع: الباعث والجامع في الترانزستور:.
+جمع الحاملات أو إرسالها: الباعث يرسل الحاملات إلى الجامع خلال القاعدة، والجامع يجمعها.
+طريقة الانحياز: الباعث أمامي دائماً، والجامع عكسي دائماً.
+ممانعة الملتقى: الباعث ممانعته صغيرة، والجامع ممانعته كبيرة.
+نسبة الشوائب: الباعث عالية، والجامع متوسطة.
+ملاحظة للامتحان: نصيحة الامتحان: اكتب أسئلة الفرق على شكل جدول من عمودين، وابدأ كل صف بوجه المقارنة. فالجدول أوضح للمصحح، ويمنعك من نسيان أحد الطرفين.
+خلاصة الصفحة.
+ثغرة الجرمانيوم صفر فاصلة اثنان وسبعون، وثغرة السليكون واحد فاصلة واحد إلكترون فولط عند ثلاثمئة كلفن.
+في الانحياز الأمامي يقل الحاجز وتضيق منطقة الاستنزاف، وفي العكسي يزداد وتتسع.
+ربح القدرة متوسط في القاعدة المشتركة، وكبير جداً في الباعث المشترك.
+الأزواج تتولد بالتأثير الحراري لا بإعادة الالتحام.
+فروق السؤال الثالث: الأيون والفجوة، الباعث للضوء والمتحسس، النوع n والنوع p، الباعث والجامع.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص11 · الفيزياء الحديثة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السادس الفيزياء الحديثة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السادس · الفيزياء الحديثة · صفحة 11</span>
+<h1>مبدأ اللادقة لهايزنبرك، وأقل لادقة، ورؤية الإلكترون بالمجهر، واشتقاق Δv/v ≥ 1/16π</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/11.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة ندرس واحداً من أشهر المبادئ في الفيزياء الحديثة: مبدأ اللادقة لهايزنبرك. سنفهم نصه وعلاقته الرياضية، ونعرف لماذا لا نلاحظه في حياتنا اليومية، ثم نتابع تجربة فكرية لرؤية الإلكترون بالمجهر، ونختم باشتقاق وزاري مهم.</p>
+</section>
+<section>
+<h2>أولاً: نص مبدأ اللادقة</h2>
+<p>قدم هايزنبرك هذا المبدأ عام ألف وتسعمئة وسبعة وعشرين، وينص على أنه من المستحيل أن نقيس آنياً، أي في الوقت نفسه، الموضع بالضبط وكذلك الزخم الخطي بالضبط لجسيم. ويعبر عنه بالعلاقة:</p>
+<div class="f">Δx Δp ≥ h / (4π)<small>دلتا إكس في دلتا بي أكبر من أو يساوي إتش على أربعة باي.</small></div>
+<p>حيث Δx اللادقة في قياس الموضع، و Δp اللادقة في قياس الزخم. وبما أن الزخم يساوي الكتلة في الانطلاق، والكتلة ثابتة، فإن اللادقة في الزخم تساوي الكتلة في اللادقة في الانطلاق:</p>
+<div class="f">p = m v ,  Δp = m Δv<small>الزخم يساوي إم في، واللادقة في الزخم تساوي إم في دلتا في.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف مبدأ اللادقة (وزاري 2015 و2017 و2018 و2025)، وجاء بصيغة «على ماذا تنص فكرة هايزنبرك في اللادقة؟». الجواب: قدمه هايزنبرك عام 1927 وينص: من المستحيل أن نقيس آنياً (في الوقت نفسه) الموضع بالضبط وكذلك الزخم الخطي بالضبط لجسيم: Δx Δp ≥ h/(4π).</div>
+</section>
+<section>
+<h2>ثانياً: العلاقة بين Δx و Δp</h2>
+<p>حاصل ضرب اللادقتين لا يمكن أن يقل عن مقدار ثابت. فإذا صغّرنا إحداهما لا بد أن تكبر الأخرى، كما في لعبة الميزان: إذا نزل طرف صعد الآخر. إذن العلاقة بينهما عكسية: كلما صغرت Δx كبرت Δp ، والعكس صحيح، فكلما ارتفعت دقة قياس إحداهما قل ما نعرفه عن الأخرى.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;uncert&quot;, &quot;dx&quot;: 0.5})">🔬 ضيّق الشق: الموضع يتحدد بدقة لكن انتشار الزخم يكبر والبقعة على الشاشة تتسع</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>ما العلاقة بين Δx و Δp؟ (وزاري 2015 و2024). الجواب: علاقة عكسية، كلما صغرت Δx كبرت Δp والعكس صحيح، فكلما ارتفعت دقة قياس إحداهما قل ما نعرفه عن الأخرى.</div>
+</section>
+<section>
+<h2>ثالثاً: كيف نحصل على أقل لادقة؟</h2>
+<p>العلاقة فيها إشارة أكبر من أو يساوي. فأصغر قيمة ممكنة لحاصل الضرب هي حالة المساواة. لذلك نحصل على أقل لادقة لإحدى الكميتين عندما يكون حاصل ضربهما مساوياً لثابت بلانك على أربعة باي. وهذا ما نستعمله في المسائل كلما قرأنا كلمة «أقل لادقة».</p>
+<div class="f">Δx Δp = h / (4π)<small>دلتا إكس في دلتا بي يساوي إتش على أربعة باي، وهي حالة أقل لادقة.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>كيف يمكن الحصول على أقل لادقة لإحدى الكميتين؟ (وزاري 2015 و2018 و2019 و2024). الجواب: عندما يكون حاصل ضربهما مساوياً إلى h/(4π).</div>
+</section>
+<section>
+<h2>رابعاً: هل اللادقة سببها الأجهزة؟</h2>
+<p>كلا. قد تظن أن العلماء لو صنعوا أجهزة أدق لتغلبوا على هذه المشكلة، لكن الحدود التي يضعها مبدأ اللادقة ليست بسبب الأجهزة أو طرائق القياس، بل هي حدود أساسية تفرضها الطبيعة نفسها ولا سبيل للتغلب عليها. فهي جزء من طبيعة الجسيم الموجية، كما رأينا في الرزمة الموجية: الرزمة القصيرة المحددة المكان تحتاج إلى مدى واسع من الأطوال الموجية، أي من الزخم.</p>
+</section>
+<section>
+<h2>خامساً: لماذا لا نلاحظ مبدأ اللادقة في حياتنا اليومية؟</h2>
+<p>السبب يشبه سبب عدم ملاحظة موجات دي برولي للأجسام الكبيرة: القيمة الصغيرة جداً لثابت بلانك، مع كبر زخم الأجسام المحيطة بنا الناتج من كبر كتلتها. فلكرة القدم، حتى لو عرفنا موضعها بدقة جزء من مليون من المتر، تكون اللادقة في سرعتها صغيرة لدرجة لا يمكن قياسها. أما الإلكترون فكتلته صغيرة جداً، فإذا حددنا موضعه داخل الذرة تصبح اللادقة في سرعته هائلة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>كيف تفسر عدم ملاحظتنا لمبدأ اللادقة في حياتنا اليومية في العالم البصري، مثل كرة قدم متحركة؟ (وزاري 2016 و2017). الجواب: بسبب القيمة الصغيرة جداً لثابت بلانك (h = 6.63×10⁻³⁴ J·s) في Δx Δp ≥ h/(4π) ، مع كبر زخم الأجسام المحيطة بنا الناتج من كبر كتلتها. بينما ينطبق على الجسيمات الصغيرة كالإلكترون بسبب صغر كتلتها وزخمها.</div>
+</section>
+<section>
+<h2>سادساً: تجربة لمشاهدة الإلكترون بمجهر ضوئي قوي</h2>
+<p>لكي ترى أي شيء يجب أن يرتد عنه ضوء إلى عينك. ولمشاهدة الإلكترون يجب أن يصطدم به فوتون واحد على الأقل ثم يرتد إلى المجهر. لكن الإلكترون خفيف جداً، فعندما يصطدم به الفوتون يرتد الإلكترون ويتغير زخمه نتيجة التصادم، كما في الشكل (18). فلحظة رأيناه لم يعد زخمه كما كان. ولكي نحدد موضعه بدقة نحتاج إلى ضوء طوله الموجي قصير جداً، أي فوتون زخمه كبير، فيزداد اضطراب زخم الإلكترون أكثر. لذلك لا يمكن تحديد موضعه وزخمه بالضبط آنياً.</p>
+<p>تشبيه: تخيل أنك تريد أن تعرف مكان كرة طاولة في غرفة مظلمة، والطريقة الوحيدة أن ترمي عليها كرة بلياردو وتسمع الاصطدام. ستعرف مكانها، لكنك ستكون قد دفعتها بعيداً فلم تعد تعرف سرعتها.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;uncert&quot;, &quot;dx&quot;: 0.3})">🔬 شق ضيق جداً: كلما زادت دقة الموضع اتسع انتشار الزخم</button>
+<p>وهذه التجربة الفكرية لا تعني أن المشكلة في المجهر فقط، فقد رأينا أن اللادقة حدود تفرضها الطبيعة، والمجهر مثال يقرب لنا الفكرة.</p>
+</section>
+<section>
+<h2>سابعاً: اشتقاق: اللادقة في الموضع أربعة أمثال طول موجة دي برولي</h2>
+<p>السؤال (وزاري ألفين وثمانية عشر): افترض أن اللادقة في موضع جسيم كتلته m وانطلاقه v تساوي أربعة أمثال طول موجة دي برولي المرافقة له، برهن على أن Δv/v ≥ 1/(16π). نكتب المعطيات أولاً:</p>
+<div class="f">Δx = 4λ = 4h / (m v) ,  Δp = m Δv<small>دلتا إكس تساوي أربعة لامدا، تساوي أربعة إتش على إم في، ودلتا بي تساوي إم دلتا في.</small></div>
+<p>ثم نعوض في مبدأ اللادقة:</p>
+<div class="f">(4h / (m v)) × m Δv ≥ h / (4π)<small>أربعة إتش على إم في، في إم دلتا في، أكبر من أو يساوي إتش على أربعة باي.</small></div>
+<p>تختصر الكتلة m من البسط والمقام، فيبقى:</p>
+<div class="f">4h (Δv / v) ≥ h / (4π)<small>أربعة إتش في دلتا في على في أكبر من أو يساوي إتش على أربعة باي.</small></div>
+<p>نقسم الطرفين على أربعة h ، فيختصر ثابت بلانك ونحصل على المطلوب:</p>
+<div class="f">Δv / v ≥ 1 / (16π)<small>دلتا في على في أكبر من أو يساوي واحداً على ستة عشر باي.</small></div>
+<p>ومعنى النتيجة أن نسبة اللادقة في الانطلاق إلى الانطلاق نفسه لا تقل عن واحد على ستة عشر باي، أي نحو اثنين في المئة تقريباً، مهما كانت كتلة الجسيم.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في هذا الاشتقاق لاحظ ثلاث حركات: تعويض λ = h/(mv) ، واختصار m ، ثم القسمة على 4h. واكتب النتيجة بإشارة أكبر من أو يساوي لا بإشارة المساواة.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>مبدأ اللادقة: من المستحيل قياس الموضع والزخم بالضبط آنياً، Δx Δp ≥ h/(4π).</li><li>Δp = m Δv ، والعلاقة بين Δx و Δp عكسية.</li><li>أقل لادقة عندما Δx Δp = h/(4π).</li><li>اللادقة حدود تفرضها الطبيعة، لا الأجهزة.</li><li>لا نلاحظها في حياتنا لصغر h وكبر زخم الأجسام.</li><li>رؤية الإلكترون تحتاج فوتوناً يصطدم به فيغير زخمه.</li><li>إذا كانت Δx = 4λ فإن Δv/v ≥ 1/(16π).</li></ul>
+</section>
+<nav><a href="../10/index.html">→ الصفحة 10</a><a href="../12/index.html">الصفحة 12 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 11. مبدأ اللادقة لهايزنبرك، وأقل لادقة، ورؤية الإلكترون بالمجهر، واشتقاق Δv/v ≥ 1/16π.
+عزيزي الطالب، في هذه الصفحة ندرس واحداً من أشهر المبادئ في الفيزياء الحديثة: مبدأ اللادقة لهايزنبرك. سنفهم نصه وعلاقته الرياضية، ونعرف لماذا لا نلاحظه في حياتنا اليومية، ثم نتابع تجربة فكرية لرؤية الإلكترون بالمجهر، ونختم باشتقاق وزاري مهم.
+أولاً: نص مبدأ اللادقة.
+قدم هايزنبرك هذا المبدأ عام ألف وتسعمئة وسبعة وعشرين، وينص على أنه من المستحيل أن نقيس آنياً، أي في الوقت نفسه، الموضع بالضبط وكذلك الزخم الخطي بالضبط لجسيم. ويعبر عنه بالعلاقة:.
+دلتا إكس في دلتا بي أكبر من أو يساوي إتش على أربعة باي.
+حيث Δx اللادقة في قياس الموضع، و Δp اللادقة في قياس الزخم. وبما أن الزخم يساوي الكتلة في الانطلاق، والكتلة ثابتة، فإن اللادقة في الزخم تساوي الكتلة في اللادقة في الانطلاق:.
+الزخم يساوي إم في، واللادقة في الزخم تساوي إم في دلتا في.
+ملاحظة للامتحان: تعريف مبدأ اللادقة (وزاري 2015 و2017 و2018 و2025)، وجاء بصيغة «على ماذا تنص فكرة هايزنبرك في اللادقة؟». الجواب: قدمه هايزنبرك عام 1927 وينص: من المستحيل أن نقيس آنياً (في الوقت نفسه) الموضع بالضبط وكذلك الزخم الخطي بالضبط لجسيم: Δx Δp ≥ h/(4π).
+ثانياً: العلاقة بين Δx و Δp.
+حاصل ضرب اللادقتين لا يمكن أن يقل عن مقدار ثابت. فإذا صغّرنا إحداهما لا بد أن تكبر الأخرى، كما في لعبة الميزان: إذا نزل طرف صعد الآخر. إذن العلاقة بينهما عكسية: كلما صغرت Δx كبرت Δp ، والعكس صحيح، فكلما ارتفعت دقة قياس إحداهما قل ما نعرفه عن الأخرى.
+ملاحظة للامتحان: ما العلاقة بين Δx و Δp؟ (وزاري 2015 و2024). الجواب: علاقة عكسية، كلما صغرت Δx كبرت Δp والعكس صحيح، فكلما ارتفعت دقة قياس إحداهما قل ما نعرفه عن الأخرى.
+ثالثاً: كيف نحصل على أقل لادقة؟.
+العلاقة فيها إشارة أكبر من أو يساوي. فأصغر قيمة ممكنة لحاصل الضرب هي حالة المساواة. لذلك نحصل على أقل لادقة لإحدى الكميتين عندما يكون حاصل ضربهما مساوياً لثابت بلانك على أربعة باي. وهذا ما نستعمله في المسائل كلما قرأنا كلمة «أقل لادقة».
+دلتا إكس في دلتا بي يساوي إتش على أربعة باي، وهي حالة أقل لادقة.
+ملاحظة للامتحان: كيف يمكن الحصول على أقل لادقة لإحدى الكميتين؟ (وزاري 2015 و2018 و2019 و2024). الجواب: عندما يكون حاصل ضربهما مساوياً إلى h/(4π).
+رابعاً: هل اللادقة سببها الأجهزة؟.
+كلا. قد تظن أن العلماء لو صنعوا أجهزة أدق لتغلبوا على هذه المشكلة، لكن الحدود التي يضعها مبدأ اللادقة ليست بسبب الأجهزة أو طرائق القياس، بل هي حدود أساسية تفرضها الطبيعة نفسها ولا سبيل للتغلب عليها. فهي جزء من طبيعة الجسيم الموجية، كما رأينا في الرزمة الموجية: الرزمة القصيرة المحددة المكان تحتاج إلى مدى واسع من الأطوال الموجية، أي من الزخم.
+خامساً: لماذا لا نلاحظ مبدأ اللادقة في حياتنا اليومية؟.
+السبب يشبه سبب عدم ملاحظة موجات دي برولي للأجسام الكبيرة: القيمة الصغيرة جداً لثابت بلانك، مع كبر زخم الأجسام المحيطة بنا الناتج من كبر كتلتها. فلكرة القدم، حتى لو عرفنا موضعها بدقة جزء من مليون من المتر، تكون اللادقة في سرعتها صغيرة لدرجة لا يمكن قياسها. أما الإلكترون فكتلته صغيرة جداً، فإذا حددنا موضعه داخل الذرة تصبح اللادقة في سرعته هائلة.
+ملاحظة للامتحان: كيف تفسر عدم ملاحظتنا لمبدأ اللادقة في حياتنا اليومية في العالم البصري، مثل كرة قدم متحركة؟ (وزاري 2016 و2017). الجواب: بسبب القيمة الصغيرة جداً لثابت بلانك (h = 6.63×10⁻³⁴ J·s) في Δx Δp ≥ h/(4π) ، مع كبر زخم الأجسام المحيطة بنا الناتج من كبر كتلتها. بينما ينطبق على الجسيمات الصغيرة كالإلكترون بسبب صغر كتلتها وزخمها.
+سادساً: تجربة لمشاهدة الإلكترون بمجهر ضوئي قوي.
+لكي ترى أي شيء يجب أن يرتد عنه ضوء إلى عينك. ولمشاهدة الإلكترون يجب أن يصطدم به فوتون واحد على الأقل ثم يرتد إلى المجهر. لكن الإلكترون خفيف جداً، فعندما يصطدم به الفوتون يرتد الإلكترون ويتغير زخمه نتيجة التصادم، كما في الشكل (18). فلحظة رأيناه لم يعد زخمه كما كان. ولكي نحدد موضعه بدقة نحتاج إلى ضوء طوله الموجي قصير جداً، أي فوتون زخمه كبير، فيزداد اضطراب زخم الإلكترون أكثر. لذلك لا يمكن تحديد موضعه وزخمه بالضبط آنياً.
+تشبيه: تخيل أنك تريد أن تعرف مكان كرة طاولة في غرفة مظلمة، والطريقة الوحيدة أن ترمي عليها كرة بلياردو وتسمع الاصطدام. ستعرف مكانها، لكنك ستكون قد دفعتها بعيداً فلم تعد تعرف سرعتها.
+وهذه التجربة الفكرية لا تعني أن المشكلة في المجهر فقط، فقد رأينا أن اللادقة حدود تفرضها الطبيعة، والمجهر مثال يقرب لنا الفكرة.
+سابعاً: اشتقاق: اللادقة في الموضع أربعة أمثال طول موجة دي برولي.
+السؤال (وزاري ألفين وثمانية عشر): افترض أن اللادقة في موضع جسيم كتلته m وانطلاقه v تساوي أربعة أمثال طول موجة دي برولي المرافقة له، برهن على أن Δv/v ≥ 1/(16π). نكتب المعطيات أولاً:.
+دلتا إكس تساوي أربعة لامدا، تساوي أربعة إتش على إم في، ودلتا بي تساوي إم دلتا في.
+ثم نعوض في مبدأ اللادقة:.
+أربعة إتش على إم في، في إم دلتا في، أكبر من أو يساوي إتش على أربعة باي.
+تختصر الكتلة m من البسط والمقام، فيبقى:.
+أربعة إتش في دلتا في على في أكبر من أو يساوي إتش على أربعة باي.
+نقسم الطرفين على أربعة h ، فيختصر ثابت بلانك ونحصل على المطلوب:.
+دلتا في على في أكبر من أو يساوي واحداً على ستة عشر باي.
+ومعنى النتيجة أن نسبة اللادقة في الانطلاق إلى الانطلاق نفسه لا تقل عن واحد على ستة عشر باي، أي نحو اثنين في المئة تقريباً، مهما كانت كتلة الجسيم.
+ملاحظة للامتحان: في هذا الاشتقاق لاحظ ثلاث حركات: تعويض λ = h/(mv) ، واختصار m ، ثم القسمة على 4h. واكتب النتيجة بإشارة أكبر من أو يساوي لا بإشارة المساواة.
+خلاصة الصفحة.
+مبدأ اللادقة: من المستحيل قياس الموضع والزخم بالضبط آنياً، Δx Δp ≥ h/(4π).
+Δp = m Δv ، والعلاقة بين Δx و Δp عكسية.
+أقل لادقة عندما Δx Δp = h/(4π).
+اللادقة حدود تفرضها الطبيعة، لا الأجهزة.
+لا نلاحظها في حياتنا لصغر h وكبر زخم الأجسام.
+رؤية الإلكترون تحتاج فوتوناً يصطدم به فيغير زخمه.
+إذا كانت Δx = 4λ فإن Δv/v ≥ 1/(16π).</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

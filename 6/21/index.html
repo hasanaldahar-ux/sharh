@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص21 · الفيزياء الحديثة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السادس الفيزياء الحديثة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السادس · الفيزياء الحديثة · صفحة 21</span>
+<h1>طول موجة دي برولي لكرة ولإلكترون، والانطلاق الأعظم وطول موجة الإلكترون الضوئي</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/21.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة ثلاث مسائل على طول موجة دي برولي: الأولى لكرة اعتيادية، والثانية لإلكترون سريع، والثالثة تجمع الظاهرة الكهروضوئية مع الموجات المادية في مسألة واحدة. وبالمقارنة بين نتيجتي المسألتين الأوليين سنفهم بالأرقام لماذا لا نرى موجات الأجسام الكبيرة.</p>
+</section>
+<section>
+<h2>أولاً: مثال 3: طول موجة كرة متحركة</h2>
+<p>السؤال: جد طول موجة دي برولي المرافقة لكرة كتلتها صفر فاصلة اثنان اثنان واحد كيلوغرام تتحرك بانطلاق ثلاثة أمتار في الثانية، علماً أن ثابت بلانك يساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين جول في ثانية. (وزاري ألفين وأربعة عشر وألفين وعشرين وألفين واثنين وعشرين).</p>
+<p>المعطيات: الكتلة صفر فاصلة اثنان اثنان واحد كيلوغرام، وهي بالكيلوغرام أصلاً فلا تحتاج إلى تحويل، والانطلاق ثلاثة أمتار في الثانية. المطلوب: طول موجة دي برولي. والقانون:</p>
+<div class="f">λ = h / (m v) = 6.63×10⁻³⁴ / (0.221 × 3)<small>لامدا تساوي إتش على إم في، تساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، على صفر فاصلة اثنين اثنين واحد في ثلاثة.</small></div>
+<p>نحسب المقام أولاً: صفر فاصلة اثنان اثنان واحد في ثلاثة يساوي صفر فاصلة ستة ستة ثلاثة. ولاحظ الذكاء في اختيار الأرقام: البسط ستة فاصلة ستة ثلاثة والمقام صفر فاصلة ستة ستة ثلاثة، فناتج قسمتهما عشرة بالضبط.</p>
+<div class="f">λ = 6.63×10⁻³⁴ / 0.663 = 1×10⁻³³ m<small>لامدا تساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين على صفر فاصلة ستة ستة ثلاثة، تساوي واحداً في عشرة أس سالب ثلاثة وثلاثين متر.</small></div>
+<p>وفي النسخ المشابهة جاءت كرة كتلتها صفر فاصلة ثلاثة ثلاثة واحد خمسة كيلوغرام وانطلاقها متران في الثانية، وحاصل ضربهما صفر فاصلة ستة ستة ثلاثة أيضاً، فالناتج نفسه. ومعنى النتيجة: واحد في عشرة أس سالب ثلاثة وثلاثين متراً طول لا يمكن تخيله، فنصف قطر نواة الذرة بحدود عشرة أس سالب خمسة عشر متراً، أي إن طول موجة الكرة أصغر من النواة بمليار مليار مرة. لذلك تكون خواصها الموجية مهملة.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;debroglie&quot;, &quot;particle&quot;: &quot;ball&quot;, &quot;v&quot;: 3})">🔬 كرة كتلتها مئتان وواحد وعشرون غراماً بانطلاق ثلاثة أمتار في الثانية: لا يظهر أي نمط موجي</button>
+</section>
+<section>
+<h2>ثانياً: مثال 4: طول موجة إلكترون سريع</h2>
+<p>السؤال: جد طول موجة دي برولي المرافقة لإلكترون يتحرك بانطلاق ستة في عشرة أس ستة متر في الثانية، علماً أن كتلة الإلكترون تسعة فاصلة واحد واحد في عشرة أس سالب واحد وثلاثين كيلوغرام. (وزاري ألفين وستة عشر).</p>
+<div class="f">λ = h / (me v) = 6.63×10⁻³⁴ / (9.11×10⁻³¹ × 6×10⁶)<small>لامدا تساوي إتش على كتلة الإلكترون في انطلاقه، تساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، على تسعة فاصلة واحد واحد في عشرة أس سالب واحد وثلاثين في ستة في عشرة أس ستة.</small></div>
+<p>نحسب المقام: تسعة فاصلة واحد واحد في ستة يساوي أربعة وخمسين فاصلة ستة ستة، والأسس سالب واحد وثلاثين زائد ستة يساوي سالب خمسة وعشرين:</p>
+<div class="f">λ = 6.63×10⁻³⁴ / (54.66×10⁻²⁵) = 0.121×10⁻⁹ m = 0.121 nm<small>لامدا تساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين على أربعة وخمسين فاصلة ستة ستة في عشرة أس سالب خمسة وعشرين، تساوي صفر فاصلة واحد اثنين واحد نانومتر.</small></div>
+<p>قارن الآن: طول موجة الإلكترون نحو عُشر نانومتر، أي عشرة أس سالب عشرة أمتار، وهو قريب من المسافة بين الذرات في البلورات، فيحيد الإلكترون عند مروره خلالها. أما طول موجة الكرة فأصغر منه بنحو عشرة أس ثلاثة وعشرين مرة. والسبب كله في الكتلة: كتلة الإلكترون أصغر من كتلة الكرة بنحو عشرة أس تسعة وعشرين مرة.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;debroglie&quot;, &quot;particle&quot;: &quot;e&quot;, &quot;v&quot;: 6000000})">🔬 إلكترون بانطلاق ستة ملايين متر في الثانية: طول موجته نحو عُشر نانومتر ويظهر الحيود</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في مسائل دي برولي احسب المقام أولاً على انفراد، ثم اقسم. وتحقق من الجواب بقاعدة الملزمة: الأجسام الاعتيادية λ صغير جداً (نحو 10⁻³³ m)، والإلكترون λ بحدود 10⁻¹⁰ m.</div>
+</section>
+<section>
+<h2>ثالثاً: س4 الانطلاق الأعظم وطول موجة الإلكترون الضوئي</h2>
+<p>السؤال: سقط ضوء طول موجته عشرة أس سالب سبعة متر على سطح مادة دالة شغلها واحد فاصلة ستة سبعة في عشرة أس سالب تسعة عشر جول، فانبعثت إلكترونات ضوئية. جد: (a) الانطلاق الأعظم للإلكترونات الضوئية. (b) طول موجة دي برولي المرافقة للإلكترونات ذات الانطلاق الأعظم. (وزاري ألفين وستة عشر وألفين وعشرين وألفين وواحد وعشرين وألفين وخمسة وعشرين).</p>
+<p>خطة الحل حسب الملاحظة: طاقة الفوتون، ثم الطاقة الحركية العظمى، ثم الانطلاق الأعظم، ثم الطول الموجي. ودالة الشغل معطاة بالجول فلا تحتاج إلى تحويل.</p>
+<p>الخطوة الأولى: طاقة الفوتون الساقط:</p>
+<div class="f">E = h c / λ = 19.89×10⁻²⁶ / (1×10⁻⁷) = 19.89×10⁻¹⁹ J<small>إي تساوي تسعة عشر فاصلة ثمانية تسعة في عشرة أس سالب ستة وعشرين على واحد في عشرة أس سالب سبعة، تساوي تسعة عشر فاصلة ثمانية تسعة في عشرة أس سالب تسعة عشر جول.</small></div>
+<p>الخطوة الثانية: الطاقة الحركية العظمى، وقد كتبنا طاقة الفوتون بعشرة أس سالب تسعة عشر لتكون بالأس نفسه لدالة الشغل فنطرح مباشرة:</p>
+<div class="f">KEmax = E − w = 19.89×10⁻¹⁹ − 1.67×10⁻¹⁹ = 18.22×10⁻¹⁹ J<small>الطاقة الحركية العظمى تساوي تسعة عشر فاصلة ثمانية تسعة ناقص واحد فاصلة ستة سبعة، تساوي ثمانية عشر فاصلة اثنين اثنين في عشرة أس سالب تسعة عشر جول.</small></div>
+<p>الخطوة الثالثة، المطلوب (a): الانطلاق الأعظم من قانون الطاقة الحركية:</p>
+<div class="f">vmax² = 2 KEmax / me = (2 × 18.22×10⁻¹⁹) / (9.11×10⁻³¹) = 4×10¹²<small>مربع الانطلاق الأعظم يساوي اثنين في ثمانية عشر فاصلة اثنين اثنين في عشرة أس سالب تسعة عشر، على تسعة فاصلة واحد واحد في عشرة أس سالب واحد وثلاثين، يساوي أربعة في عشرة أس اثني عشر.</small></div>
+<div class="f">vmax = 2×10⁶ m/s<small>الانطلاق الأعظم يساوي اثنين في عشرة أس ستة متر لكل ثانية.</small></div>
+<p>لاحظ أن ستة وثلاثين فاصلة أربعة أربعة على تسعة فاصلة واحد واحد يساوي أربعة بالضبط، ثم أخذنا الجذر: جذر أربعة اثنان، وجذر عشرة أس اثني عشر عشرة أس ستة. ولا تنس الجذر، فهو أكثر خطأ في هذه المسائل.</p>
+<p>الخطوة الرابعة، المطلوب (b): طول موجة دي برولي:</p>
+<div class="f">λ = h / (me vmax) = 6.63×10⁻³⁴ / (9.11×10⁻³¹ × 2×10⁶) = 6.63×10⁻³⁴ / (18.22×10⁻²⁵) = 0.364×10⁻⁹ m<small>لامدا تساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، على ثمانية عشر فاصلة اثنين اثنين في عشرة أس سالب خمسة وعشرين، تساوي صفر فاصلة ثلاثة ستة أربعة في عشرة أس سالب تسعة متر.</small></div>
+<p>أي صفر فاصلة ثلاثة ستة أربعة نانومتر. وقارنها بالمثال الرابع: هذا الإلكترون أبطأ بثلاث مرات، فطول موجته أكبر بثلاث مرات تقريباً، وهذا يتفق مع العلاقة العكسية.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>س4 جاء كاملاً أو مجزأً: في 2021 المطلوب (a) فقط، وفي 2025 الطاقة الحركية العظمى فقط. فاكتب كل خطوة بعنوانها حتى تأخذ درجة كل جزء.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>مثال 3: λ = 6.63×10⁻³⁴/0.663 = 1×10⁻³³ m ، صغير جداً فالخواص الموجية مهملة.</li><li>مثال 4: λ = 0.121×10⁻⁹ m = 0.121 nm للإلكترون.</li><li>س4: E = 19.89×10⁻¹⁹ J ، و KEmax = 18.22×10⁻¹⁹ J ، و vmax = 2×10⁶ m/s ، و λ = 0.364×10⁻⁹ m.</li><li>ترتيب الحل مع الظاهرة الكهروضوئية: E ثم KEmax ثم vmax ثم λ.</li></ul>
+</section>
+<nav><a href="../20/index.html">→ الصفحة 20</a><a href="../22/index.html">الصفحة 22 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 21. طول موجة دي برولي لكرة ولإلكترون، والانطلاق الأعظم وطول موجة الإلكترون الضوئي.
+عزيزي الطالب، في هذه الصفحة ثلاث مسائل على طول موجة دي برولي: الأولى لكرة اعتيادية، والثانية لإلكترون سريع، والثالثة تجمع الظاهرة الكهروضوئية مع الموجات المادية في مسألة واحدة. وبالمقارنة بين نتيجتي المسألتين الأوليين سنفهم بالأرقام لماذا لا نرى موجات الأجسام الكبيرة.
+أولاً: مثال 3: طول موجة كرة متحركة.
+السؤال: جد طول موجة دي برولي المرافقة لكرة كتلتها صفر فاصلة اثنان اثنان واحد كيلوغرام تتحرك بانطلاق ثلاثة أمتار في الثانية، علماً أن ثابت بلانك يساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين جول في ثانية. (وزاري ألفين وأربعة عشر وألفين وعشرين وألفين واثنين وعشرين).
+المعطيات: الكتلة صفر فاصلة اثنان اثنان واحد كيلوغرام، وهي بالكيلوغرام أصلاً فلا تحتاج إلى تحويل، والانطلاق ثلاثة أمتار في الثانية. المطلوب: طول موجة دي برولي. والقانون:.
+لامدا تساوي إتش على إم في، تساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، على صفر فاصلة اثنين اثنين واحد في ثلاثة.
+نحسب المقام أولاً: صفر فاصلة اثنان اثنان واحد في ثلاثة يساوي صفر فاصلة ستة ستة ثلاثة. ولاحظ الذكاء في اختيار الأرقام: البسط ستة فاصلة ستة ثلاثة والمقام صفر فاصلة ستة ستة ثلاثة، فناتج قسمتهما عشرة بالضبط.
+لامدا تساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين على صفر فاصلة ستة ستة ثلاثة، تساوي واحداً في عشرة أس سالب ثلاثة وثلاثين متر.
+وفي النسخ المشابهة جاءت كرة كتلتها صفر فاصلة ثلاثة ثلاثة واحد خمسة كيلوغرام وانطلاقها متران في الثانية، وحاصل ضربهما صفر فاصلة ستة ستة ثلاثة أيضاً، فالناتج نفسه. ومعنى النتيجة: واحد في عشرة أس سالب ثلاثة وثلاثين متراً طول لا يمكن تخيله، فنصف قطر نواة الذرة بحدود عشرة أس سالب خمسة عشر متراً، أي إن طول موجة الكرة أصغر من النواة بمليار مليار مرة. لذلك تكون خواصها الموجية مهملة.
+ثانياً: مثال 4: طول موجة إلكترون سريع.
+السؤال: جد طول موجة دي برولي المرافقة لإلكترون يتحرك بانطلاق ستة في عشرة أس ستة متر في الثانية، علماً أن كتلة الإلكترون تسعة فاصلة واحد واحد في عشرة أس سالب واحد وثلاثين كيلوغرام. (وزاري ألفين وستة عشر).
+لامدا تساوي إتش على كتلة الإلكترون في انطلاقه، تساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، على تسعة فاصلة واحد واحد في عشرة أس سالب واحد وثلاثين في ستة في عشرة أس ستة.
+نحسب المقام: تسعة فاصلة واحد واحد في ستة يساوي أربعة وخمسين فاصلة ستة ستة، والأسس سالب واحد وثلاثين زائد ستة يساوي سالب خمسة وعشرين:.
+لامدا تساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين على أربعة وخمسين فاصلة ستة ستة في عشرة أس سالب خمسة وعشرين، تساوي صفر فاصلة واحد اثنين واحد نانومتر.
+قارن الآن: طول موجة الإلكترون نحو عُشر نانومتر، أي عشرة أس سالب عشرة أمتار، وهو قريب من المسافة بين الذرات في البلورات، فيحيد الإلكترون عند مروره خلالها. أما طول موجة الكرة فأصغر منه بنحو عشرة أس ثلاثة وعشرين مرة. والسبب كله في الكتلة: كتلة الإلكترون أصغر من كتلة الكرة بنحو عشرة أس تسعة وعشرين مرة.
+ملاحظة للامتحان: في مسائل دي برولي احسب المقام أولاً على انفراد، ثم اقسم. وتحقق من الجواب بقاعدة الملزمة: الأجسام الاعتيادية λ صغير جداً (نحو 10⁻³³ m)، والإلكترون λ بحدود 10⁻¹⁰ m.
+ثالثاً: س4 الانطلاق الأعظم وطول موجة الإلكترون الضوئي.
+السؤال: سقط ضوء طول موجته عشرة أس سالب سبعة متر على سطح مادة دالة شغلها واحد فاصلة ستة سبعة في عشرة أس سالب تسعة عشر جول، فانبعثت إلكترونات ضوئية. جد: (a) الانطلاق الأعظم للإلكترونات الضوئية. (b) طول موجة دي برولي المرافقة للإلكترونات ذات الانطلاق الأعظم. (وزاري ألفين وستة عشر وألفين وعشرين وألفين وواحد وعشرين وألفين وخمسة وعشرين).
+خطة الحل حسب الملاحظة: طاقة الفوتون، ثم الطاقة الحركية العظمى، ثم الانطلاق الأعظم، ثم الطول الموجي. ودالة الشغل معطاة بالجول فلا تحتاج إلى تحويل.
+الخطوة الأولى: طاقة الفوتون الساقط:.
+إي تساوي تسعة عشر فاصلة ثمانية تسعة في عشرة أس سالب ستة وعشرين على واحد في عشرة أس سالب سبعة، تساوي تسعة عشر فاصلة ثمانية تسعة في عشرة أس سالب تسعة عشر جول.
+الخطوة الثانية: الطاقة الحركية العظمى، وقد كتبنا طاقة الفوتون بعشرة أس سالب تسعة عشر لتكون بالأس نفسه لدالة الشغل فنطرح مباشرة:.
+الطاقة الحركية العظمى تساوي تسعة عشر فاصلة ثمانية تسعة ناقص واحد فاصلة ستة سبعة، تساوي ثمانية عشر فاصلة اثنين اثنين في عشرة أس سالب تسعة عشر جول.
+الخطوة الثالثة، المطلوب (a): الانطلاق الأعظم من قانون الطاقة الحركية:.
+مربع الانطلاق الأعظم يساوي اثنين في ثمانية عشر فاصلة اثنين اثنين في عشرة أس سالب تسعة عشر، على تسعة فاصلة واحد واحد في عشرة أس سالب واحد وثلاثين، يساوي أربعة في عشرة أس اثني عشر.
+الانطلاق الأعظم يساوي اثنين في عشرة أس ستة متر لكل ثانية.
+لاحظ أن ستة وثلاثين فاصلة أربعة أربعة على تسعة فاصلة واحد واحد يساوي أربعة بالضبط، ثم أخذنا الجذر: جذر أربعة اثنان، وجذر عشرة أس اثني عشر عشرة أس ستة. ولا تنس الجذر، فهو أكثر خطأ في هذه المسائل.
+الخطوة الرابعة، المطلوب (b): طول موجة دي برولي:.
+لامدا تساوي ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، على ثمانية عشر فاصلة اثنين اثنين في عشرة أس سالب خمسة وعشرين، تساوي صفر فاصلة ثلاثة ستة أربعة في عشرة أس سالب تسعة متر.
+أي صفر فاصلة ثلاثة ستة أربعة نانومتر. وقارنها بالمثال الرابع: هذا الإلكترون أبطأ بثلاث مرات، فطول موجته أكبر بثلاث مرات تقريباً، وهذا يتفق مع العلاقة العكسية.
+ملاحظة للامتحان: س4 جاء كاملاً أو مجزأً: في 2021 المطلوب (a) فقط، وفي 2025 الطاقة الحركية العظمى فقط. فاكتب كل خطوة بعنوانها حتى تأخذ درجة كل جزء.
+خلاصة الصفحة.
+مثال 3: λ = 6.63×10⁻³⁴/0.663 = 1×10⁻³³ m ، صغير جداً فالخواص الموجية مهملة.
+مثال 4: λ = 0.121×10⁻⁹ m = 0.121 nm للإلكترون.
+س4: E = 19.89×10⁻¹⁹ J ، و KEmax = 18.22×10⁻¹⁹ J ، و vmax = 2×10⁶ m/s ، و λ = 0.364×10⁻⁹ m.
+ترتيب الحل مع الظاهرة الكهروضوئية: E ثم KEmax ثم vmax ثم λ.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

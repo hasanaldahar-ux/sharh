@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص8 · الحث الكهرومغناطيسي</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثاني الحث الكهرومغناطيسي. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثاني · الحث الكهرومغناطيسي · صفحة 8</span>
+<h1>القوة الساحبة، والمقارنة بين FB1 و FB2، والساق المتحركة موازية للفيض، والحث ومبدأ حفظ الطاقة</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/8.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>انتهت الصفحة السابقة بأن القوة المغناطيسية الثانية تعرقل حركة الساق فتتباطأ. في هذه الصفحة نسأل: كيف نجعل الساق تتحرك بسرعة ثابتة؟ ثم نقارن بين القوتين المغناطيسيتين الأولى والثانية مقارنة دقيقة، ونفكر في ساق تتحرك موازية للفيض، ونختم بسؤال الطاقة: أين تذهب الطاقة التي نبذلها في سحب الساق؟</p>
+</section>
+<section>
+<h2>أولاً: كيف نجعل الساق تتحرك بسرعة ثابتة؟</h2>
+<p>تذكر قانون نيوتن الأول: الجسم يتحرك بسرعة ثابتة إذا كانت محصلة القوى المؤثرة فيه صفراً. والساق تتأثر بقوة معرقلة FB2 نحو اليسار، فلكي تبقى سرعتها ثابتة يجب أن نسلط عليها قوة خارجية نحو اليمين، أي باتجاه حركتها، تساويها في المقدار. نسمي هذه القوة القوة الساحبة.</p>
+<p>مثل ذلك أن تدفع عربة تسوق على أرض خشنة: لكي تبقى سرعتها ثابتة عليك أن تدفع باستمرار بقوة تساوي قوة الاحتكاك. فإذا توقفت عن الدفع توقفت العربة. والقوة المغناطيسية المعرقلة هنا تشبه الاحتكاك تماماً.</p>
+<div class="f">Fpull = FB2 = I ℓ B<small>القوة الساحبة تساوي القوة المغناطيسية الثانية وتساوي التيار في الطول في كثافة الفيض.</small></div>
+<p>ونستطيع أن نعبر عنها بدلالة السرعة. فالتيار المحتث يساوي v B ℓ على R، نعوضه في العلاقة:</p>
+<div class="f">Fpull = (v B ℓ / R) × ℓ B = v B² ℓ² / R<small>القوة الساحبة تساوي في بي ل على آر مضروباً في ل بي، أي في في بي تربيع في ل تربيع مقسوماً على آر.</small></div>
+<p>لاحظ ما تخبرنا به هذه العلاقة: كلما زادت السرعة زادت القوة الساحبة اللازمة، لأن التيار يكبر فتكبر القوة المعرقلة. وكلما زادت المقاومة قلت القوة اللازمة، لأن التيار يصغر. ففي المثال الذي استعملناه، ساق طولها صفر فاصلة أربعة متر بسرعة خمسة أمتار في الثانية في مجال صفر فاصلة خمسة تسلا ومقاومة أوميْن، يكون التيار نصف أمبير، والقوة الساحبة تساوي نصفاً في صفر فاصلة أربعة في نصف، أي صفر فاصلة واحد نيوتن.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;rod&quot;, &quot;B&quot;: 0.5, &quot;L&quot;: 0.4, &quot;v&quot;: 5, &quot;R&quot;: 2})">🔬 شاهد القوة الساحبة والقوة المعرقلة متساويتين والساق بسرعة ثابتة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: تسليط قوة خارجية ساحبة تسحب الساق نحو اليمين، أي باتجاه حركتها، مقدارها يساوي مقدار القوة المغناطيسية المعرقلة FB2.</div>
+</section>
+<section>
+<h2>ثانياً: المقارنة بين القوة المغناطيسية الأولى والثانية</h2>
+<p>كثير من الطلاب يخلطون بين القوتين، فلنضعهما جنباً إلى جنب في خمسة أوجه:</p>
+<ul><li>العلاقة: الأولى FB1 = q v B، والثانية FB2 = I ℓ B.</li><li>تؤثر في: الأولى في الشحنات الموجبة داخل الساق، والثانية في الساق نفسها.</li><li>سبب نشوئها: الأولى حركة شحنات الساق بسرعة v داخل المجال، والثانية انسياب التيار المحتث I في الساق داخل المجال.</li><li>اتجاهها: الأولى موازية لمحور الساق، والثانية عمودية على الساق وبعكس اتجاه سرعتها.</li><li>تأثيرها: الأولى تفصل الشحنات فتولد القوة الدافعة الحركية والتيار المحتث، والثانية تعرقل حركة الساق فتتباطأ.</li></ul>
+<p>ولاحظ العلاقة بينهما كسلسلة: الأولى سبب، والثانية نتيجة. فالأولى تولد التيار، والتيار يولد الثانية. ولو كانت الدائرة مفتوحة لوجدت الأولى دون الثانية، لأنه لا ينساب تيار.</p>
+<p>وسؤال إضافي يفيدك في الفهم: هل تتعارض القوتان مع بعضهما؟ لا، فهما متعامدتان. الأولى على طول الساق، والثانية عمودية عليها. والحقيقة أنهما وجهان لقوة واحدة هي القوة المغناطيسية على الشحنات: فالشحنة داخل الساق تتحرك مع الساق نحو اليمين، وتتحرك أيضاً على طول الساق بسبب التيار، والمركبة الأولى من حركتها تعطي FB1، والمركبة الثانية تعطي FB2. لكن الكتاب يفصل بينهما لتسهيل الفهم، والمطلوب في الامتحان هو جدول المقارنة كما ورد.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>طريقة سهلة للحفظ: الأولى للشحنة، كيو في بي، على طول الساق، تولد التيار. الثانية للساق، آي ل بي، عكس السرعة، تعرقل الحركة.</div>
+</section>
+<section>
+<h2>ثالثاً: فكّر، ساق تتحرك موازية لاتجاه الفيض</h2>
+<p>في الشكل (15) الساق تتحرك على سكة بشكل U، لكن اتجاه سرعتها موازٍ لاتجاه كثافة الفيض المغناطيسي. فهل ينساب تيار محتث؟</p>
+<p>الجواب لا، ويمكن إثباته بطريقتين تؤديان إلى النتيجة نفسها. الطريقة الأولى بالقوة: الزاوية بين السرعة والفيض صفر، فالقوة المغناطيسية على الشحنات تساوي q v B جيب الصفر، أي صفراً، فلا تنفصل الشحنات ولا يتولد تيار. والطريقة الثانية بالفيض: خطوط المجال موازية لمستوى الدائرة فلا تخترقها أصلاً، فالفيض الذي يخترق الدائرة صفر ويبقى صفراً مهما تحركت الساق، أي لا يحصل تغير في الفيض. وتوافق الطريقتين يبين لك أن الحث الحركي والحث بتغير الفيض وجهان للظاهرة نفسها.</p>
+<div class="f">FB1 = q v B sin0° = 0<small>القوة المغناطيسية الأولى تساوي كيو في بي في جيب الصفر، أي صفراً.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: لا ينساب تيار محتث، لأن اتجاه سرعة الساق موازٍ لاتجاه كثافة الفيض فلا تتأثر شحنات الساق بقوة مغناطيسية، ولا يحصل تغير في الفيض المغناطيسي الذي يخترق الدائرة لأن الفيض موازٍ لمستوى الدائرة فلا يخترقها.</div>
+</section>
+<section>
+<h2>رابعاً: الحث الكهرومغناطيسي ومبدأ حفظ الطاقة</h2>
+<p>عندما نسحب الساق بقوة مسافة معينة فإننا ننجز شغلاً. والسؤال: أين تذهب الطاقة الناتجة عن هذا الشغل؟ هل تختزن في الساق؟ لو كانت تختزن لازدادت سرعة الساق، لكن سرعتها ثابتة، فطاقتها الحركية ثابتة. إذن الطاقة لم تحفظ في الساق.</p>
+<p>الجواب أن الطاقة تتحول: الدائرة الكهربائية تبدد القدرة بشكل قدرة حرارية في المقاومة الكلية للدائرة، أي في المصباح وأسلاك الربط. فالمصباح يتوهج ويسخن، وهذه هي الطاقة التي بذلتها يدك. والأدق من ذلك أن القدرة التي تكسبها الدائرة من القوة الساحبة تساوي بالضبط القدرة المتبددة في المقاومة. فالطاقة لا تفنى ولا تستحدث، بل تتحول من شغل ميكانيكي إلى طاقة كهربائية ثم إلى حرارة وضوء. وسنثبت هذه المساواة رياضياً في الصفحة التالية.</p>
+<p>ولتتخيل ذلك من الحياة: عندما تدير دواسة دراجة فيها دينامو صغير يضيء مصباحها، تشعر أن الدواسة أثقل حين يكون المصباح مضاءً. هذا الثقل الإضافي هو القوة المعرقلة، والجهد الإضافي الذي تبذله هو بالضبط الطاقة التي تظهر ضوءاً وحرارة في المصباح. فلا شيء مجاني في الطبيعة.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;rod&quot;, &quot;B&quot;: 0.5, &quot;L&quot;: 0.4, &quot;v&quot;: 5, &quot;R&quot;: 8})">🔬 زد المقاومة: يقل التيار وتقل القوة الساحبة اللازمة وتقل القدرة المتبددة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: لم تحفظ الطاقة في الساق؛ فالدائرة الكهربائية تتسبب في تبدد القدرة بشكل قدرة حرارية تظهر في المقاومة الكلية للدائرة، أي عناصر الدائرة وأسلاك الربط، والقدرة المكتسبة من القوة الساحبة تساوي بالضبط القدرة المتبددة في المقاومة التي ينساب فيها التيار المحتث.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>لتتحرك الساق بسرعة ثابتة نسلط قوة ساحبة باتجاه الحركة تساوي FB2.</li><li>Fpull = I ℓ B = v B² ℓ² / R.</li><li>FB1 = q v B تؤثر في الشحنات على طول الساق وتولد التيار؛ FB2 = I ℓ B تؤثر في الساق عكس سرعتها وتعرقلها.</li><li>الساق المتحركة موازية للفيض لا يتولد فيها تيار، فلا قوة على شحناتها ولا تغير في الفيض.</li><li>الشغل المبذول في سحب الساق يتحول إلى حرارة في مقاومة الدائرة، تطبيقاً لحفظ الطاقة.</li></ul>
+</section>
+<nav><a href="../7/index.html">→ الصفحة 7</a><a href="../9/index.html">الصفحة 9 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 8. القوة الساحبة، والمقارنة بين FB1 و FB2، والساق المتحركة موازية للفيض، والحث ومبدأ حفظ الطاقة.
+انتهت الصفحة السابقة بأن القوة المغناطيسية الثانية تعرقل حركة الساق فتتباطأ. في هذه الصفحة نسأل: كيف نجعل الساق تتحرك بسرعة ثابتة؟ ثم نقارن بين القوتين المغناطيسيتين الأولى والثانية مقارنة دقيقة، ونفكر في ساق تتحرك موازية للفيض، ونختم بسؤال الطاقة: أين تذهب الطاقة التي نبذلها في سحب الساق؟.
+أولاً: كيف نجعل الساق تتحرك بسرعة ثابتة؟.
+تذكر قانون نيوتن الأول: الجسم يتحرك بسرعة ثابتة إذا كانت محصلة القوى المؤثرة فيه صفراً. والساق تتأثر بقوة معرقلة FB2 نحو اليسار، فلكي تبقى سرعتها ثابتة يجب أن نسلط عليها قوة خارجية نحو اليمين، أي باتجاه حركتها، تساويها في المقدار. نسمي هذه القوة القوة الساحبة.
+مثل ذلك أن تدفع عربة تسوق على أرض خشنة: لكي تبقى سرعتها ثابتة عليك أن تدفع باستمرار بقوة تساوي قوة الاحتكاك. فإذا توقفت عن الدفع توقفت العربة. والقوة المغناطيسية المعرقلة هنا تشبه الاحتكاك تماماً.
+القوة الساحبة تساوي القوة المغناطيسية الثانية وتساوي التيار في الطول في كثافة الفيض.
+ونستطيع أن نعبر عنها بدلالة السرعة. فالتيار المحتث يساوي v B ℓ على R، نعوضه في العلاقة:.
+القوة الساحبة تساوي في بي ل على آر مضروباً في ل بي، أي في في بي تربيع في ل تربيع مقسوماً على آر.
+لاحظ ما تخبرنا به هذه العلاقة: كلما زادت السرعة زادت القوة الساحبة اللازمة، لأن التيار يكبر فتكبر القوة المعرقلة. وكلما زادت المقاومة قلت القوة اللازمة، لأن التيار يصغر. ففي المثال الذي استعملناه، ساق طولها صفر فاصلة أربعة متر بسرعة خمسة أمتار في الثانية في مجال صفر فاصلة خمسة تسلا ومقاومة أوميْن، يكون التيار نصف أمبير، والقوة الساحبة تساوي نصفاً في صفر فاصلة أربعة في نصف، أي صفر فاصلة واحد نيوتن.
+ملاحظة للامتحان: الجواب الوزاري: تسليط قوة خارجية ساحبة تسحب الساق نحو اليمين، أي باتجاه حركتها، مقدارها يساوي مقدار القوة المغناطيسية المعرقلة FB2.
+ثانياً: المقارنة بين القوة المغناطيسية الأولى والثانية.
+كثير من الطلاب يخلطون بين القوتين، فلنضعهما جنباً إلى جنب في خمسة أوجه:.
+العلاقة: الأولى FB1 = q v B، والثانية FB2 = I ℓ B.
+تؤثر في: الأولى في الشحنات الموجبة داخل الساق، والثانية في الساق نفسها.
+سبب نشوئها: الأولى حركة شحنات الساق بسرعة v داخل المجال، والثانية انسياب التيار المحتث I في الساق داخل المجال.
+اتجاهها: الأولى موازية لمحور الساق، والثانية عمودية على الساق وبعكس اتجاه سرعتها.
+تأثيرها: الأولى تفصل الشحنات فتولد القوة الدافعة الحركية والتيار المحتث، والثانية تعرقل حركة الساق فتتباطأ.
+ولاحظ العلاقة بينهما كسلسلة: الأولى سبب، والثانية نتيجة. فالأولى تولد التيار، والتيار يولد الثانية. ولو كانت الدائرة مفتوحة لوجدت الأولى دون الثانية، لأنه لا ينساب تيار.
+وسؤال إضافي يفيدك في الفهم: هل تتعارض القوتان مع بعضهما؟ لا، فهما متعامدتان. الأولى على طول الساق، والثانية عمودية عليها. والحقيقة أنهما وجهان لقوة واحدة هي القوة المغناطيسية على الشحنات: فالشحنة داخل الساق تتحرك مع الساق نحو اليمين، وتتحرك أيضاً على طول الساق بسبب التيار، والمركبة الأولى من حركتها تعطي FB1، والمركبة الثانية تعطي FB2. لكن الكتاب يفصل بينهما لتسهيل الفهم، والمطلوب في الامتحان هو جدول المقارنة كما ورد.
+ملاحظة للامتحان: طريقة سهلة للحفظ: الأولى للشحنة، كيو في بي، على طول الساق، تولد التيار. الثانية للساق، آي ل بي، عكس السرعة، تعرقل الحركة.
+ثالثاً: فكّر، ساق تتحرك موازية لاتجاه الفيض.
+في الشكل (15) الساق تتحرك على سكة بشكل U، لكن اتجاه سرعتها موازٍ لاتجاه كثافة الفيض المغناطيسي. فهل ينساب تيار محتث؟.
+الجواب لا، ويمكن إثباته بطريقتين تؤديان إلى النتيجة نفسها. الطريقة الأولى بالقوة: الزاوية بين السرعة والفيض صفر، فالقوة المغناطيسية على الشحنات تساوي q v B جيب الصفر، أي صفراً، فلا تنفصل الشحنات ولا يتولد تيار. والطريقة الثانية بالفيض: خطوط المجال موازية لمستوى الدائرة فلا تخترقها أصلاً، فالفيض الذي يخترق الدائرة صفر ويبقى صفراً مهما تحركت الساق، أي لا يحصل تغير في الفيض. وتوافق الطريقتين يبين لك أن الحث الحركي والحث بتغير الفيض وجهان للظاهرة نفسها.
+القوة المغناطيسية الأولى تساوي كيو في بي في جيب الصفر، أي صفراً.
+ملاحظة للامتحان: الجواب: لا ينساب تيار محتث، لأن اتجاه سرعة الساق موازٍ لاتجاه كثافة الفيض فلا تتأثر شحنات الساق بقوة مغناطيسية، ولا يحصل تغير في الفيض المغناطيسي الذي يخترق الدائرة لأن الفيض موازٍ لمستوى الدائرة فلا يخترقها.
+رابعاً: الحث الكهرومغناطيسي ومبدأ حفظ الطاقة.
+عندما نسحب الساق بقوة مسافة معينة فإننا ننجز شغلاً. والسؤال: أين تذهب الطاقة الناتجة عن هذا الشغل؟ هل تختزن في الساق؟ لو كانت تختزن لازدادت سرعة الساق، لكن سرعتها ثابتة، فطاقتها الحركية ثابتة. إذن الطاقة لم تحفظ في الساق.
+الجواب أن الطاقة تتحول: الدائرة الكهربائية تبدد القدرة بشكل قدرة حرارية في المقاومة الكلية للدائرة، أي في المصباح وأسلاك الربط. فالمصباح يتوهج ويسخن، وهذه هي الطاقة التي بذلتها يدك. والأدق من ذلك أن القدرة التي تكسبها الدائرة من القوة الساحبة تساوي بالضبط القدرة المتبددة في المقاومة. فالطاقة لا تفنى ولا تستحدث، بل تتحول من شغل ميكانيكي إلى طاقة كهربائية ثم إلى حرارة وضوء. وسنثبت هذه المساواة رياضياً في الصفحة التالية.
+ولتتخيل ذلك من الحياة: عندما تدير دواسة دراجة فيها دينامو صغير يضيء مصباحها، تشعر أن الدواسة أثقل حين يكون المصباح مضاءً. هذا الثقل الإضافي هو القوة المعرقلة، والجهد الإضافي الذي تبذله هو بالضبط الطاقة التي تظهر ضوءاً وحرارة في المصباح. فلا شيء مجاني في الطبيعة.
+ملاحظة للامتحان: الجواب الوزاري: لم تحفظ الطاقة في الساق؛ فالدائرة الكهربائية تتسبب في تبدد القدرة بشكل قدرة حرارية تظهر في المقاومة الكلية للدائرة، أي عناصر الدائرة وأسلاك الربط، والقدرة المكتسبة من القوة الساحبة تساوي بالضبط القدرة المتبددة في المقاومة التي ينساب فيها التيار المحتث.
+خلاصة الصفحة.
+لتتحرك الساق بسرعة ثابتة نسلط قوة ساحبة باتجاه الحركة تساوي FB2.
+Fpull = I ℓ B = v B² ℓ² / R.
+FB1 = q v B تؤثر في الشحنات على طول الساق وتولد التيار؛ FB2 = I ℓ B تؤثر في الساق عكس سرعتها وتعرقلها.
+الساق المتحركة موازية للفيض لا يتولد فيها تيار، فلا قوة على شحناتها ولا تغير في الفيض.
+الشغل المبذول في سحب الساق يتحول إلى حرارة في مقاومة الدائرة، تطبيقاً لحفظ الطاقة.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

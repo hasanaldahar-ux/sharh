@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص24 · المتسعات</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الأول المتسعات. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الأول · المتسعات · صفحة 24</span>
+<h1>حساب ثابت العزل من هبوط فرق الجهد، وقوانين ربط المتسعات، وبداية مثال 3</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/24.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نحل مسألة من أسئلة الفصل نستخرج فيها ثابت العزل من مقدار هبوط فرق الجهد، ثم ننتقل إلى القسم الثاني من المسائل، وهو ربط المتسعات، فنجمع قوانين التوازي والتوالي مع ملاحظات مهمة، ونبدأ حل المثال الثالث عن أربع متسعات مربوطة على التوازي.</p>
+</section>
+<section>
+<h2>أولاً: نص السؤال الثاني</h2>
+<p>متسعة ذات صفيحتين متوازيتين سعتها أربعة مايكروفاراد، ربطت بين قطبي بطارية فرق الجهد بين قطبيها عشرون فولطاً. المطلوب (a): الشحنة المختزنة في أي من صفيحتيها. والمطلوب (b): إذا فصلت المتسعة عن البطارية وأدخل لوح عازل بين صفيحتيها فهبط فرق الجهد إلى عشرة فولطات، فما ثابت العزل؟ وما السعة بوجود العازل؟</p>
+<p>المعطيات: السعة أربعة مايكروفاراد، وفرق الجهد عشرون فولطاً، وبعد الفصل وإدخال العازل يصبح فرق الجهد عشرة فولطات. التحويلات: هنا نستعمل حيلة مفيدة، نبقي السعة بالمايكروفاراد فتخرج الشحنة بالمايكروكولوم مباشرة، لأن المايكروفاراد في الفولط يساوي مايكروكولوم. التهيئة: المتسعة مفصولة، إذن الشحنة ثابتة.</p>
+</section>
+<section>
+<h2>ثانياً: الحل</h2>
+<p>المطلوب (a)، الشحنة: المتسعة متصلة بالبطارية وقت الشحن، فنضرب السعة في فرق الجهد:</p>
+<div class="f">Q = C × ΔV = 4 × 20 = 80 μC<small>الشحنة تساوي أربعة في عشرين، تساوي ثمانين مايكروكولوم.</small></div>
+<p>المطلوب (b-1)، ثابت العزل: لأن المتسعة مفصولة نعلم أن فرق الجهد يقسم على ثابت العزل، فنعيد ترتيب القانون لنستخرج k:</p>
+<div class="f">ΔVk = ΔV / k  ⟹  k = ΔV / ΔVk = 20 / 10 = 2<small>فرق الجهد الجديد يساوي فرق الجهد الأصلي على كي، إذن كي تساوي عشرين على عشرة، تساوي اثنين.</small></div>
+<p>وثابت العزل عدد بلا وحدة، لأنه نسبة بين كميتين من النوع نفسه. ولاحظ أن الناتج منطقي: فرق الجهد هبط إلى النصف، فلا بد أن ثابت العزل اثنان.</p>
+<p>المطلوب (b-2)، السعة بوجود العازل:</p>
+<div class="f">Ck = k C = 2 × 4 = 8 μF<small>السعة بوجود العازل تساوي اثنين في أربعة، تساوي ثمانية مايكروفاراد.</small></div>
+<p>وللتحقق نقسم الشحنة الثابتة على فرق الجهد الجديد: ثمانون على عشرة يساوي ثمانية مايكروفاراد، وهو الجواب نفسه.</p>
+<div class="f">Ck = Q / ΔVk = 80 / 10 = 8 μF<small>السعة بوجود العازل تساوي ثمانين على عشرة، تساوي ثمانية مايكروفاراد.</small></div>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;geom&quot;, &quot;A&quot;: 200, &quot;d&quot;: 2, &quot;V&quot;: 20, &quot;mat&quot;: &quot;poly&quot;, &quot;ins&quot;: 0, &quot;conn&quot;: false})">🔬 متسعة مشحونة إلى عشرين فولطاً ومفصولة: أدخل العازل وراقب هبوط فرق الجهد قرابة النصف</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>نصيحة للامتحان: عندما يعطيك السؤال فرق الجهد قبل العازل وبعده في متسعة مفصولة، فثابت العزل هو النسبة بينهما مباشرة: k = ΔV / ΔVk. وإذا كانت المتسعة متصلة وأعطاك الشحنتين، فثابت العزل نسبة الشحنتين: k = Qk / Q.</div>
+</section>
+<section>
+<h2>ثالثاً: قوانين ربط المتسعات</h2>
+<p>قبل حل مسائل الربط تذكر الفكرة البسيطة: في ربط التوازي كل متسعة تتصل مباشرة بقطبي المصدر، فيكون فرق الجهد واحداً لها جميعها، والشحنة الكلية توزع عليها. وفي ربط التوالي المتسعات واحدة خلف الأخرى في طريق واحد، فتكون الشحنة واحدة لها جميعها، وفرق الجهد الكلي يتوزع عليها.</p>
+<p>ولماذا تتساوى الشحنة في التوالي؟ عندما توصل البطارية تسحب إلكترونات من الصفيحة الأولى للمتسعة الأولى فتصبح موجبة، فتجذب هذه الشحنة الموجبة إلكترونات إلى الصفيحة المقابلة لها بالحث، وهذه الإلكترونات تأتي من الصفيحة الأولى للمتسعة الثانية المتصلة بها بسلك، فتصبح موجبة بالمقدار نفسه، وهكذا على طول السلسلة. لذلك تحمل كل المتسعات الشحنة نفسها. أما في التوازي فكل متسعة تأخذ من البطارية مباشرة شحنة تتناسب مع سعتها، فتجمع الشحنات.</p>
+<p>ولماذا نجمع فروق الجهد في التوالي؟ لأن فرق الجهد يمثل الشغل لكل وحدة شحنة، والشحنة التي تعبر من أحد طرفي المجموعة إلى الطرف الآخر تمر بالمتسعات واحدة بعد الأخرى، فيكون الشغل الكلي مجموع الأشغال. كمن يصعد درجات سلم متتالية، الارتفاع الكلي مجموع ارتفاعات الدرجات.</p>
+<div class="f">توازي: Ceq = C1 + C2 + C3 , Qtotal = Q1 + Q2 + Q3 , ΔVtotal = ΔV1 = ΔV2 = ΔV3<small>في التوازي: السعة المكافئة مجموع السعات، والشحنة الكلية مجموع الشحنات، وفرق الجهد متساوٍ.</small></div>
+<div class="f">توالي: 1/Ceq = 1/C1 + 1/C2 + 1/C3 , Qtotal = Q1 = Q2 = Q3 , ΔVtotal = ΔV1 + ΔV2 + ΔV3<small>في التوالي: مقلوب السعة المكافئة مجموع مقلوبات السعات، والشحنة متساوية، وفرق الجهد الكلي مجموع فروق الجهد.</small></div>
+<p>ولمتسعتين فقط على التوالي نستعمل الصيغة المختصرة، حاصل الضرب على المجموع. وللمتسعات المتماثلة صيغتان سريعتان: على التوازي نضرب السعة في العدد، وعلى التوالي نقسم السعة على العدد. وللمجموعة كلها الشحنة الكلية تساوي السعة المكافئة في فرق الجهد الكلي.</p>
+<div class="f">Ceq = C1 C2 / (C1 + C2) ,  Ceq = n C ,  Ceq = C / n ,  Qtotal = Ceq ΔVtotal<small>لمتسعتين على التوالي حاصل الضرب على المجموع، وللمتماثلة على التوازي إن في سي، وعلى التوالي سي على إن، والشحنة الكلية تساوي السعة المكافئة في فرق الجهد الكلي.</small></div>
+<ul><li>ابدأ برسم الدائرة وحدد نوع الربط، وفي الربط المختلط احسب الفرع الأبسط أولاً.</li><li>البطارية متصلة: فرق الجهد الكلي ثابت، والمجموعة مفصولة: الشحنة الكلية ثابتة.</li><li>عند ربط متسعتين مشحونتين بالصفائح المتماثلة تجمع الشحنتان، وبالصفائح المختلفة تطرحان.</li><li>إذا عوضت السعة بالمايكروفاراد كانت الشحنة بالمايكروكولوم.</li></ul>
+</section>
+<section>
+<h2>رابعاً: المثال الثالث، أربع متسعات على التوازي</h2>
+<p>أربع متسعات سعاتها أربعة وثمانية واثنا عشر وستة مايكروفاراد، مربوطة على التوازي، والمجموعة بين قطبي بطارية فرق جهدها اثنا عشر فولطاً، الشكل (16). المطلوب: السعة المكافئة، والشحنة في كل متسعة، والشحنة الكلية.</p>
+<p>التهيئة: الربط توازي، إذن فرق الجهد بين صفيحتي كل متسعة يساوي فرق جهد البطارية، اثني عشر فولطاً. المطلوب الأول، السعة المكافئة: في التوازي نجمع السعات جمعاً مباشراً:</p>
+<div class="f">Ceq = C1 + C2 + C3 + C4 = 4 + 8 + 12 + 6 = 30 μF<small>السعة المكافئة تساوي أربعة زائد ثمانية زائد اثني عشر زائد ستة، تساوي ثلاثين مايكروفاراد.</small></div>
+<p>لاحظ أن السعة المكافئة أكبر من أكبر سعة في المجموعة، وهذه علامة صحة لربط التوازي. ونكمل باقي المطاليب في الصفحة التالية.</p>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;combo&quot;, &quot;type&quot;: &quot;parallel&quot;, &quot;n&quot;: 3, &quot;c1&quot;: 4, &quot;c2&quot;: 8, &quot;c3&quot;: 12, &quot;V&quot;: 12})">🔬 اربط ثلاثاً من متسعات المثال على التوازي (أربعة وثمانية واثني عشر) ولاحظ تساوي فرق الجهد</button>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>في السؤال الثاني: Q = 80 μC، و k = ΔV/ΔVk = 2، و Ck = 8 μF.</li><li>التوازي: فرق الجهد متساوٍ والسعات تجمع، والتوالي: الشحنة متساوية ومقلوبات السعات تجمع.</li><li>لمتسعتين على التوالي Ceq = C1C2/(C1+C2)، وللمتماثلة nC أو C/n.</li><li>السعة المكافئة لمتسعات المثال الثالث ثلاثون مايكروفاراد.</li></ul>
+</section>
+<nav><a href="../23/index.html">→ الصفحة 23</a><a href="../25/index.html">الصفحة 25 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 24. حساب ثابت العزل من هبوط فرق الجهد، وقوانين ربط المتسعات، وبداية مثال 3.
+عزيزي الطالب، في هذه الصفحة نحل مسألة من أسئلة الفصل نستخرج فيها ثابت العزل من مقدار هبوط فرق الجهد، ثم ننتقل إلى القسم الثاني من المسائل، وهو ربط المتسعات، فنجمع قوانين التوازي والتوالي مع ملاحظات مهمة، ونبدأ حل المثال الثالث عن أربع متسعات مربوطة على التوازي.
+أولاً: نص السؤال الثاني.
+متسعة ذات صفيحتين متوازيتين سعتها أربعة مايكروفاراد، ربطت بين قطبي بطارية فرق الجهد بين قطبيها عشرون فولطاً. المطلوب (a): الشحنة المختزنة في أي من صفيحتيها. والمطلوب (b): إذا فصلت المتسعة عن البطارية وأدخل لوح عازل بين صفيحتيها فهبط فرق الجهد إلى عشرة فولطات، فما ثابت العزل؟ وما السعة بوجود العازل؟.
+المعطيات: السعة أربعة مايكروفاراد، وفرق الجهد عشرون فولطاً، وبعد الفصل وإدخال العازل يصبح فرق الجهد عشرة فولطات. التحويلات: هنا نستعمل حيلة مفيدة، نبقي السعة بالمايكروفاراد فتخرج الشحنة بالمايكروكولوم مباشرة، لأن المايكروفاراد في الفولط يساوي مايكروكولوم. التهيئة: المتسعة مفصولة، إذن الشحنة ثابتة.
+ثانياً: الحل.
+المطلوب (a)، الشحنة: المتسعة متصلة بالبطارية وقت الشحن، فنضرب السعة في فرق الجهد:.
+الشحنة تساوي أربعة في عشرين، تساوي ثمانين مايكروكولوم.
+المطلوب (b-1)، ثابت العزل: لأن المتسعة مفصولة نعلم أن فرق الجهد يقسم على ثابت العزل، فنعيد ترتيب القانون لنستخرج k:.
+فرق الجهد الجديد يساوي فرق الجهد الأصلي على كي، إذن كي تساوي عشرين على عشرة، تساوي اثنين.
+وثابت العزل عدد بلا وحدة، لأنه نسبة بين كميتين من النوع نفسه. ولاحظ أن الناتج منطقي: فرق الجهد هبط إلى النصف، فلا بد أن ثابت العزل اثنان.
+المطلوب (b-2)، السعة بوجود العازل:.
+السعة بوجود العازل تساوي اثنين في أربعة، تساوي ثمانية مايكروفاراد.
+وللتحقق نقسم الشحنة الثابتة على فرق الجهد الجديد: ثمانون على عشرة يساوي ثمانية مايكروفاراد، وهو الجواب نفسه.
+السعة بوجود العازل تساوي ثمانين على عشرة، تساوي ثمانية مايكروفاراد.
+ملاحظة للامتحان: نصيحة للامتحان: عندما يعطيك السؤال فرق الجهد قبل العازل وبعده في متسعة مفصولة، فثابت العزل هو النسبة بينهما مباشرة: k = ΔV / ΔVk. وإذا كانت المتسعة متصلة وأعطاك الشحنتين، فثابت العزل نسبة الشحنتين: k = Qk / Q.
+ثالثاً: قوانين ربط المتسعات.
+قبل حل مسائل الربط تذكر الفكرة البسيطة: في ربط التوازي كل متسعة تتصل مباشرة بقطبي المصدر، فيكون فرق الجهد واحداً لها جميعها، والشحنة الكلية توزع عليها. وفي ربط التوالي المتسعات واحدة خلف الأخرى في طريق واحد، فتكون الشحنة واحدة لها جميعها، وفرق الجهد الكلي يتوزع عليها.
+ولماذا تتساوى الشحنة في التوالي؟ عندما توصل البطارية تسحب إلكترونات من الصفيحة الأولى للمتسعة الأولى فتصبح موجبة، فتجذب هذه الشحنة الموجبة إلكترونات إلى الصفيحة المقابلة لها بالحث، وهذه الإلكترونات تأتي من الصفيحة الأولى للمتسعة الثانية المتصلة بها بسلك، فتصبح موجبة بالمقدار نفسه، وهكذا على طول السلسلة. لذلك تحمل كل المتسعات الشحنة نفسها. أما في التوازي فكل متسعة تأخذ من البطارية مباشرة شحنة تتناسب مع سعتها، فتجمع الشحنات.
+ولماذا نجمع فروق الجهد في التوالي؟ لأن فرق الجهد يمثل الشغل لكل وحدة شحنة، والشحنة التي تعبر من أحد طرفي المجموعة إلى الطرف الآخر تمر بالمتسعات واحدة بعد الأخرى، فيكون الشغل الكلي مجموع الأشغال. كمن يصعد درجات سلم متتالية، الارتفاع الكلي مجموع ارتفاعات الدرجات.
+في التوازي: السعة المكافئة مجموع السعات، والشحنة الكلية مجموع الشحنات، وفرق الجهد متساوٍ.
+في التوالي: مقلوب السعة المكافئة مجموع مقلوبات السعات، والشحنة متساوية، وفرق الجهد الكلي مجموع فروق الجهد.
+ولمتسعتين فقط على التوالي نستعمل الصيغة المختصرة، حاصل الضرب على المجموع. وللمتسعات المتماثلة صيغتان سريعتان: على التوازي نضرب السعة في العدد، وعلى التوالي نقسم السعة على العدد. وللمجموعة كلها الشحنة الكلية تساوي السعة المكافئة في فرق الجهد الكلي.
+لمتسعتين على التوالي حاصل الضرب على المجموع، وللمتماثلة على التوازي إن في سي، وعلى التوالي سي على إن، والشحنة الكلية تساوي السعة المكافئة في فرق الجهد الكلي.
+ابدأ برسم الدائرة وحدد نوع الربط، وفي الربط المختلط احسب الفرع الأبسط أولاً.
+البطارية متصلة: فرق الجهد الكلي ثابت، والمجموعة مفصولة: الشحنة الكلية ثابتة.
+عند ربط متسعتين مشحونتين بالصفائح المتماثلة تجمع الشحنتان، وبالصفائح المختلفة تطرحان.
+إذا عوضت السعة بالمايكروفاراد كانت الشحنة بالمايكروكولوم.
+رابعاً: المثال الثالث، أربع متسعات على التوازي.
+أربع متسعات سعاتها أربعة وثمانية واثنا عشر وستة مايكروفاراد، مربوطة على التوازي، والمجموعة بين قطبي بطارية فرق جهدها اثنا عشر فولطاً، الشكل (16). المطلوب: السعة المكافئة، والشحنة في كل متسعة، والشحنة الكلية.
+التهيئة: الربط توازي، إذن فرق الجهد بين صفيحتي كل متسعة يساوي فرق جهد البطارية، اثني عشر فولطاً. المطلوب الأول، السعة المكافئة: في التوازي نجمع السعات جمعاً مباشراً:.
+السعة المكافئة تساوي أربعة زائد ثمانية زائد اثني عشر زائد ستة، تساوي ثلاثين مايكروفاراد.
+لاحظ أن السعة المكافئة أكبر من أكبر سعة في المجموعة، وهذه علامة صحة لربط التوازي. ونكمل باقي المطاليب في الصفحة التالية.
+خلاصة الصفحة.
+في السؤال الثاني: Q = 80 μC، و k = ΔV/ΔVk = 2، و Ck = 8 μF.
+التوازي: فرق الجهد متساوٍ والسعات تجمع، والتوالي: الشحنة متساوية ومقلوبات السعات تجمع.
+لمتسعتين على التوالي Ceq = C1C2/(C1+C2)، وللمتماثلة nC أو C/n.
+السعة المكافئة لمتسعات المثال الثالث ثلاثون مايكروفاراد.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

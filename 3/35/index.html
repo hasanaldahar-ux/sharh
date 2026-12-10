@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص35 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 35</span>
+<h1>تكملة السؤال الخامس (الرنين)، والسؤال السابع: دائرة سعوية بعامل قدرة 0.6</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/35.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نكمل السؤال الخامس الذي اكتشفنا أنه دائرة رنين، ثم نحل السؤال السابع، وفيه فكرتان مهمتان: جمع مقاومة الملف مع المقاومة الصرف، واختيار الإشارة السالبة للرادة المحصلة لأن للدائرة خصائص سعوية.</p>
+</section>
+<section>
+<h2>أولاً: السؤال الخامس، عامل القدرة وزاوية الطور</h2>
+<p>بما أن الممانعة تساوي المقاومة، مئة وخمسين أوماً، فعامل القدرة يساوي واحداً، وزاوية فرق الطور صفر، أي إن الفولطية الكلية والتيار بطور واحد.</p>
+<div class="f">pf = cosΦ = R/Z = 150/150 = 1 → Φ = 0<small>عامل القدرة يساوي المقاومة على الممانعة، مئة وخمسين على مئة وخمسين، يساوي واحداً، إذن زاوية فرق الطور صفر.</small></div>
+<p>المخطط الطوري للممانعة: رادة الحث مئتا أوم نحو الأعلى، ورادة السعة مئتا أوم نحو الأسفل، فتلغي إحداهما الأخرى، والرادة المحصلة صفر، وتنطبق الممانعة على المقاومة على المحور الأفقي.</p>
+</section>
+<section>
+<h2>ثانياً: السؤال الخامس، التيار والقدرتان</h2>
+<div class="f">I = VT / Z = 300/150 = 2 A<small>التيار يساوي ثلاثمئة على مئة وخمسين، يساوي اثنين أمبير.</small></div>
+<div class="f">Preal = I² R = (2)² × 150 = 600 W<small>القدرة الحقيقية تساوي اثنين تربيع في مئة وخمسين، تساوي ستمئة واط.</small></div>
+<div class="f">Papp = I VT = 2 × 300 = 600 VA<small>القدرة الظاهرية تساوي اثنين في ثلاثمئة، تساوي ستمئة فولط أمبير.</small></div>
+<p>النتيجة المتوقعة: في الرنين تتساوى القدرة الحقيقية والظاهرية عددياً، لأن عامل القدرة واحد، فكل ما يجهزه المصدر يستهلك في المقاومة. وهذا التيار، اثنان أمبير، هو أكبر تيار ممكن في هذه الدائرة عند هذه الفولطية. ولو حسبنا فولطية المتسعة لوجدناها اثنين في مئتين، أي أربعمئة فولط، أكبر من فولطية المصدر نفسها، وكذلك فولطية المحث، لكنهما تلغيان إحداهما الأخرى.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;power&quot;, &quot;R&quot;: 150, &quot;L&quot;: 200, &quot;C&quot;: 5, &quot;f&quot;: 159.15})">🔬 الرنين في السؤال الخامس: القدرة الحقيقية تساوي الظاهرية</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في أي مسألة توالي، إذا قيل إن الممانعة تساوي المقاومة، أو إن القدرة الحقيقية تساوي الظاهرية، أو إن عامل القدرة واحد، أو إن التيار أعظم ما يمكن، فاكتب مباشرة: الدائرة في حالة رنين، XL = XC و Z = R و Φ = 0.</div>
+</section>
+<section>
+<h2>ثالثاً: السؤال السابع، النص والتهيئة</h2>
+<p>دائرة توالي تحتوي ملفاً مقاومته عشرة أوم ومعامل حثه صفر فاصلة خمسة هنري، ومقاومة صرفاً عشرين أوماً، ومتسعة، ومصدراً تردده مئة على باي هيرتز وفولطيته مئتا فولط. عامل القدرة صفر فاصلة ستة، وللدائرة خصائص سعوية. احسب التيار، وسعة المتسعة، وزاوية الطور مع مخطط الممانعة.</p>
+<p>التهيئة: في دائرة التوالي تجمع المقاومات جمعاً جبرياً عادياً، لأنها كلها بطور التيار نفسه. فمقاومة الملف تضاف إلى المقاومة الصرف. تشبيه: إذا كان في طريقك مطبان متتاليان فالإعاقة الكلية مجموعهما.</p>
+<div class="f">R = 10 + 20 = 30 Ω<small>المقاومة الكلية تساوي عشرة زائد عشرين، تساوي ثلاثين أوماً.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>خطأ شائع: نسيان مقاومة الملف واستعمال العشرين أوماً فقط. كلمة ملف مقاومته كذا تعني أن هذه المقاومة يجب أن تجمع مع أي مقاومة أخرى على التوالي.</div>
+</section>
+<section>
+<h2>رابعاً: المطلوب الأول، التيار</h2>
+<p>لا نعرف الممانعة مباشرة، لكن نعرف عامل القدرة، وهو المقاومة على الممانعة، فنستخرج منه الممانعة، ثم التيار.</p>
+<div class="f">pf = R/Z → 0.6 = 30/Z → Z = 50 Ω<small>عامل القدرة يساوي المقاومة على الممانعة، صفر فاصلة ستة يساوي ثلاثين على الممانعة، إذن الممانعة خمسون أوماً.</small></div>
+<div class="f">I = VT / Z = 200/50 = 4 A<small>التيار يساوي مئتين على خمسين، يساوي أربعة أمبيرات.</small></div>
+</section>
+<section>
+<h2>خامساً: المطلوب الثاني، سعة المتسعة</h2>
+<p>الخطوة (أ): رادة الحث، وباي تختصر.</p>
+<div class="f">XL = 2π × (100/π) × 0.5 = 100 Ω<small>رادة الحث تساوي اثنين باي في مئة على باي في صفر فاصلة خمسة، تساوي مئة أوم.</small></div>
+<p>الخطوة (ب): رادة السعة من قانون الممانعة. نحصل على مربع الرادة المحصلة ألف وستمئة، فجذره أربعون، لكن بأي إشارة؟ الجذر التربيعي له إشارتان، والسؤال يقول للدائرة خصائص سعوية، أي رادة السعة أكبر، فالفرق XL ناقص XC سالب. هذه هي فائدة عبارة خصائص سعوية في نص السؤال.</p>
+<div class="f">(50)² = (30)² + (XL − XC)² → (XL − XC)² = 1600 → XL − XC = −40 Ω<small>خمسون تربيع يساوي ثلاثين تربيع زائد مربع الفرق، فمربع الفرق ألف وستمئة، والفرق يساوي سالب أربعين أوماً لأن الخصائص سعوية.</small></div>
+<div class="f">100 − XC = −40 → XC = 140 Ω<small>مئة ناقص رادة السعة يساوي سالب أربعين، إذن رادة السعة مئة وأربعون أوماً.</small></div>
+<p>الخطوة (ج): السعة من قانون رادة السعة.</p>
+<div class="f">140 = 1/(2π × (100/π) × C) = 1/(200 C) → C = 1/(28×10³) = 3.57×10⁻⁵ F<small>مئة وأربعون تساوي واحداً على مئتين في السعة، إذن السعة واحد على ثمانية وعشرين ألفاً، تساوي ثلاثة فاصلة سبعة وخمسين في عشرة أس سالب خمسة فاراد، أي نحو خمسة وثلاثين فاصلة سبعة مايكروفاراد.</small></div>
+</section>
+<section>
+<h2>سادساً: المطلوب الثالث، زاوية الطور ومخطط الممانعة</h2>
+<div class="f">tanΦ = (XL − XC)/R = (100 − 140)/30 = −4/3 → Φ = −53°<small>ظل فاي يساوي مئة ناقص مئة وأربعين على ثلاثين، أي سالب أربعة أثلاث، إذن فاي سالب ثلاث وخمسين درجة.</small></div>
+<p>وللتحقق: جتا ثلاث وخمسين صفر فاصلة ستة، وهو عامل القدرة المعطى. والمخطط: المقاومة ثلاثون أوماً أفقية، ورادة الحث مئة نحو الأعلى، ورادة السعة مئة وأربعون نحو الأسفل، والمحصلة أربعون نحو الأسفل، والممانعة خمسون أوماً وتر في الربع الرابع، تحت المحور الأفقي بزاوية ثلاث وخمسين درجة. والفولطية الكلية تتأخر عن التيار.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 30, &quot;L&quot;: 500, &quot;C&quot;: 35.7, &quot;f&quot;: 31.83, &quot;Vm&quot;: 283})">🔬 السؤال السابع: دائرة سعوية بزاوية سالب ثلاث وخمسين درجة</button>
+</section>
+<section>
+<h2>سابعاً: أخطاء شائعة في السؤال السابع</h2>
+<ul><li>أخذ الجذر موجباً فتصبح رادة السعة ستين أوماً، وهذا يجعل الدائرة حثية، فيناقض نص السؤال.</li><li>استعمال المقاومة الصرف عشرين أوماً وحدها، فيخرج كل الحل خطأً من الخطوة الأولى.</li><li>نسيان التحويل إلى مايكروفاراد في الناتج النهائي، مع أن الفاراد مقبول أيضاً إذا كتبته بشكل صحيح.</li><li>كتابة الزاوية موجبة، والصحيح سالب ثلاث وخمسين درجة لأن الخصائص سعوية.</li></ul>
+<p>ولو طُلب منك القدرة الحقيقية في السؤال السابع لكانت مربع التيار في المقاومة الكلية، ستة عشر في ثلاثين، أي أربعمئة وثمانين واط، مستهلكة في مقاومة الملف والمقاومة الصرف معاً. والقدرة الظاهرية أربعة في مئتين، أي ثمانمئة فولط أمبير، ونسبتهما صفر فاصلة ستة، وهو عامل القدرة المعطى.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>السؤال الخامس: pf = 1 و Φ = 0 و I = 2 A و Preal = 600 W و Papp = 600 VA.</li><li>في التوالي تجمع مقاومة الملف مع المقاومة الصرف: R = 30 Ω.</li><li>من pf = R/Z نجد Z = 50 Ω و I = 4 A.</li><li>خصائص سعوية تعني XL − XC سالبة: XC = 140 Ω و C = 3.57×10⁻⁵ F.</li><li>Φ = −53° والفولطية الكلية تتأخر عن التيار.</li></ul>
+</section>
+<nav><a href="../34/index.html">→ الصفحة 34</a><a href="../36/index.html">الصفحة 36 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 35. تكملة السؤال الخامس (الرنين)، والسؤال السابع: دائرة سعوية بعامل قدرة 0.6.
+عزيزي الطالب، في هذه الصفحة نكمل السؤال الخامس الذي اكتشفنا أنه دائرة رنين، ثم نحل السؤال السابع، وفيه فكرتان مهمتان: جمع مقاومة الملف مع المقاومة الصرف، واختيار الإشارة السالبة للرادة المحصلة لأن للدائرة خصائص سعوية.
+أولاً: السؤال الخامس، عامل القدرة وزاوية الطور.
+بما أن الممانعة تساوي المقاومة، مئة وخمسين أوماً، فعامل القدرة يساوي واحداً، وزاوية فرق الطور صفر، أي إن الفولطية الكلية والتيار بطور واحد.
+عامل القدرة يساوي المقاومة على الممانعة، مئة وخمسين على مئة وخمسين، يساوي واحداً، إذن زاوية فرق الطور صفر.
+المخطط الطوري للممانعة: رادة الحث مئتا أوم نحو الأعلى، ورادة السعة مئتا أوم نحو الأسفل، فتلغي إحداهما الأخرى، والرادة المحصلة صفر، وتنطبق الممانعة على المقاومة على المحور الأفقي.
+ثانياً: السؤال الخامس، التيار والقدرتان.
+التيار يساوي ثلاثمئة على مئة وخمسين، يساوي اثنين أمبير.
+القدرة الحقيقية تساوي اثنين تربيع في مئة وخمسين، تساوي ستمئة واط.
+القدرة الظاهرية تساوي اثنين في ثلاثمئة، تساوي ستمئة فولط أمبير.
+النتيجة المتوقعة: في الرنين تتساوى القدرة الحقيقية والظاهرية عددياً، لأن عامل القدرة واحد، فكل ما يجهزه المصدر يستهلك في المقاومة. وهذا التيار، اثنان أمبير، هو أكبر تيار ممكن في هذه الدائرة عند هذه الفولطية. ولو حسبنا فولطية المتسعة لوجدناها اثنين في مئتين، أي أربعمئة فولط، أكبر من فولطية المصدر نفسها، وكذلك فولطية المحث، لكنهما تلغيان إحداهما الأخرى.
+ملاحظة للامتحان: في أي مسألة توالي، إذا قيل إن الممانعة تساوي المقاومة، أو إن القدرة الحقيقية تساوي الظاهرية، أو إن عامل القدرة واحد، أو إن التيار أعظم ما يمكن، فاكتب مباشرة: الدائرة في حالة رنين، XL = XC و Z = R و Φ = 0.
+ثالثاً: السؤال السابع، النص والتهيئة.
+دائرة توالي تحتوي ملفاً مقاومته عشرة أوم ومعامل حثه صفر فاصلة خمسة هنري، ومقاومة صرفاً عشرين أوماً، ومتسعة، ومصدراً تردده مئة على باي هيرتز وفولطيته مئتا فولط. عامل القدرة صفر فاصلة ستة، وللدائرة خصائص سعوية. احسب التيار، وسعة المتسعة، وزاوية الطور مع مخطط الممانعة.
+التهيئة: في دائرة التوالي تجمع المقاومات جمعاً جبرياً عادياً، لأنها كلها بطور التيار نفسه. فمقاومة الملف تضاف إلى المقاومة الصرف. تشبيه: إذا كان في طريقك مطبان متتاليان فالإعاقة الكلية مجموعهما.
+المقاومة الكلية تساوي عشرة زائد عشرين، تساوي ثلاثين أوماً.
+ملاحظة للامتحان: خطأ شائع: نسيان مقاومة الملف واستعمال العشرين أوماً فقط. كلمة ملف مقاومته كذا تعني أن هذه المقاومة يجب أن تجمع مع أي مقاومة أخرى على التوالي.
+رابعاً: المطلوب الأول، التيار.
+لا نعرف الممانعة مباشرة، لكن نعرف عامل القدرة، وهو المقاومة على الممانعة، فنستخرج منه الممانعة، ثم التيار.
+عامل القدرة يساوي المقاومة على الممانعة، صفر فاصلة ستة يساوي ثلاثين على الممانعة، إذن الممانعة خمسون أوماً.
+التيار يساوي مئتين على خمسين، يساوي أربعة أمبيرات.
+خامساً: المطلوب الثاني، سعة المتسعة.
+الخطوة (أ): رادة الحث، وباي تختصر.
+رادة الحث تساوي اثنين باي في مئة على باي في صفر فاصلة خمسة، تساوي مئة أوم.
+الخطوة (ب): رادة السعة من قانون الممانعة. نحصل على مربع الرادة المحصلة ألف وستمئة، فجذره أربعون، لكن بأي إشارة؟ الجذر التربيعي له إشارتان، والسؤال يقول للدائرة خصائص سعوية، أي رادة السعة أكبر، فالفرق XL ناقص XC سالب. هذه هي فائدة عبارة خصائص سعوية في نص السؤال.
+خمسون تربيع يساوي ثلاثين تربيع زائد مربع الفرق، فمربع الفرق ألف وستمئة، والفرق يساوي سالب أربعين أوماً لأن الخصائص سعوية.
+مئة ناقص رادة السعة يساوي سالب أربعين، إذن رادة السعة مئة وأربعون أوماً.
+الخطوة (ج): السعة من قانون رادة السعة.
+مئة وأربعون تساوي واحداً على مئتين في السعة، إذن السعة واحد على ثمانية وعشرين ألفاً، تساوي ثلاثة فاصلة سبعة وخمسين في عشرة أس سالب خمسة فاراد، أي نحو خمسة وثلاثين فاصلة سبعة مايكروفاراد.
+سادساً: المطلوب الثالث، زاوية الطور ومخطط الممانعة.
+ظل فاي يساوي مئة ناقص مئة وأربعين على ثلاثين، أي سالب أربعة أثلاث، إذن فاي سالب ثلاث وخمسين درجة.
+وللتحقق: جتا ثلاث وخمسين صفر فاصلة ستة، وهو عامل القدرة المعطى. والمخطط: المقاومة ثلاثون أوماً أفقية، ورادة الحث مئة نحو الأعلى، ورادة السعة مئة وأربعون نحو الأسفل، والمحصلة أربعون نحو الأسفل، والممانعة خمسون أوماً وتر في الربع الرابع، تحت المحور الأفقي بزاوية ثلاث وخمسين درجة. والفولطية الكلية تتأخر عن التيار.
+سابعاً: أخطاء شائعة في السؤال السابع.
+أخذ الجذر موجباً فتصبح رادة السعة ستين أوماً، وهذا يجعل الدائرة حثية، فيناقض نص السؤال.
+استعمال المقاومة الصرف عشرين أوماً وحدها، فيخرج كل الحل خطأً من الخطوة الأولى.
+نسيان التحويل إلى مايكروفاراد في الناتج النهائي، مع أن الفاراد مقبول أيضاً إذا كتبته بشكل صحيح.
+كتابة الزاوية موجبة، والصحيح سالب ثلاث وخمسين درجة لأن الخصائص سعوية.
+ولو طُلب منك القدرة الحقيقية في السؤال السابع لكانت مربع التيار في المقاومة الكلية، ستة عشر في ثلاثين، أي أربعمئة وثمانين واط، مستهلكة في مقاومة الملف والمقاومة الصرف معاً. والقدرة الظاهرية أربعة في مئتين، أي ثمانمئة فولط أمبير، ونسبتهما صفر فاصلة ستة، وهو عامل القدرة المعطى.
+خلاصة الصفحة.
+السؤال الخامس: pf = 1 و Φ = 0 و I = 2 A و Preal = 600 W و Papp = 600 VA.
+في التوالي تجمع مقاومة الملف مع المقاومة الصرف: R = 30 Ω.
+من pf = R/Z نجد Z = 50 Ω و I = 4 A.
+خصائص سعوية تعني XL − XC سالبة: XC = 140 Ω و C = 3.57×10⁻⁵ F.
+Φ = −53° والفولطية الكلية تتأخر عن التيار.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

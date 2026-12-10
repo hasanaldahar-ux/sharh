@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص2 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 2</span>
+<h1>الفولطية الآنية والتيار الآني، ومخطط متجه الطور، والطور وفرق الطور</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/2.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نتعلم كيف تتغير الفولطية مع الزمن، وكيف نكتب التيار في دائرة تحتوي مقاومة صرفاً، ثم نتعرف على أداة مهمة جداً سنستعملها في الفصل كله، وهي مخطط متجه الطور، أو المتجه الدوار. وفي آخر الصفحة نعرّف الطور وفرق الطور.</p>
+</section>
+<section>
+<h2>أولاً: كيف تتغير الفولطية الآنية مع الزمن؟</h2>
+<p>الفولطية الآنية V هي مقدار الفولطية في لحظة واحدة معينة. وهذه الفولطية لا تبقى ثابتة، بل يتغير مقدارها وينعكس اتجاهها دورياً مع الزمن بين موجب Vm وسالب Vm، وذلك مرتين في الدورة الواحدة، كما في الشكل ثلاثة. فهي تبدأ من الصفر، وتصعد إلى Vm، ثم تنزل إلى الصفر، ثم إلى سالب Vm، ثم تعود إلى الصفر، وهكذا.</p>
+<p>والتردد الزاوي ω يرتبط بالتردد f بالعلاقة الآتية، لأن الدورة الكاملة تقابل زاوية مقدارها اثنان باي راديان، والتيار يكمل f من الدورات في الثانية:</p>
+<div class="f">ω = 2πf<small>أوميغا تساوي اثنين باي إف.</small></div>
+<p>وبالتعويض في علاقة الفولطية نحصل على صيغة ثانية لها بدلالة التردد:</p>
+<div class="f">V = Vm sin(2πf t)<small>الفولطية الآنية تساوي المقدار الأعظم في جيب اثنين باي إف تي.</small></div>
+<p>مثال سريع للتوضيح: في العراق التردد خمسون هيرتز، فيكون التردد الزاوي اثنين في باي في خمسين، أي مئة باي راديان في الثانية، وهو تقريباً ثلاثمئة وأربعة عشر راديان في الثانية.</p>
+</section>
+<section>
+<h2>ثانياً: التيار في دائرة الحمل فيها مقاومة صرف</h2>
+<p>المقاومة الصرف، أو المقاومة المثالية، هي مقاومة ليس فيها أي حث ولا سعة، مثل سلك التسخين في المدفأة أو فتيلة المصباح تقريباً. وعلى وفق قانون أوم فإن التيار يساوي الفولطية مقسومة على المقاومة، فإذا قسمنا الفولطية الآنية على R حصلنا على:</p>
+<div class="f">I = (Vm / R) sin(ωt)<small>التيار الآني يساوي في إم على آر، في جيب أوميغا تي.</small></div>
+<p>والمقدار Vm على R هو المقدار الأعظم للتيار، ونرمز له Im. إذن:</p>
+<div class="f">I = Im sin(ωt)<small>التيار الآني يساوي المقدار الأعظم للتيار في جيب أوميغا تي.</small></div>
+<p>وهذا يعني أن التيار المنساب في دائرة تيار متناوب الحمل فيها مقاومة صرف دالة جيبية أيضاً، تتغير مع الفولطية في الوقت نفسه.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;R&quot;, &quot;f&quot;: 1, &quot;Vm&quot;: 10})">🔬 شاهد الفولطية والتيار في المقاومة الصرف يتغيران معاً</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: يتغير مقدار الفولطية الآنية وينعكس اتجاهها دورياً مع الزمن بين +Vm و −Vm مرتين في الدورة الواحدة، وبما أن ω = 2πf فإن V = Vm sin(2πf t)، ووفق قانون أوم I = (Vm/R) sin(ωt)، لذا فإن التيار في دائرة الحمل فيها مقاومة صرف يعطى بالعلاقة I = Im sin(ωt) وهو دالة جيبية أيضاً.</div>
+</section>
+<section>
+<h2>ثالثاً: مخطط متجه الطور (المتجه الدوار)</h2>
+<p>السؤال: كيف يتم التعامل مع الفولطية المتناوبة والتيار المتناوب في الدوائر الكهربائية؟ المشكلة أن الكميتين تتغيران كل لحظة، فكيف نجمعهما ونقارن بينهما؟ الحل الذكي هو رسم مخطط يسمى مخطط متجه الطور، ويسمى أحياناً المتجه الدوار.</p>
+<p>تخيل عقرب ساعة، لكنه يدور بعكس اتجاه عقارب الساعة، بسرعة زاوية ثابتة ω، حول نقطة ثابتة تسمى نقطة الأصل O. وتخيل مصباحاً يسلط ضوءاً من الجانب فيظهر ظل العقرب على حائط شاقولي. طول الظل يكبر ويصغر ويصبح موجباً ثم سالباً بشكل جيبي تماماً. هذا الظل هو المقدار الآني، والعقرب نفسه هو متجه الطور. والشكل أربعة يبين متجهين طوريين، واحداً للفولطية وواحداً للتيار، يدوران معاً بالتردد الزاوي نفسه.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;R&quot;, &quot;f&quot;: 0.5, &quot;Vm&quot;: 10})">🔬 راقب المتجه الدوار وظله الذي يرسم المنحني الجيبي</button>
+<p>مثال على المسقط: لو كان طول متجه الفولطية عشرين فولطاً، وصنع مع المحور الأفقي زاوية ثلاثين درجة، فإن مسقطه على المحور الشاقولي يساوي عشرين في جيب ثلاثين، أي عشرين في نصف، فيساوي عشرة فولطات، وهذه هي الفولطية الآنية في تلك اللحظة. وعندما يصل المتجه إلى زاوية تسعين درجة يصبح المسقط عشرين فولطاً، أي المقدار الأعظم. وعندما يصل إلى مئتين وسبعين درجة يصبح المسقط سالب عشرين.</p>
+</section>
+<section>
+<h2>رابعاً: بماذا يتميز متجه الطور؟</h2>
+<ul><li>طول متجه الطور للفولطية يمثل المقدار الأعظم للفولطية المتناوبة ويرمز له Vm، وإذا كان المتجه يمثل التيار فإن طوله يمثل المقدار الأعظم للتيار ويرمز له Im.</li><li>مسقط متجه الطور على المحور الشاقولي y يمثل المقدار الآني: للفولطية V وللتيار I. فمسقط متجه الفولطية Vm sin(ωt + Φ) ومسقط متجه التيار Im sin(ωt)، و ωt زاوية الطور التي يصنعها المتجه مع المحور الأفقي x.</li><li>عند بدء الحركة، أي عند t تساوي صفراً، يكون متجه الطور منطبقاً على المحور الأفقي x.</li><li>إذا تطابق متجه الفولطية مع متجه التيار يقال إنهما يتغيران بطور واحد، أي إن زاوية فرق الطور بينهما صفر، ويحصل ذلك في الحمل ذي المقاومة الصرف.</li><li>إذا لم يتطابق المتجهان، وذلك عندما يحتوي الحمل محثاً أو متسعة أو كليهما فضلاً عن المقاومة، تتولد بينهما زاوية فرق في الطور يرمز لها Φ، وتسمى أحياناً ثابت الطور، ويتحدد مقدارها وفق نوع الحمل.</li><li>تقاس زاوية الطور ωt وزاوية فرق الطور Φ بالدرجات الستينية أو بالراديان.</li></ul>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>هذه الخصائص الست تُحفظ كما هي، وأكثرها سؤالاً: الطول يمثل المقدار الأعظم، والمسقط على المحور الشاقولي يمثل المقدار الآني.</div>
+</section>
+<section>
+<h2>خامساً: معنى أن تكون زاوية فرق الطور موجبة أو سالبة</h2>
+<p>عندما نأخذ التيار أساساً للمقارنة، أي نرسمه على المحور الأفقي، فإن إشارة Φ تخبرنا من يسبق من. إذا كانت Φ موجبة فإن متجه الطور للفولطية يسبق متجه الطور للتيار بزاوية فرق طور Φ، أي إن الفولطية تبلغ قمتها قبل التيار. وإذا كانت Φ سالبة فإن متجه الطور للفولطية يتأخر عن متجه الطور للتيار بزاوية Φ.</p>
+<p>ومثال من الحياة: عداءان يركضان حول مضمار دائري بالسرعة نفسها، لكن أحدهما بدأ قبل الآخر بربع دورة. سيبقى متقدماً عليه بربع دورة دائماً. هذا الفرق الثابت هو فرق الطور.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;L&quot;, &quot;f&quot;: 0.5, &quot;Vm&quot;: 10})">🔬 مثال على فولطية تسبق التيار، أي فرق طور موجب</button>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;C&quot;, &quot;f&quot;: 0.5, &quot;Vm&quot;: 10})">🔬 مثال على فولطية تتأخر عن التيار، أي فرق طور سالب</button>
+</section>
+<section>
+<h2>سادساً: تعريف الطور وفرق الطور</h2>
+<p>الطور: هو الحالة الحركية للجسم المهتز من ناحية الموضع واتجاه الحركة. فلكي تعرف طور البندول مثلاً يجب أن تعرف أين هو، وإلى أين يتحرك.</p>
+<p>فرق الطور: هو التغير في الحالة الحركية للجسم المهتز بين لحظتين مختلفتين، أو لجسمين في اللحظة نفسها.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>احفظ التعريفين بنصيهما: الطور هو الحالة الحركية للجسم المهتز من ناحية الموضع واتجاه الحركة، وفرق الطور هو التغير في الحالة الحركية للجسم المهتز بين لحظتين مختلفتين أو لجسمين في اللحظة نفسها.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>الفولطية الآنية تتغير بين +Vm و −Vm، و ω = 2πf، فتكون V = Vm sin(2πf t).</li><li>في المقاومة الصرف I = Im sin(ωt) حيث Im = Vm/R.</li><li>نتعامل مع الكميات المتناوبة بمخطط متجه الطور الذي يدور بعكس عقارب الساعة بتردد زاوي ثابت.</li><li>طول المتجه يمثل المقدار الأعظم، ومسقطه الشاقولي يمثل المقدار الآني.</li><li>Φ موجبة: الفولطية تسبق التيار، و Φ سالبة: الفولطية تتأخر عن التيار.</li><li>الطور: الحالة الحركية من ناحية الموضع واتجاه الحركة، وفرق الطور: التغير في هذه الحالة.</li></ul>
+</section>
+<nav><a href="../1/index.html">→ الصفحة 1</a><a href="../3/index.html">الصفحة 3 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 2. الفولطية الآنية والتيار الآني، ومخطط متجه الطور، والطور وفرق الطور.
+عزيزي الطالب، في هذه الصفحة نتعلم كيف تتغير الفولطية مع الزمن، وكيف نكتب التيار في دائرة تحتوي مقاومة صرفاً، ثم نتعرف على أداة مهمة جداً سنستعملها في الفصل كله، وهي مخطط متجه الطور، أو المتجه الدوار. وفي آخر الصفحة نعرّف الطور وفرق الطور.
+أولاً: كيف تتغير الفولطية الآنية مع الزمن؟.
+الفولطية الآنية V هي مقدار الفولطية في لحظة واحدة معينة. وهذه الفولطية لا تبقى ثابتة، بل يتغير مقدارها وينعكس اتجاهها دورياً مع الزمن بين موجب Vm وسالب Vm، وذلك مرتين في الدورة الواحدة، كما في الشكل ثلاثة. فهي تبدأ من الصفر، وتصعد إلى Vm، ثم تنزل إلى الصفر، ثم إلى سالب Vm، ثم تعود إلى الصفر، وهكذا.
+والتردد الزاوي ω يرتبط بالتردد f بالعلاقة الآتية، لأن الدورة الكاملة تقابل زاوية مقدارها اثنان باي راديان، والتيار يكمل f من الدورات في الثانية:.
+أوميغا تساوي اثنين باي إف.
+وبالتعويض في علاقة الفولطية نحصل على صيغة ثانية لها بدلالة التردد:.
+الفولطية الآنية تساوي المقدار الأعظم في جيب اثنين باي إف تي.
+مثال سريع للتوضيح: في العراق التردد خمسون هيرتز، فيكون التردد الزاوي اثنين في باي في خمسين، أي مئة باي راديان في الثانية، وهو تقريباً ثلاثمئة وأربعة عشر راديان في الثانية.
+ثانياً: التيار في دائرة الحمل فيها مقاومة صرف.
+المقاومة الصرف، أو المقاومة المثالية، هي مقاومة ليس فيها أي حث ولا سعة، مثل سلك التسخين في المدفأة أو فتيلة المصباح تقريباً. وعلى وفق قانون أوم فإن التيار يساوي الفولطية مقسومة على المقاومة، فإذا قسمنا الفولطية الآنية على R حصلنا على:.
+التيار الآني يساوي في إم على آر، في جيب أوميغا تي.
+والمقدار Vm على R هو المقدار الأعظم للتيار، ونرمز له Im. إذن:.
+التيار الآني يساوي المقدار الأعظم للتيار في جيب أوميغا تي.
+وهذا يعني أن التيار المنساب في دائرة تيار متناوب الحمل فيها مقاومة صرف دالة جيبية أيضاً، تتغير مع الفولطية في الوقت نفسه.
+ملاحظة للامتحان: الجواب: يتغير مقدار الفولطية الآنية وينعكس اتجاهها دورياً مع الزمن بين +Vm و −Vm مرتين في الدورة الواحدة، وبما أن ω = 2πf فإن V = Vm sin(2πf t)، ووفق قانون أوم I = (Vm/R) sin(ωt)، لذا فإن التيار في دائرة الحمل فيها مقاومة صرف يعطى بالعلاقة I = Im sin(ωt) وهو دالة جيبية أيضاً.
+ثالثاً: مخطط متجه الطور (المتجه الدوار).
+السؤال: كيف يتم التعامل مع الفولطية المتناوبة والتيار المتناوب في الدوائر الكهربائية؟ المشكلة أن الكميتين تتغيران كل لحظة، فكيف نجمعهما ونقارن بينهما؟ الحل الذكي هو رسم مخطط يسمى مخطط متجه الطور، ويسمى أحياناً المتجه الدوار.
+تخيل عقرب ساعة، لكنه يدور بعكس اتجاه عقارب الساعة، بسرعة زاوية ثابتة ω، حول نقطة ثابتة تسمى نقطة الأصل O. وتخيل مصباحاً يسلط ضوءاً من الجانب فيظهر ظل العقرب على حائط شاقولي. طول الظل يكبر ويصغر ويصبح موجباً ثم سالباً بشكل جيبي تماماً. هذا الظل هو المقدار الآني، والعقرب نفسه هو متجه الطور. والشكل أربعة يبين متجهين طوريين، واحداً للفولطية وواحداً للتيار، يدوران معاً بالتردد الزاوي نفسه.
+مثال على المسقط: لو كان طول متجه الفولطية عشرين فولطاً، وصنع مع المحور الأفقي زاوية ثلاثين درجة، فإن مسقطه على المحور الشاقولي يساوي عشرين في جيب ثلاثين، أي عشرين في نصف، فيساوي عشرة فولطات، وهذه هي الفولطية الآنية في تلك اللحظة. وعندما يصل المتجه إلى زاوية تسعين درجة يصبح المسقط عشرين فولطاً، أي المقدار الأعظم. وعندما يصل إلى مئتين وسبعين درجة يصبح المسقط سالب عشرين.
+رابعاً: بماذا يتميز متجه الطور؟.
+طول متجه الطور للفولطية يمثل المقدار الأعظم للفولطية المتناوبة ويرمز له Vm، وإذا كان المتجه يمثل التيار فإن طوله يمثل المقدار الأعظم للتيار ويرمز له Im.
+مسقط متجه الطور على المحور الشاقولي y يمثل المقدار الآني: للفولطية V وللتيار I. فمسقط متجه الفولطية Vm sin(ωt + Φ) ومسقط متجه التيار Im sin(ωt)، و ωt زاوية الطور التي يصنعها المتجه مع المحور الأفقي x.
+عند بدء الحركة، أي عند t تساوي صفراً، يكون متجه الطور منطبقاً على المحور الأفقي x.
+إذا تطابق متجه الفولطية مع متجه التيار يقال إنهما يتغيران بطور واحد، أي إن زاوية فرق الطور بينهما صفر، ويحصل ذلك في الحمل ذي المقاومة الصرف.
+إذا لم يتطابق المتجهان، وذلك عندما يحتوي الحمل محثاً أو متسعة أو كليهما فضلاً عن المقاومة، تتولد بينهما زاوية فرق في الطور يرمز لها Φ، وتسمى أحياناً ثابت الطور، ويتحدد مقدارها وفق نوع الحمل.
+تقاس زاوية الطور ωt وزاوية فرق الطور Φ بالدرجات الستينية أو بالراديان.
+ملاحظة للامتحان: هذه الخصائص الست تُحفظ كما هي، وأكثرها سؤالاً: الطول يمثل المقدار الأعظم، والمسقط على المحور الشاقولي يمثل المقدار الآني.
+خامساً: معنى أن تكون زاوية فرق الطور موجبة أو سالبة.
+عندما نأخذ التيار أساساً للمقارنة، أي نرسمه على المحور الأفقي، فإن إشارة Φ تخبرنا من يسبق من. إذا كانت Φ موجبة فإن متجه الطور للفولطية يسبق متجه الطور للتيار بزاوية فرق طور Φ، أي إن الفولطية تبلغ قمتها قبل التيار. وإذا كانت Φ سالبة فإن متجه الطور للفولطية يتأخر عن متجه الطور للتيار بزاوية Φ.
+ومثال من الحياة: عداءان يركضان حول مضمار دائري بالسرعة نفسها، لكن أحدهما بدأ قبل الآخر بربع دورة. سيبقى متقدماً عليه بربع دورة دائماً. هذا الفرق الثابت هو فرق الطور.
+سادساً: تعريف الطور وفرق الطور.
+الطور: هو الحالة الحركية للجسم المهتز من ناحية الموضع واتجاه الحركة. فلكي تعرف طور البندول مثلاً يجب أن تعرف أين هو، وإلى أين يتحرك.
+فرق الطور: هو التغير في الحالة الحركية للجسم المهتز بين لحظتين مختلفتين، أو لجسمين في اللحظة نفسها.
+ملاحظة للامتحان: احفظ التعريفين بنصيهما: الطور هو الحالة الحركية للجسم المهتز من ناحية الموضع واتجاه الحركة، وفرق الطور هو التغير في الحالة الحركية للجسم المهتز بين لحظتين مختلفتين أو لجسمين في اللحظة نفسها.
+خلاصة الصفحة.
+الفولطية الآنية تتغير بين +Vm و −Vm، و ω = 2πf، فتكون V = Vm sin(2πf t).
+في المقاومة الصرف I = Im sin(ωt) حيث Im = Vm/R.
+نتعامل مع الكميات المتناوبة بمخطط متجه الطور الذي يدور بعكس عقارب الساعة بتردد زاوي ثابت.
+طول المتجه يمثل المقدار الأعظم، ومسقطه الشاقولي يمثل المقدار الآني.
+Φ موجبة: الفولطية تسبق التيار، و Φ سالبة: الفولطية تتأخر عن التيار.
+الطور: الحالة الحركية من ناحية الموضع واتجاه الحركة، وفرق الطور: التغير في هذه الحالة.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص3 · الأطياف الذرية والليزر</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثامن الأطياف الذرية والليزر. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثامن · الأطياف الذرية والليزر · صفحة 3</span>
+<h1>سلسلتا براكت وفوند، والمقارنة بين السلاسل، وتعريف الطيف ومصادره</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/3.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نكمل سلاسل طيف الهيدروجين بسلسلتي براكت وفوند، ونقرأ معاً مخطط مستويات الطاقة في الشكل (8)، ثم نقارن بين السلاسل كما يطلب الوزاري، ثم نبدأ موضوعاً جديداً هو الأطياف: ما الطيف؟ وما فائدة دراسته؟ وما المصادر الضوئية المستعملة في دراسته؟</p>
+</section>
+<section>
+<h2>أولاً: سلسلتا براكت وفوند</h2>
+<ul><li>الانتقال من المستويات العليا إلى المستوى الرابع n = 4: سلسلة براكت، تقع في المنطقة تحت الحمراء وهي غير مرئية.</li><li>الانتقال من المستويات العليا إلى المستوى الخامس n = 5: سلسلة فوند، تقع في المنطقة تحت الحمراء وهي غير مرئية.</li></ul>
+<p>لاحظ أن ثلاث سلاسل من الخمس تقع في تحت الحمراء، وهي باشن وبراكت وفوند. والسبب أن المستويات العليا متقاربة جداً في الطاقة، فالقفزة بينها صغيرة، وطاقة الفوتون صغيرة، أي إن طوله الموجي طويل.</p>
+<button class="try" onclick="PHYS.open('atom',{&quot;mode&quot;: &quot;bohr&quot;, &quot;Z&quot;: 1, &quot;n_from&quot;: 6, &quot;n_to&quot;: 4})">🔬 سلسلة براكت: انتقال إلى المستوى الرابع (تحت حمراء)</button>
+<button class="try" onclick="PHYS.open('atom',{&quot;mode&quot;: &quot;bohr&quot;, &quot;Z&quot;: 1, &quot;n_from&quot;: 6, &quot;n_to&quot;: 5})">🔬 سلسلة فوند: انتقال إلى المستوى الخامس (تحت حمراء)</button>
+</section>
+<section>
+<h2>ثانياً: قراءة مخطط مستويات الطاقة، الشكل (8)</h2>
+<p>في الشكل (8) ترى المستويات مرسومة كخطوط أفقية، وطاقة كل مستوى مكتوبة بجانبه: المستوى الأول سالب ثلاثة عشر وستة من عشرة إلكترون فولط، والثاني سالب ثلاثة وأربعة من عشرة، والثالث سالب واحد وواحد وخمسون من مئة، والرابع سالب خمسة وثمانين من مئة، والخامس سالب أربعة وخمسين من مئة، والسادس سالب ثمانية وثلاثين من مئة، وفي الأعلى المستوى ما لا نهاية وطاقته صفر.</p>
+<p>لاحظ شيئين: الأول أن الفراغ بين المستوى الأول والثاني كبير جداً، بينما تتقارب المستويات كلما صعدنا، كدرجات سلم تقصر كلما ارتفعت. والثاني أن الأسهم النازلة إلى المستوى نفسه تشكل حزمة واحدة هي السلسلة. فكل الأسهم التي تنتهي عند المستوى الأول طويلة، أي فوتونات عالية الطاقة فوق بنفسجية، وهي لايمان. والأسهم المنتهية عند المستوى الثاني متوسطة، وهي بالمر المرئية. والأسهم المنتهية عند الثالث والرابع والخامس قصيرة، وهي تحت الحمراء.</p>
+<div class="f">Eₙ = −13.6 / n² eV<small>طاقة المستوى إن تساوي سالب ثلاثة عشر وستة من عشرة مقسوماً على مربع إن، بالإلكترون فولط.</small></div>
+<p>وهذه العلاقة ليست مطلوبة للحفظ، لكنها تساعدك على فهم القيم: فالمستوى الثاني سالب ثلاثة عشر وستة من عشرة مقسوماً على أربعة، أي سالب ثلاثة وأربعة من عشرة، وهكذا.</p>
+<p>ولنتدرب على قراءة المخطط بمثال: إذا هبط الإلكترون من المستوى الثالث إلى المستوى الثاني، فإن طاقة الفوتون تساوي سالب واحد وواحد وخمسين من مئة ناقص سالب ثلاثة وأربعة من عشرة، أي واحداً وتسعة وثمانين من مئة إلكترون فولط تقريباً. هذا الفوتون يقع في الضوء المرئي، وهو الخط الأحمر المشهور في طيف الهيدروجين، وهو أول خطوط سلسلة بالمر. أما إذا هبط من المستوى الثاني إلى الأول فطاقة الفوتون نحو عشرة وعشرين من مئة إلكترون فولط، وهي أكبر بكثير من طاقة الضوء المرئي، لذلك يقع الفوتون في فوق البنفسجي، وهو أول خطوط سلسلة لايمان.</p>
+<p>وتذكر العلاقة العكسية بين الطاقة والطول الموجي: كلما زادت طاقة الفوتون قصر طوله الموجي. لذلك فإن الترتيب من الأقصر طولاً موجياً إلى الأطول هو: لايمان ثم بالمر ثم باشن ثم براكت ثم فوند. وهذا الترتيب نفسه ترتيب الطاقة من الأكبر إلى الأصغر.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>صيغة وزارية أخرى: «اذكر سلاسل طيف ذرة الهيدروجين» والجواب بخمس كلمات بالترتيب: لايمان، بالمر، باشن، براكت، فوند. ولحفظ الترتيب تذكر أن رقم المستوى النهائي هو ترتيب السلسلة.</div>
+</section>
+<section>
+<h2>ثالثاً: المقارنة بين سلسلة لايمان وبالمر وباشن</h2>
+<p>سؤال المقارنة جاء وزارياً في ألفين وتسعة عشر وألفين وواحد وعشرين وألفين وخمسة وعشرين. والمقارنة تكون من حيثين:</p>
+<ul><li>من حيث كيفية نشوئها: لايمان من انتقال الإلكترون من المستويات العليا إلى المستوى الأول، وبالمر إلى المستوى الثاني، وباشن إلى المستوى الثالث.</li><li>من حيث مدى تردداتها: لايمان في المنطقة فوق البنفسجية وهي غير مرئية، وبالمر في المنطقة المرئية وتمتد حتى فوق البنفسجية، وباشن في المنطقة تحت الحمراء وهي غير مرئية.</li></ul>
+<button class="try" onclick="PHYS.open('atom',{&quot;mode&quot;: &quot;bohr&quot;, &quot;Z&quot;: 1, &quot;n_from&quot;: 4, &quot;n_to&quot;: 3})">🔬 سلسلة باشن: قارن طول هذا السهم بسهم لايمان</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا جاء السؤال «ما الفرق بين سلسلة بالمر وسلسلة باشن» فاكتب العمودين الثاني والثالث من الجدول فقط. والمقارنة الوزارية تكتب في جدول من حيث كيفية النشوء ومدى الترددات.</div>
+</section>
+<section>
+<h2>رابعاً: تعريف الطيف</h2>
+<p>هل رأيت قوس المطر بعد المطر؟ أو ضوء الشمس وهو يمر في قطعة زجاج مثلثة فتظهر ألوان على الجدار؟ هذا هو الطيف. الضوء الأبيض ليس لوناً واحداً، بل خليط من ألوان كثيرة، والموشور يفصلها لأن كل لون ينكسر بزاوية مختلفة. وهذا ما لاحظه نيوتن في أواخر القرن السابع عشر: ضوء الشمس الساقط على موشور زجاجي يتحلل إلى مركباته السبعة، وهي ألوان الطيف الشمسي.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف الطيف (وزاري ألفين وثلاثة وعشرين، الدور الأول): سلسلة الترددات الضوئية الناتجة من تحليل حزمة من الضوء الأبيض بوساطة موشور.</div>
+</section>
+<section>
+<h2>خامساً: فائدة دراسة الأطياف</h2>
+<p>تخيل محققاً لا يستطيع دخول الغرفة لكنه يستطيع أن يرى بصمات الأصابع على الباب، فيعرف من دخلها. الطيف هو بصمة الذرة. ولذلك تعد دراسة الطيف الذري من أهم الدراسات التي أدت إلى معرفة التركيب الذري والجزيئي للمادة، ويتم ذلك بتحليل الضوء الصادر عن المواد ودراسة طيفها باستعمال جهاز يسمى المطياف.</p>
+<p>والمطياف جهاز يتكون في أبسط صوره من شق ضيق يمر منه الضوء، وعدسة تجعل الحزمة متوازية، وموشور أو محزز يحلل الضوء إلى أطواله الموجية، ثم شاشة أو منظار نرى فيه الطيف. ومن مقارنة الطيف الذي نراه بأطياف العناصر المعروفة نعرف ممّ تتكون المادة، حتى لو كانت نجماً يبعد عنا ملايين الكيلومترات.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: تعد دراسة الطيف الذري من أهم الدراسات التي أدت إلى معرفة التركيب الذري والجزيئي للمادة، ويتم ذلك بتحليل الضوء الصادر عن المواد ودراسة طيفها باستعمال المطياف.</div>
+</section>
+<section>
+<h2>سادساً: المصادر الضوئية المستعملة في دراسة الأطياف</h2>
+<p>لكي ندرس طيف مادة يجب أن نجعلها تبعث ضوءاً، وهناك طريقتان رئيستان، ولذلك المصادر نوعان:</p>
+<ul><li>مصادر حرارية: تشع ضوءاً نتيجة ارتفاع درجة حرارتها، مثل الشمس ومصابيح التنكستن والأقواس الكهربائية. تذكر قطعة الحديد في يد الحداد، تحمر ثم تبيض كلما سخنت.</li><li>مصادر تعتمد على التفريغ الكهربائي خلال الغازات: مثل أنابيب التفريغ الكهربائي عند ضغط منخفض، ومن أمثلتها اللافتات المضيئة الملونة في الشوارع.</li></ul>
+<button class="try" onclick="PHYS.open('atom',{&quot;mode&quot;: &quot;spectra&quot;, &quot;kind&quot;: &quot;emis&quot;, &quot;el&quot;: &quot;Hg&quot;})">🔬 مصدر بالتفريغ الكهربائي: أنبوبة بخار الزئبق وطيفها</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>هذا السؤال تكرر وزارياً في ألفين وأربعة عشر وألفين وواحد وعشرين وألفين وأربعة وعشرين. اكتب النوعين مع الأمثلة: مصادر حرارية كالشمس ومصابيح التنكستن والأقواس الكهربائية، ومصادر التفريغ الكهربائي خلال الغازات كأنابيب التفريغ عند ضغط منخفض.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>براكت إلى n = 4 وفوند إلى n = 5، وكلتاهما تحت حمراء غير مرئية.</li><li>المستويات تتقارب كلما صعدنا، وطاقة المستوى ما لا نهاية صفر.</li><li>المقارنة بين السلاسل من حيث النشوء (المستوى النهائي) ومدى الترددات.</li><li>الطيف: سلسلة الترددات الضوئية الناتجة من تحليل الضوء الأبيض بموشور.</li><li>دراسة الأطياف كشفت التركيب الذري والجزيئي، وتتم بالمطياف.</li><li>المصادر: حرارية، وتفريغ كهربائي خلال الغازات عند ضغط منخفض.</li></ul>
+</section>
+<nav><a href="../2/index.html">→ الصفحة 2</a><a href="../4/index.html">الصفحة 4 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 3. سلسلتا براكت وفوند، والمقارنة بين السلاسل، وتعريف الطيف ومصادره.
+عزيزي الطالب، في هذه الصفحة نكمل سلاسل طيف الهيدروجين بسلسلتي براكت وفوند، ونقرأ معاً مخطط مستويات الطاقة في الشكل (8)، ثم نقارن بين السلاسل كما يطلب الوزاري، ثم نبدأ موضوعاً جديداً هو الأطياف: ما الطيف؟ وما فائدة دراسته؟ وما المصادر الضوئية المستعملة في دراسته؟.
+أولاً: سلسلتا براكت وفوند.
+الانتقال من المستويات العليا إلى المستوى الرابع n = 4: سلسلة براكت، تقع في المنطقة تحت الحمراء وهي غير مرئية.
+الانتقال من المستويات العليا إلى المستوى الخامس n = 5: سلسلة فوند، تقع في المنطقة تحت الحمراء وهي غير مرئية.
+لاحظ أن ثلاث سلاسل من الخمس تقع في تحت الحمراء، وهي باشن وبراكت وفوند. والسبب أن المستويات العليا متقاربة جداً في الطاقة، فالقفزة بينها صغيرة، وطاقة الفوتون صغيرة، أي إن طوله الموجي طويل.
+ثانياً: قراءة مخطط مستويات الطاقة، الشكل (8).
+في الشكل (8) ترى المستويات مرسومة كخطوط أفقية، وطاقة كل مستوى مكتوبة بجانبه: المستوى الأول سالب ثلاثة عشر وستة من عشرة إلكترون فولط، والثاني سالب ثلاثة وأربعة من عشرة، والثالث سالب واحد وواحد وخمسون من مئة، والرابع سالب خمسة وثمانين من مئة، والخامس سالب أربعة وخمسين من مئة، والسادس سالب ثمانية وثلاثين من مئة، وفي الأعلى المستوى ما لا نهاية وطاقته صفر.
+لاحظ شيئين: الأول أن الفراغ بين المستوى الأول والثاني كبير جداً، بينما تتقارب المستويات كلما صعدنا، كدرجات سلم تقصر كلما ارتفعت. والثاني أن الأسهم النازلة إلى المستوى نفسه تشكل حزمة واحدة هي السلسلة. فكل الأسهم التي تنتهي عند المستوى الأول طويلة، أي فوتونات عالية الطاقة فوق بنفسجية، وهي لايمان. والأسهم المنتهية عند المستوى الثاني متوسطة، وهي بالمر المرئية. والأسهم المنتهية عند الثالث والرابع والخامس قصيرة، وهي تحت الحمراء.
+طاقة المستوى إن تساوي سالب ثلاثة عشر وستة من عشرة مقسوماً على مربع إن، بالإلكترون فولط.
+وهذه العلاقة ليست مطلوبة للحفظ، لكنها تساعدك على فهم القيم: فالمستوى الثاني سالب ثلاثة عشر وستة من عشرة مقسوماً على أربعة، أي سالب ثلاثة وأربعة من عشرة، وهكذا.
+ولنتدرب على قراءة المخطط بمثال: إذا هبط الإلكترون من المستوى الثالث إلى المستوى الثاني، فإن طاقة الفوتون تساوي سالب واحد وواحد وخمسين من مئة ناقص سالب ثلاثة وأربعة من عشرة، أي واحداً وتسعة وثمانين من مئة إلكترون فولط تقريباً. هذا الفوتون يقع في الضوء المرئي، وهو الخط الأحمر المشهور في طيف الهيدروجين، وهو أول خطوط سلسلة بالمر. أما إذا هبط من المستوى الثاني إلى الأول فطاقة الفوتون نحو عشرة وعشرين من مئة إلكترون فولط، وهي أكبر بكثير من طاقة الضوء المرئي، لذلك يقع الفوتون في فوق البنفسجي، وهو أول خطوط سلسلة لايمان.
+وتذكر العلاقة العكسية بين الطاقة والطول الموجي: كلما زادت طاقة الفوتون قصر طوله الموجي. لذلك فإن الترتيب من الأقصر طولاً موجياً إلى الأطول هو: لايمان ثم بالمر ثم باشن ثم براكت ثم فوند. وهذا الترتيب نفسه ترتيب الطاقة من الأكبر إلى الأصغر.
+ملاحظة للامتحان: صيغة وزارية أخرى: «اذكر سلاسل طيف ذرة الهيدروجين» والجواب بخمس كلمات بالترتيب: لايمان، بالمر، باشن، براكت، فوند. ولحفظ الترتيب تذكر أن رقم المستوى النهائي هو ترتيب السلسلة.
+ثالثاً: المقارنة بين سلسلة لايمان وبالمر وباشن.
+سؤال المقارنة جاء وزارياً في ألفين وتسعة عشر وألفين وواحد وعشرين وألفين وخمسة وعشرين. والمقارنة تكون من حيثين:.
+من حيث كيفية نشوئها: لايمان من انتقال الإلكترون من المستويات العليا إلى المستوى الأول، وبالمر إلى المستوى الثاني، وباشن إلى المستوى الثالث.
+من حيث مدى تردداتها: لايمان في المنطقة فوق البنفسجية وهي غير مرئية، وبالمر في المنطقة المرئية وتمتد حتى فوق البنفسجية، وباشن في المنطقة تحت الحمراء وهي غير مرئية.
+ملاحظة للامتحان: إذا جاء السؤال «ما الفرق بين سلسلة بالمر وسلسلة باشن» فاكتب العمودين الثاني والثالث من الجدول فقط. والمقارنة الوزارية تكتب في جدول من حيث كيفية النشوء ومدى الترددات.
+رابعاً: تعريف الطيف.
+هل رأيت قوس المطر بعد المطر؟ أو ضوء الشمس وهو يمر في قطعة زجاج مثلثة فتظهر ألوان على الجدار؟ هذا هو الطيف. الضوء الأبيض ليس لوناً واحداً، بل خليط من ألوان كثيرة، والموشور يفصلها لأن كل لون ينكسر بزاوية مختلفة. وهذا ما لاحظه نيوتن في أواخر القرن السابع عشر: ضوء الشمس الساقط على موشور زجاجي يتحلل إلى مركباته السبعة، وهي ألوان الطيف الشمسي.
+ملاحظة للامتحان: تعريف الطيف (وزاري ألفين وثلاثة وعشرين، الدور الأول): سلسلة الترددات الضوئية الناتجة من تحليل حزمة من الضوء الأبيض بوساطة موشور.
+خامساً: فائدة دراسة الأطياف.
+تخيل محققاً لا يستطيع دخول الغرفة لكنه يستطيع أن يرى بصمات الأصابع على الباب، فيعرف من دخلها. الطيف هو بصمة الذرة. ولذلك تعد دراسة الطيف الذري من أهم الدراسات التي أدت إلى معرفة التركيب الذري والجزيئي للمادة، ويتم ذلك بتحليل الضوء الصادر عن المواد ودراسة طيفها باستعمال جهاز يسمى المطياف.
+والمطياف جهاز يتكون في أبسط صوره من شق ضيق يمر منه الضوء، وعدسة تجعل الحزمة متوازية، وموشور أو محزز يحلل الضوء إلى أطواله الموجية، ثم شاشة أو منظار نرى فيه الطيف. ومن مقارنة الطيف الذي نراه بأطياف العناصر المعروفة نعرف ممّ تتكون المادة، حتى لو كانت نجماً يبعد عنا ملايين الكيلومترات.
+ملاحظة للامتحان: الجواب الوزاري: تعد دراسة الطيف الذري من أهم الدراسات التي أدت إلى معرفة التركيب الذري والجزيئي للمادة، ويتم ذلك بتحليل الضوء الصادر عن المواد ودراسة طيفها باستعمال المطياف.
+سادساً: المصادر الضوئية المستعملة في دراسة الأطياف.
+لكي ندرس طيف مادة يجب أن نجعلها تبعث ضوءاً، وهناك طريقتان رئيستان، ولذلك المصادر نوعان:.
+مصادر حرارية: تشع ضوءاً نتيجة ارتفاع درجة حرارتها، مثل الشمس ومصابيح التنكستن والأقواس الكهربائية. تذكر قطعة الحديد في يد الحداد، تحمر ثم تبيض كلما سخنت.
+مصادر تعتمد على التفريغ الكهربائي خلال الغازات: مثل أنابيب التفريغ الكهربائي عند ضغط منخفض، ومن أمثلتها اللافتات المضيئة الملونة في الشوارع.
+ملاحظة للامتحان: هذا السؤال تكرر وزارياً في ألفين وأربعة عشر وألفين وواحد وعشرين وألفين وأربعة وعشرين. اكتب النوعين مع الأمثلة: مصادر حرارية كالشمس ومصابيح التنكستن والأقواس الكهربائية، ومصادر التفريغ الكهربائي خلال الغازات كأنابيب التفريغ عند ضغط منخفض.
+خلاصة الصفحة.
+براكت إلى n = 4 وفوند إلى n = 5، وكلتاهما تحت حمراء غير مرئية.
+المستويات تتقارب كلما صعدنا، وطاقة المستوى ما لا نهاية صفر.
+المقارنة بين السلاسل من حيث النشوء (المستوى النهائي) ومدى الترددات.
+الطيف: سلسلة الترددات الضوئية الناتجة من تحليل الضوء الأبيض بموشور.
+دراسة الأطياف كشفت التركيب الذري والجزيئي، وتتم بالمطياف.
+المصادر: حرارية، وتفريغ كهربائي خلال الغازات عند ضغط منخفض.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

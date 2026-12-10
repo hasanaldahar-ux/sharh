@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص17 · المتسعات</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الأول المتسعات. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الأول · المتسعات · صفحة 17</span>
+<h1>أسئلة الفصل: الطاقة وفرق الجهد، وثابت العزل، وربط المتسعات، وإبعاد الصفيحتين</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/17.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، نكمل في هذه الصفحة حل اختيارات السؤال الأول من أسئلة الفصل، مع صيغها الوزارية المتعددة. ستلاحظ أن الوزارة تعيد السؤال نفسه وتغير الأرقام فقط، فإذا أتقنت طريقة الحل حللت أي صيغة. والأسئلة هنا ثلاثة أنواع: إيجاد فرق الجهد من الطاقة، وإيجاد ثابت العزل من زيادة السعة، واختيار طريقة ربط المتسعات، ثم سؤال المتسعة المتصلة بالبطارية التي تبعد صفيحتاها.</p>
+<div class="quiz"><div class="simt">📝 اختبر نفسك: اضغط على الإجابة التي تراها صحيحة</div><div class="q"><div class="qq">1. متسعة سعتها (60μF)، لكي تختزن طاقة في مجالها الكهربائي مقدارها (4.8J) يتطلب ربطها بمصدر فرق جهده مستمر يساوي:</div><div class="qo"><button data-ok="0">a) 600 V</button><button data-ok="0">b) 350 V</button><button data-ok="1">c) 400 V</button><button data-ok="0">d) 250 V</button></div><div class="qw">✓ (ΔV)² = 2×4.8/(60×10⁻⁶) = 16×10⁴، فيكون ΔV = 400 V.</div></div><div class="q"><div class="qq">2. متسعة سعتها (40μF)، لكي تختزن طاقة في مجالها الكهربائي مقدارها (7.2J) يتطلب ربطها بمصدر فرق جهده مستمر يساوي:</div><div class="qo"><button data-ok="1">a) 600 V</button><button data-ok="0">b) 150 V</button><button data-ok="0">c) 160 V</button><button data-ok="0">d) 120 V</button></div><div class="qw">✓ (ΔV)² = 2×7.2/(40×10⁻⁶) = 36×10⁴، فيكون ΔV = 600 V.</div></div><div class="q"><div class="qq">3. متسعة ذات الصفيحتين المتوازيتين سعتها (50μF)، الهواء يملأ الحيز بين صفيحتيها، إذا أدخلت مادة عازلة بين صفيحتيها ازدادت سعتها بمقدار (60μF)، فإن ثابت عزل تلك المادة يساوي:</div><div class="qo"><button data-ok="0">a) 0.45</button><button data-ok="0">b) 0.55</button><button data-ok="0">c) 1.1</button><button data-ok="1">d) 2.2</button></div><div class="qw">✓ Ck = 50 + 60 = 110 μF، و k = Ck/C = 110/50 = 2.2.</div></div><div class="q"><div class="qq">4. متسعة ذات الصفيحتين المتوازيتين سعتها (40μF)، الهواء يملأ الحيز بين صفيحتيها، إذا أدخلت مادة عازلة بين صفيحتيها ازدادت سعتها بمقدار (70μF)، فإن ثابت عزل تلك المادة يساوي:</div><div class="qo"><button data-ok="0">a) 1.4</button><button data-ok="0">b) 0.71</button><button data-ok="1">c) 2.75</button><button data-ok="0">d) 2.2</button></div><div class="qw">✓ Ck = 40 + 70 = 110 μF، و k = 110/40 = 2.75.</div></div><div class="q"><div class="qq">5. متسعة ذات الصفيحتين المتوازيتين سعتها (30μF)، الهواء يملأ الحيز بين صفيحتيها، إذا أدخلت مادة عازلة بين صفيحتيها ازدادت سعتها بمقدار (60μF)، فإن ثابت عزل تلك المادة يساوي:</div><div class="qo"><button data-ok="0">a) 5</button><button data-ok="0">b) 4</button><button data-ok="1">c) 3</button><button data-ok="0">d) 2</button></div><div class="qw">✓ Ck = 30 + 60 = 90 μF، و k = 90/30 = 3.</div></div><div class="q"><div class="qq">6. وأنت في المختبر تحتاج إلى متسعة سعتها (10μF) والمتوافر لديك مجموعة من المتسعات المتماثلة من ذوات السعة (15μF)، فإن عدد المتسعات التي تحتاجها وطريقة الربط التي تختارها هي:</div><div class="qo"><button data-ok="0">a) (العدد 4) تربط جميعاً على التوالي.</button><button data-ok="0">b) (العدد 6) تربط جميعاً على التوازي.</button><button data-ok="0">c) (العدد 3) اثنان منها تربط على التوالي ومجموعتهما تربط مع الثالثة على التوازي.</button><button data-ok="1">d) (العدد 3) اثنان منها تربط على التوازي ومجموعتهما تربط مع الثالثة على التوالي.</button></div><div class="qw">✓ اثنتان على التوازي تعطيان 30 μF، ومع الثالثة على التوالي: (30 × 15)/(30 + 15) = 10 μF.</div></div><div class="q"><div class="qq">7. متسعة ذات الصفيحتين المتوازيتين ربطت صفيحتاها بين قطبي بطارية تجهز فرق جهد ثابت، فإذا أبعدت الصفيحتان عن بعضهما قليلاً مع بقاء البطارية موصولة بهما فإن مقدار المجال الكهربائي بين الصفيحتين:</div><div class="qo"><button data-ok="0">a) يزداد والشحنة المختزنة في أي من صفيحتيها تزداد</button><button data-ok="1">b) يقل والشحنة المختزنة في أي من صفيحتيها تقل</button><button data-ok="0">c) يبقى ثابتاً والشحنة المختزنة في أي من صفيحتيها تبقى ثابتة</button><button data-ok="0">d) يبقى ثابتاً والشحنة المختزنة في أي من صفيحتيها تزداد</button></div><div class="qw">✓ E = ΔV/d يقل بزيادة d و ΔV ثابت، و C ∝ 1/d تقل فتقل Q = CΔV.</div></div></div>
+</section>
+<section>
+<h2>أولاً: مسائل فرق الجهد من الطاقة</h2>
+<p>الفقرة الأولى: السعة ستون مايكروفاراد والطاقة أربعة فاصلة ثمانية جول. نطبق القاعدة: مربع فرق الجهد يساوي اثنين في الطاقة على السعة، أي تسعة فاصلة ستة على ستين في عشرة أس سالب ستة. وتسعة فاصلة ستة على ستين تساوي صفراً فاصلة ستة عشر، فيكون الناتج ستة عشر في عشرة أس أربعة. والجذر أربعة في عشرة أس اثنين، أي أربعمئة فولط.</p>
+<div class="f">(ΔV)² = (2 × 4.8) / (60×10⁻⁶) = 16×10⁴ ⟹ ΔV = 400 V<small>مربع فرق الجهد يساوي ستة عشر في عشرة أس أربعة، ففرق الجهد أربعمئة فولط.</small></div>
+<p>الفقرة الثانية: السعة أربعون مايكروفاراد والطاقة سبعة فاصلة اثنين جول. اثنان في سبعة فاصلة اثنين يساوي أربعة عشر فاصلة أربعة، وعلى أربعين يساوي صفراً فاصلة ستة وثلاثين، فيكون مربع فرق الجهد ستة وثلاثين في عشرة أس أربعة، والجذر ستمئة فولط.</p>
+<div class="f">(ΔV)² = (2 × 7.2) / (40×10⁻⁶) = 36×10⁴ ⟹ ΔV = 600 V<small>مربع فرق الجهد يساوي ستة وثلاثين في عشرة أس أربعة، ففرق الجهد ستمئة فولط.</small></div>
+</section>
+<section>
+<h2>ثانياً: مسائل ثابت العزل</h2>
+<p>انتبه إلى كلمة ازدادت سعتها بمقدار، فهي تعني أن الزيادة تضاف إلى السعة الأصلية، لا أن السعة الجديدة تساوي هذا المقدار. فالسعة بوجود العازل تساوي السعة الأصلية زائد الزيادة. ثم نقسمها على السعة الأصلية فنحصل على ثابت العزل.</p>
+<div class="f">Ck = C + ΔC ، k = Ck / C<small>السعة بوجود العازل تساوي السعة الأصلية زائد الزيادة، وثابت العزل يساوي السعة الجديدة على الأصلية.</small></div>
+<p>في الفقرة الخامسة: خمسون زائد ستين يساوي مئة وعشرة، وعلى خمسين يساوي اثنين فاصلة اثنين. ومن قسم ستين على خمسين حصل على واحد فاصلة اثنين، ومن قسم خمسين على مئة وعشرة حصل على صفر فاصلة خمسة وأربعين، وكلاهما فخ. وتذكر أن ثابت العزل لا يكون أقل من واحد أبداً، فالخياران صفر فاصلة خمسة وأربعون وصفر فاصلة خمسة وخمسون مستبعدان فوراً. وفي صيغة الأربعين والسبعين: مئة وعشرة على أربعين تساوي اثنين فاصلة خمسة وسبعين. وفي صيغة الثلاثين والستين: تسعون على ثلاثين تساوي ثلاثة.</p>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;geom&quot;, &quot;A&quot;: 200, &quot;d&quot;: 2, &quot;V&quot;: 120, &quot;mat&quot;: &quot;paper&quot;, &quot;ins&quot;: 1, &quot;conn&quot;: true})">🔬 أدخل الورق المشمع (k = 3.7) ولاحظ أن السعة الجديدة تساوي k في السعة القديمة</button>
+</section>
+<section>
+<h2>ثالثاً: الفقرة السادسة، عشرة مايكروفاراد من متسعات سعة كل منها خمسة عشر</h2>
+<p>نحتاج سعة أصغر من خمسة عشر، إذن لا بد من ربط توالٍ. لكن التوالي وحده للمتماثلة يعطي C على n، أي سبعة فاصلة خمسة لاثنتين، وخمسة لثلاث، ولا يعطي عشرة. فنجرب الخلط. الخيار d: اثنتان على التوازي تعطيان ثلاثين، ثم مع الثالثة على التوالي: حاصل الضرب على المجموع، أي ثلاثين في خمسة عشر على خمسة وأربعين، أي أربعمئة وخمسين على خمسة وأربعين، فتساوي عشرة مايكروفاراد. وهذا هو المطلوب.</p>
+<div class="f">Ceq = (30 × 15) / (30 + 15) = 450 / 45 = 10 μF<small>السعة المكافئة تساوي ثلاثين في خمسة عشر على خمسة وأربعين، تساوي عشرة مايكروفاراد.</small></div>
+<p>وللتحقق من البدائل: الخيار c يعطي سبعة فاصلة خمسة زائد خمسة عشر، أي اثنين وعشرين فاصلة خمسة. والخيار a يعطي خمسة عشر على أربعة، أي ثلاثة فاصلة خمسة وسبعين. والخيار b يعطي ستة في خمسة عشر، أي تسعين. فالجواب d.</p>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;combo&quot;, &quot;type&quot;: &quot;series&quot;, &quot;V&quot;: 12, &quot;n&quot;: 2, &quot;c1&quot;: 12, &quot;c2&quot;: 6})">🔬 تحقق من قانون حاصل الضرب على المجموع: 12 و 6 على التوالي تعطيان 4 µF</button>
+</section>
+<section>
+<h2>رابعاً: الفقرة السابعة، إبعاد الصفيحتين والبطارية متصلة</h2>
+<p>البطارية متصلة، إذن فرق الجهد ثابت. المجال يساوي فرق الجهد على البعد، والبعد ازداد، فيقل المجال. والسعة تقل لأنها تتناسب عكسياً مع البعد، والشحنة تساوي السعة في فرق الجهد الثابت، فتقل. فالجواب b: يقل والشحنة تقل. وانتبه إلى الخيار c، يبقى ثابتاً، فهو يصح لو كانت المتسعة مفصولة بالنسبة للمجال والشحنة معاً، لا في هذا السؤال.</p>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;geom&quot;, &quot;A&quot;: 200, &quot;d&quot;: 1, &quot;V&quot;: 120, &quot;mat&quot;: &quot;air&quot;, &quot;ins&quot;: 0, &quot;conn&quot;: true})">🔬 البطارية متصلة: زد d ولاحظ نقصان المجال والشحنة</button>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>مسائل الطاقة: (ΔV)² = 2PE/C؛ 60μF و 4.8J تعطي 400V، و 40μF و 7.2J تعطي 600V.</li><li>ازدادت السعة بمقدار: Ck = C + الزيادة، ثم k = Ck/C؛ والنتائج 2.2 و 2.75 و 3.</li><li>ثابت العزل لا يقل عن واحد، فاستبعد أي خيار أقل من واحد.</li><li>10μF من متسعات 15μF: اثنتان على التوازي ومجموعتهما على التوالي مع الثالثة.</li><li>متصلة وأبعدت الصفيحتان: يقل المجال وتقل الشحنة.</li></ul>
+</section>
+<nav><a href="../16/index.html">→ الصفحة 16</a><a href="../18/index.html">الصفحة 18 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 17. أسئلة الفصل: الطاقة وفرق الجهد، وثابت العزل، وربط المتسعات، وإبعاد الصفيحتين.
+عزيزي الطالب، نكمل في هذه الصفحة حل اختيارات السؤال الأول من أسئلة الفصل، مع صيغها الوزارية المتعددة. ستلاحظ أن الوزارة تعيد السؤال نفسه وتغير الأرقام فقط، فإذا أتقنت طريقة الحل حللت أي صيغة. والأسئلة هنا ثلاثة أنواع: إيجاد فرق الجهد من الطاقة، وإيجاد ثابت العزل من زيادة السعة، واختيار طريقة ربط المتسعات، ثم سؤال المتسعة المتصلة بالبطارية التي تبعد صفيحتاها.
+الفقرة الأولى: متسعة سعتها (60μF)، لكي تختزن طاقة في مجالها الكهربائي مقدارها (4.8J) يتطلب ربطها بمصدر فرق جهده مستمر يساوي. الجواب الصحيح: 400 V. والسبب: (ΔV)² = 2×4.8/(60×10⁻⁶) = 16×10⁴، فيكون ΔV = 400 V.
+الفقرة الثانية: متسعة سعتها (40μF)، لكي تختزن طاقة في مجالها الكهربائي مقدارها (7.2J) يتطلب ربطها بمصدر فرق جهده مستمر يساوي. الجواب الصحيح: 600 V. والسبب: (ΔV)² = 2×7.2/(40×10⁻⁶) = 36×10⁴، فيكون ΔV = 600 V.
+الفقرة الثالثة: متسعة ذات الصفيحتين المتوازيتين سعتها (50μF)، الهواء يملأ الحيز بين صفيحتيها، إذا أدخلت مادة عازلة بين صفيحتيها ازدادت سعتها بمقدار (60μF)، فإن ثابت عزل تلك المادة يساوي. الجواب الصحيح: 2.2. والسبب: Ck = 50 + 60 = 110 μF، و k = Ck/C = 110/50 = 2.2.
+الفقرة الرابعة: متسعة ذات الصفيحتين المتوازيتين سعتها (40μF)، الهواء يملأ الحيز بين صفيحتيها، إذا أدخلت مادة عازلة بين صفيحتيها ازدادت سعتها بمقدار (70μF)، فإن ثابت عزل تلك المادة يساوي. الجواب الصحيح: 2.75. والسبب: Ck = 40 + 70 = 110 μF، و k = 110/40 = 2.75.
+الفقرة الخامسة: متسعة ذات الصفيحتين المتوازيتين سعتها (30μF)، الهواء يملأ الحيز بين صفيحتيها، إذا أدخلت مادة عازلة بين صفيحتيها ازدادت سعتها بمقدار (60μF)، فإن ثابت عزل تلك المادة يساوي. الجواب الصحيح: 3. والسبب: Ck = 30 + 60 = 90 μF، و k = 90/30 = 3.
+الفقرة السادسة: وأنت في المختبر تحتاج إلى متسعة سعتها (10μF) والمتوافر لديك مجموعة من المتسعات المتماثلة من ذوات السعة (15μF)، فإن عدد المتسعات التي تحتاجها وطريقة الربط التي تختارها هي. الجواب الصحيح: (العدد 3) اثنان منها تربط على التوازي ومجموعتهما تربط مع الثالثة على التوالي.. والسبب: اثنتان على التوازي تعطيان 30 μF، ومع الثالثة على التوالي: (30 × 15)/(30 + 15) = 10 μF.
+الفقرة السابعة: متسعة ذات الصفيحتين المتوازيتين ربطت صفيحتاها بين قطبي بطارية تجهز فرق جهد ثابت، فإذا أبعدت الصفيحتان عن بعضهما قليلاً مع بقاء البطارية موصولة بهما فإن مقدار المجال الكهربائي بين الصفيحتين. الجواب الصحيح: يقل والشحنة المختزنة في أي من صفيحتيها تقل. والسبب: E = ΔV/d يقل بزيادة d و ΔV ثابت، و C ∝ 1/d تقل فتقل Q = CΔV.
+أولاً: مسائل فرق الجهد من الطاقة.
+الفقرة الأولى: السعة ستون مايكروفاراد والطاقة أربعة فاصلة ثمانية جول. نطبق القاعدة: مربع فرق الجهد يساوي اثنين في الطاقة على السعة، أي تسعة فاصلة ستة على ستين في عشرة أس سالب ستة. وتسعة فاصلة ستة على ستين تساوي صفراً فاصلة ستة عشر، فيكون الناتج ستة عشر في عشرة أس أربعة. والجذر أربعة في عشرة أس اثنين، أي أربعمئة فولط.
+مربع فرق الجهد يساوي ستة عشر في عشرة أس أربعة، ففرق الجهد أربعمئة فولط.
+الفقرة الثانية: السعة أربعون مايكروفاراد والطاقة سبعة فاصلة اثنين جول. اثنان في سبعة فاصلة اثنين يساوي أربعة عشر فاصلة أربعة، وعلى أربعين يساوي صفراً فاصلة ستة وثلاثين، فيكون مربع فرق الجهد ستة وثلاثين في عشرة أس أربعة، والجذر ستمئة فولط.
+مربع فرق الجهد يساوي ستة وثلاثين في عشرة أس أربعة، ففرق الجهد ستمئة فولط.
+ثانياً: مسائل ثابت العزل.
+انتبه إلى كلمة ازدادت سعتها بمقدار، فهي تعني أن الزيادة تضاف إلى السعة الأصلية، لا أن السعة الجديدة تساوي هذا المقدار. فالسعة بوجود العازل تساوي السعة الأصلية زائد الزيادة. ثم نقسمها على السعة الأصلية فنحصل على ثابت العزل.
+السعة بوجود العازل تساوي السعة الأصلية زائد الزيادة، وثابت العزل يساوي السعة الجديدة على الأصلية.
+في الفقرة الخامسة: خمسون زائد ستين يساوي مئة وعشرة، وعلى خمسين يساوي اثنين فاصلة اثنين. ومن قسم ستين على خمسين حصل على واحد فاصلة اثنين، ومن قسم خمسين على مئة وعشرة حصل على صفر فاصلة خمسة وأربعين، وكلاهما فخ. وتذكر أن ثابت العزل لا يكون أقل من واحد أبداً، فالخياران صفر فاصلة خمسة وأربعون وصفر فاصلة خمسة وخمسون مستبعدان فوراً. وفي صيغة الأربعين والسبعين: مئة وعشرة على أربعين تساوي اثنين فاصلة خمسة وسبعين. وفي صيغة الثلاثين والستين: تسعون على ثلاثين تساوي ثلاثة.
+ثالثاً: الفقرة السادسة، عشرة مايكروفاراد من متسعات سعة كل منها خمسة عشر.
+نحتاج سعة أصغر من خمسة عشر، إذن لا بد من ربط توالٍ. لكن التوالي وحده للمتماثلة يعطي C على n، أي سبعة فاصلة خمسة لاثنتين، وخمسة لثلاث، ولا يعطي عشرة. فنجرب الخلط. الخيار d: اثنتان على التوازي تعطيان ثلاثين، ثم مع الثالثة على التوالي: حاصل الضرب على المجموع، أي ثلاثين في خمسة عشر على خمسة وأربعين، أي أربعمئة وخمسين على خمسة وأربعين، فتساوي عشرة مايكروفاراد. وهذا هو المطلوب.
+السعة المكافئة تساوي ثلاثين في خمسة عشر على خمسة وأربعين، تساوي عشرة مايكروفاراد.
+وللتحقق من البدائل: الخيار c يعطي سبعة فاصلة خمسة زائد خمسة عشر، أي اثنين وعشرين فاصلة خمسة. والخيار a يعطي خمسة عشر على أربعة، أي ثلاثة فاصلة خمسة وسبعين. والخيار b يعطي ستة في خمسة عشر، أي تسعين. فالجواب d.
+رابعاً: الفقرة السابعة، إبعاد الصفيحتين والبطارية متصلة.
+البطارية متصلة، إذن فرق الجهد ثابت. المجال يساوي فرق الجهد على البعد، والبعد ازداد، فيقل المجال. والسعة تقل لأنها تتناسب عكسياً مع البعد، والشحنة تساوي السعة في فرق الجهد الثابت، فتقل. فالجواب b: يقل والشحنة تقل. وانتبه إلى الخيار c، يبقى ثابتاً، فهو يصح لو كانت المتسعة مفصولة بالنسبة للمجال والشحنة معاً، لا في هذا السؤال.
+خلاصة الصفحة.
+مسائل الطاقة: (ΔV)² = 2PE/C؛ 60μF و 4.8J تعطي 400V، و 40μF و 7.2J تعطي 600V.
+ازدادت السعة بمقدار: Ck = C + الزيادة، ثم k = Ck/C؛ والنتائج 2.2 و 2.75 و 3.
+ثابت العزل لا يقل عن واحد، فاستبعد أي خيار أقل من واحد.
+10μF من متسعات 15μF: اثنتان على التوازي ومجموعتهما على التوالي مع الثالثة.
+متصلة وأبعدت الصفيحتان: يقل المجال وتقل الشحنة.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

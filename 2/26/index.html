@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص26 · الحث الكهرومغناطيسي</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثاني الحث الكهرومغناطيسي. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثاني · الحث الكهرومغناطيسي · صفحة 26</span>
+<h1>الطباخ الحثي، وأسئلة الفصل: اختر (السؤالان الأول والثاني)</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/26.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، نكمل في هذه الصفحة التطبيق الثالث للحث الكهرومغناطيسي، وهو الطباخ الحثي، مع تعليلين وزاريين مشهورين عنه. ثم نبدأ أسئلة الفصل الثاني بأول سؤالين من أسئلة الاختيار، وكلاهما يعتمد على قانون لنز.</p>
+</section>
+<section>
+<h2>أولاً: كيف يعمل الطباخ الحثي؟</h2>
+<p>تحت السطح العلوي للطباخ يوضع ملف سلكي ينساب فيه تيار متناوب. والتيار المتناوب يتغير مقداره واتجاهه باستمرار، فيولد مجالاً مغناطيسياً متناوباً ينتشر نحو الخارج. وعندما يمر هذا المجال خلال قاعدة الإناء، فإن كانت القاعدة معدنية موصلة تتولد فيها تيارات دوامة، كما في الشكل ستة وخمسين a. والتيارات الدوامة تيارات محتثة تدور في حلقات مغلقة داخل كتلة المعدن، وعندما تنساب في مقاومة المعدن تولد حرارة على وفق قانون جول، فتسخن قاعدة الإناء ويغلي الماء الذي فيه.</p>
+<p>أما إذا كان الإناء من الزجاج، فالزجاج مادة عازلة، لا توجد فيه إلكترونات حرة تتحرك، فلا تتولد فيه تيارات دوامة، فلا يسخن ولا يسخن الماء الذي فيه، كما في الشكل ستة وخمسين b. والمدهش أننا لو لمسنا السطح العلوي للطباخ لا نشعر بسخونته، فالطباخ لا يسخن نفسه، بل يسخن قاعدة الإناء مباشرة.</p>
+<p>تشبيه: الطباخ الحثي يشبه معلماً يعطي التعليمات بصوت عالٍ في غرفة فيها طلاب وكراسٍ. الطلاب، أي المعدن الموصل، يتحركون وينشطون، أما الكراسي، أي الزجاج العازل، فلا تتحرك مهما ارتفع الصوت.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;eddy&quot;, &quot;slots&quot;: false})">🔬 شاهد التيارات الدوامة وهي تتولد في صفيحة معدنية تمر خلال المجال</button>
+<p>ولماذا نستعمل تياراً متناوباً لا مستمراً؟ لأن التيار المستمر يولد مجالاً ثابتاً، والمجال الثابت لا يغير الفيض الذي يخترق قاعدة الإناء، فلا تتولد تيارات دوامة. أما التيار المتناوب فيغير المجال باستمرار، فتبقى التيارات الدوامة متولدة طوال مدة التشغيل. وكلما زاد تردد التيار زاد المعدل الزمني لتغير الفيض، فتزداد التيارات الدوامة ويزداد التسخين.</p>
+</section>
+<section>
+<h2>ثانياً: علل غليان الماء في الإناء المعدني دون الزجاجي</h2>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: لأن الملف السلكي الموضوع تحت السطح العلوي للطباخ ينساب فيه تيار متناوب يحث مجالاً مغناطيسياً متناوباً ينتشر نحو الخارج، وبمروره خلال قاعدة الإناء المعدني تتولد تيارات دوامة في قاعدة الإناء المعدني فتسخن فيغلي الماء الذي يحتويه، أما الإناء الزجاجي فلا تتولد تيارات دوامة في قاعدته لأن الزجاج مادة عازلة فلا يسخن الماء الذي يحتويه. جاء في ثماني دورات وزارية.</div>
+</section>
+<section>
+<h2>ثالثاً: علل عدم الشعور بسخونة سطح الطباخ</h2>
+<p>لماذا لا نشعر بسخونة السطح العلوي للطباخ الحثي عند لمسه باليد؟ لأن السطح العلوي مصنوع من مادة غير معدنية، عادة نوع من الزجاج الخزفي، واليد كذلك ليست مادة معدنية موصلة، فلا تتولد فيهما تيارات دوامة تسخنهما. فالتسخين يحصل فقط في قاعدة الإناء المعدني. وقد يسخن السطح قليلاً بعد مدة بسبب انتقال الحرارة إليه من قاعدة الإناء الساخنة، لكنه لا يسخن بسبب المجال نفسه.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: لأن السطح العلوي للطباخ واليد ليس مادة معدنية موصلة فلا تتولد فيه تيارات دوامة تسخنه، فالتسخين يحصل فقط في قاعدة الإناء المعدني. وزاري ألفين وستة عشر وألفين وسبعة عشر.</div>
+<p>ومن مزايا الطباخ الحثي أنه سريع وآمن وموفر للطاقة، لأن الحرارة تتولد مباشرة في قاعدة الإناء ولا تضيع في تسخين الهواء والسطح كما في الطباخ العادي. ولذلك يجب أن تكون أواني الطبخ عليه معدنية موصلة.</p>
+</section>
+<section>
+<h2>رابعاً: أسئلة الفصل الثاني، السؤال الأول: اختر العبارة الصحيحة</h2>
+<p>قبل أن نحل، تذكر قاعدة لنز بطريقة سهلة: التيار المحتث يقاوم التغير. فإذا اقترب قطب من الحلقة، تولد في وجهها المقابل قطب مماثل لينافره. وإذا ابتعد القطب، تولد قطب مخالف ليجاذبه. وإذا زاد الفيض، كان المجال المحتث معاكساً له، وإذا نقص، كان المجال المحتث بالاتجاه نفسه.</p>
+<div class="quiz"><div class="simt">📝 اختبر نفسك: اضغط على الإجابة التي تراها صحيحة</div><div class="q"><div class="qq">1. أي من الأشكال الآتية في الشكل سبعة وخمسين يتبين فيه الاتجاه الصحيح للتيار الكهربائي المحتث في الحلقة الموصلة؟</div><div class="qo"><button data-ok="1">a) الشكل a</button><button data-ok="0">b) الشكل b</button><button data-ok="0">c) الشكل c</button><button data-ok="0">d) الشكل d</button></div><div class="qw">✓ في الشكل a يقترب القطب الشمالي من الحلقة فيزداد الفيض، فينساب تيار محتث عكس دوران عقارب الساعة عند النظر من الأعلى يولد في وجهها العلوي قطباً شمالياً ينافر القطب المقترب. وفي b الساق ساكنة فلا تيار، وفي c و d التيار المرسوم لا يعاكس التغير في الفيض.</div></div><div class="q"><div class="qq">2. حلقة من النحاس في مستوي الورقة موصولة مع المقاومة R، والمجال عمودي على الورقة خارج منها. في أي حالة ينساب تيار محتث في R من اليسار نحو اليمين؟</div><div class="qo"><button data-ok="0">a) عند تزايد الفيض الذي يخترق الحلقة</button><button data-ok="1">b) عند تناقص الفيض الذي يخترق الحلقة</button><button data-ok="0">c) عند ثبوت الفيض الذي يخترق الحلقة</button><button data-ok="0">d) جميع الاحتمالات المذكورة آنفاً</button></div><div class="qw">✓ التيار من اليسار نحو اليمين في R يعني أنه يدور في الحلقة عكس دوران عقارب الساعة فيولد مجالاً محتثاً خارجاً من الورقة، أي بالاتجاه نفسه للمجال المؤثر، وهذا يحصل فقط ليقاوم تناقص الفيض.</div></div></div>
+<p>وفي السؤالين فكرة مشتركة يا عزيزي الطالب: لا تحاول أن تحفظ الأشكال، بل اسأل نفسك دائماً ثلاثة أسئلة بالترتيب. ما اتجاه المجال الأصلي الذي يخترق الحلقة؟ هل الفيض يزداد أم يقل؟ إذن ما اتجاه المجال المحتث، معاكس أم بالاتجاه نفسه؟ ثم استعمل قاعدة الكف اليمنى لتحويل اتجاه المجال المحتث إلى اتجاه التيار. بهذه الخطوات الأربع تحل أي سؤال على قانون لنز مهما تغير شكله.</p>
+</section>
+<section>
+<h2>شرح السؤال الأول</h2>
+<p>في الشكل a تتحرك الساق المغناطيسية نحو الحلقة وقطبها الشمالي مواجه لها. الفيض الذي يخترق الحلقة يزداد، فالحلقة تريد أن تمنع الاقتراب، فتجعل وجهها العلوي قطباً شمالياً ليتنافر مع القطب الشمالي المقترب. وبقاعدة الكف اليمنى، القطب الشمالي في الوجه العلوي يعني أن التيار يدور عكس دوران عقارب الساعة عند النظر من الأعلى، وهو المرسوم في الشكل a. أما الشكل b فالسرعة فيه صفر، فلا حركة نسبية، ولا تغير في الفيض، فلا ينساب تيار أصلاً، ورسم تيار فيه خطأ.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;faraday&quot;, &quot;pole&quot;: &quot;N&quot;, &quot;speed&quot;: 2, &quot;turns&quot;: 100, &quot;motion&quot;: &quot;in&quot;})">🔬 قرب القطب الشمالي من الملف ولاحظ القطب الشمالي المتولد في الوجه المقابل</button>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;faraday&quot;, &quot;pole&quot;: &quot;N&quot;, &quot;speed&quot;: 0, &quot;turns&quot;: 100, &quot;motion&quot;: &quot;still&quot;})">🔬 المغناطيس ساكن: لا تيار محتث</button>
+</section>
+<section>
+<h2>شرح السؤال الثاني</h2>
+<p>هنا نعمل بالعكس: نبدأ من اتجاه التيار ونستنتج نوع التغير. التيار المار في R من اليسار نحو اليمين يكمل دورته في الحلقة عكس دوران عقارب الساعة، وهذا التيار يولد داخل الحلقة مجالاً خارجاً من الورقة. والمجال المؤثر أيضاً خارج من الورقة. إذن المجال المحتث بالاتجاه نفسه للمجال المؤثر، والملف لا يساعد المجال إلا إذا كان المجال يتناقص، فالجواب b، عند تناقص الفيض.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;faraday&quot;, &quot;pole&quot;: &quot;N&quot;, &quot;speed&quot;: 2, &quot;turns&quot;: 100, &quot;motion&quot;: &quot;out&quot;})">🔬 أبعد المغناطيس ليتناقص الفيض ولاحظ أن المجال المحتث بالاتجاه نفسه للمجال الأصلي</button>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>الطباخ الحثي: تيار متناوب في ملف تحت السطح يولد مجالاً متناوباً يولد تيارات دوامة في قاعدة الإناء المعدني فتسخن.</li><li>الإناء الزجاجي لا يسخن لأن الزجاج عازل فلا تتولد فيه تيارات دوامة.</li><li>سطح الطباخ لا يسخن لأنه واليد ليسا مادة معدنية موصلة.</li><li>اقتراب قطب يولد قطباً مماثلاً في وجه الحلقة المقابل، وابتعاده يولد قطباً مخالفاً.</li><li>المجال المحتث يعاكس المجال المتزايد، ويكون بالاتجاه نفسه للمجال المتناقص.</li></ul>
+</section>
+<nav><a href="../25/index.html">→ الصفحة 25</a><a href="../27/index.html">الصفحة 27 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 26. الطباخ الحثي، وأسئلة الفصل: اختر (السؤالان الأول والثاني).
+عزيزي الطالب، نكمل في هذه الصفحة التطبيق الثالث للحث الكهرومغناطيسي، وهو الطباخ الحثي، مع تعليلين وزاريين مشهورين عنه. ثم نبدأ أسئلة الفصل الثاني بأول سؤالين من أسئلة الاختيار، وكلاهما يعتمد على قانون لنز.
+أولاً: كيف يعمل الطباخ الحثي؟.
+تحت السطح العلوي للطباخ يوضع ملف سلكي ينساب فيه تيار متناوب. والتيار المتناوب يتغير مقداره واتجاهه باستمرار، فيولد مجالاً مغناطيسياً متناوباً ينتشر نحو الخارج. وعندما يمر هذا المجال خلال قاعدة الإناء، فإن كانت القاعدة معدنية موصلة تتولد فيها تيارات دوامة، كما في الشكل ستة وخمسين a. والتيارات الدوامة تيارات محتثة تدور في حلقات مغلقة داخل كتلة المعدن، وعندما تنساب في مقاومة المعدن تولد حرارة على وفق قانون جول، فتسخن قاعدة الإناء ويغلي الماء الذي فيه.
+أما إذا كان الإناء من الزجاج، فالزجاج مادة عازلة، لا توجد فيه إلكترونات حرة تتحرك، فلا تتولد فيه تيارات دوامة، فلا يسخن ولا يسخن الماء الذي فيه، كما في الشكل ستة وخمسين b. والمدهش أننا لو لمسنا السطح العلوي للطباخ لا نشعر بسخونته، فالطباخ لا يسخن نفسه، بل يسخن قاعدة الإناء مباشرة.
+تشبيه: الطباخ الحثي يشبه معلماً يعطي التعليمات بصوت عالٍ في غرفة فيها طلاب وكراسٍ. الطلاب، أي المعدن الموصل، يتحركون وينشطون، أما الكراسي، أي الزجاج العازل، فلا تتحرك مهما ارتفع الصوت.
+ولماذا نستعمل تياراً متناوباً لا مستمراً؟ لأن التيار المستمر يولد مجالاً ثابتاً، والمجال الثابت لا يغير الفيض الذي يخترق قاعدة الإناء، فلا تتولد تيارات دوامة. أما التيار المتناوب فيغير المجال باستمرار، فتبقى التيارات الدوامة متولدة طوال مدة التشغيل. وكلما زاد تردد التيار زاد المعدل الزمني لتغير الفيض، فتزداد التيارات الدوامة ويزداد التسخين.
+ثانياً: علل غليان الماء في الإناء المعدني دون الزجاجي.
+ملاحظة للامتحان: الجواب الوزاري: لأن الملف السلكي الموضوع تحت السطح العلوي للطباخ ينساب فيه تيار متناوب يحث مجالاً مغناطيسياً متناوباً ينتشر نحو الخارج، وبمروره خلال قاعدة الإناء المعدني تتولد تيارات دوامة في قاعدة الإناء المعدني فتسخن فيغلي الماء الذي يحتويه، أما الإناء الزجاجي فلا تتولد تيارات دوامة في قاعدته لأن الزجاج مادة عازلة فلا يسخن الماء الذي يحتويه. جاء في ثماني دورات وزارية.
+ثالثاً: علل عدم الشعور بسخونة سطح الطباخ.
+لماذا لا نشعر بسخونة السطح العلوي للطباخ الحثي عند لمسه باليد؟ لأن السطح العلوي مصنوع من مادة غير معدنية، عادة نوع من الزجاج الخزفي، واليد كذلك ليست مادة معدنية موصلة، فلا تتولد فيهما تيارات دوامة تسخنهما. فالتسخين يحصل فقط في قاعدة الإناء المعدني. وقد يسخن السطح قليلاً بعد مدة بسبب انتقال الحرارة إليه من قاعدة الإناء الساخنة، لكنه لا يسخن بسبب المجال نفسه.
+ملاحظة للامتحان: الجواب الوزاري: لأن السطح العلوي للطباخ واليد ليس مادة معدنية موصلة فلا تتولد فيه تيارات دوامة تسخنه، فالتسخين يحصل فقط في قاعدة الإناء المعدني. وزاري ألفين وستة عشر وألفين وسبعة عشر.
+ومن مزايا الطباخ الحثي أنه سريع وآمن وموفر للطاقة، لأن الحرارة تتولد مباشرة في قاعدة الإناء ولا تضيع في تسخين الهواء والسطح كما في الطباخ العادي. ولذلك يجب أن تكون أواني الطبخ عليه معدنية موصلة.
+رابعاً: أسئلة الفصل الثاني، السؤال الأول: اختر العبارة الصحيحة.
+قبل أن نحل، تذكر قاعدة لنز بطريقة سهلة: التيار المحتث يقاوم التغير. فإذا اقترب قطب من الحلقة، تولد في وجهها المقابل قطب مماثل لينافره. وإذا ابتعد القطب، تولد قطب مخالف ليجاذبه. وإذا زاد الفيض، كان المجال المحتث معاكساً له، وإذا نقص، كان المجال المحتث بالاتجاه نفسه.
+الفقرة الأولى: أي من الأشكال الآتية في الشكل سبعة وخمسين يتبين فيه الاتجاه الصحيح للتيار الكهربائي المحتث في الحلقة الموصلة؟. الجواب الصحيح: الشكل a. والسبب: في الشكل a يقترب القطب الشمالي من الحلقة فيزداد الفيض، فينساب تيار محتث عكس دوران عقارب الساعة عند النظر من الأعلى يولد في وجهها العلوي قطباً شمالياً ينافر القطب المقترب. وفي b الساق ساكنة فلا تيار، وفي c و d التيار المرسوم لا يعاكس التغير في الفيض.
+الفقرة الثانية: حلقة من النحاس في مستوي الورقة موصولة مع المقاومة R، والمجال عمودي على الورقة خارج منها. في أي حالة ينساب تيار محتث في R من اليسار نحو اليمين؟. الجواب الصحيح: عند تناقص الفيض الذي يخترق الحلقة. والسبب: التيار من اليسار نحو اليمين في R يعني أنه يدور في الحلقة عكس دوران عقارب الساعة فيولد مجالاً محتثاً خارجاً من الورقة، أي بالاتجاه نفسه للمجال المؤثر، وهذا يحصل فقط ليقاوم تناقص الفيض.
+وفي السؤالين فكرة مشتركة يا عزيزي الطالب: لا تحاول أن تحفظ الأشكال، بل اسأل نفسك دائماً ثلاثة أسئلة بالترتيب. ما اتجاه المجال الأصلي الذي يخترق الحلقة؟ هل الفيض يزداد أم يقل؟ إذن ما اتجاه المجال المحتث، معاكس أم بالاتجاه نفسه؟ ثم استعمل قاعدة الكف اليمنى لتحويل اتجاه المجال المحتث إلى اتجاه التيار. بهذه الخطوات الأربع تحل أي سؤال على قانون لنز مهما تغير شكله.
+شرح السؤال الأول.
+في الشكل a تتحرك الساق المغناطيسية نحو الحلقة وقطبها الشمالي مواجه لها. الفيض الذي يخترق الحلقة يزداد، فالحلقة تريد أن تمنع الاقتراب، فتجعل وجهها العلوي قطباً شمالياً ليتنافر مع القطب الشمالي المقترب. وبقاعدة الكف اليمنى، القطب الشمالي في الوجه العلوي يعني أن التيار يدور عكس دوران عقارب الساعة عند النظر من الأعلى، وهو المرسوم في الشكل a. أما الشكل b فالسرعة فيه صفر، فلا حركة نسبية، ولا تغير في الفيض، فلا ينساب تيار أصلاً، ورسم تيار فيه خطأ.
+شرح السؤال الثاني.
+هنا نعمل بالعكس: نبدأ من اتجاه التيار ونستنتج نوع التغير. التيار المار في R من اليسار نحو اليمين يكمل دورته في الحلقة عكس دوران عقارب الساعة، وهذا التيار يولد داخل الحلقة مجالاً خارجاً من الورقة. والمجال المؤثر أيضاً خارج من الورقة. إذن المجال المحتث بالاتجاه نفسه للمجال المؤثر، والملف لا يساعد المجال إلا إذا كان المجال يتناقص، فالجواب b، عند تناقص الفيض.
+خلاصة الصفحة.
+الطباخ الحثي: تيار متناوب في ملف تحت السطح يولد مجالاً متناوباً يولد تيارات دوامة في قاعدة الإناء المعدني فتسخن.
+الإناء الزجاجي لا يسخن لأن الزجاج عازل فلا تتولد فيه تيارات دوامة.
+سطح الطباخ لا يسخن لأنه واليد ليسا مادة معدنية موصلة.
+اقتراب قطب يولد قطباً مماثلاً في وجه الحلقة المقابل، وابتعاده يولد قطباً مخالفاً.
+المجال المحتث يعاكس المجال المتزايد، ويكون بالاتجاه نفسه للمجال المتناقص.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

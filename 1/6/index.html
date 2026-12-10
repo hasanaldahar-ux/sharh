@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص6 · المتسعات</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الأول المتسعات. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الأول · المتسعات · صفحة 6</span>
+<h1>العازل في المتسعة المفصولة والمتصلة، وأقصى فرق جهد، وقوة العزل الكهربائي</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/6.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نرتب أسئلة ماذا يحصل عند إدخال العازل في حالتين مهمتين: المتسعة المفصولة عن البطارية، والمتسعة المتصلة بها. ثم نتعرف على سبب كتابة أقصى فرق جهد على كل متسعة، وعلى مفهوم جديد هو قوة العزل الكهربائي، ونقارن بينه وبين ثابت العزل.</p>
+</section>
+<section>
+<h2>أولاً: القاعدة الذهبية في أسئلة ماذا يحصل</h2>
+<p>قبل الدخول في الأسئلة احفظ هذه القاعدة، فهي تحل أغلب أسئلة الفصل: إذا كانت المتسعة مفصولة عن البطارية فالشحنة Q ثابتة. وإذا كانت المتسعة متصلة بالبطارية ففرق الجهد ΔV ثابت يساوي فولطية البطارية. والسعة في الحالتين تتغير بحسب A و d ونوع العازل فقط.</p>
+<p>تشبيه: المتسعة المفصولة مثل خزان ماء مغلق، كمية الماء فيه ثابتة مهما غيرت شكله. والمتسعة المتصلة بالبطارية مثل خزان مربوط بخزان كبير على السطح، مستوى الماء فيه ثابت دائماً، وإذا اتسع الخزان دخله ماء أكثر من الخزان الكبير.</p>
+</section>
+<section>
+<h2>ثانياً: المتسعة المشحونة والمفصولة عن البطارية</h2>
+<p>السؤال: ما تأثير إدخال عازل كهربائي بين صفيحتي متسعة مشحونة ومعزولة عن البطارية على فرق الجهد بين صفيحتيها وعلى سعتها؟ الشحنة ثابتة، والعازل يقلل المجال بنسبة k، ولأن ΔV = E d فإن فرق الجهد يقل بالنسبة نفسها. والسعة تساوي الشحنة الثابتة مقسومة على فرق الجهد الذي قل، فتزداد بنسبة k.</p>
+<div class="f">ΔVk = ΔV / k<small>فرق الجهد بوجود العازل يساوي فرق الجهد الأصلي مقسوماً على كاف.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: (a) يقل فرق الجهد بنسبة ثابت العزل: ΔVk = ΔV/k. (b) تزداد السعة بنسبة ثابت العزل: Ck = kC.</div>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;geom&quot;, &quot;A&quot;: 200, &quot;d&quot;: 2, &quot;V&quot;: 120, &quot;mat&quot;: &quot;mica&quot;, &quot;ins&quot;: 1, &quot;conn&quot;: false})">🔬 متسعة مفصولة فيها مايكا (k = 6): لاحظ أن فرق الجهد صار سدس ما كان</button>
+</section>
+<section>
+<h2>ثالثاً: المتسعة المتصلة بالبطارية</h2>
+<p>السؤال: ما تأثير إدخال عازل ثابت عزله k بين صفيحتي متسعة مربوطة بين قطبي بطارية بدلاً من الهواء في فرق الجهد بين صفيحتيها وفي سعتها؟ هنا البطارية متصلة، فهي تفرض فرق جهدها على الصفيحتين، فيبقى فرق الجهد ثابتاً. والسعة تزداد بنسبة k لأنها تعتمد على نوع العازل لا على البطارية. ومن العلاقة Q = C ΔV تزداد الشحنة أيضاً بنسبة k، لأن البطارية تضخ شحنة إضافية.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: (a) يبقى فرق الجهد ثابتاً لا يتغير لبقاء البطارية متصلة: ΔVk = ΔV. (b) تزداد السعة بنسبة ثابت العزل: Ck = kC.</div>
+<p>وجاء السؤال بأرقام في وزاري ألفين وأربعة عشر: متسعة الهواء عازل بين صفيحتيها ربطت بين قطبي بطارية، أدخل عازل ثابت عزله أربعة والمتسعة ما زالت موصولة بالبطارية، ماذا يحصل مع ذكر السبب لفرق الجهد ولسعتها؟</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: أولاً) يبقى فرق الجهد ثابتاً لثبوت فرق جهد المصدر. ثانياً) تزداد السعة إلى أربعة أمثال ما كانت عليه: Ck = kC = 4C.</div>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;geom&quot;, &quot;A&quot;: 200, &quot;d&quot;: 2, &quot;V&quot;: 120, &quot;mat&quot;: &quot;paper&quot;, &quot;ins&quot;: 1, &quot;conn&quot;: true})">🔬 متسعة متصلة بالبطارية: لاحظ ثبوت فرق الجهد وازدياد السعة والشحنة</button>
+</section>
+<section>
+<h2>رابعاً: لماذا يكتب على كل متسعة أقصى فرق جهد؟</h2>
+<p>إذا نظرت إلى أي متسعة في جهاز إلكتروني تجد عليها رقمين: السعة، مثلاً مئة مايكروفاراد، وأقصى فرق جهد، مثلاً خمسين فولطاً. فهل هذه الكتابة ضرورية؟ نعم ضرورية جداً. لأننا إذا زدنا فرق الجهد باستمرار يزداد المجال بين الصفيحتين، لأن E = ΔV/d، وعند حد معين لا يتحمل العازل هذا المجال الشديد، فتعبر شرارة كهربائية خلاله، وهذا ما يسمى الانهيار الكهربائي للعازل. وعندها تتفرغ المتسعة من جميع شحنتها، وغالباً يحترق العازل أو يثقب، فتتلف المتسعة.</p>
+<p>وتشبيه ذلك: السد الذي يحجز الماء. كلما ارتفع الماء خلفه ازداد الضغط عليه، وإذا تجاوز الضغط قدرة جدار السد انهار وتدفق الماء كله، ولا يعود السد صالحاً. لذلك يكتب المهندسون أقصى ارتفاع مسموح به للماء.</p>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;geom&quot;, &quot;A&quot;: 200, &quot;d&quot;: 0.5, &quot;V&quot;: 2000, &quot;mat&quot;: &quot;air&quot;, &quot;ins&quot;: 0, &quot;conn&quot;: true})">🔬 ارفع فرق الجهد على متسعة رقيقة الهواء وشاهد الانهيار الكهربائي والشرارة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>وزاري: يلاحظ على كل متسعة كتابة تحدد أقصى فرق جهد تعمل فيه، فهل ترى ذلك ضرورياً؟ الجواب: نعم ضروري جداً؛ لأنه في حالة الاستمرار في زيادة فرق الجهد المسلط بين صفيحتيها يتسبب ذلك في ازدياد المجال الكهربائي بين الصفيحتين إلى حد كبير جداً، قد يحصل عنده الانهيار الكهربائي للعازل نتيجة لعبور الشرارة الكهربائية خلاله، فتتفرغ عندئذ المتسعة من جميع شحنتها، وهذا يعني تلف المتسعة.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>علل: يحدد مقدار أقصى فرق جهد كهربائي يمكن أن تعمل عنده المتسعة (جاء في عشر دورات). الجواب: لمنع حصول الانهيار الكهربائي للعازل بين الصفيحتين نتيجة لعبور الشرارة الكهربائية خلاله، فتتفرغ المتسعة من شحنتها وهذا يعني تلف المتسعة.</div>
+</section>
+<section>
+<h2>خامساً: قوة العزل الكهربائي</h2>
+<p>كل مادة عازلة تتحمل مجالاً كهربائياً إلى حد معين، ثم تنهار. وأكبر مجال تتحمله المادة يسمى قوة العزل الكهربائي. فالهواء الجاف مثلاً يتحمل نحو ثلاثة ملايين فولط لكل متر، أما المايكا فتتحمل أكثر من مئة مليون فولط لكل متر، ولذلك تستعمل في المتسعات التي تعمل بفولطيات عالية.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف قوة العزل الكهربائي لمادة: أقصى مقدار لمجال كهربائي يمكن أن تتحمله تلك المادة قبل حصول الانهيار الكهربائي لها. وتعد مقياساً لقابليتها في الصمود أمام المجال الكهربائي المسلط عليها، ووحدتها (volt/meter).</div>
+<div class="f">Emax = ΔVmax / d<small>أقصى مجال يساوي أقصى فرق جهد مقسوماً على البعد بين الصفيحتين.</small></div>
+<p>مثال تطبيقي: متسعة عازلها هواء والبعد بين صفيحتيها مليمتر واحد، وقوة عزل الهواء ثلاثة ملايين فولط لكل متر. ما أقصى فرق جهد تتحمله؟ نضرب قوة العزل في البعد: ثلاثة في عشرة أس ستة، في عشرة أس سالب ثلاثة، فيكون الناتج ثلاثة آلاف فولط. ولو وضعنا بين الصفيحتين مايكا بدلاً من الهواء لتحملت المتسعة أكثر من مئة وخمسين ألف فولط، ولازدادت سعتها ستة أمثال أيضاً. وهذا يمهد لسؤال الصفحة القادمة عن فائدتي إدخال العازل.</p>
+<div class="f">ΔVmax = Emax × d = 3×10⁶ × 1×10⁻³ = 3000 V<small>أقصى فرق جهد يساوي أقصى مجال في البعد، أي ثلاثة في عشرة أس ستة في عشرة أس سالب ثلاثة، يساوي ثلاثة آلاف فولط.</small></div>
+</section>
+<section>
+<h2>سادساً: المقارنة بين ثابت العزل وقوة العزل</h2>
+<p>الطالب كثيراً ما يخلط بين المفهومين، لأن كليهما يتعلق بالعازل. لكن ثابت العزل يجيب عن سؤال: كم مرة تزداد السعة بوجود العازل؟ وقوة العزل تجيب عن سؤال: ما أقصى مجال يتحمله العازل قبل أن ينهار؟</p>
+<ul><li>التعريف: ثابت العزل هو النسبة بين سعة المتسعة بوجود العازل وسعتها بوجود الفراغ أو الهواء، وقوة العزل هي أقصى مجال كهربائي تتحمله المادة قبل حصول الانهيار الكهربائي لها.</li><li>العلاقة: k = Ck/C = E/Ek، أما قوة العزل فهي Emax = ΔVmax/d.</li><li>الوحدة: ثابت العزل بلا وحدة، عدد مجرد، وقوة العزل وحدتها V/m.</li><li>يعتمد على: كلاهما يعتمد على نوع المادة العازلة.</li></ul>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>مفصولة: Q ثابتة، فعند إدخال العازل يقل ΔV ويقل E وتزداد C بنسبة k.</li><li>متصلة: ΔV ثابت، فعند إدخال العازل يبقى ΔV و E ثابتين، وتزداد C و Q بنسبة k.</li><li>يحدد أقصى فرق جهد لمنع الانهيار الكهربائي للعازل وتلف المتسعة.</li><li>قوة العزل: أقصى مجال تتحمله المادة قبل الانهيار، ووحدتها V/m.</li><li>ثابت العزل بلا وحدة، وقوة العزل بوحدة V/m، وكلاهما يعتمد على نوع المادة.</li></ul>
+</section>
+<nav><a href="../5/index.html">→ الصفحة 5</a><a href="../7/index.html">الصفحة 7 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 6. العازل في المتسعة المفصولة والمتصلة، وأقصى فرق جهد، وقوة العزل الكهربائي.
+عزيزي الطالب، في هذه الصفحة نرتب أسئلة ماذا يحصل عند إدخال العازل في حالتين مهمتين: المتسعة المفصولة عن البطارية، والمتسعة المتصلة بها. ثم نتعرف على سبب كتابة أقصى فرق جهد على كل متسعة، وعلى مفهوم جديد هو قوة العزل الكهربائي، ونقارن بينه وبين ثابت العزل.
+أولاً: القاعدة الذهبية في أسئلة ماذا يحصل.
+قبل الدخول في الأسئلة احفظ هذه القاعدة، فهي تحل أغلب أسئلة الفصل: إذا كانت المتسعة مفصولة عن البطارية فالشحنة Q ثابتة. وإذا كانت المتسعة متصلة بالبطارية ففرق الجهد ΔV ثابت يساوي فولطية البطارية. والسعة في الحالتين تتغير بحسب A و d ونوع العازل فقط.
+تشبيه: المتسعة المفصولة مثل خزان ماء مغلق، كمية الماء فيه ثابتة مهما غيرت شكله. والمتسعة المتصلة بالبطارية مثل خزان مربوط بخزان كبير على السطح، مستوى الماء فيه ثابت دائماً، وإذا اتسع الخزان دخله ماء أكثر من الخزان الكبير.
+ثانياً: المتسعة المشحونة والمفصولة عن البطارية.
+السؤال: ما تأثير إدخال عازل كهربائي بين صفيحتي متسعة مشحونة ومعزولة عن البطارية على فرق الجهد بين صفيحتيها وعلى سعتها؟ الشحنة ثابتة، والعازل يقلل المجال بنسبة k، ولأن ΔV = E d فإن فرق الجهد يقل بالنسبة نفسها. والسعة تساوي الشحنة الثابتة مقسومة على فرق الجهد الذي قل، فتزداد بنسبة k.
+فرق الجهد بوجود العازل يساوي فرق الجهد الأصلي مقسوماً على كاف.
+ملاحظة للامتحان: الجواب: (a) يقل فرق الجهد بنسبة ثابت العزل: ΔVk = ΔV/k. (b) تزداد السعة بنسبة ثابت العزل: Ck = kC.
+ثالثاً: المتسعة المتصلة بالبطارية.
+السؤال: ما تأثير إدخال عازل ثابت عزله k بين صفيحتي متسعة مربوطة بين قطبي بطارية بدلاً من الهواء في فرق الجهد بين صفيحتيها وفي سعتها؟ هنا البطارية متصلة، فهي تفرض فرق جهدها على الصفيحتين، فيبقى فرق الجهد ثابتاً. والسعة تزداد بنسبة k لأنها تعتمد على نوع العازل لا على البطارية. ومن العلاقة Q = C ΔV تزداد الشحنة أيضاً بنسبة k، لأن البطارية تضخ شحنة إضافية.
+ملاحظة للامتحان: الجواب: (a) يبقى فرق الجهد ثابتاً لا يتغير لبقاء البطارية متصلة: ΔVk = ΔV. (b) تزداد السعة بنسبة ثابت العزل: Ck = kC.
+وجاء السؤال بأرقام في وزاري ألفين وأربعة عشر: متسعة الهواء عازل بين صفيحتيها ربطت بين قطبي بطارية، أدخل عازل ثابت عزله أربعة والمتسعة ما زالت موصولة بالبطارية، ماذا يحصل مع ذكر السبب لفرق الجهد ولسعتها؟.
+ملاحظة للامتحان: الجواب: أولاً) يبقى فرق الجهد ثابتاً لثبوت فرق جهد المصدر. ثانياً) تزداد السعة إلى أربعة أمثال ما كانت عليه: Ck = kC = 4C.
+رابعاً: لماذا يكتب على كل متسعة أقصى فرق جهد؟.
+إذا نظرت إلى أي متسعة في جهاز إلكتروني تجد عليها رقمين: السعة، مثلاً مئة مايكروفاراد، وأقصى فرق جهد، مثلاً خمسين فولطاً. فهل هذه الكتابة ضرورية؟ نعم ضرورية جداً. لأننا إذا زدنا فرق الجهد باستمرار يزداد المجال بين الصفيحتين، لأن E = ΔV/d، وعند حد معين لا يتحمل العازل هذا المجال الشديد، فتعبر شرارة كهربائية خلاله، وهذا ما يسمى الانهيار الكهربائي للعازل. وعندها تتفرغ المتسعة من جميع شحنتها، وغالباً يحترق العازل أو يثقب، فتتلف المتسعة.
+وتشبيه ذلك: السد الذي يحجز الماء. كلما ارتفع الماء خلفه ازداد الضغط عليه، وإذا تجاوز الضغط قدرة جدار السد انهار وتدفق الماء كله، ولا يعود السد صالحاً. لذلك يكتب المهندسون أقصى ارتفاع مسموح به للماء.
+ملاحظة للامتحان: وزاري: يلاحظ على كل متسعة كتابة تحدد أقصى فرق جهد تعمل فيه، فهل ترى ذلك ضرورياً؟ الجواب: نعم ضروري جداً؛ لأنه في حالة الاستمرار في زيادة فرق الجهد المسلط بين صفيحتيها يتسبب ذلك في ازدياد المجال الكهربائي بين الصفيحتين إلى حد كبير جداً، قد يحصل عنده الانهيار الكهربائي للعازل نتيجة لعبور الشرارة الكهربائية خلاله، فتتفرغ عندئذ المتسعة من جميع شحنتها، وهذا يعني تلف المتسعة.
+ملاحظة للامتحان: علل: يحدد مقدار أقصى فرق جهد كهربائي يمكن أن تعمل عنده المتسعة (جاء في عشر دورات). الجواب: لمنع حصول الانهيار الكهربائي للعازل بين الصفيحتين نتيجة لعبور الشرارة الكهربائية خلاله، فتتفرغ المتسعة من شحنتها وهذا يعني تلف المتسعة.
+خامساً: قوة العزل الكهربائي.
+كل مادة عازلة تتحمل مجالاً كهربائياً إلى حد معين، ثم تنهار. وأكبر مجال تتحمله المادة يسمى قوة العزل الكهربائي. فالهواء الجاف مثلاً يتحمل نحو ثلاثة ملايين فولط لكل متر، أما المايكا فتتحمل أكثر من مئة مليون فولط لكل متر، ولذلك تستعمل في المتسعات التي تعمل بفولطيات عالية.
+ملاحظة للامتحان: تعريف قوة العزل الكهربائي لمادة: أقصى مقدار لمجال كهربائي يمكن أن تتحمله تلك المادة قبل حصول الانهيار الكهربائي لها. وتعد مقياساً لقابليتها في الصمود أمام المجال الكهربائي المسلط عليها، ووحدتها (volt/meter).
+أقصى مجال يساوي أقصى فرق جهد مقسوماً على البعد بين الصفيحتين.
+مثال تطبيقي: متسعة عازلها هواء والبعد بين صفيحتيها مليمتر واحد، وقوة عزل الهواء ثلاثة ملايين فولط لكل متر. ما أقصى فرق جهد تتحمله؟ نضرب قوة العزل في البعد: ثلاثة في عشرة أس ستة، في عشرة أس سالب ثلاثة، فيكون الناتج ثلاثة آلاف فولط. ولو وضعنا بين الصفيحتين مايكا بدلاً من الهواء لتحملت المتسعة أكثر من مئة وخمسين ألف فولط، ولازدادت سعتها ستة أمثال أيضاً. وهذا يمهد لسؤال الصفحة القادمة عن فائدتي إدخال العازل.
+أقصى فرق جهد يساوي أقصى مجال في البعد، أي ثلاثة في عشرة أس ستة في عشرة أس سالب ثلاثة، يساوي ثلاثة آلاف فولط.
+سادساً: المقارنة بين ثابت العزل وقوة العزل.
+الطالب كثيراً ما يخلط بين المفهومين، لأن كليهما يتعلق بالعازل. لكن ثابت العزل يجيب عن سؤال: كم مرة تزداد السعة بوجود العازل؟ وقوة العزل تجيب عن سؤال: ما أقصى مجال يتحمله العازل قبل أن ينهار؟.
+التعريف: ثابت العزل هو النسبة بين سعة المتسعة بوجود العازل وسعتها بوجود الفراغ أو الهواء، وقوة العزل هي أقصى مجال كهربائي تتحمله المادة قبل حصول الانهيار الكهربائي لها.
+العلاقة: k = Ck/C = E/Ek، أما قوة العزل فهي Emax = ΔVmax/d.
+الوحدة: ثابت العزل بلا وحدة، عدد مجرد، وقوة العزل وحدتها V/m.
+يعتمد على: كلاهما يعتمد على نوع المادة العازلة.
+خلاصة الصفحة.
+مفصولة: Q ثابتة، فعند إدخال العازل يقل ΔV ويقل E وتزداد C بنسبة k.
+متصلة: ΔV ثابت، فعند إدخال العازل يبقى ΔV و E ثابتين، وتزداد C و Q بنسبة k.
+يحدد أقصى فرق جهد لمنع الانهيار الكهربائي للعازل وتلف المتسعة.
+قوة العزل: أقصى مجال تتحمله المادة قبل الانهيار، ووحدتها V/m.
+ثابت العزل بلا وحدة، وقوة العزل بوحدة V/m، وكلاهما يعتمد على نوع المادة.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

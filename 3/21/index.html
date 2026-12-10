@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص21 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 21</span>
+<h1>خواص دائرة R-L-C عند ترددات مختلفة، ومميزات دائرة رنين التوالي، ونطاق التردد الزاوي</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/21.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نربط التردد بخواص الدائرة: متى تكون حثية، ومتى سعوية، ومتى أومية؟ ثم نعدد مميزات دائرة رنين التوالي، وهو سؤال تكرر في سبع دورات، ثم نبدأ البند الثاني عشر: عامل النوعية، فنعرف متى تكون القدرة المتوسطة عظمى، ونعرّف نطاق التردد الزاوي وعامل النوعية.</p>
+</section>
+<section>
+<h2>أولاً: خواص دائرة R-L-C عند ترددات مختلفة</h2>
+<p>السؤال: دائرة تيار متناوب متوالية الربط تحتوي R-L-C ومذبذباً كهربائياً، ما خواص هذه الدائرة، وما علاقة الطور بين متجه الطور للفولطية الكلية ومتجه الطور للتيار، إذا كان ترددها أكبر من التردد الرنيني، أو أصغر منه، أو مساوياً له؟</p>
+<p>المفتاح لحل هذا السؤال: تذكر أن رادة الحث تزداد مع التردد، ورادة السعة تقل معه، وأنهما تتساويان عند التردد الرنيني. إذن:</p>
+<p>إذا كان التردد أكبر من التردد الرنيني: ترتفع رادة الحث وتنخفض رادة السعة، فتكون XL أكبر من XC، وكذلك VL أكبر من VC، فتكون للدائرة خواص حثية، والفولطية الكلية تتقدم على التيار بزاوية فرق طور موجبة.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 30, &quot;L&quot;: 100, &quot;C&quot;: 101.3, &quot;f&quot;: 100, &quot;Vm&quot;: 50})">🔬 تردد أكبر من الرنيني: خواص حثية</button>
+<p>إذا كان التردد أصغر من التردد الرنيني: تنخفض رادة الحث وترتفع رادة السعة، فتكون XL أصغر من XC، وكذلك VL أصغر من VC، فتكون للدائرة خواص سعوية، والفولطية الكلية تتأخر عن التيار بزاوية فرق طور سالبة.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 30, &quot;L&quot;: 100, &quot;C&quot;: 101.3, &quot;f&quot;: 25, &quot;Vm&quot;: 50})">🔬 تردد أصغر من الرنيني: خواص سعوية</button>
+<p>إذا كان التردد مساوياً للتردد الرنيني: تكون XC مساوية XL، وكذلك VL مساوية VC، فتكون للدائرة خواص مقاومة صرف، والفولطية الكلية والتيار بطور واحد، أي Φ صفر.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 30, &quot;L&quot;: 100, &quot;C&quot;: 101.3, &quot;f&quot;: 50, &quot;Vm&quot;: 50})">🔬 تردد يساوي الرنيني: خواص مقاومة صرف</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>جدول المقارنة له ثلاثة أوجه: خواص الدائرة، والسبب، وعلاقة الطور. وانتبه لسؤال صح أو خطأ الذي تكرر في ألفين وثمانية عشر وألفين وتسعة عشر وألفين وواحد وعشرين: عندما يكون تردد المذبذب أصغر من التردد الرنيني فإن الدائرة تمتلك خواص حثية لكون XL أكبر من XC. والجواب: خطأ، والصحيح تمتلك خواص سعوية لكون XC أكبر من XL.</div>
+<p>وطريقة سهلة للتذكر: التردد العالي يناسب المحث، لأن رادة الحث تكبر مع التردد، فتكون الخواص حثية. والتردد الواطئ يناسب المتسعة، لأن رادة السعة تكبر عندما يقل التردد، فتكون الخواص سعوية.</p>
+</section>
+<section>
+<h2>ثانياً: مميزات دائرة رنين التوالي</h2>
+<p>السؤال الوزاري، جاء في سبع دورات: ما مميزات دائرة رنين التوالي الكهربائية التي تحتوي مقاومة ومحثاً صرفاً ومتسعة ذات سعة صرف ومذبذباً كهربائياً؟ نعددها خمساً، وكل واحدة تنتج عن التي قبلها:</p>
+<ul><li>ترددها يساوي التردد الرنيني، وهذا يجعل رادة الحث تساوي رادة السعة، فتكون الرادة المحصلة X = XL − XC = 0، وكذلك VL = VC فتكون VX = 0.</li><li>تمتلك خواص مقاومة صرف، أي أومية، لأن ممانعتها بأقل مقدار Z = R.</li><li>متجه الطور للفولطية الكلية ومتجه الطور للتيار يكونان بطور واحد، أي زاوية فرق الطور بينهما صفر.</li><li>عامل القدرة يساوي الواحد الصحيح، pf = cos 0 = 1، فالقدرة الحقيقية تساوي القدرة الظاهرية.</li><li>التيار المنساب فيها يكون بأكبر مقدار لأن ممانعتها بأقل مقدار، I = VT/R، والقدرة المتوسطة المنتقلة إلى الدائرة بأكبر مقدار.</li></ul>
+<div class="f">Z = R ,  Φ = 0 ,  pf = 1 ,  I = VT / R<small>الممانعة تساوي المقاومة، وفاي صفر، وعامل القدرة واحد، والتيار يساوي الفولطية الكلية على المقاومة.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>احفظ المميزات الخمس بالترتيب: التردد يساوي الرنيني فتتساوى الرادتان، ثم خواص مقاومة صرف Z = R، ثم بطور واحد Φ = 0، ثم عامل القدرة واحد، ثم التيار والقدرة المتوسطة بأكبر مقدار.</div>
+</section>
+<section>
+<h2>ثالثاً: متى تكون القدرة المتوسطة عظمى؟ وكيف تمثل بيانياً؟</h2>
+<p>نبدأ البند الثاني عشر: عامل النوعية. السؤال: متى تكون القدرة المتوسطة بمقدارها الأعظم في دائرة R-L-C المتوالية؟ وكيف تمثل بيانياً؟</p>
+<p>عندما تتحقق حالة الرنين، أي عندما يكون التردد الزاوي للدائرة مساوياً للتردد الزاوي الرنيني، تكون القدرة المتوسطة بمقدارها الأعظم. ويمكن تمثيل القدرة المتوسطة مقابل التردد الزاوي لمقدارين مختلفين للمقاومة برسم بياني، كما في الشكل تسعة وثلاثين: منحنيان لهما القمة عند التردد الزاوي الرنيني نفسه، أحدهما حاد عالٍ للمقاومة الصغيرة وعامل النوعية العالي، والآخر عريض منخفض للمقاومة الكبيرة وعامل النوعية الواطئ.</p>
+<p>وعندما تهبط القدرة المتوسطة إلى نصف مقدارها الأعظم نحصل على قيمتين للتردد الزاوي، ω1 و ω2، على جانبي التردد الزاوي الرنيني. ارسم خطاً أفقياً عند منتصف ارتفاع القمة، فيقطع المنحني في نقطتين، هاتان هما ω1 و ω2.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;reson&quot;, &quot;R&quot;: 100, &quot;L&quot;: 500, &quot;C&quot;: 2, &quot;f&quot;: 159})">🔬 راقب منحني الرنين ونقطتي نصف القدرة على جانبي الذروة</button>
+</section>
+<section>
+<h2>رابعاً: نطاق التردد الزاوي</h2>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف نطاق التردد الزاوي Δω، وزاري ألفين وعشرين: الفرق بين الترددين الزاويين عند منتصف المقدار الأعظم للقدرة المتوسطة، Δω = ω2 − ω1. ونطاق التردد الزاوي يتغير طردياً مع المقاومة R وعكسياً مع معامل الحث الذاتي للملف L، Δω = R/L.</div>
+<div class="f">Δω = ω2 − ω1 = R / L<small>نطاق التردد الزاوي يساوي أوميغا اثنين ناقص أوميغا واحد، ويساوي آر على إل.</small></div>
+<p>مثال: مقاومة مئة أوم ومحث نصف هنري، فيكون نطاق التردد الزاوي مئة على نصف، أي مئتي راديان في الثانية. فلو كان التردد الزاوي الرنيني ألف راديان في الثانية، لكانت نقطتا نصف القدرة تقريباً عند تسعمئة وألف ومئة راديان في الثانية. ولو ضاعفنا المقاومة إلى مئتي أوم، لتضاعف النطاق إلى أربعمئة، فيصبح المنحني أعرض.</p>
+<p>وقد سئل في ألفين وثمانية عشر وألفين واثنين وعشرين: علامَ يعتمد نطاق التردد الزاوي؟ والجواب: على المقاومة R طردياً، وعلى معامل الحث الذاتي L عكسياً.</p>
+</section>
+<section>
+<h2>خامساً: تعريف عامل النوعية</h2>
+<p>عامل النوعية يقيس مدى حدة منحني الرنين، أي مدى انتقائية الدائرة. فالدائرة ذات عامل النوعية العالي تختار تردداً واحداً بدقة كبيرة، مثل أذن موسيقار تميز نغمة واحدة وسط ضجيج كثير.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف عامل النوعية Qf للدائرة الرنينية، وقد جاء في تسع دورات: نسبة التردد الزاوي الرنيني ωr إلى نطاق التردد الزاوي Δω، Qf = ωr/Δω.</div>
+<div class="f">Qf = ωr / Δω<small>عامل النوعية يساوي التردد الزاوي الرنيني على نطاق التردد الزاوي.</small></div>
+<p>وفي مثالنا: ألف على مئتين يساوي خمسة. وعامل النوعية نسبة بين ترددين زاويين، فهو بلا وحدات.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>التردد أكبر من الرنيني: خواص حثية و Φ موجبة، وأصغر منه: خواص سعوية و Φ سالبة، ويساويه: خواص مقاومة صرف و Φ = 0.</li><li>مميزات دائرة رنين التوالي: XL = XC، و Z = R، و Φ = 0، و pf = 1، والتيار والقدرة المتوسطة بأكبر مقدار.</li><li>القدرة المتوسطة عظمى عند الرنين، ω = ωr.</li><li>نطاق التردد الزاوي: Δω = ω2 − ω1 = R/L، يتناسب طردياً مع R وعكسياً مع L.</li><li>عامل النوعية: Qf = ωr/Δω.</li></ul>
+</section>
+<nav><a href="../20/index.html">→ الصفحة 20</a><a href="../22/index.html">الصفحة 22 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 21. خواص دائرة R-L-C عند ترددات مختلفة، ومميزات دائرة رنين التوالي، ونطاق التردد الزاوي.
+عزيزي الطالب، في هذه الصفحة نربط التردد بخواص الدائرة: متى تكون حثية، ومتى سعوية، ومتى أومية؟ ثم نعدد مميزات دائرة رنين التوالي، وهو سؤال تكرر في سبع دورات، ثم نبدأ البند الثاني عشر: عامل النوعية، فنعرف متى تكون القدرة المتوسطة عظمى، ونعرّف نطاق التردد الزاوي وعامل النوعية.
+أولاً: خواص دائرة R-L-C عند ترددات مختلفة.
+السؤال: دائرة تيار متناوب متوالية الربط تحتوي R-L-C ومذبذباً كهربائياً، ما خواص هذه الدائرة، وما علاقة الطور بين متجه الطور للفولطية الكلية ومتجه الطور للتيار، إذا كان ترددها أكبر من التردد الرنيني، أو أصغر منه، أو مساوياً له؟.
+المفتاح لحل هذا السؤال: تذكر أن رادة الحث تزداد مع التردد، ورادة السعة تقل معه، وأنهما تتساويان عند التردد الرنيني. إذن:.
+إذا كان التردد أكبر من التردد الرنيني: ترتفع رادة الحث وتنخفض رادة السعة، فتكون XL أكبر من XC، وكذلك VL أكبر من VC، فتكون للدائرة خواص حثية، والفولطية الكلية تتقدم على التيار بزاوية فرق طور موجبة.
+إذا كان التردد أصغر من التردد الرنيني: تنخفض رادة الحث وترتفع رادة السعة، فتكون XL أصغر من XC، وكذلك VL أصغر من VC، فتكون للدائرة خواص سعوية، والفولطية الكلية تتأخر عن التيار بزاوية فرق طور سالبة.
+إذا كان التردد مساوياً للتردد الرنيني: تكون XC مساوية XL، وكذلك VL مساوية VC، فتكون للدائرة خواص مقاومة صرف، والفولطية الكلية والتيار بطور واحد، أي Φ صفر.
+ملاحظة للامتحان: جدول المقارنة له ثلاثة أوجه: خواص الدائرة، والسبب، وعلاقة الطور. وانتبه لسؤال صح أو خطأ الذي تكرر في ألفين وثمانية عشر وألفين وتسعة عشر وألفين وواحد وعشرين: عندما يكون تردد المذبذب أصغر من التردد الرنيني فإن الدائرة تمتلك خواص حثية لكون XL أكبر من XC. والجواب: خطأ، والصحيح تمتلك خواص سعوية لكون XC أكبر من XL.
+وطريقة سهلة للتذكر: التردد العالي يناسب المحث، لأن رادة الحث تكبر مع التردد، فتكون الخواص حثية. والتردد الواطئ يناسب المتسعة، لأن رادة السعة تكبر عندما يقل التردد، فتكون الخواص سعوية.
+ثانياً: مميزات دائرة رنين التوالي.
+السؤال الوزاري، جاء في سبع دورات: ما مميزات دائرة رنين التوالي الكهربائية التي تحتوي مقاومة ومحثاً صرفاً ومتسعة ذات سعة صرف ومذبذباً كهربائياً؟ نعددها خمساً، وكل واحدة تنتج عن التي قبلها:.
+ترددها يساوي التردد الرنيني، وهذا يجعل رادة الحث تساوي رادة السعة، فتكون الرادة المحصلة X = XL − XC = 0، وكذلك VL = VC فتكون VX = 0.
+تمتلك خواص مقاومة صرف، أي أومية، لأن ممانعتها بأقل مقدار Z = R.
+متجه الطور للفولطية الكلية ومتجه الطور للتيار يكونان بطور واحد، أي زاوية فرق الطور بينهما صفر.
+عامل القدرة يساوي الواحد الصحيح، pf = cos 0 = 1، فالقدرة الحقيقية تساوي القدرة الظاهرية.
+التيار المنساب فيها يكون بأكبر مقدار لأن ممانعتها بأقل مقدار، I = VT/R، والقدرة المتوسطة المنتقلة إلى الدائرة بأكبر مقدار.
+الممانعة تساوي المقاومة، وفاي صفر، وعامل القدرة واحد، والتيار يساوي الفولطية الكلية على المقاومة.
+ملاحظة للامتحان: احفظ المميزات الخمس بالترتيب: التردد يساوي الرنيني فتتساوى الرادتان، ثم خواص مقاومة صرف Z = R، ثم بطور واحد Φ = 0، ثم عامل القدرة واحد، ثم التيار والقدرة المتوسطة بأكبر مقدار.
+ثالثاً: متى تكون القدرة المتوسطة عظمى؟ وكيف تمثل بيانياً؟.
+نبدأ البند الثاني عشر: عامل النوعية. السؤال: متى تكون القدرة المتوسطة بمقدارها الأعظم في دائرة R-L-C المتوالية؟ وكيف تمثل بيانياً؟.
+عندما تتحقق حالة الرنين، أي عندما يكون التردد الزاوي للدائرة مساوياً للتردد الزاوي الرنيني، تكون القدرة المتوسطة بمقدارها الأعظم. ويمكن تمثيل القدرة المتوسطة مقابل التردد الزاوي لمقدارين مختلفين للمقاومة برسم بياني، كما في الشكل تسعة وثلاثين: منحنيان لهما القمة عند التردد الزاوي الرنيني نفسه، أحدهما حاد عالٍ للمقاومة الصغيرة وعامل النوعية العالي، والآخر عريض منخفض للمقاومة الكبيرة وعامل النوعية الواطئ.
+وعندما تهبط القدرة المتوسطة إلى نصف مقدارها الأعظم نحصل على قيمتين للتردد الزاوي، ω1 و ω2، على جانبي التردد الزاوي الرنيني. ارسم خطاً أفقياً عند منتصف ارتفاع القمة، فيقطع المنحني في نقطتين، هاتان هما ω1 و ω2.
+رابعاً: نطاق التردد الزاوي.
+ملاحظة للامتحان: تعريف نطاق التردد الزاوي Δω، وزاري ألفين وعشرين: الفرق بين الترددين الزاويين عند منتصف المقدار الأعظم للقدرة المتوسطة، Δω = ω2 − ω1. ونطاق التردد الزاوي يتغير طردياً مع المقاومة R وعكسياً مع معامل الحث الذاتي للملف L، Δω = R/L.
+نطاق التردد الزاوي يساوي أوميغا اثنين ناقص أوميغا واحد، ويساوي آر على إل.
+مثال: مقاومة مئة أوم ومحث نصف هنري، فيكون نطاق التردد الزاوي مئة على نصف، أي مئتي راديان في الثانية. فلو كان التردد الزاوي الرنيني ألف راديان في الثانية، لكانت نقطتا نصف القدرة تقريباً عند تسعمئة وألف ومئة راديان في الثانية. ولو ضاعفنا المقاومة إلى مئتي أوم، لتضاعف النطاق إلى أربعمئة، فيصبح المنحني أعرض.
+وقد سئل في ألفين وثمانية عشر وألفين واثنين وعشرين: علامَ يعتمد نطاق التردد الزاوي؟ والجواب: على المقاومة R طردياً، وعلى معامل الحث الذاتي L عكسياً.
+خامساً: تعريف عامل النوعية.
+عامل النوعية يقيس مدى حدة منحني الرنين، أي مدى انتقائية الدائرة. فالدائرة ذات عامل النوعية العالي تختار تردداً واحداً بدقة كبيرة، مثل أذن موسيقار تميز نغمة واحدة وسط ضجيج كثير.
+ملاحظة للامتحان: تعريف عامل النوعية Qf للدائرة الرنينية، وقد جاء في تسع دورات: نسبة التردد الزاوي الرنيني ωr إلى نطاق التردد الزاوي Δω، Qf = ωr/Δω.
+عامل النوعية يساوي التردد الزاوي الرنيني على نطاق التردد الزاوي.
+وفي مثالنا: ألف على مئتين يساوي خمسة. وعامل النوعية نسبة بين ترددين زاويين، فهو بلا وحدات.
+خلاصة الصفحة.
+التردد أكبر من الرنيني: خواص حثية و Φ موجبة، وأصغر منه: خواص سعوية و Φ سالبة، ويساويه: خواص مقاومة صرف و Φ = 0.
+مميزات دائرة رنين التوالي: XL = XC، و Z = R، و Φ = 0، و pf = 1، والتيار والقدرة المتوسطة بأكبر مقدار.
+القدرة المتوسطة عظمى عند الرنين، ω = ωr.
+نطاق التردد الزاوي: Δω = ω2 − ω1 = R/L، يتناسب طردياً مع R وعكسياً مع L.
+عامل النوعية: Qf = ωr/Δω.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

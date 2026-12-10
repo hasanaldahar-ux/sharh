@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص18 · الفيزياء النووية</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل التاسع الفيزياء النووية. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل التاسع · الفيزياء النووية · صفحة 18</span>
+<h1>طاقة تفاعل رذرفورد، وتفاعل البريليوم والجسيم الساقط، وإيجاد كتلة البروميثيوم</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/18.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>هذه صفحة التفاعلات النووية. فيها ثلاث مسائل متدرجة: الأولى نحسب فيها Q ونحدد نوع التفاعل، والثانية نجد فيها أيضاً جسيماً مجهولاً بالموازنة، والثالثة معكوسة: نعطى Q ونجد كتلة مجهولة. وقبلها ملاحظات الملزمة.</p>
+</section>
+<section>
+<h2>أولاً: ملاحظات المجموعة الرابعة</h2>
+<ul><li>نوازن الأعداد الكتلية والذرية لإيجاد الجسيم المجهول.</li><li>Q الموجبة تعني تفاعلاً محرراً للطاقة، و Q السالبة تعني تفاعلاً ماصاً للطاقة.</li><li>الكتل المحفوظة: الهيليوم أربعة وألفان وستمئة وثلاثة من المليون، والهيدروجين واحد وسبعة آلاف وثمانمئة وخمسة وعشرون من المليون، والنيوترون واحد وثمانية آلاف وستمئة وخمسة وستون من المليون.</li><li>لإيجاد كتلة مجهولة نقسم Q على تسعمئة وواحد وثلاثين أولاً.</li><li>في مسائل عدد النوى نحول مئتي MeV إلى الجول قبل القسمة، والناتج عدد نوى لا عدد نيوكليونات.</li></ul>
+</section>
+<section>
+<h2>ثانياً: المثال الخامس، تفاعل رذرفورد</h2>
+<p>نص المسألة: في التفاعل: ألفا زائد نيتروجين أربعة عشر يعطي أوكسجين سبعة عشر زائد بروتون، جد قيمة طاقة التفاعل بوحدة MeV، ثم بين نوعية التفاعل. والكتل: النيتروجين أربعة عشر وثلاثة آلاف وأربعة وسبعون من المليون، والهيليوم أربعة وألفان وستمئة وثلاثة من المليون، والأوكسجين ستة عشر وتسعمئة وتسعة وتسعون ألفاً ومئة واثنان وثلاثون من المليون، والهيدروجين واحد وسبعة آلاف وثمانمئة وخمسة وعشرون من المليون. وجاءت في ألفين وسبعة عشر.</p>
+<p>نحدد الأدوار: الجسيم الساقط a هو ألفا، والهدف X هو النيتروجين، والناتجة Y هي الأوكسجين، والجسيم الناتج b هو البروتون. نعوض:</p>
+<div class="f">Q = (4.002603 + 14.003074 − 16.999132 − 1.007825) × 931<small>طاقة التفاعل تساوي كتلة الهيليوم زائد كتلة النيتروجين ناقص كتلة الأوكسجين ناقص كتلة الهيدروجين، في تسعمئة وواحد وثلاثين.</small></div>
+<p>مجموع كتلتي المتفاعلين ثمانية عشر وخمسة آلاف وستمئة وسبعة وسبعون من المليون، ومجموع كتلتي الناتجين ثمانية عشر وستة آلاف وتسعمئة وسبعة وخمسون من المليون. الناتجان أثقل! والفرق سالب ألف ومئتين وثمانين من المليون:</p>
+<div class="f">Q = (−0.001280) × 931 = −1.192 MeV<small>طاقة التفاعل تساوي سالب ألف ومئتين وثمانين من المليون في تسعمئة وواحد وثلاثين، أي سالب واحد ومئة واثنين وتسعين من ألف مليون إلكترون فولت.</small></div>
+<p>النتيجة: بما أن Q سالبة فالتفاعل من النوع الماص للطاقة. ومعنى ذلك أن جسيمة ألفا يجب أن تحمل طاقة حركية كافية، جزء منها يتحول إلى الكتلة الإضافية للنواتج. ولذلك نجح رذرفورد باستعمال جسيمات ألفا سريعة من مصدر مشع. وانتبه: لا تحذف إشارة السالب من الناتج، فهي جزء من الجواب.</p>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;binding&quot;, &quot;A&quot;: 17})">🔬 احسب النقص الكتلي وطاقة الربط لنواة الأوكسجين سبعة عشر الناتجة من تفاعل رذرفورد</button>
+</section>
+<section>
+<h2>ثالثاً: السؤال التاسع، تفاعل البريليوم</h2>
+<p>نص المسألة: حدث تفاعل نووي بين جسيم ساقط ونواة البريليوم تسعة الساكنة، وعددها الذري أربعة، فنتج نيوترون ونواة الكاربون اثني عشر. a عبر عن التفاعل بمعادلة وحدد اسم الجسيم الساقط. b جد طاقة التفاعل بوحدة MeV. c ما نوع التفاعل؟ والكتل: البريليوم تسعة واثنا عشر ألفاً ومئة وستة وثمانون من المليون، والكاربون اثنا عشر. وجاءت في ألفين وثمانية عشر.</p>
+<p>المطلوب a: نكتب الجسيم الساقط مجهولاً، عدده الكتلي A وعدده الذري Z، ثم نوازن:</p>
+<div class="f">A + 9 = 12 + 1 ⟸ A = 4 ، Z + 4 = 6 + 0 ⟸ Z = 2<small>A زائد تسعة يساوي اثني عشر زائد واحد إذن A أربعة، و Z زائد أربعة يساوي ستة زائد صفر إذن Z اثنان.</small></div>
+<p>عدد كتلي أربعة وعدد ذري اثنان: هذه جسيمة ألفا. فالمعادلة:</p>
+<div class="f">⁴₂He + ⁹₄Be → ¹²₆C + ¹₀n<small>هيليوم أربعة زائد بريليوم تسعة يعطي كاربون اثني عشر زائد نيوترون.</small></div>
+<p>وهذا التفاعل له قصة تاريخية جميلة، فبه اكتشف العالم تشادويك النيوترون عام ألف وتسعمئة واثنين وثلاثين. وهو التفاعل نفسه الذي رأيناه في سؤال الاختيار السابع. المطلوب b: نعوض، ونأخذ كتلة ألفا وكتلة النيوترون من المحفوظات:</p>
+<div class="f">Q = (4.002603 + 9.012186 − 12 − 1.008665) × 931<small>طاقة التفاعل تساوي كتلة الهيليوم زائد كتلة البريليوم ناقص اثني عشر ناقص كتلة النيوترون، في تسعمئة وواحد وثلاثين.</small></div>
+<div class="f">Q = 0.006124 × 931 = 5.701 MeV<small>طاقة التفاعل تساوي ستة آلاف ومئة وأربعة وعشرين من المليون في تسعمئة وواحد وثلاثين، أي خمسة وسبعمئة وواحد من ألف مليون إلكترون فولت.</small></div>
+<p>المطلوب c: بما أن Q موجبة فالتفاعل من النوع المحرر للطاقة.</p>
+</section>
+<section>
+<h2>رابعاً: السؤال العاشر، إيجاد كتلة البروميثيوم</h2>
+<p>نص المسألة: حدث تفاعل بين بروتون ساقط ونواة السماريوم مئة وخمسين الساكنة، وعددها الذري اثنان وستون، فنتجت جسيمة ألفا ونواة البروميثيوم مئة وسبعة وأربعين، وعددها الذري واحد وستون. إذا كانت طاقة التفاعل ستة وثمانية وثمانين من مئة MeV، وكتلة ذرة السماريوم مئة وتسعة وأربعون وتسعمئة وسبعة عشر ألفاً ومئتان وستة وسبعون من المليون، فاكتب معادلة التفاعل، ثم جد كتلة ذرة البروميثيوم.</p>
+<div class="f">¹₁H + ¹⁵⁰₆₂Sm → ⁴₂He + ¹⁴⁷₆₁Pm<small>بروتون زائد سماريوم مئة وخمسين يعطي هيليوم أربعة زائد بروميثيوم مئة وسبعة وأربعين.</small></div>
+<p>تحقق: واحد زائد مئة وخمسين يساوي أربعة زائد مئة وسبعة وأربعين، وواحد زائد اثنين وستين يساوي اثنين زائد واحد وستين. والآن نكتب قانون Q والمجهول فيه كتلة البروميثيوم، ونقسم الطرفين على تسعمئة وواحد وثلاثين أولاً كما تنصح الملزمة:</p>
+<div class="f">6.88 / 931 = 1.007825 + 149.917276 − 4.002603 − MPm<small>ستة وثمانية وثمانون من مئة على تسعمئة وواحد وثلاثين يساوي كتلة الهيدروجين زائد كتلة السماريوم ناقص كتلة الهيليوم ناقص كتلة البروميثيوم.</small></div>
+<div class="f">0.007390 = 146.922498 − MPm<small>سبعة آلاف وثلاثمئة وتسعون من المليون يساوي مئة وستة وأربعين وتسعمئة واثنين وعشرين ألفاً وأربعمئة وثمانية وتسعين من المليون ناقص كتلة البروميثيوم.</small></div>
+<div class="f">MPm = 146.922498 − 0.007390 = 146.915108 u<small>كتلة البروميثيوم تساوي مئة وستة وأربعين وتسعمئة وخمسة عشر ألفاً ومئة وثمانية من المليون وحدة كتلة ذرية.</small></div>
+<p>وللتأكد من منطقية الجواب: Q موجبة، فيجب أن تكون كتل النواتج أقل من كتل المتفاعلات، وهذا ما حصل. وكتلة البروميثيوم قريبة من عدده الكتلي مئة وسبعة وأربعين كما نتوقع.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الخطأ الأشهر هنا: نسيان القسمة على تسعمئة وواحد وثلاثين وطرح ستة وثمانية وثمانين من مئة مباشرة من الكتل، فتجمع طاقة مع كتلة، وهذا خطأ في الوحدات.</div>
+</section>
+<section>
+<h2>خامساً: خطوات ثابتة لأي مسألة تفاعل</h2>
+<ul><li>اكتب المعادلة النووية ووازنها، وأوجد الجسيم المجهول إن وجد.</li><li>حدد الأدوار: a و X قبل السهم، و Y و b بعده.</li><li>اكتب الكتل، والمحفوظة منها إن لم تعط في السؤال.</li><li>عوض في Q واطرح بعناية دون تقريب مبكر، ثم اضرب في تسعمئة وواحد وثلاثين.</li><li>احكم على النوع من الإشارة: موجبة محرر، سالبة ماص.</li></ul>
+<p>ولاحظ عزيزي الطالب أن المسائل الثلاث في هذه الصفحة تستعمل القانون نفسه، لكن المجهول يتغير: في الأولى المجهول Q، وفي الثانية الجسيم ثم Q، وفي الثالثة كتلة. فإذا أتقنت القانون وكتبت الأدوار بوضوح، حللت أي صيغة جديدة.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>تفاعل رذرفورد: Q = −1.192 MeV، فهو ماص للطاقة.</li><li>تفاعل البريليوم: الجسيم الساقط ألفا، و Q = 5.701 MeV، فهو محرر للطاقة.</li><li>كتلة البروميثيوم 146.915108 u، بقسمة Q على تسعمئة وواحد وثلاثين أولاً.</li><li>الموازنة تحدد الجسيم المجهول، وإشارة Q تحدد نوع التفاعل.</li></ul>
+</section>
+<nav><a href="../17/index.html">→ الصفحة 17</a><a href="../19/index.html">الصفحة 19 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 18. طاقة تفاعل رذرفورد، وتفاعل البريليوم والجسيم الساقط، وإيجاد كتلة البروميثيوم.
+هذه صفحة التفاعلات النووية. فيها ثلاث مسائل متدرجة: الأولى نحسب فيها Q ونحدد نوع التفاعل، والثانية نجد فيها أيضاً جسيماً مجهولاً بالموازنة، والثالثة معكوسة: نعطى Q ونجد كتلة مجهولة. وقبلها ملاحظات الملزمة.
+أولاً: ملاحظات المجموعة الرابعة.
+نوازن الأعداد الكتلية والذرية لإيجاد الجسيم المجهول.
+Q الموجبة تعني تفاعلاً محرراً للطاقة، و Q السالبة تعني تفاعلاً ماصاً للطاقة.
+الكتل المحفوظة: الهيليوم أربعة وألفان وستمئة وثلاثة من المليون، والهيدروجين واحد وسبعة آلاف وثمانمئة وخمسة وعشرون من المليون، والنيوترون واحد وثمانية آلاف وستمئة وخمسة وستون من المليون.
+لإيجاد كتلة مجهولة نقسم Q على تسعمئة وواحد وثلاثين أولاً.
+في مسائل عدد النوى نحول مئتي MeV إلى الجول قبل القسمة، والناتج عدد نوى لا عدد نيوكليونات.
+ثانياً: المثال الخامس، تفاعل رذرفورد.
+نص المسألة: في التفاعل: ألفا زائد نيتروجين أربعة عشر يعطي أوكسجين سبعة عشر زائد بروتون، جد قيمة طاقة التفاعل بوحدة MeV، ثم بين نوعية التفاعل. والكتل: النيتروجين أربعة عشر وثلاثة آلاف وأربعة وسبعون من المليون، والهيليوم أربعة وألفان وستمئة وثلاثة من المليون، والأوكسجين ستة عشر وتسعمئة وتسعة وتسعون ألفاً ومئة واثنان وثلاثون من المليون، والهيدروجين واحد وسبعة آلاف وثمانمئة وخمسة وعشرون من المليون. وجاءت في ألفين وسبعة عشر.
+نحدد الأدوار: الجسيم الساقط a هو ألفا، والهدف X هو النيتروجين، والناتجة Y هي الأوكسجين، والجسيم الناتج b هو البروتون. نعوض:.
+طاقة التفاعل تساوي كتلة الهيليوم زائد كتلة النيتروجين ناقص كتلة الأوكسجين ناقص كتلة الهيدروجين، في تسعمئة وواحد وثلاثين.
+مجموع كتلتي المتفاعلين ثمانية عشر وخمسة آلاف وستمئة وسبعة وسبعون من المليون، ومجموع كتلتي الناتجين ثمانية عشر وستة آلاف وتسعمئة وسبعة وخمسون من المليون. الناتجان أثقل! والفرق سالب ألف ومئتين وثمانين من المليون:.
+طاقة التفاعل تساوي سالب ألف ومئتين وثمانين من المليون في تسعمئة وواحد وثلاثين، أي سالب واحد ومئة واثنين وتسعين من ألف مليون إلكترون فولت.
+النتيجة: بما أن Q سالبة فالتفاعل من النوع الماص للطاقة. ومعنى ذلك أن جسيمة ألفا يجب أن تحمل طاقة حركية كافية، جزء منها يتحول إلى الكتلة الإضافية للنواتج. ولذلك نجح رذرفورد باستعمال جسيمات ألفا سريعة من مصدر مشع. وانتبه: لا تحذف إشارة السالب من الناتج، فهي جزء من الجواب.
+ثالثاً: السؤال التاسع، تفاعل البريليوم.
+نص المسألة: حدث تفاعل نووي بين جسيم ساقط ونواة البريليوم تسعة الساكنة، وعددها الذري أربعة، فنتج نيوترون ونواة الكاربون اثني عشر. a عبر عن التفاعل بمعادلة وحدد اسم الجسيم الساقط. b جد طاقة التفاعل بوحدة MeV. c ما نوع التفاعل؟ والكتل: البريليوم تسعة واثنا عشر ألفاً ومئة وستة وثمانون من المليون، والكاربون اثنا عشر. وجاءت في ألفين وثمانية عشر.
+المطلوب a: نكتب الجسيم الساقط مجهولاً، عدده الكتلي A وعدده الذري Z، ثم نوازن:.
+A زائد تسعة يساوي اثني عشر زائد واحد إذن A أربعة، و Z زائد أربعة يساوي ستة زائد صفر إذن Z اثنان.
+عدد كتلي أربعة وعدد ذري اثنان: هذه جسيمة ألفا. فالمعادلة:.
+هيليوم أربعة زائد بريليوم تسعة يعطي كاربون اثني عشر زائد نيوترون.
+وهذا التفاعل له قصة تاريخية جميلة، فبه اكتشف العالم تشادويك النيوترون عام ألف وتسعمئة واثنين وثلاثين. وهو التفاعل نفسه الذي رأيناه في سؤال الاختيار السابع. المطلوب b: نعوض، ونأخذ كتلة ألفا وكتلة النيوترون من المحفوظات:.
+طاقة التفاعل تساوي كتلة الهيليوم زائد كتلة البريليوم ناقص اثني عشر ناقص كتلة النيوترون، في تسعمئة وواحد وثلاثين.
+طاقة التفاعل تساوي ستة آلاف ومئة وأربعة وعشرين من المليون في تسعمئة وواحد وثلاثين، أي خمسة وسبعمئة وواحد من ألف مليون إلكترون فولت.
+المطلوب c: بما أن Q موجبة فالتفاعل من النوع المحرر للطاقة.
+رابعاً: السؤال العاشر، إيجاد كتلة البروميثيوم.
+نص المسألة: حدث تفاعل بين بروتون ساقط ونواة السماريوم مئة وخمسين الساكنة، وعددها الذري اثنان وستون، فنتجت جسيمة ألفا ونواة البروميثيوم مئة وسبعة وأربعين، وعددها الذري واحد وستون. إذا كانت طاقة التفاعل ستة وثمانية وثمانين من مئة MeV، وكتلة ذرة السماريوم مئة وتسعة وأربعون وتسعمئة وسبعة عشر ألفاً ومئتان وستة وسبعون من المليون، فاكتب معادلة التفاعل، ثم جد كتلة ذرة البروميثيوم.
+بروتون زائد سماريوم مئة وخمسين يعطي هيليوم أربعة زائد بروميثيوم مئة وسبعة وأربعين.
+تحقق: واحد زائد مئة وخمسين يساوي أربعة زائد مئة وسبعة وأربعين، وواحد زائد اثنين وستين يساوي اثنين زائد واحد وستين. والآن نكتب قانون Q والمجهول فيه كتلة البروميثيوم، ونقسم الطرفين على تسعمئة وواحد وثلاثين أولاً كما تنصح الملزمة:.
+ستة وثمانية وثمانون من مئة على تسعمئة وواحد وثلاثين يساوي كتلة الهيدروجين زائد كتلة السماريوم ناقص كتلة الهيليوم ناقص كتلة البروميثيوم.
+سبعة آلاف وثلاثمئة وتسعون من المليون يساوي مئة وستة وأربعين وتسعمئة واثنين وعشرين ألفاً وأربعمئة وثمانية وتسعين من المليون ناقص كتلة البروميثيوم.
+كتلة البروميثيوم تساوي مئة وستة وأربعين وتسعمئة وخمسة عشر ألفاً ومئة وثمانية من المليون وحدة كتلة ذرية.
+وللتأكد من منطقية الجواب: Q موجبة، فيجب أن تكون كتل النواتج أقل من كتل المتفاعلات، وهذا ما حصل. وكتلة البروميثيوم قريبة من عدده الكتلي مئة وسبعة وأربعين كما نتوقع.
+ملاحظة للامتحان: الخطأ الأشهر هنا: نسيان القسمة على تسعمئة وواحد وثلاثين وطرح ستة وثمانية وثمانين من مئة مباشرة من الكتل، فتجمع طاقة مع كتلة، وهذا خطأ في الوحدات.
+خامساً: خطوات ثابتة لأي مسألة تفاعل.
+اكتب المعادلة النووية ووازنها، وأوجد الجسيم المجهول إن وجد.
+حدد الأدوار: a و X قبل السهم، و Y و b بعده.
+اكتب الكتل، والمحفوظة منها إن لم تعط في السؤال.
+عوض في Q واطرح بعناية دون تقريب مبكر، ثم اضرب في تسعمئة وواحد وثلاثين.
+احكم على النوع من الإشارة: موجبة محرر، سالبة ماص.
+ولاحظ عزيزي الطالب أن المسائل الثلاث في هذه الصفحة تستعمل القانون نفسه، لكن المجهول يتغير: في الأولى المجهول Q، وفي الثانية الجسيم ثم Q، وفي الثالثة كتلة. فإذا أتقنت القانون وكتبت الأدوار بوضوح، حللت أي صيغة جديدة.
+خلاصة الصفحة.
+تفاعل رذرفورد: Q = −1.192 MeV، فهو ماص للطاقة.
+تفاعل البريليوم: الجسيم الساقط ألفا، و Q = 5.701 MeV، فهو محرر للطاقة.
+كتلة البروميثيوم 146.915108 u، بقسمة Q على تسعمئة وواحد وثلاثين أولاً.
+الموازنة تحدد الجسيم المجهول، وإشارة Q تحدد نوع التفاعل.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

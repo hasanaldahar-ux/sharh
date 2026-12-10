@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص3 · الفيزياء الحديثة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السادس الفيزياء الحديثة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السادس · الفيزياء الحديثة · صفحة 3</span>
+<h1>الخلية الكهروضوئية، ونشاط دراسة الظاهرة الكهروضوئية، وأثر شدة الضوء</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/3.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، عرفنا أن الضوء يستطيع أن يحرر الإلكترونات من سطوح المعادن. والسؤال الآن: كيف نرى ذلك في المختبر ونقيسه؟ الجواب: بجهاز بسيط يسمى الخلية الكهروضوئية. في هذه الصفحة نتعرف على أجزائها، ثم ننفذ النشاط الوزاري خطوة خطوة، ونستنتج ثلاث نتائج مهمة، ونرسم المخطط البياني المطلوب في الامتحان.</p>
+</section>
+<section>
+<h2>أولاً: الخلية الكهروضوئية ومم تتركب</h2>
+<p>الخلية الكهروضوئية خلية تستعمل لتوضيح الظاهرة الكهروضوئية، تتركب من أنبوبة مفرغة من الهواء لها نافذة شفافة من الزجاج أو الكوارتز، وتحتوي على لوحين معدنيين. ولماذا تُفرغ من الهواء؟ لأن جزيئات الهواء لو وُجدت لاصطدمت بها الإلكترونات وفقدت طاقتها قبل أن تصل إلى الطرف الآخر.</p>
+<ul><li>اللوح الباعث، ويسمى المهبط أو الكاثود، ويرمز له E: يتصل بالقطب السالب لمصدر فولطية مستمرة، وتسقط عليه الأشعة الضوئية فتتحرر منه الإلكترونات.</li><li>اللوح الجامع، ويسمى المصعد أو الأنود، ويرمز له C: يتصل بالقطب الموجب للمصدر، ويتسلم الإلكترونات الضوئية المنبعثة من الباعث، كما في الشكل (4).</li></ul>
+<p>وسهل أن تتذكر: الباعث يبعث الإلكترونات، وهو سالب لأنه يدفعها بعيداً عنه، والجامع يجمعها، وهو موجب لأنه يجذبها إليه.</p>
+</section>
+<section>
+<h2>ثانياً: نشاط لدراسة الظاهرة الكهروضوئية</h2>
+<p>أدوات النشاط: خلية كهروضوئية، وفولطميتر، وأميتر، ومصدر فولطية مستمرة يمكن تغيير جهده، وأسلاك توصيل، ومصدر ضوئي. والفولطميتر يقيس فرق الجهد بين اللوحين، والأميتر الحساس يقيس التيار الكهروضوئي المار في الدائرة.</p>
+<p>الخطوة الأولى: نربط الدائرة الكهربائية كما في الشكل (5). الخطوة الثانية: نضع الأنبوبة في الظلام فتكون قراءة الأميتر صفراً، أي لا يمر تيار في الدائرة، مع أن البطارية موصولة، لأن الفراغ بين اللوحين عازل ولا توجد إلكترونات تعبره.</p>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;off&quot;, &quot;I&quot;: 60, &quot;nm&quot;: 400, &quot;V&quot;: 2, &quot;metal&quot;: &quot;Na&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 الخلية في الظلام: لاحظ أن قراءة الأميتر صفر</button>
+<p>الخطوة الثالثة: نضيء اللوح الباعث بضوء ذي تردد مؤثر، فينحرف مؤشر الأميتر دلالة على مرور تيار، نتيجة انبعاث الإلكترونات الضوئية من اللوح الباعث السالب ليستقبلها اللوح الجامع الموجب، فينساب التيار الكهروضوئي. فالضوء هنا يعمل كأنه مفتاح يغلق الدائرة.</p>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 60, &quot;nm&quot;: 400, &quot;V&quot;: 2, &quot;metal&quot;: &quot;Na&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 أضئ الخلية: لاحظ انحراف مؤشر الأميتر</button>
+<p>الخطوة الرابعة: نزيد الجهد الموجب للوح الجامع، أي نزيد فرق الجهد، فيزداد التيار الكهروضوئي حتى يصل إلى مقدار أعظم ثابت يسمى تيار الإشباع. لماذا يتوقف عن الزيادة؟ لأن الجامع عندئذ يجمع كل الإلكترونات التي يحررها الضوء في كل ثانية، ولا توجد إلكترونات إضافية يجذبها. يشبه ذلك سلة تجمع التفاح المتساقط من شجرة: مهما كبّرت السلة لن تجمع أكثر مما يسقط من الشجرة.</p>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 60, &quot;nm&quot;: 400, &quot;V&quot;: 6, &quot;metal&quot;: &quot;Na&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 زد الجهد الموجب للجامع حتى يثبت التيار عند تيار الإشباع</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>نشاط دراسة الظاهرة الكهروضوئية ورد في 2017 و2018 و2020 و2022. اكتب في الجواب: الأدوات، ثم الخطوات الأربع (الربط، الظلام صفر، الإضاءة تيار، زيادة الجهد الموجب حتى تيار الإشباع)، ثم الاستنتاجات الثلاثة، ثم ارسم الشكل (6).</div>
+</section>
+<section>
+<h2>ثالثاً: ما نستنتجه من النشاط</h2>
+<p>أولاً: عند زيادة شدة الضوء الساقط، لتردد معين مؤثر، يزداد تيار الإشباع، وعند مضاعفتها يتضاعف تيار الإشباع. ثانياً: عند عكس قطبية فولطية المصدر، بحيث يصبح الباعث موجباً والجامع سالباً وفرق الجهد سالباً، يهبط التيار تدريجياً، لأن معظم الإلكترونات تتنافر مع الجامع السالب، ولا يصل إليه إلا الإلكترونات التي طاقتها الحركية أكبر من e ΔV.</p>
+<p>ثالثاً: عند زيادة سالبية جهد الجامع تدريجياً نصل إلى جهد معين يصبح عنده التيار صفراً، يسمى جهد القطع أو جهد الإيقاف ويرمز له Vs، وهو لا يعتمد على شدة الضوء الساقط. وسنشرح الاستنتاجين الثاني والثالث بتفصيل أكبر في الصفحة التالية.</p>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 80, &quot;nm&quot;: 400, &quot;V&quot;: -1, &quot;metal&quot;: &quot;Na&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 اجعل الجهد سالباً ولاحظ هبوط التيار تدريجياً</button>
+</section>
+<section>
+<h2>رابعاً: المخطط البياني بين التيار وفرق الجهد</h2>
+<p>الشكل (6) مطلوب رسمه في الامتحان: ارسم محورين، الأفقي لفرق الجهد المستخدم والعمودي للتيار الكهروضوئي. ارسم منحنيين: كل منهما يبدأ من نقطة واحدة على الجزء السالب من المحور الأفقي هي −Vs، ثم يرتفع ويستقر أفقياً عند تيار الإشباع. المنحني الأعلى للشدة العالية والمنحني الأدنى للشدة المنخفضة. الشيء المهم الذي يجب أن يظهر في رسمك هو أن المنحنيين يلتقيان في نقطة جهد القطع نفسها، لأن جهد القطع لا يعتمد على الشدة، ويختلفان في ارتفاع تيار الإشباع لأنه يتناسب مع الشدة.</p>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 40, &quot;nm&quot;: 400, &quot;V&quot;: 3, &quot;metal&quot;: &quot;Na&quot;, &quot;graph&quot;: &quot;IV&quot;})">🔬 ثبّت منحني الشدة المنخفضة، ثم ارفع الشدة وقارن المنحنيين</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>رسم وزاري: «ارسم مخططاً بيانياً يبين العلاقة بين التيار الكهروضوئي وفرق الجهد المستعمل لشدتين مختلفتين من الضوء الساقط». سمِّ المحورين، واجعل المنحنيين يبدآن من −Vs نفسها، واكتب على الأعلى «شدة عالية» وعلى الأدنى «شدة منخفضة»، واكتب «جهد القطع» عند −Vs.</div>
+<p>وانتبه عزيزي الطالب إلى أمر يخطئ فيه كثير من الطلاب: التيار الكهروضوئي لا يبدأ من الصفر عندما يكون فرق الجهد صفراً. فحتى لو لم نضع أي جهد بين اللوحين، تخرج الإلكترونات من الباعث بطاقة حركية تكفي بعضها للوصول إلى الجامع، فيمر تيار صغير. لهذا يقطع المنحني في رسمك المحور العمودي فوق نقطة الأصل، ولا يصبح التيار صفراً إلا عند الجهد السالب −Vs. وكذلك لاحظ أن الجزء الأفقي من المنحني يعني أن زيادة الجهد بعد الإشباع لا تفيد شيئاً، لأن العامل المحدد للتيار أصبح عدد الإلكترونات المتحررة لا قوة الجذب.</p>
+<p>ولماذا نضع نافذة من الكوارتز أحياناً بدلاً من الزجاج؟ لأن الزجاج الاعتيادي يمتص الأشعة فوق البنفسجية، أما الكوارتز فيمررها زيادة على الضوء المرئي، فنستطيع أن نجرب مدى أوسع من الترددات. وسنعود إلى هذا السؤال الوزاري في أسئلة الفصل.</p>
+</section>
+<section>
+<h2>خامساً: ماذا يحصل عند زيادة شدة الضوء الساقط؟</h2>
+<p>الشدة الأكبر تعني عدداً أكبر من الفوتونات يسقط على اللوح الباعث في كل ثانية. وكل فوتون يحرر إلكتروناً واحداً على الأكثر، لذلك يزداد عدد الإلكترونات الضوئية المتحررة في الثانية، فيزداد تيار الإشباع. وإذا ضاعفنا الشدة تضاعف عدد الفوتونات فتضاعف عدد الإلكترونات فتضاعف تيار الإشباع. أما طاقة كل فوتون فلا تتغير، لأنها تعتمد على التردد فقط.</p>
+<button class="try" onclick="PHYS.open('photo',{&quot;lamp&quot;: &quot;on&quot;, &quot;I&quot;: 100, &quot;nm&quot;: 400, &quot;V&quot;: 5, &quot;metal&quot;: &quot;Na&quot;, &quot;graph&quot;: &quot;II&quot;})">🔬 ارسم تيار الإشباع مع الشدة: خط مستقيم يمر بنقطة الأصل</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>ماذا يحصل عند زيادة شدة الضوء الساقط (لتردد معين مؤثر) على اللوح الباعث؟ (وزاري 2013 و2014 و2019). الجواب: يزداد تيار الإشباع، وعند مضاعفة الشدة يتضاعف تيار الإشباع.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>الخلية الكهروضوئية: أنبوبة مفرغة ذات نافذة من الزجاج أو الكوارتز، فيها لوح باعث سالب ولوح جامع موجب.</li><li>في الظلام لا يمر تيار، وعند الإضاءة بتردد مؤثر يمر التيار الكهروضوئي.</li><li>بزيادة الجهد الموجب للجامع يزداد التيار حتى يصل إلى تيار الإشباع.</li><li>تيار الإشباع يتناسب طردياً مع شدة الضوء.</li><li>عند عكس القطبية يهبط التيار، ويصبح صفراً عند جهد القطع −Vs الذي لا يعتمد على الشدة.</li></ul>
+</section>
+<nav><a href="../2/index.html">→ الصفحة 2</a><a href="../4/index.html">الصفحة 4 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 3. الخلية الكهروضوئية، ونشاط دراسة الظاهرة الكهروضوئية، وأثر شدة الضوء.
+عزيزي الطالب، عرفنا أن الضوء يستطيع أن يحرر الإلكترونات من سطوح المعادن. والسؤال الآن: كيف نرى ذلك في المختبر ونقيسه؟ الجواب: بجهاز بسيط يسمى الخلية الكهروضوئية. في هذه الصفحة نتعرف على أجزائها، ثم ننفذ النشاط الوزاري خطوة خطوة، ونستنتج ثلاث نتائج مهمة، ونرسم المخطط البياني المطلوب في الامتحان.
+أولاً: الخلية الكهروضوئية ومم تتركب.
+الخلية الكهروضوئية خلية تستعمل لتوضيح الظاهرة الكهروضوئية، تتركب من أنبوبة مفرغة من الهواء لها نافذة شفافة من الزجاج أو الكوارتز، وتحتوي على لوحين معدنيين. ولماذا تُفرغ من الهواء؟ لأن جزيئات الهواء لو وُجدت لاصطدمت بها الإلكترونات وفقدت طاقتها قبل أن تصل إلى الطرف الآخر.
+اللوح الباعث، ويسمى المهبط أو الكاثود، ويرمز له E: يتصل بالقطب السالب لمصدر فولطية مستمرة، وتسقط عليه الأشعة الضوئية فتتحرر منه الإلكترونات.
+اللوح الجامع، ويسمى المصعد أو الأنود، ويرمز له C: يتصل بالقطب الموجب للمصدر، ويتسلم الإلكترونات الضوئية المنبعثة من الباعث، كما في الشكل (4).
+وسهل أن تتذكر: الباعث يبعث الإلكترونات، وهو سالب لأنه يدفعها بعيداً عنه، والجامع يجمعها، وهو موجب لأنه يجذبها إليه.
+ثانياً: نشاط لدراسة الظاهرة الكهروضوئية.
+أدوات النشاط: خلية كهروضوئية، وفولطميتر، وأميتر، ومصدر فولطية مستمرة يمكن تغيير جهده، وأسلاك توصيل، ومصدر ضوئي. والفولطميتر يقيس فرق الجهد بين اللوحين، والأميتر الحساس يقيس التيار الكهروضوئي المار في الدائرة.
+الخطوة الأولى: نربط الدائرة الكهربائية كما في الشكل (5). الخطوة الثانية: نضع الأنبوبة في الظلام فتكون قراءة الأميتر صفراً، أي لا يمر تيار في الدائرة، مع أن البطارية موصولة، لأن الفراغ بين اللوحين عازل ولا توجد إلكترونات تعبره.
+الخطوة الثالثة: نضيء اللوح الباعث بضوء ذي تردد مؤثر، فينحرف مؤشر الأميتر دلالة على مرور تيار، نتيجة انبعاث الإلكترونات الضوئية من اللوح الباعث السالب ليستقبلها اللوح الجامع الموجب، فينساب التيار الكهروضوئي. فالضوء هنا يعمل كأنه مفتاح يغلق الدائرة.
+الخطوة الرابعة: نزيد الجهد الموجب للوح الجامع، أي نزيد فرق الجهد، فيزداد التيار الكهروضوئي حتى يصل إلى مقدار أعظم ثابت يسمى تيار الإشباع. لماذا يتوقف عن الزيادة؟ لأن الجامع عندئذ يجمع كل الإلكترونات التي يحررها الضوء في كل ثانية، ولا توجد إلكترونات إضافية يجذبها. يشبه ذلك سلة تجمع التفاح المتساقط من شجرة: مهما كبّرت السلة لن تجمع أكثر مما يسقط من الشجرة.
+ملاحظة للامتحان: نشاط دراسة الظاهرة الكهروضوئية ورد في 2017 و2018 و2020 و2022. اكتب في الجواب: الأدوات، ثم الخطوات الأربع (الربط، الظلام صفر، الإضاءة تيار، زيادة الجهد الموجب حتى تيار الإشباع)، ثم الاستنتاجات الثلاثة، ثم ارسم الشكل (6).
+ثالثاً: ما نستنتجه من النشاط.
+أولاً: عند زيادة شدة الضوء الساقط، لتردد معين مؤثر، يزداد تيار الإشباع، وعند مضاعفتها يتضاعف تيار الإشباع. ثانياً: عند عكس قطبية فولطية المصدر، بحيث يصبح الباعث موجباً والجامع سالباً وفرق الجهد سالباً، يهبط التيار تدريجياً، لأن معظم الإلكترونات تتنافر مع الجامع السالب، ولا يصل إليه إلا الإلكترونات التي طاقتها الحركية أكبر من e ΔV.
+ثالثاً: عند زيادة سالبية جهد الجامع تدريجياً نصل إلى جهد معين يصبح عنده التيار صفراً، يسمى جهد القطع أو جهد الإيقاف ويرمز له Vs، وهو لا يعتمد على شدة الضوء الساقط. وسنشرح الاستنتاجين الثاني والثالث بتفصيل أكبر في الصفحة التالية.
+رابعاً: المخطط البياني بين التيار وفرق الجهد.
+الشكل (6) مطلوب رسمه في الامتحان: ارسم محورين، الأفقي لفرق الجهد المستخدم والعمودي للتيار الكهروضوئي. ارسم منحنيين: كل منهما يبدأ من نقطة واحدة على الجزء السالب من المحور الأفقي هي −Vs، ثم يرتفع ويستقر أفقياً عند تيار الإشباع. المنحني الأعلى للشدة العالية والمنحني الأدنى للشدة المنخفضة. الشيء المهم الذي يجب أن يظهر في رسمك هو أن المنحنيين يلتقيان في نقطة جهد القطع نفسها، لأن جهد القطع لا يعتمد على الشدة، ويختلفان في ارتفاع تيار الإشباع لأنه يتناسب مع الشدة.
+ملاحظة للامتحان: رسم وزاري: «ارسم مخططاً بيانياً يبين العلاقة بين التيار الكهروضوئي وفرق الجهد المستعمل لشدتين مختلفتين من الضوء الساقط». سمِّ المحورين، واجعل المنحنيين يبدآن من −Vs نفسها، واكتب على الأعلى «شدة عالية» وعلى الأدنى «شدة منخفضة»، واكتب «جهد القطع» عند −Vs.
+وانتبه عزيزي الطالب إلى أمر يخطئ فيه كثير من الطلاب: التيار الكهروضوئي لا يبدأ من الصفر عندما يكون فرق الجهد صفراً. فحتى لو لم نضع أي جهد بين اللوحين، تخرج الإلكترونات من الباعث بطاقة حركية تكفي بعضها للوصول إلى الجامع، فيمر تيار صغير. لهذا يقطع المنحني في رسمك المحور العمودي فوق نقطة الأصل، ولا يصبح التيار صفراً إلا عند الجهد السالب −Vs. وكذلك لاحظ أن الجزء الأفقي من المنحني يعني أن زيادة الجهد بعد الإشباع لا تفيد شيئاً، لأن العامل المحدد للتيار أصبح عدد الإلكترونات المتحررة لا قوة الجذب.
+ولماذا نضع نافذة من الكوارتز أحياناً بدلاً من الزجاج؟ لأن الزجاج الاعتيادي يمتص الأشعة فوق البنفسجية، أما الكوارتز فيمررها زيادة على الضوء المرئي، فنستطيع أن نجرب مدى أوسع من الترددات. وسنعود إلى هذا السؤال الوزاري في أسئلة الفصل.
+خامساً: ماذا يحصل عند زيادة شدة الضوء الساقط؟.
+الشدة الأكبر تعني عدداً أكبر من الفوتونات يسقط على اللوح الباعث في كل ثانية. وكل فوتون يحرر إلكتروناً واحداً على الأكثر، لذلك يزداد عدد الإلكترونات الضوئية المتحررة في الثانية، فيزداد تيار الإشباع. وإذا ضاعفنا الشدة تضاعف عدد الفوتونات فتضاعف عدد الإلكترونات فتضاعف تيار الإشباع. أما طاقة كل فوتون فلا تتغير، لأنها تعتمد على التردد فقط.
+ملاحظة للامتحان: ماذا يحصل عند زيادة شدة الضوء الساقط (لتردد معين مؤثر) على اللوح الباعث؟ (وزاري 2013 و2014 و2019). الجواب: يزداد تيار الإشباع، وعند مضاعفة الشدة يتضاعف تيار الإشباع.
+خلاصة الصفحة.
+الخلية الكهروضوئية: أنبوبة مفرغة ذات نافذة من الزجاج أو الكوارتز، فيها لوح باعث سالب ولوح جامع موجب.
+في الظلام لا يمر تيار، وعند الإضاءة بتردد مؤثر يمر التيار الكهروضوئي.
+بزيادة الجهد الموجب للجامع يزداد التيار حتى يصل إلى تيار الإشباع.
+تيار الإشباع يتناسب طردياً مع شدة الضوء.
+عند عكس القطبية يهبط التيار، ويصبح صفراً عند جهد القطع −Vs الذي لا يعتمد على الشدة.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

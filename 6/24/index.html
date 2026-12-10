@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص24 · الفيزياء الحديثة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السادس الفيزياء الحديثة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السادس · الفيزياء الحديثة · صفحة 24</span>
+<h1>مثال 6: طاقة غرام واحد من المادة، وكم شهراً تكفي عائلة</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/24.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، نصل إلى آخر صفحة في الفصل السادس، وفيها مثال واحد، لكنه من أجمل أمثلة الفيزياء، لأنه يجعلك تحس بضخامة معادلة أينشتاين E = mc². سنحل المثال خطوة خطوة، ثم نناقش معنى النتيجة، ونربطها بما درسناه، ونختم بمراجعة سريعة للفصل كله.</p>
+</section>
+<section>
+<h2>أولاً: نص المثال</h2>
+<p>ما كمية الطاقة التي يمكن الحصول عليها عند تحول غرام واحد كلياً من المادة إلى طاقة؟ وإذا كان معدل استهلاك عائلة للطاقة الكهربائية ألف كيلوواط ساعة في الشهر الواحد، فكم شهراً تكفي هذه الطاقة العائلة؟ (وزاري ألفين وأربعة عشر وألفين وستة وعشرين).</p>
+</section>
+<section>
+<h2>ثانياً: المعطيات والتحويلات</h2>
+<p>المعطيات: الكتلة غرام واحد، ومعدل الاستهلاك ألف كيلوواط ساعة لكل شهر. التحويل الأول: الكتلة إلى الكيلوغرام، لأن معادلة أينشتاين تعطي الطاقة بالجول عندما تكون الكتلة بالكيلوغرام:</p>
+<div class="f">m = 1 g = 1×10⁻³ kg<small>الكتلة تساوي غراماً واحداً، تساوي واحداً في عشرة أس سالب ثلاثة كيلوغرام.</small></div>
+<p>التحويل الثاني: الكيلوواط ساعة وحدة طاقة، وليست وحدة قدرة كما يظن بعض الطلاب، وهي الوحدة التي تكتب على فاتورة الكهرباء في بيتك. ونحولها إلى الجول: الكيلوواط ألف واط، أي ألف جول في الثانية، والساعة ثلاثة آلاف وستمئة ثانية، فالكيلوواط ساعة يساوي ثلاثة فاصلة ستة في عشرة أس ستة جول:</p>
+<div class="f">1 kWh = 1000 W × 3600 s = 3.6×10⁶ J<small>الكيلوواط ساعة يساوي ألف واط في ثلاثة آلاف وستمئة ثانية، يساوي ثلاثة فاصلة ستة في عشرة أس ستة جول.</small></div>
+<div class="f">1000 kWh = 1000 × 3.6×10⁶ = 3.6×10⁹ J<small>ألف كيلوواط ساعة تساوي ألفاً في ثلاثة فاصلة ستة في عشرة أس ستة، تساوي ثلاثة فاصلة ستة في عشرة أس تسعة جول.</small></div>
+<p>إذن العائلة تستهلك في الشهر ثلاثة فاصلة ستة مليار جول تقريباً، وهو رقم يبدو كبيراً، لكن انتظر لترى ما يعطيه غرام واحد.</p>
+</section>
+<section>
+<h2>ثالثاً: المطلوب الأول: الطاقة الناتجة</h2>
+<p>نستعمل معادلة تكافؤ الكتلة والطاقة، ونربع سرعة الضوء أولاً: ثلاثة تربيع تسعة، وعشرة أس ثمانية تربيع عشرة أس ستة عشر:</p>
+<div class="f">E = m c² = 1×10⁻³ × (3×10⁸)²<small>إي تساوي إم سي تربيع، تساوي واحداً في عشرة أس سالب ثلاثة في مربع ثلاثة في عشرة أس ثمانية.</small></div>
+<div class="f">E = 1×10⁻³ × 9×10¹⁶ = 9×10¹³ J<small>إي تساوي واحداً في عشرة أس سالب ثلاثة في تسعة في عشرة أس ستة عشر، تساوي تسعة في عشرة أس ثلاثة عشر جول.</small></div>
+<p>أي تسعون ألف مليار جول. ولكي تحس بهذا الرقم: يقارب الطاقة التي يطلقها انفجار نحو عشرين ألف طن من مادة شديدة الانفجار، وكل ذلك من غرام واحد، أي من كتلة مشبك ورق صغير.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;emc2&quot;, &quot;m&quot;: 0.001})">🔬 حوّل غراماً واحداً من المادة كلياً إلى طاقة: تسعة في عشرة أس ثلاثة عشر جول</button>
+</section>
+<section>
+<h2>رابعاً: المطلوب الثاني: عدد الأشهر</h2>
+<p>عدد الأشهر يساوي الطاقة الكلية مقسومة على الطاقة التي تستهلكها العائلة في الشهر الواحد، كما تحسب عدد الأيام التي يكفيك فيها مبلغ معين بقسمته على مصروفك اليومي:</p>
+<div class="f">months = E / (energy per month) = 9×10¹³ / 3.6×10⁹<small>عدد الأشهر يساوي تسعة في عشرة أس ثلاثة عشر على ثلاثة فاصلة ستة في عشرة أس تسعة.</small></div>
+<p>نقسم تسعة على ثلاثة فاصلة ستة فنحصل على اثنين فاصلة خمسة، ونطرح الأسس: ثلاثة عشر ناقص تسعة يساوي أربعة:</p>
+<div class="f">months = 2.5×10⁴ months<small>عدد الأشهر يساوي اثنين فاصلة خمسة في عشرة أس أربعة شهر، أي خمسة وعشرين ألف شهر.</small></div>
+<p>ولكي نفهم المعنى نحولها إلى سنوات بالقسمة على اثني عشر:</p>
+<div class="f">2.5×10⁴ / 12 ≈ 2083 years<small>خمسة وعشرون ألف شهر على اثني عشر، يساوي ألفين وثلاثاً وثمانين سنة تقريباً.</small></div>
+<p>النتيجة مذهلة: الطاقة الناتجة من غرام واحد فقط من المادة تكفي العائلة أكثر من ألفي سنة. فلو بدأت عائلة باستعمالها قبل ألفي سنة لكانت ما تزال تستعملها حتى اليوم.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في هذا المثال درجتان على التحويلات: الغرام إلى الكيلوغرام، والكيلوواط ساعة إلى الجول. واكتب الجواب الثاني بوحدة الشهر كما طلب السؤال: 2.5×10⁴ شهر، ويمكنك أن تضيف أنها نحو ألفين وثلاث وثمانين سنة.</div>
+</section>
+<section>
+<h2>تحقق من الحل بطريقة ثانية</h2>
+<p>يمكنك أن تتحقق من الجواب بطريقة أخرى: نحول طاقة الغرام إلى كيلوواط ساعة أولاً بالقسمة على ثلاثة فاصلة ستة في عشرة أس ستة، فنحصل على اثنين فاصلة خمسة في عشرة أس سبعة كيلوواط ساعة، أي خمسة وعشرين مليون كيلوواط ساعة. ثم نقسم على ألف كيلوواط ساعة لكل شهر فنحصل على خمسة وعشرين ألف شهر، وهي النتيجة نفسها. والتحقق بطريقتين عادة جيدة في الامتحان، لأنها تكشف أخطاء الأسس.</p>
+<div class="f">9×10¹³ / 3.6×10⁶ = 2.5×10⁷ kWh ,  2.5×10⁷ / 1000 = 2.5×10⁴ months<small>تسعة في عشرة أس ثلاثة عشر على ثلاثة فاصلة ستة في عشرة أس ستة يساوي اثنين فاصلة خمسة في عشرة أس سبعة كيلوواط ساعة، وعلى ألف يساوي اثنين فاصلة خمسة في عشرة أس أربعة شهر.</small></div>
+</section>
+<section>
+<h2>خامساً: لماذا لا نحصل على هذه الطاقة بسهولة؟</h2>
+<p>قد تسأل: إذا كان غرام واحد يعطي كل هذه الطاقة، فلماذا ندفع فواتير الكهرباء؟ الجواب أن التحول الكلي للمادة إلى طاقة لا يحصل إلا في حالات خاصة، مثل التقاء المادة بالمادة المضادة. أما في المفاعلات النووية فلا يتحول إلا جزء صغير جداً من الكتلة، أقل من واحد في الألف من كتلة الوقود النووي، وحتى هذا الجزء الصغير يعطي طاقة أكبر بملايين المرات من حرق الكتلة نفسها من النفط. وفي الشمس يتحول نحو سبعة في الألف من كتلة الهيدروجين المندمج إلى طاقة، وهذا يكفيها لتشع مليارات السنين، وهذا هو سر طاقة النجوم وعمرها الطويل الذي درسناه.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;emc2&quot;, &quot;m&quot;: 7e-06})">🔬 سبعة ملغرامات فقط، وهي ما يختفي عند اندماج غرام من الهيدروجين: ما زالت الطاقة هائلة</button>
+<p>ولاحظ أن الطاقة الناتجة لا تعتمد على نوع المادة: غرام من الماء أو من الحديد أو من الذهب يعطي الطاقة نفسها لو تحول كلياً، لأن المعادلة لا تحتوي إلا الكتلة ومربع سرعة الضوء.</p>
+</section>
+<section>
+<h2>سادساً: مراجعة سريعة للفصل السادس</h2>
+<p>بهذا المثال ننهي الفصل السادس عزيزي الطالب. بدأنا بالجسم الأسود الذي قاد بلانك إلى فكرة الكم، ثم رأينا كيف فسر أينشتاين الظاهرة الكهروضوئية بالفوتونات، ثم عرفنا أن للضوء سلوكاً مزدوجاً، وأن للجسيمات أيضاً موجات مصاحبة كما اقترح دي برولي، وأن الميكانيك الكمي يصف هذه الموجات بدالة الموجة والاحتمالية، وأن مبدأ اللادقة يضع حدوداً طبيعية للقياس. وأخيراً درسنا النسبية الخاصة بفرضيتيها ونتائجها، وختمنا بتكافؤ الكتلة والطاقة. وقبل الامتحان راجع التعريفات الوزارية المكررة، والرسمين البيانيين: التيار مع فرق الجهد، والطاقة الحركية العظمى مع التردد، والاشتقاقات الأربعة، وأنواع المسائل الست.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>نحول الكتلة إلى الكيلوغرام: 1 g = 1×10⁻³ kg.</li><li>الكيلوواط ساعة وحدة طاقة: 1 kWh = 3.6×10⁶ J ، و 1000 kWh = 3.6×10⁹ J.</li><li>E = mc² = 1×10⁻³ × 9×10¹⁶ = 9×10¹³ J.</li><li>عدد الأشهر = 9×10¹³ ÷ 3.6×10⁹ = 2.5×10⁴ شهر، أي نحو 2083 سنة.</li><li>التحول الكلي للمادة نادر، والمفاعلات والنجوم تحول جزءاً صغيراً من الكتلة فقط.</li></ul>
+</section>
+<nav><a href="../23/index.html">→ الصفحة 23</a><a href="../index.html">فهرس الفصل</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 24. مثال 6: طاقة غرام واحد من المادة، وكم شهراً تكفي عائلة.
+عزيزي الطالب، نصل إلى آخر صفحة في الفصل السادس، وفيها مثال واحد، لكنه من أجمل أمثلة الفيزياء، لأنه يجعلك تحس بضخامة معادلة أينشتاين E = mc². سنحل المثال خطوة خطوة، ثم نناقش معنى النتيجة، ونربطها بما درسناه، ونختم بمراجعة سريعة للفصل كله.
+أولاً: نص المثال.
+ما كمية الطاقة التي يمكن الحصول عليها عند تحول غرام واحد كلياً من المادة إلى طاقة؟ وإذا كان معدل استهلاك عائلة للطاقة الكهربائية ألف كيلوواط ساعة في الشهر الواحد، فكم شهراً تكفي هذه الطاقة العائلة؟ (وزاري ألفين وأربعة عشر وألفين وستة وعشرين).
+ثانياً: المعطيات والتحويلات.
+المعطيات: الكتلة غرام واحد، ومعدل الاستهلاك ألف كيلوواط ساعة لكل شهر. التحويل الأول: الكتلة إلى الكيلوغرام، لأن معادلة أينشتاين تعطي الطاقة بالجول عندما تكون الكتلة بالكيلوغرام:.
+الكتلة تساوي غراماً واحداً، تساوي واحداً في عشرة أس سالب ثلاثة كيلوغرام.
+التحويل الثاني: الكيلوواط ساعة وحدة طاقة، وليست وحدة قدرة كما يظن بعض الطلاب، وهي الوحدة التي تكتب على فاتورة الكهرباء في بيتك. ونحولها إلى الجول: الكيلوواط ألف واط، أي ألف جول في الثانية، والساعة ثلاثة آلاف وستمئة ثانية، فالكيلوواط ساعة يساوي ثلاثة فاصلة ستة في عشرة أس ستة جول:.
+الكيلوواط ساعة يساوي ألف واط في ثلاثة آلاف وستمئة ثانية، يساوي ثلاثة فاصلة ستة في عشرة أس ستة جول.
+ألف كيلوواط ساعة تساوي ألفاً في ثلاثة فاصلة ستة في عشرة أس ستة، تساوي ثلاثة فاصلة ستة في عشرة أس تسعة جول.
+إذن العائلة تستهلك في الشهر ثلاثة فاصلة ستة مليار جول تقريباً، وهو رقم يبدو كبيراً، لكن انتظر لترى ما يعطيه غرام واحد.
+ثالثاً: المطلوب الأول: الطاقة الناتجة.
+نستعمل معادلة تكافؤ الكتلة والطاقة، ونربع سرعة الضوء أولاً: ثلاثة تربيع تسعة، وعشرة أس ثمانية تربيع عشرة أس ستة عشر:.
+إي تساوي إم سي تربيع، تساوي واحداً في عشرة أس سالب ثلاثة في مربع ثلاثة في عشرة أس ثمانية.
+إي تساوي واحداً في عشرة أس سالب ثلاثة في تسعة في عشرة أس ستة عشر، تساوي تسعة في عشرة أس ثلاثة عشر جول.
+أي تسعون ألف مليار جول. ولكي تحس بهذا الرقم: يقارب الطاقة التي يطلقها انفجار نحو عشرين ألف طن من مادة شديدة الانفجار، وكل ذلك من غرام واحد، أي من كتلة مشبك ورق صغير.
+رابعاً: المطلوب الثاني: عدد الأشهر.
+عدد الأشهر يساوي الطاقة الكلية مقسومة على الطاقة التي تستهلكها العائلة في الشهر الواحد، كما تحسب عدد الأيام التي يكفيك فيها مبلغ معين بقسمته على مصروفك اليومي:.
+عدد الأشهر يساوي تسعة في عشرة أس ثلاثة عشر على ثلاثة فاصلة ستة في عشرة أس تسعة.
+نقسم تسعة على ثلاثة فاصلة ستة فنحصل على اثنين فاصلة خمسة، ونطرح الأسس: ثلاثة عشر ناقص تسعة يساوي أربعة:.
+عدد الأشهر يساوي اثنين فاصلة خمسة في عشرة أس أربعة شهر، أي خمسة وعشرين ألف شهر.
+ولكي نفهم المعنى نحولها إلى سنوات بالقسمة على اثني عشر:.
+خمسة وعشرون ألف شهر على اثني عشر، يساوي ألفين وثلاثاً وثمانين سنة تقريباً.
+النتيجة مذهلة: الطاقة الناتجة من غرام واحد فقط من المادة تكفي العائلة أكثر من ألفي سنة. فلو بدأت عائلة باستعمالها قبل ألفي سنة لكانت ما تزال تستعملها حتى اليوم.
+ملاحظة للامتحان: في هذا المثال درجتان على التحويلات: الغرام إلى الكيلوغرام، والكيلوواط ساعة إلى الجول. واكتب الجواب الثاني بوحدة الشهر كما طلب السؤال: 2.5×10⁴ شهر، ويمكنك أن تضيف أنها نحو ألفين وثلاث وثمانين سنة.
+تحقق من الحل بطريقة ثانية.
+يمكنك أن تتحقق من الجواب بطريقة أخرى: نحول طاقة الغرام إلى كيلوواط ساعة أولاً بالقسمة على ثلاثة فاصلة ستة في عشرة أس ستة، فنحصل على اثنين فاصلة خمسة في عشرة أس سبعة كيلوواط ساعة، أي خمسة وعشرين مليون كيلوواط ساعة. ثم نقسم على ألف كيلوواط ساعة لكل شهر فنحصل على خمسة وعشرين ألف شهر، وهي النتيجة نفسها. والتحقق بطريقتين عادة جيدة في الامتحان، لأنها تكشف أخطاء الأسس.
+تسعة في عشرة أس ثلاثة عشر على ثلاثة فاصلة ستة في عشرة أس ستة يساوي اثنين فاصلة خمسة في عشرة أس سبعة كيلوواط ساعة، وعلى ألف يساوي اثنين فاصلة خمسة في عشرة أس أربعة شهر.
+خامساً: لماذا لا نحصل على هذه الطاقة بسهولة؟.
+قد تسأل: إذا كان غرام واحد يعطي كل هذه الطاقة، فلماذا ندفع فواتير الكهرباء؟ الجواب أن التحول الكلي للمادة إلى طاقة لا يحصل إلا في حالات خاصة، مثل التقاء المادة بالمادة المضادة. أما في المفاعلات النووية فلا يتحول إلا جزء صغير جداً من الكتلة، أقل من واحد في الألف من كتلة الوقود النووي، وحتى هذا الجزء الصغير يعطي طاقة أكبر بملايين المرات من حرق الكتلة نفسها من النفط. وفي الشمس يتحول نحو سبعة في الألف من كتلة الهيدروجين المندمج إلى طاقة، وهذا يكفيها لتشع مليارات السنين، وهذا هو سر طاقة النجوم وعمرها الطويل الذي درسناه.
+ولاحظ أن الطاقة الناتجة لا تعتمد على نوع المادة: غرام من الماء أو من الحديد أو من الذهب يعطي الطاقة نفسها لو تحول كلياً، لأن المعادلة لا تحتوي إلا الكتلة ومربع سرعة الضوء.
+سادساً: مراجعة سريعة للفصل السادس.
+بهذا المثال ننهي الفصل السادس عزيزي الطالب. بدأنا بالجسم الأسود الذي قاد بلانك إلى فكرة الكم، ثم رأينا كيف فسر أينشتاين الظاهرة الكهروضوئية بالفوتونات، ثم عرفنا أن للضوء سلوكاً مزدوجاً، وأن للجسيمات أيضاً موجات مصاحبة كما اقترح دي برولي، وأن الميكانيك الكمي يصف هذه الموجات بدالة الموجة والاحتمالية، وأن مبدأ اللادقة يضع حدوداً طبيعية للقياس. وأخيراً درسنا النسبية الخاصة بفرضيتيها ونتائجها، وختمنا بتكافؤ الكتلة والطاقة. وقبل الامتحان راجع التعريفات الوزارية المكررة، والرسمين البيانيين: التيار مع فرق الجهد، والطاقة الحركية العظمى مع التردد، والاشتقاقات الأربعة، وأنواع المسائل الست.
+خلاصة الصفحة.
+نحول الكتلة إلى الكيلوغرام: 1 g = 1×10⁻³ kg.
+الكيلوواط ساعة وحدة طاقة: 1 kWh = 3.6×10⁶ J ، و 1000 kWh = 3.6×10⁹ J.
+E = mc² = 1×10⁻³ × 9×10¹⁶ = 9×10¹³ J.
+عدد الأشهر = 9×10¹³ ÷ 3.6×10⁹ = 2.5×10⁴ شهر، أي نحو 2083 سنة.
+التحول الكلي للمادة نادر، والمفاعلات والنجوم تحول جزءاً صغيراً من الكتلة فقط.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

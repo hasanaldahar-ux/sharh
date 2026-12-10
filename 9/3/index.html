@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص3 · الفيزياء النووية</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل التاسع الفيزياء النووية. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل التاسع · الفيزياء النووية · صفحة 3</span>
+<h1>القوة النووية، وطاقة الربط النووية، والنقص الكتلي، ومعدل طاقة الربط لكل نيوكليون</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/3.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>هذه الصفحة من أهم صفحات الفصل، وأسئلتها تتكرر في الامتحانات الوزارية كثيراً. سنفهم أولاً لغزاً محيراً: كيف تبقى البروتونات الموجبة متلاصقة داخل النواة دون أن تتنافر؟ ثم نتعرف على طاقة الربط النووية والنقص الكتلي، وننتهي بمنحني معدل طاقة الربط الذي يفسر لنا لماذا يحدث الانشطار والاندماج.</p>
+</section>
+<section>
+<h2>أولاً: لماذا لا تتنافر بروتونات النواة؟</h2>
+<p>تعلمت من الكهربائية الساكنة أن الشحنات المتشابهة تتنافر، وأن قوة التنافر تزداد كثيراً كلما قلت المسافة. والبروتونات داخل النواة متقاربة جداً، والمسافة بينها بحدود الفيرمي، فقوة كولوم التنافرية بينها كبيرة جداً. فلماذا لا تتطاير النواة؟ الجواب أن هناك قوة أخرى أقوى منها، هي قوة التجاذب النووية القوية، تربط وتمسك بنيوكليونات النواة. تخيل مجموعة من الأشخاص يدفع بعضهم بعضاً، لكنهم مقيدون معاً بحبال متينة جداً، فلا يستطيعون الابتعاد. الحبال هنا هي القوة النووية.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري لتعليل عدم تنافر البروتونات (جاء في ألفين وتسعة عشر، وألفين وواحد وعشرين بدورين، وألفين وثلاثة وعشرين): بسبب وجود قوة تجاذب نووية قوية تربط وتمسك بنيوكليونات النواة، وهذه القوة النووية القوية واحدة من القوى الأربع الأساسية في الطبيعة، وهي الأقوى في الطبيعة. وقد يأتي السؤال بصيغة: ما تفسير عدم تنافر بروتونات النواة على الرغم من تشابهها في الشحنة؟ والجواب نفسه.</div>
+</section>
+<section>
+<h2>ثانياً: خواص القوة النووية</h2>
+<p>للقوة النووية أربع خواص احفظها بالترتيب:</p>
+<ul><li>تربط وتمسك بنيوكليونات النواة.</li><li>الأقوى في الطبيعة، أقوى من القوة الكهربائية ومن قوة الجاذبية.</li><li>ذات مدى قصير جداً: تؤثر فقط بين النيوكليونات المتجاورة، وتختفي تقريباً عندما تزيد المسافة على بضعة فيرمي، مثل الصمغ الذي يلصق الأشياء المتلامسة فقط.</li><li>لا تعتمد على الشحنة: فهي تجذب البروتون إلى البروتون، والنيوترون إلى النيوترون، والبروتون إلى النيوترون بالقوة نفسها تقريباً.</li></ul>
+<p>انتبه إلى الخاصية الثالثة، فهي فخ مشهور في أسئلة الاختيار: يكتب في الخيارات ذات مدى طويل جداً، وهذه ليست من خواص القوة النووية. سنراها في أسئلة الفصل.</p>
+</section>
+<section>
+<h2>ثالثاً: طاقة الربط النووية</h2>
+<p>تخيل قطعتي مغناطيس قويتين ملتصقتين. لكي تفصلهما يجب أن تبذل شغلاً، أي أن تعطيهما طاقة. وعندما تقربهما من بعضهما يلتصقان بقوة ويصدران صوتاً، أي إن طاقة تتحرر. هكذا النواة تماماً. ومن هنا تعريف طاقة الربط النووية، ويرمز لها Eb:</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف طاقة الربط النووية (جاء في أكثر من تسع دورات وزارية): الطاقة المتحررة عند جمع أعداد مناسبة من البروتونات والنيوترونات لتشكيل نواة معينة، أو الطاقة اللازمة لتفكيك النواة إلى مكوناتها من البروتونات والنيوترونات.</div>
+</section>
+<section>
+<h2>رابعاً: النقص الكتلي</h2>
+<p>وهنا مفاجأة: لو وزنا نواة، ثم وزنا مكوناتها من بروتونات ونيوترونات وهي منفصلة، لوجدنا أن كتلة النواة دائماً أقل من مجموع كتل مكوناتها! أين ذهبت الكتلة الناقصة؟ لقد تحولت إلى طاقة تحررت عند تكوين النواة، وهي طاقة الربط نفسها. وهذا الفرق في الكتلة Δm يسمى النقص الكتلي، ووجد أنه يكافئ طاقة الربط النووية حسب علاقة أينشتاين، كما في الشكل (8) لنواة المغنيسيوم:</p>
+<div class="f">Eb = Δm c²<small>طاقة الربط النووية تساوي النقص الكتلي في مربع سرعة الضوء.</small></div>
+<p>مثال الملزمة نواة الديوترون، وهي نواة الهيدروجين الثقيل، وتتكون من بروتون واحد ونيوترون واحد. كتلة البروتون واحد وسبعة آلاف ومئتان وستة وسبعون من المليون وحدة كتلة ذرية، وكتلة النيوترون واحد وثمانية آلاف وستمئة وخمسة وستون من المليون، ومجموعهما اثنان وخمسة عشر ألفاً وتسعمئة وواحد وأربعون من المليون. أما كتلة الديوترون نفسه فاثنان وثلاثة عشر ألفاً وخمسمئة وثلاثة وخمسون من المليون، وهي أقل. الفرق هو النقص الكتلي:</p>
+<div class="f">Δm = 2.015941 − 2.013553 = 0.002388 u<small>النقص الكتلي يساوي اثنين وخمسة عشر ألفاً وتسعمئة وواحداً وأربعين من المليون ناقص اثنين وثلاثة عشر ألفاً وخمسمئة وثلاثة وخمسين من المليون، أي ألفين وثلاثمئة وثمانية وثمانين من المليون وحدة كتلة ذرية.</small></div>
+<div class="f">Eb = 0.002388 × 931 = 2.223 MeV<small>طاقة الربط تساوي النقص الكتلي في تسعمئة وواحد وثلاثين، أي اثنين ومئتين وثلاثة وعشرين من ألف مليون إلكترون فولت.</small></div>
+<p>إذن لكي نفكك الديوترون إلى بروتون ونيوترون منفصلين يجب أن نعطيه طاقة مقدارها اثنان وربع تقريباً مليون إلكترون فولت.</p>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;binding&quot;, &quot;A&quot;: 2})">🔬 احسب النقص الكتلي وطاقة الربط للديوترون في الحاسبة</button>
+</section>
+<section>
+<h2>خامساً: حساب طاقة الربط باستعمال كتل الذرات</h2>
+<p>عملياً، الجداول تعطينا كتل الذرات لا كتل النوى، لأن كتل الذرات تقاس بسهولة أكبر. فنستعمل كتلة ذرة الهيدروجين MH بدلاً من كتلة البروتون، وكتلة الذرة المعنية M بدلاً من كتلة نواتها. ولماذا يصح هذا؟ لأن ذرات الهيدروجين Z تحمل Z من الإلكترونات، والذرة المعنية تحمل Z من الإلكترونات أيضاً، فتختصر كتل الإلكترونات عند الطرح. والقانون:</p>
+<div class="f">Δm = Z MH + N mn − M<small>النقص الكتلي يساوي العدد الذري في كتلة ذرة الهيدروجين، زائد العدد النيوتروني في كتلة النيوترون، ناقص كتلة الذرة المعنية.</small></div>
+<div class="f">Eb = (Z MH + N mn − M) c²<small>طاقة الربط النووية تساوي القوس نفسه مضروباً في مربع سرعة الضوء.</small></div>
+<p>وبما أن الكتل بوحدة u و c² تساوي تسعمئة وواحداً وثلاثين MeV لكل u، فإن طاقة الربط تخرج بوحدة MeV مباشرة.</p>
+</section>
+<section>
+<h2>سادساً: معدل طاقة الربط النووية لكل نيوكليون</h2>
+<p>طاقة الربط الكلية وحدها لا تخبرنا أي النوى أكثر استقراراً، لأن النواة الكبيرة فيها نيوكليونات أكثر فطاقة ربطها الكلية أكبر بطبيعة الحال. فالمقارنة العادلة أن نقسم على عدد النيوكليونات. مثل المقارنة بين شركتين: لا نقارن الأرباح الكلية، بل ربح كل موظف. ولذلك نعرف معدل أو متوسط طاقة الربط لكل نيوكليون:</p>
+<div class="f">E′b = Eb / A<small>معدل طاقة الربط لكل نيوكليون يساوي طاقة الربط النووية مقسومة على العدد الكتلي.</small></div>
+<p>وتعريفه: حاصل قسمة طاقة الربط النووية على العدد الكتلي، ويقاس بوحدة مليون إلكترون فولت لكل نيوكليون. وكلما كان هذا المعدل أكبر كانت النواة أكثر استقراراً، لأن كل نيوكليون فيها مربوط بقوة أكبر.</p>
+</section>
+<section>
+<h2>سابعاً: منحني معدل طاقة الربط مع العدد الكتلي</h2>
+<p>الشكل (10) يرسم معدل طاقة الربط على المحور العمودي والعدد الكتلي على المحور الأفقي. والمنحني ثابت نسبياً بصورة عامة عند نحو ثمانية MeV لكل نيوكليون، باستثناء النوى الخفيفة مثل الديوترون الذي معدله صغير جداً، والنوى الثقيلة مثل الرصاص مئتين وثمانية الذي يقل معدله قليلاً. وتمتلك النوى المتوسطة أكبر القيم، مثل الحديد ستة وخمسين في قمة المنحني، لذا تكون النوى المتوسطة عادة الأكثر استقراراً.</p>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;binding&quot;, &quot;A&quot;: 56})">🔬 حرك المؤشر على منحني طاقة الربط وقف عند قمة الحديد</button>
+<p>ولاحظ في الشكل سهمين: سهم الاندماج من النوى الخفيفة نحو الحديد، وسهم الانشطار من النوى الثقيلة نحو الحديد. فكل نواة تريد أن تصعد نحو القمة لتصبح أكثر استقراراً، وهذا ما نشرحه في الصفحة القادمة.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>القوة النووية القوية تمسك النيوكليونات رغم تنافر البروتونات.</li><li>خواصها: تربط النيوكليونات، الأقوى في الطبيعة، مداها قصير جداً، لا تعتمد على الشحنة.</li><li>طاقة الربط: الطاقة المتحررة عند تكوين النواة من مكوناتها، أو اللازمة لتفكيكها.</li><li>النقص الكتلي Δm = Z MH + N mn − M، وطاقة الربط Eb = Δm × 931 MeV.</li><li>E′b = Eb/A، وأكبر قيمه للنوى المتوسطة كالحديد فهي الأكثر استقراراً.</li></ul>
+</section>
+<nav><a href="../2/index.html">→ الصفحة 2</a><a href="../4/index.html">الصفحة 4 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 3. القوة النووية، وطاقة الربط النووية، والنقص الكتلي، ومعدل طاقة الربط لكل نيوكليون.
+هذه الصفحة من أهم صفحات الفصل، وأسئلتها تتكرر في الامتحانات الوزارية كثيراً. سنفهم أولاً لغزاً محيراً: كيف تبقى البروتونات الموجبة متلاصقة داخل النواة دون أن تتنافر؟ ثم نتعرف على طاقة الربط النووية والنقص الكتلي، وننتهي بمنحني معدل طاقة الربط الذي يفسر لنا لماذا يحدث الانشطار والاندماج.
+أولاً: لماذا لا تتنافر بروتونات النواة؟.
+تعلمت من الكهربائية الساكنة أن الشحنات المتشابهة تتنافر، وأن قوة التنافر تزداد كثيراً كلما قلت المسافة. والبروتونات داخل النواة متقاربة جداً، والمسافة بينها بحدود الفيرمي، فقوة كولوم التنافرية بينها كبيرة جداً. فلماذا لا تتطاير النواة؟ الجواب أن هناك قوة أخرى أقوى منها، هي قوة التجاذب النووية القوية، تربط وتمسك بنيوكليونات النواة. تخيل مجموعة من الأشخاص يدفع بعضهم بعضاً، لكنهم مقيدون معاً بحبال متينة جداً، فلا يستطيعون الابتعاد. الحبال هنا هي القوة النووية.
+ملاحظة للامتحان: الجواب الوزاري لتعليل عدم تنافر البروتونات (جاء في ألفين وتسعة عشر، وألفين وواحد وعشرين بدورين، وألفين وثلاثة وعشرين): بسبب وجود قوة تجاذب نووية قوية تربط وتمسك بنيوكليونات النواة، وهذه القوة النووية القوية واحدة من القوى الأربع الأساسية في الطبيعة، وهي الأقوى في الطبيعة. وقد يأتي السؤال بصيغة: ما تفسير عدم تنافر بروتونات النواة على الرغم من تشابهها في الشحنة؟ والجواب نفسه.
+ثانياً: خواص القوة النووية.
+للقوة النووية أربع خواص احفظها بالترتيب:.
+تربط وتمسك بنيوكليونات النواة.
+الأقوى في الطبيعة، أقوى من القوة الكهربائية ومن قوة الجاذبية.
+ذات مدى قصير جداً: تؤثر فقط بين النيوكليونات المتجاورة، وتختفي تقريباً عندما تزيد المسافة على بضعة فيرمي، مثل الصمغ الذي يلصق الأشياء المتلامسة فقط.
+لا تعتمد على الشحنة: فهي تجذب البروتون إلى البروتون، والنيوترون إلى النيوترون، والبروتون إلى النيوترون بالقوة نفسها تقريباً.
+انتبه إلى الخاصية الثالثة، فهي فخ مشهور في أسئلة الاختيار: يكتب في الخيارات ذات مدى طويل جداً، وهذه ليست من خواص القوة النووية. سنراها في أسئلة الفصل.
+ثالثاً: طاقة الربط النووية.
+تخيل قطعتي مغناطيس قويتين ملتصقتين. لكي تفصلهما يجب أن تبذل شغلاً، أي أن تعطيهما طاقة. وعندما تقربهما من بعضهما يلتصقان بقوة ويصدران صوتاً، أي إن طاقة تتحرر. هكذا النواة تماماً. ومن هنا تعريف طاقة الربط النووية، ويرمز لها Eb:.
+ملاحظة للامتحان: تعريف طاقة الربط النووية (جاء في أكثر من تسع دورات وزارية): الطاقة المتحررة عند جمع أعداد مناسبة من البروتونات والنيوترونات لتشكيل نواة معينة، أو الطاقة اللازمة لتفكيك النواة إلى مكوناتها من البروتونات والنيوترونات.
+رابعاً: النقص الكتلي.
+وهنا مفاجأة: لو وزنا نواة، ثم وزنا مكوناتها من بروتونات ونيوترونات وهي منفصلة، لوجدنا أن كتلة النواة دائماً أقل من مجموع كتل مكوناتها! أين ذهبت الكتلة الناقصة؟ لقد تحولت إلى طاقة تحررت عند تكوين النواة، وهي طاقة الربط نفسها. وهذا الفرق في الكتلة Δm يسمى النقص الكتلي، ووجد أنه يكافئ طاقة الربط النووية حسب علاقة أينشتاين، كما في الشكل (8) لنواة المغنيسيوم:.
+طاقة الربط النووية تساوي النقص الكتلي في مربع سرعة الضوء.
+مثال الملزمة نواة الديوترون، وهي نواة الهيدروجين الثقيل، وتتكون من بروتون واحد ونيوترون واحد. كتلة البروتون واحد وسبعة آلاف ومئتان وستة وسبعون من المليون وحدة كتلة ذرية، وكتلة النيوترون واحد وثمانية آلاف وستمئة وخمسة وستون من المليون، ومجموعهما اثنان وخمسة عشر ألفاً وتسعمئة وواحد وأربعون من المليون. أما كتلة الديوترون نفسه فاثنان وثلاثة عشر ألفاً وخمسمئة وثلاثة وخمسون من المليون، وهي أقل. الفرق هو النقص الكتلي:.
+النقص الكتلي يساوي اثنين وخمسة عشر ألفاً وتسعمئة وواحداً وأربعين من المليون ناقص اثنين وثلاثة عشر ألفاً وخمسمئة وثلاثة وخمسين من المليون، أي ألفين وثلاثمئة وثمانية وثمانين من المليون وحدة كتلة ذرية.
+طاقة الربط تساوي النقص الكتلي في تسعمئة وواحد وثلاثين، أي اثنين ومئتين وثلاثة وعشرين من ألف مليون إلكترون فولت.
+إذن لكي نفكك الديوترون إلى بروتون ونيوترون منفصلين يجب أن نعطيه طاقة مقدارها اثنان وربع تقريباً مليون إلكترون فولت.
+خامساً: حساب طاقة الربط باستعمال كتل الذرات.
+عملياً، الجداول تعطينا كتل الذرات لا كتل النوى، لأن كتل الذرات تقاس بسهولة أكبر. فنستعمل كتلة ذرة الهيدروجين MH بدلاً من كتلة البروتون، وكتلة الذرة المعنية M بدلاً من كتلة نواتها. ولماذا يصح هذا؟ لأن ذرات الهيدروجين Z تحمل Z من الإلكترونات، والذرة المعنية تحمل Z من الإلكترونات أيضاً، فتختصر كتل الإلكترونات عند الطرح. والقانون:.
+النقص الكتلي يساوي العدد الذري في كتلة ذرة الهيدروجين، زائد العدد النيوتروني في كتلة النيوترون، ناقص كتلة الذرة المعنية.
+طاقة الربط النووية تساوي القوس نفسه مضروباً في مربع سرعة الضوء.
+وبما أن الكتل بوحدة u و c² تساوي تسعمئة وواحداً وثلاثين MeV لكل u، فإن طاقة الربط تخرج بوحدة MeV مباشرة.
+سادساً: معدل طاقة الربط النووية لكل نيوكليون.
+طاقة الربط الكلية وحدها لا تخبرنا أي النوى أكثر استقراراً، لأن النواة الكبيرة فيها نيوكليونات أكثر فطاقة ربطها الكلية أكبر بطبيعة الحال. فالمقارنة العادلة أن نقسم على عدد النيوكليونات. مثل المقارنة بين شركتين: لا نقارن الأرباح الكلية، بل ربح كل موظف. ولذلك نعرف معدل أو متوسط طاقة الربط لكل نيوكليون:.
+معدل طاقة الربط لكل نيوكليون يساوي طاقة الربط النووية مقسومة على العدد الكتلي.
+وتعريفه: حاصل قسمة طاقة الربط النووية على العدد الكتلي، ويقاس بوحدة مليون إلكترون فولت لكل نيوكليون. وكلما كان هذا المعدل أكبر كانت النواة أكثر استقراراً، لأن كل نيوكليون فيها مربوط بقوة أكبر.
+سابعاً: منحني معدل طاقة الربط مع العدد الكتلي.
+الشكل (10) يرسم معدل طاقة الربط على المحور العمودي والعدد الكتلي على المحور الأفقي. والمنحني ثابت نسبياً بصورة عامة عند نحو ثمانية MeV لكل نيوكليون، باستثناء النوى الخفيفة مثل الديوترون الذي معدله صغير جداً، والنوى الثقيلة مثل الرصاص مئتين وثمانية الذي يقل معدله قليلاً. وتمتلك النوى المتوسطة أكبر القيم، مثل الحديد ستة وخمسين في قمة المنحني، لذا تكون النوى المتوسطة عادة الأكثر استقراراً.
+ولاحظ في الشكل سهمين: سهم الاندماج من النوى الخفيفة نحو الحديد، وسهم الانشطار من النوى الثقيلة نحو الحديد. فكل نواة تريد أن تصعد نحو القمة لتصبح أكثر استقراراً، وهذا ما نشرحه في الصفحة القادمة.
+خلاصة الصفحة.
+القوة النووية القوية تمسك النيوكليونات رغم تنافر البروتونات.
+خواصها: تربط النيوكليونات، الأقوى في الطبيعة، مداها قصير جداً، لا تعتمد على الشحنة.
+طاقة الربط: الطاقة المتحررة عند تكوين النواة من مكوناتها، أو اللازمة لتفكيكها.
+النقص الكتلي Δm = Z MH + N mn − M، وطاقة الربط Eb = Δm × 931 MeV.
+E′b = Eb/A، وأكبر قيمه للنوى المتوسطة كالحديد فهي الأكثر استقراراً.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

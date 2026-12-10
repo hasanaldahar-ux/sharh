@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص14 · المتسعات</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الأول المتسعات. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الأول · المتسعات · صفحة 14</span>
+<h1>نشاط تفريغ المتسعة، وتيار التفريغ، ورجوع مؤشر الكلفانوميتر إلى الصفر</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/14.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، بعد أن شحنا المتسعة في الصفحة السابقة، نفرغها في هذه الصفحة باستعمال الدائرة نفسها. سنتعرف على خطوات نشاط التفريغ، واتجاه تيار التفريغ، ومخططه البياني، ثم نجيب عن سؤال مهم يقارن بين سبب رجوع مؤشر الكلفانوميتر إلى الصفر في الشحن وفي التفريغ، ونختم بسؤال صح وخطأ جاء في وزاري ألفين وستة وعشرين.</p>
+</section>
+<section>
+<h2>أولاً: الفكرة من البداية</h2>
+<p>المتسعة المشحونة تحمل شحنة موجبة على صفيحة وسالبة على الأخرى، وبين الصفيحتين فرق جهد. فإذا وصلنا الصفيحتين بسلك موصل، تندفع الإلكترونات الزائدة من الصفيحة السالبة إلى الصفيحة الموجبة عبر السلك، حتى تتعادل الصفيحتان ويصبح فرق الجهد صفراً. هذا هو التفريغ. وهو عكس الشحن تماماً: في الشحن نقلت البطارية الإلكترونات إلى الصفيحة B، وفي التفريغ تعود الإلكترونات منها بنفسها.</p>
+<p>وتشبيه ذلك: نابض مضغوط. في الشحن ضغطنا النابض وخزنا فيه طاقة، وفي التفريغ نتركه فينطلق ويحرر طاقته بسرعة.</p>
+</section>
+<section>
+<h2>ثانياً: خطوات نشاط التفريغ</h2>
+<p>الأدوات: أدوات النشاط السابق نفسها.</p>
+<ul><li>الخطوة الأولى: نستعمل الدائرة المربوطة في النشاط السابق، الشكل (29)، ولكن نجعل المفتاح K في الموقع (2). وهذا يعني ربط صفيحتي المتسعة ببعضهما بسلك موصل، وبهذا تتم عملية تفريغ المتسعة من شحنتها، أي تتعادل شحنة صفيحتيها.</li><li>الخطوة الثانية: نلاحظ انحراف مؤشر الكلفانوميتر لحظياً إلى الجانب الآخر من صفر التدريجة، أي نحو اليسار، ثم يعود إلى الصفر بسرعة، ونلاحظ توهج المصباح L₂ في الوقت نفسه بضوء ساطع للحظة ثم ينطفئ.</li></ul>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;charge&quot;, &quot;V&quot;: 12, &quot;C&quot;: 1000, &quot;R&quot;: 2, &quot;sw&quot;: &quot;discharge&quot;})">🔬 ضع المفتاح في الموقع (2): لاحظ انحراف الكلفانوميتر إلى الجهة الأخرى وتوهج L₂</button>
+<p>لاحظ أمرين مهمين: الأول أن الكلفانوميتر انحرف إلى الجهة المعاكسة لانحرافه في الشحن، وهذا يعني أن تيار التفريغ معاكس في اتجاهه لتيار الشحن. والثاني أن المصباح الذي توهج هو L₂ وليس L₁، لأن التيار يمر الآن في فرع التفريغ. ولاحظ أن البطارية لا تشارك في التفريغ، فالمتسعة وحدها هي مصدر الطاقة التي أضاءت المصباح؛ وهذا دليل على أن المتسعة تخزن طاقة.</p>
+</section>
+<section>
+<h2>ثالثاً: الاستنتاج والمخطط البياني لتيار التفريغ</h2>
+<p>نستنتج أن تياراً لحظياً قد انساب في الدائرة يسمى تيار التفريغ، يتلاشى بسرعة عندما لا يبقى فرق جهد بين صفيحتي المتسعة. ووجد بالتجربة أن تيار التفريغ يبدأ بمقدار كبير لحظة ربط الصفيحتين بالسلك، ثم يهبط إلى الصفر بسرعة بعد إتمام التفريغ، كما في الشكل (30).</p>
+<div class="f">I = ΔVAB / R<small>تيار التفريغ لحظة إغلاق الدائرة يساوي فرق الجهد بين الصفيحتين مقسوماً على المقاومة.</small></div>
+<p>مثال: متسعة مشحونة إلى اثني عشر فولطاً تفرغ خلال مقاومة ألفي أوم. أعظم تيار تفريغ يساوي اثني عشر على ألفين، أي ستة مليأمبير، بالاتجاه المعاكس لتيار الشحن. ثم يتناقص التيار مع تناقص فرق جهد المتسعة حتى يصبح صفراً.</p>
+<p>وأين تذهب الطاقة التي كانت مختزنة في المتسعة؟ تتحول في أثناء التفريغ إلى طاقة ضوئية وحرارية في المصباح L₂، وإلى طاقة حرارية في المقاومة والأسلاك. فلو كانت سعة المتسعة ألف مايكروفاراد ومشحونة إلى اثني عشر فولطاً، لكانت طاقتها نصفاً في ألف في عشرة أس سالب ستة في مئة وأربعة وأربعين، أي اثنين وسبعين جزءاً من الألف من الجول، وهي الطاقة التي يحصل عليها المصباح خلال الوميض القصير.</p>
+<div class="f">PE = ½ C (ΔV)² = ½ × 1000×10⁻⁶ × 12² = 7.2×10⁻² J<small>الطاقة تساوي نصف السعة في مربع فرق الجهد، أي نصف في ألف في عشرة أس سالب ستة في مئة وأربعة وأربعين، تساوي سبعة فاصلة اثنين في عشرة أس سالب اثنين جول.</small></div>
+<p>ولاحظ في المختبر أن زمن التفريغ يعتمد على السعة والمقاومة، كما في الشحن: كلما كبرت السعة أو كبرت المقاومة طال زمن التفريغ.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الرسم الوزاري: ارسم دائرة التفريغ والمفتاح في الموقع (2) مع التأشير على الأجزاء. وارسم المخطط البياني لتيار التفريغ مع الزمن: منحني يبدأ بمقدار كبير لحظة الإغلاق ويهبط إلى الصفر. وفي كثير من الكتب يرسم تيار التفريغ تحت المحور الأفقي للدلالة على أنه معاكس لتيار الشحن.</div>
+</section>
+<section>
+<h2>رابعاً: متى يكون تيار التفريغ أعظم؟</h2>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: لحظة إغلاق الدائرة (لحظة ربط صفيحتي المتسعة ببعضهما بسلك موصل). لا يستمر، لأن مقداره يهبط إلى الصفر بسرعة بعد إتمام عملية التفريغ لانعدام فرق الجهد بين صفيحتيها (ΔVAB = 0).</div>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;charge&quot;, &quot;V&quot;: 12, &quot;C&quot;: 2000, &quot;R&quot;: 2, &quot;sw&quot;: &quot;discharge&quot;})">🔬 ضاعف السعة C ولاحظ أن التفريغ يستغرق زمناً أطول</button>
+</section>
+<section>
+<h2>خامساً: سبب رجوع مؤشر الكلفانوميتر إلى الصفر في الحالتين</h2>
+<p>هذا سؤال مقارنة دقيق. في الحالتين يعود المؤشر إلى الصفر لأن التيار يصبح صفراً، لكن السبب مختلف. في الشحن يصبح التيار صفراً لأن فرق جهد المتسعة صار مساوياً لفرق جهد البطارية، فينعدم فرق الجهد على المقاومة. وفي التفريغ يصبح التيار صفراً لأن فرق الجهد بين الصفيحتين نفسه صار صفراً، فلا يبقى ما يدفع الشحنات.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: 1- في دائرة الشحن: لأنه بعد اكتمال عملية الشحن يصبح جهد كل صفيحة مساوياً لجهد قطب البطارية المتصل بها، أي يصبح فرق الجهد بين صفيحتي المتسعة يساوي فرق الجهد بين قطبي البطارية، فينعدم فرق الجهد على طرفي المقاومة فيصبح التيار صفراً. 2- في دائرة التفريغ: لأنه بعد إتمام عملية التفريغ يصبح فرق الجهد بين صفيحتيها صفراً فيصبح تيار التفريغ صفراً.</div>
+</section>
+<section>
+<h2>سادساً: تذكّر، وسؤال صح وخطأ</h2>
+<p>تبقى صفيحتا المتسعة مشحونتين لمدة زمنية معينة ما لم يتم وصلهما مع بعض بسلك موصل، فإذا وصلناهما تفرغت المتسعة حالاً من جميع شحنتها، وتسمى هذه العملية تفريغ المتسعة، وهي معاكسة لعملية الشحن. ولهذا يحذر الفنيون من لمس طرفي متسعة كبيرة في جهاز مفصول عن الكهرباء، لأنها قد تبقى مشحونة وتفرغ شحنتها في جسم من يلمسها.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>صح أم خطأ (وزاري ألفين وستة وعشرين): تبقى صفيحتا المتسعة مشحونتين لمدة زمنية معينة إذا تم وصلهما مع بعض بسلك موصل. الجواب: خطأ، والصحيح: تبقى صفيحتا المتسعة مشحونتين لمدة زمنية معينة ما لم يتم وصلهما مع بعض بسلك موصل؛ فعند وصلهما تتفرغ المتسعة حالاً من جميع شحنتها.</div>
+<p>انتبه عزيزي الطالب إلى الكلمة التي تغيرت: الكتاب يقول ما لم يتم وصلهما، والسؤال يقول إذا تم وصلهما. وهذا النوع من التغيير الصغير في الكلمة هو أسلوب الوزارة المفضل في أسئلة الصح والخطأ، فاقرأ العبارة كلمة كلمة.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>التفريغ: المفتاح في الموقع (2) يربط صفيحتي المتسعة ببعضهما بسلك موصل.</li><li>ينحرف الكلفانوميتر لحظياً إلى الجهة المعاكسة لانحرافه في الشحن، ويتوهج L₂ للحظة ثم ينطفئ.</li><li>تيار التفريغ معاكس لتيار الشحن، وأعظمه لحظة الإغلاق I = ΔVAB/R، ثم يهبط إلى الصفر.</li><li>يعود المؤشر إلى الصفر في الشحن لتساوي فرق جهد المتسعة والبطارية، وفي التفريغ لانعدام فرق جهد المتسعة.</li><li>تبقى المتسعة مشحونة ما لم توصل صفيحتاها بسلك موصل.</li></ul>
+</section>
+<nav><a href="../13/index.html">→ الصفحة 13</a><a href="../15/index.html">الصفحة 15 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 14. نشاط تفريغ المتسعة، وتيار التفريغ، ورجوع مؤشر الكلفانوميتر إلى الصفر.
+عزيزي الطالب، بعد أن شحنا المتسعة في الصفحة السابقة، نفرغها في هذه الصفحة باستعمال الدائرة نفسها. سنتعرف على خطوات نشاط التفريغ، واتجاه تيار التفريغ، ومخططه البياني، ثم نجيب عن سؤال مهم يقارن بين سبب رجوع مؤشر الكلفانوميتر إلى الصفر في الشحن وفي التفريغ، ونختم بسؤال صح وخطأ جاء في وزاري ألفين وستة وعشرين.
+أولاً: الفكرة من البداية.
+المتسعة المشحونة تحمل شحنة موجبة على صفيحة وسالبة على الأخرى، وبين الصفيحتين فرق جهد. فإذا وصلنا الصفيحتين بسلك موصل، تندفع الإلكترونات الزائدة من الصفيحة السالبة إلى الصفيحة الموجبة عبر السلك، حتى تتعادل الصفيحتان ويصبح فرق الجهد صفراً. هذا هو التفريغ. وهو عكس الشحن تماماً: في الشحن نقلت البطارية الإلكترونات إلى الصفيحة B، وفي التفريغ تعود الإلكترونات منها بنفسها.
+وتشبيه ذلك: نابض مضغوط. في الشحن ضغطنا النابض وخزنا فيه طاقة، وفي التفريغ نتركه فينطلق ويحرر طاقته بسرعة.
+ثانياً: خطوات نشاط التفريغ.
+الأدوات: أدوات النشاط السابق نفسها.
+الخطوة الأولى: نستعمل الدائرة المربوطة في النشاط السابق، الشكل (29)، ولكن نجعل المفتاح K في الموقع (2). وهذا يعني ربط صفيحتي المتسعة ببعضهما بسلك موصل، وبهذا تتم عملية تفريغ المتسعة من شحنتها، أي تتعادل شحنة صفيحتيها.
+الخطوة الثانية: نلاحظ انحراف مؤشر الكلفانوميتر لحظياً إلى الجانب الآخر من صفر التدريجة، أي نحو اليسار، ثم يعود إلى الصفر بسرعة، ونلاحظ توهج المصباح L₂ في الوقت نفسه بضوء ساطع للحظة ثم ينطفئ.
+لاحظ أمرين مهمين: الأول أن الكلفانوميتر انحرف إلى الجهة المعاكسة لانحرافه في الشحن، وهذا يعني أن تيار التفريغ معاكس في اتجاهه لتيار الشحن. والثاني أن المصباح الذي توهج هو L₂ وليس L₁، لأن التيار يمر الآن في فرع التفريغ. ولاحظ أن البطارية لا تشارك في التفريغ، فالمتسعة وحدها هي مصدر الطاقة التي أضاءت المصباح؛ وهذا دليل على أن المتسعة تخزن طاقة.
+ثالثاً: الاستنتاج والمخطط البياني لتيار التفريغ.
+نستنتج أن تياراً لحظياً قد انساب في الدائرة يسمى تيار التفريغ، يتلاشى بسرعة عندما لا يبقى فرق جهد بين صفيحتي المتسعة. ووجد بالتجربة أن تيار التفريغ يبدأ بمقدار كبير لحظة ربط الصفيحتين بالسلك، ثم يهبط إلى الصفر بسرعة بعد إتمام التفريغ، كما في الشكل (30).
+تيار التفريغ لحظة إغلاق الدائرة يساوي فرق الجهد بين الصفيحتين مقسوماً على المقاومة.
+مثال: متسعة مشحونة إلى اثني عشر فولطاً تفرغ خلال مقاومة ألفي أوم. أعظم تيار تفريغ يساوي اثني عشر على ألفين، أي ستة مليأمبير، بالاتجاه المعاكس لتيار الشحن. ثم يتناقص التيار مع تناقص فرق جهد المتسعة حتى يصبح صفراً.
+وأين تذهب الطاقة التي كانت مختزنة في المتسعة؟ تتحول في أثناء التفريغ إلى طاقة ضوئية وحرارية في المصباح L₂، وإلى طاقة حرارية في المقاومة والأسلاك. فلو كانت سعة المتسعة ألف مايكروفاراد ومشحونة إلى اثني عشر فولطاً، لكانت طاقتها نصفاً في ألف في عشرة أس سالب ستة في مئة وأربعة وأربعين، أي اثنين وسبعين جزءاً من الألف من الجول، وهي الطاقة التي يحصل عليها المصباح خلال الوميض القصير.
+الطاقة تساوي نصف السعة في مربع فرق الجهد، أي نصف في ألف في عشرة أس سالب ستة في مئة وأربعة وأربعين، تساوي سبعة فاصلة اثنين في عشرة أس سالب اثنين جول.
+ولاحظ في المختبر أن زمن التفريغ يعتمد على السعة والمقاومة، كما في الشحن: كلما كبرت السعة أو كبرت المقاومة طال زمن التفريغ.
+ملاحظة للامتحان: الرسم الوزاري: ارسم دائرة التفريغ والمفتاح في الموقع (2) مع التأشير على الأجزاء. وارسم المخطط البياني لتيار التفريغ مع الزمن: منحني يبدأ بمقدار كبير لحظة الإغلاق ويهبط إلى الصفر. وفي كثير من الكتب يرسم تيار التفريغ تحت المحور الأفقي للدلالة على أنه معاكس لتيار الشحن.
+رابعاً: متى يكون تيار التفريغ أعظم؟.
+ملاحظة للامتحان: الجواب: لحظة إغلاق الدائرة (لحظة ربط صفيحتي المتسعة ببعضهما بسلك موصل). لا يستمر، لأن مقداره يهبط إلى الصفر بسرعة بعد إتمام عملية التفريغ لانعدام فرق الجهد بين صفيحتيها (ΔVAB = 0).
+خامساً: سبب رجوع مؤشر الكلفانوميتر إلى الصفر في الحالتين.
+هذا سؤال مقارنة دقيق. في الحالتين يعود المؤشر إلى الصفر لأن التيار يصبح صفراً، لكن السبب مختلف. في الشحن يصبح التيار صفراً لأن فرق جهد المتسعة صار مساوياً لفرق جهد البطارية، فينعدم فرق الجهد على المقاومة. وفي التفريغ يصبح التيار صفراً لأن فرق الجهد بين الصفيحتين نفسه صار صفراً، فلا يبقى ما يدفع الشحنات.
+ملاحظة للامتحان: الجواب: 1- في دائرة الشحن: لأنه بعد اكتمال عملية الشحن يصبح جهد كل صفيحة مساوياً لجهد قطب البطارية المتصل بها، أي يصبح فرق الجهد بين صفيحتي المتسعة يساوي فرق الجهد بين قطبي البطارية، فينعدم فرق الجهد على طرفي المقاومة فيصبح التيار صفراً. 2- في دائرة التفريغ: لأنه بعد إتمام عملية التفريغ يصبح فرق الجهد بين صفيحتيها صفراً فيصبح تيار التفريغ صفراً.
+سادساً: تذكّر، وسؤال صح وخطأ.
+تبقى صفيحتا المتسعة مشحونتين لمدة زمنية معينة ما لم يتم وصلهما مع بعض بسلك موصل، فإذا وصلناهما تفرغت المتسعة حالاً من جميع شحنتها، وتسمى هذه العملية تفريغ المتسعة، وهي معاكسة لعملية الشحن. ولهذا يحذر الفنيون من لمس طرفي متسعة كبيرة في جهاز مفصول عن الكهرباء، لأنها قد تبقى مشحونة وتفرغ شحنتها في جسم من يلمسها.
+ملاحظة للامتحان: صح أم خطأ (وزاري ألفين وستة وعشرين): تبقى صفيحتا المتسعة مشحونتين لمدة زمنية معينة إذا تم وصلهما مع بعض بسلك موصل. الجواب: خطأ، والصحيح: تبقى صفيحتا المتسعة مشحونتين لمدة زمنية معينة ما لم يتم وصلهما مع بعض بسلك موصل؛ فعند وصلهما تتفرغ المتسعة حالاً من جميع شحنتها.
+انتبه عزيزي الطالب إلى الكلمة التي تغيرت: الكتاب يقول ما لم يتم وصلهما، والسؤال يقول إذا تم وصلهما. وهذا النوع من التغيير الصغير في الكلمة هو أسلوب الوزارة المفضل في أسئلة الصح والخطأ، فاقرأ العبارة كلمة كلمة.
+خلاصة الصفحة.
+التفريغ: المفتاح في الموقع (2) يربط صفيحتي المتسعة ببعضهما بسلك موصل.
+ينحرف الكلفانوميتر لحظياً إلى الجهة المعاكسة لانحرافه في الشحن، ويتوهج L₂ للحظة ثم ينطفئ.
+تيار التفريغ معاكس لتيار الشحن، وأعظمه لحظة الإغلاق I = ΔVAB/R، ثم يهبط إلى الصفر.
+يعود المؤشر إلى الصفر في الشحن لتساوي فرق جهد المتسعة والبطارية، وفي التفريغ لانعدام فرق جهد المتسعة.
+تبقى المتسعة مشحونة ما لم توصل صفيحتاها بسلك موصل.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

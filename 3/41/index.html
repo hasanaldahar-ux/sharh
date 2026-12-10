@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص41 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 41</span>
+<h1>السؤال السادس: دائرة متوازية ذات خصائص حثية، إيجاد معامل الحث من القدرة وعامل القدرة</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/41.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة السؤال السادس، وهو مسألة توازي معكوسة: لا يعطينا المقاومة ولا رادة الحث، بل يعطينا القدرة الحقيقية وعامل القدرة، والمطلوب أن نصل إلى معامل الحث. هذا النوع يحتاج إلى تخطيط قبل الحساب، فلنبدأ.</p>
+</section>
+<section>
+<h2>أولاً: النص والمعطيات</h2>
+<p>دائرة متوازية تحتوي مقاومة صرفاً، ومتسعة سعتها عشرون مايكروفاراد، ومحثاً صرفاً، ومصدراً فرق جهده مئة فولط بتردد مئة على باي هيرتز. القدرة الحقيقية ثمانون واط، وعامل القدرة صفر فاصلة ثمانية، وللدائرة خصائص حثية. احسب تيار المقاومة وتيار المتسعة، والتيار الكلي، والزاوية مع المخطط، ومعامل الحث. وهو وزاري في ألفين وثمانية عشر. التحويل: السعة عشرون في عشرة أس سالب ستة فاراد.</p>
+<p>خطة الحل: القدرة الحقيقية تعطينا تيار المقاومة. والسعة والتردد يعطياننا تيار المتسعة. وعامل القدرة يعطينا التيار الكلي. ثم من قانون التيار الكلي نجد تيار المحث، ومنه رادة الحث، ثم معامل الحث. كأنها سلسلة مفاتيح، كل مفتاح يفتح الباب التالي.</p>
+</section>
+<section>
+<h2>ثانياً: المطلوب الأول، تيار المقاومة وتيار المتسعة</h2>
+<p>القدرة الحقيقية تستهلك في فرع المقاومة فقط، وفولطية هذا الفرع هي فولطية المصدر:</p>
+<div class="f">Preal = IR V → 80 = IR × 100 → IR = 0.8 A<small>القدرة الحقيقية تساوي تيار المقاومة في الفولطية، ثمانون تساوي تيار المقاومة في مئة، إذن تيار المقاومة صفر فاصلة ثمانية أمبير.</small></div>
+<p>ثم رادة السعة، وباي تختصر:</p>
+<div class="f">XC = 1/(2π × (100/π) × 20×10⁻⁶) = 1/(4×10⁻³) = 250 Ω<small>رادة السعة تساوي واحداً على اثنين باي في مئة على باي في عشرين في عشرة أس سالب ستة، أي واحداً على أربعة في عشرة أس سالب ثلاثة، تساوي مئتين وخمسين أوماً.</small></div>
+<div class="f">IC = V/XC = 100/250 = 0.4 A<small>تيار المتسعة يساوي مئة على مئتين وخمسين، يساوي صفر فاصلة أربعة أمبير.</small></div>
+</section>
+<section>
+<h2>ثالثاً: المطلوب الثاني، التيار الكلي</h2>
+<p>عامل القدرة في التوازي يساوي تيار المقاومة على التيار الكلي، وكلاهما نعرفه إلا التيار الكلي:</p>
+<div class="f">pf = IR/IT → 0.8 = 0.8/IT → IT = 1 A<small>عامل القدرة يساوي تيار المقاومة على التيار الكلي، صفر فاصلة ثمانية يساوي صفر فاصلة ثمانية على التيار الكلي، إذن التيار الكلي أمبير واحد.</small></div>
+</section>
+<section>
+<h2>رابعاً: المطلوب الثالث، الزاوية والمخطط</h2>
+<p>نعوض في قانون التيار الكلي لنجد المحصلة العمودية. ونحصل على جذر بإشارتين، فنختار الإشارة السالبة، لأن للدائرة خصائص حثية، أي تيار المحث أكبر من تيار المتسعة، فالفرق IC ناقص IL سالب.</p>
+<div class="f">IT² = IR² + (IC − IL)² → 1 = 0.64 + (IC − IL)² → (IC − IL)² = 0.36 → IC − IL = −0.6 A<small>مربع التيار الكلي يساوي مربع تيار المقاومة زائد مربع الفرق، واحد يساوي صفر فاصلة أربعة وستين زائد مربع الفرق، فمربع الفرق صفر فاصلة ستة وثلاثون، والفرق سالب صفر فاصلة ستة أمبير لأن الخصائص حثية.</small></div>
+<div class="f">tanΦ = (IC − IL)/IR = −0.6/0.8 = −3/4 → Φ = −37°<small>ظل فاي يساوي سالب صفر فاصلة ستة على صفر فاصلة ثمانية، أي سالب ثلاثة أرباع، إذن فاي سالب سبع وثلاثين درجة.</small></div>
+<p>وللتحقق: جتا سبع وثلاثين صفر فاصلة ثمانية، وهو عامل القدرة المعطى. والمخطط: الفولطية وتيار المقاومة صفر فاصلة ثمانية على المحور الأفقي، وتيار المتسعة صفر فاصلة أربعة نحو الأعلى، وتيار المحث نحو الأسفل وهو أكبر، والمحصلة صفر فاصلة ستة نحو الأسفل، والتيار الكلي أمبير واحد وتر في الربع الرابع، يتأخر عن الفولطية بسبع وثلاثين درجة. وهو المثلث ثلاثة، أربعة، خمسة مقسوماً على خمسة.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;C&quot;, &quot;f&quot;: 31.83, &quot;Vm&quot;: 141})">🔬 فرع المتسعة في السؤال السادس: XC = 250 Ω</button>
+</section>
+<section>
+<h2>خامساً: المطلوب الرابع، معامل الحث الذاتي</h2>
+<p>من الفرق الذي حسبناه نستخرج تيار المحث:</p>
+<div class="f">IC − IL = −0.6 → 0.4 − IL = −0.6 → IL = 1 A<small>تيار المتسعة ناقص تيار المحث يساوي سالب صفر فاصلة ستة، صفر فاصلة أربعة ناقص تيار المحث يساوي سالب صفر فاصلة ستة، إذن تيار المحث أمبير واحد.</small></div>
+<div class="f">XL = V/IL = 100/1 = 100 Ω<small>رادة الحث تساوي مئة على واحد، تساوي مئة أوم.</small></div>
+<div class="f">XL = 2πfL → 100 = 2π × (100/π) × L → 100 = 200 L → L = 0.5 H<small>رادة الحث تساوي اثنين باي في التردد في معامل الحث، مئة تساوي اثنين باي في مئة على باي في معامل الحث، أي مئتين في معامل الحث، إذن معامل الحث صفر فاصلة خمسة هنري.</small></div>
+<p>لاحظ عزيزي الطالب طرافة النتيجة: تيار المحث أمبير واحد، والتيار الكلي أمبير واحد أيضاً، مع أن الدائرة فيها فرعان آخران! هذا ممكن فقط في التيار المتناوب بسبب فروق الطور. ولو جعلنا الإشارة موجبة خطأً لخرج تيار المحث سالباً، وهذا مستحيل فيزيائياً، فالإشارة الصحيحة تحميك من الخطأ.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;L&quot;, &quot;f&quot;: 31.83, &quot;Vm&quot;: 141})">🔬 فرع المحث: XL = 100 Ω وتيار أمبير واحد</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في مسائل التوازي التي تذكر الخصائص: خصائص حثية تعني IC ناقص IL سالب، وخصائص سعوية تعني موجب. وفي التوالي: حثية تعني XL ناقص XC موجب، وسعوية تعني سالب. احفظ الجدول الصغير هذا، فهو يحدد إشارة الجذر.</div>
+</section>
+<section>
+<h2>سادساً: التحقق من الحل كله</h2>
+<p>بعد أن عرفنا كل التيارات نتحقق: تيار المقاومة صفر فاصلة ثمانية، وتيار المتسعة صفر فاصلة أربعة، وتيار المحث واحد. فالتيار الكلي جذر صفر فاصلة أربعة وستين زائد مربع صفر فاصلة أربعة ناقص واحد، أي جذر صفر فاصلة أربعة وستين زائد صفر فاصلة ستة وثلاثين، أي جذر واحد، يساوي أمبيراً واحداً. والقدرة الظاهرية أمبير واحد في مئة فولط، أي مئة فولط أمبير، والقدرة الحقيقية ثمانون واط، ونسبتهما صفر فاصلة ثمانية. كل شيء متسق.</p>
+<p>وإذا أردت المقاومة فهي مئة على صفر فاصلة ثمانية، أي مئة وخمسة وعشرون أوماً، والممانعة الكلية مئة على واحد، أي مئة أوم. وسؤال للتفكير: ما التردد الذي يجعل تيار المتسعة مساوياً لتيار المحث في هذه الدائرة؟ هو التردد الرنيني، واحد على اثنين باي في جذر صفر فاصلة خمسة في عشرين في عشرة أس سالب ستة، أي نحو خمسين هيرتز. عنده يصبح التيار الكلي مساوياً لتيار المقاومة، صفر فاصلة ثمانية أمبير.</p>
+<p>وانتبه إلى أن السؤال أعطى عامل القدرة صفر فاصلة ثمانية، وهو نفسه عدد تيار المقاومة صفر فاصلة ثمانية أمبير، فخرج التيار الكلي واحداً. هذا التشابه مقصود لتسهيل الحساب، فلا تخلط بين الكميتين: الأول بلا وحدة، والثاني بالأمبير.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>من Preal = IR V نجد IR = 0.8 A، ومن XC = 250 Ω نجد IC = 0.4 A.</li><li>من pf = IR/IT نجد IT = 1 A.</li><li>خصائص حثية: IC − IL = −0.6 A، و Φ = −37°.</li><li>IL = 1 A، و XL = 100 Ω، و L = 0.5 H.</li></ul>
+</section>
+<nav><a href="../40/index.html">→ الصفحة 40</a><a href="../42/index.html">الصفحة 42 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 41. السؤال السادس: دائرة متوازية ذات خصائص حثية، إيجاد معامل الحث من القدرة وعامل القدرة.
+عزيزي الطالب، في هذه الصفحة السؤال السادس، وهو مسألة توازي معكوسة: لا يعطينا المقاومة ولا رادة الحث، بل يعطينا القدرة الحقيقية وعامل القدرة، والمطلوب أن نصل إلى معامل الحث. هذا النوع يحتاج إلى تخطيط قبل الحساب، فلنبدأ.
+أولاً: النص والمعطيات.
+دائرة متوازية تحتوي مقاومة صرفاً، ومتسعة سعتها عشرون مايكروفاراد، ومحثاً صرفاً، ومصدراً فرق جهده مئة فولط بتردد مئة على باي هيرتز. القدرة الحقيقية ثمانون واط، وعامل القدرة صفر فاصلة ثمانية، وللدائرة خصائص حثية. احسب تيار المقاومة وتيار المتسعة، والتيار الكلي، والزاوية مع المخطط، ومعامل الحث. وهو وزاري في ألفين وثمانية عشر. التحويل: السعة عشرون في عشرة أس سالب ستة فاراد.
+خطة الحل: القدرة الحقيقية تعطينا تيار المقاومة. والسعة والتردد يعطياننا تيار المتسعة. وعامل القدرة يعطينا التيار الكلي. ثم من قانون التيار الكلي نجد تيار المحث، ومنه رادة الحث، ثم معامل الحث. كأنها سلسلة مفاتيح، كل مفتاح يفتح الباب التالي.
+ثانياً: المطلوب الأول، تيار المقاومة وتيار المتسعة.
+القدرة الحقيقية تستهلك في فرع المقاومة فقط، وفولطية هذا الفرع هي فولطية المصدر:.
+القدرة الحقيقية تساوي تيار المقاومة في الفولطية، ثمانون تساوي تيار المقاومة في مئة، إذن تيار المقاومة صفر فاصلة ثمانية أمبير.
+ثم رادة السعة، وباي تختصر:.
+رادة السعة تساوي واحداً على اثنين باي في مئة على باي في عشرين في عشرة أس سالب ستة، أي واحداً على أربعة في عشرة أس سالب ثلاثة، تساوي مئتين وخمسين أوماً.
+تيار المتسعة يساوي مئة على مئتين وخمسين، يساوي صفر فاصلة أربعة أمبير.
+ثالثاً: المطلوب الثاني، التيار الكلي.
+عامل القدرة في التوازي يساوي تيار المقاومة على التيار الكلي، وكلاهما نعرفه إلا التيار الكلي:.
+عامل القدرة يساوي تيار المقاومة على التيار الكلي، صفر فاصلة ثمانية يساوي صفر فاصلة ثمانية على التيار الكلي، إذن التيار الكلي أمبير واحد.
+رابعاً: المطلوب الثالث، الزاوية والمخطط.
+نعوض في قانون التيار الكلي لنجد المحصلة العمودية. ونحصل على جذر بإشارتين، فنختار الإشارة السالبة، لأن للدائرة خصائص حثية، أي تيار المحث أكبر من تيار المتسعة، فالفرق IC ناقص IL سالب.
+مربع التيار الكلي يساوي مربع تيار المقاومة زائد مربع الفرق، واحد يساوي صفر فاصلة أربعة وستين زائد مربع الفرق، فمربع الفرق صفر فاصلة ستة وثلاثون، والفرق سالب صفر فاصلة ستة أمبير لأن الخصائص حثية.
+ظل فاي يساوي سالب صفر فاصلة ستة على صفر فاصلة ثمانية، أي سالب ثلاثة أرباع، إذن فاي سالب سبع وثلاثين درجة.
+وللتحقق: جتا سبع وثلاثين صفر فاصلة ثمانية، وهو عامل القدرة المعطى. والمخطط: الفولطية وتيار المقاومة صفر فاصلة ثمانية على المحور الأفقي، وتيار المتسعة صفر فاصلة أربعة نحو الأعلى، وتيار المحث نحو الأسفل وهو أكبر، والمحصلة صفر فاصلة ستة نحو الأسفل، والتيار الكلي أمبير واحد وتر في الربع الرابع، يتأخر عن الفولطية بسبع وثلاثين درجة. وهو المثلث ثلاثة، أربعة، خمسة مقسوماً على خمسة.
+خامساً: المطلوب الرابع، معامل الحث الذاتي.
+من الفرق الذي حسبناه نستخرج تيار المحث:.
+تيار المتسعة ناقص تيار المحث يساوي سالب صفر فاصلة ستة، صفر فاصلة أربعة ناقص تيار المحث يساوي سالب صفر فاصلة ستة، إذن تيار المحث أمبير واحد.
+رادة الحث تساوي مئة على واحد، تساوي مئة أوم.
+رادة الحث تساوي اثنين باي في التردد في معامل الحث، مئة تساوي اثنين باي في مئة على باي في معامل الحث، أي مئتين في معامل الحث، إذن معامل الحث صفر فاصلة خمسة هنري.
+لاحظ عزيزي الطالب طرافة النتيجة: تيار المحث أمبير واحد، والتيار الكلي أمبير واحد أيضاً، مع أن الدائرة فيها فرعان آخران! هذا ممكن فقط في التيار المتناوب بسبب فروق الطور. ولو جعلنا الإشارة موجبة خطأً لخرج تيار المحث سالباً، وهذا مستحيل فيزيائياً، فالإشارة الصحيحة تحميك من الخطأ.
+ملاحظة للامتحان: في مسائل التوازي التي تذكر الخصائص: خصائص حثية تعني IC ناقص IL سالب، وخصائص سعوية تعني موجب. وفي التوالي: حثية تعني XL ناقص XC موجب، وسعوية تعني سالب. احفظ الجدول الصغير هذا، فهو يحدد إشارة الجذر.
+سادساً: التحقق من الحل كله.
+بعد أن عرفنا كل التيارات نتحقق: تيار المقاومة صفر فاصلة ثمانية، وتيار المتسعة صفر فاصلة أربعة، وتيار المحث واحد. فالتيار الكلي جذر صفر فاصلة أربعة وستين زائد مربع صفر فاصلة أربعة ناقص واحد، أي جذر صفر فاصلة أربعة وستين زائد صفر فاصلة ستة وثلاثين، أي جذر واحد، يساوي أمبيراً واحداً. والقدرة الظاهرية أمبير واحد في مئة فولط، أي مئة فولط أمبير، والقدرة الحقيقية ثمانون واط، ونسبتهما صفر فاصلة ثمانية. كل شيء متسق.
+وإذا أردت المقاومة فهي مئة على صفر فاصلة ثمانية، أي مئة وخمسة وعشرون أوماً، والممانعة الكلية مئة على واحد، أي مئة أوم. وسؤال للتفكير: ما التردد الذي يجعل تيار المتسعة مساوياً لتيار المحث في هذه الدائرة؟ هو التردد الرنيني، واحد على اثنين باي في جذر صفر فاصلة خمسة في عشرين في عشرة أس سالب ستة، أي نحو خمسين هيرتز. عنده يصبح التيار الكلي مساوياً لتيار المقاومة، صفر فاصلة ثمانية أمبير.
+وانتبه إلى أن السؤال أعطى عامل القدرة صفر فاصلة ثمانية، وهو نفسه عدد تيار المقاومة صفر فاصلة ثمانية أمبير، فخرج التيار الكلي واحداً. هذا التشابه مقصود لتسهيل الحساب، فلا تخلط بين الكميتين: الأول بلا وحدة، والثاني بالأمبير.
+خلاصة الصفحة.
+من Preal = IR V نجد IR = 0.8 A، ومن XC = 250 Ω نجد IC = 0.4 A.
+من pf = IR/IT نجد IT = 1 A.
+خصائص حثية: IC − IL = −0.6 A، و Φ = −37°.
+IL = 1 A، و XL = 100 Ω، و L = 0.5 H.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص17 · الفيزياء النووية</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل التاسع الفيزياء النووية. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل التاسع · الفيزياء النووية · صفحة 17</span>
+<h1>شرط انحلال ألفا للراديوم والبلوتونيوم، وتغير الكتلة والطول الموجي لأشعة كاما، وقوانين التفاعلات</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/17.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>في هذه الصفحة نطبق قانون طاقة انحلال ألفا على نواتين، ونبرهن أن كلاً منهما تنحل تلقائياً. ثم نحل مسألة على أشعة كاما نجمع فيها بين تكافؤ الكتلة والطاقة وقانون بلانك. وأخيراً نتعرف على قوانين المجموعة الرابعة: التفاعلات النووية والانشطار.</p>
+</section>
+<section>
+<h2>أولاً: المثال الرابع، انحلال الراديوم</h2>
+<p>نص المسألة: برهن على أن نواة الراديوم مئتين وستة وعشرين، وعددها الذري ثمانية وثمانون، تحقق شرط الانحلال التلقائي إلى نواة الرادون مئتين واثنين وعشرين، وعددها الذري ستة وثمانون، بوساطة انحلال ألفا، واكتب المعادلة النووية. والكتل: الراديوم مئتان وستة وعشرون وخمسة وعشرون ألفاً وأربعمئة وستة من المليون، والرادون مئتان واثنان وعشرون وسبعة عشر ألفاً وخمسمئة وأربعة وسبعون من المليون، والهيليوم أربعة وألفان وستمئة وثلاثة من المليون. وجاءت في ألفين وتسعة عشر.</p>
+<p>كلمة برهن تعني أننا نحسب Qα ونبين أنها موجبة. المطلوب الأول المعادلة النووية، وننتبه للموازنة: مئتان وستة وعشرون يساوي مئتين واثنين وعشرين زائد أربعة، وثمانية وثمانون يساوي ستة وثمانين زائد اثنين:</p>
+<div class="f">²²⁶₈₈Ra → ²²²₈₆Rn + ⁴₂He<small>راديوم مئتان وستة وعشرون يعطي رادون مئتين واثنين وعشرين زائد هيليوم أربعة.</small></div>
+<p>المطلوب الثاني طاقة انحلال ألفا. الراديوم هو الأم، والرادون هو الوليدة:</p>
+<div class="f">Qα = [226.025406 − 222.017574 − 4.002603] × 931<small>طاقة انحلال ألفا تساوي كتلة الراديوم ناقص كتلة الرادون ناقص كتلة الهيليوم، في تسعمئة وواحد وثلاثين.</small></div>
+<p>نطرح على مرحلتين لتقليل الخطأ: كتلة الراديوم ناقص كتلة الرادون تساوي أربعة وسبعة آلاف وثمانمئة واثنين وثلاثين من المليون، ثم نطرح كتلة الهيليوم فيبقى خمسة آلاف ومئتان وتسعة وعشرون من المليون:</p>
+<div class="f">Qα = 5.229×10⁻³ × 931 = 4.868 MeV<small>طاقة الانحلال تساوي خمسة ومئتين وتسعة وعشرين من ألف في عشرة أس سالب ثلاثة في تسعمئة وواحد وثلاثين، أي أربعة وثمانمئة وثمانية وستين من ألف مليون إلكترون فولت.</small></div>
+<p>النتيجة: بما أن Qα موجبة فالنواة تحقق شرط الانحلال التلقائي. وهذه الطاقة، نحو أربعة وتسعة من عشرة MeV، تتوزع على الرادون وجسيمة ألفا، وتأخذ ألفا معظمها لأنها الأخف، كما شرحنا في حفظ الزخم.</p>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;decay&quot;, &quot;type&quot;: &quot;alpha&quot;, &quot;nuclide&quot;: &quot;Ra-226&quot;})">🔬 شاهد الراديوم ينحل إلى رادون وجسيمة ألفا سريعة</button>
+</section>
+<section>
+<h2>ثانياً: السؤال السابع، انحلال البلوتونيوم مئتين وستة وثلاثين</h2>
+<p>نص المسألة: برهن على أن نواة البلوتونيوم مئتين وستة وثلاثين، وعددها الذري أربعة وتسعون، تحقق شرط الانحلال التلقائي إلى اليورانيوم مئتين واثنين وثلاثين، وعدده الذري اثنان وتسعون، بانحلال ألفا، واكتب المعادلة. كتلة البلوتونيوم مئتان وستة وثلاثون وستة وأربعون ألفاً وواحد وسبعون من المليون، وكتلة اليورانيوم مئتان واثنان وثلاثون وسبعة وثلاثون ألفاً ومئة وثمانية وستون من المليون. وكتلة ألفا لم تعط، فنستعمل القيمة المحفوظة.</p>
+<div class="f">²³⁶₉₄Pu → ²³²₉₂U + ⁴₂He<small>بلوتونيوم مئتان وستة وثلاثون يعطي يورانيوم مئتين واثنين وثلاثين زائد هيليوم أربعة.</small></div>
+<div class="f">Qα = [236.046071 − 232.037168 − 4.002603] × 931<small>طاقة الانحلال تساوي كتلة البلوتونيوم ناقص كتلة اليورانيوم ناقص كتلة الهيليوم، في تسعمئة وواحد وثلاثين.</small></div>
+<p>الطرح الأول يعطي أربعة وثمانية آلاف وتسعمئة وثلاثة من المليون، ثم نطرح كتلة الهيليوم فيبقى ستة آلاف وثلاثمئة من المليون، أي ستة وثلاثة من عشرة في عشرة أس سالب ثلاثة:</p>
+<div class="f">Qα = 0.0063 × 931 = 5.865 MeV<small>طاقة الانحلال تساوي ثلاثة وستين من عشرة آلاف في تسعمئة وواحد وثلاثين، أي خمسة وثمانمئة وخمسة وستين من ألف مليون إلكترون فولت.</small></div>
+<p>النتيجة: بما أن Qα موجبة فالنواة تحقق شرط الانحلال التلقائي.</p>
+</section>
+<section>
+<h2>ثالثاً: السؤال الثامن، أشعة كاما</h2>
+<p>نص المسألة: ما مقدار تغير كتلة نواة ساكنة ابتدائياً عندما تطلق أشعة كاما طاقتها اثنان MeV؟ جد الجواب بوحدة u أولاً، والكيلوغرام ثانياً. وما الطول الموجي لهذه الأشعة بالمتر؟ أهمل ارتداد النواة. وجاءت في ألفين وثمانية عشر.</p>
+<p>الفكرة: النواة خسرت طاقة مقدارها اثنان MeV، وبحسب تكافؤ الكتلة والطاقة فقد خسرت كتلة تكافئ هذه الطاقة. وعبارة أهمل ارتداد النواة تعني أن كل الطاقة ذهبت إلى الفوتون. المطلوب الأول، نقلب القانون:</p>
+<div class="f">Δm = E / 931 = 2 / 931 = 2.148×10⁻³ u<small>النقص في الكتلة يساوي الطاقة على تسعمئة وواحد وثلاثين، أي اثنين على تسعمئة وواحد وثلاثين، ويساوي اثنين ومئة وثمانية وأربعين من ألف في عشرة أس سالب ثلاثة وحدة كتلة ذرية.</small></div>
+<div class="f">Δm = 2.148×10⁻³ × 1.66×10⁻²⁷ ≈ 3.566×10⁻³⁰ kg<small>وبالكيلوغرام نضرب في واحد وستة وستين من مئة في عشرة أس سالب سبعة وعشرين، فيساوي تقريباً ثلاثة وخمسمئة وستة وستين من ألف في عشرة أس سالب ثلاثين كيلوغراماً.</small></div>
+<p>المطلوب الثاني، الطول الموجي: قانون بلانك يعمل بالجول، فنحول الطاقة أولاً: اثنان في واحد وستة من عشرة في عشرة أس سالب ثلاثة عشر يساوي ثلاثة واثنين من عشرة في عشرة أس سالب ثلاثة عشر جولاً.</p>
+<div class="f">λ = h c / E = (6.63×10⁻³⁴ × 3×10⁸) / 3.2×10⁻¹³<small>الطول الموجي يساوي ثابت بلانك في سرعة الضوء على الطاقة بالجول.</small></div>
+<div class="f">λ = 19.89×10⁻²⁶ / 3.2×10⁻¹³ ≈ 6.216×10⁻¹³ m<small>يساوي تسعة عشر وتسعة وثمانين من مئة في عشرة أس سالب ستة وعشرين على ثلاثة واثنين من عشرة في عشرة أس سالب ثلاثة عشر، أي تقريباً ستة ومئتين وستة عشر من ألف في عشرة أس سالب ثلاثة عشر متراً.</small></div>
+<p>قارن هذا الطول الموجي بطول موجة الضوء المرئي، نحو خمسة في عشرة أس سالب سبعة متر: موجة كاما أقصر منه بنحو مليون مرة، ولذلك طاقتها أكبر بنحو مليون مرة.</p>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;decay&quot;, &quot;type&quot;: &quot;gamma&quot;, &quot;nuclide&quot;: &quot;Co-60&quot;})">🔬 شاهد نواة تطلق فوتون كاما وتفقد جزءاً صغيراً من كتلتها</button>
+</section>
+<section>
+<h2>رابعاً: قوانين المجموعة الرابعة</h2>
+<div class="f">a + X → Y + b<small>الجسيم الساقط زائد النواة الهدف يعطي النواة الناتجة زائد الجسيم الناتج.</small></div>
+<div class="f">Q = [Ma + MX − MY − Mb] × 931<small>طاقة التفاعل تساوي مجموع كتلتي المتفاعلين ناقص مجموع كتلتي الناتجين، في تسعمئة وواحد وثلاثين.</small></div>
+<div class="f">N = Etotal / E1<small>عدد النوى المنشطرة يساوي الطاقة الكلية المطلوبة على طاقة انشطار نواة واحدة.</small></div>
+</section>
+<section>
+<h2>خامساً: مقارنة الانحلالين</h2>
+<p>طاقة انحلال البلوتونيوم أكبر من طاقة انحلال الراديوم، لذلك تخرج جسيمات ألفا من البلوتونيوم بطاقة حركية أكبر. وكم تأخذ ألفا من طاقة الانحلال؟ بحفظ الزخم تأخذ ألفا تقريباً كسراً يساوي كتلة الوليدة على مجموع الكتلتين، فمن الراديوم تأخذ ألفا نحو مئتين واثنين وعشرين على مئتين وستة وعشرين من أربعة وثمانية وستين من مئة، أي نحو أربعة وثمانية وسبعين من مئة MeV، ويرتد الرادون بالباقي القليل. وهذا تطبيق لتعليل سرعة ألفا الذي درسناه.</p>
+<p>وانتبه إلى أن الحالة الوحيدة التي لا نضرب فيها في تسعمئة وواحد وثلاثين في هذه الصفحة هي التحويل من u إلى كيلوغرام، إذ نضرب في واحد وستة وستين من مئة في عشرة أس سالب سبعة وعشرين.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>البرهان على الانحلال التلقائي: نكتب المعادلة ثم نحسب Qα ونبين أنها موجبة.</li><li>الراديوم: Qα = 4.868 MeV، والبلوتونيوم: Qα = 5.865 MeV، وكلاهما موجب.</li><li>كاما اثنان MeV: Δm = 2.148×10⁻³ u ≈ 3.566×10⁻³⁰ kg، و λ ≈ 6.216×10⁻¹³ m.</li><li>نحول الطاقة إلى الجول قبل قانون الطول الموجي.</li></ul>
+</section>
+<nav><a href="../16/index.html">→ الصفحة 16</a><a href="../18/index.html">الصفحة 18 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 17. شرط انحلال ألفا للراديوم والبلوتونيوم، وتغير الكتلة والطول الموجي لأشعة كاما، وقوانين التفاعلات.
+في هذه الصفحة نطبق قانون طاقة انحلال ألفا على نواتين، ونبرهن أن كلاً منهما تنحل تلقائياً. ثم نحل مسألة على أشعة كاما نجمع فيها بين تكافؤ الكتلة والطاقة وقانون بلانك. وأخيراً نتعرف على قوانين المجموعة الرابعة: التفاعلات النووية والانشطار.
+أولاً: المثال الرابع، انحلال الراديوم.
+نص المسألة: برهن على أن نواة الراديوم مئتين وستة وعشرين، وعددها الذري ثمانية وثمانون، تحقق شرط الانحلال التلقائي إلى نواة الرادون مئتين واثنين وعشرين، وعددها الذري ستة وثمانون، بوساطة انحلال ألفا، واكتب المعادلة النووية. والكتل: الراديوم مئتان وستة وعشرون وخمسة وعشرون ألفاً وأربعمئة وستة من المليون، والرادون مئتان واثنان وعشرون وسبعة عشر ألفاً وخمسمئة وأربعة وسبعون من المليون، والهيليوم أربعة وألفان وستمئة وثلاثة من المليون. وجاءت في ألفين وتسعة عشر.
+كلمة برهن تعني أننا نحسب Qα ونبين أنها موجبة. المطلوب الأول المعادلة النووية، وننتبه للموازنة: مئتان وستة وعشرون يساوي مئتين واثنين وعشرين زائد أربعة، وثمانية وثمانون يساوي ستة وثمانين زائد اثنين:.
+راديوم مئتان وستة وعشرون يعطي رادون مئتين واثنين وعشرين زائد هيليوم أربعة.
+المطلوب الثاني طاقة انحلال ألفا. الراديوم هو الأم، والرادون هو الوليدة:.
+طاقة انحلال ألفا تساوي كتلة الراديوم ناقص كتلة الرادون ناقص كتلة الهيليوم، في تسعمئة وواحد وثلاثين.
+نطرح على مرحلتين لتقليل الخطأ: كتلة الراديوم ناقص كتلة الرادون تساوي أربعة وسبعة آلاف وثمانمئة واثنين وثلاثين من المليون، ثم نطرح كتلة الهيليوم فيبقى خمسة آلاف ومئتان وتسعة وعشرون من المليون:.
+طاقة الانحلال تساوي خمسة ومئتين وتسعة وعشرين من ألف في عشرة أس سالب ثلاثة في تسعمئة وواحد وثلاثين، أي أربعة وثمانمئة وثمانية وستين من ألف مليون إلكترون فولت.
+النتيجة: بما أن Qα موجبة فالنواة تحقق شرط الانحلال التلقائي. وهذه الطاقة، نحو أربعة وتسعة من عشرة MeV، تتوزع على الرادون وجسيمة ألفا، وتأخذ ألفا معظمها لأنها الأخف، كما شرحنا في حفظ الزخم.
+ثانياً: السؤال السابع، انحلال البلوتونيوم مئتين وستة وثلاثين.
+نص المسألة: برهن على أن نواة البلوتونيوم مئتين وستة وثلاثين، وعددها الذري أربعة وتسعون، تحقق شرط الانحلال التلقائي إلى اليورانيوم مئتين واثنين وثلاثين، وعدده الذري اثنان وتسعون، بانحلال ألفا، واكتب المعادلة. كتلة البلوتونيوم مئتان وستة وثلاثون وستة وأربعون ألفاً وواحد وسبعون من المليون، وكتلة اليورانيوم مئتان واثنان وثلاثون وسبعة وثلاثون ألفاً ومئة وثمانية وستون من المليون. وكتلة ألفا لم تعط، فنستعمل القيمة المحفوظة.
+بلوتونيوم مئتان وستة وثلاثون يعطي يورانيوم مئتين واثنين وثلاثين زائد هيليوم أربعة.
+طاقة الانحلال تساوي كتلة البلوتونيوم ناقص كتلة اليورانيوم ناقص كتلة الهيليوم، في تسعمئة وواحد وثلاثين.
+الطرح الأول يعطي أربعة وثمانية آلاف وتسعمئة وثلاثة من المليون، ثم نطرح كتلة الهيليوم فيبقى ستة آلاف وثلاثمئة من المليون، أي ستة وثلاثة من عشرة في عشرة أس سالب ثلاثة:.
+طاقة الانحلال تساوي ثلاثة وستين من عشرة آلاف في تسعمئة وواحد وثلاثين، أي خمسة وثمانمئة وخمسة وستين من ألف مليون إلكترون فولت.
+النتيجة: بما أن Qα موجبة فالنواة تحقق شرط الانحلال التلقائي.
+ثالثاً: السؤال الثامن، أشعة كاما.
+نص المسألة: ما مقدار تغير كتلة نواة ساكنة ابتدائياً عندما تطلق أشعة كاما طاقتها اثنان MeV؟ جد الجواب بوحدة u أولاً، والكيلوغرام ثانياً. وما الطول الموجي لهذه الأشعة بالمتر؟ أهمل ارتداد النواة. وجاءت في ألفين وثمانية عشر.
+الفكرة: النواة خسرت طاقة مقدارها اثنان MeV، وبحسب تكافؤ الكتلة والطاقة فقد خسرت كتلة تكافئ هذه الطاقة. وعبارة أهمل ارتداد النواة تعني أن كل الطاقة ذهبت إلى الفوتون. المطلوب الأول، نقلب القانون:.
+النقص في الكتلة يساوي الطاقة على تسعمئة وواحد وثلاثين، أي اثنين على تسعمئة وواحد وثلاثين، ويساوي اثنين ومئة وثمانية وأربعين من ألف في عشرة أس سالب ثلاثة وحدة كتلة ذرية.
+وبالكيلوغرام نضرب في واحد وستة وستين من مئة في عشرة أس سالب سبعة وعشرين، فيساوي تقريباً ثلاثة وخمسمئة وستة وستين من ألف في عشرة أس سالب ثلاثين كيلوغراماً.
+المطلوب الثاني، الطول الموجي: قانون بلانك يعمل بالجول، فنحول الطاقة أولاً: اثنان في واحد وستة من عشرة في عشرة أس سالب ثلاثة عشر يساوي ثلاثة واثنين من عشرة في عشرة أس سالب ثلاثة عشر جولاً.
+الطول الموجي يساوي ثابت بلانك في سرعة الضوء على الطاقة بالجول.
+يساوي تسعة عشر وتسعة وثمانين من مئة في عشرة أس سالب ستة وعشرين على ثلاثة واثنين من عشرة في عشرة أس سالب ثلاثة عشر، أي تقريباً ستة ومئتين وستة عشر من ألف في عشرة أس سالب ثلاثة عشر متراً.
+قارن هذا الطول الموجي بطول موجة الضوء المرئي، نحو خمسة في عشرة أس سالب سبعة متر: موجة كاما أقصر منه بنحو مليون مرة، ولذلك طاقتها أكبر بنحو مليون مرة.
+رابعاً: قوانين المجموعة الرابعة.
+الجسيم الساقط زائد النواة الهدف يعطي النواة الناتجة زائد الجسيم الناتج.
+طاقة التفاعل تساوي مجموع كتلتي المتفاعلين ناقص مجموع كتلتي الناتجين، في تسعمئة وواحد وثلاثين.
+عدد النوى المنشطرة يساوي الطاقة الكلية المطلوبة على طاقة انشطار نواة واحدة.
+خامساً: مقارنة الانحلالين.
+طاقة انحلال البلوتونيوم أكبر من طاقة انحلال الراديوم، لذلك تخرج جسيمات ألفا من البلوتونيوم بطاقة حركية أكبر. وكم تأخذ ألفا من طاقة الانحلال؟ بحفظ الزخم تأخذ ألفا تقريباً كسراً يساوي كتلة الوليدة على مجموع الكتلتين، فمن الراديوم تأخذ ألفا نحو مئتين واثنين وعشرين على مئتين وستة وعشرين من أربعة وثمانية وستين من مئة، أي نحو أربعة وثمانية وسبعين من مئة MeV، ويرتد الرادون بالباقي القليل. وهذا تطبيق لتعليل سرعة ألفا الذي درسناه.
+وانتبه إلى أن الحالة الوحيدة التي لا نضرب فيها في تسعمئة وواحد وثلاثين في هذه الصفحة هي التحويل من u إلى كيلوغرام، إذ نضرب في واحد وستة وستين من مئة في عشرة أس سالب سبعة وعشرين.
+خلاصة الصفحة.
+البرهان على الانحلال التلقائي: نكتب المعادلة ثم نحسب Qα ونبين أنها موجبة.
+الراديوم: Qα = 4.868 MeV، والبلوتونيوم: Qα = 5.865 MeV، وكلاهما موجب.
+كاما اثنان MeV: Δm = 2.148×10⁻³ u ≈ 3.566×10⁻³⁰ kg، و λ ≈ 6.216×10⁻¹³ m.
+نحول الطاقة إلى الجول قبل قانون الطول الموجي.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

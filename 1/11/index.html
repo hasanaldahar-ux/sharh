@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص11 · المتسعات</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الأول المتسعات. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الأول · المتسعات · صفحة 11</span>
+<h1>ربط تسع متسعات، والطاقة المختزنة في المتسعة، وأنواع المتسعات</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/11.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، نبدأ هذه الصفحة بسؤال تفكير جميل عن ربط تسع متسعات متماثلة لتعطي سعة مكافئة مساوية لسعة واحدة منها. ثم ننتقل إلى موضوع الطاقة المختزنة في المجال الكهربائي للمتسعة وقوانينها الثلاثة، وأخيراً نبدأ بأنواع المتسعات المتوافرة صناعياً، وأولها المتسعة ذات الورق المشمع.</p>
+</section>
+<section>
+<h2>أولاً: فكّر، تسع متسعات تعطي سعة واحدة منها</h2>
+<p>السؤال: إذا طلب منك ربط تسع متسعات متماثلة سعة كل منها عشرة مايكروفاراد جميعها مع بعض للحصول على سعة مكافئة مقدارها عشرة مايكروفاراد، فكيف تربطها؟ لو ربطناها كلها على التوازي لصارت تسعين، ولو ربطناها كلها على التوالي لصارت عشرة على تسعة. نحتاج إذن إلى خليط من الربطين: التوالي يقسم والتوازي يضرب، فإذا قسمنا على ثلاثة ثم ضربنا في ثلاثة رجعنا إلى السعة نفسها.</p>
+<p>الطريقة: نقسم المتسعات إلى ثلاثة فروع، في كل فرع ثلاث متسعات مربوطة على التوالي، ثم نربط الفروع الثلاثة على التوازي.</p>
+<div class="f">Cفرع = C / n = 10 / 3 μF<small>سعة الفرع الواحد تساوي سي على إن، أي عشرة على ثلاثة مايكروفاراد.</small></div>
+<div class="f">Ceq = 3 × (10/3) = 10 μF<small>السعة المكافئة تساوي ثلاثة في عشرة على ثلاثة، تساوي عشرة مايكروفاراد.</small></div>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;combo&quot;, &quot;type&quot;: &quot;series&quot;, &quot;V&quot;: 12, &quot;n&quot;: 3, &quot;c1&quot;: 10, &quot;c2&quot;: 10, &quot;c3&quot;: 10})">🔬 فرع واحد: ثلاث متسعات 10 µF على التوالي تعطي 3.33 µF</button>
+<p>وفائدة هذا الترتيب: كل متسعة يقع عليها ثلث فرق الجهد الكلي فقط، فتتحمل المجموعة ثلاثة أمثال ما تتحمله المتسعة الواحدة، مع بقاء السعة كما هي. وهذه فكرة يستعملها المهندسون فعلاً.</p>
+</section>
+<section>
+<h2>ثانياً: أين يختزن الشغل المنجز في نقل الشحنات؟</h2>
+<p>عندما ننقل شحنة من موقع إلى آخر بينهما فرق جهد، لا بد أن نبذل شغلاً، كما نبذل شغلاً لرفع حجر إلى سطح بناية. وهذا الشغل لا يضيع، بل يختزن على شكل طاقة كامنة كهربائية في المجال الكهربائي بين الموقعين، كما تختزن طاقة الحجر طاقة كامنة بسبب ارتفاعه.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: عند نقل كمية من الشحنات الكهربائية من موقع إلى آخر بينهما فرق جهد يتحتم إنجاز شغل على تلك الشحنات، ويختزن هذا الشغل بشكل طاقة كامنة كهربائية (PEelectric) في المجال الكهربائي بين الموقعين.</div>
+</section>
+<section>
+<h2>ثالثاً: فرق الجهد أثناء الشحن</h2>
+<p>المتسعة غير المشحونة شحنة كل صفيحة فيها صفر، ففرق الجهد بين صفيحتيها صفر. وعندما نبدأ الشحن يتولد فرق جهد، وكلما استمر الشحن ازداد فرق الجهد. ولهذا فإن الشحنات الأولى تنقل بسهولة، لأن فرق الجهد صغير، أما الشحنات الأخيرة فتحتاج إلى شغل أكبر لأن فرق الجهد صار كبيراً. ومعدل فرق الجهد خلال الشحن نصف قيمته النهائية، ولهذا يظهر العدد نصف في قانون الطاقة.</p>
+</section>
+<section>
+<h2>رابعاً: قوانين الطاقة المختزنة في المتسعة</h2>
+<div class="f">PEelectric = ½ Q ΔV<small>الطاقة المختزنة تساوي نصف الشحنة في فرق الجهد.</small></div>
+<p>وبالتعويض عن Q بـ C ΔV نحصل على القانون الثاني، وبالتعويض عن ΔV بـ Q/C نحصل على الثالث:</p>
+<div class="f">PEelectric = ½ C (ΔV)²<small>الطاقة تساوي نصف السعة في مربع فرق الجهد.</small></div>
+<div class="f">PEelectric = ½ Q² / C<small>الطاقة تساوي نصف مربع الشحنة مقسوماً على السعة.</small></div>
+<p>مثال: متسعة سعتها عشرون مايكروفاراد ربطت بفرق جهد مئة فولط. الطاقة تساوي نصفاً في عشرين في عشرة أس سالب ستة في مئة تربيع، أي نصف في عشرين في عشرة أس سالب ستة في عشرة آلاف، فتساوي عُشر جول.</p>
+<p>ومثال ثانٍ باستعمال القانون الثالث: متسعة سعتها أربعة مايكروفاراد تحمل شحنة مقدارها أربعمئة مايكروكولوم. الطاقة تساوي نصف مربع الشحنة على السعة: أربعمئة في عشرة أس سالب ستة، تربيع، أي ستة عشر في عشرة أس سالب ثمانية، مقسوماً على أربعة في عشرة أس سالب ستة، ثم نضرب في نصف، فتكون الطاقة اثنين في عشرة أس سالب اثنين جول. وتحقق بنفسك: فرق الجهد يساوي الشحنة على السعة، أي مئة فولط، والطاقة نصف في أربعمئة في عشرة أس سالب ستة في مئة، فتساوي الناتج نفسه.</p>
+<div class="f">PE = ½ Q²/C = ½ × (400×10⁻⁶)² / (4×10⁻⁶) = 2×10⁻² J<small>الطاقة تساوي نصف مربع الشحنة على السعة، أي نصف في أربعمئة في عشرة أس سالب ستة تربيع، على أربعة في عشرة أس سالب ستة، تساوي اثنين في عشرة أس سالب اثنين جول.</small></div>
+<p>وكيف تختار القانون المناسب؟ انظر إلى المعطيات: إذا أعطيت السعة وفرق الجهد فاستعمل القانون الثاني، وإذا أعطيت الشحنة والسعة فاستعمل الثالث، وإذا أعطيت الشحنة وفرق الجهد فاستعمل الأول. ولاحظ أن الطاقة تتناسب مع مربع فرق الجهد؛ فإذا ضاعفنا فرق الجهد على المتسعة نفسها تصبح الطاقة أربعة أمثال.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>علام يعتمد مقدار الطاقة المختزنة في المجال الكهربائي بين صفيحتي المتسعة؟ الجواب: على وفق العلاقة PE = ½QΔV = ½C(ΔV)² = ½Q²/C تعتمد على: سعة المتسعة (C)، ومقدار الشحنة المختزنة (Q) في أي من الصفيحتين، ومقدار فرق الجهد (ΔV) بين الصفيحتين.</div>
+<p>وإذا فرغت المتسعة طاقتها في زمن t فإن القدرة، وهي الطاقة لكل ثانية، تساوي الطاقة مقسومة على الزمن، ووحدتها الواط:</p>
+<div class="f">P = PEelectric / t<small>القدرة تساوي الطاقة المختزنة مقسومة على الزمن.</small></div>
+<p>فلو فرغت المتسعة السابقة طاقتها، أي عشر جول، في جزء من الألف من الثانية، لكانت القدرة مئة واط. وهذا سر قوة المتسعة: تفريغ الطاقة بسرعة كبيرة يعطي قدرة عالية جداً.</p>
+</section>
+<section>
+<h2>خامساً: مدى سعات المتسعات المتوافرة صناعياً</h2>
+<p>هناك متسعات كثيرة متوافرة صناعياً، مختلفة الأنواع والأحجام والمواد لتلائم التطبيقات المختلفة، منها ما هو متغير السعة ومنها ما هو ثابت السعة. وقيم سعاتها تتراوح من بيكوفاراد واحد إلى أكثر من فاراد واحد.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: هنالك عدد من المتسعات المتوافرة صناعياً مختلفة الأنواع والأحجام ومصنوعة من مواد مختلفة لكي تكون ملائمة لمختلف التطبيقات العملية، منها ما هو متغير السعة ومنها ثابت السعة، وقيم سعاتها تتراوح من (1pF) إلى أكثر من (1F).</div>
+</section>
+<section>
+<h2>سادساً: النوع الأول، المتسعة ذات الورق المشمع</h2>
+<p>سؤال أنواع المتسعات ومجال استعمال كل نوع وبماذا يمتاز جاء في إحدى عشرة دورة. والأنواع ثلاثة: ذات الورق المشمع، ومتغيرة السعة ذات الصفائح الدوارة، والإلكتروليتية. نبدأ بالأولى.</p>
+<p>تتكون من شريطين طويلين من ورق القصدير، أي صفيحتين معدنيتين رقيقتين، يفصل بينهما ورق مشمع عازل، ثم تلف الطبقات كلها على شكل أسطوانة صغيرة، كما في الشكل (24). ولماذا اللف؟ لكي نحصل على مساحة صفائح كبيرة جداً، والسعة تتناسب طردياً مع المساحة، في حجم صغير. وهذا كما نلف سجادة طويلة فتصبح أسطوانة صغيرة يسهل حملها.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>المتسعة ذات الورق المشمع: يستعمل هذا النوع في عدد من الأجهزة الكهربائية والإلكترونية، وتمتاز بصغر حجمها وكبر مساحة الصفائح.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>تسع متسعات متماثلة: ثلاثة فروع متوازية، في كل فرع ثلاث على التوالي، فتكون Ceq = C.</li><li>الشغل المنجز في نقل الشحنات يختزن طاقة كامنة كهربائية في المجال الكهربائي.</li><li>PE = ½QΔV = ½C(ΔV)² = ½Q²/C، وتعتمد على C و Q و ΔV.</li><li>القدرة P = PE/t بوحدة الواط.</li><li>سعات المتسعات الصناعية من 1pF إلى أكثر من 1F.</li><li>ذات الورق المشمع: صغيرة الحجم وكبيرة مساحة الصفائح، وتستعمل في الأجهزة الكهربائية والإلكترونية.</li></ul>
+</section>
+<nav><a href="../10/index.html">→ الصفحة 10</a><a href="../12/index.html">الصفحة 12 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 11. ربط تسع متسعات، والطاقة المختزنة في المتسعة، وأنواع المتسعات.
+عزيزي الطالب، نبدأ هذه الصفحة بسؤال تفكير جميل عن ربط تسع متسعات متماثلة لتعطي سعة مكافئة مساوية لسعة واحدة منها. ثم ننتقل إلى موضوع الطاقة المختزنة في المجال الكهربائي للمتسعة وقوانينها الثلاثة، وأخيراً نبدأ بأنواع المتسعات المتوافرة صناعياً، وأولها المتسعة ذات الورق المشمع.
+أولاً: فكّر، تسع متسعات تعطي سعة واحدة منها.
+السؤال: إذا طلب منك ربط تسع متسعات متماثلة سعة كل منها عشرة مايكروفاراد جميعها مع بعض للحصول على سعة مكافئة مقدارها عشرة مايكروفاراد، فكيف تربطها؟ لو ربطناها كلها على التوازي لصارت تسعين، ولو ربطناها كلها على التوالي لصارت عشرة على تسعة. نحتاج إذن إلى خليط من الربطين: التوالي يقسم والتوازي يضرب، فإذا قسمنا على ثلاثة ثم ضربنا في ثلاثة رجعنا إلى السعة نفسها.
+الطريقة: نقسم المتسعات إلى ثلاثة فروع، في كل فرع ثلاث متسعات مربوطة على التوالي، ثم نربط الفروع الثلاثة على التوازي.
+سعة الفرع الواحد تساوي سي على إن، أي عشرة على ثلاثة مايكروفاراد.
+السعة المكافئة تساوي ثلاثة في عشرة على ثلاثة، تساوي عشرة مايكروفاراد.
+وفائدة هذا الترتيب: كل متسعة يقع عليها ثلث فرق الجهد الكلي فقط، فتتحمل المجموعة ثلاثة أمثال ما تتحمله المتسعة الواحدة، مع بقاء السعة كما هي. وهذه فكرة يستعملها المهندسون فعلاً.
+ثانياً: أين يختزن الشغل المنجز في نقل الشحنات؟.
+عندما ننقل شحنة من موقع إلى آخر بينهما فرق جهد، لا بد أن نبذل شغلاً، كما نبذل شغلاً لرفع حجر إلى سطح بناية. وهذا الشغل لا يضيع، بل يختزن على شكل طاقة كامنة كهربائية في المجال الكهربائي بين الموقعين، كما تختزن طاقة الحجر طاقة كامنة بسبب ارتفاعه.
+ملاحظة للامتحان: الجواب: عند نقل كمية من الشحنات الكهربائية من موقع إلى آخر بينهما فرق جهد يتحتم إنجاز شغل على تلك الشحنات، ويختزن هذا الشغل بشكل طاقة كامنة كهربائية (PEelectric) في المجال الكهربائي بين الموقعين.
+ثالثاً: فرق الجهد أثناء الشحن.
+المتسعة غير المشحونة شحنة كل صفيحة فيها صفر، ففرق الجهد بين صفيحتيها صفر. وعندما نبدأ الشحن يتولد فرق جهد، وكلما استمر الشحن ازداد فرق الجهد. ولهذا فإن الشحنات الأولى تنقل بسهولة، لأن فرق الجهد صغير، أما الشحنات الأخيرة فتحتاج إلى شغل أكبر لأن فرق الجهد صار كبيراً. ومعدل فرق الجهد خلال الشحن نصف قيمته النهائية، ولهذا يظهر العدد نصف في قانون الطاقة.
+رابعاً: قوانين الطاقة المختزنة في المتسعة.
+الطاقة المختزنة تساوي نصف الشحنة في فرق الجهد.
+وبالتعويض عن Q بـ C ΔV نحصل على القانون الثاني، وبالتعويض عن ΔV بـ Q/C نحصل على الثالث:.
+الطاقة تساوي نصف السعة في مربع فرق الجهد.
+الطاقة تساوي نصف مربع الشحنة مقسوماً على السعة.
+مثال: متسعة سعتها عشرون مايكروفاراد ربطت بفرق جهد مئة فولط. الطاقة تساوي نصفاً في عشرين في عشرة أس سالب ستة في مئة تربيع، أي نصف في عشرين في عشرة أس سالب ستة في عشرة آلاف، فتساوي عُشر جول.
+ومثال ثانٍ باستعمال القانون الثالث: متسعة سعتها أربعة مايكروفاراد تحمل شحنة مقدارها أربعمئة مايكروكولوم. الطاقة تساوي نصف مربع الشحنة على السعة: أربعمئة في عشرة أس سالب ستة، تربيع، أي ستة عشر في عشرة أس سالب ثمانية، مقسوماً على أربعة في عشرة أس سالب ستة، ثم نضرب في نصف، فتكون الطاقة اثنين في عشرة أس سالب اثنين جول. وتحقق بنفسك: فرق الجهد يساوي الشحنة على السعة، أي مئة فولط، والطاقة نصف في أربعمئة في عشرة أس سالب ستة في مئة، فتساوي الناتج نفسه.
+الطاقة تساوي نصف مربع الشحنة على السعة، أي نصف في أربعمئة في عشرة أس سالب ستة تربيع، على أربعة في عشرة أس سالب ستة، تساوي اثنين في عشرة أس سالب اثنين جول.
+وكيف تختار القانون المناسب؟ انظر إلى المعطيات: إذا أعطيت السعة وفرق الجهد فاستعمل القانون الثاني، وإذا أعطيت الشحنة والسعة فاستعمل الثالث، وإذا أعطيت الشحنة وفرق الجهد فاستعمل الأول. ولاحظ أن الطاقة تتناسب مع مربع فرق الجهد؛ فإذا ضاعفنا فرق الجهد على المتسعة نفسها تصبح الطاقة أربعة أمثال.
+ملاحظة للامتحان: علام يعتمد مقدار الطاقة المختزنة في المجال الكهربائي بين صفيحتي المتسعة؟ الجواب: على وفق العلاقة PE = ½QΔV = ½C(ΔV)² = ½Q²/C تعتمد على: سعة المتسعة (C)، ومقدار الشحنة المختزنة (Q) في أي من الصفيحتين، ومقدار فرق الجهد (ΔV) بين الصفيحتين.
+وإذا فرغت المتسعة طاقتها في زمن t فإن القدرة، وهي الطاقة لكل ثانية، تساوي الطاقة مقسومة على الزمن، ووحدتها الواط:.
+القدرة تساوي الطاقة المختزنة مقسومة على الزمن.
+فلو فرغت المتسعة السابقة طاقتها، أي عشر جول، في جزء من الألف من الثانية، لكانت القدرة مئة واط. وهذا سر قوة المتسعة: تفريغ الطاقة بسرعة كبيرة يعطي قدرة عالية جداً.
+خامساً: مدى سعات المتسعات المتوافرة صناعياً.
+هناك متسعات كثيرة متوافرة صناعياً، مختلفة الأنواع والأحجام والمواد لتلائم التطبيقات المختلفة، منها ما هو متغير السعة ومنها ما هو ثابت السعة. وقيم سعاتها تتراوح من بيكوفاراد واحد إلى أكثر من فاراد واحد.
+ملاحظة للامتحان: الجواب: هنالك عدد من المتسعات المتوافرة صناعياً مختلفة الأنواع والأحجام ومصنوعة من مواد مختلفة لكي تكون ملائمة لمختلف التطبيقات العملية، منها ما هو متغير السعة ومنها ثابت السعة، وقيم سعاتها تتراوح من (1pF) إلى أكثر من (1F).
+سادساً: النوع الأول، المتسعة ذات الورق المشمع.
+سؤال أنواع المتسعات ومجال استعمال كل نوع وبماذا يمتاز جاء في إحدى عشرة دورة. والأنواع ثلاثة: ذات الورق المشمع، ومتغيرة السعة ذات الصفائح الدوارة، والإلكتروليتية. نبدأ بالأولى.
+تتكون من شريطين طويلين من ورق القصدير، أي صفيحتين معدنيتين رقيقتين، يفصل بينهما ورق مشمع عازل، ثم تلف الطبقات كلها على شكل أسطوانة صغيرة، كما في الشكل (24). ولماذا اللف؟ لكي نحصل على مساحة صفائح كبيرة جداً، والسعة تتناسب طردياً مع المساحة، في حجم صغير. وهذا كما نلف سجادة طويلة فتصبح أسطوانة صغيرة يسهل حملها.
+ملاحظة للامتحان: المتسعة ذات الورق المشمع: يستعمل هذا النوع في عدد من الأجهزة الكهربائية والإلكترونية، وتمتاز بصغر حجمها وكبر مساحة الصفائح.
+خلاصة الصفحة.
+تسع متسعات متماثلة: ثلاثة فروع متوازية، في كل فرع ثلاث على التوالي، فتكون Ceq = C.
+الشغل المنجز في نقل الشحنات يختزن طاقة كامنة كهربائية في المجال الكهربائي.
+PE = ½QΔV = ½C(ΔV)² = ½Q²/C، وتعتمد على C و Q و ΔV.
+القدرة P = PE/t بوحدة الواط.
+سعات المتسعات الصناعية من 1pF إلى أكثر من 1F.
+ذات الورق المشمع: صغيرة الحجم وكبيرة مساحة الصفائح، وتستعمل في الأجهزة الكهربائية والإلكترونية.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

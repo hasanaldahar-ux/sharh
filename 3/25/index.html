@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص25 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 25</span>
+<h1>أسئلة الفصل الثالث: الاختيار من متعدد (1 إلى 4)</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/25.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، وصلنا إلى أسئلة الفصل الثالث، وأولها أسئلة الاختيار من متعدد. أغلب هذه الأسئلة وزارية، وقد تكرر بعضها في دورات كثيرة. لا تحفظ الحرف الصحيح فقط، بل افهم السبب، لأن السؤال نفسه قد يأتيك بصيغة تعليل أو صح وخطأ. حاول أن تجيب أولاً، ثم اقرأ الشرح المفصل تحت الأسئلة.</p>
+</section>
+<section>
+<h2>أولاً: أسئلة الاختيار</h2>
+<div class="quiz"><div class="simt">📝 اختبر نفسك: اضغط على الإجابة التي تراها صحيحة</div><div class="q"><div class="qq">1. دائرة تيار متناوب متوالية الربط، الحمل فيها مقاومة صرف، يكون فيها مقدار القدرة المتوسطة لدورة كاملة أو لعدد صحيح من الدورات:</div><div class="qo"><button data-ok="0">a) يساوي صفراً، ومتوسط التيار يساوي صفراً</button><button data-ok="0">b) يساوي صفراً، ومتوسط التيار نصف المقدار الأعظم للتيار</button><button data-ok="1">c) نصف المقدار الأعظم للقدرة، ومتوسط التيار يساوي صفراً</button><button data-ok="0">d) نصف المقدار الأعظم للقدرة، ومتوسط التيار نصف المقدار الأعظم للتيار</button></div><div class="qw">✓ القدرة الآنية في المقاومة موجبة دائماً، ومتوسطها نصف مقدارها الأعظم. أما التيار فنصف دورته موجب ونصفها سالب، فمتوسطه لدورة كاملة صفر.</div></div><div class="q"><div class="qq">2. دائرة تيار متناوب متوازية الربط تحتوي محثاً صرفاً ومتسعة ذات سعة صرف ومقاومة صرفاً، لا يمكن أن يكون فيها:</div><div class="qo"><button data-ok="0">a) التيار خلال المتسعة متقدماً على التيار خلال المحث بفرق طور π</button><button data-ok="0">b) التيار خلال المتسعة متقدماً على التيار خلال المقاومة بفرق طور π/2</button><button data-ok="1">c) التيار خلال المقاومة والتيار خلال المتسعة بالطور نفسه</button><button data-ok="0">d) التيار خلال المحث يتأخر عن التيار خلال المقاومة بفرق طور π/2</button></div><div class="qw">✓ تيار المقاومة بطور الفولطية، وتيار المتسعة يتقدم عليها بزاوية π/2، فلا يمكن أن يكونا بالطور نفسه.</div></div><div class="q"><div class="qq">3. في دائرة الاهتزاز الكهرومغناطيسي، عند اللحظة التي يكون فيها التيار صفراً، تكون الطاقة المختزنة في المجال الكهربائي بين صفيحتي المتسعة:</div><div class="qo"><button data-ok="0">a) صفراً</button><button data-ok="1">b) بأعظم مقدار</button><button data-ok="0">c) نصف مقدارها الأعظم</button><button data-ok="0">d) 0.707 من مقدارها الأعظم</button></div><div class="qw">✓ عندما يكون التيار صفراً تكون الطاقة المغناطيسية ½LI² صفراً، فتكون الطاقة الكلية كلها في المجال الكهربائي للمتسعة المشحونة بكامل شحنتها.</div></div><div class="q"><div class="qq">4. في دائرة الاهتزاز الكهرومغناطيسي، عند اللحظة التي تكون فيها الطاقة المختزنة في المجال الكهربائي بأعظم مقدار، يكون التيار:</div><div class="qo"><button data-ok="1">a) صفراً</button><button data-ok="0">b) بأعظم مقدار</button><button data-ok="0">c) نصف مقداره الأعظم</button><button data-ok="0">d) 0.707 من مقداره الأعظم</button></div><div class="qw">✓ هذا عكس السؤال السابق: الطاقة الكهربائية العظمى تعني أن الطاقة المغناطيسية صفر، أي إن التيار صفر.</div></div><div class="q"><div class="qq">5. دائرة تيار متناوب تحتوي مذبذباً فرق جهده ثابت، ربطت بين طرفيه متسعة ذات سعة صرف ثابتة، عند ازدياد تردد فولطية المذبذب:</div><div class="qo"><button data-ok="1">a) يزداد مقدار التيار في الدائرة</button><button data-ok="0">b) يقل مقدار التيار في الدائرة</button><button data-ok="0">c) ينقطع التيار في الدائرة</button><button data-ok="0">d) أي من العبارات السابقة، يعتمد على مقدار سعة المتسعة</button></div><div class="qw">✓ رادة السعة XC = 1/(2πfC) تقل بازدياد التردد، فيزداد التيار I = VC/XC بثبوت الفولطية.</div></div></div>
+</section>
+<section>
+<h2>ثانياً: شرح السؤال الأول، القدرة المتوسطة ومتوسط التيار</h2>
+<p>تخيل أرجوحة تتحرك إلى الأمام ثم إلى الخلف بالمقدار نفسه. لو حسبت متوسط موقعها خلال دورة كاملة لوجدته في المنتصف، أي صفراً. هذا ما يحدث للتيار المتناوب الجيبي: يكون موجباً في نصف الدورة الأول، وسالباً بالمقدار نفسه في نصفها الثاني، فمتوسطه الحسابي لدورة كاملة صفر. لذلك نستبعد الخيارين الثاني والرابع.</p>
+<p>أما القدرة الآنية في المقاومة فتساوي مربع التيار في المقاومة، والمربع موجب دائماً، فالمقاومة تستهلك طاقة في نصفي الدورة كليهما، ولا تعيد شيئاً إلى المصدر. ومنحني القدرة يتذبذب بين الصفر والمقدار الأعظم، فمتوسطه في المنتصف تماماً، أي نصف المقدار الأعظم للقدرة. لذلك نستبعد الخيار الأول، ويبقى الجواب الصحيح هو الخيار الثالث.</p>
+<div class="f">Pav = ½ Pmax = Ieff² R<small>القدرة المتوسطة تساوي نصف القدرة العظمى، وتساوي مربع التيار المؤثر في المقاومة.</small></div>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;R&quot;, &quot;f&quot;: 50, &quot;Vm&quot;: 100})">🔬 لاحظ أن التيار متوسطه صفر بينما القدرة موجبة دائماً</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>جاء هذا السؤال وزارياً في ألفين وسبعة عشر وألفين وثمانية عشر وألفين وثلاثة وعشرين. والجواب: نصف المقدار الأعظم للقدرة، ومتوسط التيار يساوي صفراً.</div>
+</section>
+<section>
+<h2>ثالثاً: شرح السؤال الثاني، فروق الطور في دائرة التوازي</h2>
+<p>في دائرة التوازي الفولطية واحدة على الفروع، فنقيس طور كل تيار بالنسبة إليها. تيار المقاومة بطور الفولطية، أي زاويته صفر. وتيار المتسعة يتقدم بتسعين درجة. وتيار المحث يتأخر بتسعين درجة. الآن نفحص الخيارات واحداً واحداً.</p>
+<ul><li>الخيار الأول: تيار المتسعة يتقدم على تيار المحث بزاوية π، أي مئة وثمانين درجة. وهذا صحيح، لأن الفرق بين زائد تسعين وناقص تسعين مئة وثمانون، فهما متعاكسان. إذن هذا ممكن.</li><li>الخيار الثاني: تيار المتسعة يتقدم على تيار المقاومة بزاوية π/2. صحيح وممكن.</li><li>الخيار الثالث: تيار المقاومة وتيار المتسعة بالطور نفسه. هذا مستحيل، لأن بينهما تسعين درجة دائماً. وهذا هو المطلوب، لأن السؤال يقول لا يمكن.</li><li>الخيار الرابع: تيار المحث يتأخر عن تيار المقاومة بزاوية π/2. صحيح وممكن.</li></ul>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>انتبه إلى كلمة «لا يمكن» في نص السؤال، فهي تعني أن تختار العبارة الخاطئة فيزيائياً. وهذا السؤال هو نفسه سؤال «هل يمكن» الذي شرحناه في الصفحة السابقة، وجاء في ألفين وعشرين.</div>
+</section>
+<section>
+<h2>رابعاً: شرح السؤالين الثالث والإضافي، تبادل الطاقة في دائرة الاهتزاز</h2>
+<p>دائرة الاهتزاز الكهرومغناطيسي تتكون من متسعة مشحونة ومحث. تخيلها مثل البندول: عندما يكون البندول في أعلى نقطة تكون سرعته صفراً وطاقته كلها كامنة، وعندما يمر في أسفل نقطة تكون سرعته عظمى وطاقته كلها حركية. وفي الدائرة الكهربائية، الشحنة على المتسعة تقابل الارتفاع، والتيار يقابل السرعة.</p>
+<p>عندما تكون المتسعة مشحونة بكامل شحنتها يكون التيار صفراً، فتكون الطاقة الكلية مختزنة في المجال الكهربائي بين صفيحتيها، بأعظم مقدار. ثم تتفرغ المتسعة خلال المحث فيزداد التيار، وتنتقل الطاقة إلى المجال المغناطيسي للمحث، حتى تصبح شحنة المتسعة صفراً والتيار أعظم ما يمكن. ثم يتكرر ذلك بالاتجاه المعاكس.</p>
+<div class="f">UE = Q² / 2C ,  UB = ½ L I²<small>الطاقة الكهربائية تساوي مربع الشحنة على ضعف السعة، والطاقة المغناطيسية تساوي نصف معامل الحث في مربع التيار.</small></div>
+<p>إذن في السؤال الثالث: التيار صفر يعني أن الطاقة المغناطيسية صفر، فالطاقة الكهربائية بأعظم مقدار، الخيار الثاني. وفي السؤال الإضافي العكس: الطاقة الكهربائية بأعظم مقدار يعني أن الطاقة المغناطيسية صفر، أي التيار صفر، الخيار الأول.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;lc&quot;, &quot;L&quot;: 100, &quot;C&quot;: 10})">🔬 شاهد الطاقة تتبادل بين المتسعة والمحث، ولاحظ لحظة التيار صفر</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>قاعدة الحفظ: في دائرة الاهتزاز، الشحنة العظمى تعني تياراً صفراً، والتيار الأعظم يعني شحنة صفراً. وجاء السؤال في ألفين وثلاثة عشر وألفين وواحد وعشرين وألفين وسبعة عشر.</div>
+</section>
+<section>
+<h2>خامساً: شرح السؤال الرابع، المتسعة وزيادة التردد</h2>
+<p>المتسعة تعيق التيار المتناوب بمقدار يسمى رادة السعة، وهي تتناسب عكسياً مع التردد. فكر بها هكذا: عند التردد الواطئ يكون للمتسعة وقت طويل لتشحن تماماً، فتتوقف الشحنات عن الحركة ويقل التيار. أما عند التردد العالي فتنعكس الفولطية قبل أن تمتلئ المتسعة، فتبقى الشحنات تتحرك ذهاباً وإياباً باستمرار، ويكون التيار كبيراً.</p>
+<div class="f">XC = 1 / (2π f C) ,  I = VC / XC<small>رادة السعة تساوي واحداً على اثنين باي في التردد في السعة، والتيار يساوي فولطية المتسعة على رادة السعة.</small></div>
+<p>إذن عند ازدياد التردد تقل رادة السعة، وبما أن الفولطية ثابتة فإن التيار يزداد. الجواب الخيار الأول. أما الخيار الرابع فهو تضليل، لأن الحكم لا يعتمد على مقدار السعة، فالسعة ثابتة في السؤال، والعلاقة العكسية صحيحة مهما كان مقدارها.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;C&quot;, &quot;f&quot;: 20, &quot;Vm&quot;: 10})">🔬 تردد واطئ: رادة سعة كبيرة وتيار صغير</button>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;C&quot;, &quot;f&quot;: 500, &quot;Vm&quot;: 10})">🔬 زد التردد: رادة السعة تقل والتيار يزداد</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>هذا السؤال من أكثر الأسئلة تكراراً، جاء في ست دورات آخرها ألفين وستة وعشرين. والجواب: يزداد مقدار التيار، لأن رادة السعة تتناسب عكسياً مع التردد.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>في المقاومة الصرف: القدرة المتوسطة نصف القدرة العظمى، ومتوسط التيار لدورة كاملة صفر.</li><li>تيار المقاومة وتيار المتسعة في التوازي بينهما تسعون درجة، فلا يكونان بالطور نفسه.</li><li>في دائرة الاهتزاز: التيار صفر يعني طاقة كهربائية عظمى، والعكس صحيح.</li><li>زيادة التردد تقلل رادة السعة فيزداد تيار المتسعة.</li></ul>
+</section>
+<nav><a href="../24/index.html">→ الصفحة 24</a><a href="../26/index.html">الصفحة 26 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 25. أسئلة الفصل الثالث: الاختيار من متعدد (1 إلى 4).
+عزيزي الطالب، وصلنا إلى أسئلة الفصل الثالث، وأولها أسئلة الاختيار من متعدد. أغلب هذه الأسئلة وزارية، وقد تكرر بعضها في دورات كثيرة. لا تحفظ الحرف الصحيح فقط، بل افهم السبب، لأن السؤال نفسه قد يأتيك بصيغة تعليل أو صح وخطأ. حاول أن تجيب أولاً، ثم اقرأ الشرح المفصل تحت الأسئلة.
+أولاً: أسئلة الاختيار.
+الفقرة الأولى: دائرة تيار متناوب متوالية الربط، الحمل فيها مقاومة صرف، يكون فيها مقدار القدرة المتوسطة لدورة كاملة أو لعدد صحيح من الدورات. الجواب الصحيح: نصف المقدار الأعظم للقدرة، ومتوسط التيار يساوي صفراً. والسبب: القدرة الآنية في المقاومة موجبة دائماً، ومتوسطها نصف مقدارها الأعظم. أما التيار فنصف دورته موجب ونصفها سالب، فمتوسطه لدورة كاملة صفر.
+الفقرة الثانية: دائرة تيار متناوب متوازية الربط تحتوي محثاً صرفاً ومتسعة ذات سعة صرف ومقاومة صرفاً، لا يمكن أن يكون فيها. الجواب الصحيح: التيار خلال المقاومة والتيار خلال المتسعة بالطور نفسه. والسبب: تيار المقاومة بطور الفولطية، وتيار المتسعة يتقدم عليها بزاوية π/2، فلا يمكن أن يكونا بالطور نفسه.
+الفقرة الثالثة: في دائرة الاهتزاز الكهرومغناطيسي، عند اللحظة التي يكون فيها التيار صفراً، تكون الطاقة المختزنة في المجال الكهربائي بين صفيحتي المتسعة. الجواب الصحيح: بأعظم مقدار. والسبب: عندما يكون التيار صفراً تكون الطاقة المغناطيسية ½LI² صفراً، فتكون الطاقة الكلية كلها في المجال الكهربائي للمتسعة المشحونة بكامل شحنتها.
+الفقرة الرابعة: في دائرة الاهتزاز الكهرومغناطيسي، عند اللحظة التي تكون فيها الطاقة المختزنة في المجال الكهربائي بأعظم مقدار، يكون التيار. الجواب الصحيح: صفراً. والسبب: هذا عكس السؤال السابق: الطاقة الكهربائية العظمى تعني أن الطاقة المغناطيسية صفر، أي إن التيار صفر.
+الفقرة الخامسة: دائرة تيار متناوب تحتوي مذبذباً فرق جهده ثابت، ربطت بين طرفيه متسعة ذات سعة صرف ثابتة، عند ازدياد تردد فولطية المذبذب. الجواب الصحيح: يزداد مقدار التيار في الدائرة. والسبب: رادة السعة XC = 1/(2πfC) تقل بازدياد التردد، فيزداد التيار I = VC/XC بثبوت الفولطية.
+ثانياً: شرح السؤال الأول، القدرة المتوسطة ومتوسط التيار.
+تخيل أرجوحة تتحرك إلى الأمام ثم إلى الخلف بالمقدار نفسه. لو حسبت متوسط موقعها خلال دورة كاملة لوجدته في المنتصف، أي صفراً. هذا ما يحدث للتيار المتناوب الجيبي: يكون موجباً في نصف الدورة الأول، وسالباً بالمقدار نفسه في نصفها الثاني، فمتوسطه الحسابي لدورة كاملة صفر. لذلك نستبعد الخيارين الثاني والرابع.
+أما القدرة الآنية في المقاومة فتساوي مربع التيار في المقاومة، والمربع موجب دائماً، فالمقاومة تستهلك طاقة في نصفي الدورة كليهما، ولا تعيد شيئاً إلى المصدر. ومنحني القدرة يتذبذب بين الصفر والمقدار الأعظم، فمتوسطه في المنتصف تماماً، أي نصف المقدار الأعظم للقدرة. لذلك نستبعد الخيار الأول، ويبقى الجواب الصحيح هو الخيار الثالث.
+القدرة المتوسطة تساوي نصف القدرة العظمى، وتساوي مربع التيار المؤثر في المقاومة.
+ملاحظة للامتحان: جاء هذا السؤال وزارياً في ألفين وسبعة عشر وألفين وثمانية عشر وألفين وثلاثة وعشرين. والجواب: نصف المقدار الأعظم للقدرة، ومتوسط التيار يساوي صفراً.
+ثالثاً: شرح السؤال الثاني، فروق الطور في دائرة التوازي.
+في دائرة التوازي الفولطية واحدة على الفروع، فنقيس طور كل تيار بالنسبة إليها. تيار المقاومة بطور الفولطية، أي زاويته صفر. وتيار المتسعة يتقدم بتسعين درجة. وتيار المحث يتأخر بتسعين درجة. الآن نفحص الخيارات واحداً واحداً.
+الخيار الأول: تيار المتسعة يتقدم على تيار المحث بزاوية π، أي مئة وثمانين درجة. وهذا صحيح، لأن الفرق بين زائد تسعين وناقص تسعين مئة وثمانون، فهما متعاكسان. إذن هذا ممكن.
+الخيار الثاني: تيار المتسعة يتقدم على تيار المقاومة بزاوية π/2. صحيح وممكن.
+الخيار الثالث: تيار المقاومة وتيار المتسعة بالطور نفسه. هذا مستحيل، لأن بينهما تسعين درجة دائماً. وهذا هو المطلوب، لأن السؤال يقول لا يمكن.
+الخيار الرابع: تيار المحث يتأخر عن تيار المقاومة بزاوية π/2. صحيح وممكن.
+ملاحظة للامتحان: انتبه إلى كلمة «لا يمكن» في نص السؤال، فهي تعني أن تختار العبارة الخاطئة فيزيائياً. وهذا السؤال هو نفسه سؤال «هل يمكن» الذي شرحناه في الصفحة السابقة، وجاء في ألفين وعشرين.
+رابعاً: شرح السؤالين الثالث والإضافي، تبادل الطاقة في دائرة الاهتزاز.
+دائرة الاهتزاز الكهرومغناطيسي تتكون من متسعة مشحونة ومحث. تخيلها مثل البندول: عندما يكون البندول في أعلى نقطة تكون سرعته صفراً وطاقته كلها كامنة، وعندما يمر في أسفل نقطة تكون سرعته عظمى وطاقته كلها حركية. وفي الدائرة الكهربائية، الشحنة على المتسعة تقابل الارتفاع، والتيار يقابل السرعة.
+عندما تكون المتسعة مشحونة بكامل شحنتها يكون التيار صفراً، فتكون الطاقة الكلية مختزنة في المجال الكهربائي بين صفيحتيها، بأعظم مقدار. ثم تتفرغ المتسعة خلال المحث فيزداد التيار، وتنتقل الطاقة إلى المجال المغناطيسي للمحث، حتى تصبح شحنة المتسعة صفراً والتيار أعظم ما يمكن. ثم يتكرر ذلك بالاتجاه المعاكس.
+الطاقة الكهربائية تساوي مربع الشحنة على ضعف السعة، والطاقة المغناطيسية تساوي نصف معامل الحث في مربع التيار.
+إذن في السؤال الثالث: التيار صفر يعني أن الطاقة المغناطيسية صفر، فالطاقة الكهربائية بأعظم مقدار، الخيار الثاني. وفي السؤال الإضافي العكس: الطاقة الكهربائية بأعظم مقدار يعني أن الطاقة المغناطيسية صفر، أي التيار صفر، الخيار الأول.
+ملاحظة للامتحان: قاعدة الحفظ: في دائرة الاهتزاز، الشحنة العظمى تعني تياراً صفراً، والتيار الأعظم يعني شحنة صفراً. وجاء السؤال في ألفين وثلاثة عشر وألفين وواحد وعشرين وألفين وسبعة عشر.
+خامساً: شرح السؤال الرابع، المتسعة وزيادة التردد.
+المتسعة تعيق التيار المتناوب بمقدار يسمى رادة السعة، وهي تتناسب عكسياً مع التردد. فكر بها هكذا: عند التردد الواطئ يكون للمتسعة وقت طويل لتشحن تماماً، فتتوقف الشحنات عن الحركة ويقل التيار. أما عند التردد العالي فتنعكس الفولطية قبل أن تمتلئ المتسعة، فتبقى الشحنات تتحرك ذهاباً وإياباً باستمرار، ويكون التيار كبيراً.
+رادة السعة تساوي واحداً على اثنين باي في التردد في السعة، والتيار يساوي فولطية المتسعة على رادة السعة.
+إذن عند ازدياد التردد تقل رادة السعة، وبما أن الفولطية ثابتة فإن التيار يزداد. الجواب الخيار الأول. أما الخيار الرابع فهو تضليل، لأن الحكم لا يعتمد على مقدار السعة، فالسعة ثابتة في السؤال، والعلاقة العكسية صحيحة مهما كان مقدارها.
+ملاحظة للامتحان: هذا السؤال من أكثر الأسئلة تكراراً، جاء في ست دورات آخرها ألفين وستة وعشرين. والجواب: يزداد مقدار التيار، لأن رادة السعة تتناسب عكسياً مع التردد.
+خلاصة الصفحة.
+في المقاومة الصرف: القدرة المتوسطة نصف القدرة العظمى، ومتوسط التيار لدورة كاملة صفر.
+تيار المقاومة وتيار المتسعة في التوازي بينهما تسعون درجة، فلا يكونان بالطور نفسه.
+في دائرة الاهتزاز: التيار صفر يعني طاقة كهربائية عظمى، والعكس صحيح.
+زيادة التردد تقلل رادة السعة فيزداد تيار المتسعة.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

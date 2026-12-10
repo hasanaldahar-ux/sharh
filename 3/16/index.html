@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص16 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 16</span>
+<h1>مخطط الممانعة، والعوامل التي تعتمد عليها الممانعة، ومضاعفة التردد، وبداية عامل القدرة</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/16.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، نكمل في هذه الصفحة جدول الحالات الثلاث برسم مخطط الممانعة لكل حالة، ثم نجيب عن سؤالين وزاريين مهمين: علامَ تعتمد الممانعة الكلية؟ وماذا يحصل للمقاومة والرادتين إذا تضاعف التردد الزاوي؟ ثم نبدأ البند التاسع: عامل القدرة، فنعرف أين تستهلك القدرة، ونعرّف القدرة الحقيقية.</p>
+</section>
+<section>
+<h2>أولاً: مخطط الممانعة في الحالات الثلاث</h2>
+<p>مخطط الممانعة هو مثلث الفولطيات نفسه بعد قسمة كل ضلع على التيار. فنرسم R أفقياً، و XL إلى الأعلى، و XC إلى الأسفل، والفرق بينهما X، ووتر المثلث هو Z، والزاوية بين Z و R هي Φ نفسها.</p>
+<ul><li>الحالة الأولى، XL أكبر من XC: تكون X موجبة إلى الأعلى، و Z فوق المحور الأفقي، كما في الشكل اثنين وثلاثين a.</li><li>الحالة الثانية، XC أكبر من XL: تكون X سالبة إلى الأسفل، و Z تحت المحور الأفقي، كما في الشكل اثنين وثلاثين c.</li><li>الحالة الثالثة، XL تساوي XC: تكون X صفراً، فتنطبق Z على R، أي Z = R، كما في الشكل ثلاثة وثلاثين b.</li></ul>
+<p>ولاحظ أن الممانعة لا يمكن أن تكون أقل من المقاومة، لأن Z وتر في مثلث قائم، والوتر أطول ضلع. وأقل قيمة لها تساوي R، وتحصل في حالة الرنين.</p>
+<div class="f">Z ≥ R<small>الممانعة أكبر من المقاومة أو تساويها.</small></div>
+</section>
+<section>
+<h2>ثانياً: علامَ يعتمد مقدار الممانعة الكلية؟</h2>
+<p>سؤال وزاري تكرر في سبع دورات، ويأتي بصيغة: ما العوامل التي تعتمد عليها الممانعة الكلية لدائرة R-L-C المتوالية؟ نبدأ من علاقة مثلث الممانعة، ونعوض رادة الحث ورادة السعة بعلاقتيهما:</p>
+<div class="f">Z = √( R² + (2πf L − 1/(2πf C))² )<small>زد تساوي الجذر التربيعي لـ آر تربيع زائد، اثنين باي إف إل ناقص واحد على اثنين باي إف سي، الكل تربيع.</small></div>
+<p>ننظر إلى الرموز في هذه العلاقة فنجد أربعة عوامل: R و L و C و f. وأما اثنان وباي فثوابت.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: تعتمد الممانعة الكلية على: أولاً المقاومة R، ثانياً معامل الحث الذاتي L، ثالثاً سعة المتسعة C، رابعاً تردد المصدر f، على وفق العلاقة Z = √(R² + (2πfL − 1/(2πfC))²). ولا تنس كتابة العلاقة، فهي دليل الجواب.</div>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 40, &quot;L&quot;: 200, &quot;C&quot;: 50, &quot;f&quot;: 50, &quot;Vm&quot;: 50})">🔬 غيّر R و L و C و f وراقب تغير الممانعة Z</button>
+</section>
+<section>
+<h2>ثالثاً: ماذا يحصل إذا تضاعف التردد الزاوي؟</h2>
+<p>السؤال الوزاري، ألفين وأربعة عشر، وألفين وعشرين، وألفين وخمسة وعشرين: دائرة R-L-C مربوطة على التوالي مع مصدر للفولطية المتناوبة. وضح كيف يتغير مقدار كل من المقاومة ورادة الحث ورادة السعة إذا تضاعف التردد الزاوي للمصدر.</p>
+<p>المقاومة R: مقدارها ثابت لا يتغير بتغير التردد الزاوي، لأنها تعتمد على طول السلك ومساحة مقطعه ونوع مادته ودرجة حرارته، ولا علاقة لها بالتردد.</p>
+<p>رادة الحث XL: يتضاعف مقدارها، لأن XL = ωL، فهي تتناسب طردياً مع التردد الزاوي بثبوت L. فلو كانت عشرين أوم صارت أربعين.</p>
+<p>رادة السعة XC: يقل مقدارها إلى نصف ما كان عليه، لأن XC = 1/(ωC)، فهي تتناسب عكسياً مع التردد الزاوي بثبوت C. فلو كانت عشرين أوم صارت عشرة.</p>
+<div class="f">ω → 2ω :  R ثابتة ,  XL → 2XL ,  XC → ½ XC<small>إذا تضاعف التردد الزاوي: المقاومة ثابتة، ورادة الحث تتضاعف، ورادة السعة تصبح نصف ما كانت.</small></div>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;rlc&quot;, &quot;R&quot;: 40, &quot;L&quot;: 200, &quot;C&quot;: 50, &quot;f&quot;: 100, &quot;Vm&quot;: 50})">🔬 ضاعف التردد من خمسين إلى مئة هيرتز وقارن XL و XC</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: أولاً المقاومة مقدارها ثابت لا يتغير بتغير التردد الزاوي. ثانياً رادة الحث يتضاعف مقدارها لأن XL = ωL فهي تتناسب طردياً مع التردد الزاوي بثبوت L. ثالثاً رادة السعة يقل مقدارها إلى نصف ما كان عليه لأن XC = 1/(ωC) فهي تتناسب عكسياً مع التردد الزاوي بثبوت C. وقد يأتي السؤال لدائرة R-C فقط، فاكتب المقاومة ورادة السعة.</div>
+<p>ولنرى أثر ذلك في الممانعة بمثال: دائرة فيها R تساوي أربعين أوم، و XL ستين أوم، و XC ثلاثين أوم. الرادة الكلية ثلاثون أوم، والممانعة جذر ألف وستمئة زائد تسعمئة، أي خمسون أوم. فإذا تضاعف التردد الزاوي أصبحت XL مئة وعشرين، و XC خمسة عشر، فالرادة الكلية مئة وخمسة أوم، والممانعة نحو مئة واثني عشر أوم. إذن زادت الممانعة كثيراً، وقل التيار، وأصبحت للدائرة خواص حثية أقوى.</p>
+<div class="f">Z₁ = √(40² + 30²) = 50 Ω<small>الممانعة الأولى تساوي جذر أربعين تربيع زائد ثلاثين تربيع، تساوي خمسين أوم.</small></div>
+</section>
+<section>
+<h2>رابعاً: عامل القدرة، أين تستهلك القدرة في دوائر التيار المتناوب؟</h2>
+<p>نبدأ الآن البند التاسع: عامل القدرة. والسؤال الأول: أين تستهلك القدرة في دوائر التيار المتناوب؟ وما مصير القدرة في كل من المحث الصرف والمتسعة ذات السعة الصرف؟</p>
+<p>لقد رأينا الجواب متفرقاً في الصفحات السابقة، ونجمعه الآن في ثلاث نقاط:</p>
+<ul><li>تستهلك القدرة في دوائر التيار المتناوب في المقاومة فقط، وبشكل قدرة حرارية.</li><li>القدرة في المحث الصرف تختزن في مجاله المغناطيسي في أحد أرباع الدورة، ثم تعاد إلى المصدر في الربع الذي يليه.</li><li>القدرة في المتسعة تختزن في مجالها الكهربائي في أحد أرباع الدورة، ثم تعيدها إلى المصدر في الربع الذي يليه.</li></ul>
+<p>ونفهم من ذلك أن القدرة لا تستهلك في المحث إذا كان محثاً صرفاً، ولا تستهلك في المتسعة إذا كانت متسعة ذات سعة صرف.</p>
+</section>
+<section>
+<h2>خامساً: القدرة الحقيقية</h2>
+<p>بما أن المقاومة وحدها هي التي تستهلك القدرة، فالقدرة التي تتحول فعلاً إلى حرارة أو شغل نافع هي قدرة المقاومة، وتسمى القدرة الحقيقية.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف القدرة الحقيقية Preal: القدرة المستهلكة في المقاومة، وتقاس بوحدة الواط، وتعطى بالعلاقة Preal = IR VR.</div>
+<div class="f">Preal = IR VR = I VT cosΦ<small>القدرة الحقيقية تساوي التيار في فولطية المقاومة، أو التيار في الفولطية الكلية في جيب تمام فاي.</small></div>
+<p>ولماذا الصيغة الثانية صحيحة؟ من مثلث الفولطيات، الضلع الأفقي VR يساوي الوتر VT في جيب تمام الزاوية Φ. فنعوض VR بـ VT cosΦ فنحصل على الصيغة الثانية.</p>
+<div class="f">VR = VT cosΦ<small>فولطية المقاومة تساوي الفولطية الكلية في جيب تمام فاي.</small></div>
+<p>وأما الكمية I VT، أي التيار في الفولطية الكلية، فتسمى القدرة الظاهرية، والنسبة بين القدرتين تسمى عامل القدرة، وهو cosΦ. وسنعرف كليهما في الصفحة التالية.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;power&quot;, &quot;R&quot;: 40, &quot;L&quot;: 200, &quot;C&quot;: 50, &quot;f&quot;: 50})">🔬 شاهد القدرة الآنية والقدرة المتوسطة وعامل القدرة لدائرة R-L-C</button>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>مخطط الممانعة: R أفقياً، و X = XL − XC شاقولياً، و Z وتر المثلث، وأقل ممانعة Z = R عند الرنين.</li><li>الممانعة تعتمد على R و L و C و f.</li><li>مضاعفة التردد الزاوي: R ثابتة، و XL تتضاعف، و XC تصبح النصف.</li><li>تستهلك القدرة في المقاومة فقط، أما المحث والمتسعة فيختزنان الطاقة ثم يعيدانها.</li><li>القدرة الحقيقية: القدرة المستهلكة في المقاومة، Preal = IR VR = I VT cosΦ، بوحدة الواط.</li></ul>
+</section>
+<nav><a href="../15/index.html">→ الصفحة 15</a><a href="../17/index.html">الصفحة 17 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 16. مخطط الممانعة، والعوامل التي تعتمد عليها الممانعة، ومضاعفة التردد، وبداية عامل القدرة.
+عزيزي الطالب، نكمل في هذه الصفحة جدول الحالات الثلاث برسم مخطط الممانعة لكل حالة، ثم نجيب عن سؤالين وزاريين مهمين: علامَ تعتمد الممانعة الكلية؟ وماذا يحصل للمقاومة والرادتين إذا تضاعف التردد الزاوي؟ ثم نبدأ البند التاسع: عامل القدرة، فنعرف أين تستهلك القدرة، ونعرّف القدرة الحقيقية.
+أولاً: مخطط الممانعة في الحالات الثلاث.
+مخطط الممانعة هو مثلث الفولطيات نفسه بعد قسمة كل ضلع على التيار. فنرسم R أفقياً، و XL إلى الأعلى، و XC إلى الأسفل، والفرق بينهما X، ووتر المثلث هو Z، والزاوية بين Z و R هي Φ نفسها.
+الحالة الأولى، XL أكبر من XC: تكون X موجبة إلى الأعلى، و Z فوق المحور الأفقي، كما في الشكل اثنين وثلاثين a.
+الحالة الثانية، XC أكبر من XL: تكون X سالبة إلى الأسفل، و Z تحت المحور الأفقي، كما في الشكل اثنين وثلاثين c.
+الحالة الثالثة، XL تساوي XC: تكون X صفراً، فتنطبق Z على R، أي Z = R، كما في الشكل ثلاثة وثلاثين b.
+ولاحظ أن الممانعة لا يمكن أن تكون أقل من المقاومة، لأن Z وتر في مثلث قائم، والوتر أطول ضلع. وأقل قيمة لها تساوي R، وتحصل في حالة الرنين.
+الممانعة أكبر من المقاومة أو تساويها.
+ثانياً: علامَ يعتمد مقدار الممانعة الكلية؟.
+سؤال وزاري تكرر في سبع دورات، ويأتي بصيغة: ما العوامل التي تعتمد عليها الممانعة الكلية لدائرة R-L-C المتوالية؟ نبدأ من علاقة مثلث الممانعة، ونعوض رادة الحث ورادة السعة بعلاقتيهما:.
+زد تساوي الجذر التربيعي لـ آر تربيع زائد، اثنين باي إف إل ناقص واحد على اثنين باي إف سي، الكل تربيع.
+ننظر إلى الرموز في هذه العلاقة فنجد أربعة عوامل: R و L و C و f. وأما اثنان وباي فثوابت.
+ملاحظة للامتحان: الجواب الوزاري: تعتمد الممانعة الكلية على: أولاً المقاومة R، ثانياً معامل الحث الذاتي L، ثالثاً سعة المتسعة C، رابعاً تردد المصدر f، على وفق العلاقة Z = √(R² + (2πfL − 1/(2πfC))²). ولا تنس كتابة العلاقة، فهي دليل الجواب.
+ثالثاً: ماذا يحصل إذا تضاعف التردد الزاوي؟.
+السؤال الوزاري، ألفين وأربعة عشر، وألفين وعشرين، وألفين وخمسة وعشرين: دائرة R-L-C مربوطة على التوالي مع مصدر للفولطية المتناوبة. وضح كيف يتغير مقدار كل من المقاومة ورادة الحث ورادة السعة إذا تضاعف التردد الزاوي للمصدر.
+المقاومة R: مقدارها ثابت لا يتغير بتغير التردد الزاوي، لأنها تعتمد على طول السلك ومساحة مقطعه ونوع مادته ودرجة حرارته، ولا علاقة لها بالتردد.
+رادة الحث XL: يتضاعف مقدارها، لأن XL = ωL، فهي تتناسب طردياً مع التردد الزاوي بثبوت L. فلو كانت عشرين أوم صارت أربعين.
+رادة السعة XC: يقل مقدارها إلى نصف ما كان عليه، لأن XC = 1/(ωC)، فهي تتناسب عكسياً مع التردد الزاوي بثبوت C. فلو كانت عشرين أوم صارت عشرة.
+إذا تضاعف التردد الزاوي: المقاومة ثابتة، ورادة الحث تتضاعف، ورادة السعة تصبح نصف ما كانت.
+ملاحظة للامتحان: الجواب الوزاري: أولاً المقاومة مقدارها ثابت لا يتغير بتغير التردد الزاوي. ثانياً رادة الحث يتضاعف مقدارها لأن XL = ωL فهي تتناسب طردياً مع التردد الزاوي بثبوت L. ثالثاً رادة السعة يقل مقدارها إلى نصف ما كان عليه لأن XC = 1/(ωC) فهي تتناسب عكسياً مع التردد الزاوي بثبوت C. وقد يأتي السؤال لدائرة R-C فقط، فاكتب المقاومة ورادة السعة.
+ولنرى أثر ذلك في الممانعة بمثال: دائرة فيها R تساوي أربعين أوم، و XL ستين أوم، و XC ثلاثين أوم. الرادة الكلية ثلاثون أوم، والممانعة جذر ألف وستمئة زائد تسعمئة، أي خمسون أوم. فإذا تضاعف التردد الزاوي أصبحت XL مئة وعشرين، و XC خمسة عشر، فالرادة الكلية مئة وخمسة أوم، والممانعة نحو مئة واثني عشر أوم. إذن زادت الممانعة كثيراً، وقل التيار، وأصبحت للدائرة خواص حثية أقوى.
+الممانعة الأولى تساوي جذر أربعين تربيع زائد ثلاثين تربيع، تساوي خمسين أوم.
+رابعاً: عامل القدرة، أين تستهلك القدرة في دوائر التيار المتناوب؟.
+نبدأ الآن البند التاسع: عامل القدرة. والسؤال الأول: أين تستهلك القدرة في دوائر التيار المتناوب؟ وما مصير القدرة في كل من المحث الصرف والمتسعة ذات السعة الصرف؟.
+لقد رأينا الجواب متفرقاً في الصفحات السابقة، ونجمعه الآن في ثلاث نقاط:.
+تستهلك القدرة في دوائر التيار المتناوب في المقاومة فقط، وبشكل قدرة حرارية.
+القدرة في المحث الصرف تختزن في مجاله المغناطيسي في أحد أرباع الدورة، ثم تعاد إلى المصدر في الربع الذي يليه.
+القدرة في المتسعة تختزن في مجالها الكهربائي في أحد أرباع الدورة، ثم تعيدها إلى المصدر في الربع الذي يليه.
+ونفهم من ذلك أن القدرة لا تستهلك في المحث إذا كان محثاً صرفاً، ولا تستهلك في المتسعة إذا كانت متسعة ذات سعة صرف.
+خامساً: القدرة الحقيقية.
+بما أن المقاومة وحدها هي التي تستهلك القدرة، فالقدرة التي تتحول فعلاً إلى حرارة أو شغل نافع هي قدرة المقاومة، وتسمى القدرة الحقيقية.
+ملاحظة للامتحان: تعريف القدرة الحقيقية Preal: القدرة المستهلكة في المقاومة، وتقاس بوحدة الواط، وتعطى بالعلاقة Preal = IR VR.
+القدرة الحقيقية تساوي التيار في فولطية المقاومة، أو التيار في الفولطية الكلية في جيب تمام فاي.
+ولماذا الصيغة الثانية صحيحة؟ من مثلث الفولطيات، الضلع الأفقي VR يساوي الوتر VT في جيب تمام الزاوية Φ. فنعوض VR بـ VT cosΦ فنحصل على الصيغة الثانية.
+فولطية المقاومة تساوي الفولطية الكلية في جيب تمام فاي.
+وأما الكمية I VT، أي التيار في الفولطية الكلية، فتسمى القدرة الظاهرية، والنسبة بين القدرتين تسمى عامل القدرة، وهو cosΦ. وسنعرف كليهما في الصفحة التالية.
+خلاصة الصفحة.
+مخطط الممانعة: R أفقياً، و X = XL − XC شاقولياً، و Z وتر المثلث، وأقل ممانعة Z = R عند الرنين.
+الممانعة تعتمد على R و L و C و f.
+مضاعفة التردد الزاوي: R ثابتة، و XL تتضاعف، و XC تصبح النصف.
+تستهلك القدرة في المقاومة فقط، أما المحث والمتسعة فيختزنان الطاقة ثم يعيدانها.
+القدرة الحقيقية: القدرة المستهلكة في المقاومة، Preal = IR VR = I VT cosΦ، بوحدة الواط.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

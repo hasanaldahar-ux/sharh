@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص20 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 20</span>
+<h1>منحني الرنين وتأثير المقاومة، وتعريف الرنين الكهربائي، واشتقاق التردد الرنيني</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/20.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، في هذه الصفحة نفهم منحني الرنين وكيف تؤثر المقاومة في شكله، ثم نعرّف الرنين الكهربائي، ونعرف متى تتحقق حالة الرنين، ونشتق علاقة التردد الزاوي الرنيني والتردد الرنيني، ونختم بكيفية تغيير التردد الرنيني للدائرة.</p>
+</section>
+<section>
+<h2>أولاً: تأثير المقاومة في منحني التيار عند الرنين</h2>
+<p>السؤال: وضح تأثير مقدار المقاومة في مقدار منحني التيار عند التردد الرنيني في دائرة L-R-C متوالية الربط، الشكل ثمانية وثلاثين.</p>
+<p>في الشكل ثمانية وثلاثين رسمنا التيار مقابل التردد الزاوي لثلاث دوائر لها L و C نفسهما، فلها التردد الرنيني نفسه، وهو ألف راديان في الثانية، لكنها تختلف في المقاومة: مئتا أوم، وخمسمئة أوم، وألف أوم. والمحور الأفقي مدرج بقيم تتضاعف: مئة وخمسة وعشرون، ثم مئتان وخمسون، ثم خمسمئة، ثم ألف، وهكذا.</p>
+<p>عند الرنين تكون الممانعة مساوية للمقاومة، فيكون التيار في ذروته مساوياً للفولطية مقسومة على المقاومة. إذن كلما صغرت المقاومة كبرت الذروة. وبعيداً عن الرنين تكون الرادة الكلية كبيرة فتسيطر على الممانعة، فيقل التيار في الدوائر الثلاث.</p>
+<div class="f">Imax = VT / R   (عند الرنين)<small>التيار الأعظم عند الرنين يساوي الفولطية الكلية على المقاومة.</small></div>
+<p>فعندما يكون مقدار المقاومة صغيراً، مئتي أوم مثلاً، يكون منحني التيار رفيعاً، أي حاداً، ومقداره كبيراً. وإذا كانت المقاومة كبيرة، ألف أوم مثلاً، فإنها تجعل منحني التيار واسعاً ومقداره صغيراً. والمنحني الحاد يعني أن الدائرة تختار تردداً واحداً بدقة، وهذا ما نريده في المذياع لكي لا تتداخل المحطات.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;reson&quot;, &quot;R&quot;: 200, &quot;L&quot;: 500, &quot;C&quot;: 2, &quot;f&quot;: 159})">🔬 مقاومة صغيرة، مئتا أوم: منحني رنين حاد وذروة عالية</button>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;reson&quot;, &quot;R&quot;: 1000, &quot;L&quot;: 500, &quot;C&quot;: 2, &quot;f&quot;: 159})">🔬 مقاومة كبيرة، ألف أوم: منحني رنين عريض وذروة منخفضة</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: عندما يكون مقدار المقاومة صغيراً، مثلاً مئتا أوم، يكون منحني التيار رفيعاً حاداً ومقداره كبيراً، وإذا كانت المقاومة كبيرة، مثلاً ألف أوم، فإنها تجعل منحني التيار واسعاً ومقداره صغيراً.</div>
+</section>
+<section>
+<h2>ثانياً: تعريف الرنين الكهربائي</h2>
+<p>الإشارة الراديوية القادمة من محطة الإذاعة عند تردد معين تنتج في دائرة الاستقبال تياراً يتغير بالتردد نفسه. ويكون هذا التيار بأعظم مقدار إذا كان تردد دائرة الاستقبال مساوياً لتردد الإشارة المتسلمة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف الرنين الكهربائي: إن الإشارة الراديوية عند تردد معين تنتج تياراً يتغير بالتردد نفسه في دائرة الاستقبال، ويكون هذا التيار بأعظم مقدار إذا كان تردد دائرة الاستقبال، دائرة التنغيم، مساوياً لتردد الإشارة المتسلمة، وعندها تكون رادة الحث XL = ωL مساوية لرادة السعة XC = 1/(ωC)، وهذا يجعل ممانعة الدائرة بأقل مقدار Z = R، فتسمى هذه الحالة الرنين الكهربائي.</div>
+</section>
+<section>
+<h2>ثالثاً: متى تتحقق حالة الرنين؟</h2>
+<p>السؤال الوزاري، ألفين وثلاثة وعشرين: متى تتحقق حالة الرنين لدائرة تيار متناوب متوالية الربط تحتوي R-L-C؟ عندما يكون ترددها الزاوي مساوياً للتردد الزاوي الرنيني، أي عندما تتساوى رادة الحث مع رادة السعة، وتكون عندها القدرة المتوسطة بمقدارها الأعظم. ولماذا تكون القدرة عظمى؟ لأن التيار أعظم، وعامل القدرة يساوي واحداً، إذ R على Z يساوي واحداً عند الرنين.</p>
+<div class="f">ω = ωr  ⟺  XL = XC<small>التردد الزاوي يساوي التردد الزاوي الرنيني، أي رادة الحث تساوي رادة السعة.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: عندما يكون ترددها الزاوي مساوياً للتردد الزاوي الرنيني ω = ωr، أي عندما تتساوى رادة الحث مع رادة السعة XL = XC، وتكون عندها القدرة المتوسطة بمقدارها الأعظم.</div>
+</section>
+<section>
+<h2>رابعاً: اشتقاق التردد الزاوي الرنيني</h2>
+<p>السؤال الوزاري، ألفين وستة عشر: من شرط الرنين الكهربائي اشتق علاقة التردد الزاوي الرنيني لدائرة R-L-C متوالية الربط. أو: أثبت أن ωr = 1/√LC.</p>
+<p>الخطوة الأولى: نكتب شرط الرنين، تساوي الرادتين، ونعوض علاقة كل منهما عند التردد الزاوي الرنيني:</p>
+<div class="f">XL = XC  ⟹  ωr L = 1 / (ωr C)<small>رادة الحث تساوي رادة السعة، إذن أوميغا آر إل تساوي واحداً على أوميغا آر سي.</small></div>
+<p>الخطوة الثانية: نضرب الطرفين في ωr ونقسم على L، فنحصل على مربع التردد الزاوي الرنيني:</p>
+<div class="f">ωr² = 1 / (L C)<small>أوميغا آر تربيع تساوي واحداً على إل سي.</small></div>
+<p>الخطوة الثالثة: نأخذ الجذر التربيعي للطرفين:</p>
+<div class="f">ωr = 1 / √(L C)<small>أوميغا آر تساوي واحداً على جذر إل سي.</small></div>
+</section>
+<section>
+<h2>خامساً: اشتقاق التردد الرنيني</h2>
+<p>والطريقة نفسها لكن بكتابة التردد الزاوي اثنين باي إف:</p>
+<div class="f">2π fr L = 1 / (2π fr C)<small>اثنان باي إف آر إل تساوي واحداً على اثنين باي إف آر سي.</small></div>
+<p>نضرب الطرفين في اثنين باي إف آر ونقسم على اثنين باي إل، فيصبح في المقام أربعة باي تربيع إل سي:</p>
+<div class="f">fr² = 1 / (4π² L C)  ⟹  fr = 1 / (2π √(L C))<small>إف آر تربيع تساوي واحداً على أربعة باي تربيع إل سي، إذن إف آر تساوي واحداً على اثنين باي جذر إل سي.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في الاشتقاقين ابدأ دائماً بعبارة: شرط الرنين XL = XC، ثم عوض، ثم ربّع، ثم خذ الجذر. ولاحظ أن المقاومة R لا تظهر في العلاقة، فالتردد الرنيني لا يعتمد على المقاومة، بل تؤثر المقاومة في ارتفاع منحني الرنين وحدته فقط.</div>
+</section>
+<section>
+<h2>مثال محلول على التردد الرنيني</h2>
+<p>دائرة R-L-C فيها محث معامل حثه خمسمئة مليهنري، أي نصف هنري، ومتسعة سعتها اثنان مايكروفاراد، وهي قيم الشكل ثمانية وثلاثين. المطلوب التردد الزاوي الرنيني.</p>
+<p>المعطيات: L تساوي صفراً وخمسة أعشار هنري، و C تساوي اثنين في عشرة أس سالب ستة فاراد. القانون: أوميغا آر تساوي واحداً على جذر L C. التعويض: حاصل الضرب يساوي عشرة أس سالب ستة، وجذره عشرة أس سالب ثلاثة، أي واحد على ألف. النتيجة: التردد الزاوي الرنيني ألف راديان في الثانية، وهو ما نراه في الشكل تماماً عند قمة المنحنيات الثلاثة.</p>
+<div class="f">ωr = 1 / √(0.5 × 2×10⁻⁶) = 1 / 10⁻³ = 1000 rad/s<small>أوميغا آر تساوي واحداً على جذر صفر فاصلة خمسة في اثنين في عشرة أس سالب ستة، تساوي واحداً على عشرة أس سالب ثلاثة، تساوي ألف راديان في الثانية.</small></div>
+<p>ولو كانت فولطية المصدر مئة فولط، لكانت ذروة التيار مع مقاومة مئتي أوم نصف أمبير، ومع ألف أوم عُشر أمبير فقط، وهذا يوافق الشكل.</p>
+</section>
+<section>
+<h2>سادساً: كيف نغير التردد الرنيني؟ وكيف يتغير التيار مع التردد؟</h2>
+<p>يمكن تغيير التردد الرنيني للدائرة بتغيير إما مقدار سعة المتسعة C، أو معامل الحث الذاتي L للمحث. فزيادة أي منهما تخفض التردد الرنيني، ونقصانها يرفعه. ونجد أن التيار يتغير بتغير تردد الدائرة، ويصل مقداره الأعظم، أي ذروته، عند تردد معين يسمى التردد الرنيني.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;reson&quot;, &quot;R&quot;: 200, &quot;L&quot;: 500, &quot;C&quot;: 8, &quot;f&quot;: 80})">🔬 زد السعة أربع مرات: ينخفض التردد الرنيني إلى النصف</button>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>المقاومة الصغيرة تجعل منحني الرنين حاداً وذروته كبيرة، والكبيرة تجعله واسعاً وذروته صغيرة.</li><li>الرنين الكهربائي: تيار أعظم عندما يتساوى تردد دائرة الاستقبال مع تردد الإشارة، فتكون XL = XC و Z = R.</li><li>تتحقق حالة الرنين عندما ω = ωr، وتكون القدرة المتوسطة أعظم.</li><li>ωr = 1/√LC و fr = 1/(2π√LC)، ولا يعتمدان على R.</li><li>نغير التردد الرنيني بتغيير C أو L.</li></ul>
+</section>
+<nav><a href="../19/index.html">→ الصفحة 19</a><a href="../21/index.html">الصفحة 21 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 20. منحني الرنين وتأثير المقاومة، وتعريف الرنين الكهربائي، واشتقاق التردد الرنيني.
+عزيزي الطالب، في هذه الصفحة نفهم منحني الرنين وكيف تؤثر المقاومة في شكله، ثم نعرّف الرنين الكهربائي، ونعرف متى تتحقق حالة الرنين، ونشتق علاقة التردد الزاوي الرنيني والتردد الرنيني، ونختم بكيفية تغيير التردد الرنيني للدائرة.
+أولاً: تأثير المقاومة في منحني التيار عند الرنين.
+السؤال: وضح تأثير مقدار المقاومة في مقدار منحني التيار عند التردد الرنيني في دائرة L-R-C متوالية الربط، الشكل ثمانية وثلاثين.
+في الشكل ثمانية وثلاثين رسمنا التيار مقابل التردد الزاوي لثلاث دوائر لها L و C نفسهما، فلها التردد الرنيني نفسه، وهو ألف راديان في الثانية، لكنها تختلف في المقاومة: مئتا أوم، وخمسمئة أوم، وألف أوم. والمحور الأفقي مدرج بقيم تتضاعف: مئة وخمسة وعشرون، ثم مئتان وخمسون، ثم خمسمئة، ثم ألف، وهكذا.
+عند الرنين تكون الممانعة مساوية للمقاومة، فيكون التيار في ذروته مساوياً للفولطية مقسومة على المقاومة. إذن كلما صغرت المقاومة كبرت الذروة. وبعيداً عن الرنين تكون الرادة الكلية كبيرة فتسيطر على الممانعة، فيقل التيار في الدوائر الثلاث.
+التيار الأعظم عند الرنين يساوي الفولطية الكلية على المقاومة.
+فعندما يكون مقدار المقاومة صغيراً، مئتي أوم مثلاً، يكون منحني التيار رفيعاً، أي حاداً، ومقداره كبيراً. وإذا كانت المقاومة كبيرة، ألف أوم مثلاً، فإنها تجعل منحني التيار واسعاً ومقداره صغيراً. والمنحني الحاد يعني أن الدائرة تختار تردداً واحداً بدقة، وهذا ما نريده في المذياع لكي لا تتداخل المحطات.
+ملاحظة للامتحان: الجواب: عندما يكون مقدار المقاومة صغيراً، مثلاً مئتا أوم، يكون منحني التيار رفيعاً حاداً ومقداره كبيراً، وإذا كانت المقاومة كبيرة، مثلاً ألف أوم، فإنها تجعل منحني التيار واسعاً ومقداره صغيراً.
+ثانياً: تعريف الرنين الكهربائي.
+الإشارة الراديوية القادمة من محطة الإذاعة عند تردد معين تنتج في دائرة الاستقبال تياراً يتغير بالتردد نفسه. ويكون هذا التيار بأعظم مقدار إذا كان تردد دائرة الاستقبال مساوياً لتردد الإشارة المتسلمة.
+ملاحظة للامتحان: تعريف الرنين الكهربائي: إن الإشارة الراديوية عند تردد معين تنتج تياراً يتغير بالتردد نفسه في دائرة الاستقبال، ويكون هذا التيار بأعظم مقدار إذا كان تردد دائرة الاستقبال، دائرة التنغيم، مساوياً لتردد الإشارة المتسلمة، وعندها تكون رادة الحث XL = ωL مساوية لرادة السعة XC = 1/(ωC)، وهذا يجعل ممانعة الدائرة بأقل مقدار Z = R، فتسمى هذه الحالة الرنين الكهربائي.
+ثالثاً: متى تتحقق حالة الرنين؟.
+السؤال الوزاري، ألفين وثلاثة وعشرين: متى تتحقق حالة الرنين لدائرة تيار متناوب متوالية الربط تحتوي R-L-C؟ عندما يكون ترددها الزاوي مساوياً للتردد الزاوي الرنيني، أي عندما تتساوى رادة الحث مع رادة السعة، وتكون عندها القدرة المتوسطة بمقدارها الأعظم. ولماذا تكون القدرة عظمى؟ لأن التيار أعظم، وعامل القدرة يساوي واحداً، إذ R على Z يساوي واحداً عند الرنين.
+التردد الزاوي يساوي التردد الزاوي الرنيني، أي رادة الحث تساوي رادة السعة.
+ملاحظة للامتحان: الجواب الوزاري: عندما يكون ترددها الزاوي مساوياً للتردد الزاوي الرنيني ω = ωr، أي عندما تتساوى رادة الحث مع رادة السعة XL = XC، وتكون عندها القدرة المتوسطة بمقدارها الأعظم.
+رابعاً: اشتقاق التردد الزاوي الرنيني.
+السؤال الوزاري، ألفين وستة عشر: من شرط الرنين الكهربائي اشتق علاقة التردد الزاوي الرنيني لدائرة R-L-C متوالية الربط. أو: أثبت أن ωr = 1/√LC.
+الخطوة الأولى: نكتب شرط الرنين، تساوي الرادتين، ونعوض علاقة كل منهما عند التردد الزاوي الرنيني:.
+رادة الحث تساوي رادة السعة، إذن أوميغا آر إل تساوي واحداً على أوميغا آر سي.
+الخطوة الثانية: نضرب الطرفين في ωr ونقسم على L، فنحصل على مربع التردد الزاوي الرنيني:.
+أوميغا آر تربيع تساوي واحداً على إل سي.
+الخطوة الثالثة: نأخذ الجذر التربيعي للطرفين:.
+أوميغا آر تساوي واحداً على جذر إل سي.
+خامساً: اشتقاق التردد الرنيني.
+والطريقة نفسها لكن بكتابة التردد الزاوي اثنين باي إف:.
+اثنان باي إف آر إل تساوي واحداً على اثنين باي إف آر سي.
+نضرب الطرفين في اثنين باي إف آر ونقسم على اثنين باي إل، فيصبح في المقام أربعة باي تربيع إل سي:.
+إف آر تربيع تساوي واحداً على أربعة باي تربيع إل سي، إذن إف آر تساوي واحداً على اثنين باي جذر إل سي.
+ملاحظة للامتحان: في الاشتقاقين ابدأ دائماً بعبارة: شرط الرنين XL = XC، ثم عوض، ثم ربّع، ثم خذ الجذر. ولاحظ أن المقاومة R لا تظهر في العلاقة، فالتردد الرنيني لا يعتمد على المقاومة، بل تؤثر المقاومة في ارتفاع منحني الرنين وحدته فقط.
+مثال محلول على التردد الرنيني.
+دائرة R-L-C فيها محث معامل حثه خمسمئة مليهنري، أي نصف هنري، ومتسعة سعتها اثنان مايكروفاراد، وهي قيم الشكل ثمانية وثلاثين. المطلوب التردد الزاوي الرنيني.
+المعطيات: L تساوي صفراً وخمسة أعشار هنري، و C تساوي اثنين في عشرة أس سالب ستة فاراد. القانون: أوميغا آر تساوي واحداً على جذر L C. التعويض: حاصل الضرب يساوي عشرة أس سالب ستة، وجذره عشرة أس سالب ثلاثة، أي واحد على ألف. النتيجة: التردد الزاوي الرنيني ألف راديان في الثانية، وهو ما نراه في الشكل تماماً عند قمة المنحنيات الثلاثة.
+أوميغا آر تساوي واحداً على جذر صفر فاصلة خمسة في اثنين في عشرة أس سالب ستة، تساوي واحداً على عشرة أس سالب ثلاثة، تساوي ألف راديان في الثانية.
+ولو كانت فولطية المصدر مئة فولط، لكانت ذروة التيار مع مقاومة مئتي أوم نصف أمبير، ومع ألف أوم عُشر أمبير فقط، وهذا يوافق الشكل.
+سادساً: كيف نغير التردد الرنيني؟ وكيف يتغير التيار مع التردد؟.
+يمكن تغيير التردد الرنيني للدائرة بتغيير إما مقدار سعة المتسعة C، أو معامل الحث الذاتي L للمحث. فزيادة أي منهما تخفض التردد الرنيني، ونقصانها يرفعه. ونجد أن التيار يتغير بتغير تردد الدائرة، ويصل مقداره الأعظم، أي ذروته، عند تردد معين يسمى التردد الرنيني.
+خلاصة الصفحة.
+المقاومة الصغيرة تجعل منحني الرنين حاداً وذروته كبيرة، والكبيرة تجعله واسعاً وذروته صغيرة.
+الرنين الكهربائي: تيار أعظم عندما يتساوى تردد دائرة الاستقبال مع تردد الإشارة، فتكون XL = XC و Z = R.
+تتحقق حالة الرنين عندما ω = ωr، وتكون القدرة المتوسطة أعظم.
+ωr = 1/√LC و fr = 1/(2π√LC)، ولا يعتمدان على R.
+نغير التردد الرنيني بتغيير C أو L.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

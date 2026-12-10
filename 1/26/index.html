@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص26 · المتسعات</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الأول المتسعات. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الأول · المتسعات · صفحة 26</span>
+<h1>مثال 5: ربط مختلط، متسعتان على التوالي ومجموعتهما على التوازي مع ثالثة</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/26.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، هذه الصفحة مخصصة لمثال واحد مهم جداً، هو أول مثال على الربط المختلط، أي دائرة فيها توالٍ وتوازٍ معاً. هذا النوع يخيف كثيراً من الطلبة، لكنه في الحقيقة سهل إذا اتبعت طريقة ثابتة: نبسط الدائرة خطوة خطوة حتى تصبح متسعة واحدة، ثم نعود إلى الوراء خطوة خطوة لنجد شحنة كل متسعة وفرق جهدها.</p>
+<p>والتشبيه المناسب: شبكة طرق فيها طريقان متوازيان بين مدينتين، وفي أحد الطريقين جسران متتاليان. لكي تعرف عدد السيارات على كل جسر، تحسب أولاً حركة الطريق كله، ثم توزعها على الطريقين، ثم تعرف أن السيارات التي تعبر الجسر الأول هي نفسها التي تعبر الجسر الثاني. هكذا نتعامل مع الشحنة في هذه الدائرة.</p>
+</section>
+<section>
+<h2>أولاً: نص المثال وقراءة الدائرة</h2>
+<p>من المعلومات المثبتة في الشكل (19-a) احسب: السعة المكافئة للمجموعة، والشحنة الكلية المختزنة فيها، والشحنة المختزنة في أي من صفيحتي كل متسعة. في الشكل متسعتان C1 سعتها عشرون مايكروفاراد و C2 سعتها ثلاثون مايكروفاراد مربوطتان على التوالي في فرع واحد، وهذا الفرع موازٍ لمتسعة ثالثة C3 سعتها ثمانية عشر مايكروفاراد، والمجموعة كلها بين قطبي بطارية فرق جهدها اثنا عشر فولطاً.</p>
+<p>كيف نعرف نوع الربط؟ المتسعتان على التوالي إذا كانتا في مسار واحد لا يتفرع بينهما، فالشحنة التي تمر في إحداهما لا طريق لها إلا الأخرى. والمتسعتان، أو الفرعان، على التوازي إذا اتصل طرفاهما بالنقطتين نفسيهما، فيكون فرق الجهد عليهما واحداً. وهنا الفرع الذي يحوي C1 و C2 يبدأ وينتهي عند النقطتين نفسيهما اللتين تتصل بهما C3، فهو موازٍ لها.</p>
+<p>المعطيات: C1 عشرون، و C2 ثلاثون على التوالي، و C3 ثمانية عشر موازية لمجموعتهما، وفرق الجهد اثنا عشر فولطاً. التحويلات: لا توجد، لأن المايكروفاراد في الفولط يعطي مايكروكولوم.</p>
+</section>
+<section>
+<h2>ثانياً: تبسيط الدائرة لحساب السعة المكافئة</h2>
+<p>الخطوة (أ): نحسب السعة المكافئة لفرع التوالي، ونسميها C شرطة، كما في الشكل (19-b). نجمع المقلوبات بالمقام المشترك ستين:</p>
+<div class="f">1/C&#x27; = 1/20 + 1/30 = 3/60 + 2/60 = 5/60<small>واحد على سي شرطة يساوي واحداً على عشرين زائد واحد على ثلاثين، أي ثلاثة على ستين زائد اثنين على ستين، يساوي خمسة على ستين.</small></div>
+<div class="f">C&#x27; = 60 / 5 = 12 μF<small>سي شرطة تساوي ستين على خمسة، تساوي اثني عشر مايكروفاراد.</small></div>
+<p>ويمكن أيضاً بالصيغة المختصرة لمتسعتين: عشرون في ثلاثين على عشرين زائد ثلاثين، أي ستمئة على خمسين، تساوي اثني عشر. والنتيجة أصغر من عشرين، أصغر السعتين، وهذا صحيح في التوالي.</p>
+<p>الخطوة (ب): الآن صارت الدائرة متسعتين على التوازي: C شرطة اثنا عشر، و C3 ثمانية عشر، كما في الشكل (19-c). نجمعهما:</p>
+<div class="f">Ceq = C&#x27; + C3 = 12 + 18 = 30 μF<small>السعة المكافئة تساوي اثني عشر زائد ثمانية عشر، تساوي ثلاثين مايكروفاراد.</small></div>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;combo&quot;, &quot;type&quot;: &quot;series&quot;, &quot;n&quot;: 2, &quot;c1&quot;: 2, &quot;c2&quot;: 3, &quot;V&quot;: 12})">🔬 فرع التوالي مصغراً عشر مرات (2 و 3 مايكروفاراد): السعة المكافئة 1.2، أي عُشر الاثني عشر</button>
+</section>
+<section>
+<h2>ثالثاً: الشحنة الكلية</h2>
+<p>بعد أن صارت الدائرة متسعة واحدة سعتها ثلاثون مايكروفاراد متصلة بالبطارية مباشرة، نضرب السعة المكافئة في فرق الجهد الكلي:</p>
+<div class="f">Qtotal = Ceq × ΔVtotal = 30 × 12 = 360 μC<small>الشحنة الكلية تساوي ثلاثين في اثني عشر، تساوي ثلاثمئة وستين مايكروكولوم.</small></div>
+</section>
+<section>
+<h2>رابعاً: العودة إلى الوراء لحساب شحنة كل متسعة</h2>
+<p>الآن نسير بالاتجاه المعاكس. في الشكل (19-b) لدينا فرعان على التوازي، C شرطة و C3، وكلاهما متصل بالبطارية مباشرة، فيكون فرق الجهد على كل منهما اثني عشر فولطاً. هذه هي الملاحظة الأهم في الحل.</p>
+<div class="f">ΔVtotal = ΔV&#x27; = ΔV3 = 12 V<small>فرق الجهد الكلي يساوي فرق جهد الفرع ويساوي فرق جهد المتسعة الثالثة، اثني عشر فولطاً.</small></div>
+<p>شحنة الفرع: نضرب سعته المكافئة في فرق جهده:</p>
+<div class="f">Q&#x27; = C&#x27; × ΔV&#x27; = 12 × 12 = 144 μC<small>شحنة الفرع تساوي اثني عشر في اثني عشر، تساوي مئة وأربعة وأربعين مايكروكولوم.</small></div>
+<p>والمتسعتان C1 و C2 على التوالي داخل هذا الفرع، فشحنة كل منهما تساوي شحنة الفرع نفسها:</p>
+<div class="f">Q1 = Q2 = Q&#x27; = 144 μC<small>كيو واحد تساوي كيو اثنين تساوي مئة وأربعة وأربعين مايكروكولوم.</small></div>
+<p>وشحنة المتسعة الثالثة: سعتها في فرق جهدها:</p>
+<div class="f">Q3 = C3 × ΔV3 = 18 × 12 = 216 μC<small>كيو ثلاثة تساوي ثمانية عشر في اثني عشر، تساوي مئتين وستة عشر مايكروكولوم.</small></div>
+<p>التحقق: شحنة الفرع زائد شحنة المتسعة الثالثة يجب أن تساوي الشحنة الكلية، لأن الفرعين على التوازي: مئة وأربعة وأربعون زائد مئتين وستة عشر يساوي ثلاثمئة وستين مايكروكولوم. الحل صحيح.</p>
+<button class="try" onclick="PHYS.open('cap',{&quot;mode&quot;: &quot;combo&quot;, &quot;type&quot;: &quot;parallel&quot;, &quot;n&quot;: 2, &quot;c1&quot;: 12, &quot;c2&quot;: 12, &quot;V&quot;: 12})">🔬 الفرع المكافئ (12) موازٍ لمتسعة: لاحظ أن فرق الجهد اثنا عشر فولطاً على كل فرع وأن الشحنة مئة وأربعة وأربعون</button>
+</section>
+<section>
+<h2>خامساً: خطوة إضافية، فرق الجهد على C1 و C2</h2>
+<p>لم يطلب المثال ذلك، لكنه سؤال متوقع في الامتحان. فرق الجهد على كل متسعة في الفرع يساوي شحنتها على سعتها:</p>
+<div class="f">ΔV1 = 144 / 20 = 7.2 V ,  ΔV2 = 144 / 30 = 4.8 V<small>دلتا في واحد تساوي مئة وأربعة وأربعين على عشرين، تساوي سبعة فاصلة اثنين فولط، ودلتا في اثنان تساوي مئة وأربعة وأربعين على ثلاثين، تساوي أربعة فاصلة ثمانية فولط.</small></div>
+<p>ومجموعهما سبعة فاصلة اثنان زائد أربعة فاصلة ثمانية يساوي اثني عشر فولطاً، وهو فرق جهد الفرع، كما يجب في ربط التوالي. ولاحظ مرة أخرى أن المتسعة الأصغر سعة، C1، أخذت فرق الجهد الأكبر.</p>
+<p>ويمكن أيضاً أن نحسب الطاقة المختزنة في كل متسعة إن طلبت، بقانون نصف الشحنة في فرق الجهد. فطاقة C3 مثلاً نصف في مئتين وستة عشر في عشرة أس سالب ستة في اثني عشر، أي ألف ومئتان وستة وتسعون في عشرة أس سالب ستة جول. ولا تنس عند حساب الطاقة بالجول أن تحول المايكروكولوم إلى كولوم بالضرب في عشرة أس سالب ستة.</p>
+<p>ومن الأخطاء الشائعة في هذا المثال: أن يظن الطالب أن فرق الجهد على C1 اثنا عشر فولطاً، فيحسب شحنتها مئتين وأربعين، وهذا خطأ، لأن الاثني عشر فولطاً تقع على الفرع كله، أي على C1 و C2 معاً، وتتوزع عليهما. والخطأ الآخر أن يوزع الشحنة الكلية بالتساوي على المتسعات الثلاث. تذكر دائماً: في التوازي ننقل فرق الجهد، وفي التوالي ننقل الشحنة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>طريقة الربط المختلط في الامتحان: (1) بسّط الفرع الأبسط وسمّ مكافئته. (2) كرر حتى تصل إلى سعة واحدة. (3) احسب الشحنة الكلية. (4) ارجع: في التوازي انقل فرق الجهد نفسه، وفي التوالي انقل الشحنة نفسها. (5) تحقق بجمع الشحنات أو فروق الجهد.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>C1 و C2 على التوالي مكافئتهما C&#x27; = 12 μF، وهي على التوازي مع C3 فتكون Ceq = 30 μF.</li><li>الشحنة الكلية Qtotal = 30 × 12 = 360 μC.</li><li>فرق الجهد على الفرع وعلى C3 اثنا عشر فولطاً لأنهما على التوازي.</li><li>Q1 = Q2 = 144 μC لأنهما على التوالي، و Q3 = 216 μC، والمجموع 360 μC.</li></ul>
+</section>
+<nav><a href="../25/index.html">→ الصفحة 25</a><a href="../27/index.html">الصفحة 27 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 26. مثال 5: ربط مختلط، متسعتان على التوالي ومجموعتهما على التوازي مع ثالثة.
+عزيزي الطالب، هذه الصفحة مخصصة لمثال واحد مهم جداً، هو أول مثال على الربط المختلط، أي دائرة فيها توالٍ وتوازٍ معاً. هذا النوع يخيف كثيراً من الطلبة، لكنه في الحقيقة سهل إذا اتبعت طريقة ثابتة: نبسط الدائرة خطوة خطوة حتى تصبح متسعة واحدة، ثم نعود إلى الوراء خطوة خطوة لنجد شحنة كل متسعة وفرق جهدها.
+والتشبيه المناسب: شبكة طرق فيها طريقان متوازيان بين مدينتين، وفي أحد الطريقين جسران متتاليان. لكي تعرف عدد السيارات على كل جسر، تحسب أولاً حركة الطريق كله، ثم توزعها على الطريقين، ثم تعرف أن السيارات التي تعبر الجسر الأول هي نفسها التي تعبر الجسر الثاني. هكذا نتعامل مع الشحنة في هذه الدائرة.
+أولاً: نص المثال وقراءة الدائرة.
+من المعلومات المثبتة في الشكل (19-a) احسب: السعة المكافئة للمجموعة، والشحنة الكلية المختزنة فيها، والشحنة المختزنة في أي من صفيحتي كل متسعة. في الشكل متسعتان C1 سعتها عشرون مايكروفاراد و C2 سعتها ثلاثون مايكروفاراد مربوطتان على التوالي في فرع واحد، وهذا الفرع موازٍ لمتسعة ثالثة C3 سعتها ثمانية عشر مايكروفاراد، والمجموعة كلها بين قطبي بطارية فرق جهدها اثنا عشر فولطاً.
+كيف نعرف نوع الربط؟ المتسعتان على التوالي إذا كانتا في مسار واحد لا يتفرع بينهما، فالشحنة التي تمر في إحداهما لا طريق لها إلا الأخرى. والمتسعتان، أو الفرعان، على التوازي إذا اتصل طرفاهما بالنقطتين نفسيهما، فيكون فرق الجهد عليهما واحداً. وهنا الفرع الذي يحوي C1 و C2 يبدأ وينتهي عند النقطتين نفسيهما اللتين تتصل بهما C3، فهو موازٍ لها.
+المعطيات: C1 عشرون، و C2 ثلاثون على التوالي، و C3 ثمانية عشر موازية لمجموعتهما، وفرق الجهد اثنا عشر فولطاً. التحويلات: لا توجد، لأن المايكروفاراد في الفولط يعطي مايكروكولوم.
+ثانياً: تبسيط الدائرة لحساب السعة المكافئة.
+الخطوة (أ): نحسب السعة المكافئة لفرع التوالي، ونسميها C شرطة، كما في الشكل (19-b). نجمع المقلوبات بالمقام المشترك ستين:.
+واحد على سي شرطة يساوي واحداً على عشرين زائد واحد على ثلاثين، أي ثلاثة على ستين زائد اثنين على ستين، يساوي خمسة على ستين.
+سي شرطة تساوي ستين على خمسة، تساوي اثني عشر مايكروفاراد.
+ويمكن أيضاً بالصيغة المختصرة لمتسعتين: عشرون في ثلاثين على عشرين زائد ثلاثين، أي ستمئة على خمسين، تساوي اثني عشر. والنتيجة أصغر من عشرين، أصغر السعتين، وهذا صحيح في التوالي.
+الخطوة (ب): الآن صارت الدائرة متسعتين على التوازي: C شرطة اثنا عشر، و C3 ثمانية عشر، كما في الشكل (19-c). نجمعهما:.
+السعة المكافئة تساوي اثني عشر زائد ثمانية عشر، تساوي ثلاثين مايكروفاراد.
+ثالثاً: الشحنة الكلية.
+بعد أن صارت الدائرة متسعة واحدة سعتها ثلاثون مايكروفاراد متصلة بالبطارية مباشرة، نضرب السعة المكافئة في فرق الجهد الكلي:.
+الشحنة الكلية تساوي ثلاثين في اثني عشر، تساوي ثلاثمئة وستين مايكروكولوم.
+رابعاً: العودة إلى الوراء لحساب شحنة كل متسعة.
+الآن نسير بالاتجاه المعاكس. في الشكل (19-b) لدينا فرعان على التوازي، C شرطة و C3، وكلاهما متصل بالبطارية مباشرة، فيكون فرق الجهد على كل منهما اثني عشر فولطاً. هذه هي الملاحظة الأهم في الحل.
+فرق الجهد الكلي يساوي فرق جهد الفرع ويساوي فرق جهد المتسعة الثالثة، اثني عشر فولطاً.
+شحنة الفرع: نضرب سعته المكافئة في فرق جهده:.
+شحنة الفرع تساوي اثني عشر في اثني عشر، تساوي مئة وأربعة وأربعين مايكروكولوم.
+والمتسعتان C1 و C2 على التوالي داخل هذا الفرع، فشحنة كل منهما تساوي شحنة الفرع نفسها:.
+كيو واحد تساوي كيو اثنين تساوي مئة وأربعة وأربعين مايكروكولوم.
+وشحنة المتسعة الثالثة: سعتها في فرق جهدها:.
+كيو ثلاثة تساوي ثمانية عشر في اثني عشر، تساوي مئتين وستة عشر مايكروكولوم.
+التحقق: شحنة الفرع زائد شحنة المتسعة الثالثة يجب أن تساوي الشحنة الكلية، لأن الفرعين على التوازي: مئة وأربعة وأربعون زائد مئتين وستة عشر يساوي ثلاثمئة وستين مايكروكولوم. الحل صحيح.
+خامساً: خطوة إضافية، فرق الجهد على C1 و C2.
+لم يطلب المثال ذلك، لكنه سؤال متوقع في الامتحان. فرق الجهد على كل متسعة في الفرع يساوي شحنتها على سعتها:.
+دلتا في واحد تساوي مئة وأربعة وأربعين على عشرين، تساوي سبعة فاصلة اثنين فولط، ودلتا في اثنان تساوي مئة وأربعة وأربعين على ثلاثين، تساوي أربعة فاصلة ثمانية فولط.
+ومجموعهما سبعة فاصلة اثنان زائد أربعة فاصلة ثمانية يساوي اثني عشر فولطاً، وهو فرق جهد الفرع، كما يجب في ربط التوالي. ولاحظ مرة أخرى أن المتسعة الأصغر سعة، C1، أخذت فرق الجهد الأكبر.
+ويمكن أيضاً أن نحسب الطاقة المختزنة في كل متسعة إن طلبت، بقانون نصف الشحنة في فرق الجهد. فطاقة C3 مثلاً نصف في مئتين وستة عشر في عشرة أس سالب ستة في اثني عشر، أي ألف ومئتان وستة وتسعون في عشرة أس سالب ستة جول. ولا تنس عند حساب الطاقة بالجول أن تحول المايكروكولوم إلى كولوم بالضرب في عشرة أس سالب ستة.
+ومن الأخطاء الشائعة في هذا المثال: أن يظن الطالب أن فرق الجهد على C1 اثنا عشر فولطاً، فيحسب شحنتها مئتين وأربعين، وهذا خطأ، لأن الاثني عشر فولطاً تقع على الفرع كله، أي على C1 و C2 معاً، وتتوزع عليهما. والخطأ الآخر أن يوزع الشحنة الكلية بالتساوي على المتسعات الثلاث. تذكر دائماً: في التوازي ننقل فرق الجهد، وفي التوالي ننقل الشحنة.
+ملاحظة للامتحان: طريقة الربط المختلط في الامتحان: (1) بسّط الفرع الأبسط وسمّ مكافئته. (2) كرر حتى تصل إلى سعة واحدة. (3) احسب الشحنة الكلية. (4) ارجع: في التوازي انقل فرق الجهد نفسه، وفي التوالي انقل الشحنة نفسها. (5) تحقق بجمع الشحنات أو فروق الجهد.
+خلاصة الصفحة.
+C1 و C2 على التوالي مكافئتهما C&#x27; = 12 μF، وهي على التوازي مع C3 فتكون Ceq = 30 μF.
+الشحنة الكلية Qtotal = 30 × 12 = 360 μC.
+فرق الجهد على الفرع وعلى C3 اثنا عشر فولطاً لأنهما على التوازي.
+Q1 = Q2 = 144 μC لأنهما على التوالي، و Q3 = 216 μC، والمجموع 360 μC.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص16 · الحث الكهرومغناطيسي</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثاني الحث الكهرومغناطيسي. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثاني · الحث الكهرومغناطيسي · صفحة 16</span>
+<h1>الفولطية الآنية في مولد التيار المتناوب: قيمتها العظمى والصفرية، وذروتها، واشتقاق علاقتها</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/16.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عرفنا في الصفحة السابقة مكونات مولد التيار المتناوب أحادي الطور. في هذه الصفحة نسأل: ما شكل الفولطية التي يعطيها؟ سنعرف أنها تتغير جيبياً مع الزمن، ونحدد متى تكون عظمى ومتى تكون صفراً، ثم نذكر العوامل التي تعتمد عليها ذروتها، ونشتق علاقتها من قانون فراداي، وهذا الاشتقاق مطلوب وزارياً.</p>
+</section>
+<section>
+<h2>أولاً: ماذا يحصل عند دوران ملف المولد بسرعة زاوية منتظمة؟</h2>
+<p>عندما يدور ملف نواة المولد بسرعة زاوية منتظمة ω داخل مجال مغناطيسي منتظم، تتولد على طرفيه فولطية محتثة آنية، أي لحظية، متناوبة جيبية الموجة، تعطى بالعلاقة:</p>
+<div class="f">ε = εmax sin(ωt)<small>الفولطية الآنية تساوي ذروة الفولطية في جيب أوميغا تي.</small></div>
+<p>وكلمة آنية معناها قيمتها في لحظة معينة، لأنها تتغير من لحظة إلى أخرى. ومتناوبة معناها أنها تكون موجبة نصف الدورة وسالبة النصف الآخر. وجيبية معناها أن رسمها البياني يشبه منحني دالة الجيب الذي درسته في الرياضيات، كما في الشكل (38).</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;gen&quot;, &quot;f&quot;: 1, &quot;N&quot;: 100, &quot;B&quot;: 0.5, &quot;A&quot;: 200, &quot;dc&quot;: false})">🔬 دوّر الملف وشاهد منحني الفولطية الآنية الجيبي يرسم مع الزمن</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: تتولد على طرفي الملف فولطية محتثة آنية متناوبة جيبية الموجة تعطى بالعلاقة ε = εmax sin(ωt).</div>
+</section>
+<section>
+<h2>ثانياً: متى تكون الفولطية عظمى؟ ومتى تكون صفراً؟</h2>
+<p>تكون بمقدارها الأعظم عندما تكون زاوية الطور ωt تسعين درجة، أي باي على اثنين، وعندها يكون مستوي الملف موازياً لخطوط المجال المغناطيسي. ويسمى هذا المقدار ذروة الفولطية المحتثة، وتعطى بالعلاقة:</p>
+<div class="f">εmax = N B A ω<small>ذروة الفولطية تساوي عدد اللفات في كثافة الفيض في المساحة في السرعة الزاوية.</small></div>
+<p>وتكون بالمقدار الأعظم أيضاً لكن بالاتجاه السالب عند مئتين وسبعين درجة. وتكون صفراً عندما تكون زاوية الطور صفراً أو مئة وثمانين درجة، أي عندما يكون مستوي الملف عمودياً على خطوط المجال.</p>
+<p>وهنا مفارقة يقع فيها كثير من الطلاب: عندما يكون مستوي الملف عمودياً على المجال يكون الفيض الذي يخترقه أعظم ما يمكن، ومع ذلك تكون الفولطية صفراً! لماذا؟ لأن الفولطية لا تعتمد على الفيض بل على سرعة تغيره. وفي هذا الوضع يكون الفيض عند قمته، والقمة لحظة توقف، كالكرة المقذوفة نحو الأعلى في أعلى نقطة: ارتفاعها أكبر ما يمكن لكن سرعتها صفر. أما عندما يكون مستوي الملف موازياً للمجال فالفيض صفر، لكنه يتغير بأسرع ما يمكن، فتكون الفولطية عظمى. ويمكنك أن تفكر في ذلك بطريقة أخرى: ضلعا الملف في هذا الوضع يتحركان عمودياً على خطوط المجال فيقطعانها بأكبر معدل، كالساق المنزلقة عمودياً.</p>
+<p>وتنعكس قطبية الفولطية مرتين في الدورة الواحدة: مرة عند مئة وثمانين درجة حين تتحول من موجبة إلى سالبة، ومرة عند ثلاثمئة وستين درجة حين تعود موجبة.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;gen&quot;, &quot;f&quot;: 0.25, &quot;N&quot;: 100, &quot;B&quot;: 0.5, &quot;A&quot;: 200, &quot;dc&quot;: false})">🔬 دوّر الملف ببطء: لاحظ أن الفولطية عظمى عندما يكون مستوي الملف موازياً للمجال وصفر عندما يكون عمودياً عليه</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: تكون الفولطية بمقدارها الأعظم عندما تكون ωt = 90°، أي مستوي الملف موازٍ لخطوط المجال، فتكون εmax = N B A ω، وبالاتجاه السالب عند 270°. وتكون صفراً عندما تكون ωt = 0° أو 180°، أي مستوي الملف عمودي على خطوط المجال. وتنعكس قطبيتها مرتين في الدورة الواحدة.</div>
+</section>
+<section>
+<h2>ثالثاً: علام تعتمد ذروة الفولطية؟</h2>
+<p>نقرأ العوامل من العلاقة εmax = N B A ω:</p>
+<ul><li>عدد لفات الملف N.</li><li>كثافة الفيض المغناطيسي B.</li><li>مساحة اللفة الواحدة A.</li><li>السرعة الزاوية ω لدوران الملف.</li></ul>
+<p>مثال عددي: ملف عدد لفاته مئة لفة، مساحة اللفة الواحدة مئتا سنتيمتر مربع، أي صفر فاصلة صفر اثنان متر مربع، يدور في مجال كثافته نصف تسلا بتردد خمسين هيرتز، أي بسرعة زاوية تساوي اثنين باي في خمسين، أي نحو ثلاثمئة وأربعة عشر راديان في الثانية. فتكون الذروة مئة في نصف في صفر فاصلة صفر اثنين في ثلاثمئة وأربعة عشر، أي ثلاثمئة وأربعة عشر فولتاً تقريباً.</p>
+<button class="try" onclick="PHYS.open('induct',{&quot;mode&quot;: &quot;gen&quot;, &quot;f&quot;: 2, &quot;N&quot;: 100, &quot;B&quot;: 0.5, &quot;A&quot;: 200, &quot;dc&quot;: false})">🔬 ضاعف سرعة الدوران: لاحظ تضاعف الذروة وتقارب القمم في المنحني</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: على وفق العلاقة εmax = N B A ω تعتمد ذروة الفولطية على: عدد لفات الملف، وكثافة الفيض المغناطيسي، ومساحة اللفة الواحدة، والسرعة الزاوية لدوران الملف.</div>
+</section>
+<section>
+<h2>رابعاً: اشتقاق علاقة القوة الدافعة المحتثة الآنية</h2>
+<p>الخطوة الأولى، الفيض الذي يخترق اللفة الواحدة: نبدأ من تعريف الفيض. والملف يدور بسرعة زاوية منتظمة، فالزاوية بين متجه المساحة ومتجه كثافة الفيض تساوي السرعة الزاوية في الزمن، كما أن المسافة تساوي السرعة في الزمن:</p>
+<div class="f">ΦB = A B cosθ ;  θ = ωt  ⟹  ΦB = A B cos(ωt)<small>الفيض يساوي إيه بي جتا ثيتا، وثيتا تساوي أوميغا تي، إذن الفيض يساوي إيه بي جتا أوميغا تي.</small></div>
+<p>الخطوة الثانية، المعدل الزمني للتغير في الفيض: A و B ثابتان، فيبقى أن نجد معدل تغير جتا ωt مع الزمن. ومن الرياضيات نعرف أن معدل تغير جتا ωt يساوي سالب أوميغا جا ωt:</p>
+<div class="f">ΔΦB/Δt = A B Δ[cos(ωt)]/Δt = − A B ω sin(ωt)<small>معدل تغير الفيض يساوي إيه بي في معدل تغير جتا أوميغا تي، أي سالب إيه بي أوميغا جا أوميغا تي.</small></div>
+<p>الخطوة الثالثة، نعوض في قانون فراداي لملف عدد لفاته N، ونلاحظ أن السالبين يتحولان إلى موجب:</p>
+<div class="f">εind = − N [− A B ω sin(ωt)] = N B A ω sin(ωt)<small>القوة الدافعة المحتثة تساوي سالب إن في سالب إيه بي أوميغا جا أوميغا تي، أي إن بي إيه أوميغا جا أوميغا تي.</small></div>
+<p>وبما أن N B A ω هي الذروة، فالعلاقة هي نفسها εmax جا ωt. فالقوة الدافعة المحتثة تتغير جيبياً مع الزمن، أي هي دالة جيبية.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>نصيحة للاشتقاق: اكتب ثلاثة عناوين: الفيض الذي يخترق اللفة الواحدة، ثم المعدل الزمني للتغير في الفيض، ثم قانون فراداي، واختم بعبارة: فالقوة الدافعة الكهربائية المحتثة تتغير جيبياً مع الزمن. جاء في دورتي ألفين وواحد وعشرين وألفين وخمسة وعشرين.</div>
+</section>
+<section>
+<h2>خامساً: ما المطلوب للحصول على فولطية جيبية؟</h2>
+<p>من الاشتقاق نرى الشرطين: أن يدور الملف بسرعة زاوية منتظمة، لكي تكون الزاوية متناسبة مع الزمن، وأن يكون المجال منتظماً، لكي تبقى B ثابتة. فإذا اختل أحدهما لم تعد الموجة جيبية تماماً.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: تدوير ملف بسرعة زاوية منتظمة داخل مجال مغناطيسي منتظم.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>ε = εmax sin(ωt)، و εmax = N B A ω.</li><li>عظمى عند ωt = 90°، أي مستوي الملف موازٍ للمجال، وصفر عند 0° و 180°، أي مستوي الملف عمودي على المجال.</li><li>تنعكس القطبية مرتين في الدورة الواحدة.</li><li>الذروة تعتمد على N و B و A و ω.</li><li>الاشتقاق: ΦB = A B cos(ωt)، ثم ΔΦB/Δt = −A B ω sin(ωt)، ثم εind = N B A ω sin(ωt).</li></ul>
+</section>
+<nav><a href="../15/index.html">→ الصفحة 15</a><a href="../17/index.html">الصفحة 17 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 16. الفولطية الآنية في مولد التيار المتناوب: قيمتها العظمى والصفرية، وذروتها، واشتقاق علاقتها.
+عرفنا في الصفحة السابقة مكونات مولد التيار المتناوب أحادي الطور. في هذه الصفحة نسأل: ما شكل الفولطية التي يعطيها؟ سنعرف أنها تتغير جيبياً مع الزمن، ونحدد متى تكون عظمى ومتى تكون صفراً، ثم نذكر العوامل التي تعتمد عليها ذروتها، ونشتق علاقتها من قانون فراداي، وهذا الاشتقاق مطلوب وزارياً.
+أولاً: ماذا يحصل عند دوران ملف المولد بسرعة زاوية منتظمة؟.
+عندما يدور ملف نواة المولد بسرعة زاوية منتظمة ω داخل مجال مغناطيسي منتظم، تتولد على طرفيه فولطية محتثة آنية، أي لحظية، متناوبة جيبية الموجة، تعطى بالعلاقة:.
+الفولطية الآنية تساوي ذروة الفولطية في جيب أوميغا تي.
+وكلمة آنية معناها قيمتها في لحظة معينة، لأنها تتغير من لحظة إلى أخرى. ومتناوبة معناها أنها تكون موجبة نصف الدورة وسالبة النصف الآخر. وجيبية معناها أن رسمها البياني يشبه منحني دالة الجيب الذي درسته في الرياضيات، كما في الشكل (38).
+ملاحظة للامتحان: الجواب الوزاري: تتولد على طرفي الملف فولطية محتثة آنية متناوبة جيبية الموجة تعطى بالعلاقة ε = εmax sin(ωt).
+ثانياً: متى تكون الفولطية عظمى؟ ومتى تكون صفراً؟.
+تكون بمقدارها الأعظم عندما تكون زاوية الطور ωt تسعين درجة، أي باي على اثنين، وعندها يكون مستوي الملف موازياً لخطوط المجال المغناطيسي. ويسمى هذا المقدار ذروة الفولطية المحتثة، وتعطى بالعلاقة:.
+ذروة الفولطية تساوي عدد اللفات في كثافة الفيض في المساحة في السرعة الزاوية.
+وتكون بالمقدار الأعظم أيضاً لكن بالاتجاه السالب عند مئتين وسبعين درجة. وتكون صفراً عندما تكون زاوية الطور صفراً أو مئة وثمانين درجة، أي عندما يكون مستوي الملف عمودياً على خطوط المجال.
+وهنا مفارقة يقع فيها كثير من الطلاب: عندما يكون مستوي الملف عمودياً على المجال يكون الفيض الذي يخترقه أعظم ما يمكن، ومع ذلك تكون الفولطية صفراً! لماذا؟ لأن الفولطية لا تعتمد على الفيض بل على سرعة تغيره. وفي هذا الوضع يكون الفيض عند قمته، والقمة لحظة توقف، كالكرة المقذوفة نحو الأعلى في أعلى نقطة: ارتفاعها أكبر ما يمكن لكن سرعتها صفر. أما عندما يكون مستوي الملف موازياً للمجال فالفيض صفر، لكنه يتغير بأسرع ما يمكن، فتكون الفولطية عظمى. ويمكنك أن تفكر في ذلك بطريقة أخرى: ضلعا الملف في هذا الوضع يتحركان عمودياً على خطوط المجال فيقطعانها بأكبر معدل، كالساق المنزلقة عمودياً.
+وتنعكس قطبية الفولطية مرتين في الدورة الواحدة: مرة عند مئة وثمانين درجة حين تتحول من موجبة إلى سالبة، ومرة عند ثلاثمئة وستين درجة حين تعود موجبة.
+ملاحظة للامتحان: الجواب: تكون الفولطية بمقدارها الأعظم عندما تكون ωt = 90°، أي مستوي الملف موازٍ لخطوط المجال، فتكون εmax = N B A ω، وبالاتجاه السالب عند 270°. وتكون صفراً عندما تكون ωt = 0° أو 180°، أي مستوي الملف عمودي على خطوط المجال. وتنعكس قطبيتها مرتين في الدورة الواحدة.
+ثالثاً: علام تعتمد ذروة الفولطية؟.
+نقرأ العوامل من العلاقة εmax = N B A ω:.
+عدد لفات الملف N.
+كثافة الفيض المغناطيسي B.
+مساحة اللفة الواحدة A.
+السرعة الزاوية ω لدوران الملف.
+مثال عددي: ملف عدد لفاته مئة لفة، مساحة اللفة الواحدة مئتا سنتيمتر مربع، أي صفر فاصلة صفر اثنان متر مربع، يدور في مجال كثافته نصف تسلا بتردد خمسين هيرتز، أي بسرعة زاوية تساوي اثنين باي في خمسين، أي نحو ثلاثمئة وأربعة عشر راديان في الثانية. فتكون الذروة مئة في نصف في صفر فاصلة صفر اثنين في ثلاثمئة وأربعة عشر، أي ثلاثمئة وأربعة عشر فولتاً تقريباً.
+ملاحظة للامتحان: الجواب الوزاري: على وفق العلاقة εmax = N B A ω تعتمد ذروة الفولطية على: عدد لفات الملف، وكثافة الفيض المغناطيسي، ومساحة اللفة الواحدة، والسرعة الزاوية لدوران الملف.
+رابعاً: اشتقاق علاقة القوة الدافعة المحتثة الآنية.
+الخطوة الأولى، الفيض الذي يخترق اللفة الواحدة: نبدأ من تعريف الفيض. والملف يدور بسرعة زاوية منتظمة، فالزاوية بين متجه المساحة ومتجه كثافة الفيض تساوي السرعة الزاوية في الزمن، كما أن المسافة تساوي السرعة في الزمن:.
+الفيض يساوي إيه بي جتا ثيتا، وثيتا تساوي أوميغا تي، إذن الفيض يساوي إيه بي جتا أوميغا تي.
+الخطوة الثانية، المعدل الزمني للتغير في الفيض: A و B ثابتان، فيبقى أن نجد معدل تغير جتا ωt مع الزمن. ومن الرياضيات نعرف أن معدل تغير جتا ωt يساوي سالب أوميغا جا ωt:.
+معدل تغير الفيض يساوي إيه بي في معدل تغير جتا أوميغا تي، أي سالب إيه بي أوميغا جا أوميغا تي.
+الخطوة الثالثة، نعوض في قانون فراداي لملف عدد لفاته N، ونلاحظ أن السالبين يتحولان إلى موجب:.
+القوة الدافعة المحتثة تساوي سالب إن في سالب إيه بي أوميغا جا أوميغا تي، أي إن بي إيه أوميغا جا أوميغا تي.
+وبما أن N B A ω هي الذروة، فالعلاقة هي نفسها εmax جا ωt. فالقوة الدافعة المحتثة تتغير جيبياً مع الزمن، أي هي دالة جيبية.
+ملاحظة للامتحان: نصيحة للاشتقاق: اكتب ثلاثة عناوين: الفيض الذي يخترق اللفة الواحدة، ثم المعدل الزمني للتغير في الفيض، ثم قانون فراداي، واختم بعبارة: فالقوة الدافعة الكهربائية المحتثة تتغير جيبياً مع الزمن. جاء في دورتي ألفين وواحد وعشرين وألفين وخمسة وعشرين.
+خامساً: ما المطلوب للحصول على فولطية جيبية؟.
+من الاشتقاق نرى الشرطين: أن يدور الملف بسرعة زاوية منتظمة، لكي تكون الزاوية متناسبة مع الزمن، وأن يكون المجال منتظماً، لكي تبقى B ثابتة. فإذا اختل أحدهما لم تعد الموجة جيبية تماماً.
+ملاحظة للامتحان: الجواب الوزاري: تدوير ملف بسرعة زاوية منتظمة داخل مجال مغناطيسي منتظم.
+خلاصة الصفحة.
+ε = εmax sin(ωt)، و εmax = N B A ω.
+عظمى عند ωt = 90°، أي مستوي الملف موازٍ للمجال، وصفر عند 0° و 180°، أي مستوي الملف عمودي على المجال.
+تنعكس القطبية مرتين في الدورة الواحدة.
+الذروة تعتمد على N و B و A و ω.
+الاشتقاق: ΦB = A B cos(ωt)، ثم ΔΦB/Δt = −A B ω sin(ωt)، ثم εind = N B A ω sin(ωt).</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

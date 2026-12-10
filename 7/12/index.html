@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص12 · إلكترونيات الحالة الصلبة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السابع إلكترونيات الحالة الصلبة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السابع · إلكترونيات الحالة الصلبة · صفحة 12</span>
+<h1>مقارنة الانحياز الأمامي والعكسي، ورمز الثنائي ودائرتاه، والعلاقة بين الفولطية والتيار</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/12.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>هذه صفحة مراجعة وترتيب: نجمع ما عرفناه عن الانحيازين في جدول مقارنة، ثم نتعلم كيف نرسم الثنائي برمزه في الدائرة الكهربائية، وأخيراً نرى منحنى العلاقة بين الفولطية والتيار الذي يلخص سلوك الثنائي كله في رسم واحد.</p>
+</section>
+<section>
+<h2>أولاً: الفرق بين الانحياز الأمامي والانحياز العكسي</h2>
+<p>جاءت هذه المقارنة في امتحان ألفين وثمانية عشر، الدور الأول التطبيقي. وهي من أربعة أوجه، إضافة إلى الرسم:</p>
+<ul><li>طريقة الربط: الأمامي البلورة P بالقطب الموجب والبلورة N بالقطب السالب. العكسي البلورة P بالقطب السالب والبلورة N بالقطب الموجب.</li><li>حركة الإلكترونات والفجوات: في الأمامي تتحرك باتجاه بعضها نحو الملتقى. في العكسي تتحرك مبتعدة عن بعضها وعن الملتقى.</li><li>منطقة الاستنزاف وجهد الحاجز: في الأمامي تضيق منطقة الاستنزاف ويقل جهد الحاجز. في العكسي تتسع منطقة الاستنزاف ويزداد جهد الحاجز.</li><li>مقاومة الملتقى والتيار: في الأمامي تقل المقاومة فينساب تيار كبير هو التيار الأمامي. في العكسي تزداد المقاومة فينساب تيار صغير جداً هو التيار العكسي.</li></ul>
+<p>وفي الرسم: للانحياز الأمامي ارسم مستطيلاً نصفه p موصول بالموجب ونصفه N موصول بالسالب، وبينهما منطقة استنزاف ضيقة. وللانحياز العكسي ارسم منطقة استنزاف واسعة فيها إشارات سالبة في جهة p وإشارات موجبة في جهة N، كما في الشكلين (22) و(25).</p>
+<p>حيلة للحفظ: كل خصائص الانحياز الأمامي تعني فتح الطريق، ضيق ونقصان ومقاومة قليلة وتيار كبير. وكل خصائص الانحياز العكسي تعني إغلاق الطريق، اتساع وزيادة ومقاومة كبيرة وتيار صغير جداً.</p>
+<button class="try" onclick="PHYS.open('diode',{&quot;mode&quot;: &quot;bias&quot;, &quot;V&quot;: 0.85})">🔬 الانحياز الأمامي: منطقة استنزاف ضيقة</button>
+<button class="try" onclick="PHYS.open('diode',{&quot;mode&quot;: &quot;bias&quot;, &quot;V&quot;: -6})">🔬 الانحياز العكسي: منطقة استنزاف واسعة</button>
+<p>ولنتابع ما يجري في كل حالة خطوة بخطوة، لأن الأسئلة الوزارية تطلب أحياناً التفسير لا الجدول فقط. في الانحياز الأمامي: البطارية تدفع الحاملات الأغلبية نحو الملتقى، فتملأ جزءاً من منطقة الاستنزاف وتعادل بعض أيوناتها، فتضيق المنطقة، ويضعف المجال فيها فيقل الحاجز، فتسهل حركة الحاملات عبر الملتقى، أي تقل المقاومة ويكبر التيار. وفي الانحياز العكسي يحدث كل ذلك بالعكس: البطارية تسحب الحاملات الأغلبية بعيداً، فتنكشف أيونات أكثر، فتتسع المنطقة ويقوى المجال ويزداد الحاجز، فتصعب حركة الحاملات الأغلبية وتزداد المقاومة ويصغر التيار جداً.</p>
+</section>
+<section>
+<h2>ثانياً: رمز الثنائي ورسم الدائرتين</h2>
+<p>يرمز للثنائي pn برمز يشبه سهماً يصطدم بخط: مثلث رأسه يشير إلى خط عمودي. والمثلث يمثل البلورة P، والخط يمثل البلورة N، كما في الشكل (26). ورأس المثلث يشير إلى الاتجاه الذي يسمح فيه الثنائي بمرور التيار الاصطلاحي، أي من P إلى N. فإذا تذكرت أن السهم يدل على اتجاه التيار المسموح لن تخطئ في الرسم أبداً.</p>
+<p>والسؤال الوزاري: ارسم مخططاً لدائرة كهربائية فيها الثنائي pn مربوط في حالة الانحياز الأمامي، وفي حالة الانحياز العكسي.</p>
+<ul><li>الشكل (27-a)، الانحياز الأمامي: البطارية ومقاومة R والثنائي على التوالي، والقطب الموجب للبطارية متصل من جهة المثلث، أي P، فينساب تيار أمامي نرمز له I F في الدائرة.</li><li>الشكل (27-b)، الانحياز العكسي: نفس الدائرة مع قلب البطارية، فيكون القطب الموجب متصلاً من جهة الخط، أي N، فلا ينساب تيار، ونكتب I تساوي صفر أمبير.</li></ul>
+<p>ولاحظ أن الكتاب يكتب في الانحياز العكسي أن التيار يساوي صفراً، لأننا نهمل التيار العكسي الصغير جداً. ولا تنس أن تكتب على البطارية رمز فولطية الانحياز، وعلى المقاومة الحرف R، لأن الرسم الناقص يفقدك درجات.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>نصيحة الامتحان: في رسم الدائرة اجعل المثلث يشير باتجاه سريان التيار في الانحياز الأمامي، واكتب علامتي الموجب والسالب على البطارية بوضوح، واكتب I F للأمامي و I تساوي صفر للعكسي.</div>
+<p>ومن الأخطاء الشائعة في الرسم أن يضع الطالب البطارية في الانحياز الأمامي بحيث يكون قطبها الموجب جهة الخط. تذكر القاعدة: إذا دخل التيار الاصطلاحي من قاعدة المثلث وخرج من الخط فالانحياز أمامي، وإذا حاول الدخول من جهة الخط فالانحياز عكسي ولا يمر تيار. والتيار الاصطلاحي يخرج دائماً من القطب الموجب للبطارية في الدائرة الخارجية.</p>
+</section>
+<section>
+<h2>ثالثاً: العلاقة بين الفولطية المسلطة والتيار</h2>
+<p>وقد تسأل: كيف نعرف من الرمز أي طرف هو P وأي طرف هو N في القطعة الحقيقية؟ يوضع عادة على جسم الثنائي الصغير شريط ملون قرب أحد طرفيه، وهذا الشريط يقابل الخط في الرمز، أي البلورة N. فإذا أردت انحيازاً أمامياً وصلت الطرف ذا الشريط بالقطب السالب.</p>
+<p>السؤال: ما العلاقة بين الفولطية المسلطة على طرفي الثنائي ومقدار التيار المنساب فيه في حالتي الانحياز الأمامي والعكسي؟ والجواب: عند زيادة فولطية الانحياز الأمامي يزداد التيار الأمامي، وإذا عكسنا قطبية الفولطية المسلطة، أي في الانحياز العكسي، يكون التيار المنساب عبر الثنائي مقارباً للصفر، كما في الشكل (28) وهو للاطلاع.</p>
+<p>انظر إلى المنحنى: في الجهة اليمنى، الانحياز الأمامي، يبقى التيار صغيراً حتى تقترب الفولطية من نحو ستمئة ملي فولط، أي صفر فاصلة ستة فولط، ثم يرتفع بسرعة كبيرة. وهذا هو حاجز الجهد الذي يجب التغلب عليه أولاً. وفي الجهة اليسرى، الانحياز العكسي، يبقى التيار ملتصقاً بالمحور تقريباً، مقارباً للصفر، مهما زادت الفولطية العكسية في الحدود الاعتيادية.</p>
+<p>تشبيه: هذا المنحنى يشبه باباً ثقيلاً يفتح في اتجاه واحد. إذا دفعته في الاتجاه الصحيح احتاج إلى قوة صغيرة في البداية حتى يتحرك، ثم ينفتح بسهولة كلما دفعت أكثر. وإذا دفعته في الاتجاه الخاطئ لا ينفتح مهما دفعت.</p>
+<p>ولاحظ أن هذا المنحنى ليس خطاً مستقيماً، أي إن الثنائي لا يخضع لقانون أوم، فمقاومته ليست ثابتة بل تتغير مع الفولطية: كبيرة جداً في العكسي، وصغيرة جداً في الأمامي بعد تجاوز الحاجز. ولهذا يسمى الثنائي عنصراً لا أومياً.</p>
+<button class="try" onclick="PHYS.open('diode',{&quot;mode&quot;: &quot;bias&quot;, &quot;V&quot;: 0.6})">🔬 ارسم منحنى التيار والفولطية: لاحظ الارتفاع الحاد بعد نحو ستمئة ملي فولط</button>
+<p>وهذا السلوك هو ما يجعل الثنائي مفيداً في تعديل التيار المتناوب، كما سنرى في الصفحات القادمة: فعندما يكون نصف الموجة موجباً يصبح الثنائي محيزاً أمامياً فيمرر التيار، وعندما يكون سالباً يصبح محيزاً عكسياً فيمنعه، فيخرج تيار باتجاه واحد.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب: عند زيادة فولطية الانحياز الأمامي يزداد التيار الأمامي، وإذا عكسنا قطبية الفولطية المسلطة، أي الانحياز العكسي، يكون التيار المنساب عبر الثنائي مقارباً للصفر. وفي الاختيار: عند زيادة فولطية الانحياز الأمامي فإن التيار الأمامي يزداد.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>الأمامي: P مع الموجب، الحاملات نحو الملتقى، استنزاف ضيق، حاجز أقل، مقاومة قليلة، تيار كبير.</li><li>العكسي: P مع السالب، الحاملات بعيداً عن الملتقى، استنزاف واسع، حاجز أكبر، مقاومة كبيرة، تيار صغير جداً.</li><li>رمز الثنائي مثلث يمثل P يشير إلى خط يمثل N، والسهم باتجاه التيار المسموح.</li><li>في الدائرة الأمامية ينساب I F، وفي العكسية I تساوي صفراً تقريباً.</li><li>التيار الأمامي يزداد بسرعة بعد نحو ستمئة ملي فولط، والتيار العكسي مقارب للصفر.</li></ul>
+</section>
+<nav><a href="../11/index.html">→ الصفحة 11</a><a href="../13/index.html">الصفحة 13 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 12. مقارنة الانحياز الأمامي والعكسي، ورمز الثنائي ودائرتاه، والعلاقة بين الفولطية والتيار.
+هذه صفحة مراجعة وترتيب: نجمع ما عرفناه عن الانحيازين في جدول مقارنة، ثم نتعلم كيف نرسم الثنائي برمزه في الدائرة الكهربائية، وأخيراً نرى منحنى العلاقة بين الفولطية والتيار الذي يلخص سلوك الثنائي كله في رسم واحد.
+أولاً: الفرق بين الانحياز الأمامي والانحياز العكسي.
+جاءت هذه المقارنة في امتحان ألفين وثمانية عشر، الدور الأول التطبيقي. وهي من أربعة أوجه، إضافة إلى الرسم:.
+طريقة الربط: الأمامي البلورة P بالقطب الموجب والبلورة N بالقطب السالب. العكسي البلورة P بالقطب السالب والبلورة N بالقطب الموجب.
+حركة الإلكترونات والفجوات: في الأمامي تتحرك باتجاه بعضها نحو الملتقى. في العكسي تتحرك مبتعدة عن بعضها وعن الملتقى.
+منطقة الاستنزاف وجهد الحاجز: في الأمامي تضيق منطقة الاستنزاف ويقل جهد الحاجز. في العكسي تتسع منطقة الاستنزاف ويزداد جهد الحاجز.
+مقاومة الملتقى والتيار: في الأمامي تقل المقاومة فينساب تيار كبير هو التيار الأمامي. في العكسي تزداد المقاومة فينساب تيار صغير جداً هو التيار العكسي.
+وفي الرسم: للانحياز الأمامي ارسم مستطيلاً نصفه p موصول بالموجب ونصفه N موصول بالسالب، وبينهما منطقة استنزاف ضيقة. وللانحياز العكسي ارسم منطقة استنزاف واسعة فيها إشارات سالبة في جهة p وإشارات موجبة في جهة N، كما في الشكلين (22) و(25).
+حيلة للحفظ: كل خصائص الانحياز الأمامي تعني فتح الطريق، ضيق ونقصان ومقاومة قليلة وتيار كبير. وكل خصائص الانحياز العكسي تعني إغلاق الطريق، اتساع وزيادة ومقاومة كبيرة وتيار صغير جداً.
+ولنتابع ما يجري في كل حالة خطوة بخطوة، لأن الأسئلة الوزارية تطلب أحياناً التفسير لا الجدول فقط. في الانحياز الأمامي: البطارية تدفع الحاملات الأغلبية نحو الملتقى، فتملأ جزءاً من منطقة الاستنزاف وتعادل بعض أيوناتها، فتضيق المنطقة، ويضعف المجال فيها فيقل الحاجز، فتسهل حركة الحاملات عبر الملتقى، أي تقل المقاومة ويكبر التيار. وفي الانحياز العكسي يحدث كل ذلك بالعكس: البطارية تسحب الحاملات الأغلبية بعيداً، فتنكشف أيونات أكثر، فتتسع المنطقة ويقوى المجال ويزداد الحاجز، فتصعب حركة الحاملات الأغلبية وتزداد المقاومة ويصغر التيار جداً.
+ثانياً: رمز الثنائي ورسم الدائرتين.
+يرمز للثنائي pn برمز يشبه سهماً يصطدم بخط: مثلث رأسه يشير إلى خط عمودي. والمثلث يمثل البلورة P، والخط يمثل البلورة N، كما في الشكل (26). ورأس المثلث يشير إلى الاتجاه الذي يسمح فيه الثنائي بمرور التيار الاصطلاحي، أي من P إلى N. فإذا تذكرت أن السهم يدل على اتجاه التيار المسموح لن تخطئ في الرسم أبداً.
+والسؤال الوزاري: ارسم مخططاً لدائرة كهربائية فيها الثنائي pn مربوط في حالة الانحياز الأمامي، وفي حالة الانحياز العكسي.
+الشكل (27-a)، الانحياز الأمامي: البطارية ومقاومة R والثنائي على التوالي، والقطب الموجب للبطارية متصل من جهة المثلث، أي P، فينساب تيار أمامي نرمز له I F في الدائرة.
+الشكل (27-b)، الانحياز العكسي: نفس الدائرة مع قلب البطارية، فيكون القطب الموجب متصلاً من جهة الخط، أي N، فلا ينساب تيار، ونكتب I تساوي صفر أمبير.
+ولاحظ أن الكتاب يكتب في الانحياز العكسي أن التيار يساوي صفراً، لأننا نهمل التيار العكسي الصغير جداً. ولا تنس أن تكتب على البطارية رمز فولطية الانحياز، وعلى المقاومة الحرف R، لأن الرسم الناقص يفقدك درجات.
+ملاحظة للامتحان: نصيحة الامتحان: في رسم الدائرة اجعل المثلث يشير باتجاه سريان التيار في الانحياز الأمامي، واكتب علامتي الموجب والسالب على البطارية بوضوح، واكتب I F للأمامي و I تساوي صفر للعكسي.
+ومن الأخطاء الشائعة في الرسم أن يضع الطالب البطارية في الانحياز الأمامي بحيث يكون قطبها الموجب جهة الخط. تذكر القاعدة: إذا دخل التيار الاصطلاحي من قاعدة المثلث وخرج من الخط فالانحياز أمامي، وإذا حاول الدخول من جهة الخط فالانحياز عكسي ولا يمر تيار. والتيار الاصطلاحي يخرج دائماً من القطب الموجب للبطارية في الدائرة الخارجية.
+ثالثاً: العلاقة بين الفولطية المسلطة والتيار.
+وقد تسأل: كيف نعرف من الرمز أي طرف هو P وأي طرف هو N في القطعة الحقيقية؟ يوضع عادة على جسم الثنائي الصغير شريط ملون قرب أحد طرفيه، وهذا الشريط يقابل الخط في الرمز، أي البلورة N. فإذا أردت انحيازاً أمامياً وصلت الطرف ذا الشريط بالقطب السالب.
+السؤال: ما العلاقة بين الفولطية المسلطة على طرفي الثنائي ومقدار التيار المنساب فيه في حالتي الانحياز الأمامي والعكسي؟ والجواب: عند زيادة فولطية الانحياز الأمامي يزداد التيار الأمامي، وإذا عكسنا قطبية الفولطية المسلطة، أي في الانحياز العكسي، يكون التيار المنساب عبر الثنائي مقارباً للصفر، كما في الشكل (28) وهو للاطلاع.
+انظر إلى المنحنى: في الجهة اليمنى، الانحياز الأمامي، يبقى التيار صغيراً حتى تقترب الفولطية من نحو ستمئة ملي فولط، أي صفر فاصلة ستة فولط، ثم يرتفع بسرعة كبيرة. وهذا هو حاجز الجهد الذي يجب التغلب عليه أولاً. وفي الجهة اليسرى، الانحياز العكسي، يبقى التيار ملتصقاً بالمحور تقريباً، مقارباً للصفر، مهما زادت الفولطية العكسية في الحدود الاعتيادية.
+تشبيه: هذا المنحنى يشبه باباً ثقيلاً يفتح في اتجاه واحد. إذا دفعته في الاتجاه الصحيح احتاج إلى قوة صغيرة في البداية حتى يتحرك، ثم ينفتح بسهولة كلما دفعت أكثر. وإذا دفعته في الاتجاه الخاطئ لا ينفتح مهما دفعت.
+ولاحظ أن هذا المنحنى ليس خطاً مستقيماً، أي إن الثنائي لا يخضع لقانون أوم، فمقاومته ليست ثابتة بل تتغير مع الفولطية: كبيرة جداً في العكسي، وصغيرة جداً في الأمامي بعد تجاوز الحاجز. ولهذا يسمى الثنائي عنصراً لا أومياً.
+وهذا السلوك هو ما يجعل الثنائي مفيداً في تعديل التيار المتناوب، كما سنرى في الصفحات القادمة: فعندما يكون نصف الموجة موجباً يصبح الثنائي محيزاً أمامياً فيمرر التيار، وعندما يكون سالباً يصبح محيزاً عكسياً فيمنعه، فيخرج تيار باتجاه واحد.
+ملاحظة للامتحان: الجواب: عند زيادة فولطية الانحياز الأمامي يزداد التيار الأمامي، وإذا عكسنا قطبية الفولطية المسلطة، أي الانحياز العكسي، يكون التيار المنساب عبر الثنائي مقارباً للصفر. وفي الاختيار: عند زيادة فولطية الانحياز الأمامي فإن التيار الأمامي يزداد.
+خلاصة الصفحة.
+الأمامي: P مع الموجب، الحاملات نحو الملتقى، استنزاف ضيق، حاجز أقل، مقاومة قليلة، تيار كبير.
+العكسي: P مع السالب، الحاملات بعيداً عن الملتقى، استنزاف واسع، حاجز أكبر، مقاومة كبيرة، تيار صغير جداً.
+رمز الثنائي مثلث يمثل P يشير إلى خط يمثل N، والسهم باتجاه التيار المسموح.
+في الدائرة الأمامية ينساب I F، وفي العكسية I تساوي صفراً تقريباً.
+التيار الأمامي يزداد بسرعة بعد نحو ستمئة ملي فولط، والتيار العكسي مقارب للصفر.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

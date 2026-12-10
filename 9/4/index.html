@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص4 · الفيزياء النووية</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل التاسع الفيزياء النووية. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل التاسع · الفيزياء النووية · صفحة 4</span>
+<h1>استقرار النوى بالانشطار والاندماج، والانحلال الإشعاعي، وانحلال ألفا</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/4.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>في الصفحة السابقة رأينا أن النوى المتوسطة هي الأكثر استقراراً. فماذا تفعل النوى الخفيفة والثقيلة لكي تقترب من الاستقرار؟ ثم ندخل في موضوع جديد هو الانحلال الإشعاعي، ونبدأ بأول أنواعه: انحلال ألفا، ونتعلم كتابة معادلته وحساب طاقته.</p>
+</section>
+<section>
+<h2>أولاً: كيف تصبح النوى الخفيفة والثقيلة أكثر استقراراً؟</h2>
+<p>عد إلى منحني معدل طاقة الربط: القمة عند النوى المتوسطة. فالنواة الخفيفة أو الثقيلة تصبح أكثر استقراراً إذا وجد تفاعل نووي معين ينقلها إلى منطقة النوى المتوسطة. والطريق إلى ذلك مختلف: النوى الثقيلة تنشطر، أي تنقسم، إلى نوى متوسطة، والنوى الخفيفة تندمج لتكوين نوى أثقل. وفي كلتا العمليتين تتحرر طاقة، لأن الانتقال نحو القمة يعني زيادة معدل طاقة الربط، والزيادة في طاقة الربط تتحرر طاقة إلى الخارج.</p>
+<p>مثال من الحياة: تخيل متسلقين على جانبي جبل، القمة هي الاستقرار. من على اليسار، أي الخفيفة، يصعد بالاتحاد مع غيره، ومن على اليمين، أي الثقيلة، يصعد بالانقسام. والوصول إلى القمة في هذا الجبل المقلوب يطلق طاقة.</p>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;binding&quot;, &quot;A&quot;: 235})">🔬 ضع اليورانيوم على المنحني وشاهد سهم الانشطار نحو النوى المتوسطة</button>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;binding&quot;, &quot;A&quot;: 2})">🔬 ضع الديوترون على المنحني وشاهد سهم الاندماج نحو النوى الأثقل</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري (ألفين وأربعة عشر، وألفين وسبعة عشر): إذا وجد تفاعل نووي معين ينقلها إلى منطقة النوى المتوسطة؛ النوى الثقيلة تنشطر إلى نوى متوسطة، والنوى الخفيفة تندمج لتكوين نوى أثقل، وفي كلتا العمليتين تتحرر طاقة. وإذا سئلت عن النوى الثقيلة وحدها فاذكر الانشطار فقط.</div>
+</section>
+<section>
+<h2>ثانياً: الانحلال الإشعاعي وأنواعه</h2>
+<p>بعض النوى غير مستقرة، نسميها النوى المشعة. هذه النوى لا تبقى على حالها، بل تتخلص من شيء منها بإطلاق إشعاع، حتى تصل إلى حالة مستقرة. مثل كوب ماء ممتلئ أكثر من اللازم، يفيض منه الماء حتى يستقر عند حافته.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف الانحلال الإشعاعي (وزاري ألفين وثلاثة عشر): انحلال بعض نوى العناصر غير المستقرة، أي المشعة، لكي تكون مستقرة من خلال إشعاعها. والأنواع الرئيسة ثلاثة: انحلال ألفا، وانحلال بيتا، وانحلال كاما.</div>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;decay&quot;, &quot;type&quot;: &quot;alpha&quot;, &quot;nuclide&quot;: &quot;Ra-226&quot;})">🔬 شاهد نواة مشعة تنحل وتطلق إشعاعها</button>
+</section>
+<section>
+<h2>ثالثاً: متى تعاني النواة انحلال ألفا؟</h2>
+<p>انحلال ألفا يحدث عادة عندما تكون كتلة النواة وحجمها كبيرين نسبياً، أي في النوى الثقيلة. فالنواة الكبيرة جداً يصعب على القوة النووية قصيرة المدى أن تمسكها كلها، بينما التنافر الكهربائي طويل المدى يؤثر بين كل البروتونات. فيساعدها انبعاث جسيمة ألفا على الحصول على استقرارية أكبر عن طريق تقليص حجمها وكتلتها. مثل سفينة ثقيلة جداً تلقي بعض حمولتها لتطفو باستقرار.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري (ألفين وخمسة عشر، وألفين وسبعة عشر، وألفين وأربعة وعشرين): عادة عندما تكون كتلة النواة وحجمها كبيرين نسبياً، فانبعاث جسيمة ألفا يساعدها على الحصول على استقرارية أكبر عن طريق تقليص حجمها وكتلتها.</div>
+</section>
+<section>
+<h2>رابعاً: ما جسيمة ألفا؟</h2>
+<p>جسيمة ألفا هي نواة ذرة الهيليوم، تتكون من بروتونين ونيوترونين، أي عددها الكتلي أربعة وعددها الذري اثنان، ويرمز لها برمز الهيليوم أو بالحرف ألفا. وشحنتها موجبة تساوي ضعف شحنة البروتون، أي زائد اثنين e. وهذا التعريف جاء وزارياً في ألفين وخمسة وعشرين.</p>
+</section>
+<section>
+<h2>خامساً: أثر انحلال ألفا في العدد الكتلي والعدد الذري</h2>
+<p>بما أن النواة الأم تفقد جسيمة فيها أربعة نيوكليونات، منها بروتونان، فإن العدد الكتلي ينقص بمقدار أربعة، والعدد الذري ينقص بمقدار اثنين. وبتغير العدد الذري تتحول نواة العنصر إلى نواة عنصر آخر، لأن العدد الذري هو هوية العنصر. وهذا يصح على جميع الانحلالات والتفاعلات النووية باستثناء انحلال كاما. وتسمى النواة الأصلية النواة الأم، والنواة الناتجة النواة الوليدة أو البنت.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري (أربع دورات منها ألفين وخمسة وعشرين): ينقص العدد الكتلي بمقدار أربعة، وينقص العدد الذري بمقدار اثنين، وبتغير العدد الذري تتحول نواة العنصر إلى نواة عنصر آخر.</div>
+</section>
+<section>
+<h2>سادساً: معادلة انحلال البلوتونيوم</h2>
+<p>السؤال: اكتب المعادلة النووية لانحلال نواة البلوتونيوم مئتين وأربعين، وعددها الذري أربعة وتسعون، تلقائياً إلى نواة اليورانيوم مئتين وستة وثلاثين بوساطة انحلال ألفا. نكتب النواة الأم يساراً، والوليدة وجسيمة ألفا يميناً:</p>
+<div class="f">²⁴⁰₉₄Pu → ²³⁶₉₂U + ⁴₂He<small>بلوتونيوم مئتان وأربعون، عدده الذري أربعة وتسعون، يتحول إلى يورانيوم مئتين وستة وثلاثين، عدده الذري اثنان وتسعون، زائد جسيمة ألفا.</small></div>
+<p>وتحقق دائماً من الموازنة: الأعداد الكتلية يساراً مئتان وأربعون، ويميناً مئتان وستة وثلاثون زائد أربعة، أي مئتان وأربعون. والأعداد الذرية يساراً أربعة وتسعون، ويميناً اثنان وتسعون زائد اثنين، أي أربعة وتسعون. المعادلة موزونة. وهذا السؤال جاء في ألفين وسبعة عشر.</p>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;decay&quot;, &quot;type&quot;: &quot;alpha&quot;, &quot;nuclide&quot;: &quot;Pu-240&quot;})">🔬 شاهد البلوتونيوم يطلق جسيمة ألفا ويتحول إلى يورانيوم</button>
+</section>
+<section>
+<h2>سابعاً: طاقة انحلال ألفا</h2>
+<p>النواة الأم ساكنة ابتدائياً، كتلتها Mp. بعد الانحلال لدينا نواة وليدة كتلتها Md وجسيمة ألفا كتلتها Mα. مجموع كتل النواتج أقل من كتلة الأم، والفرق تحول إلى طاقة حركية للنواتج، نسميها طاقة الانحلال:</p>
+<div class="f">Qα = [Mp − Md − Mα] c²<small>طاقة انحلال ألفا تساوي كتلة النواة الأم ناقص كتلة النواة الوليدة ناقص كتلة جسيمة ألفا، مضروباً في مربع سرعة الضوء.</small></div>
+<p>وعندما تقاس الكتل بوحدة u تكون طاقة الانحلال بوحدة MeV، فنضرب الفرق في تسعمئة وواحد وثلاثين. وسنرى في الأسئلة أن شرط الانحلال التلقائي أن تكون هذه الطاقة موجبة.</p>
+</section>
+<section>
+<h2>ثامناً: لماذا تنطلق جسيمة ألفا أسرع من النواة الوليدة؟</h2>
+<p>النواة الأم كانت ساكنة، أي زخمها صفر. وبحسب قانون حفظ الزخم الخطي يجب أن يبقى الزخم الكلي صفراً بعد الانحلال، فتنطلق الجسيمتان باتجاهين متعاكسين بزخمين متساويين في المقدار، كما في الشكل (12). والزخم كتلة في سرعة، فالجسيمة الأخف تأخذ سرعة أكبر. تماماً مثل البندقية والرصاصة: عند الإطلاق ترتد البندقية الثقيلة ببطء، وتنطلق الرصاصة الخفيفة بسرعة هائلة. وجسيمة ألفا كتلتها أربعة فقط، والنواة الوليدة كتلتها مئتان وستة وثلاثون، فتأخذ ألفا معظم الطاقة الحركية.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري للتعليل: لأنها ذات كتلة أقل مقارنة بكتلة النواة الوليدة، وذلك بحسب قانون حفظ الطاقة والكتلة وقانون حفظ الزخم الخطي.</div>
+</section>
+<section>
+<h2>تاسعاً: كم مرة تكون ألفا أسرع؟</h2>
+<p>لنطبق الفكرة بالأرقام على انحلال البلوتونيوم. الزخمان متساويان في المقدار، فكتلة ألفا في سرعتها تساوي كتلة اليورانيوم في سرعته. إذن نسبة سرعة ألفا إلى سرعة اليورانيوم تساوي مئتين وستة وثلاثين على أربعة، أي تسعة وخمسين مرة تقريباً. وأما الطاقة الحركية فتساوي مربع الزخم على ضعف الكتلة، والزخمان متساويان، فتكون نسبة الطاقتين أيضاً تسعة وخمسين تقريباً لصالح ألفا. أي إن جسيمة ألفا تأخذ نحو ثمانية وتسعين بالمئة من طاقة الانحلال، والنواة الوليدة ترتد بالباقي فقط. هذا الحساب ليس مطلوباً في الامتحان، لكنه يجعل الجواب الوزاري مفهوماً لا محفوظاً فقط.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>النوى الثقيلة تنشطر والخفيفة تندمج لتنتقل إلى منطقة النوى المتوسطة، وتتحرر طاقة.</li><li>الانحلال الإشعاعي: انحلال النوى المشعة لتستقر من خلال إشعاعها، وأنواعه ألفا وبيتا وكاما.</li><li>ألفا يحدث للنوى الكبيرة الكتلة والحجم لتقليصهما.</li><li>جسيمة ألفا نواة هيليوم شحنتها زائد اثنين e.</li><li>ألفا ينقص A بأربعة و Z باثنين، و Qα = [Mp − Md − Mα] c².</li><li>ألفا أسرع من الوليدة لأنها أخف، بحفظ الزخم والطاقة.</li></ul>
+</section>
+<nav><a href="../3/index.html">→ الصفحة 3</a><a href="../5/index.html">الصفحة 5 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 4. استقرار النوى بالانشطار والاندماج، والانحلال الإشعاعي، وانحلال ألفا.
+في الصفحة السابقة رأينا أن النوى المتوسطة هي الأكثر استقراراً. فماذا تفعل النوى الخفيفة والثقيلة لكي تقترب من الاستقرار؟ ثم ندخل في موضوع جديد هو الانحلال الإشعاعي، ونبدأ بأول أنواعه: انحلال ألفا، ونتعلم كتابة معادلته وحساب طاقته.
+أولاً: كيف تصبح النوى الخفيفة والثقيلة أكثر استقراراً؟.
+عد إلى منحني معدل طاقة الربط: القمة عند النوى المتوسطة. فالنواة الخفيفة أو الثقيلة تصبح أكثر استقراراً إذا وجد تفاعل نووي معين ينقلها إلى منطقة النوى المتوسطة. والطريق إلى ذلك مختلف: النوى الثقيلة تنشطر، أي تنقسم، إلى نوى متوسطة، والنوى الخفيفة تندمج لتكوين نوى أثقل. وفي كلتا العمليتين تتحرر طاقة، لأن الانتقال نحو القمة يعني زيادة معدل طاقة الربط، والزيادة في طاقة الربط تتحرر طاقة إلى الخارج.
+مثال من الحياة: تخيل متسلقين على جانبي جبل، القمة هي الاستقرار. من على اليسار، أي الخفيفة، يصعد بالاتحاد مع غيره، ومن على اليمين، أي الثقيلة، يصعد بالانقسام. والوصول إلى القمة في هذا الجبل المقلوب يطلق طاقة.
+ملاحظة للامتحان: الجواب الوزاري (ألفين وأربعة عشر، وألفين وسبعة عشر): إذا وجد تفاعل نووي معين ينقلها إلى منطقة النوى المتوسطة؛ النوى الثقيلة تنشطر إلى نوى متوسطة، والنوى الخفيفة تندمج لتكوين نوى أثقل، وفي كلتا العمليتين تتحرر طاقة. وإذا سئلت عن النوى الثقيلة وحدها فاذكر الانشطار فقط.
+ثانياً: الانحلال الإشعاعي وأنواعه.
+بعض النوى غير مستقرة، نسميها النوى المشعة. هذه النوى لا تبقى على حالها، بل تتخلص من شيء منها بإطلاق إشعاع، حتى تصل إلى حالة مستقرة. مثل كوب ماء ممتلئ أكثر من اللازم، يفيض منه الماء حتى يستقر عند حافته.
+ملاحظة للامتحان: تعريف الانحلال الإشعاعي (وزاري ألفين وثلاثة عشر): انحلال بعض نوى العناصر غير المستقرة، أي المشعة، لكي تكون مستقرة من خلال إشعاعها. والأنواع الرئيسة ثلاثة: انحلال ألفا، وانحلال بيتا، وانحلال كاما.
+ثالثاً: متى تعاني النواة انحلال ألفا؟.
+انحلال ألفا يحدث عادة عندما تكون كتلة النواة وحجمها كبيرين نسبياً، أي في النوى الثقيلة. فالنواة الكبيرة جداً يصعب على القوة النووية قصيرة المدى أن تمسكها كلها، بينما التنافر الكهربائي طويل المدى يؤثر بين كل البروتونات. فيساعدها انبعاث جسيمة ألفا على الحصول على استقرارية أكبر عن طريق تقليص حجمها وكتلتها. مثل سفينة ثقيلة جداً تلقي بعض حمولتها لتطفو باستقرار.
+ملاحظة للامتحان: الجواب الوزاري (ألفين وخمسة عشر، وألفين وسبعة عشر، وألفين وأربعة وعشرين): عادة عندما تكون كتلة النواة وحجمها كبيرين نسبياً، فانبعاث جسيمة ألفا يساعدها على الحصول على استقرارية أكبر عن طريق تقليص حجمها وكتلتها.
+رابعاً: ما جسيمة ألفا؟.
+جسيمة ألفا هي نواة ذرة الهيليوم، تتكون من بروتونين ونيوترونين، أي عددها الكتلي أربعة وعددها الذري اثنان، ويرمز لها برمز الهيليوم أو بالحرف ألفا. وشحنتها موجبة تساوي ضعف شحنة البروتون، أي زائد اثنين e. وهذا التعريف جاء وزارياً في ألفين وخمسة وعشرين.
+خامساً: أثر انحلال ألفا في العدد الكتلي والعدد الذري.
+بما أن النواة الأم تفقد جسيمة فيها أربعة نيوكليونات، منها بروتونان، فإن العدد الكتلي ينقص بمقدار أربعة، والعدد الذري ينقص بمقدار اثنين. وبتغير العدد الذري تتحول نواة العنصر إلى نواة عنصر آخر، لأن العدد الذري هو هوية العنصر. وهذا يصح على جميع الانحلالات والتفاعلات النووية باستثناء انحلال كاما. وتسمى النواة الأصلية النواة الأم، والنواة الناتجة النواة الوليدة أو البنت.
+ملاحظة للامتحان: الجواب الوزاري (أربع دورات منها ألفين وخمسة وعشرين): ينقص العدد الكتلي بمقدار أربعة، وينقص العدد الذري بمقدار اثنين، وبتغير العدد الذري تتحول نواة العنصر إلى نواة عنصر آخر.
+سادساً: معادلة انحلال البلوتونيوم.
+السؤال: اكتب المعادلة النووية لانحلال نواة البلوتونيوم مئتين وأربعين، وعددها الذري أربعة وتسعون، تلقائياً إلى نواة اليورانيوم مئتين وستة وثلاثين بوساطة انحلال ألفا. نكتب النواة الأم يساراً، والوليدة وجسيمة ألفا يميناً:.
+بلوتونيوم مئتان وأربعون، عدده الذري أربعة وتسعون، يتحول إلى يورانيوم مئتين وستة وثلاثين، عدده الذري اثنان وتسعون، زائد جسيمة ألفا.
+وتحقق دائماً من الموازنة: الأعداد الكتلية يساراً مئتان وأربعون، ويميناً مئتان وستة وثلاثون زائد أربعة، أي مئتان وأربعون. والأعداد الذرية يساراً أربعة وتسعون، ويميناً اثنان وتسعون زائد اثنين، أي أربعة وتسعون. المعادلة موزونة. وهذا السؤال جاء في ألفين وسبعة عشر.
+سابعاً: طاقة انحلال ألفا.
+النواة الأم ساكنة ابتدائياً، كتلتها Mp. بعد الانحلال لدينا نواة وليدة كتلتها Md وجسيمة ألفا كتلتها Mα. مجموع كتل النواتج أقل من كتلة الأم، والفرق تحول إلى طاقة حركية للنواتج، نسميها طاقة الانحلال:.
+طاقة انحلال ألفا تساوي كتلة النواة الأم ناقص كتلة النواة الوليدة ناقص كتلة جسيمة ألفا، مضروباً في مربع سرعة الضوء.
+وعندما تقاس الكتل بوحدة u تكون طاقة الانحلال بوحدة MeV، فنضرب الفرق في تسعمئة وواحد وثلاثين. وسنرى في الأسئلة أن شرط الانحلال التلقائي أن تكون هذه الطاقة موجبة.
+ثامناً: لماذا تنطلق جسيمة ألفا أسرع من النواة الوليدة؟.
+النواة الأم كانت ساكنة، أي زخمها صفر. وبحسب قانون حفظ الزخم الخطي يجب أن يبقى الزخم الكلي صفراً بعد الانحلال، فتنطلق الجسيمتان باتجاهين متعاكسين بزخمين متساويين في المقدار، كما في الشكل (12). والزخم كتلة في سرعة، فالجسيمة الأخف تأخذ سرعة أكبر. تماماً مثل البندقية والرصاصة: عند الإطلاق ترتد البندقية الثقيلة ببطء، وتنطلق الرصاصة الخفيفة بسرعة هائلة. وجسيمة ألفا كتلتها أربعة فقط، والنواة الوليدة كتلتها مئتان وستة وثلاثون، فتأخذ ألفا معظم الطاقة الحركية.
+ملاحظة للامتحان: الجواب الوزاري للتعليل: لأنها ذات كتلة أقل مقارنة بكتلة النواة الوليدة، وذلك بحسب قانون حفظ الطاقة والكتلة وقانون حفظ الزخم الخطي.
+تاسعاً: كم مرة تكون ألفا أسرع؟.
+لنطبق الفكرة بالأرقام على انحلال البلوتونيوم. الزخمان متساويان في المقدار، فكتلة ألفا في سرعتها تساوي كتلة اليورانيوم في سرعته. إذن نسبة سرعة ألفا إلى سرعة اليورانيوم تساوي مئتين وستة وثلاثين على أربعة، أي تسعة وخمسين مرة تقريباً. وأما الطاقة الحركية فتساوي مربع الزخم على ضعف الكتلة، والزخمان متساويان، فتكون نسبة الطاقتين أيضاً تسعة وخمسين تقريباً لصالح ألفا. أي إن جسيمة ألفا تأخذ نحو ثمانية وتسعين بالمئة من طاقة الانحلال، والنواة الوليدة ترتد بالباقي فقط. هذا الحساب ليس مطلوباً في الامتحان، لكنه يجعل الجواب الوزاري مفهوماً لا محفوظاً فقط.
+خلاصة الصفحة.
+النوى الثقيلة تنشطر والخفيفة تندمج لتنتقل إلى منطقة النوى المتوسطة، وتتحرر طاقة.
+الانحلال الإشعاعي: انحلال النوى المشعة لتستقر من خلال إشعاعها، وأنواعه ألفا وبيتا وكاما.
+ألفا يحدث للنوى الكبيرة الكتلة والحجم لتقليصهما.
+جسيمة ألفا نواة هيليوم شحنتها زائد اثنين e.
+ألفا ينقص A بأربعة و Z باثنين، و Qα = [Mp − Md − Mα] c².
+ألفا أسرع من الوليدة لأنها أخف، بحفظ الزخم والطاقة.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

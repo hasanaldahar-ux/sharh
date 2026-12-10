@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>شرح الفصل الأول</title>
+<meta name="claude:search" content="فهرس صفحات الشرح المكتوب والصوتي والمحاكاة التفاعلية لفصل المتسعات من ملزمة فيزياء السادس العلمي، كل صفحة تفتح شرحها.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+ ol a{color:var(--pu);text-decoration:none} ol li{background:#fff;border-radius:10px;padding:8px 12px;margin:6px 0}</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div><h1>شرح الفصل الأول: المتسعات</h1></header>
+<main><ol><li><a href="1/index.html">صفحة 1: الموصل الكروي المنفرد، وفكرة المتسعة، وأشكالها الهندسية</a></li><li><a href="2/index.html">صفحة 2: المتسعة ذات الصفيحتين المتوازيتين، والمجال بين صفيحتيها، وتعريف السعة</a></li><li><a href="3/index.html">صفحة 3: وحدة السعة، وثبوت السعة، والعازل الكهربائي، والعوازل القطبية وغير القطبية</a></li><li><a href="4/index.html">صفحة 4: استقطاب العازل غير القطبي، والمقارنة بين نوعي العوازل، ونقصان المجال بوجود العازل</a></li><li><a href="5/index.html">صفحة 5: ثابت العزل الكهربائي، وتجربة فراداي في تأثير العازل في فرق الجهد والسعة</a></li><li><a href="6/index.html">صفحة 6: العازل في المتسعة المفصولة والمتصلة، وأقصى فرق جهد، وقوة العزل الكهربائي</a></li><li><a href="7/index.html">صفحة 7: فائدتا العازل، والعوامل المؤثرة في سعة المتسعة، وأسئلة اختيار عليها</a></li><li><a href="8/index.html">صفحة 8: نشاطا تأثير المساحة المتقابلة والبعد بين الصفيحتين في سعة المتسعة</a></li><li><a href="9/index.html">صفحة 9: شحنة المتسعة وصافي شحنتها، والغرض من ربط المتسعات، وتفسير السعة المكافئة</a></li><li><a href="10/index.html">صفحة 10: اشتقاق السعة المكافئة، والمقارنة بين التوازي والتوالي، وإضافة متسعة ثانية</a></li><li><a href="11/index.html">صفحة 11: ربط تسع متسعات، والطاقة المختزنة في المتسعة، وأنواع المتسعات</a></li><li><a href="12/index.html">صفحة 12: المتسعة متغيرة السعة، والمتسعة الإلكتروليتية، ودائرة المقاومة والمتسعة RC</a></li><li><a href="13/index.html">صفحة 13: نشاط شحن المتسعة، وتيار الشحن، والمتسعة مفتاح مفتوح</a></li><li><a href="14/index.html">صفحة 14: نشاط تفريغ المتسعة، وتيار التفريغ، ورجوع مؤشر الكلفانوميتر إلى الصفر</a></li><li><a href="15/index.html">صفحة 15: التطبيقات العملية للمتسعة: المصباح الومضي، واللاقطة الصوتية، وجهاز تحفيز القلب، ولوحة المفاتيح</a></li><li><a href="16/index.html">صفحة 16: لوحة المفاتيح وفائدة المتسعة، وأسئلة الفصل: الاختيارات من الأول إلى الرابع</a></li><li><a href="17/index.html">صفحة 17: أسئلة الفصل: الطاقة وفرق الجهد، وثابت العزل، وربط المتسعات، وإبعاد الصفيحتين</a></li><li><a href="18/index.html">صفحة 18: أكبر سعة مكافئة، وفرق الجهد في التوالي، والشحنة في التوازي، ومضاعفة فرق الجهد، وخطر المتسعة المشحونة</a></li><li><a href="19/index.html">صفحة 19: عوامل سعة المتسعة، ودائرتا الشحن والتفريغ، وأكبر طاقة لثلاث متسعات، والمتسعة متغيرة السعة</a></li><li><a href="20/index.html">صفحة 20: ترتيب السعات المكافئة، وتطبيقات المتسعة، والماء النقي عازلاً، وتفسير السعة المكافئة في التوازي والتوالي</a></li><li><a href="21/index.html">صفحة 21: المتسعة مفتاح مفتوح، وضعف المجال بالعازل، وأقصى فرق جهد، وإدخال العازل في متسعة مفصولة</a></li><li><a href="22/index.html">صفحة 22: إدخال العازل في متسعة متصلة بالبطارية، وقوانين السعة والعازل الكهربائي</a></li><li><a href="23/index.html">صفحة 23: مثال 1: متسعة مفصولة أدخل فيها عازل، ومثال 2: سعة متسعة مربعة الصفيحتين وشحنتها</a></li><li><a href="24/index.html">صفحة 24: حساب ثابت العزل من هبوط فرق الجهد، وقوانين ربط المتسعات، وبداية مثال 3</a></li><li><a href="25/index.html">صفحة 25: إكمال مثال 3 (التوازي)، ومثال 4: ثلاث متسعات على التوالي</a></li><li><a href="26/index.html">صفحة 26: مثال 5: ربط مختلط، متسعتان على التوالي ومجموعتهما على التوازي مع ثالثة</a></li><li><a href="27/index.html">صفحة 27: س4: إيجاد ثابت العزل من الشحنة الكلية لمتسعتين على التوازي، وس6: أكبر وأصغر سعة مكافئة</a></li><li><a href="28/index.html">صفحة 28: س8: إعادة ربط متسعتين مشحونتين بالصفائح المتماثلة والمختلفة، وس9: خمس متسعات في ثلاثة فروع</a></li><li><a href="29/index.html">صفحة 29: قوانين الطاقة المختزنة والقدرة، ومثال 6: طاقة متسعة وقدرة تفريغها</a></li><li><a href="30/index.html">صفحة 30: مثال 7: متسعتان على التوالي أدخل العازل في كلتيهما والبطارية متصلة</a></li><li><a href="31/index.html">صفحة 31: س3: عازل في إحدى متسعتين على التوالي والبطارية متصلة، وبداية س5: متسعتان على التوازي مفصولتان</a></li><li><a href="32/index.html">صفحة 32: إكمال س5: عازل في متسعة من متسعتين مفصولتين على التوازي، وس7: أربع متسعات مختلطة، وقوانين دائرة RC</a></li><li><a href="33/index.html">صفحة 33: ملاحظات دائرة RC، ومثال 8: المتسعة موازية للمصباح ثم على التوالي معه</a></li><li><a href="34/index.html">صفحة 34: س1: أعظم تيار شحن، وفرق جهد المتسعة بعد اكتمال الشحن، وشحنتها وطاقتها</a></li></ol></main></body></html>

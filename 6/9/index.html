@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص9 · الفيزياء الحديثة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السادس الفيزياء الحديثة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السادس · الفيزياء الحديثة · صفحة 9</span>
+<h1>لماذا لا نرى موجات الأجسام الاعتيادية، واشتقاق الطاقة الحركية بدلالة طول موجة دي برولي، والميكانيك الكمي</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/9.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>عزيزي الطالب، إذا كان لكل جسم متحرك موجة مصاحبة، فلماذا لا نرى كرة القدم تحيد حول عمود المرمى، ولا السيارة تتداخل مع نفسها؟ هذا هو أشهر سؤال تعليل في هذا الموضوع، وقد تكرر في تسع دورات وزارية. وفي هذه الصفحة نجيب عنه بالأرقام، ثم نشتق علاقة وزارية مهمة، ونحل سؤال اختيار، ونعرّف الميكانيك الكمي.</p>
+</section>
+<section>
+<h2>أولاً: لماذا لا نلاحظ الطبيعة الموجية للأجسام الاعتيادية؟</h2>
+<p>نعود إلى علاقة دي برولي: الطول الموجي يساوي ثابت بلانك على الزخم. وثابت بلانك صغير جداً جداً، فهو ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، أي إن قبل أول رقم فيه ثلاثة وثلاثين صفراً بعد الفاصلة. أما زخم السيارة فكبير، لأن كتلتها نحو ألف كيلوغرام. فإذا قسمنا عدداً صغيراً جداً على عدد كبير حصلنا على عدد أصغر بكثير.</p>
+<div class="f">λ = h / (m v)<small>لامدا تساوي إتش على إم في.</small></div>
+<p>سنحسب في المسائل أن طول الموجة المرافقة لكرة كتلتها مئتان وواحد وعشرون غراماً وانطلاقها ثلاثة أمتار في الثانية يساوي واحداً في عشرة أس سالب ثلاثة وثلاثين متراً. هذا الطول أصغر من نواة الذرة بمليارات المليارات من المرات، ولا يوجد شق أو عائق بهذا الصغر يجعلها تحيد. فالحيود والتداخل يحتاجان إلى عائق قريب في حجمه من الطول الموجي، لذلك تكون الخواص الموجية للأجسام الاعتيادية مهملة.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;debroglie&quot;, &quot;particle&quot;: &quot;ball&quot;, &quot;v&quot;: 3})">🔬 كرة متحركة: طول موجتها صغير جداً فلا يظهر حيود</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>علل: لا يمكن ملاحظة الطبيعة الموجية للأجسام الاعتيادية المتحركة في حياتنا اليومية مثل سيارة متحركة. الجواب الوزاري: لأنه بالإضافة إلى صغر قيمة ثابت بلانك فإن كتلتها (زخمها) كبيرة نسبياً، فيكون طول موجة دي برولي المرافقة لها صغيراً جداً (λ = h/(mv) علاقة عكسية) فتكون خواصها الموجية مهملة. وجاء بصيغ: «كرة القدم المتحركة» و«هل يمكن ملاحظة...؟ ← كلا» و«كيف تفسر عدم ملاحظة...؟»، والجواب نفسه.</div>
+</section>
+<section>
+<h2>ثانياً: الجسيمات الذرية والنووية</h2>
+<p>هل يمكن ملاحظة الخصائص الموجية للجسيمات الذرية والنووية، أي العالم المجهري، مثل الإلكترونات والبروتونات؟ نعم، بسبب كتلتها الصغيرة نسبياً وزخمها الصغير، فيكون طول موجتها كبيراً بما يكفي لقياسه. فكتلة الإلكترون أصغر من كتلة الكرة بنحو ألف مليار مليار مليار مرة، لذلك يكون طوله الموجي بحدود عُشر النانومتر، وهو قريب من المسافة بين الذرات في البلورة. فإذا أطلقنا إلكترونات على بلورة فإن صفوف الذرات تعمل كمحزز حيود، فتظهر حلقات حيود تماماً كما يحصل للأشعة السينية، كما في الشكلين (12) و(13).</p>
+<p>وتذكر نقطتين: معادلة دي برولي تنطبق على جميع الأجسام، الكبيرة والصغيرة، لكن أثرها يظهر في الصغيرة فقط. والسلوكان الجسيمي والموجي لا يلاحظان في الوقت نفسه.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;debroglie&quot;, &quot;particle&quot;: &quot;e&quot;, &quot;V&quot;: 150})">🔬 إلكترونات معجلة بمئة وخمسين فولطاً: طول موجي قريب من المسافة بين الذرات فيظهر الحيود</button>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;debroglie&quot;, &quot;particle&quot;: &quot;p&quot;, &quot;V&quot;: 150})">🔬 بروتونات بفرق الجهد نفسه: كتلة أكبر فطول موجي أقصر</button>
+</section>
+<section>
+<h2>ثالثاً: اشتقاق الطاقة الحركية بدلالة طول موجة دي برولي</h2>
+<p>السؤال (وزاري ألفين وخمسة عشر): إذا كان طول موجة دي برولي المرافقة لجسيم كتلته m هو λ، فأثبت أن الطاقة الحركية للجسيم تعطى بالعلاقة KE = h²/(2mλ²). فكرة الحل: نستخرج الانطلاق من علاقة دي برولي، ثم نعوضه في قانون الطاقة الحركية.</p>
+<p>الخطوة الأولى: من علاقة دي برولي نجعل الانطلاق موضوع القانون، بضرب الطرفين في v وقسمتهما على λ:</p>
+<div class="f">λ = h / (m v)  ⟹  v = h / (m λ)<small>لامدا تساوي إتش على إم في، إذن في تساوي إتش على إم لامدا.</small></div>
+<p>الخطوة الثانية: نكتب قانون الطاقة الحركية ونعوض فيه عن v:</p>
+<div class="f">KE = ½ m v² = ½ m (h / (m λ))²<small>الطاقة الحركية تساوي نصف إم في تربيع، تساوي نصف إم في مربع إتش على إم لامدا.</small></div>
+<p>الخطوة الثالثة: نربع ما داخل القوس، فيصبح في البسط h² وفي المقام m² λ²، ثم نختصر m من البسط مع إحدى m في المقام:</p>
+<div class="f">KE = ½ m h² / (m² λ²) = h² / (2 m λ²)<small>الطاقة الحركية تساوي نصف إم إتش تربيع على إم تربيع لامدا تربيع، وتساوي إتش تربيع على اثنين إم لامدا تربيع.</small></div>
+<p>وهذا هو المطلوب. ومعنى النتيجة أن الجسيم الذي طوله الموجي أقصر تكون طاقته الحركية أكبر، وأن الطاقة تتناسب عكسياً مع مربع الطول الموجي، فإذا قصر الطول الموجي إلى النصف تضاعفت الطاقة الحركية أربع مرات.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في الاشتقاقات الوزارية اكتب الخطوات مرتبة: العلاقة التي تبدأ منها (علاقة دي برولي)، ثم ما تستخرجه منها (v)، ثم القانون الذي تعوض فيه (KE = ½mv²)، ثم التبسيط، ثم ضع إطاراً حول النتيجة. ولا تقفز خطوة الاختصار لأن عليها درجة.</div>
+</section>
+<section>
+<h2>رابعاً: سؤال اختيار</h2>
+<div class="quiz"><div class="simt">📝 اختبر نفسك: اضغط على الإجابة التي تراها صحيحة</div><div class="q"><div class="qq">1. إذا كان طول موجة دي برولي المرافقة لإلكترون كتلته m يتحرك بانطلاق v يساوي λ، فإذا انخفض انطلاقه إلى v/2 فإن طول موجة دي برولي المرافقة له تصير:</div><div class="qo"><button data-ok="0">a) 4λ</button><button data-ok="1">b) 2λ</button><button data-ok="0">c) λ/4</button><button data-ok="0">d) λ/2</button></div><div class="qw">✓ لأن λ تتناسب عكسياً مع v ، فإذا صار الانطلاق نصف ما كان عليه تضاعف الطول الموجي فصار 2λ.</div></div></div>
+<p>الفخ في هذا السؤال خياران: الأول λ/2 لمن يظن أن العلاقة طردية، والثاني 4λ لمن يخلط بين هذه العلاقة وعلاقة الطاقة الحركية التي فيها مربع. لاحظ أن الانطلاق في علاقة دي برولي من الدرجة الأولى، فإذا قسمناه على اثنين ضربنا الطول الموجي في اثنين. وهذا السؤال ورد في وزاري ألفين وخمسة عشر.</p>
+<button class="try" onclick="PHYS.open('quantum',{&quot;mode&quot;: &quot;debroglie&quot;, &quot;particle&quot;: &quot;e&quot;, &quot;V&quot;: 25})">🔬 قلل طاقة الإلكترون: انطلاق أقل فطول موجي أكبر</button>
+</section>
+<section>
+<h2>خامساً: ما الميكانيك الكمي؟</h2>
+<p>رأينا أن الطاقة تأتي بكمات، وأن الضوء يأتي بفوتونات، وأن للجسيمات موجات. هذه الأفكار كلها اجتمعت في فرع جديد من الفيزياء اسمه الميكانيك الكمي. والميكانيك الكمي فرع من فروع الفيزياء مخصص لدراسة حركة الأشياء التي تأتي بحزم صغيرة جداً، أو كمات.</p>
+<p>وقد يبدو لك أنه علم نظري بعيد عن الحياة، لكن الحقيقة أن معظم الأجهزة الحديثة التي تستعملها تعمل وفق قوانينه، ومنها الحاسوب والكاميرا الرقمية والحاسبة الشخصية، لأن الترانزستورات والرقائق الإلكترونية التي بداخلها صممت بفهم سلوك الإلكترونات الكمي.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تعريف الميكانيك الكمي وأهم تطبيقاته (وزاري 2016 و2017 و2019 و2025): فرع من فروع الفيزياء مخصص لدراسة حركة الأشياء التي تأتي بحزم صغيرة جداً، أو كمات. ومن الأجهزة التي تعمل وفق قوانينه: الحاسوب والكاميرا الرقمية والحاسبة الشخصية.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>لا نلاحظ موجات الأجسام الاعتيادية لصغر ثابت بلانك وكبر زخمها، فطول موجتها صغير جداً وخواصها الموجية مهملة.</li><li>نلاحظ موجات الإلكترونات والبروتونات لصغر كتلتها وزخمها، كما في حيود الإلكترونات.</li><li>معادلة دي برولي تنطبق على جميع الأجسام، والسلوكان لا يلاحظان معاً.</li><li>KE = h²/(2mλ²) ، نشتقها بتعويض v = h/(mλ) في KE = ½mv².</li><li>إذا انخفض الانطلاق إلى النصف تضاعف طول موجة دي برولي.</li><li>الميكانيك الكمي يدرس حركة الأشياء التي تأتي بكمات، ومن تطبيقاته الحاسوب والكاميرا الرقمية والحاسبة.</li></ul>
+</section>
+<nav><a href="../8/index.html">→ الصفحة 8</a><a href="../10/index.html">الصفحة 10 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 9. لماذا لا نرى موجات الأجسام الاعتيادية، واشتقاق الطاقة الحركية بدلالة طول موجة دي برولي، والميكانيك الكمي.
+عزيزي الطالب، إذا كان لكل جسم متحرك موجة مصاحبة، فلماذا لا نرى كرة القدم تحيد حول عمود المرمى، ولا السيارة تتداخل مع نفسها؟ هذا هو أشهر سؤال تعليل في هذا الموضوع، وقد تكرر في تسع دورات وزارية. وفي هذه الصفحة نجيب عنه بالأرقام، ثم نشتق علاقة وزارية مهمة، ونحل سؤال اختيار، ونعرّف الميكانيك الكمي.
+أولاً: لماذا لا نلاحظ الطبيعة الموجية للأجسام الاعتيادية؟.
+نعود إلى علاقة دي برولي: الطول الموجي يساوي ثابت بلانك على الزخم. وثابت بلانك صغير جداً جداً، فهو ستة فاصلة ستة ثلاثة في عشرة أس سالب أربعة وثلاثين، أي إن قبل أول رقم فيه ثلاثة وثلاثين صفراً بعد الفاصلة. أما زخم السيارة فكبير، لأن كتلتها نحو ألف كيلوغرام. فإذا قسمنا عدداً صغيراً جداً على عدد كبير حصلنا على عدد أصغر بكثير.
+لامدا تساوي إتش على إم في.
+سنحسب في المسائل أن طول الموجة المرافقة لكرة كتلتها مئتان وواحد وعشرون غراماً وانطلاقها ثلاثة أمتار في الثانية يساوي واحداً في عشرة أس سالب ثلاثة وثلاثين متراً. هذا الطول أصغر من نواة الذرة بمليارات المليارات من المرات، ولا يوجد شق أو عائق بهذا الصغر يجعلها تحيد. فالحيود والتداخل يحتاجان إلى عائق قريب في حجمه من الطول الموجي، لذلك تكون الخواص الموجية للأجسام الاعتيادية مهملة.
+ملاحظة للامتحان: علل: لا يمكن ملاحظة الطبيعة الموجية للأجسام الاعتيادية المتحركة في حياتنا اليومية مثل سيارة متحركة. الجواب الوزاري: لأنه بالإضافة إلى صغر قيمة ثابت بلانك فإن كتلتها (زخمها) كبيرة نسبياً، فيكون طول موجة دي برولي المرافقة لها صغيراً جداً (λ = h/(mv) علاقة عكسية) فتكون خواصها الموجية مهملة. وجاء بصيغ: «كرة القدم المتحركة» و«هل يمكن ملاحظة...؟ ← كلا» و«كيف تفسر عدم ملاحظة...؟»، والجواب نفسه.
+ثانياً: الجسيمات الذرية والنووية.
+هل يمكن ملاحظة الخصائص الموجية للجسيمات الذرية والنووية، أي العالم المجهري، مثل الإلكترونات والبروتونات؟ نعم، بسبب كتلتها الصغيرة نسبياً وزخمها الصغير، فيكون طول موجتها كبيراً بما يكفي لقياسه. فكتلة الإلكترون أصغر من كتلة الكرة بنحو ألف مليار مليار مليار مرة، لذلك يكون طوله الموجي بحدود عُشر النانومتر، وهو قريب من المسافة بين الذرات في البلورة. فإذا أطلقنا إلكترونات على بلورة فإن صفوف الذرات تعمل كمحزز حيود، فتظهر حلقات حيود تماماً كما يحصل للأشعة السينية، كما في الشكلين (12) و(13).
+وتذكر نقطتين: معادلة دي برولي تنطبق على جميع الأجسام، الكبيرة والصغيرة، لكن أثرها يظهر في الصغيرة فقط. والسلوكان الجسيمي والموجي لا يلاحظان في الوقت نفسه.
+ثالثاً: اشتقاق الطاقة الحركية بدلالة طول موجة دي برولي.
+السؤال (وزاري ألفين وخمسة عشر): إذا كان طول موجة دي برولي المرافقة لجسيم كتلته m هو λ، فأثبت أن الطاقة الحركية للجسيم تعطى بالعلاقة KE = h²/(2mλ²). فكرة الحل: نستخرج الانطلاق من علاقة دي برولي، ثم نعوضه في قانون الطاقة الحركية.
+الخطوة الأولى: من علاقة دي برولي نجعل الانطلاق موضوع القانون، بضرب الطرفين في v وقسمتهما على λ:.
+لامدا تساوي إتش على إم في، إذن في تساوي إتش على إم لامدا.
+الخطوة الثانية: نكتب قانون الطاقة الحركية ونعوض فيه عن v:.
+الطاقة الحركية تساوي نصف إم في تربيع، تساوي نصف إم في مربع إتش على إم لامدا.
+الخطوة الثالثة: نربع ما داخل القوس، فيصبح في البسط h² وفي المقام m² λ²، ثم نختصر m من البسط مع إحدى m في المقام:.
+الطاقة الحركية تساوي نصف إم إتش تربيع على إم تربيع لامدا تربيع، وتساوي إتش تربيع على اثنين إم لامدا تربيع.
+وهذا هو المطلوب. ومعنى النتيجة أن الجسيم الذي طوله الموجي أقصر تكون طاقته الحركية أكبر، وأن الطاقة تتناسب عكسياً مع مربع الطول الموجي، فإذا قصر الطول الموجي إلى النصف تضاعفت الطاقة الحركية أربع مرات.
+ملاحظة للامتحان: في الاشتقاقات الوزارية اكتب الخطوات مرتبة: العلاقة التي تبدأ منها (علاقة دي برولي)، ثم ما تستخرجه منها (v)، ثم القانون الذي تعوض فيه (KE = ½mv²)، ثم التبسيط، ثم ضع إطاراً حول النتيجة. ولا تقفز خطوة الاختصار لأن عليها درجة.
+رابعاً: سؤال اختيار.
+الفقرة الأولى: إذا كان طول موجة دي برولي المرافقة لإلكترون كتلته m يتحرك بانطلاق v يساوي λ، فإذا انخفض انطلاقه إلى v/2 فإن طول موجة دي برولي المرافقة له تصير. الجواب الصحيح: 2λ. والسبب: لأن λ تتناسب عكسياً مع v ، فإذا صار الانطلاق نصف ما كان عليه تضاعف الطول الموجي فصار 2λ.
+الفخ في هذا السؤال خياران: الأول λ/2 لمن يظن أن العلاقة طردية، والثاني 4λ لمن يخلط بين هذه العلاقة وعلاقة الطاقة الحركية التي فيها مربع. لاحظ أن الانطلاق في علاقة دي برولي من الدرجة الأولى، فإذا قسمناه على اثنين ضربنا الطول الموجي في اثنين. وهذا السؤال ورد في وزاري ألفين وخمسة عشر.
+خامساً: ما الميكانيك الكمي؟.
+رأينا أن الطاقة تأتي بكمات، وأن الضوء يأتي بفوتونات، وأن للجسيمات موجات. هذه الأفكار كلها اجتمعت في فرع جديد من الفيزياء اسمه الميكانيك الكمي. والميكانيك الكمي فرع من فروع الفيزياء مخصص لدراسة حركة الأشياء التي تأتي بحزم صغيرة جداً، أو كمات.
+وقد يبدو لك أنه علم نظري بعيد عن الحياة، لكن الحقيقة أن معظم الأجهزة الحديثة التي تستعملها تعمل وفق قوانينه، ومنها الحاسوب والكاميرا الرقمية والحاسبة الشخصية، لأن الترانزستورات والرقائق الإلكترونية التي بداخلها صممت بفهم سلوك الإلكترونات الكمي.
+ملاحظة للامتحان: تعريف الميكانيك الكمي وأهم تطبيقاته (وزاري 2016 و2017 و2019 و2025): فرع من فروع الفيزياء مخصص لدراسة حركة الأشياء التي تأتي بحزم صغيرة جداً، أو كمات. ومن الأجهزة التي تعمل وفق قوانينه: الحاسوب والكاميرا الرقمية والحاسبة الشخصية.
+خلاصة الصفحة.
+لا نلاحظ موجات الأجسام الاعتيادية لصغر ثابت بلانك وكبر زخمها، فطول موجتها صغير جداً وخواصها الموجية مهملة.
+نلاحظ موجات الإلكترونات والبروتونات لصغر كتلتها وزخمها، كما في حيود الإلكترونات.
+معادلة دي برولي تنطبق على جميع الأجسام، والسلوكان لا يلاحظان معاً.
+KE = h²/(2mλ²) ، نشتقها بتعويض v = h/(mλ) في KE = ½mv².
+إذا انخفض الانطلاق إلى النصف تضاعف طول موجة دي برولي.
+الميكانيك الكمي يدرس حركة الأشياء التي تأتي بكمات، ومن تطبيقاته الحاسوب والكاميرا الرقمية والحاسبة.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

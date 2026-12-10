@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص14 · الفيزياء النووية</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل التاسع الفيزياء النووية. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل التاسع · الفيزياء النووية · صفحة 14</span>
+<h1>مسألة نواة الحديد (الشحنة ونصف القطر والحجم)، ومسألة نسبة نصفي القطرين، وقوانين طاقة الربط</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/14.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>في هذه الصفحة مسألتان من المجموعة الأولى: الأولى شاملة لنواة الحديد تطلب الشحنة ونصف القطر والحجم معاً، والثانية تستعمل قانون النسبة لإيجاد عدد كتلي مجهول. ثم نتعرف على قوانين المجموعة الثانية: تكافؤ الكتلة والطاقة وطاقة الربط النووية.</p>
+</section>
+<section>
+<h2>أولاً: السؤال الثاني، نواة الحديد</h2>
+<p>نص المسألة: للنواة حديد ستة وخمسين، وعددها الذري ستة وعشرون، جد: a شحنة النواة، b نصف قطر النواة بالمتر أولاً وبالفيرمي ثانياً، c حجم النواة بالمتر المكعب، مع العلم أن الجذر التكعيبي لسبعة يساوي واحداً وتسعمئة وثلاثة عشر من ألف. وجاءت كاملة أو جزئياً في ست دورات تقريباً.</p>
+<p>المعطيات: Z يساوي ستة وعشرين، و A يساوي ستة وخمسين، والجذر التكعيبي لسبعة واحد وتسعمئة وثلاثة عشر من ألف.</p>
+<p>المطلوب a، الشحنة: نستعمل العدد الذري ستة وعشرين:</p>
+<div class="f">q = Z e = 26 × 1.6×10⁻¹⁹ = 41.6×10⁻¹⁹ C<small>الشحنة تساوي ستة وعشرين في واحد وستة من عشرة في عشرة أس سالب تسعة عشر، أي واحداً وأربعين وستة من عشرة في عشرة أس سالب تسعة عشر كولوم.</small></div>
+<p>المطلوب b، نصف القطر: ستة وخمسون ليس مكعباً كاملاً، فنحلله إلى ثمانية في سبعة. الجذر التكعيبي لثمانية اثنان، والجذر التكعيبي لسبعة معطى. لذلك أعطانا السؤال الجذر التكعيبي لسبعة بالذات، فهذا تلميح منه إلى طريقة التحليل:</p>
+<div class="f">R = 1.2×10⁻¹⁵ × ∛(8×7) = 1.2×10⁻¹⁵ × 2 × 1.913<small>نصف القطر يساوي واحداً واثنين من عشرة في عشرة أس سالب خمسة عشر في الجذر التكعيبي لثمانية في سبعة، أي في اثنين في واحد وتسعمئة وثلاثة عشر من ألف.</small></div>
+<div class="f">R = 4.5912×10⁻¹⁵ m = 4.5912 F<small>نصف القطر يساوي أربعة وخمسة آلاف وتسعمئة واثني عشر من عشرة آلاف في عشرة أس سالب خمسة عشر متراً، أي أربعة وخمسة آلاف وتسعمئة واثني عشر من عشرة آلاف فيرمي.</small></div>
+<p>والحساب: واحد واثنان من عشرة في اثنين يساوي اثنين وأربعة من عشرة، ثم في واحد وتسعمئة وثلاثة عشر من ألف يساوي أربعة وخمسة آلاف وتسعمئة واثني عشر من عشرة آلاف.</p>
+<p>المطلوب c، الحجم: نستعمل صيغة الحجم بدلالة A، لأنها أدق ولا تحتاج إلى تكعيب نصف القطر الذي حسبناه مقرباً:</p>
+<div class="f">V = (4/3) × 3.14 × (1.2×10⁻¹⁵)³ × 56<small>الحجم يساوي أربعة أثلاث في ثلاثة وأربعة عشر من مئة في مكعب واحد واثنين من عشرة في عشرة أس سالب خمسة عشر في ستة وخمسين.</small></div>
+<p>أربعة أثلاث في ثلاثة وأربعة عشر من مئة يساوي أربعة وألفاً وثمانمئة وسبعة وستين من عشرة آلاف تقريباً. ومكعب واحد واثنين من عشرة يساوي واحداً وسبعمئة وثمانية وعشرين من ألف، ومكعب عشرة أس سالب خمسة عشر يساوي عشرة أس سالب خمسة وأربعين. نضرب الجميع في ستة وخمسين:</p>
+<div class="f">V = 4.1867 × 1.728×10⁻⁴⁵ × 56 ≈ 4.05×10⁻⁴³ m³<small>الحجم يساوي أربعة وألفاً وثمانمئة وسبعة وستين من عشرة آلاف في واحد وسبعمئة وثمانية وعشرين من ألف في عشرة أس سالب خمسة وأربعين في ستة وخمسين، ويساوي تقريباً أربعة وخمسة من مئة في عشرة أس سالب ثلاثة وأربعين متراً مكعباً.</small></div>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;nucleus&quot;, &quot;Z&quot;: 26, &quot;A&quot;: 56})">🔬 ابنِ نواة الحديد وتحقق من نصف قطرها وحجمها</button>
+</section>
+<section>
+<h2>ثانياً: السؤال الثالث، نسبة نصفي القطرين</h2>
+<p>نص المسألة: إذا علمت أن نصف قطر نواة البولونيوم مئتين وستة عشر يساوي ضعف نصف قطر نواة مجهولة X، جد العدد الكتلي للنواة المجهولة. وجاءت في خمس دورات.</p>
+<p>المعطيات: نصف قطر البولونيوم يساوي اثنين في نصف قطر X، والعدد الكتلي للبولونيوم مئتان وستة عشر. والمطلوب العدد الكتلي لـ X. نكتب قانون نصف القطر لكل نواة ونعوض في العلاقة المعطاة:</p>
+<div class="f">r0 ∛APo = 2 r0 ∛AX<small>ثابت نصف القطر في الجذر التكعيبي لعدد البولونيوم الكتلي يساوي اثنين في ثابت نصف القطر في الجذر التكعيبي لعدد X الكتلي.</small></div>
+<p>يختصر r0 من الطرفين، ثم نكعب الطرفين للتخلص من الجذر التكعيبي، ومكعب اثنين ثمانية:</p>
+<div class="f">APo = 8 AX ⟸ 216 = 8 AX ⟸ AX = 27<small>عدد البولونيوم الكتلي يساوي ثمانية أضعاف عدد X الكتلي، فمئتان وستة عشر يساوي ثمانية في AX، إذن AX يساوي سبعة وعشرين.</small></div>
+<p>والتحقق سهل: الجذر التكعيبي لمئتين وستة عشر ستة، والجذر التكعيبي لسبعة وعشرين ثلاثة، والستة ضعف الثلاثة. والنواة X عددها الكتلي سبعة وعشرون، وقد تكون نواة الألمنيوم التي بدأنا بها الفصل. وانتبه: كثير من الطلبة يقسمون على اثنين فيحصلون على مئة وثمانية، وهذا خطأ لأن العلاقة ليست طردية مع A نفسه.</p>
+</section>
+<section>
+<h2>ثالثاً: قوانين المجموعة الثانية</h2>
+<div class="f">E = m c² ، E(MeV) = Δm(u) × 931<small>الطاقة تساوي الكتلة في مربع سرعة الضوء، والطاقة بالمليون إلكترون فولت تساوي الكتلة بوحدة الكتلة الذرية في تسعمئة وواحد وثلاثين.</small></div>
+<div class="f">N = A − Z<small>عدد النيوترونات يساوي العدد الكتلي ناقص العدد الذري.</small></div>
+<div class="f">Δm = Z MH + N mn − M<small>النقص الكتلي يساوي العدد الذري في كتلة ذرة الهيدروجين زائد عدد النيوترونات في كتلة النيوترون ناقص كتلة الذرة.</small></div>
+<div class="f">Eb = Δm × 931 ، E′b = Eb / A<small>طاقة الربط تساوي النقص الكتلي في تسعمئة وواحد وثلاثين، ومعدلها لكل نيوكليون يساوي طاقة الربط على العدد الكتلي.</small></div>
+<p>والثوابت: كتلة ذرة الهيدروجين واحد وسبعة آلاف وثمانمئة وخمسة وعشرون من المليون u، وكتلة النيوترون واحد وثمانية آلاف وستمئة وخمسة وستون من المليون u، وسرعة الضوء ثلاثة في عشرة أس ثمانية متر لكل ثانية.</p>
+<ul><li>الكتلة بالكيلوغرام تعطي الطاقة بالجول، والكتلة بوحدة u نضربها في تسعمئة وواحد وثلاثين فتعطي MeV.</li><li>التحويلات: الغرام في عشرة أس سالب ثلاثة يساوي كيلوغراماً، والـ MeV في واحد وستة من عشرة في عشرة أس سالب ثلاثة عشر يساوي جولاً، والجول مقسوماً على العدد نفسه يعطي MeV.</li><li>نضرب كتلة ذرة الهيدروجين في Z لا في A.</li><li>النواة ذات معدل طاقة الربط الأكبر أكثر استقراراً.</li></ul>
+<button class="try" onclick="PHYS.open('nuc',{&quot;mode&quot;: &quot;binding&quot;, &quot;A&quot;: 14})">🔬 جرب حاسبة النقص الكتلي وطاقة الربط قبل حل مسائل الصفحة القادمة</button>
+<p>ملاحظة على الحجم: لو استعملت الصيغة الأولى، أربعة أثلاث باي في مكعب نصف القطر الذي حسبناه، أي مكعب أربعة وخمسة آلاف وتسعمئة واثني عشر من عشرة آلاف في عشرة أس سالب خمسة عشر، لحصلت على الناتج نفسه تقريباً، أربعة وخمسة من مئة في عشرة أس سالب ثلاثة وأربعين. فالصيغتان متكافئتان، واختر الأسهل لك، والأدق دائماً هي التي تستعمل A مباشرة.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>نواة الحديد: q = 41.6×10⁻¹⁹ C، و R = 4.5912 F، و V ≈ 4.05×10⁻⁴³ m³.</li><li>نحلل ستة وخمسين إلى ثمانية في سبعة لنستعمل الجذر المعطى.</li><li>R ضعف يعني A ثمانية أضعاف: العدد الكتلي للنواة المجهولة سبعة وعشرون.</li><li>قوانين المجموعة الثانية: E = mc²، N = A − Z، Δm = Z MH + N mn − M، Eb = Δm × 931، E′b = Eb/A.</li></ul>
+</section>
+<nav><a href="../13/index.html">→ الصفحة 13</a><a href="../15/index.html">الصفحة 15 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 14. مسألة نواة الحديد (الشحنة ونصف القطر والحجم)، ومسألة نسبة نصفي القطرين، وقوانين طاقة الربط.
+في هذه الصفحة مسألتان من المجموعة الأولى: الأولى شاملة لنواة الحديد تطلب الشحنة ونصف القطر والحجم معاً، والثانية تستعمل قانون النسبة لإيجاد عدد كتلي مجهول. ثم نتعرف على قوانين المجموعة الثانية: تكافؤ الكتلة والطاقة وطاقة الربط النووية.
+أولاً: السؤال الثاني، نواة الحديد.
+نص المسألة: للنواة حديد ستة وخمسين، وعددها الذري ستة وعشرون، جد: a شحنة النواة، b نصف قطر النواة بالمتر أولاً وبالفيرمي ثانياً، c حجم النواة بالمتر المكعب، مع العلم أن الجذر التكعيبي لسبعة يساوي واحداً وتسعمئة وثلاثة عشر من ألف. وجاءت كاملة أو جزئياً في ست دورات تقريباً.
+المعطيات: Z يساوي ستة وعشرين، و A يساوي ستة وخمسين، والجذر التكعيبي لسبعة واحد وتسعمئة وثلاثة عشر من ألف.
+المطلوب a، الشحنة: نستعمل العدد الذري ستة وعشرين:.
+الشحنة تساوي ستة وعشرين في واحد وستة من عشرة في عشرة أس سالب تسعة عشر، أي واحداً وأربعين وستة من عشرة في عشرة أس سالب تسعة عشر كولوم.
+المطلوب b، نصف القطر: ستة وخمسون ليس مكعباً كاملاً، فنحلله إلى ثمانية في سبعة. الجذر التكعيبي لثمانية اثنان، والجذر التكعيبي لسبعة معطى. لذلك أعطانا السؤال الجذر التكعيبي لسبعة بالذات، فهذا تلميح منه إلى طريقة التحليل:.
+نصف القطر يساوي واحداً واثنين من عشرة في عشرة أس سالب خمسة عشر في الجذر التكعيبي لثمانية في سبعة، أي في اثنين في واحد وتسعمئة وثلاثة عشر من ألف.
+نصف القطر يساوي أربعة وخمسة آلاف وتسعمئة واثني عشر من عشرة آلاف في عشرة أس سالب خمسة عشر متراً، أي أربعة وخمسة آلاف وتسعمئة واثني عشر من عشرة آلاف فيرمي.
+والحساب: واحد واثنان من عشرة في اثنين يساوي اثنين وأربعة من عشرة، ثم في واحد وتسعمئة وثلاثة عشر من ألف يساوي أربعة وخمسة آلاف وتسعمئة واثني عشر من عشرة آلاف.
+المطلوب c، الحجم: نستعمل صيغة الحجم بدلالة A، لأنها أدق ولا تحتاج إلى تكعيب نصف القطر الذي حسبناه مقرباً:.
+الحجم يساوي أربعة أثلاث في ثلاثة وأربعة عشر من مئة في مكعب واحد واثنين من عشرة في عشرة أس سالب خمسة عشر في ستة وخمسين.
+أربعة أثلاث في ثلاثة وأربعة عشر من مئة يساوي أربعة وألفاً وثمانمئة وسبعة وستين من عشرة آلاف تقريباً. ومكعب واحد واثنين من عشرة يساوي واحداً وسبعمئة وثمانية وعشرين من ألف، ومكعب عشرة أس سالب خمسة عشر يساوي عشرة أس سالب خمسة وأربعين. نضرب الجميع في ستة وخمسين:.
+الحجم يساوي أربعة وألفاً وثمانمئة وسبعة وستين من عشرة آلاف في واحد وسبعمئة وثمانية وعشرين من ألف في عشرة أس سالب خمسة وأربعين في ستة وخمسين، ويساوي تقريباً أربعة وخمسة من مئة في عشرة أس سالب ثلاثة وأربعين متراً مكعباً.
+ثانياً: السؤال الثالث، نسبة نصفي القطرين.
+نص المسألة: إذا علمت أن نصف قطر نواة البولونيوم مئتين وستة عشر يساوي ضعف نصف قطر نواة مجهولة X، جد العدد الكتلي للنواة المجهولة. وجاءت في خمس دورات.
+المعطيات: نصف قطر البولونيوم يساوي اثنين في نصف قطر X، والعدد الكتلي للبولونيوم مئتان وستة عشر. والمطلوب العدد الكتلي لـ X. نكتب قانون نصف القطر لكل نواة ونعوض في العلاقة المعطاة:.
+ثابت نصف القطر في الجذر التكعيبي لعدد البولونيوم الكتلي يساوي اثنين في ثابت نصف القطر في الجذر التكعيبي لعدد X الكتلي.
+يختصر r0 من الطرفين، ثم نكعب الطرفين للتخلص من الجذر التكعيبي، ومكعب اثنين ثمانية:.
+عدد البولونيوم الكتلي يساوي ثمانية أضعاف عدد X الكتلي، فمئتان وستة عشر يساوي ثمانية في AX، إذن AX يساوي سبعة وعشرين.
+والتحقق سهل: الجذر التكعيبي لمئتين وستة عشر ستة، والجذر التكعيبي لسبعة وعشرين ثلاثة، والستة ضعف الثلاثة. والنواة X عددها الكتلي سبعة وعشرون، وقد تكون نواة الألمنيوم التي بدأنا بها الفصل. وانتبه: كثير من الطلبة يقسمون على اثنين فيحصلون على مئة وثمانية، وهذا خطأ لأن العلاقة ليست طردية مع A نفسه.
+ثالثاً: قوانين المجموعة الثانية.
+الطاقة تساوي الكتلة في مربع سرعة الضوء، والطاقة بالمليون إلكترون فولت تساوي الكتلة بوحدة الكتلة الذرية في تسعمئة وواحد وثلاثين.
+عدد النيوترونات يساوي العدد الكتلي ناقص العدد الذري.
+النقص الكتلي يساوي العدد الذري في كتلة ذرة الهيدروجين زائد عدد النيوترونات في كتلة النيوترون ناقص كتلة الذرة.
+طاقة الربط تساوي النقص الكتلي في تسعمئة وواحد وثلاثين، ومعدلها لكل نيوكليون يساوي طاقة الربط على العدد الكتلي.
+والثوابت: كتلة ذرة الهيدروجين واحد وسبعة آلاف وثمانمئة وخمسة وعشرون من المليون u، وكتلة النيوترون واحد وثمانية آلاف وستمئة وخمسة وستون من المليون u، وسرعة الضوء ثلاثة في عشرة أس ثمانية متر لكل ثانية.
+الكتلة بالكيلوغرام تعطي الطاقة بالجول، والكتلة بوحدة u نضربها في تسعمئة وواحد وثلاثين فتعطي MeV.
+التحويلات: الغرام في عشرة أس سالب ثلاثة يساوي كيلوغراماً، والـ MeV في واحد وستة من عشرة في عشرة أس سالب ثلاثة عشر يساوي جولاً، والجول مقسوماً على العدد نفسه يعطي MeV.
+نضرب كتلة ذرة الهيدروجين في Z لا في A.
+النواة ذات معدل طاقة الربط الأكبر أكثر استقراراً.
+ملاحظة على الحجم: لو استعملت الصيغة الأولى، أربعة أثلاث باي في مكعب نصف القطر الذي حسبناه، أي مكعب أربعة وخمسة آلاف وتسعمئة واثني عشر من عشرة آلاف في عشرة أس سالب خمسة عشر، لحصلت على الناتج نفسه تقريباً، أربعة وخمسة من مئة في عشرة أس سالب ثلاثة وأربعين. فالصيغتان متكافئتان، واختر الأسهل لك، والأدق دائماً هي التي تستعمل A مباشرة.
+خلاصة الصفحة.
+نواة الحديد: q = 41.6×10⁻¹⁹ C، و R = 4.5912 F، و V ≈ 4.05×10⁻⁴³ m³.
+نحلل ستة وخمسين إلى ثمانية في سبعة لنستعمل الجذر المعطى.
+R ضعف يعني A ثمانية أضعاف: العدد الكتلي للنواة المجهولة سبعة وعشرون.
+قوانين المجموعة الثانية: E = mc²، N = A − Z، Δm = Z MH + N mn − M، Eb = Δm × 931، E′b = Eb/A.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

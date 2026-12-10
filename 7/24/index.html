@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص24 · إلكترونيات الحالة الصلبة</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل السابع إلكترونيات الحالة الصلبة. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل السابع · إلكترونيات الحالة الصلبة · صفحة 24</span>
+<h1>المضخم ذو الباعث المشترك: ملاحظات الحل، وحل السؤالين التاسع والعاشر ومشابهاتهما</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/24.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>في هذه الصفحة الأخيرة من الفصل ننتقل إلى المجموعة الثانية من المسائل: المضخم pnp ذو الباعث المشترك. القوانين تشبه قوانين القاعدة المشتركة، لكن الفرق الجوهري أن الدخول هنا من القاعدة لا من الباعث. وإذا أتقنت هذا الفرق فلن تخطئ.</p>
+</section>
+<section>
+<h2>أولاً: قوانين الباعث المشترك</h2>
+<div class="f">α = I_C / I_B   ،   I_B = I_C / α   ،   I_C = α I_B<small>ألفا في الباعث المشترك تساوي تيار الجامع على تيار القاعدة، ومنه تيار القاعدة يساوي تيار الجامع على ألفا، وتيار الجامع يساوي ألفا في تيار القاعدة.</small></div>
+<div class="f">A_V = V_out / V_in   ،   V_in = I_B R_in   ،   V_out = I_C R_out<small>ربح الفولطية فولطية الخروج على فولطية الدخول، وفولطية الدخول تساوي تيار القاعدة في مقاومة الدخول، وفولطية الخروج تساوي تيار الجامع في مقاومة الخروج.</small></div>
+<p>ويبقى من المجموعة الأولى قانونان صالحان هنا أيضاً: تيار الباعث يساوي تيار القاعدة زائداً تيار الجامع، وربح القدرة يساوي ألفا في ربح الفولطية.</p>
+</section>
+<section>
+<h2>ثانياً: ملاحظات الحل</h2>
+<ul><li>الدخول دائرة القاعدة، لذلك فولطية الدخول تساوي تيار القاعدة في مقاومة الدخول.</li><li>ألفا هنا أكبر من واحد، مثل تسعة أو ثلاثة وسبعين، فإذا خرجت أقل من واحد فقد قسمت على تيار الباعث خطأ.</li><li>إذا أعطاك تيار الباعث وتيار القاعدة، فجد تيار الجامع أولاً بطرحهما.</li><li>التحويلات: أربعون مايكرو أمبير تساوي أربعة في عشرة أس سالب خمسة أمبير، وصفر فاصلة أربعة ملي أمبير تساوي أربعة في عشرة أس سالب أربعة أمبير، وخمسون كيلو أوم تساوي خمسة في عشرة أس أربعة أوم.</li><li>خطأ شائع: أن يكتب الطالب فولطية الخروج تساوي تيار الجامع في تيار الجامع، والصحيح تيار الجامع في مقاومة الخروج.</li></ul>
+</section>
+<section>
+<h2>ثالثاً: السؤال التاسع</h2>
+<p>في دائرة الترانزستور ذي الباعث المشترك، إذا كان تيار الباعث صفر فاصلة أربعة ملي أمبير، وتيار القاعدة أربعين مايكرو أمبير، ومقاومة الدخول مئة أوم، ومقاومة الخروج خمسين كيلو أوم، احسب ربح التيار وربح الفولطية وربح القدرة. جاء في خمس دورات آخرها ألفين وخمسة وعشرين.</p>
+<p>المعطيات بعد التحويل: تيار الباعث أربعة في عشرة أس سالب أربعة أمبير، وتيار القاعدة أربعة في عشرة أس سالب خمسة أمبير، ومقاومة الخروج خمسة في عشرة أس أربعة أوم. والتهيئة: لم يعطنا تيار الجامع، فنجده أولاً. ولتسهيل الطرح نكتب تيار القاعدة بالأس نفسه، أي صفر فاصلة أربعة في عشرة أس سالب أربعة:</p>
+<div class="f">I_C = I_E − I_B = 4×10⁻⁴ − 0.4×10⁻⁴ = 3.6×10⁻⁴ A<small>تيار الجامع يساوي أربعة في عشرة أس سالب أربعة ناقص صفر فاصلة أربعة في عشرة أس سالب أربعة، يساوي ثلاثة فاصلة ستة في عشرة أس سالب أربعة أمبير.</small></div>
+<p>المطلوب الأول، ربح التيار في الباعث المشترك:</p>
+<div class="f">α = I_C / I_B = 3.6×10⁻⁴ / 4×10⁻⁵ = 9<small>ألفا تساوي ثلاثة فاصلة ستة في عشرة أس سالب أربعة على أربعة في عشرة أس سالب خمسة، وتساوي تسعة.</small></div>
+<p>المطلوب الثاني، ربح الفولطية:</p>
+<div class="f">V_out = I_C R_out = 3.6×10⁻⁴ × 5×10⁴ = 18 V<small>فولطية الخروج تساوي ثلاثة فاصلة ستة في عشرة أس سالب أربعة في خمسة في عشرة أس أربعة، تساوي ثمانية عشر فولط.</small></div>
+<div class="f">V_in = I_B R_in = 4×10⁻⁵ × 100 = 4×10⁻³ V<small>فولطية الدخول تساوي أربعة في عشرة أس سالب خمسة في مئة، تساوي أربعة في عشرة أس سالب ثلاثة فولط.</small></div>
+<div class="f">A_V = V_out / V_in = 18 / 4×10⁻³ = 4500<small>ربح الفولطية يساوي ثمانية عشر على أربعة في عشرة أس سالب ثلاثة، ويساوي أربعة آلاف وخمسمئة.</small></div>
+<p>المطلوب الثالث، ربح القدرة:</p>
+<div class="f">G = α × A_V = 9 × 4500 = 40500<small>ربح القدرة يساوي تسعة في أربعة آلاف وخمسمئة، ويساوي أربعين ألفاً وخمسمئة.</small></div>
+<p>لاحظ كم هو كبير ربح القدرة هنا مقارنة بالقاعدة المشتركة، وهذا يؤكد ما حفظناه: ربح القدرة في الباعث المشترك كبير جداً.</p>
+<button class="try" onclick="PHYS.open('elec',{&quot;mode&quot;: &quot;trans&quot;, &quot;type&quot;: &quot;pnp&quot;, &quot;cfg&quot;: &quot;CE&quot;, &quot;IB&quot;: 40, &quot;Vin&quot;: 4})">🔬 الباعث المشترك بتيار قاعدة أربعين مايكرو أمبير: لاحظ التكبير الكبير والطور المعاكس</button>
+</section>
+<section>
+<h2>رابعاً: المشابهات الوزارية للسؤال التاسع</h2>
+<p>ألفين وأربعة عشر، الدور الثالث: ربح التيار تسعة، وربح الفولطية أربعة آلاف وخمسمئة، وتيار الجامع صفر فاصلة سبعة وعشرون ملي أمبير. نجد تيار القاعدة بقسمة تيار الجامع على ألفا، أي صفر فاصلة صفر ثلاثة ملي أمبير، ثم تيار الباعث بجمعهما، صفر فاصلة ثلاثة ملي أمبير، وربح القدرة تسعة في أربعة آلاف وخمسمئة، أي أربعون ألفاً وخمسمئة.</p>
+<p>ألفين وثمانية عشر، الدور الأول الأحيائي: مقاومة الخروج خمسة عشر كيلو أوم، وربح التيار ثمانية، وفولطية دائرة الخروج ستون فولط، والمطلوب تيار الباعث. نبدأ من فولطية الخروج: تيار الجامع يساوي فولطية الخروج على مقاومة الخروج.</p>
+<div class="f">I_C = V_out / R_out = 60 / 15×10³ = 4×10⁻³ A<small>تيار الجامع يساوي ستين على خمسة عشر في عشرة أس ثلاثة، يساوي أربعة في عشرة أس سالب ثلاثة أمبير.</small></div>
+<div class="f">I_B = I_C / α = 4×10⁻³ / 8 = 0.5×10⁻³ A ،  I_E = I_B + I_C = 4.5×10⁻³ A<small>تيار القاعدة يساوي أربعة في عشرة أس سالب ثلاثة على ثمانية، أي صفر فاصلة خمسة في عشرة أس سالب ثلاثة، وتيار الباعث مجموعهما، أربعة فاصلة خمسة في عشرة أس سالب ثلاثة أمبير.</small></div>
+</section>
+<section>
+<h2>خامساً: السؤال العاشر</h2>
+<p>في دائرة الترانزستور ذي الباعث المشترك، احسب ربح التيار وتيار الباعث إذا كان تيار القاعدة خمسين مايكرو أمبير، وتيار الجامع ثلاثة فاصلة خمسة وستين ملي أمبير. وزاري ألفين وخمسة وعشرين، الدور الأول. المعطيات بعد التحويل: تيار القاعدة خمسة في عشرة أس سالب خمسة أمبير، وتيار الجامع ثلاثة فاصلة خمسة وستون في عشرة أس سالب ثلاثة أمبير.</p>
+<div class="f">α = I_C / I_B = 3.65×10⁻³ / 5×10⁻⁵ = 73<small>ألفا تساوي ثلاثة فاصلة خمسة وستين في عشرة أس سالب ثلاثة على خمسة في عشرة أس سالب خمسة، وتساوي ثلاثة وسبعين.</small></div>
+<p>ولجمع التيارين نكتب تيار القاعدة بالأس سالب ثلاثة، أي صفر فاصلة صفر خمسة في عشرة أس سالب ثلاثة:</p>
+<div class="f">I_E = I_B + I_C = 0.05×10⁻³ + 3.65×10⁻³ = 3.7×10⁻³ A<small>تيار الباعث يساوي صفر فاصلة صفر خمسة في عشرة أس سالب ثلاثة زائد ثلاثة فاصلة خمسة وستين في عشرة أس سالب ثلاثة، يساوي ثلاثة فاصلة سبعة في عشرة أس سالب ثلاثة أمبير.</small></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>تحقق سريع من كل حل: في الباعث المشترك يجب أن تكون ألفا أكبر من واحد، وتيار الباعث أكبر قليلاً من تيار الجامع، وربح القدرة أكبر من ربح الفولطية. فإذا خالف ناتجك ذلك فراجع خطوات الحل.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>في الباعث المشترك ألفا تيار الجامع على تيار القاعدة، وهي أكبر من واحد.</li><li>فولطية الدخول تيار القاعدة في مقاومة الدخول، وفولطية الخروج تيار الجامع في مقاومة الخروج.</li><li>السؤال التاسع: تيار الجامع ثلاثة فاصلة ستة في عشرة أس سالب أربعة أمبير، وألفا تسعة، وربح الفولطية أربعة آلاف وخمسمئة، وربح القدرة أربعون ألفاً وخمسمئة.</li><li>السؤال العاشر: ألفا ثلاثة وسبعون، وتيار الباعث ثلاثة فاصلة سبعة ملي أمبير.</li><li>وحّد الأسس قبل الجمع والطرح، وحوّل الوحدات قبل حساب الفولطيات.</li></ul>
+</section>
+<nav><a href="../23/index.html">→ الصفحة 23</a><a href="../index.html">فهرس الفصل</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 24. المضخم ذو الباعث المشترك: ملاحظات الحل، وحل السؤالين التاسع والعاشر ومشابهاتهما.
+في هذه الصفحة الأخيرة من الفصل ننتقل إلى المجموعة الثانية من المسائل: المضخم pnp ذو الباعث المشترك. القوانين تشبه قوانين القاعدة المشتركة، لكن الفرق الجوهري أن الدخول هنا من القاعدة لا من الباعث. وإذا أتقنت هذا الفرق فلن تخطئ.
+أولاً: قوانين الباعث المشترك.
+ألفا في الباعث المشترك تساوي تيار الجامع على تيار القاعدة، ومنه تيار القاعدة يساوي تيار الجامع على ألفا، وتيار الجامع يساوي ألفا في تيار القاعدة.
+ربح الفولطية فولطية الخروج على فولطية الدخول، وفولطية الدخول تساوي تيار القاعدة في مقاومة الدخول، وفولطية الخروج تساوي تيار الجامع في مقاومة الخروج.
+ويبقى من المجموعة الأولى قانونان صالحان هنا أيضاً: تيار الباعث يساوي تيار القاعدة زائداً تيار الجامع، وربح القدرة يساوي ألفا في ربح الفولطية.
+ثانياً: ملاحظات الحل.
+الدخول دائرة القاعدة، لذلك فولطية الدخول تساوي تيار القاعدة في مقاومة الدخول.
+ألفا هنا أكبر من واحد، مثل تسعة أو ثلاثة وسبعين، فإذا خرجت أقل من واحد فقد قسمت على تيار الباعث خطأ.
+إذا أعطاك تيار الباعث وتيار القاعدة، فجد تيار الجامع أولاً بطرحهما.
+التحويلات: أربعون مايكرو أمبير تساوي أربعة في عشرة أس سالب خمسة أمبير، وصفر فاصلة أربعة ملي أمبير تساوي أربعة في عشرة أس سالب أربعة أمبير، وخمسون كيلو أوم تساوي خمسة في عشرة أس أربعة أوم.
+خطأ شائع: أن يكتب الطالب فولطية الخروج تساوي تيار الجامع في تيار الجامع، والصحيح تيار الجامع في مقاومة الخروج.
+ثالثاً: السؤال التاسع.
+في دائرة الترانزستور ذي الباعث المشترك، إذا كان تيار الباعث صفر فاصلة أربعة ملي أمبير، وتيار القاعدة أربعين مايكرو أمبير، ومقاومة الدخول مئة أوم، ومقاومة الخروج خمسين كيلو أوم، احسب ربح التيار وربح الفولطية وربح القدرة. جاء في خمس دورات آخرها ألفين وخمسة وعشرين.
+المعطيات بعد التحويل: تيار الباعث أربعة في عشرة أس سالب أربعة أمبير، وتيار القاعدة أربعة في عشرة أس سالب خمسة أمبير، ومقاومة الخروج خمسة في عشرة أس أربعة أوم. والتهيئة: لم يعطنا تيار الجامع، فنجده أولاً. ولتسهيل الطرح نكتب تيار القاعدة بالأس نفسه، أي صفر فاصلة أربعة في عشرة أس سالب أربعة:.
+تيار الجامع يساوي أربعة في عشرة أس سالب أربعة ناقص صفر فاصلة أربعة في عشرة أس سالب أربعة، يساوي ثلاثة فاصلة ستة في عشرة أس سالب أربعة أمبير.
+المطلوب الأول، ربح التيار في الباعث المشترك:.
+ألفا تساوي ثلاثة فاصلة ستة في عشرة أس سالب أربعة على أربعة في عشرة أس سالب خمسة، وتساوي تسعة.
+المطلوب الثاني، ربح الفولطية:.
+فولطية الخروج تساوي ثلاثة فاصلة ستة في عشرة أس سالب أربعة في خمسة في عشرة أس أربعة، تساوي ثمانية عشر فولط.
+فولطية الدخول تساوي أربعة في عشرة أس سالب خمسة في مئة، تساوي أربعة في عشرة أس سالب ثلاثة فولط.
+ربح الفولطية يساوي ثمانية عشر على أربعة في عشرة أس سالب ثلاثة، ويساوي أربعة آلاف وخمسمئة.
+المطلوب الثالث، ربح القدرة:.
+ربح القدرة يساوي تسعة في أربعة آلاف وخمسمئة، ويساوي أربعين ألفاً وخمسمئة.
+لاحظ كم هو كبير ربح القدرة هنا مقارنة بالقاعدة المشتركة، وهذا يؤكد ما حفظناه: ربح القدرة في الباعث المشترك كبير جداً.
+رابعاً: المشابهات الوزارية للسؤال التاسع.
+ألفين وأربعة عشر، الدور الثالث: ربح التيار تسعة، وربح الفولطية أربعة آلاف وخمسمئة، وتيار الجامع صفر فاصلة سبعة وعشرون ملي أمبير. نجد تيار القاعدة بقسمة تيار الجامع على ألفا، أي صفر فاصلة صفر ثلاثة ملي أمبير، ثم تيار الباعث بجمعهما، صفر فاصلة ثلاثة ملي أمبير، وربح القدرة تسعة في أربعة آلاف وخمسمئة، أي أربعون ألفاً وخمسمئة.
+ألفين وثمانية عشر، الدور الأول الأحيائي: مقاومة الخروج خمسة عشر كيلو أوم، وربح التيار ثمانية، وفولطية دائرة الخروج ستون فولط، والمطلوب تيار الباعث. نبدأ من فولطية الخروج: تيار الجامع يساوي فولطية الخروج على مقاومة الخروج.
+تيار الجامع يساوي ستين على خمسة عشر في عشرة أس ثلاثة، يساوي أربعة في عشرة أس سالب ثلاثة أمبير.
+تيار القاعدة يساوي أربعة في عشرة أس سالب ثلاثة على ثمانية، أي صفر فاصلة خمسة في عشرة أس سالب ثلاثة، وتيار الباعث مجموعهما، أربعة فاصلة خمسة في عشرة أس سالب ثلاثة أمبير.
+خامساً: السؤال العاشر.
+في دائرة الترانزستور ذي الباعث المشترك، احسب ربح التيار وتيار الباعث إذا كان تيار القاعدة خمسين مايكرو أمبير، وتيار الجامع ثلاثة فاصلة خمسة وستين ملي أمبير. وزاري ألفين وخمسة وعشرين، الدور الأول. المعطيات بعد التحويل: تيار القاعدة خمسة في عشرة أس سالب خمسة أمبير، وتيار الجامع ثلاثة فاصلة خمسة وستون في عشرة أس سالب ثلاثة أمبير.
+ألفا تساوي ثلاثة فاصلة خمسة وستين في عشرة أس سالب ثلاثة على خمسة في عشرة أس سالب خمسة، وتساوي ثلاثة وسبعين.
+ولجمع التيارين نكتب تيار القاعدة بالأس سالب ثلاثة، أي صفر فاصلة صفر خمسة في عشرة أس سالب ثلاثة:.
+تيار الباعث يساوي صفر فاصلة صفر خمسة في عشرة أس سالب ثلاثة زائد ثلاثة فاصلة خمسة وستين في عشرة أس سالب ثلاثة، يساوي ثلاثة فاصلة سبعة في عشرة أس سالب ثلاثة أمبير.
+ملاحظة للامتحان: تحقق سريع من كل حل: في الباعث المشترك يجب أن تكون ألفا أكبر من واحد، وتيار الباعث أكبر قليلاً من تيار الجامع، وربح القدرة أكبر من ربح الفولطية. فإذا خالف ناتجك ذلك فراجع خطوات الحل.
+خلاصة الصفحة.
+في الباعث المشترك ألفا تيار الجامع على تيار القاعدة، وهي أكبر من واحد.
+فولطية الدخول تيار القاعدة في مقاومة الدخول، وفولطية الخروج تيار الجامع في مقاومة الخروج.
+السؤال التاسع: تيار الجامع ثلاثة فاصلة ستة في عشرة أس سالب أربعة أمبير، وألفا تسعة، وربح الفولطية أربعة آلاف وخمسمئة، وربح القدرة أربعون ألفاً وخمسمئة.
+السؤال العاشر: ألفا ثلاثة وسبعون، وتيار الباعث ثلاثة فاصلة سبعة ملي أمبير.
+وحّد الأسس قبل الجمع والطرح، وحوّل الوحدات قبل حساب الفولطيات.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>

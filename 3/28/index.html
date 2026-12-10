@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح ص28 · التيار المتناوب</title>
+<meta name="claude:search" content="صفحة شرح مكتوب وصوتي لصفحة من ملزمة فيزياء السادس العلمي، الفصل الثالث التيار المتناوب. يفتحها الطالب بمسح رمز QR في الصفحة المطبوعة، فيقرأ الشرح ويستمع إليه بزر تشغيل وسرعة قابلة للتغيير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--or)}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}
+.rate{background:#eee9fb;color:var(--pu)}
+.player audio{width:100%}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 10px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details img{width:100%;border-radius:8px;margin-top:8px;border:1px solid #ddd}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.simwrap{border:2px solid #e3dcfa;border-radius:12px;padding:8px;margin:12px 0;background:#fff}
+.simt{font-weight:700;color:var(--pu);font-size:14px;margin-bottom:6px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.simbar button{font-family:inherit;border:0;border-radius:8px;padding:6px 12px;background:#eee9fb;color:var(--pu);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.simbar button.on{background:var(--pu);color:#fff}.simbar button.off{opacity:.45}
+.simbar input[type=range]{vertical-align:middle;width:140px}
+.siminfo{width:100%;color:#444;font-size:14px}
+.cap{font-size:14px;color:#555;margin:6px 0 0}
+.labwrap{margin:14px -6px}.try{font-family:inherit;display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:2px 0 10px;cursor:pointer;box-shadow:0 2px 8px rgba(76,29,149,.3)}.labwrap .cap{font-size:14px;color:#555;margin:6px 8px}.calc{font-size:15px}.calc input{font-family:inherit;font-size:16px;width:110px;padding:6px;border:1px solid #ccc;border-radius:8px;margin:4px}
+.calc select{font-size:16px;padding:6px;border-radius:8px}
+.steps{direction:rtl;margin-top:8px;background:#f8f7ff;border-radius:8px;padding:8px 10px;line-height:2}
+.steps .m{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:16px}.steps>div{margin-bottom:4px}
+.steps .res{font-weight:700;color:var(--pu)}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+.hl{background:linear-gradient(transparent 55%,#ffe2a6 55%)}
+</style></head><body>
+<header><div class="who">أ. عبد الحسن الدهر · ملزمة الفيزياء · السادس العلمي</div>
+<span class="ch">الفصل الثالث · التيار المتناوب · صفحة 28</span>
+<h1>أسئلة الفصل: القدرة الآنية، ومصباح الفلورسنت، والرنين، والتعاريف، والمصباح والتردد</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<audio id="au" controls preload="none" src="../audio/28.mp3"></audio>
+<div class="note" id="nt" style="display:none">يُقرأ الشرح بصوت جهازك.</div></div>
+<section>
+<p>هذه الصفحة مليئة بالأسئلة الوزارية المهمة جداً، وأحيلت أجوبتها في الملزمة إلى بنود الفصل. سنكتب هنا كل جواب كاملاً بصيغته الوزارية، مع شرح مبسط لكل منها، حتى تراجع الفصل كله من هذه الصفحة.</p>
+</section>
+<section>
+<h2>أولاً: الأجزاء الموجبة والسالبة في منحني القدرة الآنية (س7)</h2>
+<p>القدرة الآنية حاصل ضرب الفولطية الآنية في التيار الآني. في المحث الصرف والمتسعة الصرف يكون بين الفولطية والتيار تسعون درجة، فيكون حاصل الضرب موجباً في ربع الدورة وسالباً في الربع الذي يليه بالمقدار نفسه. والموجب يعني أن الطاقة تنتقل من المصدر إلى العنصر، والسالب يعني أنها ترجع من العنصر إلى المصدر. تشبيه: حساب في المصرف تودع فيه مبلغاً ثم تسحبه كاملاً، فرصيدك في النهاية صفر.</p>
+<ul><li>في المحث الصرف: الأجزاء الموجبة تمثل الطاقة المختزنة في المجال المغناطيسي للمحث، المسحوبة من المصدر، والأجزاء السالبة تمثل الطاقة المعادة من المحث إلى المصدر.</li><li>في المتسعة الصرف: الأجزاء الموجبة تمثل الطاقة المختزنة في المجال الكهربائي بين صفيحتي المتسعة أثناء شحنها، والأجزاء السالبة تمثل الطاقة المعادة من المتسعة إلى المصدر أثناء تفريغها.</li></ul>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;power&quot;, &quot;R&quot;: 1, &quot;L&quot;: 200, &quot;C&quot;: 1000, &quot;f&quot;: 50})">🔬 منحني القدرة الآنية لدائرة حثية تقريباً: أجزاء موجبة وسالبة متساوية</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>ولذلك القدرة المتوسطة في المحث الصرف أو المتسعة الصرف لدورة كاملة تساوي صفراً. جاء سؤال المحث في سبع دورات، وسؤال المتسعة في أربع دورات.</div>
+</section>
+<section>
+<h2>ثانياً: لماذا يفضل المحث الصرف في مصباح الفلورسنت؟ (س8-a)</h2>
+<p>مصباح الفلورسنت يحتاج إلى تحديد تيار التفريغ فيه، وإلا ازداد التيار وتلف المصباح. يمكن تحديده بمقاومة، لكن المقاومة تحول جزءاً كبيراً من الطاقة إلى حرارة ضائعة. أما المحث الصرف فيعيق التيار برادته، لكنه لا يستهلك طاقة، لأنه يختزنها في ربع دورة ويعيدها في الربع التالي.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الجواب الوزاري: لأن المحث الصرف يحدد التيار برادة الحث من دون أن يستهلك قدرة، إذ القدرة المتوسطة فيه تساوي صفراً، فلا تتبدد طاقة بشكل حرارة، أما المقاومة الصرف فتستهلك قدرة وتتبدد فيها الطاقة بشكل حرارة. وهذا السؤال جاء في عشر دورات تقريباً.</div>
+</section>
+<section>
+<h2>ثالثاً: مميزات دائرة رنين التوالي (س8-b)</h2>
+<p>دائرة الرنين هي الدائرة التي يساوي فيها تردد المذبذب ترددها الطبيعي، فتستجيب له بأكبر تيار، مثل الأرجوحة التي تدفعها بإيقاعها الطبيعي فتعلو كثيراً.</p>
+<ul><li>رادة الحث تساوي رادة السعة، فالرادة المحصلة صفر.</li><li>الممانعة الكلية بأصغر مقدار وتساوي المقاومة.</li><li>التيار بأكبر مقدار ويساوي الفولطية على المقاومة.</li><li>متجه الطور للفولطية الكلية ومتجه الطور للتيار بطور واحد، فزاوية فرق الطور صفر.</li><li>عامل القدرة يساوي الواحد الصحيح، والقدرة الحقيقية تساوي القدرة الظاهرية.</li><li>فولطية المحث تساوي فولطية المتسعة وتعاكسها في الطور، وللدائرة خواص مقاومة صرف.</li></ul>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;reson&quot;, &quot;R&quot;: 40, &quot;L&quot;: 200, &quot;C&quot;: 5, &quot;f&quot;: 159})">🔬 منحني الرنين: أكبر تيار عند التردد الرنيني</button>
+</section>
+<section>
+<h2>رابعاً: مقدار عامل القدرة لأحمال مختلفة (س8-c)</h2>
+<ul><li>مقاومة صرف: عامل القدرة يساوي واحداً، لأن الفولطية والتيار بطور واحد، فزاوية فرق الطور صفر وجتا الصفر واحد.</li><li>محث صرف: عامل القدرة صفر، لأن الفولطية تتقدم على التيار بتسعين درجة، وجتا التسعين صفر.</li><li>متسعة صرف: عامل القدرة صفر، لأن الفولطية تتأخر عن التيار بتسعين درجة، وجتا سالب تسعين صفر.</li><li>ملف ومتسعة على التوالي ليست في رنين: عامل القدرة أكبر من الصفر وأصغر من الواحد، لأن الملف له مقاومة، وزاوية فرق الطور محصورة بين الصفر والتسعين درجة.</li></ul>
+<p>لاحظ عزيزي الطالب سر الحالة الرابعة: كلمة ملف تعني في لغة الفصل محثاً له مقاومة، بخلاف عبارة محث صرف. فوجود مقاومة الملف يجعل جزءاً من القدرة يستهلك، فلا يكون عامل القدرة صفراً. وعدم وجود الرنين يعني بقاء رادة محصلة، فلا يكون عامل القدرة واحداً. لذلك يقع بينهما. ولو كانت الدائرة نفسها في حالة رنين لصار عامل القدرة واحداً.</p>
+<div class="f">pf = cosΦ :  cos0° = 1 ,  cos90° = 0<small>عامل القدرة يساوي جتا فاي، وجتا الصفر واحد، وجتا التسعين صفر.</small></div>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;power&quot;, &quot;R&quot;: 40, &quot;L&quot;: 382, &quot;C&quot;: 35, &quot;f&quot;: 50})">🔬 ملف ومتسعة ليست في رنين: عامل القدرة بين الصفر والواحد</button>
+</section>
+<section>
+<h2>خامساً: ما المقصود بـ (س9)</h2>
+<p>عامل القدرة: نسبة القدرة الحقيقية المستهلكة في الدائرة إلى القدرة الظاهرية المجهزة لها، ويساوي جيب تمام زاوية فرق الطور بين الفولطية الكلية والتيار.</p>
+<p>عامل النوعية: نسبة التردد الزاوي الرنيني إلى نطاق التردد الزاوي، وهو يقيس قدرة دائرة الرنين على انتقاء تردد معين.</p>
+<p>المقدار المؤثر للتيار المتناوب: هو مقدار التيار المستمر الذي يولد التأثير الحراري نفسه الذي يولده التيار المتناوب في المقاومة نفسها وفي المدة الزمنية نفسها، ويساوي صفراً وسبعمئة وسبعة من ألف من المقدار الأعظم للتيار.</p>
+<div class="f">Ieff = Im / √2 = 0.707 Im<small>التيار المؤثر يساوي التيار الأعظم على جذر اثنين، أي صفر فاصلة سبعمئة وسبعة في التيار الأعظم.</small></div>
+<p>دائرة الاهتزاز الكهرومغناطيسي: دائرة تتألف من متسعة مشحونة ومحث، مقاومتها مهملة، تتذبذب فيها الطاقة بين المجال الكهربائي بين صفيحتي المتسعة والمجال المغناطيسي للمحث، فتتولد فيها تيارات متناوبة بتردد طبيعي يعتمد على L و C.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;lc&quot;, &quot;L&quot;: 100, &quot;C&quot;: 10})">🔬 دائرة الاهتزاز: تبادل الطاقة بين المتسعة والمحث</button>
+</section>
+<section>
+<h2>سادساً: الطور حول الرنين (س10)</h2>
+<ul><li>إذا كان التردد الزاوي أكبر من الرنيني: تزداد رادة الحث وتقل رادة السعة، فتكون للدائرة خواص حثية، ومتجه الطور للفولطية الكلية يتقدم على متجه الطور للتيار.</li><li>إذا كان أصغر من الرنيني: تزداد رادة السعة، فتكون للدائرة خواص سعوية، والفولطية الكلية تتأخر عن التيار.</li><li>إذا كان يساويه: تتساوى الرادتان، فتكون الدائرة أومية، والفولطية والتيار بطور واحد.</li></ul>
+</section>
+<section>
+<h2>سابعاً: المصباح مع المتسعة ومع المحث (س11 و س12)</h2>
+<p>توهج المصباح يعتمد على التيار المار فيه، والتيار يعتمد على الممانعة بثبوت فولطية المصدر. مع المتسعة: رادة السعة تتناسب عكسياً مع التردد، فعند الترددات الزاوية العالية تقل رادة السعة وتقل الممانعة ويزداد التيار، فيكون المصباح أكثر توهجاً، وعند الترددات الواطئة تكون رادة السعة كبيرة فيقل التيار، فيكون المصباح أقل توهجاً.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;C&quot;, &quot;f&quot;: 1000, &quot;Vm&quot;: 100})">🔬 متسعة بتردد عالٍ: تيار كبير ومصباح متوهج</button>
+<p>مع المحث العكس تماماً: رادة الحث تتناسب طردياً مع التردد، فعند الترددات الزاوية الواطئة تكون رادة الحث صغيرة والتيار كبيراً، فيكون المصباح أكثر توهجاً، وعند الترددات العالية تكون رادة الحث كبيرة والتيار صغيراً، فيكون المصباح أقل توهجاً.</p>
+<button class="try" onclick="PHYS.open('ac',{&quot;mode&quot;: &quot;single&quot;, &quot;el&quot;: &quot;L&quot;, &quot;f&quot;: 1000, &quot;Vm&quot;: 100})">🔬 محث بتردد عالٍ: تيار صغير ومصباح خافت</button>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>اكتب الجواب بسلسلة سببية: التردد يزداد، فالرادة تقل أو تزداد، فالممانعة تقل أو تزداد، فالتيار يزداد أو يقل، فالتوهج يزداد أو يقل. وجاء سؤال المتسعة في ثماني دورات، وسؤال المحث في خمس دورات آخرها ألفين وستة وعشرين.</div>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li>الموجب في منحني القدرة: طاقة مختزنة من المصدر، والسالب: طاقة معادة إليه.</li><li>المحث في الفلورسنت يحد التيار دون استهلاك قدرة.</li><li>في الرنين: XL = XC، و Z = R أصغر ما يمكن، و I أعظم، و Φ = 0، و pf = 1.</li><li>pf للمقاومة واحد، وللمحث والمتسعة صفر، وللملف والمتسعة بين الصفر والواحد.</li><li>المصباح مع المتسعة أشد توهجاً بالتردد العالي، ومع المحث أشد توهجاً بالتردد الواطئ.</li></ul>
+</section>
+<nav><a href="../27/index.html">→ الصفحة 27</a><a href="../29/index.html">الصفحة 29 ←</a></nav>
+</main>
+<footer>شرح صوتي ومكتوب لصفحات ملزمة أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 28. أسئلة الفصل: القدرة الآنية، ومصباح الفلورسنت، والرنين، والتعاريف، والمصباح والتردد.
+هذه الصفحة مليئة بالأسئلة الوزارية المهمة جداً، وأحيلت أجوبتها في الملزمة إلى بنود الفصل. سنكتب هنا كل جواب كاملاً بصيغته الوزارية، مع شرح مبسط لكل منها، حتى تراجع الفصل كله من هذه الصفحة.
+أولاً: الأجزاء الموجبة والسالبة في منحني القدرة الآنية (س7).
+القدرة الآنية حاصل ضرب الفولطية الآنية في التيار الآني. في المحث الصرف والمتسعة الصرف يكون بين الفولطية والتيار تسعون درجة، فيكون حاصل الضرب موجباً في ربع الدورة وسالباً في الربع الذي يليه بالمقدار نفسه. والموجب يعني أن الطاقة تنتقل من المصدر إلى العنصر، والسالب يعني أنها ترجع من العنصر إلى المصدر. تشبيه: حساب في المصرف تودع فيه مبلغاً ثم تسحبه كاملاً، فرصيدك في النهاية صفر.
+في المحث الصرف: الأجزاء الموجبة تمثل الطاقة المختزنة في المجال المغناطيسي للمحث، المسحوبة من المصدر، والأجزاء السالبة تمثل الطاقة المعادة من المحث إلى المصدر.
+في المتسعة الصرف: الأجزاء الموجبة تمثل الطاقة المختزنة في المجال الكهربائي بين صفيحتي المتسعة أثناء شحنها، والأجزاء السالبة تمثل الطاقة المعادة من المتسعة إلى المصدر أثناء تفريغها.
+ملاحظة للامتحان: ولذلك القدرة المتوسطة في المحث الصرف أو المتسعة الصرف لدورة كاملة تساوي صفراً. جاء سؤال المحث في سبع دورات، وسؤال المتسعة في أربع دورات.
+ثانياً: لماذا يفضل المحث الصرف في مصباح الفلورسنت؟ (س8-a).
+مصباح الفلورسنت يحتاج إلى تحديد تيار التفريغ فيه، وإلا ازداد التيار وتلف المصباح. يمكن تحديده بمقاومة، لكن المقاومة تحول جزءاً كبيراً من الطاقة إلى حرارة ضائعة. أما المحث الصرف فيعيق التيار برادته، لكنه لا يستهلك طاقة، لأنه يختزنها في ربع دورة ويعيدها في الربع التالي.
+ملاحظة للامتحان: الجواب الوزاري: لأن المحث الصرف يحدد التيار برادة الحث من دون أن يستهلك قدرة، إذ القدرة المتوسطة فيه تساوي صفراً، فلا تتبدد طاقة بشكل حرارة، أما المقاومة الصرف فتستهلك قدرة وتتبدد فيها الطاقة بشكل حرارة. وهذا السؤال جاء في عشر دورات تقريباً.
+ثالثاً: مميزات دائرة رنين التوالي (س8-b).
+دائرة الرنين هي الدائرة التي يساوي فيها تردد المذبذب ترددها الطبيعي، فتستجيب له بأكبر تيار، مثل الأرجوحة التي تدفعها بإيقاعها الطبيعي فتعلو كثيراً.
+رادة الحث تساوي رادة السعة، فالرادة المحصلة صفر.
+الممانعة الكلية بأصغر مقدار وتساوي المقاومة.
+التيار بأكبر مقدار ويساوي الفولطية على المقاومة.
+متجه الطور للفولطية الكلية ومتجه الطور للتيار بطور واحد، فزاوية فرق الطور صفر.
+عامل القدرة يساوي الواحد الصحيح، والقدرة الحقيقية تساوي القدرة الظاهرية.
+فولطية المحث تساوي فولطية المتسعة وتعاكسها في الطور، وللدائرة خواص مقاومة صرف.
+رابعاً: مقدار عامل القدرة لأحمال مختلفة (س8-c).
+مقاومة صرف: عامل القدرة يساوي واحداً، لأن الفولطية والتيار بطور واحد، فزاوية فرق الطور صفر وجتا الصفر واحد.
+محث صرف: عامل القدرة صفر، لأن الفولطية تتقدم على التيار بتسعين درجة، وجتا التسعين صفر.
+متسعة صرف: عامل القدرة صفر، لأن الفولطية تتأخر عن التيار بتسعين درجة، وجتا سالب تسعين صفر.
+ملف ومتسعة على التوالي ليست في رنين: عامل القدرة أكبر من الصفر وأصغر من الواحد، لأن الملف له مقاومة، وزاوية فرق الطور محصورة بين الصفر والتسعين درجة.
+لاحظ عزيزي الطالب سر الحالة الرابعة: كلمة ملف تعني في لغة الفصل محثاً له مقاومة، بخلاف عبارة محث صرف. فوجود مقاومة الملف يجعل جزءاً من القدرة يستهلك، فلا يكون عامل القدرة صفراً. وعدم وجود الرنين يعني بقاء رادة محصلة، فلا يكون عامل القدرة واحداً. لذلك يقع بينهما. ولو كانت الدائرة نفسها في حالة رنين لصار عامل القدرة واحداً.
+عامل القدرة يساوي جتا فاي، وجتا الصفر واحد، وجتا التسعين صفر.
+خامساً: ما المقصود بـ (س9).
+عامل القدرة: نسبة القدرة الحقيقية المستهلكة في الدائرة إلى القدرة الظاهرية المجهزة لها، ويساوي جيب تمام زاوية فرق الطور بين الفولطية الكلية والتيار.
+عامل النوعية: نسبة التردد الزاوي الرنيني إلى نطاق التردد الزاوي، وهو يقيس قدرة دائرة الرنين على انتقاء تردد معين.
+المقدار المؤثر للتيار المتناوب: هو مقدار التيار المستمر الذي يولد التأثير الحراري نفسه الذي يولده التيار المتناوب في المقاومة نفسها وفي المدة الزمنية نفسها، ويساوي صفراً وسبعمئة وسبعة من ألف من المقدار الأعظم للتيار.
+التيار المؤثر يساوي التيار الأعظم على جذر اثنين، أي صفر فاصلة سبعمئة وسبعة في التيار الأعظم.
+دائرة الاهتزاز الكهرومغناطيسي: دائرة تتألف من متسعة مشحونة ومحث، مقاومتها مهملة، تتذبذب فيها الطاقة بين المجال الكهربائي بين صفيحتي المتسعة والمجال المغناطيسي للمحث، فتتولد فيها تيارات متناوبة بتردد طبيعي يعتمد على L و C.
+سادساً: الطور حول الرنين (س10).
+إذا كان التردد الزاوي أكبر من الرنيني: تزداد رادة الحث وتقل رادة السعة، فتكون للدائرة خواص حثية، ومتجه الطور للفولطية الكلية يتقدم على متجه الطور للتيار.
+إذا كان أصغر من الرنيني: تزداد رادة السعة، فتكون للدائرة خواص سعوية، والفولطية الكلية تتأخر عن التيار.
+إذا كان يساويه: تتساوى الرادتان، فتكون الدائرة أومية، والفولطية والتيار بطور واحد.
+سابعاً: المصباح مع المتسعة ومع المحث (س11 و س12).
+توهج المصباح يعتمد على التيار المار فيه، والتيار يعتمد على الممانعة بثبوت فولطية المصدر. مع المتسعة: رادة السعة تتناسب عكسياً مع التردد، فعند الترددات الزاوية العالية تقل رادة السعة وتقل الممانعة ويزداد التيار، فيكون المصباح أكثر توهجاً، وعند الترددات الواطئة تكون رادة السعة كبيرة فيقل التيار، فيكون المصباح أقل توهجاً.
+مع المحث العكس تماماً: رادة الحث تتناسب طردياً مع التردد، فعند الترددات الزاوية الواطئة تكون رادة الحث صغيرة والتيار كبيراً، فيكون المصباح أكثر توهجاً، وعند الترددات العالية تكون رادة الحث كبيرة والتيار صغيراً، فيكون المصباح أقل توهجاً.
+ملاحظة للامتحان: اكتب الجواب بسلسلة سببية: التردد يزداد، فالرادة تقل أو تزداد، فالممانعة تقل أو تزداد، فالتيار يزداد أو يقل، فالتوهج يزداد أو يقل. وجاء سؤال المتسعة في ثماني دورات، وسؤال المحث في خمس دورات آخرها ألفين وستة وعشرين.
+خلاصة الصفحة.
+الموجب في منحني القدرة: طاقة مختزنة من المصدر، والسالب: طاقة معادة إليه.
+المحث في الفلورسنت يحد التيار دون استهلاك قدرة.
+في الرنين: XL = XC، و Z = R أصغر ما يمكن، و I أعظم، و Φ = 0، و pf = 1.
+pf للمقاومة واحد، وللمحث والمتسعة صفر، وللملف والمتسعة بين الصفر والواحد.
+المصباح مع المتسعة أشد توهجاً بالتردد العالي، ومع المحث أشد توهجاً بالتردد الواطئ.</script>
+<script src="../sims.js"></script>
+<script src="../phys.js"></script>
+<script>
+const au=document.getElementById('au'),btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,useTTS=false,speaking=false;
+const txt=document.getElementById('say').textContent;
+au.addEventListener('error',()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block'});
+speechSynthesis.getVoices();
+function ttsSpeak(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+ const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز بعد؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u);speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(useTTS){if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else ttsSpeak();return}
+ if(au.paused){au.play().catch(()=>{useTTS=true;au.style.display='none';document.getElementById('nt').style.display='block';ttsSpeak()});}else{au.pause();}};
+au.onplay=()=>btn.textContent='⏸ إيقاف';au.onpause=()=>btn.textContent='▶ استمع للشرح';
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];au.playbackRate=rates[ri];
+ if(useTTS&&speaking){speechSynthesis.cancel();ttsSpeak()}};
+
+if(window.initSims&&document.querySelector('.sim'))initSims();</script>
+</body></html>
