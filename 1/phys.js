@@ -81,10 +81,11 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   }
 
   function fitCanvas(c) {
-    const r = c.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
-    const w = Math.max(10, Math.round(r.width * d)), h = Math.max(10, Math.round(r.height * d));
+    const r = c.getBoundingClientRect(), ow = c.offsetWidth || r.width, oh = c.offsetHeight || r.height;
+    const d = Math.min(4, (window.devicePixelRatio || 1) * Math.max(1, r.width / (ow || 1)));
+    const w = Math.max(10, Math.round(ow * d)), h = Math.max(10, Math.round(oh * d));
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-    return { w: r.width, h: r.height, d };
+    return { w: ow, h: oh, d };
   }
 
   const SIMS = {};
