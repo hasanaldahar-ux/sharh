@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح واجبات ص19 · الحث الكهرومغناطيسي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.95;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 30px;border-bottom:4px solid var(--or);position:relative;overflow:hidden}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+header img{position:absolute;left:10px;top:10px;width:64px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:10px 12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}.rate{background:#eee9fb;color:var(--pu)}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 12px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18.5px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+.sol{border:2px solid #e3dcfa;border-radius:14px;margin:14px 0;overflow:hidden;background:#fff}
+.sol .st{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:6px 12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sol .st span{background:var(--or);color:var(--pu);border-radius:6px;padding:0 8px;font-size:13px;align-self:center}
+.sol .sq{padding:8px 12px;background:#faf8ff;border-bottom:1px dashed #ddd}
+.sol .sb{padding:6px 12px 10px}
+.sol .ln{margin:4px 0}
+.sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
+.sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
+.sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
+.sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
+.sol .tx{margin:4px 0;color:#333}
+.sol.hidden .sb{display:none}
+.sol .show{font-family:inherit;border:0;background:#eee9fb;color:var(--pu);font-weight:700;border-radius:8px;padding:6px 14px;margin:8px 12px;cursor:pointer}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.wm{position:fixed;left:50%;top:55%;width:60vmin;transform:translate(-50%,-50%);opacity:.05;pointer-events:none;z-index:0}
+main,header{position:relative;z-index:1}
+</style></head><body>
+<img class="wm" src="../../logo.png" alt="">
+<header><img src="../../logo.png" alt=""><div class="who">أ. عبد الحسن الدهر · ملزمة الواجبات · السادس العلمي</div>
+<span class="ch">واجبات الفصل الثاني · الحث الكهرومغناطيسي · صفحة 19</span>
+<h1>المسائل المحلولة 1 و 2 و 3 للموضوع الثالث</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<div class="note" id="nt" style="display:none"></div></div>
+<section>
+<p>ثلاث مسائل: الأولى مسألة الكتاب الثانية (ملف الدراجة الهوائية)، والثانية مسألة الكتاب الثالثة (الملف المستطيل والقوة الآنية)، والثالثة إيجاد <span class="m">εmax</span> ثم القدرة.</p>
+<div class="sol"><div class="st">مسألة محلولة 1<span>مسألة 2 من الكتاب ، وزاري 2020 د1 تط ، 2014 د3 ، 2017 د1 تط خاص ، 2019 د3 تط</span></div><div class="sq">ملف لمولد دراجة هوائية قطره <span class="m">(4cm)</span> وعدد لفاته <span class="m">(50)</span> لفة يدور داخل مجال منتظم كثافة فيضه <span class="m">(1/π T)</span>، وكان أعظم مقدار للفولطية المحتثة <span class="m">(16V)</span> والقدرة العظمى المجهزة للحمل <span class="m">(12W)</span>. ما مقدار<span class="m">: 1</span>- السرعة الزاوية لنواة المولد<span class="m">. 2</span>- المقدار الأعظم للتيار في الحمل.</div><div class="sb"><div class="ln"><span class="lb">المعطيات:</span> <span class="m">D = 4 cm</span> ، <span class="m">N = 50</span> ، <span class="m">B = 1/π T</span> ، <span class="m">εmax = 16 V</span> ، <span class="m">Pmax = 12 W</span></div><div class="ln"><span class="lb">التحويلات:</span> <span class="m">r = 4/2 = 2 cm = 2×10⁻² m</span></div><div class="ln"><span class="lb">التحويلات:</span> <span class="m">A = π r² = π × (2×10⁻²)² = 4π×10⁻⁴ m²</span></div><div class="rq">المطلوب <span class="m">1</span>: السرعة الزاوية</div><div class="ln"><span class="lb">القانون:</span></div><span class="mx">εmax = N A B ω</span><span class="mx">16 = 50 × 4π×10⁻⁴ × (1/π) × ω</span><div class="tx"><span class="m">π</span> تختصر مع <span class="m">π</span>، ويبقى <span class="m">50 × 4×10⁻⁴ = 200×10⁻⁴ = 2×10⁻²</span>.</div><span class="mx">16 = 2×10⁻² ω</span><span class="mx">ω = 16 / (2×10⁻²) = 8×10²</span><div><span class="ans">ω = 800 rad/s</span></div><div class="rq">المطلوب <span class="m">2</span>: التيار الأعظم</div><div class="ln"><span class="lb">القانون:</span></div><span class="mx">Pmax = εmax Imax</span><span class="mx">12 = 16 × Imax</span><span class="mx">Imax = 12 / 16 = 3/4</span><div><span class="ans">Imax = 0.75 A</span></div><div class="sn">📌 لاحظ أن المقاومة لم تُعطَ، لذلك استعملنا صيغة القدرة التي فيها <span class="m">εmax</span> و <span class="m">Imax</span>.</div></div></div>
+<div class="sol"><div class="st">مسألة محلولة 2<span>مسألة 3 من الكتاب ، وزاري 2013 ت</span></div><div class="sq">ملف سلكي مستطيل عدد لفاته <span class="m">(50)</span> وأبعاده <span class="m">(4cm , 10cm)</span> يدور بسرعة زاوية <span class="m">(15π rad/s)</span> في مجال منتظم كثافة فيضه <span class="m">(0.8 Wb/m²)</span>. احسب<span class="m">: 1</span>- المقدار الأعظم للقوة الدافعة المحتثة<span class="m">. 2</span>- القوة الدافعة الآنية بعد <span class="m">(1/90 s)</span> من وضع الصفر.</div><div class="sb"><div class="ln"><span class="lb">المعطيات:</span> <span class="m">N = 50</span> ، <span class="m">a = 4 cm</span> ، <span class="m">b = 10 cm</span> ، <span class="m">ω = 15π rad/s</span> ، <span class="m">B = 0.8 T</span> ، <span class="m">t = 1/90 s</span></div><div class="ln"><span class="lb">التحويلات:</span> <span class="m">A = a × b = 4×10⁻² × 10×10⁻² = 40×10⁻⁴ m² = 4×10⁻³ m²</span></div><div class="rq">المطلوب <span class="m">1</span>: القوة الدافعة العظمى</div><div class="ln"><span class="lb">القانون:</span></div><span class="mx">εmax = N A B ω</span><span class="mx">εmax = 50 × 4×10⁻³ × 0.8 × 15π</span><span class="mx">εmax = 0.2 × 0.8 × 15π = 0.16 × 15π</span><div><span class="ans">εmax = 2.4π V ≈ 7.54 V</span></div><div class="rq">المطلوب <span class="m">2</span>: القوة الدافعة الآنية</div><div class="ln"><span class="lb">التحويلات:</span> <span class="m">ωt = 15π × (1/90) = π/6 rad = 30°</span></div><div class="ln"><span class="lb">القانون:</span></div><span class="mx">εinst = εmax sin(ωt)</span><span class="mx">εinst = 2.4π × sin30° = 2.4π × 0.5</span><div><span class="ans">εinst = 1.2π V ≈ 3.77 V</span></div><div class="sn">📌 بعد <span class="m">1/90</span> ثانية دار الملف <span class="m">30°</span> فقط، فكانت القوة الدافعة نصف قيمتها العظمى.</div></div></div>
+<div class="sol"><div class="st">مسألة محلولة 3<span>وزاري 2022 د2 تط ، 2013 د1 خاص ، 2016 د1 ، 2017 د3 تط خاص</span></div><div class="sq">ملف لمولد دائري مساحته <span class="m">(4π×10⁻⁴ m²)</span> وعدد لفاته <span class="m">(60)</span> يدور في مجال منتظم كثافة فيضه <span class="m">(1/π T)</span> بسرعة زاوية <span class="m">(500 rad/s)</span>، وكان المقدار الأعظم للتيار في الحمل <span class="m">(0.5A)</span>. جد<span class="m">: 1</span>- أعظم فولطية محتثة<span class="m">. 2</span>- القدرة العظمى المجهزة للحمل.</div><div class="sb"><div class="ln"><span class="lb">المعطيات:</span> <span class="m">A = 4π×10⁻⁴ m²</span> ، <span class="m">N = 60</span> ، <span class="m">B = 1/π T</span> ، <span class="m">ω = 500 rad/s</span> ، <span class="m">Imax = 0.5 A</span></div><div class="rq">المطلوب <span class="m">1</span>: أعظم فولطية</div><div class="ln"><span class="lb">القانون:</span></div><span class="mx">εmax = N A B ω</span><span class="mx">εmax = 60 × 4π×10⁻⁴ × (1/π) × 500</span><span class="mx">εmax = 60 × 4×10⁻⁴ × 500 = 240×10⁻⁴ × 500</span><div><span class="ans">εmax = 12 V</span></div><div class="rq">المطلوب <span class="m">2</span>: القدرة العظمى</div><div class="ln"><span class="lb">القانون:</span></div><span class="mx">Pmax = εmax Imax</span><span class="mx">Pmax = 12 × 0.5</span><div><span class="ans">Pmax = 6 W</span></div><div class="sn">📌 المساحة هنا جاهزة بالمتر المربع، فلا حاجة لحساب نصف القطر.</div></div></div>
+</section>
+<nav><a href="../18/">→ الصفحة 18</a><a href="../20/">الصفحة 20 ←</a></nav>
+</main>
+<footer>شرح ملزمة الواجبات · أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 19 من ملزمة واجبات الفصل الثاني. المسائل المحلولة 1 و 2 و 3 للموضوع الثالث.
+ثلاث مسائل: الأولى مسألة الكتاب الثانية (ملف الدراجة الهوائية)، والثانية مسألة الكتاب الثالثة (الملف المستطيل والقوة الآنية)، والثالثة إيجاد εmax ثم القدرة.
+مسألة محلولة 1. ملف لمولد دراجة هوائية قطره (4cm) وعدد لفاته (50) لفة يدور داخل مجال منتظم كثافة فيضه (1/π T)، وكان أعظم مقدار للفولطية المحتثة (16V) والقدرة العظمى المجهزة للحمل (12W). ما مقدار: 1- السرعة الزاوية لنواة المولد. 2- المقدار الأعظم للتيار في الحمل.
+المطلوب 1: السرعة الزاوية
+π تختصر مع π، ويبقى 50 × 4×10⁻⁴ = 200×10⁻⁴ = 2×10⁻².
+المطلوب 2: التيار الأعظم
+لاحظ أن المقاومة لم تُعطَ، لذلك استعملنا صيغة القدرة التي فيها εmax و Imax.
+مسألة محلولة 2. ملف سلكي مستطيل عدد لفاته (50) وأبعاده (4cm , 10cm) يدور بسرعة زاوية (15π rad/s) في مجال منتظم كثافة فيضه (0.8 Wb/m²). احسب: 1- المقدار الأعظم للقوة الدافعة المحتثة. 2- القوة الدافعة الآنية بعد (1/90 s) من وضع الصفر.
+المطلوب 1: القوة الدافعة العظمى
+المطلوب 2: القوة الدافعة الآنية
+بعد 1/90 ثانية دار الملف 30° فقط، فكانت القوة الدافعة نصف قيمتها العظمى.
+مسألة محلولة 3. ملف لمولد دائري مساحته (4π×10⁻⁴ m²) وعدد لفاته (60) يدور في مجال منتظم كثافة فيضه (1/π T) بسرعة زاوية (500 rad/s)، وكان المقدار الأعظم للتيار في الحمل (0.5A). جد: 1- أعظم فولطية محتثة. 2- القدرة العظمى المجهزة للحمل.
+المطلوب 1: أعظم فولطية
+المطلوب 2: القدرة العظمى
+المساحة هنا جاهزة بالمتر المربع، فلا حاجة لحساب نصف القطر.</script>
+<script>
+const btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,speaking=false;
+const txt=document.getElementById('say').textContent;speechSynthesis.getVoices();
+function chunks(t){const out=[];let cur='';for(const s of t.split(/(?<=[.؟!:\n])/)){if((cur+s).length>220){if(cur)out.push(cur);cur=s}else cur+=s}if(cur)out.push(cur);return out}
+function tts(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const cs=chunks(txt);cs.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ if(i==cs.length-1)u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u)});speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else tts()};
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];if(speaking){speechSynthesis.cancel();tts()}};
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+document.querySelectorAll('.sol .show').forEach(b=>b.onclick=()=>{const s=b.closest('.sol');s.classList.toggle('hidden');b.textContent=s.classList.contains('hidden')?'👁 أظهر الحل':'🙈 أخفِ الحل'});
+</script>
+</body></html>
