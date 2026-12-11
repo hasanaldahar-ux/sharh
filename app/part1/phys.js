@@ -783,7 +783,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const mat = () => MATS.find(m => m[0] === S.mat);
     const keff = () => 1 + (mat()[2] - 1) * S.ins;
     const C = () => keff() * EPS * (S.A * 1e-4) / (S.d * 1e-3);
-    function sync() { bConn.textContent = S.conn ? '🔌 افصل البطارية' : '🔌 صِل البطارية'; bConn.className = 'ph-btn ' + (S.conn ? 'on' : ''); bIns.textContent = S.insT > 0.5 ? '⬅ أخرج العازل' : '➡ أدخل العازل'; const pol = mat()[4] === 'p'; bPol.classList.toggle('on', pol); bNon.classList.toggle('on', !pol); }
+    function sync() { bConn.textContent = S.conn ? '② افصل البطارية وضع الفولطميتر' : '① أعد الشحن بالبطارية'; bConn.className = 'ph-btn ' + (S.conn ? 'on' : ''); bIns.textContent = S.insT > 0.5 ? '⬅ أخرج العازل' : '➡ أدخل العازل'; const pol = mat()[4] === 'p'; bPol.classList.toggle('on', pol); bNon.classList.toggle('on', !pol); }
     ready = true; sync(); S.Q = C() * S.V;
     const hist = [];
     function cap() {
@@ -814,7 +814,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         const yTop = 95, hPl = hFull - sh, cy = yTop + sh + hPl / 2, cyL = yTop + hFull / 2, cyR = yTop + sh + hFull / 2;
         const dv = S.Q / C(), E = dv / (S.d * 1e-3), Evac = S.Q / (EPS * S.A * 1e-4);
         const m = mat();
-        const { xL, xR } = drawCap(g, cx, cy, hPl, gap, { ins: S.ins, mat: m, t: S.t, Efrac: S.al, Eshow: Math.min(1, E / 6e5), qFrac: Math.min(1, S.Q / 2.5e-7) });
+        const { xL, xR } = drawCap(g, cx, cy, hPl, gap, { ins: S.ins, mat: m, t: S.t, Efrac: S.al, Eshow: Math.min(1, E / 1.2e5), qFrac: Math.min(1, S.Q / 4e-8) });
         // non-facing parts of the two plates (no field between them)
         g.fillStyle = '#cbd5e1'; if (sh > 0.5) { g.fillRect(xL - 8, yTop, 8, sh); g.fillRect(xR, yTop + hFull, 8, sh); }
         if (sh > 6) { g.setLineDash([5, 4]); g.strokeStyle = 'rgba(148,163,184,.55)'; g.lineWidth = 1; g.strokeRect(xR, yTop, 8, sh); g.setLineDash([]);
@@ -824,17 +824,22 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         if (S.broke > 1.6) spark(g, xL, xR, cy, S.t);
         // circuit: battery below with switch
         const yb = yTop + 2 * hFull + 50; g.strokeStyle = '#a5b4fc'; g.lineWidth = 2.5;
-        g.beginPath(); g.moveTo(xL - 4, cyL); g.lineTo(xL - 60, cyL); g.lineTo(xL - 60, yb); g.lineTo(cx - 18, yb); g.moveTo(cx + 18, yb); g.lineTo(xR + 80, yb); g.lineTo(xR + 80, cyR); g.lineTo(xR + 4, cyR); g.stroke();
-        // switch gap
-        if (!S.conn) { g.fillStyle = '#0b1022'; g.fillRect(xR + 70, cyR + 20, 20, 40); g.strokeStyle = '#a5b4fc'; g.beginPath(); g.moveTo(xR + 80, cyR + 60); g.lineTo(xR + 105, cyR + 30); g.stroke(); H.text(g, 'مفصولة', xR + 120, cyR + 45, { s: 12, c: '#fca5a5' }); }
-        g.strokeStyle = '#fde68a'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 8, yb - 18); g.lineTo(cx - 8, yb + 18); g.moveTo(cx + 8, yb - 10); g.lineTo(cx + 8, yb + 10); g.stroke();
-        H.text(g, '+', cx - 20, yb - 22, { s: 15, c: '#f87171' }); H.text(g, '−', cx + 20, yb - 22, { s: 15, c: '#60a5fa' }); H.text(g, 'بطارية ' + S.V + ' V', cx, yb + 30, { s: 12, c: '#fde68a' });
-        // voltmeter on top
-        const vy = yTop - 50; g.strokeStyle = '#64748b'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(xL - 4, yTop); g.lineTo(xL - 4, vy); g.lineTo(cx - 24, vy); g.moveTo(cx + 24, vy); g.lineTo(xR + 4, vy); g.lineTo(xR + 4, yTop + sh); g.stroke();
-        g.beginPath(); g.arc(cx, vy, 24, 0, 7); g.fillStyle = '#0b1023'; g.fill(); g.strokeStyle = '#4ade80'; g.lineWidth = 2; g.stroke(); H.text(g, 'V', cx, vy + 9, { s: 11, c: '#4ade80' }); H.text(g, dv.toFixed(0), cx, vy - 5, { s: 13, c: '#4ade80', dir: 'ltr' });
+        // step 1: battery charges the plates; step 2: battery removed and a voltmeter put in its place (as in the book)
+        const gw = S.conn ? 18 : 30;
+        g.beginPath(); g.moveTo(xL - 4, cyL); g.lineTo(xL - 60, cyL); g.lineTo(xL - 60, yb); g.lineTo(cx - gw, yb); g.moveTo(cx + gw, yb); g.lineTo(xR + 80, yb); g.lineTo(xR + 80, cyR); g.lineTo(xR + 4, cyR); g.stroke();
+        if (S.conn) {
+          g.strokeStyle = '#fde68a'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 8, yb - 18); g.lineTo(cx - 8, yb + 18); g.moveTo(cx + 8, yb - 10); g.lineTo(cx + 8, yb + 10); g.stroke();
+          H.text(g, '+', cx - 20, yb - 22, { s: 15, c: '#f87171' }); H.text(g, '−', cx + 20, yb - 22, { s: 15, c: '#60a5fa' }); H.text(g, 'بطارية ' + S.V + ' V', cx, yb + 30, { s: 12, c: '#fde68a' });
+        } else {
+          g.beginPath(); g.arc(cx, yb, 30, 0, 7); g.fillStyle = '#0b1023'; g.fill(); g.strokeStyle = '#4ade80'; g.lineWidth = 2.5; g.stroke();
+          H.text(g, 'V', cx, yb + 13, { s: 12, c: '#4ade80', dir: 'ltr' }); H.text(g, dv.toFixed(0), cx, yb - 6, { s: 15, c: '#4ade80', dir: 'ltr' });
+          H.text(g, '+', cx - 40, yb - 20, { s: 14, c: '#f87171' }); H.text(g, '−', cx + 40, yb - 20, { s: 14, c: '#60a5fa' });
+          H.text(g, 'فولطميتر: ' + dv.toFixed(1) + ' V', cx, yb + 46, { s: 13, c: '#4ade80' });
+        }
+        H.text(g, S.conn ? 'الخطوة 1: شحن المتسعة بربطها بالبطارية' : 'الخطوة 2: فُصلت البطارية ورُبط بدلها فولطميتر بين الصفيحتين', cx, yTop - 52, { s: 14, c: '#facc15' });
         H.text(g, 'd', cx, cy + hPl / 2 + 16, { s: 13, c: '#cbd5ff', dir: 'ltr' }); H.arrow(g, cx - 10, cy + hPl / 2 + 16, xL + 2, cy + hPl / 2 + 16, '#94a3b8', 1, 5); H.arrow(g, cx + 10, cy + hPl / 2 + 16, xR - 2, cy + hPl / 2 + 16, '#94a3b8', 1, 5);
         if (S.ins > 0.05) H.text(g, 'E⃗k = E⃗ + E⃗d', cx, cy - hPl / 2 - 12, { s: 12, c: '#c4b5fd', dir: 'ltr' });
-        if (S.ins > 0.5) H.text(g, m[4] === 'p' ? (S.al > 0.8 ? 'جزيئات قطبية: اصطفّت ثنائيات القطب مع المجال' : 'جزيئات قطبية: ثنائيات قطب دائمية تدور لتصطف مع المجال') : (S.al > 0.3 ? 'جزيئات غير قطبية: تحوّل كل جزيء إلى ثنائي قطب كهربائي' : 'جزيئات غير قطبية: مركز الشحنة الموجبة ينطبق على مركز السالبة'), cx, yTop + 2 * hFull + 18, { s: 13, c: m[4] === 'p' ? '#7dd3fc' : '#c4b5fd' });
+        if (S.ins > 0.5) H.text(g, m[4] === 'p' ? (S.al > 0.8 ? 'جزيئات قطبية: اصطفّت ثنائيات القطب مع المجال' : 'جزيئات قطبية: ثنائيات قطب دائمية تدور لتصطف مع المجال') : (S.al > 0.3 ? 'جزيئات غير قطبية: تحوّل كل جزيء إلى ثنائي قطب كهربائي' : 'جزيئات غير قطبية: مركز الشحنة الموجبة ينطبق على مركز السالبة'), cx, cy + hPl / 2 + 40, { s: 13, c: m[4] === 'p' ? '#7dd3fc' : '#c4b5fd' });
         M.C.textContent = fmtC(C()); M.Q.textContent = fmtQ(S.Q); M.V.textContent = dv.toFixed(1) + ' V'; M.E.textContent = fmtE(E); M.U.textContent = fmtJ(0.5 * C() * dv * dv);
         api.cap(cap());
         const P = H.plot(G, { x0: Math.max(0, S.t - 12), x1: Math.max(12, S.t), y0: 0, y1: Math.max(10, ...hist.map(p => p[1])) * 1.15, xl: 't (s)', yl: 'ΔV (V)' });
