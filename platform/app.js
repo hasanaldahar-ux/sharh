@@ -425,7 +425,10 @@
 
   /* ------------------------- المختبر ------------------------- */
   const LABS = [
-    ["cap", 1, "المتسعة", "السعة والعازل والشحن والتفريغ وربط المتسعات"],
+    ["cap", 1, "الموصل الكروي", "سعة الموصل المنفرد وحد انهيار الهواء", 0, "sphere"],
+    ["cap", 1, "المتسعة", "ربط المتسعات على التوالي والتوازي", 0, "combo"],
+    ["cap", 1, "العوامل المؤثرة في السعة", "المساحة والبعد والعازل وتجربة فاراداي", 0, "geom"],
+    ["cap", 1, "الشحن والتفريغ", "دائرة الشحن والتفريغ والمصباح والكلفانوميتر", 0, "charge"],
     ["induct", 2, "الحث الكهرومغناطيسي", "فراداي ولنز، الساق المتحركة، المولد والمحرك"],
     ["field", 2, "الشحنة في المجالين", "القوة الكهربائية وقوة لورنز على الشحنة"],
     ["ac", 3, "التيار المتناوب", "RLC والرنين والقدرة"],
@@ -444,10 +447,10 @@
   ];
   const loaded = {};
   function loadJs(src) { return loaded[src] || (loaded[src] = new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { delete loaded[src]; no(new Error("تعذّر تحميل المختبر")); }; document.head.appendChild(s); })); }
-  async function openLab(name, is3d) {
+  async function openLab(name, is3d, mode, title, sub) {
     const base = (C.bookBase || "../app/") + "part1/";
     toast("جارٍ تجهيز التجربة…");
-    try { if (is3d) { await loadJs(base + "lab3d.js"); LAB3D.open(name); } else { await loadJs(base + "phys.js"); PHYS.open(name); } $("#toast").hidden = true; }
+    try { if (is3d) { await loadJs(base + "lab3d.js"); LAB3D.open(name); } else { await loadJs(base + "phys.js"); PHYS.open(name, mode ? { mode, only: 1, title, sub } : null); } $("#toast").hidden = true; }
     catch (e) { toast(e.message); }
   }
   async function pageLab(ch) {
@@ -455,8 +458,8 @@
     const list = LABS.filter((l) => !ch || l[1] === ch);
     view.innerHTML = `<h1>المختبر</h1><p class="mute">جرّب الظاهرة بيدك: غيّر القيم وراقب النتيجة.</p>
       <div class="seg"><a href="#/lab" class="${ch ? "" : "on"}">الكل</a>${idx.filter((c) => LABS.some((l) => l[1] === c.ch)).map((c) => `<a href="#/lab/${c.ch}" class="${ch === c.ch ? "on" : ""}">${chN(c.ch)}</a>`).join("")}</div>
-      ${list.length ? `<div class="tiles">${list.map((l) => `<button class="lab" data-n="${l[0]}" data-3="${l[4] ? 1 : ""}"><span class="n">${chN(l[1])}</span>${IC.atom}<b>${l[2]}</b><small>${l[3]}</small></button>`).join("")}</div>` : `<div class="card"><p>تجارب هذا الفصل داخل الشرح التفاعلي: افتح صفحة الموضوع واضغط على الشكل.</p></div>`}`;
-    view.querySelectorAll(".lab").forEach((b) => (b.onclick = () => openLab(b.dataset.n, !!b.dataset["3"])));
+      ${list.length ? `<div class="tiles">${list.map((l) => `<button class="lab" data-n="${l[0]}" data-3="${l[4] ? 1 : ""}" data-m="${l[5] || ""}"><span class="n">${chN(l[1])}</span>${IC.atom}<b>${l[2]}</b><small>${l[3]}</small></button>`).join("")}</div>` : `<div class="card"><p>تجارب هذا الفصل داخل الشرح التفاعلي: افتح صفحة الموضوع واضغط على الشكل.</p></div>`}`;
+    view.querySelectorAll(".lab").forEach((b) => (b.onclick = () => { const l = list.find((x) => x[0] === b.dataset.n && (x[5] || "") === b.dataset.m); openLab(b.dataset.n, !!b.dataset["3"], b.dataset.m, l[2], l[3]); }));
   }
 
   /* ------------------------- التدريب والامتحانات ------------------------- */
