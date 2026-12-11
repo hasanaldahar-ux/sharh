@@ -156,7 +156,7 @@ try {
       throttle('setup:' . ip(), 10, 3600, 'محاولات كثيرة، انتظر ساعة');
       if (!hash_equals(trim(file_get_contents($f)), strtoupper($s('code', 20)))) { hit('setup:' . ip()); fail('رمز الإعداد غير صحيح. تجده في الملف SETUP-CODE.txt داخل مجلد بيانات المنصة'); }
       $ph = norm_phone($s('phone')); $pw = (string) ($in['password'] ?? '');
-      if (strlen($pw) < 8) fail('كلمة مرور الأستاذ ٨ أحرف على الأقل');
+      $pw = latin($pw); if (strlen($pw) < 4) fail('كلمة مرور الأستاذ ٤ أرقام على الأقل');
       q("INSERT INTO users (kind, name, phone, pass) VALUES ('teacher', ?, ?, ?)", [$s('name') ?: 'الأستاذ', $ph, password_hash($pw, PASSWORD_DEFAULT)]);
       @unlink($f);
       out(new_session((int) db()->lastInsertId()));
@@ -177,8 +177,10 @@ try {
       $ph = norm_phone($s('phone')); $pw = (string) ($in['password'] ?? '');
       throttle('in:' . $ph, 8, 900, 'محاولات خاطئة كثيرة، انتظر ربع ساعة');
       throttle('inip:' . ip(), 40, 900, 'محاولات خاطئة كثيرة، انتظر ربع ساعة');
+      throttle('inday:' . $ph, 20, 86400, 'أُغلق الدخول لهذا الرقم يوماً كاملاً بسبب محاولات خاطئة كثيرة');
       $u = row('SELECT * FROM users WHERE phone = ?', [$ph]);
-      if (!$u || !$u['pass'] || !password_verify($pw, $u['pass'])) { hit('in:' . $ph); hit('inip:' . ip()); fail('رقم الهاتف أو كلمة المرور غير صحيحة'); }
+      if ($u && $u['kind'] === 'teacher') $pw = latin($pw);
+      if (!$u || !$u['pass'] || !password_verify($pw, $u['pass'])) { hit('in:' . $ph); hit('inip:' . ip()); hit('inday:' . $ph); fail('رقم الهاتف أو كلمة المرور غير صحيحة'); }
       if (password_needs_rehash($u['pass'], PASSWORD_DEFAULT)) q('UPDATE users SET pass = ? WHERE id = ?', [password_hash($pw, PASSWORD_DEFAULT), $u['id']]);
       out(new_session((int) $u['id']));
     }
