@@ -1,3 +1,4 @@
+(function(){var st=document.createElement('style');st.textContent='html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.pgsims{top:12px!important;left:338px!important}.pgsims .tog{width:34px;height:34px;padding:0!important;font-size:17px!important;display:grid;place-items:center;border-radius:50%!important}.pgsims:not(.closed){background:rgba(255,255,255,.96);padding:6px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}@media(max-width:820px){.ph-view{height:50vh!important}.ph-cap{font-size:12.5px!important;line-height:1.55!important;padding:5px 9px!important}}';document.head.appendChild(st)})();
 /* BIGZ */(function(){function z(){var w=innerWidth,h=innerHeight,k=Math.max(1,Math.min(3,Math.min(w/1500,h/850)));document.documentElement.style.setProperty('--z',k.toFixed(3))}z();addEventListener('resize',z)})();
 // Interactive malzama viewer (full part): fit pages, chapter jump, question -> 3D lab links, per-page 2D/3D simulation chips
 (function () {
@@ -62,7 +63,7 @@
   const LINKS = window.BOOK_LINKS || [], PS = window.PAGE_SIMS || {}, FIGS = window.BOOK_FIGS || {};
   function setup(pg) {
     if (pg._done) return; pg._done = 1;
-    const src = pg.dataset.src || '', key = src.slice(0, 5), inner = pg.firstElementChild;
+    const src = pg.dataset.src || '', key = src.slice(0, 5), inner = pg.querySelector(':scope > :not(.pgqr)') || pg.firstElementChild;
     LINKS.filter(l => src.startsWith(l.page)).forEach(l => {
       const els = deepest(pg, l.text); if (!els.length) { console.warn('no match', l.page, l.text); return; }
       (l.all ? els : els.slice(0, 1)).forEach(el => {
@@ -73,7 +74,7 @@
     });
     if (PS[key]) {
       const box = document.createElement('div'); box.className = 'pgsims closed';
-      const tg = document.createElement('button'); tg.className = 'tog'; tg.textContent = '🔬 محاكاة الصفحة (' + PS[key].length + ')';
+      const tg = document.createElement('button'); tg.className = 'tog'; tg.textContent = '🔬'; tg.title = 'محاكاة الصفحة (' + PS[key].length + ')';
       tg.onclick = ev => { ev.stopPropagation(); box.classList.toggle('closed'); }; box.appendChild(tg);
       PS[key].forEach(s => { const b = document.createElement('button'); b.textContent = '🔬 ' + s.label;
         b.onclick = ev => { ev.stopPropagation(); box.classList.add('closed'); runS(s); }; box.appendChild(b); });

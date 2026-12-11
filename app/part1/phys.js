@@ -119,8 +119,8 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     cur = { stop() { cancelAnimationFrame(raf); } };
     const loop = t => {
       const dt = Math.max(0, Math.min(0.05, (t - last) / 1000)); last = Math.max(last, t);
-      const f = fitCanvas(cv); ctx.setTransform(f.d, 0, 0, f.d, 0, 0);
-      if (inst) { if (!paused) inst.step(dt); inst.draw(ctx, f.w, f.h); }
+      const f = fitCanvas(cv), VW = 820, sc = f.w < VW ? f.w / VW : 1; ctx.setTransform(f.d * sc, 0, 0, f.d * sc, 0, 0);
+      if (inst) { if (!paused) inst.step(dt); inst.draw(ctx, f.w / sc, f.h / sc); }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
