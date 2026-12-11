@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');
-const TAGS=['سؤال','تعريف','علل','ماذا يحصل','علام يعتمد','قارن','صح/خطأ','ما الفائدة','ارسم','اختر','اشتق','نشاط'];
+const TAGS=['فكّر','النوع a','النوع b','النوع c','النوع d','سؤال','تعريف','علل','ماذا يحصل','علام يعتمد','قارن','صح/خطأ','ما الفائدة','ارسم','اختر','اشتق','نشاط'];
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const all={};
 for (const part of ['part1','part2']){
 await p.goto(`http://localhost:8765/app/${part}/index.html`);await p.waitForTimeout(2500);
@@ -17,12 +17,22 @@ const r=await p.evaluate((TAGS)=>{
      continue;}
    const st=s.getAttribute('style')||''; const tag=s.textContent.trim();
    if(!TAGS.includes(tag)||!/border-radius: 4px/.test(st)) continue;
+   const tag0=tag.startsWith('النوع')?'وضّح':tag;
    const qd=s.parentElement; let q=qd.textContent.trim().slice(tag.length).trim();
    let src=''; const k=q.indexOf('وزاري'); if(k>0&&/\d{4}/.test(q.slice(k))){src=q.slice(k).trim();q=q.slice(0,k).trim();}
-   const ans=qd.nextElementSibling||qd.parentElement.nextElementSibling; let a='',ah='';
+   let ans=qd.nextElementSibling||qd.parentElement.nextElementSibling; let a='',ah='';
    if(ans){ a=ans.textContent.trim(); ah=ans.outerHTML; }
+   else { // answer is the following blocks of an outer ancestor (e.g. list of sub-types)
+     let e=qd; while(e&&e.tagName!=='MAIN'&&!e.nextElementSibling) e=e.parentElement;
+     const isQ=x=>[...x.querySelectorAll('span')].some(z=>/border-radius: 4px/.test(z.getAttribute('style')||'')&&TAGS.includes(z.textContent.trim())&&!z.textContent.trim().startsWith('النوع'));
+     const isH=x=>[...x.querySelectorAll('span')].some(z=>/^\d+-\d+$/.test(z.textContent.replace(/\s/g,'')));
+     let n=(e&&e.tagName!=='MAIN')?e.nextElementSibling:null, k=0;
+     if(!n){ const nx=pg.nextElementSibling; const mn=nx&&nx.querySelector('main'); if(mn){ n=mn.firstElementChild; while(n&&n.children.length===1&&!n.textContent.trim().startsWith('الجواب')&&n.firstElementChild&&n.firstElementChild.children.length) n=n.firstElementChild; } }
+     while(n&&k<8&&!isQ(n)&&!isH(n)){ a+=' '+n.textContent.trim(); ah+=n.outerHTML; n=n.nextElementSibling; k++; }
+     a=a.trim();
+   }
    let opts=null;
-   res.push({ch,page:m[2],topic:topic?topic.num:'',ttitle:topic?topic.title:'',tag,q,src,a:a.slice(0,300),ah});
+   res.push({ch,page:m[2],topic:topic?topic.num:'',ttitle:topic?topic.title:'',tag:tag0,q,src,a:a.slice(0,300),ah});
   }
  }
  return res;},TAGS);
