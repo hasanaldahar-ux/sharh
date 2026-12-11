@@ -6,7 +6,7 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ar = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
   let INDEX = null;
-  const index = async () => INDEX || (INDEX = await (await fetch("content/index.json")).json());
+  const index = async () => INDEX || (INDEX = await A.index());
   // الأسطر التي فيها معادلات لاتينية تُعرض من اليسار
   const line = (t) => /^[\x20-\x7E×−√²³⁻¹⁰⁴⁵⁶⁷⁸⁹ΩωπφθλμεΔΦ⟹≈±°·()\[\]]+$/.test(t.trim()) ? '<span class="m">' + esc(t) + "</span>" : "<p>" + esc(t) + "</p>";
   // جواب نموذجي: الأسطر التي تبدأ بـ | تُعرض جدولاً، و[chips: …] سنوات ورود السؤال
@@ -28,6 +28,7 @@
   function header() {
     const u = A.user();
     $("#demo").hidden = A.mode !== "demo";
+    if (A.mode === "classroom") { $("#who").innerHTML = '<span class="small">نسخة الصف · تعمل بدون إنترنت</span>'; return; }
     $("#who").innerHTML = u ? esc(u.kind === "teacher" ? "الأستاذ" : u.name.split(" ")[0]) + ' <button id="out">خروج</button>' : "";
     const o = $("#out"); if (o) o.onclick = async () => { await A.signOut(); go("#/login"); };
   }
@@ -140,15 +141,16 @@
     const best = {}; atts.forEach((a) => { const p = Math.round((100 * a.score) / a.total); best[a.chapter] = Math.max(best[a.chapter] || 0, p); });
     const avg = atts.length ? Math.round(atts.reduce((s, a) => s + (100 * a.score) / a.total, 0) / atts.length) : 0;
     const needCard = u.kind === "public" && open.length < 9;
-    view.innerHTML = `<h1>أهلاً ${esc(u.name.split(" ")[0])}</h1>
-      <div class="stats"><div><b>${ar(atts.length)}</b>اختبار أنجزته</div><div><b>${atts.length ? ar(avg) + "٪" : "—"}</b>معدل درجاتك</div><div><b>${ar(open.length)} / ٩</b>فصول مفتوحة</div></div>
+    const cls = A.mode === "classroom";
+    view.innerHTML = `<h1>${cls ? "فيزياء السادس العلمي" : "أهلاً " + esc(u.name.split(" ")[0])}</h1>
+      ${cls ? `<p class="mute">اختر الفصل: الشرح التفاعلي والمختبرات، ثم اختبار الصف.</p>` : `<div class="stats"><div><b>${ar(atts.length)}</b>اختبار أنجزته</div><div><b>${atts.length ? ar(avg) + "٪" : "—"}</b>معدل درجاتك</div><div><b>${ar(open.length)} / ٩</b>فصول مفتوحة</div></div>`}
       ${needCard ? `<a class="act" href="#/activate"><span class="i">🎟️</span><span><b>فعّل كارت الاشتراك</b><span>اشترِ الكارت من المكتبة واكتب رقمه هنا لتفتح بقية الفصول</span></span></a>` : ""}
       ${u.kind === "teacher" ? `<a class="act" href="#/teacher"><span class="i">📊</span><span><b>لوحة الأستاذ</b><span>الطلاب ودرجاتهم، وطباعة الكارتات</span></span></a>` : ""}
       <h2>الفصول</h2>
       <div class="grid">${idx.map((c) => {
         const lock = !open.includes(c.ch);
         return `<a class="ch${lock ? " lock" : ""}" href="${lock ? "#/activate" : "#/ch/" + c.ch}"><span class="n">الفصل ${ar(c.ch)}</span><b>${esc(c.title)}</b>
-          <div class="bar"><i style="width:${best[c.ch] || 0}%"></i></div><span class="small mute">${lock ? "يُفتح بالكارت" : best[c.ch] != null ? "أفضل درجة " + ar(best[c.ch]) + "٪" : "لم تبدأ بعد"}</span></a>`;
+          ${cls ? `<span class="small mute">${ar(c.mcq)} سؤال اختيار من متعدد</span>` : `<div class="bar"><i style="width:${best[c.ch] || 0}%"></i></div><span class="small mute">${lock ? "يُفتح بالكارت" : best[c.ch] != null ? "أفضل درجة " + ar(best[c.ch]) + "٪" : "لم تبدأ بعد"}</span>`}</a>`;
       }).join("")}</div>`;
   }
 
@@ -157,7 +159,7 @@
     const c = idx.find((x) => x.ch === ch); if (!c) return go("#/home");
     if (!open.includes(ch)) return go("#/activate");
     const bookPage = ch === 1 ? "N1Logo.dc.html" : "N" + ch + "P03.dc.html";
-    const book = (C.bookBase || "../app/") + "part" + c.part + "/#" + bookPage;
+    const book = (C.bookBase || "../app/") + "part" + c.part + "/index.html#" + bookPage;
     const mine = atts.filter((a) => a.chapter === ch);
     const kinds = { mcq: "اختيار من متعدد", theory: "أسئلة الإنشاء", prob: "المسائل" };
     view.innerHTML = `<p><a href="#/home">→ الفصول</a></p><h1>الفصل ${ar(ch)}: ${esc(c.title)}</h1>
@@ -165,8 +167,8 @@
       ${c.mcq ? `<a class="act" href="#/quiz/${ch}/mcq"><span class="i">📝</span><span><b>اختبار الاختيار من متعدد</b><span>${ar(Math.min(10, c.mcq))} أسئلة في كل مرة، مع شرح كل جواب · يُصحَّح فوراً</span></span></a>` : ""}
       ${c.theory ? `<a class="act" href="#/quiz/${ch}/theory"><span class="i">✍️</span><span><b>أسئلة الإنشاء والتعاريف</b><span>${ar(c.theory)} سؤالاً وزارياً: أجب في ذهنك أو على الورق، ثم قارن بالجواب النموذجي</span></span></a>` : ""}
       ${c.prob ? `<a class="act" href="#/quiz/${ch}/prob"><span class="i">🧮</span><span><b>المسائل</b><span>${ar(c.prob)} مسائل بالحل الكامل: حلّ على الورق ثم قارن</span></span></a>` : ""}
-      <h2>محاولاتك في هذا الفصل</h2>
-      ${mine.length ? `<div class="tw"><table><tr><th>النوع</th><th>الدرجة</th><th>التاريخ</th></tr>${mine.slice(0, 15).map((a) => `<tr><td>${kinds[a.kind]}</td><td>${ar(a.score)} من ${ar(a.total)}</td><td>${new Date(a.created_at).toLocaleDateString("ar-IQ")}</td></tr>`).join("")}</table></div>` : `<p class="mute">لا محاولات بعد. ابدأ بالشرح ثم جرّب الاختبار.</p>`}`;
+      ${A.mode === "classroom" ? "" : `<h2>محاولاتك في هذا الفصل</h2>
+      ${mine.length ? `<div class="tw"><table><tr><th>النوع</th><th>الدرجة</th><th>التاريخ</th></tr>${mine.slice(0, 15).map((a) => `<tr><td>${kinds[a.kind]}</td><td>${ar(a.score)} من ${ar(a.total)}</td><td>${new Date(a.created_at).toLocaleDateString("ar-IQ")}</td></tr>`).join("")}</table></div>` : `<p class="mute">لا محاولات بعد. ابدأ بالشرح ثم جرّب الاختبار.</p>`}`}`;
   }
 
   /* ------------------------- الاختبارات ------------------------- */
@@ -218,8 +220,8 @@
       const pct = Math.round((100 * score) / total);
       view.innerHTML = `<div class="card res"><p class="mute">${title} · الفصل ${ar(ch)}</p><div class="big">${ar(pct)}٪</div>
         <p>${ar(score)} من ${ar(total)}</p><p>${pct >= 90 ? "ممتاز! أنت جاهز لهذا الفصل." : pct >= 60 ? "جيد. راجع الأسئلة التي أخطأت فيها في الشرح." : "راجع شرح الفصل ثم أعد المحاولة."}</p>
-        <div class="row"><a class="btn" href="#/quiz/${ch}/${kind}" id="again">محاولة جديدة</a><a class="btn ghost" href="#/ch/${ch}">العودة للفصل</a></div><p class="small mute" id="sv">جارٍ حفظ الدرجة…</p></div>`;
-      try { await A.saveAttempt({ chapter: ch, kind, score, total, detail }); $("#sv").textContent = "حُفظت الدرجة ✓"; }
+        <div class="row"><a class="btn" href="#/quiz/${ch}/${kind}" id="again">محاولة جديدة</a><a class="btn ghost" href="#/ch/${ch}">العودة للفصل</a></div><p class="small mute" id="sv">${A.mode === "classroom" ? "" : "جارٍ حفظ الدرجة…"}</p></div>`;
+      if (A.mode !== "classroom") try { await A.saveAttempt({ chapter: ch, kind, score, total, detail }); $("#sv").textContent = "حُفظت الدرجة ✓"; }
       catch (e) { $("#sv").textContent = "لم تُحفظ الدرجة: " + e.message; }
       $("#again").onclick = (e) => { e.preventDefault(); route(true); };
     }

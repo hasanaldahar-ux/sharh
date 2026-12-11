@@ -70,3 +70,4 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right}th{backgr
 .yrs{display:block;color:var(--mute);font-size:12px;font-weight:400}
 .ans table{font-size:14px}.ans .tw{margin:6px 0}
 @media screen and (max-width:640px){.sheet{grid-template-columns:1fr}}
+@media (min-width:1280px){body{font-size:20px}main{max-width:1180px}h1{font-size:30px}.q{font-size:26px}.opts button{font-size:22px;min-height:64px}.why{font-size:20px}.grid{grid-template-columns:repeat(3,1fr)}.ch b{font-size:22px}}
