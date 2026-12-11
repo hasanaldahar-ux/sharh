@@ -33,7 +33,7 @@ ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
 .sol .ln{margin:4px 0}
 .sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
 .sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
-.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}.m.mw{white-space:normal;display:inline-block;max-width:100%}
 .sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
 .sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
 .sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
@@ -81,7 +81,7 @@ main,header{position:relative;z-index:1}
 <h2>مثلث القانون: كيف تحفظه ولا تخطئ؟</h2>
 <p>ارسم مثلثاً وضع <span class="m">Q</span> في رأسه، و <span class="m">C</span> و <span class="m">ΔV</span> في قاعدته. غطِّ بإصبعك الكمية المطلوبة فيظهر لك قانونها: إذا غطيت <span class="m">Q</span> بقي <span class="m">C × ΔV</span>، وإذا غطيت <span class="m">C</span> بقي <span class="m">Q</span> فوق <span class="m">ΔV</span> أي <span class="m">Q ÷ ΔV</span>، وإذا غطيت <span class="m">ΔV</span> بقي <span class="m">Q ÷ C</span>.</p>
 <div class="tip"><b>📌 ملاحظة للامتحان: </b>السعة لا تتغير بتغير الشحنة أو فرق الجهد؛ فهي تعتمد فقط على أبعاد المتسعة ونوع العازل. فإذا ضاعفنا فرق الجهد تضاعفت الشحنة وبقيت السعة ثابتة.</div>
-<p>ملاحظة التحويلات في هذا القانون: لا نحتاج إلى تحويل البادئات ما دامت السعة والشحنة بالبادئة نفسها. مثلاً<span class="m">: 5 μF × 10 V = 50 μC</span> مباشرة، و <span class="m">50 μC ÷ 5 μF = 10 V</span> مباشرة، و <span class="m">50 μC ÷ 10 V = 5 μF</span> مباشرة. وهذا يوفر عليك وقتاً كبيراً في الامتحان.</p>
+<p>ملاحظة التحويلات في هذا القانون: لا نحتاج إلى تحويل البادئات ما دامت السعة والشحنة بالبادئة نفسها. مثلاً: <span class="m">5 μF × 10 V = 50 μC</span> مباشرة، و <span class="m">50 μC ÷ 5 μF = 10 V</span> مباشرة، و <span class="m">50 μC ÷ 10 V = 5 μF</span> مباشرة. وهذا يوفر عليك وقتاً كبيراً في الامتحان.</p>
 </section>
 <section>
 <h2>القانون الثاني: السعة بدلالة أبعاد المتسعة</h2>
@@ -89,15 +89,15 @@ main,header{position:relative;z-index:1}
 <p>هذا القانون يخبرنا بالعوامل التي تعتمد عليها السعة: تزداد السعة بازدياد المساحة السطحية المتقابلة <span class="m">A</span> (علاقة طردية)، وتقل بازدياد البعد <span class="m">d</span> بين الصفيحتين (علاقة عكسية).</p>
 <ul><li><span class="m">ε0</span>: سماحية الفراغ، وهي ثابتة <span class="m">= 8.85×10⁻¹² C²/N·m²</span>.</li><li><span class="m">A</span>: المساحة السطحية المتقابلة لإحدى الصفيحتين، ووحدتها <span class="m">m²</span>.</li><li><span class="m">d</span>: البعد بين الصفيحتين، ووحدته <span class="m">m</span>.</li></ul>
 <p>كيف نحسب المساحة؟ إذا كانت الصفيحة مربعة طول ضلعها <span class="m">L</span> فإن <span class="m">A = L × L = L²</span>، وإذا كانت مستطيلة فإن <span class="m">A =</span> الطول × العرض.</p>
-<div class="tip"><b>📌 ملاحظة للامتحان: </b>أكثر خطأ شائع هنا: نسيان تحويل البعد أو الضلع إلى المتر. القاعدة<span class="m">: cm</span> نضربها في <span class="m">10⁻²</span>، و <span class="m">mm</span> نضربها في <span class="m">10⁻³</span>، والمساحة بوحدة <span class="m">cm²</span> نضربها في <span class="m">10⁻⁴</span>، وبوحدة <span class="m">mm²</span> نضربها في <span class="m">10⁻⁶</span>.</div>
-<p>مثال سريع: صفيحة مربعة ضلعها <span class="m">10 cm</span>. نحول أولاً<span class="m">: L = 10×10⁻² m = 0.1 m</span>، ثم نربع<span class="m">: A = (0.1)² = 0.01 m² = 1×10⁻² m²</span>. لاحظ أننا نحول الضلع ثم نربعه، ولا نربع العدد <span class="m">10</span> ثم ننسى أن نربع البادئة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>أكثر خطأ شائع هنا: نسيان تحويل البعد أو الضلع إلى المتر. القاعدة: <span class="m">cm</span> نضربها في <span class="m">10⁻²</span>، و <span class="m">mm</span> نضربها في <span class="m">10⁻³</span>، والمساحة بوحدة <span class="m">cm²</span> نضربها في <span class="m">10⁻⁴</span>، وبوحدة <span class="m">mm²</span> نضربها في <span class="m">10⁻⁶</span>.</div>
+<p>مثال سريع: صفيحة مربعة ضلعها <span class="m">10 cm</span>. نحول أولاً: <span class="m">L = 10×10⁻² m = 0.1 m</span>، ثم نربع: <span class="m mw">A = (0.1)² = 0.01 m² = 1×10⁻² m²</span>. لاحظ أننا نحول الضلع ثم نربعه، ولا نربع العدد 10 ثم ننسى أن نربع البادئة.</p>
 </section>
 <section>
 <h2>القانون الثالث: المجال الكهربائي بين الصفيحتين</h2>
 <div class="f">E = ΔV / d<small>المجال يساوي فرق الجهد على البعد</small></div>
 <p>المجال بين صفيحتي المتسعة منتظم، أي له المقدار نفسه في كل نقطة بينهما، ويتجه من الصفيحة الموجبة إلى السالبة.</p>
 <ul><li><span class="m">E</span>: المجال الكهربائي، ووحدته <span class="m">V/m</span> (وتكافئ <span class="m">N/C)</span>.</li><li><span class="m">d</span>: البعد بين الصفيحتين بالمتر.</li></ul>
-<p>ومنه نشتق<span class="m">: ΔV = E d</span>، فإذا أُعطي المجال والبعد وطُلب فرق الجهد ضربناهما.</p>
+<p>ومنه نشتق: <span class="m">ΔV = E d</span>، فإذا أُعطي المجال والبعد وطُلب فرق الجهد ضربناهما.</p>
 <div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا بقيت المتسعة متصلة بالبطارية <span class="m">(ΔV</span> ثابت) وقرّبنا الصفيحتين <span class="m">(d</span> يقل) فإن المجال يزداد. وهذه فكرة تتكرر في الأسئلة النظرية.</div>
 </section>
 <section>
@@ -109,14 +109,14 @@ main,header{position:relative;z-index:1}
 <div class="f">PE = ½ Q² / C<small>الطاقة تساوي نصف مربع الشحنة على السعة</small></div>
 <p>أي صيغة أستعمل؟ اختر الصيغة التي جميع رموزها معلومة عندك. فإذا أعطيت <span class="m">C</span> و <span class="m">ΔV</span> فاستعمل الثانية، وإذا أعطيت <span class="m">Q</span> و <span class="m">C</span> فاستعمل الثالثة، وإذا أعطيت <span class="m">Q</span> و <span class="m">ΔV</span> فالأولى.</p>
 <div class="tip"><b>📌 ملاحظة للامتحان: </b>في الطاقة يجب تحويل البادئات قبل التعويض لكي تخرج الطاقة بالجول: السعة <span class="m">μF</span> نضربها في <span class="m">10⁻⁶</span> لتصبح <span class="m">F</span>، والشحنة <span class="m">μC</span> نضربها في <span class="m">10⁻⁶</span> لتصبح <span class="m">C</span>.</div>
-<div class="tip"><b>📌 ملاحظة للامتحان: </b>في الصيغة <span class="m">½ C (ΔV)²</span> لا تنسَ تربيع فرق الجهد قبل الضرب، وفي <span class="m">½ Q²/C</span> لا تنسَ تربيع الشحنة مع بادئتها<span class="m">: (600×10⁻⁶)² = 36×10⁻⁸</span>.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في الصيغة <span class="m">½ C (ΔV)²</span> لا تنسَ تربيع فرق الجهد قبل الضرب، وفي <span class="m">½ Q²/C</span> لا تنسَ تربيع الشحنة مع بادئتها: <span class="m">(600×10⁻⁶)² = 36×10⁻⁸</span>.</div>
 </section>
 <section>
 <h2>القانون الخامس: القدرة عند تفريغ المتسعة</h2>
 <div class="f">P = PE / t<small>القدرة تساوي الطاقة على الزمن</small></div>
 <p>عندما تتفرغ المتسعة خلال زمن قصير جداً فإنها تعطي قدرة كبيرة جداً، ولهذا تستعمل المتسعة في مصباح الوميض في الكاميرا وفي جهاز تحفيز القلب.</p>
 <ul><li><span class="m">P</span>: القدرة بالواط <span class="m">(W)</span>.</li><li><span class="m">t</span>: زمن التفريغ بالثانية <span class="m">(s)</span>، و <span class="m">1 μs = 10⁻⁶ s</span>.</li></ul>
-<p>مثال<span class="m">: 10 μs = 10×10⁻⁶ s = 1×10⁻⁵ s</span>.</p>
+<p>مثال: <span class="m">10 μs = 10×10⁻⁶ s = 1×10⁻⁵ s</span>.</p>
 </section>
 <section>
 <h2>القانون السادس: تحويلات الوحدات</h2>

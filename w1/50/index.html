@@ -33,7 +33,7 @@ ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
 .sol .ln{margin:4px 0}
 .sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
 .sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
-.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}.m.mw{white-space:normal;display:inline-block;max-width:100%}
 .sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
 .sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
 .sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
@@ -65,12 +65,12 @@ main,header{position:relative;z-index:1}
 </section>
 <section>
 <h2>التنبيهات</h2>
-<ul><li>المتسعة المشحونة في دائرة التيار المستمر تعمل كمفتاح مفتوح.</li><li>على التوالي بعد اكتمال الشحن<span class="m">: I = 0</span> و <span class="m">ΔVC = ΔVbattery</span> مهما كانت المقاومات.</li><li>على التوازي مع المصباح: احسب التيار من المقاومات فقط ثم <span class="m">ΔVC = I r</span>، ولا تعوض فرق جهد البطارية.</li><li>«المقدار الأعظم لتيار الشحن» يحسب بكل المقاومات المتوالية<span class="m">: Imax = ΔV / (r + R)</span>.</li></ul>
+<ul><li>المتسعة المشحونة في دائرة التيار المستمر تعمل كمفتاح مفتوح.</li><li>على التوالي بعد اكتمال الشحن: <span class="m">I = 0</span> و <span class="m">ΔVC = ΔVbattery</span> مهما كانت المقاومات.</li><li>على التوازي مع المصباح: احسب التيار من المقاومات فقط ثم <span class="m">ΔVC = I r</span>، ولا تعوض فرق جهد البطارية.</li><li>«المقدار الأعظم لتيار الشحن» يحسب بكل المقاومات المتوالية: <span class="m">Imax = ΔV / (r + R)</span>.</li></ul>
 <div class="tip"><b>📌 ملاحظة للامتحان: </b>لماذا في التوازي لا نعوض جهد البطارية؟ لأن جزءاً من جهد البطارية يهبط على المقاومة <span class="m">R</span>، والباقي فقط على المصباح والمتسعة الموازية له.</div>
 </section>
 <section>
 <h2>طريقة الحل</h2>
-<ul><li>الخطوة <span class="m">1</span>: نجد التيار بقانون أوم <span class="m">I = ΔVbattery / (r + R)</span>، وهو أعظم ما يمكن لحظة غلق الدائرة، ويساوي صفراً بعد اكتمال الشحن إذا كانت المتسعة على التوالي.</li><li>الخطوة <span class="m">2</span>: نجد فرق جهد المقاومة <span class="m">ΔVR = I R</span> وفرق جهد المصباح <span class="m">ΔVlamp = I r</span> (عند الحاجة).</li><li>الخطوة <span class="m">3</span>: فرق جهد المتسعة: موازية للمصباح <span class="m">ΔVC = ΔVlamp</span>، وعلى التوالي <span class="m">ΔVC = ΔVbattery</span>.</li><li>الخطوة <span class="m">4</span>: نجد المطاليب: الشحنة والسعة والطاقة والمجال.</li></ul>
+<ul><li>الخطوة 1: نجد التيار بقانون أوم <span class="m">I = ΔVbattery / (r + R)</span>، وهو أعظم ما يمكن لحظة غلق الدائرة، ويساوي صفراً بعد اكتمال الشحن إذا كانت المتسعة على التوالي.</li><li>الخطوة 2: نجد فرق جهد المقاومة <span class="m">ΔVR = I R</span> وفرق جهد المصباح <span class="m">ΔVlamp = I r</span> (عند الحاجة).</li><li>الخطوة 3: فرق جهد المتسعة: موازية للمصباح <span class="m">ΔVC = ΔVlamp</span>، وعلى التوالي <span class="m">ΔVC = ΔVbattery</span>.</li><li>الخطوة 4: نجد المطاليب: الشحنة والسعة والطاقة والمجال.</li></ul>
 <div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. دائرة فيها مصباح <span class="m">10 Ω</span> ومقاومة <span class="m">30 Ω</span> وبطارية <span class="m">8 V</span>، ومتسعة موازية للمصباح، فرق جهد المتسعة:</div><div class="qo"><button data-ok="0">a) <span class="m">8 V</span></button><button data-ok="1">b) <span class="m">2 V</span></button><button data-ok="0">c) <span class="m">6 V</span></button><button data-ok="0">d) <span class="m">0.2 V</span></button></div><div class="qw">✓ <span class="m">I = 8/40 = 0.2 A</span>، <span class="m">ΔVC = 0.2 × 10 = 2 V</span>.</div></div></div>
 </section>
 <nav><a href="../49/">→ الصفحة 49</a><a href="../51/">الصفحة 51 ←</a></nav>
