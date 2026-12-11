@@ -33,7 +33,7 @@ ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
 .sol .ln{margin:4px 0}
 .sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
 .sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
-.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}.m.mw{white-space:normal;display:inline-block;max-width:100%}
 .sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
 .sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
 .sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
@@ -75,7 +75,7 @@ main,header{position:relative;z-index:1}
 <ul><li><span class="m">VR</span>: الفولطية الآنية <span class="m">(V)</span>، و <span class="m">Vm</span>: المقدار الأعظم للفولطية <span class="m">(V)</span>.</li><li><span class="m">IR</span>: التيار الآني <span class="m">(A)</span>، و <span class="m">Im</span>: المقدار الأعظم للتيار <span class="m">(A)</span>.</li><li><span class="m">ω</span>: التردد الزاوي <span class="m">(rad/s)</span>، و <span class="m">f</span>: التردد <span class="m">(Hz)</span>، و <span class="m">t</span>: الزمن <span class="m">(s)</span>.</li></ul>
 <p>في المقاومة الصرف يكون التيار والفولطية بالطور نفسه: يصلان إلى القمة معاً وإلى الصفر معاً، لذلك تظهر <span class="m">sin(ωt)</span> نفسها في القانونين.</p>
 <div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا أعطيت معادلة مثل <span class="m">VR = 500 sin(200πt)</span> فقارنها بالقانون: العدد أمام <span class="m">sin</span> هو <span class="m">Vm = 500 V</span>، والعدد أمام <span class="m">t</span> هو <span class="m">ω = 200π rad/s</span>.</div>
-<div class="tip"><b>📌 ملاحظة للامتحان: </b>من <span class="m">ω</span> نجد التردد<span class="m">: f = ω / 2π = 200π / 2π = 100 Hz</span>.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>من <span class="m">ω</span> نجد التردد: <span class="m mw">f = ω / 2π = 200π / 2π = 100 Hz</span>.</div>
 </section>
 <section>
 <h2>القانون الثاني: المقدار المؤثر</h2>
@@ -84,7 +84,7 @@ main,header{position:relative;z-index:1}
 <ul><li><span class="m">Ieff</span> و <span class="m">Veff</span>: المقداران المؤثران، وهما ما تقيسه الأميترات والفولطميترات.</li></ul>
 <p>لماذا نحتاج المقدار المؤثر؟ لأن التيار المتناوب يتغير باستمرار، فلا يكفي أن نقول &quot;التيار <span class="m">2 A&quot;</span>. المقدار المؤثر هو مقدار التيار المستمر الذي يولد الحرارة نفسها في المقاومة نفسها خلال الزمن نفسه. لذلك فولطية البيت <span class="m">(220 V)</span> هي فولطية مؤثرة، وعظمتها نحو <span class="m">311 V</span>.</p>
 <div class="tip"><b>📌 ملاحظة للامتحان: </b><span class="m">√2 ≈ 1.414</span> و <span class="m">1/√2 ≈ 0.707</span>.</div>
-<div class="tip"><b>📌 ملاحظة للامتحان: </b>الأعداد <span class="m">424.2</span> و <span class="m">282.8</span> و <span class="m">565.6</span> هي <span class="m">300√2</span> و <span class="m">200√2</span> و <span class="m">400√2</span>؛ فقسمتها على <span class="m">√2</span> تعطي مباشرة <span class="m">300</span> و <span class="m">200</span> و <span class="m">400</span>.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>الأعداد <span class="m">424.2</span> و <span class="m">282.8</span> و <span class="m">565.6</span> هي <span class="m">300√2</span> و <span class="m">200√2</span> و <span class="m">400√2</span>؛ فقسمتها على <span class="m">√2</span> تعطي مباشرة 300 و 200 و 400.</div>
 </section>
 <section>
 <h2>القانون الثالث: قانون أوم في المقاومة الصرف</h2>

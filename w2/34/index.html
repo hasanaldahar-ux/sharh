@@ -33,7 +33,7 @@ ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
 .sol .ln{margin:4px 0}
 .sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
 .sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
-.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}.m.mw{white-space:normal;display:inline-block;max-width:100%}
 .sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
 .sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
 .sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
@@ -71,7 +71,7 @@ main,header{position:relative;z-index:1}
 </section>
 <section>
 <h2>المقارنة الخامسة: ثلاث حالات لمعدل تغير التيار</h2>
-<ul><li>لحظة الإغلاق («لحظة إغلاق المفتاح»<span class="m">): Iinst = 0</span>، فنعوض صفراً في المعادلة العامة، ومنها <span class="m">ΔI/Δt = Vapp / L1</span>.</li><li>عند رقم معلوم («لحظة ازدياد التيار إلى <span class="m">3 A</span>»): نعوض <span class="m">Iinst = 3 A</span> مباشرة في المعادلة العامة.</li><li>عند نسبة مئوية («لحظة ازدياد التيار إلى <span class="m">X%</span> من مقداره الثابت»): نستخرج <span class="m">Iinst</span> من النسبة، ثم نعوضه في المعادلة العامة.</li></ul>
+<ul><li>لحظة الإغلاق («لحظة إغلاق المفتاح»): <span class="m">Iinst = 0</span>، فنعوض صفراً في المعادلة العامة، ومنها <span class="m">ΔI/Δt = Vapp / L1</span>.</li><li>عند رقم معلوم («لحظة ازدياد التيار إلى <span class="m">3 A</span>»): نعوض <span class="m">Iinst = 3 A</span> مباشرة في المعادلة العامة.</li><li>عند نسبة مئوية («لحظة ازدياد التيار إلى <span class="m">X%</span> من مقداره الثابت»): نستخرج <span class="m">Iinst</span> من النسبة، ثم نعوضه في المعادلة العامة.</li></ul>
 </section>
 <section>
 <h2>القانون السادس: التيار الثابت في دائرة الابتدائي</h2>
@@ -83,8 +83,8 @@ main,header{position:relative;z-index:1}
 <div class="f">Iinst = X% × Iconst<small>التيار الآني يساوي النسبة في التيار الثابت</small></div>
 <div class="f">Iinst = (X / 100) × Vapp / R<small>بالتعويض عن التيار الثابت</small></div>
 <ul><li>عند <span class="m">80%: Iinst = 0.8 × Iconst</span>.</li><li>عند <span class="m">60%: Iinst = 0.6 × Iconst</span>.</li></ul>
-<div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا لم تُعطَ المقاومة فلا تقلق<span class="m">: Iinst R = (X/100) × Vapp</span>، لأن <span class="m">R</span> تختصر. مثلاً عند <span class="m">80%: Iinst R = 0.8 × Vapp</span>.</div>
-<div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. في دائرة ابتدائي <span class="m">Vapp = 100 V</span> و <span class="m">L1 = 0.5 H</span>، معدل تغير التيار لحظة الإغلاق:</div><div class="qo"><button data-ok="0">a) <span class="m">50 A/s</span></button><button data-ok="1">b) <span class="m">200 A/s</span></button><button data-ok="0">c) <span class="m">100 A/s</span></button><button data-ok="0">d) صفر</button></div><div class="qw">✓ <span class="m">ΔI/Δt = Vapp / L1 = 100/0.5 = 200 A/s</span>.</div></div><div class="q"><div class="qq">2. <span class="m">Vapp = 200 V</span> و <span class="m">R = 16 Ω</span>، التيار الآني عند <span class="m">80%</span> من التيار الثابت:</div><div class="qo"><button data-ok="0">a) <span class="m">12.5 A</span></button><button data-ok="1">b) <span class="m">10 A</span></button><button data-ok="0">c) <span class="m">160 A</span></button><button data-ok="0">d) <span class="m">8 A</span></button></div><div class="qw">✓ <span class="m">Iconst = 200/16 = 12.5 A</span>، و <span class="m">0.8 × 12.5 = 10 A</span>.</div></div></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا لم تُعطَ المقاومة فلا تقلق: <span class="m">Iinst R = (X/100) × Vapp</span>، لأن <span class="m">R</span> تختصر. مثلاً عند <span class="m">80%: Iinst R = 0.8 × Vapp</span>.</div>
+<div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. في دائرة ابتدائي <span class="m">Vapp = 100 V</span> و <span class="m">L1 = 0.5 H</span>، معدل تغير التيار لحظة الإغلاق:</div><div class="qo"><button data-ok="0">a) <span class="m">50 A/s</span></button><button data-ok="1">b) <span class="m">200 A/s</span></button><button data-ok="0">c) <span class="m">100 A/s</span></button><button data-ok="0">d) صفر</button></div><div class="qw">✓ <span class="m mw">ΔI/Δt = Vapp / L1 = 100/0.5 = 200 A/s</span>.</div></div><div class="q"><div class="qq">2. <span class="m">Vapp = 200 V</span> و <span class="m">R = 16 Ω</span>، التيار الآني عند <span class="m">80%</span> من التيار الثابت:</div><div class="qo"><button data-ok="0">a) <span class="m">12.5 A</span></button><button data-ok="1">b) <span class="m">10 A</span></button><button data-ok="0">c) <span class="m">160 A</span></button><button data-ok="0">d) <span class="m">8 A</span></button></div><div class="qw">✓ <span class="m">Iconst = 200/16 = 12.5 A</span>، و <span class="m">0.8 × 12.5 = 10 A</span>.</div></div></div>
 </section>
 <nav><a href="../33/">→ الصفحة 33</a><a href="../35/">الصفحة 35 ←</a></nav>
 </main>

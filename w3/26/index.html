@@ -33,7 +33,7 @@ ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
 .sol .ln{margin:4px 0}
 .sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
 .sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
-.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}.m.mw{white-space:normal;display:inline-block;max-width:100%}
 .sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
 .sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
 .sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
@@ -73,8 +73,8 @@ main,header{position:relative;z-index:1}
 <div class="f">ωr = 1 / √(L C)<small>التردد الزاوي الرنيني</small></div>
 <div class="f">fr = 1 / (2π √(L C))<small>التردد الرنيني</small></div>
 <ul><li><span class="m">ωr</span>: التردد الزاوي الرنيني <span class="m">(rad/s)</span>، و <span class="m">fr</span>: التردد الرنيني <span class="m">(Hz)</span>.</li></ul>
-<p>القانون جاء من الشرط<span class="m">: ω L = 1/(ω C)</span>، ومنها <span class="m">ω² = 1/(L C)</span>.</p>
-<div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا أعطي تردد المصدر والدائرة في رنين وطُلب <span class="m">L</span> أو <span class="m">C</span> فربِّع الطرفين<span class="m">: ωr² = 1 / (L C)</span>.</div>
+<p>القانون جاء من الشرط: <span class="m">ω L = 1/(ω C)</span>، ومنها <span class="m">ω² = 1/(L C)</span>.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا أعطي تردد المصدر والدائرة في رنين وطُلب <span class="m">L</span> أو <span class="m">C</span> فربِّع الطرفين: <span class="m">ωr² = 1 / (L C)</span>.</div>
 <div class="tip"><b>📌 ملاحظة للامتحان: </b>حوِّل السعة <span class="m">(μF × 10⁻⁶</span> أو <span class="m">nF × 10⁻⁹)</span> ومعامل الحث <span class="m">(mH × 10⁻³</span> أو <span class="m">μH × 10⁻⁶)</span>.</div>
 </section>
 <section>
@@ -83,7 +83,7 @@ main,header{position:relative;z-index:1}
 <div class="f">XC = 1 / (ω C)<small>رادة السعة</small></div>
 <div class="f">ω = 2π f<small>التردد الزاوي من التردد</small></div>
 <p>عند الرنين يكون <span class="m">ω = ωr</span> و <span class="m">XL = XC</span>.</p>
-<div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا كان التردد بدلالة <span class="m">π</span> فاختصرها<span class="m">: ω = 2π × 500/π = 1000 rad/s</span>.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا كان التردد بدلالة <span class="m">π</span> فاختصرها: <span class="m">ω = 2π × 500/π = 1000 rad/s</span>.</div>
 </section>
 <section>
 <h2>القانون الثالث: خصائص دائرة الرنين المتوالية</h2>
@@ -92,7 +92,7 @@ main,header{position:relative;z-index:1}
 <div class="f">VL = VC ، VR = VT<small>فولطيتا المحث والمتسعة متساويتان، وفولطية المقاومة تساوي فولطية المصدر</small></div>
 <div class="f">φ = 0 ، pf = 1 ، Preal = Papp<small>لا فرق طور، وعامل القدرة واحد، والقدرتان متساويتان</small></div>
 <ul><li><span class="m">Ir</span>: تيار الرنين، وهو أعظم تيار يمر في الدائرة <span class="m">(A)</span>.</li></ul>
-<p>لماذا كل هذه الخصائص؟ لأن الرادة المحصلة صفر، فالمثلث القائم ينطبق وتره على ضلعه الأفقي<span class="m">: Z = R</span>، والزاوية صفر.</p>
+<p>لماذا كل هذه الخصائص؟ لأن الرادة المحصلة صفر، فالمثلث القائم ينطبق وتره على ضلعه الأفقي: <span class="m">Z = R</span>، والزاوية صفر.</p>
 <div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. دائرة رنين فيها <span class="m">R = 500 Ω</span> و <span class="m">VT = 100 V</span>، التيار:</div><div class="qo"><button data-ok="1">a) <span class="m">0.2 A</span></button><button data-ok="0">b) <span class="m">5 A</span></button><button data-ok="0">c) <span class="m">0.5 A</span></button><button data-ok="0">d) <span class="m">2 A</span></button></div><div class="qw">✓ عند الرنين <span class="m">Z = R</span>، فـ <span class="m">Ir = 100/500 = 0.2 A</span>.</div></div><div class="q"><div class="qq">2. عند الرنين في دائرة التوالي، الممانعة:</div><div class="qo"><button data-ok="0">a) أعظم ما يمكن</button><button data-ok="0">b) تساوي <span class="m">XL</span></button><button data-ok="1">c) أقل ما يمكن وتساوي <span class="m">R</span></button><button data-ok="0">d) صفر</button></div><div class="qw">✓ الرادة المحصلة صفر فتبقى المقاومة فقط.</div></div></div>
 </section>
 <nav><a href="../25/">→ الصفحة 25</a><a href="../27/">الصفحة 27 ←</a></nav>

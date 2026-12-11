@@ -33,7 +33,7 @@ ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
 .sol .ln{margin:4px 0}
 .sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
 .sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
-.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}.m.mw{white-space:normal;display:inline-block;max-width:100%}
 .sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
 .sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
 .sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
@@ -80,11 +80,11 @@ main,header{position:relative;z-index:1}
 <section>
 <h2>القانون السادس: تحويلات الوحدات</h2>
 <ul><li><span class="m">1 cm = 10⁻² m</span> و <span class="m">1 cm² = 10⁻⁴ m²</span> و <span class="m">1 mm = 10⁻³ m</span>.</li><li><span class="m">1 Wb/m² = 1 T</span>.</li><li><span class="m">π rad = 180°</span>، ومنها <span class="m">π/6 = 30°</span> و <span class="m">π/3 = 60°</span> و <span class="m">π/2 = 90°</span>.</li><li><span class="m">sin30° = 0.5</span> و <span class="m">sin60° = √3/2 ≈ 0.866</span> و <span class="m">sin90° = 1</span>.</li><li><span class="m">sec</span> و <span class="m">s</span> رمزان للثانية.</li></ul>
-<div class="tip"><b>📌 ملاحظة للامتحان: </b>لتحويل أي زاوية من الراديان إلى الدرجات عوِّض عن <span class="m">π</span> بالعدد <span class="m">180</span>: مثلاً <span class="m">π/3 = 180/3 = 60°</span>.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>لتحويل أي زاوية من الراديان إلى الدرجات عوِّض عن <span class="m">π</span> بالعدد 180: مثلاً <span class="m">π/3 = 180/3 = 60°</span>.</div>
 </section>
 <section>
 <h2>التنبيه الأول: القطر ليس نصف القطر</h2>
-<p>قطر <span class="m">4 cm</span> يعني <span class="m">r = 2 cm = 2×10⁻² m</span>. من ينسى القسمة على <span class="m">2</span> يحصل على مساحة أكبر بأربع مرات وتخرب كل النتائج.</p>
+<p>قطر <span class="m">4 cm</span> يعني <span class="m">r = 2 cm = 2×10⁻² m</span>. من ينسى القسمة على 2 يحصل على مساحة أكبر بأربع مرات وتخرب كل النتائج.</p>
 </section>
 <section>
 <h2>التنبيه الثاني: π في كثافة الفيض</h2>
@@ -97,7 +97,7 @@ main,header{position:relative;z-index:1}
 <section>
 <h2>التنبيه الرابع: متى تكون القوة الدافعة عظمى؟</h2>
 <p>تكون <span class="m">εmax</span> عندما يكون مستوى الملف موازياً للمجال (أي أن أضلاعه تقطع خطوط الفيض عمودياً، والفيض المخترق صفر لكنه يتغير بأسرع معدل). وتكون صفراً عندما يكون مستوى الملف عمودياً على المجال (الفيض أعظم لكنه لحظياً لا يتغير).</p>
-<div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. مولد <span class="m">εmax = 16 V</span> يجهز قدرة عظمى <span class="m">12 W</span>، التيار الأعظم:</div><div class="qo"><button data-ok="1">a) <span class="m">0.75 A</span></button><button data-ok="0">b) <span class="m">1.33 A</span></button><button data-ok="0">c) <span class="m">192 A</span></button><button data-ok="0">d) <span class="m">4 A</span></button></div><div class="qw">✓ <span class="m">Imax = Pmax / εmax = 12/16 = 0.75 A</span>.</div></div><div class="q"><div class="qq">2. تكون القوة الدافعة المحتثة في ملف المولد أعظم ما يمكن عندما يكون مستوى الملف:</div><div class="qo"><button data-ok="0">a) عمودياً على المجال</button><button data-ok="1">b) موازياً للمجال</button><button data-ok="0">c) مائلاً بزاوية <span class="m">30°</span></button><button data-ok="0">d) لا يعتمد على الوضع</button></div><div class="qw">✓ عندها تقطع الأضلاع خطوط الفيض بأكبر معدل فيكون معدل تغير الفيض أعظم.</div></div></div>
+<div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. مولد <span class="m">εmax = 16 V</span> يجهز قدرة عظمى <span class="m">12 W</span>، التيار الأعظم:</div><div class="qo"><button data-ok="1">a) <span class="m">0.75 A</span></button><button data-ok="0">b) <span class="m">1.33 A</span></button><button data-ok="0">c) <span class="m">192 A</span></button><button data-ok="0">d) <span class="m">4 A</span></button></div><div class="qw">✓ <span class="m mw">Imax = Pmax / εmax = 12/16 = 0.75 A</span>.</div></div><div class="q"><div class="qq">2. تكون القوة الدافعة المحتثة في ملف المولد أعظم ما يمكن عندما يكون مستوى الملف:</div><div class="qo"><button data-ok="0">a) عمودياً على المجال</button><button data-ok="1">b) موازياً للمجال</button><button data-ok="0">c) مائلاً بزاوية <span class="m">30°</span></button><button data-ok="0">d) لا يعتمد على الوضع</button></div><div class="qw">✓ عندها تقطع الأضلاع خطوط الفيض بأكبر معدل فيكون معدل تغير الفيض أعظم.</div></div></div>
 </section>
 <nav><a href="../16/">→ الصفحة 16</a><a href="../18/">الصفحة 18 ←</a></nav>
 </main>

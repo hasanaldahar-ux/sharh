@@ -33,7 +33,7 @@ ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
 .sol .ln{margin:4px 0}
 .sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
 .sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
-.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}.m.mw{white-space:normal;display:inline-block;max-width:100%}
 .sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
 .sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
 .sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
@@ -70,7 +70,7 @@ main,header{position:relative;z-index:1}
 <section>
 <h2>القانون الأول: فرق المسار البصري</h2>
 <div class="f">Δℓ = ℓ2 − ℓ1<small>فرق المسار يساوي طول المسار الأطول ناقص الأقصر</small></div>
-<ul><li><span class="m">Δ</span>ℓ: فرق المسار البصري <span class="m">(m)</span>.</li><li>ℓ<span class="m">1</span> و ℓ<span class="m">2</span>: طولا المسارين من المصدرين إلى النقطة <span class="m">(m)</span>.</li></ul>
+<ul><li><span class="m">Δ</span>ℓ: فرق المسار البصري <span class="m">(m)</span>.</li><li>ℓ1 و ℓ2: طولا المسارين من المصدرين إلى النقطة <span class="m">(m)</span>.</li></ul>
 <p>إذا قطعت إحدى الموجتين مساراً أطول من الأخرى فإنها تصل &quot;متأخرة&quot;، ومقدار هذا التأخر هو ما يحدد نوع التداخل.</p>
 <div class="tip"><b>📌 ملاحظة للامتحان: </b>اطرح الأقصر من الأطول ليكون <span class="m">Δ</span>ℓ موجباً.</div>
 </section>
@@ -85,10 +85,10 @@ main,header{position:relative;z-index:1}
 <h2>المقارنة الثالثة: شرطا التداخل</h2>
 <p>تداخل بناء: فرق المسار صفر أو أعداد صحيحة من الطول الموجي.</p>
 <div class="f">Δℓ = m λ<small>شرط التداخل البناء، حيث <span class="m">m = 0, 1, 2, 3</span>, ...</small></div>
-<ul><li>فرق المسار<span class="m">: 0</span> أو <span class="m">λ</span> أو <span class="m">2λ</span> أو <span class="m">3λ</span> ...</li><li>فرق الطور<span class="m">: 0</span> أو <span class="m">2π</span> أو <span class="m">4π</span> ... (أعداد زوجية من <span class="m">π)</span>.</li></ul>
+<ul><li>فرق المسار: 0 أو <span class="m">λ</span> أو <span class="m">2λ</span> أو <span class="m">3λ</span> ...</li><li>فرق الطور: 0 أو <span class="m">2π</span> أو <span class="m">4π</span> ... (أعداد زوجية من <span class="m">π)</span>.</li></ul>
 <p>تداخل إتلاف: فرق المسار أعداد فردية من نصف الطول الموجي.</p>
 <div class="f">Δℓ = (m + ½) λ<small>شرط تداخل الإتلاف، حيث <span class="m">m = 0, 1, 2, 3</span>, ...</small></div>
-<ul><li>فرق المسار<span class="m">: ½λ</span> أو <span class="m">3/2 λ</span> أو <span class="m">5/2 λ</span> ...</li><li>فرق الطور<span class="m">: π</span> أو <span class="m">3π</span> أو <span class="m">5π</span> ... (أعداد فردية من <span class="m">π)</span>.</li></ul>
+<ul><li>فرق المسار: <span class="m">½λ</span> أو <span class="m">3/2 λ</span> أو <span class="m">5/2 λ</span> ...</li><li>فرق الطور: <span class="m">π</span> أو <span class="m">3π</span> أو <span class="m">5π</span> ... (أعداد فردية من <span class="m">π)</span>.</li></ul>
 <div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. فرق المسار بين موجتين <span class="m">2λ</span>، نوع التداخل:</div><div class="qo"><button data-ok="1">a) بناء</button><button data-ok="0">b) إتلاف</button><button data-ok="0">c) لا تداخل</button><button data-ok="0">d) نصف بناء</button></div><div class="qw">✓ <span class="m">2λ</span> عدد صحيح من الطول الموجي.</div></div><div class="q"><div class="qq">2. فرق الطور بين موجتين <span class="m">3π rad</span>، نوع التداخل:</div><div class="qo"><button data-ok="0">a) بناء</button><button data-ok="1">b) إتلاف</button><button data-ok="0">c) لا يمكن تحديده</button><button data-ok="0">d) بناء جزئي</button></div><div class="qw">✓ عدد فردي من <span class="m">π</span> يعني إتلافاً.</div></div></div>
 </section>
 <nav><a href="../">فهرس الفصل</a><a href="../2/">الصفحة 2 ←</a></nav>

@@ -33,7 +33,7 @@ ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
 .sol .ln{margin:4px 0}
 .sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
 .sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
-.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}.m.mw{white-space:normal;display:inline-block;max-width:100%}
 .sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
 .sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
 .sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
@@ -70,12 +70,12 @@ main,header{position:relative;z-index:1}
 <section>
 <h2>المقارنة الأولى: الحيود من شق منفرد عرضه ℓ</h2>
 <p>هدب معتم (تداخل إتلاف):</p>
-<div class="f">ℓ sinθ = m λ<small>شرط الهدب المعتم، <span class="m">m =</span> ±<span class="m">1</span>, ±<span class="m">2</span>, ±<span class="m">3</span>, ...</small></div>
-<ul><li>المعتم الأول<span class="m">: m = 1</span>.</li></ul>
+<div class="f">ℓ sinθ = m λ<small>شرط الهدب المعتم، <span class="m">m =</span> ±1, ±2, ±3, ...</small></div>
+<ul><li>المعتم الأول: <span class="m">m = 1</span>.</li></ul>
 <p>هدب مضيء غير مركزي (تداخل بناء):</p>
-<div class="f">ℓ sinθ = (m + ½) λ<small>شرط الهدب المضيء، <span class="m">m =</span> ±<span class="m">1</span>, ±<span class="m">2</span>, ±<span class="m">3</span>, ...</small></div>
-<ul><li>المضيء الأول<span class="m">: m = 1</span>.</li></ul>
-<div class="tip"><b>📌 ملاحظة للامتحان: </b>انتبه: الشرطان هنا معكوسان عن تجربة يونك<span class="m">: (m λ)</span> للمعتم و <span class="m">(m + ½)λ</span> للمضيء.</div>
+<div class="f">ℓ sinθ = (m + ½) λ<small>شرط الهدب المضيء، <span class="m">m =</span> ±1, ±2, ±3, ...</small></div>
+<ul><li>المضيء الأول: <span class="m">m = 1</span>.</li></ul>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>انتبه: الشرطان هنا معكوسان عن تجربة يونك: <span class="m">(m λ)</span> للمعتم و <span class="m">(m + ½)λ</span> للمضيء.</div>
 <div class="tip"><b>📌 ملاحظة للامتحان: </b>لا نعوض <span class="m">m = 0</span>، لأن المركز مضيء دائماً (الهدب المركزي العريض).</div>
 <div class="tip"><b>📌 ملاحظة للامتحان: </b>كلما ضاق الشق كبرت زاوية الحيود فيزداد عرض الهدب المركزي وتقل شدته.</div>
 </section>
@@ -91,7 +91,7 @@ main,header{position:relative;z-index:1}
 <div class="f">d sinθ = m λ<small>شرط الهدب المضيء في المحزز</small></div>
 <ul><li><span class="m">θ</span>: زاوية حيود المرتبة المضيئة، و <span class="m">m</span>: رتبة الهدب (المركزي <span class="m">m = 0)</span>.</li></ul>
 <p>المحزز يشبه آلاف الشقوق في تجربة يونك، فيعطي هدباً مضيئة حادة جداً، لذلك نستعمل شرط المضيئة فقط.</p>
-<div class="tip"><b>📌 ملاحظة للامتحان: </b><span class="m">sinθ</span> لا يزيد على <span class="m">1</span>: إذا خرج <span class="m">sinθ = 1</span> فالزاوية <span class="m">90°</span> والمرتبة لا تشاهد عملياً، وإذا خرج أكبر من <span class="m">1</span> فالمرتبة غير موجودة.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b><span class="m">sinθ</span> لا يزيد على 1: إذا خرج <span class="m">sinθ = 1</span> فالزاوية <span class="m">90°</span> والمرتبة لا تشاهد عملياً، وإذا خرج أكبر من 1 فالمرتبة غير موجودة.</div>
 <div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. محزز فيه <span class="m">5000 line/cm</span>، ثابته:</div><div class="qo"><button data-ok="0">a) <span class="m">5000 cm</span></button><button data-ok="1">b) <span class="m">2×10⁻⁴ cm</span></button><button data-ok="0">c) <span class="m">5×10⁻⁴ cm</span></button><button data-ok="0">d) <span class="m">2×10⁻³ cm</span></button></div><div class="qw">✓ <span class="m">d = 1/5000 = 2×10⁻⁴ cm</span>.</div></div><div class="q"><div class="qq">2. في الحيود من شق منفرد، شرط الهدب المعتم:</div><div class="qo"><button data-ok="0">a) ℓ <span class="m">sinθ = (m+½)λ</span></button><button data-ok="1">b) ℓ <span class="m">sinθ = mλ</span></button><button data-ok="0">c) <span class="m">d sinθ = mλ</span></button><button data-ok="0">d) <span class="m">Δ</span>ℓ <span class="m">= 0</span></button></div><div class="qw">✓ في الشق المنفرد المعتم يقابل <span class="m">mλ</span> (عكس يونك).</div></div></div>
 </section>
 <nav><a href="../11/">→ الصفحة 11</a><a href="../13/">الصفحة 13 ←</a></nav>

@@ -33,7 +33,7 @@ ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
 .sol .ln{margin:4px 0}
 .sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
 .sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
-.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}.m.mw{white-space:normal;display:inline-block;max-width:100%}
 .sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
 .sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
 .sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
@@ -77,7 +77,7 @@ main,header{position:relative;z-index:1}
 </section>
 <section>
 <h2>التنبيه الثالث: حساب k من فرقي الجهد</h2>
-<p>إذا أُعطي فرق الجهد قبل العازل وبعده والمتسعة مفصولة<span class="m">: k = ΔV / ΔVk</span>.</p>
+<p>إذا أُعطي فرق الجهد قبل العازل وبعده والمتسعة مفصولة: <span class="m">k = ΔV / ΔVk</span>.</p>
 <p>مثال: هبط فرق الجهد من <span class="m">20 V</span> إلى <span class="m">10 V</span>، إذن <span class="m">k = 20 / 10 = 2</span>.</p>
 </section>
 <section>
@@ -86,8 +86,8 @@ main,header{position:relative;z-index:1}
 </section>
 <section>
 <h2>طريقة الحل</h2>
-<ul><li>احسب ما قبل العازل أولاً: الشحنة من <span class="m">Q = C ΔV</span>.</li><li>حدِّد الحالة من نص السؤال: مفصولة (الشحنة ثابتة) أم متصلة (فرق الجهد ثابت).</li><li>احسب السعة الجديدة <span class="m">Ck = k C</span>، أو من «الزيادة».</li><li>مفصولة<span class="m">: ΔVk = ΔV/k</span> و <span class="m">Qk = Q</span>. متصلة<span class="m">: Qk = k Q</span> و <span class="m">ΔVk = ΔV</span>.</li><li>إذا كان <span class="m">k</span> مجهولاً فاحسبه من <span class="m">k = Ck/C</span>، أو للمفصولة من <span class="m">k = ΔV/ΔVk</span>.</li><li>إذا أعطيت الطاقة بعد العازل فاستعمل الصيغة التي فيها المجهول وحده.</li></ul>
-<div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. «سعة متسعة <span class="m">10 μF</span> ازدادت بمقدار <span class="m">20 μF</span> بعد إدخال عازل»، ثابت العزل:</div><div class="qo"><button data-ok="0">a) <span class="m">2</span></button><button data-ok="1">b) <span class="m">3</span></button><button data-ok="0">c) <span class="m">0.5</span></button><button data-ok="0">d) <span class="m">30</span></button></div><div class="qw">✓ <span class="m">Ck = 10 + 20 = 30 μF</span>، إذن <span class="m">k = 30/10 = 3</span>.</div></div></div>
+<ul><li>احسب ما قبل العازل أولاً: الشحنة من <span class="m">Q = C ΔV</span>.</li><li>حدِّد الحالة من نص السؤال: مفصولة (الشحنة ثابتة) أم متصلة (فرق الجهد ثابت).</li><li>احسب السعة الجديدة <span class="m">Ck = k C</span>، أو من «الزيادة».</li><li>مفصولة: <span class="m">ΔVk = ΔV/k</span> و <span class="m">Qk = Q</span>. متصلة: <span class="m">Qk = k Q</span> و <span class="m">ΔVk = ΔV</span>.</li><li>إذا كان <span class="m">k</span> مجهولاً فاحسبه من <span class="m">k = Ck/C</span>، أو للمفصولة من <span class="m">k = ΔV/ΔVk</span>.</li><li>إذا أعطيت الطاقة بعد العازل فاستعمل الصيغة التي فيها المجهول وحده.</li></ul>
+<div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. «سعة متسعة <span class="m">10 μF</span> ازدادت بمقدار <span class="m">20 μF</span> بعد إدخال عازل»، ثابت العزل:</div><div class="qo"><button data-ok="0">a) 2</button><button data-ok="1">b) 3</button><button data-ok="0">c) <span class="m">0.5</span></button><button data-ok="0">d) 30</button></div><div class="qw">✓ <span class="m">Ck = 10 + 20 = 30 μF</span>، إذن <span class="m">k = 30/10 = 3</span>.</div></div></div>
 </section>
 <nav><a href="../6/">→ الصفحة 6</a><a href="../8/">الصفحة 8 ←</a></nav>
 </main>
