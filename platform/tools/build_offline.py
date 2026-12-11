@@ -10,11 +10,14 @@ for f in ["index.html", "app.css", "app.js", "api.js", "logo.png", "icon-192.png
 C = {"index": json.load(open(os.path.join(SRC, "content/index.json"), encoding="utf8"))}
 for c in C["index"]:
     C["ch%d" % c["ch"]] = json.load(open(os.path.join(SRC, "content/ch%d.json" % c["ch"]), encoding="utf8"))
+C["bank"] = {"ch%d" % c["ch"]: json.load(open(os.path.join(SRC, "content/bank/ch%d.json" % c["ch"]), encoding="utf8")) for c in C["index"]}
 open(os.path.join(OUT, "content.js"), "w", encoding="utf8").write("window.CONTENT=" + json.dumps(C, ensure_ascii=False, separators=(",", ":")) + ";")
 open(os.path.join(OUT, "config.js"), "w", encoding="utf8").write(
     'window.PLATFORM_CONFIG = { classroom: true, bookBase: "../" };\n')
 h = open(os.path.join(OUT, "index.html"), encoding="utf8").read()
-h = h.replace('<script src="config.js"></script>', '<script src="config.js"></script>\n<script src="content.js"></script>')
+h = h.replace('<script src="config.js"></script>', '<script src="config.js"></script>\n<script src="content.js"></script>\n<script src="roster.js"></script>')
 h = h.replace('<link rel="manifest" href="manifest.webmanifest">\n', '')
 open(os.path.join(OUT, "index.html"), "w", encoding="utf8").write(h)
+if not os.path.exists(os.path.join(OUT, "roster.js")):
+    open(os.path.join(OUT, "roster.js"), "w", encoding="utf8").write("// أسماء الطلاب حسب الشعب (تبقى على الحاسوب فقط)\nwindow.ROSTER = window.ROSTER || null;\n")
 print("ok", sorted(os.listdir(OUT)))
