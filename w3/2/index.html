@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح واجبات ص2 · التيار المتناوب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.95;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 30px;border-bottom:4px solid var(--or);position:relative;overflow:hidden}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+header img{position:absolute;left:10px;top:10px;width:64px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:10px 12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}.rate{background:#eee9fb;color:var(--pu)}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 12px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18.5px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+.sol{border:2px solid #e3dcfa;border-radius:14px;margin:14px 0;overflow:hidden;background:#fff}
+.sol .st{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:6px 12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sol .st span{background:var(--or);color:var(--pu);border-radius:6px;padding:0 8px;font-size:13px;align-self:center}
+.sol .sq{padding:8px 12px;background:#faf8ff;border-bottom:1px dashed #ddd}
+.sol .sb{padding:6px 12px 10px}
+.sol .ln{margin:4px 0}
+.sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
+.sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
+.sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
+.sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
+.sol .tx{margin:4px 0;color:#333}
+.sol.hidden .sb{display:none}
+.sol .show{font-family:inherit;border:0;background:#eee9fb;color:var(--pu);font-weight:700;border-radius:8px;padding:6px 14px;margin:8px 12px;cursor:pointer}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.wm{position:fixed;left:50%;top:55%;width:60vmin;transform:translate(-50%,-50%);opacity:.05;pointer-events:none;z-index:0}
+main,header{position:relative;z-index:1}
+</style></head><body>
+<img class="wm" src="../../logo.png" alt="">
+<header><img src="../../logo.png" alt=""><div class="who">أ. عبد الحسن الدهر · ملزمة الواجبات · السادس العلمي</div>
+<span class="ch">واجبات الفصل الثالث · التيار المتناوب · صفحة 2</span>
+<h1>قوانين الموضوع الأول: القدرة، ورادة الحث، ورادة السعة، ومقارنة العناصر الثلاثة</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<div class="note" id="nt" style="display:none"></div></div>
+<section>
+<p>نكمل القوانين: القدرة في المقاومة الصرف، ثم ما يحدث عندما نضع محثاً أو متسعة بدل المقاومة، وكيف يتغير سلوك كل عنصر مع التردد.</p>
+</section>
+<section>
+<h2>القانون الرابع: القدرة في المقاومة الصرف</h2>
+<div class="f">Pm = Im Vm<small>القدرة العظمى تساوي التيار الأعظم في الفولطية العظمى</small></div>
+<div class="f">Pav = ½ Pm<small>القدرة المتوسطة نصف العظمى</small></div>
+<div class="f">Pav = Ieff Veff = Ieff² R<small>القدرة المتوسطة بدلالة المقادير المؤثرة</small></div>
+<ul><li><span class="m">Pm</span>: القدرة العظمى <span class="m">(W)</span>، و <span class="m">Pav</span>: القدرة المتوسطة المستهلكة <span class="m">(W)</span>.</li></ul>
+<p>القدرة في المقاومة تتأرجح بين الصفر و <span class="m">Pm</span>، ومتوسطها نصف العظمى. وهذا يفسر لماذا نستعمل المقادير المؤثرة<span class="m">: Ieff Veff = (Im/√2)(Vm/√2) = ½ Im Vm</span>.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>القدرة المتوسطة في المحث الصرف أو المتسعة الصرف تساوي صفراً<span class="m">: Pav = 0</span>. فهما يأخذان الطاقة في ربع دورة ويعيدانها في الربع التالي.</div>
+</section>
+<section>
+<h2>القانون الخامس: رادة الحث</h2>
+<div class="f">XL = ω L = 2π f L<small>رادة الحث تساوي التردد الزاوي في معامل الحث</small></div>
+<div class="f">I = VL / XL<small>التيار يساوي الفولطية على رادة الحث</small></div>
+<ul><li><span class="m">XL</span>: رادة الحث <span class="m">(Ω)</span>، و <span class="m">L</span>: معامل الحث الذاتي <span class="m">(H)</span>.</li></ul>
+<p>رادة الحث هي &quot;معاكسة&quot; المحث لمرور التيار المتناوب. تذكر من الفصل الثاني: المحث يعاكس تغير التيار. كلما زاد التردد تغير التيار أسرع، فزادت المعاكسة. لذلك <span class="m">XL</span> تتناسب طردياً مع التردد.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>حوِّل <span class="m">mH</span> إلى <span class="m">H (× 10⁻³)</span> و <span class="m">MHz</span> إلى <span class="m">Hz (× 10⁶)</span>.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا كان <span class="m">L</span> بدلالة <span class="m">π</span> (مثل <span class="m">50/π mH)</span> فاختصر <span class="m">π</span> مع <span class="m">2π</span>.</div>
+</section>
+<section>
+<h2>القانون السادس: رادة السعة</h2>
+<div class="f">XC = 1 / (ω C) = 1 / (2π f C)<small>رادة السعة تساوي واحداً على التردد الزاوي في السعة</small></div>
+<div class="f">I = VC / XC<small>التيار يساوي الفولطية على رادة السعة</small></div>
+<ul><li><span class="m">XC</span>: رادة السعة <span class="m">(Ω)</span>، و <span class="m">C</span>: سعة المتسعة <span class="m">(F)</span>.</li></ul>
+<p>المتسعة تشحن وتفرغ باستمرار. في التردد العالي تشحن وتفرغ بسرعة فيمر تيار كبير، وفي التردد الواطئ يكاد التيار يتوقف. لذلك <span class="m">XC</span> تتناسب عكسياً مع التردد.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>حوِّل <span class="m">μF</span> إلى <span class="m">F (× 10⁻⁶)</span> و <span class="m">nF</span> إلى <span class="m">F (× 10⁻⁹)</span>.</div>
+</section>
+<section>
+<h2>المقارنة السابعة: العنصر الواحد في دائرة التيار المتناوب</h2>
+<ul><li>مقاومة صرف<span class="m">: Z = R</span> لا تعتمد على التردد، والتيار نفسه عند كل الترددات، وتستهلك قدرة <span class="m">Pav = Ieff² R</span> تتحول إلى حرارة.</li><li>محث صرف<span class="m">: Z = XL = 2π f L</span> تتناسب طردياً مع التردد. عند الترددات الواطئة جداً تقترب <span class="m">XL</span> من الصفر فيسلك الملف كمقاومة صرف (موصل). ولا يستهلك قدرة<span class="m">: Pav = 0</span>.</li><li>متسعة صرف<span class="m">: Z = XC = 1/(2π f C)</span> تتناسب عكسياً مع التردد. عند الترددات الواطئة جداً تكون <span class="m">XC</span> كبيرة جداً فتسلك المتسعة كمفتاح مفتوح. ولا تستهلك قدرة<span class="m">: Pav = 0</span>.</li></ul>
+<div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. إذا ضوعف تردد المصدر، فإن رادة السعة:</div><div class="qo"><button data-ok="0">a) تتضاعف</button><button data-ok="1">b) تقل إلى النصف</button><button data-ok="0">c) تبقى ثابتة</button><button data-ok="0">d) تزداد أربع مرات</button></div><div class="qw">✓ <span class="m">XC = 1/(2π f C)</span> تتناسب عكسياً مع <span class="m">f</span>.</div></div><div class="q"><div class="qq">2. القدرة المتوسطة المستهلكة في محث صرف:</div><div class="qo"><button data-ok="0">a) <span class="m">Ieff² XL</span></button><button data-ok="0">b) <span class="m">½ Im Vm</span></button><button data-ok="1">c) صفر</button><button data-ok="0">d) <span class="m">Ieff Veff</span></button></div><div class="qw">✓ المحث الصرف يختزن الطاقة ثم يعيدها، فمتوسط قدرته صفر.</div></div></div>
+</section>
+<nav><a href="../1/">→ الصفحة 1</a><a href="../3/">الصفحة 3 ←</a></nav>
+</main>
+<footer>شرح ملزمة الواجبات · أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 2 من ملزمة واجبات الفصل الثالث. قوانين الموضوع الأول: القدرة، ورادة الحث، ورادة السعة، ومقارنة العناصر الثلاثة.
+نكمل القوانين: القدرة في المقاومة الصرف، ثم ما يحدث عندما نضع محثاً أو متسعة بدل المقاومة، وكيف يتغير سلوك كل عنصر مع التردد.
+القانون الرابع: القدرة في المقاومة الصرف.
+القدرة العظمى تساوي التيار الأعظم في الفولطية العظمى
+القدرة المتوسطة نصف العظمى
+القدرة المتوسطة بدلالة المقادير المؤثرة
+Pm: القدرة العظمى (W)، و Pav: القدرة المتوسطة المستهلكة (W).
+القدرة في المقاومة تتأرجح بين الصفر و Pm، ومتوسطها نصف العظمى. وهذا يفسر لماذا نستعمل المقادير المؤثرة: Ieff Veff = (Im/√2)(Vm/√2) = ½ Im Vm.
+ملاحظة للامتحان: القدرة المتوسطة في المحث الصرف أو المتسعة الصرف تساوي صفراً: Pav = 0. فهما يأخذان الطاقة في ربع دورة ويعيدانها في الربع التالي.
+القانون الخامس: رادة الحث.
+رادة الحث تساوي التردد الزاوي في معامل الحث
+التيار يساوي الفولطية على رادة الحث
+XL: رادة الحث (Ω)، و L: معامل الحث الذاتي (H).
+رادة الحث هي &quot;معاكسة&quot; المحث لمرور التيار المتناوب. تذكر من الفصل الثاني: المحث يعاكس تغير التيار. كلما زاد التردد تغير التيار أسرع، فزادت المعاكسة. لذلك XL تتناسب طردياً مع التردد.
+ملاحظة للامتحان: حوِّل mH إلى H (× 10⁻³) و MHz إلى Hz (× 10⁶).
+ملاحظة للامتحان: إذا كان L بدلالة π (مثل 50/π mH) فاختصر π مع 2π.
+القانون السادس: رادة السعة.
+رادة السعة تساوي واحداً على التردد الزاوي في السعة
+التيار يساوي الفولطية على رادة السعة
+XC: رادة السعة (Ω)، و C: سعة المتسعة (F).
+المتسعة تشحن وتفرغ باستمرار. في التردد العالي تشحن وتفرغ بسرعة فيمر تيار كبير، وفي التردد الواطئ يكاد التيار يتوقف. لذلك XC تتناسب عكسياً مع التردد.
+ملاحظة للامتحان: حوِّل μF إلى F (× 10⁻⁶) و nF إلى F (× 10⁻⁹).
+المقارنة السابعة: العنصر الواحد في دائرة التيار المتناوب.
+مقاومة صرف: Z = R لا تعتمد على التردد، والتيار نفسه عند كل الترددات، وتستهلك قدرة Pav = Ieff² R تتحول إلى حرارة.
+محث صرف: Z = XL = 2π f L تتناسب طردياً مع التردد. عند الترددات الواطئة جداً تقترب XL من الصفر فيسلك الملف كمقاومة صرف (موصل). ولا يستهلك قدرة: Pav = 0.
+متسعة صرف: Z = XC = 1/(2π f C) تتناسب عكسياً مع التردد. عند الترددات الواطئة جداً تكون XC كبيرة جداً فتسلك المتسعة كمفتاح مفتوح. ولا تستهلك قدرة: Pav = 0.</script>
+<script>
+const btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,speaking=false;
+const txt=document.getElementById('say').textContent;speechSynthesis.getVoices();
+function chunks(t){const out=[];let cur='';for(const s of t.split(/(?<=[.؟!:\n])/)){if((cur+s).length>220){if(cur)out.push(cur);cur=s}else cur+=s}if(cur)out.push(cur);return out}
+function tts(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const cs=chunks(txt);cs.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ if(i==cs.length-1)u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u)});speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else tts()};
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];if(speaking){speechSynthesis.cancel();tts()}};
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+document.querySelectorAll('.sol .show').forEach(b=>b.onclick=()=>{const s=b.closest('.sol');s.classList.toggle('hidden');b.textContent=s.classList.contains('hidden')?'👁 أظهر الحل':'🙈 أخفِ الحل'});
+</script>
+</body></html>
