@@ -146,6 +146,7 @@
       ${cls ? `<p class="mute">اختر الفصل: الشرح التفاعلي والمختبرات، ثم اختبار الصف.</p>` : `<div class="stats"><div><b>${ar(atts.length)}</b>اختبار أنجزته</div><div><b>${atts.length ? ar(avg) + "٪" : "—"}</b>معدل درجاتك</div><div><b>${ar(open.length)} / ٩</b>فصول مفتوحة</div></div>`}
       ${needCard ? `<a class="act" href="#/activate"><span class="i">🎟️</span><span><b>فعّل كارت الاشتراك</b><span>اشترِ الكارت من المكتبة واكتب رقمه هنا لتفتح بقية الفصول</span></span></a>` : ""}
       ${u.kind === "teacher" ? `<a class="act" href="#/teacher"><span class="i">📊</span><span><b>لوحة الأستاذ</b><span>الطلاب ودرجاتهم، وطباعة الكارتات</span></span></a>` : ""}
+      ${canToday() ? `<a class="act today" href="#/today"><span class="i">🎯</span><span><b>أسئلة اليوم</b><span>اختر الفصل والمواضيع والشعبة، ثم اختر طالباً فتظهر له أسئلة عشوائية يجيب عنها شفوياً</span></span></a>` : ""}
       <h2>الفصول</h2>
       <div class="grid">${idx.map((c) => {
         const lock = !open.includes(c.ch);
@@ -289,6 +290,140 @@
       <div class="sheet">${codes.map((c) => `<div class="kart"><img class="q" src="${qrImg(base + "#/activate?code=" + c)}" alt=""><div><b>منصة الفيزياء · أ. عبد الحسن الدهر</b><small>${esc(what)}</small><code>${fmt(c)}</code><small>امسح الرمز أو اكتب الرقم في «تفعيل الكارت»</small></div></div>`).join("")}</div>`;
   }
 
+  /* ------------------------- أسئلة اليوم (اختبار شفوي في الصف) ------------------------- */
+  // الأستاذ يختار الفصل والمواضيع والشعبة، ثم يختار طالباً فتظهر له أسئلة عشوائية مختلفة يجيب عنها شفوياً، والأستاذ يضع صح أو خطأ
+  const RK = "plat-roster", TK = "plat-today";
+  const loadJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+  const saveJ = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  const roster = () => loadJ(RK, null) || window.ROSTER || { sections: [] };
+  const today = () => loadJ(TK, null);
+  const canToday = () => A.mode === "classroom" || (A.user() || {}).kind === "teacher";
+  const SKIP = ["اشتق", "نشاط"];
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  async function pageToday(sub, arg) {
+    if (!canToday()) return go("#/home");
+    if (sub === "roster") return pageRoster();
+    const T = today();
+    if (!T || sub === "setup") return pageTodaySetup(T);
+    const bank = await A.bank(T.ch);
+    const pool = bank.qs.filter((q) => T.topics.includes(q.t) && (T.all || !SKIP.includes(q.tag)));
+    const sec = (roster().sections || []).find((s) => s.name === T.section) || { name: T.section, students: [] };
+    if (sub === "s") return pageTodayStudent(T, bank, pool, sec, +arg);
+    if (sub === "results") return pageTodayResults(T, bank, sec);
+    return pageTodayBoard(T, bank, pool, sec);
+  }
+
+  async function pageTodaySetup(prev) {
+    const idx = await index(), R = roster();
+    let ch = prev ? prev.ch : idx[0].ch, sel = new Set(prev ? prev.topics : []);
+    view.innerHTML = `<p><a href="#/home">→ الرئيسية</a></p><h1>🎯 أسئلة اليوم</h1>
+      <p class="mute">اختر الفصل ثم موضوعاً أو موضوعين، ثم الشعبة. بعدها تختار طالباً فتظهر له أسئلة عشوائية من المواضيع المحددة، ولكل طالب أسئلة مختلفة.</p>
+      <h2>١. الفصل</h2><div class="chips" id="chs">${idx.map((c) => `<button data-ch="${c.ch}">الفصل ${ar(c.ch)}<small>${esc(c.title)}</small></button>`).join("")}</div>
+      <h2>٢. المواضيع</h2><div id="tps" class="tps"><p class="mute">…</p></div>
+      <h2>٣. الشعبة</h2>
+      ${R.sections.length ? `<div class="chips" id="secs">${R.sections.map((s) => `<button data-s="${esc(s.name)}">الشعبة ${esc(s.name)}<small>${ar(s.students.length)} طالباً</small></button>`).join("")}</div>` : `<p class="err">لم تُضف أسماء الطلاب بعد.</p>`}
+      <p><a href="#/today/roster">✏️ أسماء الطلاب حسب الشعب</a></p>
+      <h2>٤. عدد الأسئلة لكل طالب</h2><div class="chips" id="per">${[1, 2, 3, 4, 5].map((n) => `<button data-n="${n}">${ar(n)}</button>`).join("")}</div>
+      <label class="chk"><input type="checkbox" id="all"> تضمين الاشتقاقات والأنشطة</label>
+      <p id="msg"></p><button class="btn block gold" id="go">ابدأ أسئلة اليوم</button>`;
+    let section = prev && R.sections.some((s) => s.name === prev.section) ? prev.section : R.sections[0] && R.sections[0].name, per = prev ? prev.per : 3;
+    $("#all").checked = !!(prev && prev.all);
+    const mark = () => {
+      view.querySelectorAll("#chs button").forEach((b) => b.classList.toggle("on", +b.dataset.ch === ch));
+      view.querySelectorAll("#secs button").forEach((b) => b.classList.toggle("on", b.dataset.s === section));
+      view.querySelectorAll("#per button").forEach((b) => b.classList.toggle("on", +b.dataset.n === per));
+    };
+    async function topics() {
+      const bank = await A.bank(ch), all = $("#all").checked;
+      $("#tps").innerHTML = bank.topics.map((t) => { const n = bank.qs.filter((q) => q.t === t.num && (all || !SKIP.includes(q.tag))).length;
+        return `<label class="tp${sel.has(t.num) ? " on" : ""}"><input type="checkbox" value="${t.num}" ${sel.has(t.num) ? "checked" : ""} ${n ? "" : "disabled"}><b>${`<bdi dir="ltr">${ar(t.num)}</bdi>`}</b> ${esc(t.title)} <small>${ar(n)} سؤالاً</small></label>`; }).join("");
+      $("#tps").onchange = (e) => { const v = e.target.value; e.target.checked ? sel.add(v) : sel.delete(v); e.target.closest(".tp").classList.toggle("on", e.target.checked); };
+    }
+    $("#chs").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (+b.dataset.ch !== ch) sel.clear(); ch = +b.dataset.ch; mark(); topics(); };
+    if ($("#secs")) $("#secs").onclick = (e) => { const b = e.target.closest("button"); if (b) { section = b.dataset.s; mark(); } };
+    $("#per").onclick = (e) => { const b = e.target.closest("button"); if (b) { per = +b.dataset.n; mark(); } };
+    $("#all").onchange = topics;
+    mark(); await topics();
+    $("#go").onclick = () => {
+      if (!sel.size) return ($("#msg").innerHTML = '<span class="err">اختر موضوعاً واحداً على الأقل.</span>');
+      if (!section) return ($("#msg").innerHTML = '<span class="err">أضف أسماء الطلاب أولاً.</span>');
+      const keep = prev && prev.ch === ch && prev.section === section && prev.date === new Date().toDateString();
+      saveJ(TK, { date: new Date().toDateString(), ch, topics: [...sel], section, per, all: $("#all").checked, used: keep ? prev.used : [], res: keep ? prev.res : {} });
+      go("#/today");
+    };
+  }
+
+  function pageRoster() {
+    const R = roster();
+    view.innerHTML = `<p><a href="#/today/setup">→ أسئلة اليوم</a></p><h1>أسماء الطلاب حسب الشعب</h1>
+      <p class="mute">اكتب اسم كل طالب في سطر. الأسماء تُحفظ في هذا الحاسوب فقط.</p>
+      <div id="secs"></div><button class="btn ghost" id="add">➕ شعبة جديدة</button> <button class="btn" id="save">حفظ</button>`;
+    const box = $("#secs");
+    const row = (s) => { const d = document.createElement("div"); d.className = "card"; d.innerHTML = `<label>الشعبة <input class="sn" value="${esc(s.name)}" placeholder="أ"></label><label>الطلاب <textarea class="st" rows="8" placeholder="اسم في كل سطر">${esc(s.students.join("\n"))}</textarea></label><button class="btn ghost del">حذف الشعبة</button>`; d.querySelector(".del").onclick = () => d.remove(); box.appendChild(d); };
+    (R.sections.length ? R.sections : [{ name: "", students: [] }]).forEach(row);
+    $("#add").onclick = () => row({ name: "", students: [] });
+    $("#save").onclick = () => {
+      const sections = [...box.children].map((d) => ({ name: d.querySelector(".sn").value.trim(), students: d.querySelector(".st").value.split("\n").map((x) => x.trim()).filter(Boolean) })).filter((s) => s.name && s.students.length);
+      saveJ(RK, { sections }); toast("حُفظت الأسماء"); go("#/today/setup");
+    };
+  }
+
+  const stat = (r) => { if (!r || r.absent) return null; const m = r.set.map((id) => r.marks[id]).filter((v) => v === 0 || v === 1); return { done: m.length, ok: m.filter((v) => v === 1).length, total: r.set.length }; };
+
+  function pageTodayBoard(T, bank, pool, sec) {
+    const tl = T.topics.map((n) => { const t = bank.topics.find((x) => x.num === n); return t ? `<bdi dir="ltr">${ar(t.num)}</bdi> ` + esc(t.title) : esc(n); }).join(" ، ");
+    const fresh = (n) => { const r = T.res[n]; return !r || (!r.absent && !Object.keys(r.marks).length); };
+    const left = sec.students.map((n, i) => i).filter((i) => fresh(sec.students[i]));
+    view.innerHTML = `<div class="tbar"><div><h1>🎯 أسئلة اليوم · الشعبة ${esc(sec.name)}</h1><p class="mute">الفصل ${ar(T.ch)}: ${tl} · ${ar(T.per)} أسئلة لكل طالب · ${ar(pool.length)} سؤالاً في البنك</p></div>
+      <div class="row0"><button class="btn gold" id="rnd" ${left.length ? "" : "disabled"}>🎲 طالب عشوائي</button><a class="btn ghost" href="#/today/results">📊 النتائج</a><a class="btn ghost" href="#/today/setup">⚙️ تغيير</a></div></div>
+      ${sec.students.length ? `<div class="studs">${sec.students.map((n, i) => { const s = stat(T.res[n]), ab = T.res[n] && T.res[n].absent;
+        return `<a href="#/today/s/${i}" class="stud${ab ? " ab" : s && s.done ? (s.done === s.total ? (s.ok * 2 >= s.total ? " good" : " bad") : " part") : ""}"><b>${esc(n)}</b><small>${ab ? "غائب" : s && s.done ? ar(s.ok) + " / " + ar(s.total) : "لم يُسأل"}</small></a>`; }).join("")}</div>` : `<p class="err">لا أسماء في هذه الشعبة. <a href="#/today/roster">أضف الأسماء</a></p>`}`;
+    $("#rnd").onclick = () => go("#/today/s/" + pick(left));
+  }
+
+  function pageTodayStudent(T, bank, pool, sec, i) {
+    const name = sec.students[i]; if (name == null) return go("#/today");
+    const byId = Object.fromEntries(bank.qs.map((q) => [q.id, q]));
+    const draw = (exclude) => { const fresh = pool.filter((q) => !T.used.includes(q.id) && !exclude.includes(q.id)); const from = fresh.length ? fresh : pool.filter((q) => !exclude.includes(q.id)); if (!from.length) return null; const q = pick(from); T.used.push(q.id); return q.id; };
+    let r = T.res[name];
+    if (!r || !r.set.length) { r = T.res[name] = { set: [], marks: {} }; for (let k = 0; k < T.per; k++) { const id = draw(r.set); if (id) r.set.push(id); } saveJ(TK, T); }
+    let cur = r.set.findIndex((id) => r.marks[id] == null); if (cur < 0) cur = 0;
+    let show = false;
+    function draw1() {
+      const s = stat(r), id = r.set[cur], q = byId[id];
+      const t = q && bank.topics.find((x) => x.num === q.t);
+      view.innerHTML = `<div class="tbar"><div><h1 class="sname">👤 ${esc(name)}</h1><p class="mute">الشعبة ${esc(sec.name)} · السؤال ${ar(cur + 1)} من ${ar(r.set.length)} · الدرجة ${ar(s.ok)} / ${ar(s.total)}</p></div>
+        <div class="row0"><a class="btn ghost" href="#/today">→ الطلاب</a></div></div>
+        <div class="dots">${r.set.map((x, k) => `<button data-k="${k}" class="${r.marks[x] === 1 ? "ok" : r.marks[x] === 0 ? "no" : ""}${k === cur ? " cur" : ""}">${ar(k + 1)}</button>`).join("")}</div>
+        ${q ? `<div class="tq"><div class="tmeta"><span class="tag">${esc(q.tag)}</span>${t ? `<span class="small mute">${`<bdi dir="ltr">${ar(t.num)}</bdi>`} ${esc(t.title)}</span>` : ""}${q.src ? `<span class="small mute">وزاري ${esc(q.src)}</span>` : ""}</div>
+          <div class="qq">${esc(q.q)}</div>${q.o ? `<div class="mz">${q.o}</div>` : ""}
+          <div class="mz ansz"${show ? "" : " hidden"}>${q.a}</div></div>
+        <div class="judge"><button class="yes${r.marks[id] === 1 ? " on" : ""}" id="yes">✓ صح</button><button class="no${r.marks[id] === 0 ? " on" : ""}" id="no">✗ خطأ</button></div>
+        <div class="row0 mid"><button class="btn ghost" id="sh">${show ? "إخفاء الجواب" : "👁 إظهار الجواب"}</button><button class="btn ghost" id="sw">🔁 سؤال آخر</button><button class="btn ghost" id="ab">🚫 غائب</button></div>` : `<p class="err">لا توجد أسئلة كافية في المواضيع المختارة.</p>`}
+        ${s.done === s.total ? `<div class="card res"><div class="big">${ar(s.ok)} / ${ar(s.total)}</div><p>${s.ok === s.total ? "ممتاز 👏" : s.ok * 2 >= s.total ? "جيد" : "يحتاج مراجعة"}</p><button class="btn gold" id="nx">🎲 الطالب التالي</button> <a class="btn ghost" href="#/today">الطلاب</a></div>` : ""}`;
+      view.querySelector(".dots").onclick = (e) => { const b = e.target.closest("button"); if (b) { cur = +b.dataset.k; show = false; draw1(); } };
+      if (!q) return;
+      const markIt = (v) => { r.marks[id] = v; delete r.absent; saveJ(TK, T); const nxt = r.set.findIndex((x) => r.marks[x] == null); if (nxt >= 0) { cur = nxt; show = false; } draw1(); };
+      $("#yes").onclick = () => markIt(1); $("#no").onclick = () => markIt(0);
+      $("#sh").onclick = () => { show = !show; draw1(); };
+      $("#sw").onclick = () => { const nid = draw(r.set); if (!nid) return toast("لا يوجد سؤال آخر في هذه المواضيع"); delete r.marks[id]; r.set[cur] = nid; show = false; saveJ(TK, T); draw1(); };
+      $("#ab").onclick = () => { T.res[name] = { set: [], marks: {}, absent: true }; saveJ(TK, T); go("#/today"); };
+      const nx = $("#nx"); if (nx) nx.onclick = () => { const left = sec.students.map((n, k) => k).filter((k) => { const x = T.res[sec.students[k]]; return !x || (!x.absent && !Object.keys(x.marks).length); }); if (!left.length) return go("#/today/results"); go("#/today/s/" + pick(left)); };
+    }
+    draw1();
+  }
+
+  function pageTodayResults(T, bank, sec) {
+    const rows = sec.students.map((n) => ({ n, s: stat(T.res[n]), ab: T.res[n] && T.res[n].absent }));
+    const asked = rows.filter((x) => x.s && x.s.done);
+    view.innerHTML = `<div class="noprint"><p><a href="#/today">→ الطلاب</a></p></div><h1>نتائج أسئلة اليوم · الشعبة ${esc(sec.name)}</h1>
+      <p class="mute">${new Date().toLocaleDateString("ar-IQ")} · الفصل ${ar(T.ch)} · سُئل ${ar(asked.length)} من ${ar(sec.students.length)} طالباً</p>
+      <div class="tw"><table><tr><th>#</th><th>الطالب</th><th>الدرجة</th><th>الأسئلة</th></tr>${rows.map((x, i) => `<tr><td>${ar(i + 1)}</td><td>${esc(x.n)}</td><td>${x.ab ? "غائب" : x.s && x.s.done ? ar(x.s.ok) + " / " + ar(x.s.done) : "—"}</td><td class="small">${x.s && x.s.done ? T.res[x.n].set.map((id) => { const q = bank.qs.find((y) => y.id === id); const m = T.res[x.n].marks[id]; return (m === 1 ? "✓ " : m === 0 ? "✗ " : "• ") + esc(q ? q.q.slice(0, 60) : id); }).join("<br>") : ""}</td></tr>`).join("")}</table></div>
+      <p class="noprint"><button class="btn" onclick="print()">🖨️ طباعة</button> <button class="btn ghost" id="clr">🗑️ مسح نتائج اليوم</button></p>`;
+    $("#clr").onclick = () => { if (confirm("مسح نتائج هذه الشعبة لليوم؟")) { T.res = {}; T.used = []; saveJ(TK, T); go("#/today"); } };
+  }
+
   /* ------------------------- التوجيه ------------------------- */
   async function route(force) {
     if (view._cleanup) { view._cleanup(); view._cleanup = null; }
@@ -310,6 +445,7 @@
         case "quiz": return await pageQuiz(+parts[1], parts[2]);
         case "activate": return await pageActivate();
         case "teacher": return await pageTeacher();
+        case "today": return await pageToday(parts[1], parts[2]);
         default: return go("#/home");
       }
     } catch (e) {

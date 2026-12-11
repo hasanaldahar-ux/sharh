@@ -180,6 +180,13 @@
 
   window.API = C.classroom ? classroom : LIVE ? live : demo;
   window.API.index = async () => (window.CONTENT ? window.CONTENT.index : (await fetch("content/index.json")).json());
+  // بنك «أسئلة اليوم» (أسئلة الملزمة مصنفة بالمواضيع)
+  window.API.bank = async (ch) => {
+    if (window.CONTENT && window.CONTENT.bank) return window.CONTENT.bank["ch" + ch];
+    const r = await fetch("content/bank/ch" + ch + ".json");
+    if (!r.ok) throw new Error("تعذّر تحميل أسئلة الفصل");
+    return r.json();
+  };
   window.API.normPhone = normPhone;
   window.API.latin = latin;
 })();
