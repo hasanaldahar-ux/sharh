@@ -161,3 +161,46 @@ alter table public.roster enable row level security;
 revoke all on public.roster from anon;
 drop policy if exists "teacher roster" on public.roster;
 create policy "teacher roster" on public.roster for all using (public.is_teacher()) with check (public.is_teacher());
+
+-- ================= حماية المحتوى المدفوع =================
+-- محتوى الفصول المدفوعة (من الثاني إلى التاسع) يوضع في مخزن خاص اسمه content، ولا يُقرأ إلا من الدالة
+-- chapter-content بعد أن تتحقق من اشتراك الطالب. لا توجد صلاحيات قراءة للطلاب على هذا المخزن.
+-- المسارات: ch2/quiz.json و ch2/bank.json و ch2/problems.json ... إلى ch9
+insert into storage.buckets (id, name, public) values ('content', 'content', false) on conflict (id) do nothing;
+
+-- ================= حماية الكارتات من التخمين =================
+-- كل محاولة تفعيل تُسجَّل، وبعد ٥ محاولات خاطئة في ساعة يتوقف التفعيل لذلك الحساب ساعة كاملة.
+create table if not exists public.card_attempts (
+  id bigserial primary key,
+  user_id uuid not null references auth.users on delete cascade,
+  code text,
+  ok boolean not null default false,
+  at timestamptz not null default now()
+);
+create index if not exists card_attempts_user_at on public.card_attempts (user_id, at);
+alter table public.card_attempts enable row level security;
+revoke all on public.card_attempts from anon, authenticated;
+
+-- نسخة جديدة من تفعيل الكارت: تُرجع {error} بدل رفع خطأ حتى تبقى المحاولة الخاطئة مسجّلة
+create or replace function public.redeem_card(p_code text) returns json
+language plpgsql security definer set search_path = public as $$
+declare c cards; code_norm text := upper(regexp_replace(coalesce(p_code,''), '[^A-Za-z0-9]', '', 'g'));
+begin
+  if auth.uid() is null then raise exception 'سجّل الدخول أولاً'; end if;
+  if (select count(*) from card_attempts where user_id = auth.uid() and not ok and at > now() - interval '1 hour') >= 5 then
+    return json_build_object('error', 'محاولات خاطئة كثيرة. انتظر ساعة ثم حاول مرة أخرى، أو راسل الأستاذ.');
+  end if;
+  select * into c from cards where code = code_norm for update;
+  if not found or c.used_by is not null then
+    insert into card_attempts (user_id, code, ok) values (auth.uid(), left(code_norm, 40), false);
+    return json_build_object('error', case when found then 'هذا الكارت مستعمل من قبل' else 'رقم الكارت غير صحيح' end);
+  end if;
+  update cards set used_by = auth.uid(), used_at = now() where code = code_norm;
+  insert into subscriptions (user_id, plan, chapter, card_code, expires_at)
+  values (auth.uid(), c.plan, c.chapter, c.code,
+          make_timestamptz(extract(year from now())::int + case when extract(month from now()) > 8 then 1 else 0 end, 8, 31, 23, 59, 0, 'Asia/Baghdad'));
+  insert into card_attempts (user_id, code, ok) values (auth.uid(), code_norm, true);
+  return json_build_object('plan', c.plan, 'chapter', c.chapter, 'chapters', my_chapters());
+end $$;
+grant execute on function public.redeem_card to authenticated;
+revoke execute on function public.redeem_card from anon;

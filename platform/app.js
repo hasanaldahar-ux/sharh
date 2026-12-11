@@ -134,7 +134,11 @@
 
   /* ------------------------- الرئيسية ------------------------- */
   /* ===================== التصميم الجديد: الأيقونات والتقدم والتنقل ===================== */
+  const ORD = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع"];
+  const chN = (n) => "الفصل " + (ORD[+n] || ar(n));
+  const fixT = (t) => String(t || "").replace(/^الفصل ([٠-٩0-9]+):/, (m, d) => chN(+API.latin(d)) + ":");
   const IC = {
+    calc: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="c1"><rect x="10" y="5" width="28" height="38" rx="5"/><path d="M16 13h16"/></g><g class="c2"><path d="M17 23h4M19 21v4M27 23h4M17 33l4 4M21 33l-4 4M27 33h4M27 37h4"/></g></svg>',
     lock: '<svg class="ic lk" viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" aria-label="مقفل"><g class="c1"><rect x="11" y="21" width="26" height="20" rx="4"/><path d="M17 21v-5a7 7 0 0 1 14 0v5"/></g></svg>',
     sun: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><g class="c2"><circle cx="24" cy="24" r="9"/><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.5 10.5l3.5 3.5M34 34l3.5 3.5M10.5 37.5l3.5-3.5M34 14l3.5-3.5"/></g></svg>',
     path: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><g class="c1"><path d="M10 40c0-8 8-8 14-14s4-14 14-14"/><circle cx="10" cy="40" r="4"/><circle cx="24" cy="26" r="4"/><circle cx="38" cy="12" r="4"/></g></svg>',
@@ -166,7 +170,7 @@
     }
     n.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.k === cur));
   }
-  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", lab: "lab", train: "train", exams: "train", quiz: "train", me: "me", activate: "me", teacher: "me", today: "home" };
+  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", me: "me", activate: "me", teacher: "me", today: "home" };
 
   // التقدم محفوظ في الجهاز لكل حساب: أيام النشاط، مستوى كل سؤال، صندوق البطاقات، الأخطاء، آخر موضوع
   const day = (d) => (d || new Date()).toISOString().slice(0, 10);
@@ -193,12 +197,93 @@
   function setLast(o) { const p = prog(); p.last = o; saveP(p); }
   async function chapterPct(p, ch) { try { const b = await bankOf(ch); const ts = b.topics.map((t) => topicLv(p, b, t.num)).filter((x) => x.n); return ts.length ? Math.round(ts.reduce((s, x) => s + x.pct, 0) / ts.length) : 0; } catch (e) { return 0; } }
 
+  /* ------------------------- المسائل: معطيات متغيرة وتصحيح آلي وتلميحات ------------------------- */
+  const PB = {}; const probsOf = (ch) => PB[ch] || (PB[ch] = A.problems(ch).catch(() => { delete PB[ch]; return { ch, items: [] }; }));
+  const PK0 = { h: 6.63e-34, c: 3e8, e: 1.6e-19, me: 9.11e-31, e0: 8.85e-12, pi: Math.PI, sqrt: Math.sqrt, cbrt: Math.cbrt, pow: Math.pow, abs: Math.abs,
+    cosd: (x) => Math.cos((x * Math.PI) / 180), sind: (x) => Math.sin((x * Math.PI) / 180), asind: (x) => (Math.asin(x) * 180) / Math.PI, atand: (x) => (Math.atan(x) * 180) / Math.PI };
+  function pev(ex, env) { const o = { ...PK0, ...env }, k = Object.keys(o); return Function(...k, '"use strict";return (' + ex + ");")(...k.map((x) => o[x])); }
+  const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+  function fmtN(x) {
+    if (!isFinite(x)) return "—"; if (x === 0) return "0";
+    const a = Math.abs(x);
+    if (a >= 1e5 || a < 1e-3) { const e = Math.floor(Math.log10(a)); let m = +(x / Math.pow(10, e)).toPrecision(3); return m + "×10" + String(e).replace(/./g, (d) => SUP[d]); }
+    const r = +x.toPrecision(a >= 100 ? 4 : 3); return String(Math.abs(r - Math.round(r)) < 1e-9 ? Math.round(r) : r);
+  }
+  function ptpl(s, env) {
+    return String(s || "").replace(/\{=([^{}]+)\}/g, (m, ex) => { try { return fmtN(pev(ex, env)); } catch (e) { return "?"; } })
+      .replace(/\{([A-Za-z]\w*)\}/g, (m, k) => (k in env ? String(env[k]) : m))
+      .replace(/\$([^$]+)\$/g, (m, t) => `<span class="mth" dir="ltr">${t.replace(/_\{([^}]*)\}|_([A-Za-z0-9]+)/g, (q, a, b) => "<sub>" + (a || b) + "</sub>").replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>")}</span>`);
+  }
+  function penv(it) { const e = {}; if (it.rows) Object.assign(e, pick(it.rows)); for (const k in it.vars || {}) e[k] = pick(it.vars[k]); return e; }
+  function pnum(s) {
+    let t = A.latin(String(s || "")).replace(/[٫,]/g, ".").replace(/\s+/g, "").replace(/−/g, "-");
+    t = t.replace(/[x×*]10\^?\(?([+-]?\d+)\)?$/i, "e$1"); if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(t)) return NaN; return parseFloat(t);
+  }
+  const pOK = (x, ans) => Math.abs(x - ans) <= 0.02 * Math.abs(ans) + 1e-12;
+  const probDone = (p, id) => ((p.pr || {})[id] || {}).best || 0;
+  function savePr(id, pts) { const p = prog(); p.pr = p.pr || {}; const r = p.pr[id] || { best: 0, n: 0 }; r.best = Math.max(r.best, pts); r.n++; r.day = day(); p.pr[id] = r; p.days[day()] = (p.days[day()] || 0) + 1; saveP(p); }
+  async function dailyProblem(open) {
+    const all = []; for (const ch of open) { const b = await probsOf(ch); b.items.forEach((it) => all.push({ ch, it })); }
+    if (!all.length) return null; let s = 0; const key = day() + ((A.user() || {}).id || ""); for (const c of key) s = (s * 31 + c.charCodeAt(0)) >>> 0;
+    return all[s % all.length];
+  }
+  async function pageProblems() {
+    const [idx, open] = await Promise.all([index(), A.chapters()]); const p = prog();
+    const rows = []; for (const c of idx) { if (!open.includes(c.ch)) { rows.push({ c, n: 0, done: 0, lock: true }); continue; } const b = await probsOf(c.ch); if (!b.items.length) continue; const done = b.items.filter((it) => probDone(p, it.id)).length; rows.push({ c, n: b.items.length, done, lock: !open.includes(c.ch) }); }
+    view.innerHTML = `<p><a href="#/train">→ التدريب</a></p><h1>مسائل بتصحيح فوري</h1>
+      <p class="mute">لكل طالب أرقام مختلفة. اكتب الناتج، والمنصة تصححه فوراً. إذا توقفت فاطلب تلميحاً: القانون، ثم التعويض، ثم الخطوة الأخيرة. الحل بلا تلميح يأخذ الدرجة كاملة.</p>
+      <div class="grid">${rows.map(({ c, n, done, lock }) => `<a class="ch${lock ? " lock" : ""}" href="${lock ? "#/activate" : "#/prob/" + c.ch + "/all"}"><span class="n">${chN(c.ch)}</span><b>${esc(c.title)}</b><div class="bar"><i style="width:${n ? Math.round((100 * done) / n) : 0}%"></i></div><span class="small mute">${lock ? "يُفتح بالكارت" : ar(done) + " من " + ar(n) + " مسألة محلولة"}</span></a>`).join("")}</div>
+      <p class="small mute">مسائل الفصل الثالث تُضاف قريباً.</p>`;
+  }
+  async function pageProb(ch, t, id) {
+    const [idx, open] = await Promise.all([index(), A.chapters()]); if (!open.includes(ch)) return go("#/activate");
+    const c = idx.find((x) => x.ch === ch), b = await probsOf(ch);
+    const pool = b.items.filter((it) => !t || t === "all" || it.t === t);
+    if (!pool.length) { view.innerHTML = `<p><a href="#/problems">→ المسائل</a></p><div class="card"><p>لا توجد مسائل لهذا الموضوع بعد.</p></div>`; return; }
+    let it = id ? b.items.find((x) => x.id === id) : null;
+    if (!it) { const last = sessionStorage.getItem("plat-lastprob"); const cand = pool.length > 1 ? pool.filter((x) => x.id !== last) : pool; const p0 = prog(); const fresh = cand.filter((x) => !probDone(p0, x.id)); it = pick(fresh.length ? fresh : cand); }
+    sessionStorage.setItem("plat-lastprob", it.id);
+    const env = penv(it); let ans; try { ans = pev(it.ans, env); } catch (e) { ans = NaN; }
+    let hints = 0, solved = false, shown = false, tries = 0;
+    const tp = (await bankOf(ch).catch(() => ({ topics: [] }))).topics.find((x) => x.num === it.t);
+    const back = id ? "#/home" : "#/problems", backT = id ? "يومي" : "المسائل";
+    view.innerHTML = `<p><a href="${back}">→ ${backT}</a></p><p class="mute small" style="margin:0">${chN(ch)}${tp ? " · " + esc(tp.title) : ""}</p><h1>${esc(it.title)}</h1>
+      <div class="tq prob"><div class="pq">${ptpl(it.q, env)}</div>
+        <form id="pf" class="pin" autocomplete="off"><label for="pa" class="pl">${ptpl("$" + it.ask + " =$", env)}</label>
+          <input id="pa" class="ltr" inputmode="decimal" enterkeyhint="done" placeholder="الناتج" aria-label="الناتج">${it.unit ? `<span class="pu">${ptpl("$" + it.unit + "$", env)}</span>` : ""}</form>
+        <div id="pfb" class="pfb" aria-live="polite"></div>
+        <div class="row0"><button class="btn" id="chk" type="submit" form="pf">تحقّق</button><button class="btn ghost" id="hint" type="button">تلميح <small>(${ar(1)} من ${ar(it.hints.length)})</small></button><button class="btn ghost" id="rev" type="button">أظهر الحل</button></div>
+        <ol id="hs" class="hs"></ol><div id="sol"></div></div>`;
+    const inp = $("#pa"), fb = $("#pfb");
+    function finish(pts) {
+      if (!shown) savePr(it.id, pts);
+      view.querySelector(".prob .row0").remove(); inp.readOnly = true;
+      $("#sol").innerHTML = `<div class="why"><b>الحل</b><div class="ps">${ptpl(it.sol, env)}</div></div>
+        <p class="pts">${pts ? `درجتك: <b>${ar(pts)} من ٣</b>${hints ? ` (استعملت ${ar(hints)} ${hints === 1 ? "تلميحاً" : "تلميحات"})` : " · حللتها بلا تلميح"}` : "لم تُحسب درجة لهذه المسألة، جرّب مسألة أخرى."}</p>
+        <a class="btn block" href="#/prob/${ch}/${encodeURIComponent(t || "all")}" id="nxp">مسألة أخرى</a>`;
+    }
+    $("#pf").onsubmit = (e) => {
+      e.preventDefault(); if (solved) return; const x = pnum(inp.value);
+      if (isNaN(x)) { fb.className = "pfb warn"; fb.textContent = "اكتب عدداً فقط، مثل 12.5 أو 3.2×10^-19"; return; }
+      tries++;
+      if (pOK(x, ans)) { solved = true; fb.className = "pfb ok"; fb.innerHTML = `✓ صحيح${tries > 1 ? " بعد " + ar(tries) + " محاولات" : ""}.`; inp.classList.add("good"); finish(Math.max(1, 3 - hints)); }
+      else { fb.className = "pfb no"; inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad");
+        const r = x / ans, lg = Math.log10(Math.abs(r)); fb.textContent = Math.abs(lg - Math.round(lg)) < 0.03 && Math.round(lg) !== 0 ? "غير صحيح. يبدو أن الخطأ في قوى العشرة: راجع تحويل الوحدات." : r < 0 ? "غير صحيح. انتبه إلى الإشارة." : hints < it.hints.length ? "غير صحيح. حاول مرة أخرى، أو اطلب تلميحاً." : "غير صحيح. راجع التلميحات وحاول مرة أخرى."; }
+    };
+    $("#hint").onclick = () => {
+      if (hints >= it.hints.length) return; $("#hs").insertAdjacentHTML("beforeend", `<li>${ptpl(it.hints[hints], env)}</li>`); hints++;
+      $("#hint").innerHTML = hints < it.hints.length ? `تلميح <small>(${ar(hints + 1)} من ${ar(it.hints.length)})</small>` : "لا تلميحات أخرى"; $("#hint").disabled = hints >= it.hints.length; inp.focus();
+    };
+    $("#rev").onclick = () => { shown = true; savePr(it.id, 0); fb.className = "pfb"; fb.innerHTML = `الجواب: <span class="mth" dir="ltr">${fmtN(ans)} ${esc(it.unit)}</span>`; finish(0); };
+    if (matchMedia("(hover:hover)").matches) inp.focus();
+  }
+
   /* ------------------------- يومي ------------------------- */
   async function pageHome() {
     const u = A.user(), cls = A.mode === "classroom";
     const [idx, open] = await Promise.all([index(), A.chapters()]);
     const p = prog(), st = streak(p), today = p.days[day()] || 0;
-    const last = p.last || { ch: open[0] || 1, title: "الفصل " + ar(open[0] || 1) + ": " + idx[0].title, href: "#/ch/" + (open[0] || 1) };
+    const last = p.last || { ch: open[0] || 1, title: chN(open[0] || 1) + ": " + idx[0].title, href: "#/ch/" + (open[0] || 1) };
     const lastPct = await chapterPct(p, last.ch);
     // مهمة اليوم: أضعف موضوع بدأه الطالب، وإلا أول موضوع لم يبدأه
     let task = null;
@@ -208,12 +293,14 @@
     let mastered = 0; for (const ch of open) { const b = await bankOf(ch); b.topics.forEach((t) => { if (topicLv(p, b, t.num).lv >= 3) mastered++; }); }
     const needCard = u.kind === "public" && open.length < 9;
     const hour = new Date().getHours();
+    const dp = await dailyProblem(open).catch(() => null), dpDone = dp && ((p.pr || {})[dp.it.id] || {}).day === day();
     view.innerHTML = `<div class="hello"><div><small>${cls ? "نسخة الصف" : hour < 12 ? "صباح الخير" : "مساء الخير"}</small><b>${cls ? "فيزياء السادس العلمي" : u.kind === "teacher" ? "أهلاً أستاذ" : esc(u.name.split(" ").slice(0, 2).join(" "))}</b></div>
         ${cls ? "" : `<span class="pill" title="أيام متتالية">${IC.fire}${ar(st)} ${st === 1 ? "يوم" : "يوماً"}</span>`}</div>
-      <a class="hero2" href="${esc(last.href)}"><small>${p.last ? "أكمل من حيث توقفت" : "ابدأ من هنا"}</small><b>${esc(last.title)}</b><div class="bar"><i style="width:${lastPct}%"></i></div><span class="go">${ar(lastPct)}٪ من الفصل · متابعة ←</span></a>
+      <a class="hero2" href="${esc(last.href)}"><small>${p.last ? "أكمل من حيث توقفت" : "ابدأ من هنا"}</small><b>${esc(fixT(last.title))}</b><div class="bar"><i style="width:${lastPct}%"></i></div><span class="go">${ar(lastPct)}٪ من الفصل · متابعة ←</span></a>
       ${cls ? "" : `<div class="duo"><div class="box">${ringSvg(today, p.goal)}<div><small>هدف اليوم</small><b>${ar(Math.min(today, p.goal))} من ${ar(p.goal)}</b></div></div>
         <div class="box"><div><small>${exam != null ? "إلى الامتحان الوزاري" : "مواضيع أتقنتها"}</small><b style="color:var(--sage)">${exam != null ? ar(exam) + " يوماً" : ar(mastered)}</b></div></div></div>`}
       ${task ? `<a class="task" href="#/practice/${task.ch}/${encodeURIComponent(task.t)}">${IC.bolt}<div><small>${task.touched ? "مهمة اليوم: أضعف مواضيعك" : "مهمة اليوم: موضوع جديد"}</small><b>${esc(task.title)}</b></div><span class="go">ابدأ</span></a>` : ""}
+      ${dp ? `<a class="task" href="#/prob/${dp.ch}/all/${dp.it.id}">${IC.calc}<div><small>${dpDone ? "مسألة اليوم · حللتها اليوم" : "مسألة اليوم · " + chN(dp.ch)}</small><b>${esc(dp.it.title)}</b></div><span class="go">${dpDone ? "أعد" : "حلّ"}</span></a>` : ""}
       ${due ? `<a class="task" href="#/practice/due">${IC.cards}<div><small>بطاقات حان وقت مراجعتها</small><b>${ar(due)} بطاقة</b></div><span class="go">راجع</span></a>` : ""}
       ${needCard ? `<a class="act" href="#/activate">${IC.card}<span><b>فعّل كارت الاشتراك</b><span>اشترِ الكارت من المكتبة واكتب رقمه لتفتح بقية الفصول</span></span></a>` : ""}
       <div class="tiles">
@@ -244,9 +331,9 @@
     const bank = await bankOf(ch), p = prog(), pct = await chapterPct(p, ch);
     const ts = bank.topics.map((t) => ({ ...t, ...topicLv(p, bank, t.num) })).filter((t) => t.n);
     const cur = ts.findIndex((t) => t.lv < 3);
-    setLast({ ch, title: "الفصل " + ar(ch) + ": " + c.title, href: "#/ch/" + ch });
+    setLast({ ch, title: chN(ch) + ": " + c.title, href: "#/ch/" + ch });
     const hw = hwUrl(ch);
-    view.innerHTML = `<p><a href="#/path">→ المسار</a></p><p class="mute small" style="margin:0">الفصل ${ar(ch)} من ٩</p><h1>${esc(c.title)}</h1>
+    view.innerHTML = `<p><a href="#/path">→ المسار</a></p><p class="mute small" style="margin:0">${chN(ch)} من تسعة فصول</p><h1>${esc(c.title)}</h1>
       <div class="row0"><div class="bar" style="flex:1"><i style="width:${pct}%"></i></div><b class="small" style="color:var(--pu2)">${ar(pct)}٪</b></div>
       <div class="acts"><a href="${bookUrl(ch, c.part)}">${IC.book}الشرح</a><a href="#/lab/${ch}">${IC.flask}المحاكاة</a>${c.mcq ? `<a href="#/quiz/${ch}/mcq">${IC.qmark}اختبار</a>` : `<a href="#/practice/${ch}/all">${IC.qmark}أسئلة</a>`}${hw ? `<a href="${hw}">${IC.pen}الواجبات</a>` : `<a href="#/practice/${ch}/all">${IC.pen}تدريب</a>`}</div>
       <h2>المواضيع</h2><div class="path">${ts.map((t, i) => `<a class="pn l${t.lv}${i === cur ? " cur" : ""}" href="#/topic/${ch}/${encodeURIComponent(t.num)}"><span class="dot"><bdi dir="ltr">${ar(t.num)}</bdi></span><span class="tx"><b>${esc(t.title)}</b><small>${LVN[t.lv]} ${lvDots(t.lv)} · ${ar(t.n)} سؤالاً</small></span></a>`).join("")}</div>`;
@@ -258,13 +345,14 @@
     const p = prog(), x = topicLv(p, bank, t), qs = qPool(bank).filter((q) => q.t === t);
     const tags = {}; qs.forEach((q) => (tags[q.tag] = (tags[q.tag] || 0) + 1));
     setLast({ ch, title: tp.title, href: "#/topic/" + ch + "/" + encodeURIComponent(t) });
+    const np = (await probsOf(ch)).items.filter((x) => x.t === t).length;
     const hw = hwUrl(ch);
     view.innerHTML = `<p><a href="#/ch/${ch}">→ ${esc(c.title)}</a></p><p class="mute small" style="margin:0">الموضوع <bdi dir="ltr">${ar(t)}</bdi></p><h1>${esc(tp.title)}</h1>
       <p>الإتقان: <b>${LVN[x.lv]}</b> ${lvDots(x.lv)}</p>
       <div class="acts"><a href="${bookUrl(ch, c.part)}">${IC.book}الشرح</a><a href="#/lab/${ch}">${IC.flask}المحاكاة</a><a href="#/practice/${ch}/${encodeURIComponent(t)}">${IC.qmark}الأسئلة</a>${hw ? `<a href="${hw}">${IC.pen}الواجبات</a>` : ""}</div>
       <div class="card"><b>في هذا الموضوع ${ar(qs.length)} سؤالاً من الملزمة</b><div class="chips" style="margin-top:8px">${Object.entries(tags).map(([k, n]) => `<span class="pill" style="color:var(--pu2)">${esc(k)} · ${ar(n)}</span>`).join("")}</div>
       <p class="small mute">كل سؤال تجيب عنه صحيحاً يرفع إتقانك، والسؤال الذي تخطئ فيه يذهب إلى دفتر أخطائك ويعود إليك لاحقاً.</p>
-      <a class="btn block" href="#/practice/${ch}/${encodeURIComponent(t)}">ابدأ أسئلة الموضوع</a></div>`;
+      <a class="btn block" href="#/practice/${ch}/${encodeURIComponent(t)}">ابدأ أسئلة الموضوع</a>${np ? `<a class="btn ghost block" style="margin-top:10px" href="#/prob/${ch}/${encodeURIComponent(t)}">${np === 1 ? "مسألة واحدة" : np === 2 ? "مسألتان" : ar(np) + " مسائل"} بتصحيح فوري</a>` : ""}</div>`;
   }
 
   /* ------------------------- التدريب بأسئلة الملزمة ------------------------- */
@@ -293,10 +381,10 @@
       view.innerHTML = `<p><a href="${back}">→ رجوع</a></p><h1>${esc(title)}</h1>
         <div class="prog"><span>السؤال ${ar(i + 1)} من ${ar(items.length)}</span><span>${lvDots(p.m[q.id] || 0)}</span></div><div class="bar"><i style="width:${(100 * i) / items.length}%"></i></div>
         <div class="card"><div class="tmeta"><span class="tag">${esc(q.tag)}</span>${q.src ? `<span class="small mute">وزاري ${esc(q.src)}</span>` : ""}</div>
-        <div class="q" style="margin-top:10px">${esc(q.q)}</div><p class="small mute">أجب في ذهنك أو على الورق، ثم اضغط لإظهار الجواب.</p>
-        <button class="btn ghost block" id="show">أظهر الجواب</button><div id="after"></div></div>`;
+        <div class="q" style="margin-top:10px">${esc(q.q)}</div><textarea id="mine" class="mine" rows="3" placeholder="اكتب جوابك هنا (أو على الورق)، ثم قارنه بالجواب النموذجي"></textarea>
+        <button class="btn ghost block" id="show" style="margin-top:10px">أظهر الجواب النموذجي</button><div id="after"></div></div>`;
       $("#show").onclick = () => {
-        $("#show").remove();
+        $("#show").remove(); const mn = $("#mine"); if (mn) { if (mn.value.trim()) { mn.readOnly = true; mn.classList.add("done"); } else mn.remove(); }
         $("#after").innerHTML = `<div class="ans">${q.a || ""}</div><p class="small mute" style="margin-top:10px">قيّم جوابك بصدق:</p><div class="self"><button data-s="2">✓ أجبت صح</button><button data-s="1">◐ جزئياً</button><button data-s="0">✗ لم أعرف</button></div>`;
         view.querySelectorAll(".self button").forEach((bt) => (bt.onclick = () => { const s = +bt.dataset.s; rate(q, ch, s); res.push(s); i++; i < items.length ? show() : finish(); }));
       };
@@ -341,8 +429,8 @@
     const idx = await index(); ch = +ch || 0;
     const list = LABS.filter((l) => !ch || l[1] === ch);
     view.innerHTML = `<h1>المختبر</h1><p class="mute">جرّب الظاهرة بيدك: غيّر القيم وراقب النتيجة.</p>
-      <div class="seg"><a href="#/lab" class="${ch ? "" : "on"}">الكل</a>${idx.filter((c) => LABS.some((l) => l[1] === c.ch)).map((c) => `<a href="#/lab/${c.ch}" class="${ch === c.ch ? "on" : ""}">الفصل ${ar(c.ch)}</a>`).join("")}</div>
-      ${list.length ? `<div class="tiles">${list.map((l) => `<button class="lab" data-n="${l[0]}" data-3="${l[4] ? 1 : ""}"><span class="n">الفصل ${ar(l[1])}</span>${IC.atom}<b>${l[2]}</b><small>${l[3]}</small></button>`).join("")}</div>` : `<div class="card"><p>تجارب هذا الفصل داخل الشرح التفاعلي: افتح صفحة الموضوع واضغط على الشكل.</p></div>`}`;
+      <div class="seg"><a href="#/lab" class="${ch ? "" : "on"}">الكل</a>${idx.filter((c) => LABS.some((l) => l[1] === c.ch)).map((c) => `<a href="#/lab/${c.ch}" class="${ch === c.ch ? "on" : ""}">${chN(c.ch)}</a>`).join("")}</div>
+      ${list.length ? `<div class="tiles">${list.map((l) => `<button class="lab" data-n="${l[0]}" data-3="${l[4] ? 1 : ""}"><span class="n">${chN(l[1])}</span>${IC.atom}<b>${l[2]}</b><small>${l[3]}</small></button>`).join("")}</div>` : `<div class="card"><p>تجارب هذا الفصل داخل الشرح التفاعلي: افتح صفحة الموضوع واضغط على الشكل.</p></div>`}`;
     view.querySelectorAll(".lab").forEach((b) => (b.onclick = () => openLab(b.dataset.n, !!b.dataset["3"])));
   }
 
@@ -353,6 +441,7 @@
     const years = {}; for (const ch of open) { const b = await bankOf(ch); b.qs.forEach((q) => { const y = (/^\d{4}/.exec(q.src || "") || [])[0]; if (y) years[y] = (years[y] || 0) + 1; }); }
     view.innerHTML = `<h1>التدريب</h1><div class="seg"><a href="#/train" class="on">تدرّب</a><a href="#/exams">الامتحانات</a></div>
       <div class="tiles">
+        <a class="tile" href="#/problems">${IC.calc}<b>مسائل بتصحيح فوري</b><small>أرقام مختلفة لكل طالب، مع تلميحات متدرجة</small></a>
         <a class="tile" href="#/quiz/mix/mcq">${IC.bolt}<b>اختبار سريع</b><small>عشرة أسئلة اختيار من كل الفصول المفتوحة</small></a>
         <a class="tile" href="#/practice/due">${IC.cards}<b>البطاقات</b><small>${due ? ar(due) + " بطاقة حان وقتها" : "التعاريف والتعاليل تعود في وقتها"}</small></a>
         <a class="tile" href="#/practice/wrong">${IC.note}<b>دفتر أخطائي</b><small>${wrong ? ar(wrong) + " سؤالاً تنتظرك" : "يمتلئ تلقائياً من أخطائك"}</small></a>
@@ -367,7 +456,7 @@
     view.innerHTML = `<h1>الامتحانات</h1><div class="seg"><a href="#/train">تدرّب</a><a href="#/exams" class="on">الامتحانات</a></div>
       <a class="act" href="#/quiz/all/mcq">${IC.exam}<span><b>الامتحان الشامل</b><span>عشرون سؤالاً من كل الفصول المفتوحة في عشرين دقيقة</span></span></a>
       <h2>امتحان كل فصل</h2><div class="grid">${idx.map((c) => { const lock = !open.includes(c.ch);
-        return `<a class="ch${lock ? " lock" : ""}" href="${lock ? "#/activate" : "#/quiz/" + c.ch + "/mcq"}"><span class="n">الفصل ${ar(c.ch)}</span><b>${esc(c.title)}</b><div class="bar"><i style="width:${best[c.ch] || 0}%"></i></div><span class="small mute">${lock ? "يُفتح بالكارت" : best[c.ch] != null ? "أفضل درجة " + ar(best[c.ch]) + "٪" : ar(Math.min(10, c.mcq)) + " أسئلة · بلا وقت"}</span></a>`; }).join("")}</div>`;
+        return `<a class="ch${lock ? " lock" : ""}" href="${lock ? "#/activate" : "#/quiz/" + c.ch + "/mcq"}"><span class="n">${chN(c.ch)}</span><b>${esc(c.title)}</b><div class="bar"><i style="width:${best[c.ch] || 0}%"></i></div><span class="small mute">${lock ? "يُفتح بالكارت" : best[c.ch] != null ? "أفضل درجة " + ar(best[c.ch]) + "٪" : ar(Math.min(10, c.mcq)) + " أسئلة · بلا وقت"}</span></a>`; }).join("")}</div>`;
   }
 
   /* ------------------------- حسابي ------------------------- */
@@ -418,7 +507,7 @@
     let i = 0, score = 0; const detail = [];
     const total = kind === "mcq" ? n : n * 2;
     const title = chArg === "all" ? "الامتحان الشامل" : chArg === "mix" ? "اختبار سريع" : { mcq: "اختبار الاختيار من متعدد", theory: "أسئلة الإنشاء", prob: "المسائل" }[kind];
-    const backH = multi ? (chArg === "all" ? "#/exams" : "#/train") : "#/ch/" + ch, backT = multi ? "رجوع" : "الفصل " + ar(ch);
+    const backH = multi ? (chArg === "all" ? "#/exams" : "#/train") : "#/ch/" + ch, backT = multi ? "رجوع" : chN(ch);
     const clock = () => { const left = Math.max(0, limit - Math.floor((Date.now() - t0) / 1000)); return ar(Math.floor(left / 60)) + ":" + ar(String(left % 60).padStart(2, "0")); };
     if (limit) { tick = setInterval(() => { const el = $("#clk"); if (!el) return clearInterval(tick); el.textContent = clock(); if (Date.now() - t0 >= limit * 1000) { clearInterval(tick); finish(); } }, 1000); view._cleanup = () => clearInterval(tick); }
 
@@ -568,12 +657,12 @@
     let ch = prev ? prev.ch : idx[0].ch, sel = new Set(prev ? prev.topics : []);
     view.innerHTML = `<p><a href="#/home">→ الرئيسية</a></p><h1>🎯 أسئلة اليوم</h1>
       <p class="mute">اختر الفصل ثم موضوعاً أو موضوعين، ثم الشعبة. بعدها تختار طالباً فتظهر له أسئلة عشوائية من المواضيع المحددة، ولكل طالب أسئلة مختلفة.</p>
-      <h2>١. الفصل</h2><div class="chips" id="chs">${idx.map((c) => `<button data-ch="${c.ch}">الفصل ${ar(c.ch)}<small>${esc(c.title)}</small></button>`).join("")}</div>
-      <h2>٢. المواضيع</h2><div id="tps" class="tps"><p class="mute">…</p></div>
-      <h2>٣. الشعبة</h2>
+      <h2>أولاً: الفصل</h2><div class="chips" id="chs">${idx.map((c) => `<button data-ch="${c.ch}">${chN(c.ch)}<small>${esc(c.title)}</small></button>`).join("")}</div>
+      <h2>ثانياً: المواضيع</h2><div id="tps" class="tps"><p class="mute">…</p></div>
+      <h2>ثالثاً: الشعبة</h2>
       ${R.sections.length ? `<div class="chips" id="secs">${R.sections.map((s) => `<button data-s="${esc(s.name)}">الشعبة ${esc(s.name)}<small>${ar(s.students.length)} طالباً</small></button>`).join("")}</div>` : `<p class="err">لم تُضف أسماء الطلاب بعد.</p>`}
       <p><a href="#/today/roster">✏️ أسماء الطلاب حسب الشعب</a></p>
-      <h2>٤. عدد الأسئلة لكل طالب</h2><div class="chips" id="per">${[1, 2, 3, 4, 5].map((n) => `<button data-n="${n}">${ar(n)}</button>`).join("")}</div>
+      <h2>رابعاً: عدد الأسئلة لكل طالب</h2><div class="chips" id="per">${[1, 2, 3, 4, 5].map((n) => `<button data-n="${n}">${ar(n)}</button>`).join("")}</div>
       <label class="chk"><input type="checkbox" id="all"> تضمين الاشتقاقات والأنشطة</label>
       <p id="msg"></p><button class="btn block gold" id="go">ابدأ أسئلة اليوم</button>`;
     let section = prev && R.sections.some((s) => s.name === prev.section) ? prev.section : R.sections[0] && R.sections[0].name, per = prev ? prev.per : 3;
@@ -624,7 +713,7 @@
     const tl = T.topics.map((n) => { const t = bank.topics.find((x) => x.num === n); return t ? `<bdi dir="ltr">${ar(t.num)}</bdi> ` + esc(t.title) : esc(n); }).join(" ، ");
     const fresh = (n) => { const r = T.res[n]; return !r || (!r.absent && !Object.keys(r.marks).length); };
     const left = sec.students.map((n, i) => i).filter((i) => fresh(sec.students[i]));
-    view.innerHTML = `<div class="tbar"><div><h1>🎯 أسئلة اليوم · الشعبة ${esc(sec.name)}</h1><p class="mute">الفصل ${ar(T.ch)}: ${tl} · ${ar(T.per)} أسئلة لكل طالب · ${ar(pool.length)} سؤالاً في البنك</p></div>
+    view.innerHTML = `<div class="tbar"><div><h1>🎯 أسئلة اليوم · الشعبة ${esc(sec.name)}</h1><p class="mute">${chN(T.ch)}: ${tl} · ${ar(T.per)} أسئلة لكل طالب · ${ar(pool.length)} سؤالاً في البنك</p></div>
       <div class="row0"><button class="btn gold" id="rnd" ${left.length ? "" : "disabled"}>🎲 طالب عشوائي</button><a class="btn ghost" href="#/today/results">📊 النتائج</a><a class="btn ghost" href="#/today/setup">⚙️ تغيير</a></div></div>
       ${sec.students.length ? `<div class="studs">${sec.students.map((n, i) => { const s = stat(T.res[n]), ab = T.res[n] && T.res[n].absent;
         return `<a href="#/today/s/${i}" class="stud${ab ? " ab" : s && s.done ? (s.done === s.total ? (s.ok * 2 >= s.total ? " good" : " bad") : " part") : ""}"><b>${esc(n)}</b><small>${ab ? "غائب" : s && s.done ? ar(s.ok) + " / " + ar(s.total) : "لم يُسأل"}</small></a>`; }).join("")}</div>` : `<p class="err">لا أسماء في هذه الشعبة. <a href="#/today/roster">أضف الأسماء</a></p>`}`;
@@ -667,7 +756,7 @@
     const rows = sec.students.map((n) => ({ n, s: stat(T.res[n]), ab: T.res[n] && T.res[n].absent }));
     const asked = rows.filter((x) => x.s && x.s.done);
     view.innerHTML = `<div class="noprint"><p><a href="#/today">→ الطلاب</a></p></div><h1>نتائج أسئلة اليوم · الشعبة ${esc(sec.name)}</h1>
-      <p class="mute">${new Date().toLocaleDateString("ar-IQ")} · الفصل ${ar(T.ch)} · سُئل ${ar(asked.length)} من ${ar(sec.students.length)} طالباً</p>
+      <p class="mute">${new Date().toLocaleDateString("ar-IQ")} · ${chN(T.ch)} · سُئل ${ar(asked.length)} من ${ar(sec.students.length)} طالباً</p>
       <div class="tw"><table><tr><th>#</th><th>الطالب</th><th>الدرجة</th><th>الأسئلة</th></tr>${rows.map((x, i) => `<tr><td>${ar(i + 1)}</td><td>${esc(x.n)}</td><td>${x.ab ? "غائب" : x.s && x.s.done ? ar(x.s.ok) + " / " + ar(x.s.done) : "—"}</td><td class="small">${x.s && x.s.done ? T.res[x.n].set.map((id) => { const q = bank.qs.find((y) => y.id === id); const m = T.res[x.n].marks[id]; return (m === 1 ? "✓ " : m === 0 ? "✗ " : "• ") + esc(q ? q.q.slice(0, 60) : id); }).join("<br>") : ""}</td></tr>`).join("")}</table></div>
       <p class="noprint"><button class="btn" onclick="print()">🖨️ طباعة</button> <button class="btn ghost" id="clr">🗑️ مسح نتائج اليوم</button></p>`;
     $("#clr").onclick = () => { if (confirm("مسح نتائج هذه الشعبة لليوم؟")) { T.res = {}; T.used = []; saveJ(TK, T); go("#/today"); } };
@@ -699,6 +788,8 @@
         case "practice": return await pagePractice(P1, P2);
         case "lab": return await pageLab(P1);
         case "train": return await pageTrain();
+        case "problems": return await pageProblems();
+        case "prob": return await pageProb(+parts[1], P2, decodeURIComponent(parts[3] || ""));
         case "exams": return await pageExams();
         case "me": return await pageMe();
         case "quiz": return await pageQuiz(P1, parts[2]);

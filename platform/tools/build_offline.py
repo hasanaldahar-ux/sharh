@@ -12,6 +12,8 @@ C = {"index": json.load(open(os.path.join(SRC, "content/index.json"), encoding="
 for c in C["index"]:
     C["ch%d" % c["ch"]] = json.load(open(os.path.join(SRC, "content/ch%d.json" % c["ch"]), encoding="utf8"))
 C["bank"] = {"ch%d" % c["ch"]: json.load(open(os.path.join(SRC, "content/bank/ch%d.json" % c["ch"]), encoding="utf8")) for c in C["index"]}
+PD = os.path.join(SRC, "content/problems")
+C["problems"] = {f[:-5]: json.load(open(os.path.join(PD, f), encoding="utf8")) for f in sorted(os.listdir(PD)) if f.endswith(".json")} if os.path.isdir(PD) else {}
 open(os.path.join(OUT, "content.js"), "w", encoding="utf8").write("window.CONTENT=" + json.dumps(C, ensure_ascii=False, separators=(",", ":")) + ";")
 open(os.path.join(OUT, "config.js"), "w", encoding="utf8").write(
     'window.PLATFORM_CONFIG = { classroom: true, bookBase: "../" };\n')
