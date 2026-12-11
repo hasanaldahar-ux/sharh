@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح واجبات ص1 · المتسعات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.95;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 30px;border-bottom:4px solid var(--or);position:relative;overflow:hidden}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+header img{position:absolute;left:10px;top:10px;width:64px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:10px 12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}.rate{background:#eee9fb;color:var(--pu)}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 12px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18.5px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+.sol{border:2px solid #e3dcfa;border-radius:14px;margin:14px 0;overflow:hidden;background:#fff}
+.sol .st{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:6px 12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sol .st span{background:var(--or);color:var(--pu);border-radius:6px;padding:0 8px;font-size:13px;align-self:center}
+.sol .sq{padding:8px 12px;background:#faf8ff;border-bottom:1px dashed #ddd}
+.sol .sb{padding:6px 12px 10px}
+.sol .ln{margin:4px 0}
+.sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
+.sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
+.sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
+.sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
+.sol .tx{margin:4px 0;color:#333}
+.sol.hidden .sb{display:none}
+.sol .show{font-family:inherit;border:0;background:#eee9fb;color:var(--pu);font-weight:700;border-radius:8px;padding:6px 14px;margin:8px 12px;cursor:pointer}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.wm{position:fixed;left:50%;top:55%;width:60vmin;transform:translate(-50%,-50%);opacity:.05;pointer-events:none;z-index:0}
+main,header{position:relative;z-index:1}
+</style></head><body>
+<img class="wm" src="../../logo.png" alt="">
+<header><img src="../../logo.png" alt=""><div class="who">أ. عبد الحسن الدهر · ملزمة الواجبات · السادس العلمي</div>
+<span class="ch">واجبات الفصل الأول · المتسعات · صفحة 1</span>
+<h1>قوانين الموضوع الأول: المتسعة المنفردة بدون عازل (السعة، الأبعاد، المجال، الطاقة، القدرة)</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<div class="note" id="nt" style="display:none"></div></div>
+<section>
+<p>عزيزي الطالب، هذه الصفحة هي مفتاح الفصل الأول كله؛ فكل مسألة في المتسعات تبدأ من هذه القوانين الستة. سنشرح كل قانون: من أين جاء، وما معنى كل رمز فيه ووحدته، ومتى نستعمله، وما الأخطاء التي يقع فيها الطلاب عادة.</p>
+</section>
+<section>
+<h2>أولاً: فكرة المتسعة باختصار</h2>
+<p>المتسعة جهاز يتكون من صفيحتين موصلتين متقابلتين بينهما مادة عازلة (هواء أو فراغ في هذا الموضوع). عندما نربطها ببطارية تنتقل الإلكترونات من إحدى الصفيحتين إلى الأخرى عبر البطارية، فتصبح إحداهما موجبة بشحنة <span class="m">+Q</span> والأخرى سالبة بشحنة <span class="m">−Q</span>، وينشأ بينهما فرق جهد <span class="m">ΔV</span> ومجال كهربائي <span class="m">E</span>، وتُخزن في هذا المجال طاقة.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>عندما نقول «شحنة المتسعة <span class="m">Q</span>» نقصد الشحنة على أي من صفيحتيها، وليس مجموع الشحنتين (فمجموعهما صفر).</div>
+</section>
+<section>
+<h2>القانون الأول: سعة المتسعة</h2>
+<div class="f">C = Q / ΔV<small>السعة تساوي الشحنة مقسومة على فرق الجهد</small></div>
+<p>السعة <span class="m">C</span> تعني قدرة المتسعة على خزن الشحنة لكل فولط واحد. فإذا كانت سعة متسعة <span class="m">5 μF</span> فمعنى ذلك أنها تخزن <span class="m">5 μC</span> من الشحنة على كل صفيحة لكل <span class="m">1 V</span> من فرق الجهد.</p>
+<ul><li><span class="m">C</span>: السعة، ووحدتها الفاراد <span class="m">(F)</span>، والفاراد = كولوم / فولط.</li><li><span class="m">Q</span>: الشحنة على أي من الصفيحتين، ووحدتها الكولوم <span class="m">(C)</span>.</li><li><span class="m">ΔV</span>: فرق الجهد بين الصفيحتين، ووحدته الفولط <span class="m">(V)</span>.</li></ul>
+<p>ومن هذا القانون نشتق صيغتين بالترتيب الجبري البسيط:</p>
+<div class="f">Q = C ΔV<small>الشحنة تساوي السعة في فرق الجهد</small></div>
+<div class="f">ΔV = Q / C<small>فرق الجهد يساوي الشحنة على السعة</small></div>
+</section>
+<section>
+<h2>مثلث القانون: كيف تحفظه ولا تخطئ؟</h2>
+<p>ارسم مثلثاً وضع <span class="m">Q</span> في رأسه، و <span class="m">C</span> و <span class="m">ΔV</span> في قاعدته. غطِّ بإصبعك الكمية المطلوبة فيظهر لك قانونها: إذا غطيت <span class="m">Q</span> بقي <span class="m">C × ΔV</span>، وإذا غطيت <span class="m">C</span> بقي <span class="m">Q</span> فوق <span class="m">ΔV</span> أي <span class="m">Q ÷ ΔV</span>، وإذا غطيت <span class="m">ΔV</span> بقي <span class="m">Q ÷ C</span>.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>السعة لا تتغير بتغير الشحنة أو فرق الجهد؛ فهي تعتمد فقط على أبعاد المتسعة ونوع العازل. فإذا ضاعفنا فرق الجهد تضاعفت الشحنة وبقيت السعة ثابتة.</div>
+<p>ملاحظة التحويلات في هذا القانون: لا نحتاج إلى تحويل البادئات ما دامت السعة والشحنة بالبادئة نفسها. مثلاً<span class="m">: 5 μF × 10 V = 50 μC</span> مباشرة، و <span class="m">50 μC ÷ 5 μF = 10 V</span> مباشرة، و <span class="m">50 μC ÷ 10 V = 5 μF</span> مباشرة. وهذا يوفر عليك وقتاً كبيراً في الامتحان.</p>
+</section>
+<section>
+<h2>القانون الثاني: السعة بدلالة أبعاد المتسعة</h2>
+<div class="f">C = ε0 A / d<small>السعة تساوي سماحية الفراغ في المساحة على البعد</small></div>
+<p>هذا القانون يخبرنا بالعوامل التي تعتمد عليها السعة: تزداد السعة بازدياد المساحة السطحية المتقابلة <span class="m">A</span> (علاقة طردية)، وتقل بازدياد البعد <span class="m">d</span> بين الصفيحتين (علاقة عكسية).</p>
+<ul><li><span class="m">ε0</span>: سماحية الفراغ، وهي ثابتة <span class="m">= 8.85×10⁻¹² C²/N·m²</span>.</li><li><span class="m">A</span>: المساحة السطحية المتقابلة لإحدى الصفيحتين، ووحدتها <span class="m">m²</span>.</li><li><span class="m">d</span>: البعد بين الصفيحتين، ووحدته <span class="m">m</span>.</li></ul>
+<p>كيف نحسب المساحة؟ إذا كانت الصفيحة مربعة طول ضلعها <span class="m">L</span> فإن <span class="m">A = L × L = L²</span>، وإذا كانت مستطيلة فإن <span class="m">A =</span> الطول × العرض.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>أكثر خطأ شائع هنا: نسيان تحويل البعد أو الضلع إلى المتر. القاعدة<span class="m">: cm</span> نضربها في <span class="m">10⁻²</span>، و <span class="m">mm</span> نضربها في <span class="m">10⁻³</span>، والمساحة بوحدة <span class="m">cm²</span> نضربها في <span class="m">10⁻⁴</span>، وبوحدة <span class="m">mm²</span> نضربها في <span class="m">10⁻⁶</span>.</div>
+<p>مثال سريع: صفيحة مربعة ضلعها <span class="m">10 cm</span>. نحول أولاً<span class="m">: L = 10×10⁻² m = 0.1 m</span>، ثم نربع<span class="m">: A = (0.1)² = 0.01 m² = 1×10⁻² m²</span>. لاحظ أننا نحول الضلع ثم نربعه، ولا نربع العدد <span class="m">10</span> ثم ننسى أن نربع البادئة.</p>
+</section>
+<section>
+<h2>القانون الثالث: المجال الكهربائي بين الصفيحتين</h2>
+<div class="f">E = ΔV / d<small>المجال يساوي فرق الجهد على البعد</small></div>
+<p>المجال بين صفيحتي المتسعة منتظم، أي له المقدار نفسه في كل نقطة بينهما، ويتجه من الصفيحة الموجبة إلى السالبة.</p>
+<ul><li><span class="m">E</span>: المجال الكهربائي، ووحدته <span class="m">V/m</span> (وتكافئ <span class="m">N/C)</span>.</li><li><span class="m">d</span>: البعد بين الصفيحتين بالمتر.</li></ul>
+<p>ومنه نشتق<span class="m">: ΔV = E d</span>، فإذا أُعطي المجال والبعد وطُلب فرق الجهد ضربناهما.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا بقيت المتسعة متصلة بالبطارية <span class="m">(ΔV</span> ثابت) وقرّبنا الصفيحتين <span class="m">(d</span> يقل) فإن المجال يزداد. وهذه فكرة تتكرر في الأسئلة النظرية.</div>
+</section>
+<section>
+<h2>القانون الرابع: الطاقة المختزنة في المجال الكهربائي</h2>
+<div class="f">PE = ½ Q ΔV<small>الطاقة تساوي نصف الشحنة في فرق الجهد</small></div>
+<p>من أين جاءت النصف؟ عند شحن المتسعة يبدأ فرق الجهد من الصفر ويزداد تدريجياً حتى يصل إلى <span class="m">ΔV</span>، فيكون متوسط فرق الجهد الذي نقلنا عنده الشحنة هو نصف <span class="m">ΔV</span>، ولذلك الطاقة <span class="m">= Q × (½ ΔV)</span>. وعلى المخطط البياني <span class="m">(Q</span> على المحور الصادي و <span class="m">ΔV</span> على السيني) الطاقة هي مساحة المثلث تحت الخط.</p>
+<p>وبالتعويض عن <span class="m">Q = C ΔV</span> نحصل على الصيغة الثانية، وبالتعويض عن <span class="m">ΔV = Q / C</span> نحصل على الثالثة:</p>
+<div class="f">PE = ½ C (ΔV)²<small>الطاقة تساوي نصف السعة في مربع فرق الجهد</small></div>
+<div class="f">PE = ½ Q² / C<small>الطاقة تساوي نصف مربع الشحنة على السعة</small></div>
+<p>أي صيغة أستعمل؟ اختر الصيغة التي جميع رموزها معلومة عندك. فإذا أعطيت <span class="m">C</span> و <span class="m">ΔV</span> فاستعمل الثانية، وإذا أعطيت <span class="m">Q</span> و <span class="m">C</span> فاستعمل الثالثة، وإذا أعطيت <span class="m">Q</span> و <span class="m">ΔV</span> فالأولى.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في الطاقة يجب تحويل البادئات قبل التعويض لكي تخرج الطاقة بالجول: السعة <span class="m">μF</span> نضربها في <span class="m">10⁻⁶</span> لتصبح <span class="m">F</span>، والشحنة <span class="m">μC</span> نضربها في <span class="m">10⁻⁶</span> لتصبح <span class="m">C</span>.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>في الصيغة <span class="m">½ C (ΔV)²</span> لا تنسَ تربيع فرق الجهد قبل الضرب، وفي <span class="m">½ Q²/C</span> لا تنسَ تربيع الشحنة مع بادئتها<span class="m">: (600×10⁻⁶)² = 36×10⁻⁸</span>.</div>
+</section>
+<section>
+<h2>القانون الخامس: القدرة عند تفريغ المتسعة</h2>
+<div class="f">P = PE / t<small>القدرة تساوي الطاقة على الزمن</small></div>
+<p>عندما تتفرغ المتسعة خلال زمن قصير جداً فإنها تعطي قدرة كبيرة جداً، ولهذا تستعمل المتسعة في مصباح الوميض في الكاميرا وفي جهاز تحفيز القلب.</p>
+<ul><li><span class="m">P</span>: القدرة بالواط <span class="m">(W)</span>.</li><li><span class="m">t</span>: زمن التفريغ بالثانية <span class="m">(s)</span>، و <span class="m">1 μs = 10⁻⁶ s</span>.</li></ul>
+<p>مثال<span class="m">: 10 μs = 10×10⁻⁶ s = 1×10⁻⁵ s</span>.</p>
+</section>
+<section>
+<h2>القانون السادس: تحويلات الوحدات</h2>
+<ul><li><span class="m">1 μF = 10⁻⁶ F</span> و <span class="m">1 μC = 10⁻⁶ C</span> (مايكرو).</li><li><span class="m">1 pF = 10⁻¹² F</span> (بيكو).</li><li><span class="m">1 cm = 10⁻² m</span> و <span class="m">1 mm = 10⁻³ m</span>.</li><li><span class="m">1 cm² = 10⁻⁴ m²</span> و <span class="m">1 mm² = 10⁻⁶ m²</span>.</li><li><span class="m">1 μs = 10⁻⁶ s</span>.</li></ul>
+<p>القاعدة الذهبية: حوِّل إلى الوحدات الأساسية قبل التعويض في قوانين الأبعاد والمجال والطاقة والقدرة، أما في قانون <span class="m">Q = C ΔV</span> فلا حاجة إلى التحويل.</p>
+</section>
+<section>
+<h2>خلاصة الصفحة</h2>
+<ul><li><span class="m">C = Q/ΔV</span> ومثلثه، بلا تحويل للبادئات.</li><li><span class="m">C = ε0 A/d</span> مع تحويل الأبعاد إلى المتر.</li><li><span class="m">E = ΔV/d</span> مع تحويل <span class="m">d</span> إلى المتر.</li><li><span class="m">PE</span> بثلاث صيغ، مع تحويل البادئات.</li><li><span class="m">P = PE/t</span> مع تحويل الزمن إلى الثانية.</li></ul>
+<div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. متسعة سعتها <span class="m">4 μF</span> شُحنت لفرق جهد <span class="m">25 V</span>، شحنتها:</div><div class="qo"><button data-ok="1">a) <span class="m">100 μC</span></button><button data-ok="0">b) <span class="m">6.25 μC</span></button><button data-ok="0">c) <span class="m">29 μC</span></button><button data-ok="0">d) <span class="m">100 C</span></button></div><div class="qw">✓ <span class="m">Q = C ΔV = 4 × 25 = 100 μC</span>، ولا نحتاج إلى تحويل البادئة.</div></div><div class="q"><div class="qq">2. إذا ضاعفنا فرق الجهد بين صفيحتي متسعة فإن سعتها:</div><div class="qo"><button data-ok="0">a) تتضاعف</button><button data-ok="0">b) تقل إلى النصف</button><button data-ok="1">c) تبقى ثابتة</button><button data-ok="0">d) تصبح أربعة أمثال</button></div><div class="qw">✓ السعة تعتمد على الأبعاد والعازل فقط، أما الشحنة فتتضاعف.</div></div><div class="q"><div class="qq">3. إذا ضاعفنا فرق الجهد فإن الطاقة المختزنة تصبح:</div><div class="qo"><button data-ok="0">a) مثلي ما كانت</button><button data-ok="1">b) أربعة أمثال ما كانت</button><button data-ok="0">c) نصف ما كانت</button><button data-ok="0">d) لا تتغير</button></div><div class="qw">✓ <span class="m">PE = ½ C (ΔV)²</span>، والطاقة تتناسب مع مربع فرق الجهد.</div></div></div>
+</section>
+<nav><a href="../">فهرس الفصل</a><a href="../2/">الصفحة 2 ←</a></nav>
+</main>
+<footer>شرح ملزمة الواجبات · أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 1 من ملزمة واجبات الفصل الأول. قوانين الموضوع الأول: المتسعة المنفردة بدون عازل (السعة، الأبعاد، المجال، الطاقة، القدرة).
+عزيزي الطالب، هذه الصفحة هي مفتاح الفصل الأول كله؛ فكل مسألة في المتسعات تبدأ من هذه القوانين الستة. سنشرح كل قانون: من أين جاء، وما معنى كل رمز فيه ووحدته، ومتى نستعمله، وما الأخطاء التي يقع فيها الطلاب عادة.
+أولاً: فكرة المتسعة باختصار.
+المتسعة جهاز يتكون من صفيحتين موصلتين متقابلتين بينهما مادة عازلة (هواء أو فراغ في هذا الموضوع). عندما نربطها ببطارية تنتقل الإلكترونات من إحدى الصفيحتين إلى الأخرى عبر البطارية، فتصبح إحداهما موجبة بشحنة +Q والأخرى سالبة بشحنة −Q، وينشأ بينهما فرق جهد ΔV ومجال كهربائي E، وتُخزن في هذا المجال طاقة.
+ملاحظة للامتحان: عندما نقول «شحنة المتسعة Q» نقصد الشحنة على أي من صفيحتيها، وليس مجموع الشحنتين (فمجموعهما صفر).
+القانون الأول: سعة المتسعة.
+السعة تساوي الشحنة مقسومة على فرق الجهد
+السعة C تعني قدرة المتسعة على خزن الشحنة لكل فولط واحد. فإذا كانت سعة متسعة 5 μF فمعنى ذلك أنها تخزن 5 μC من الشحنة على كل صفيحة لكل 1 V من فرق الجهد.
+C: السعة، ووحدتها الفاراد (F)، والفاراد = كولوم / فولط.
+Q: الشحنة على أي من الصفيحتين، ووحدتها الكولوم (C).
+ΔV: فرق الجهد بين الصفيحتين، ووحدته الفولط (V).
+ومن هذا القانون نشتق صيغتين بالترتيب الجبري البسيط:.
+الشحنة تساوي السعة في فرق الجهد
+فرق الجهد يساوي الشحنة على السعة
+مثلث القانون: كيف تحفظه ولا تخطئ؟.
+ارسم مثلثاً وضع Q في رأسه، و C و ΔV في قاعدته. غطِّ بإصبعك الكمية المطلوبة فيظهر لك قانونها: إذا غطيت Q بقي C × ΔV، وإذا غطيت C بقي Q فوق ΔV أي Q ÷ ΔV، وإذا غطيت ΔV بقي Q ÷ C.
+ملاحظة للامتحان: السعة لا تتغير بتغير الشحنة أو فرق الجهد؛ فهي تعتمد فقط على أبعاد المتسعة ونوع العازل. فإذا ضاعفنا فرق الجهد تضاعفت الشحنة وبقيت السعة ثابتة.
+ملاحظة التحويلات في هذا القانون: لا نحتاج إلى تحويل البادئات ما دامت السعة والشحنة بالبادئة نفسها. مثلاً: 5 μF × 10 V = 50 μC مباشرة، و 50 μC ÷ 5 μF = 10 V مباشرة، و 50 μC ÷ 10 V = 5 μF مباشرة. وهذا يوفر عليك وقتاً كبيراً في الامتحان.
+القانون الثاني: السعة بدلالة أبعاد المتسعة.
+السعة تساوي سماحية الفراغ في المساحة على البعد
+هذا القانون يخبرنا بالعوامل التي تعتمد عليها السعة: تزداد السعة بازدياد المساحة السطحية المتقابلة A (علاقة طردية)، وتقل بازدياد البعد d بين الصفيحتين (علاقة عكسية).
+ε0: سماحية الفراغ، وهي ثابتة = 8.85×10⁻¹² C²/N·m².
+A: المساحة السطحية المتقابلة لإحدى الصفيحتين، ووحدتها m².
+d: البعد بين الصفيحتين، ووحدته m.
+كيف نحسب المساحة؟ إذا كانت الصفيحة مربعة طول ضلعها L فإن A = L × L = L²، وإذا كانت مستطيلة فإن A = الطول × العرض.
+ملاحظة للامتحان: أكثر خطأ شائع هنا: نسيان تحويل البعد أو الضلع إلى المتر. القاعدة: cm نضربها في 10⁻²، و mm نضربها في 10⁻³، والمساحة بوحدة cm² نضربها في 10⁻⁴، وبوحدة mm² نضربها في 10⁻⁶.
+مثال سريع: صفيحة مربعة ضلعها 10 cm. نحول أولاً: L = 10×10⁻² m = 0.1 m، ثم نربع: A = (0.1)² = 0.01 m² = 1×10⁻² m². لاحظ أننا نحول الضلع ثم نربعه، ولا نربع العدد 10 ثم ننسى أن نربع البادئة.
+القانون الثالث: المجال الكهربائي بين الصفيحتين.
+المجال يساوي فرق الجهد على البعد
+المجال بين صفيحتي المتسعة منتظم، أي له المقدار نفسه في كل نقطة بينهما، ويتجه من الصفيحة الموجبة إلى السالبة.
+E: المجال الكهربائي، ووحدته V/m (وتكافئ N/C).
+d: البعد بين الصفيحتين بالمتر.
+ومنه نشتق: ΔV = E d، فإذا أُعطي المجال والبعد وطُلب فرق الجهد ضربناهما.
+ملاحظة للامتحان: إذا بقيت المتسعة متصلة بالبطارية (ΔV ثابت) وقرّبنا الصفيحتين (d يقل) فإن المجال يزداد. وهذه فكرة تتكرر في الأسئلة النظرية.
+القانون الرابع: الطاقة المختزنة في المجال الكهربائي.
+الطاقة تساوي نصف الشحنة في فرق الجهد
+من أين جاءت النصف؟ عند شحن المتسعة يبدأ فرق الجهد من الصفر ويزداد تدريجياً حتى يصل إلى ΔV، فيكون متوسط فرق الجهد الذي نقلنا عنده الشحنة هو نصف ΔV، ولذلك الطاقة = Q × (½ ΔV). وعلى المخطط البياني (Q على المحور الصادي و ΔV على السيني) الطاقة هي مساحة المثلث تحت الخط.
+وبالتعويض عن Q = C ΔV نحصل على الصيغة الثانية، وبالتعويض عن ΔV = Q / C نحصل على الثالثة:.
+الطاقة تساوي نصف السعة في مربع فرق الجهد
+الطاقة تساوي نصف مربع الشحنة على السعة
+أي صيغة أستعمل؟ اختر الصيغة التي جميع رموزها معلومة عندك. فإذا أعطيت C و ΔV فاستعمل الثانية، وإذا أعطيت Q و C فاستعمل الثالثة، وإذا أعطيت Q و ΔV فالأولى.
+ملاحظة للامتحان: في الطاقة يجب تحويل البادئات قبل التعويض لكي تخرج الطاقة بالجول: السعة μF نضربها في 10⁻⁶ لتصبح F، والشحنة μC نضربها في 10⁻⁶ لتصبح C.
+ملاحظة للامتحان: في الصيغة ½ C (ΔV)² لا تنسَ تربيع فرق الجهد قبل الضرب، وفي ½ Q²/C لا تنسَ تربيع الشحنة مع بادئتها: (600×10⁻⁶)² = 36×10⁻⁸.
+القانون الخامس: القدرة عند تفريغ المتسعة.
+القدرة تساوي الطاقة على الزمن
+عندما تتفرغ المتسعة خلال زمن قصير جداً فإنها تعطي قدرة كبيرة جداً، ولهذا تستعمل المتسعة في مصباح الوميض في الكاميرا وفي جهاز تحفيز القلب.
+P: القدرة بالواط (W).
+t: زمن التفريغ بالثانية (s)، و 1 μs = 10⁻⁶ s.
+مثال: 10 μs = 10×10⁻⁶ s = 1×10⁻⁵ s.
+القانون السادس: تحويلات الوحدات.
+1 μF = 10⁻⁶ F و 1 μC = 10⁻⁶ C (مايكرو).
+1 pF = 10⁻¹² F (بيكو).
+1 cm = 10⁻² m و 1 mm = 10⁻³ m.
+1 cm² = 10⁻⁴ m² و 1 mm² = 10⁻⁶ m².
+1 μs = 10⁻⁶ s.
+القاعدة الذهبية: حوِّل إلى الوحدات الأساسية قبل التعويض في قوانين الأبعاد والمجال والطاقة والقدرة، أما في قانون Q = C ΔV فلا حاجة إلى التحويل.
+خلاصة الصفحة.
+C = Q/ΔV ومثلثه، بلا تحويل للبادئات.
+C = ε0 A/d مع تحويل الأبعاد إلى المتر.
+E = ΔV/d مع تحويل d إلى المتر.
+PE بثلاث صيغ، مع تحويل البادئات.
+P = PE/t مع تحويل الزمن إلى الثانية.</script>
+<script>
+const btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,speaking=false;
+const txt=document.getElementById('say').textContent;speechSynthesis.getVoices();
+function chunks(t){const out=[];let cur='';for(const s of t.split(/(?<=[.؟!:\n])/)){if((cur+s).length>220){if(cur)out.push(cur);cur=s}else cur+=s}if(cur)out.push(cur);return out}
+function tts(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const cs=chunks(txt);cs.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ if(i==cs.length-1)u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u)});speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else tts()};
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];if(speaking){speechSynthesis.cancel();tts()}};
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+document.querySelectorAll('.sol .show').forEach(b=>b.onclick=()=>{const s=b.closest('.sol');s.classList.toggle('hidden');b.textContent=s.classList.contains('hidden')?'👁 أظهر الحل':'🙈 أخفِ الحل'});
+</script>
+</body></html>

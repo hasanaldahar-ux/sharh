@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح واجبات ص7 · المتسعات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.95;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 30px;border-bottom:4px solid var(--or);position:relative;overflow:hidden}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+header img{position:absolute;left:10px;top:10px;width:64px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:10px 12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}.rate{background:#eee9fb;color:var(--pu)}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 12px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18.5px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+.sol{border:2px solid #e3dcfa;border-radius:14px;margin:14px 0;overflow:hidden;background:#fff}
+.sol .st{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:6px 12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sol .st span{background:var(--or);color:var(--pu);border-radius:6px;padding:0 8px;font-size:13px;align-self:center}
+.sol .sq{padding:8px 12px;background:#faf8ff;border-bottom:1px dashed #ddd}
+.sol .sb{padding:6px 12px 10px}
+.sol .ln{margin:4px 0}
+.sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
+.sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
+.sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
+.sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
+.sol .tx{margin:4px 0;color:#333}
+.sol.hidden .sb{display:none}
+.sol .show{font-family:inherit;border:0;background:#eee9fb;color:var(--pu);font-weight:700;border-radius:8px;padding:6px 14px;margin:8px 12px;cursor:pointer}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.wm{position:fixed;left:50%;top:55%;width:60vmin;transform:translate(-50%,-50%);opacity:.05;pointer-events:none;z-index:0}
+main,header{position:relative;z-index:1}
+</style></head><body>
+<img class="wm" src="../../logo.png" alt="">
+<header><img src="../../logo.png" alt=""><div class="who">أ. عبد الحسن الدهر · ملزمة الواجبات · السادس العلمي</div>
+<span class="ch">واجبات الفصل الأول · المتسعات · صفحة 7</span>
+<h1>تنبيهات الموضوع الثاني وطريقة الحل</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<div class="note" id="nt" style="display:none"></div></div>
+<section>
+<p>معظم أخطاء الطلاب في هذا الموضوع لا تكون في الحساب، بل في تحديد الحالة: هل المتسعة مفصولة أم متصلة؟ وفي فهم عبارة «ازدادت سعتها بمقدار». هذه الصفحة تعالج هذه الأخطاء.</p>
+</section>
+<section>
+<h2>التنبيه الأول: اسأل نفسك أولاً، مفصولة أم متصلة؟</h2>
+<p>قبل أن تكتب أي قانون، اقرأ السؤال وابحث عن العبارة الحاسمة:</p>
+<ul><li>«فُصلت عن البطارية» أو «فُصلت عن المصدر»: الشحنة ثابتة <span class="m">(Qk = Q)</span>.</li><li>«ما زالت متصلة» أو «والمتسعة متصلة بالبطارية»: فرق الجهد ثابت <span class="m">(ΔVk = ΔV)</span>.</li></ul>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>ضع هذه العبارة في المعطيات صراحة، مثلاً: «مفصولة ⇐ الشحنة ثابتة»، فالمصحح يعطي عليها درجة أحياناً.</div>
+</section>
+<section>
+<h2>التنبيه الثاني: «ازدادت سعتها بمقدار …»</h2>
+<p>هذه العبارة تعني أن السعة الجديدة = السعة القديمة + الزيادة.</p>
+<p>مثال: سعة <span class="m">30 μF</span> ازدادت بمقدار <span class="m">60 μF</span>، إذن <span class="m">Ck = 30 + 60 = 90 μF</span>، وليست <span class="m">60 μF</span>.</p>
+<p>أما عبارة «ازدادت سعتها إلى <span class="m">90 μF</span>» فتعني أن <span class="m">Ck = 90 μF</span> مباشرة. انتبه للفرق بين «بمقدار» و «إلى».</p>
+</section>
+<section>
+<h2>التنبيه الثالث: حساب k من فرقي الجهد</h2>
+<p>إذا أُعطي فرق الجهد قبل العازل وبعده والمتسعة مفصولة<span class="m">: k = ΔV / ΔVk</span>.</p>
+<p>مثال: هبط فرق الجهد من <span class="m">20 V</span> إلى <span class="m">10 V</span>، إذن <span class="m">k = 20 / 10 = 2</span>.</p>
+</section>
+<section>
+<h2>التنبيه الرابع: ثابت العزل ليس له وحدة</h2>
+<p>لا تكتب بجانب <span class="m">k</span> أي وحدة؛ لأنه نسبة بين كميتين من النوع نفسه.</p>
+</section>
+<section>
+<h2>طريقة الحل</h2>
+<ul><li>احسب ما قبل العازل أولاً: الشحنة من <span class="m">Q = C ΔV</span>.</li><li>حدِّد الحالة من نص السؤال: مفصولة (الشحنة ثابتة) أم متصلة (فرق الجهد ثابت).</li><li>احسب السعة الجديدة <span class="m">Ck = k C</span>، أو من «الزيادة».</li><li>مفصولة<span class="m">: ΔVk = ΔV/k</span> و <span class="m">Qk = Q</span>. متصلة<span class="m">: Qk = k Q</span> و <span class="m">ΔVk = ΔV</span>.</li><li>إذا كان <span class="m">k</span> مجهولاً فاحسبه من <span class="m">k = Ck/C</span>، أو للمفصولة من <span class="m">k = ΔV/ΔVk</span>.</li><li>إذا أعطيت الطاقة بعد العازل فاستعمل الصيغة التي فيها المجهول وحده.</li></ul>
+<div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. «سعة متسعة <span class="m">10 μF</span> ازدادت بمقدار <span class="m">20 μF</span> بعد إدخال عازل»، ثابت العزل:</div><div class="qo"><button data-ok="0">a) <span class="m">2</span></button><button data-ok="1">b) <span class="m">3</span></button><button data-ok="0">c) <span class="m">0.5</span></button><button data-ok="0">d) <span class="m">30</span></button></div><div class="qw">✓ <span class="m">Ck = 10 + 20 = 30 μF</span>، إذن <span class="m">k = 30/10 = 3</span>.</div></div></div>
+</section>
+<nav><a href="../6/">→ الصفحة 6</a><a href="../8/">الصفحة 8 ←</a></nav>
+</main>
+<footer>شرح ملزمة الواجبات · أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 7 من ملزمة واجبات الفصل الأول. تنبيهات الموضوع الثاني وطريقة الحل.
+معظم أخطاء الطلاب في هذا الموضوع لا تكون في الحساب، بل في تحديد الحالة: هل المتسعة مفصولة أم متصلة؟ وفي فهم عبارة «ازدادت سعتها بمقدار». هذه الصفحة تعالج هذه الأخطاء.
+التنبيه الأول: اسأل نفسك أولاً، مفصولة أم متصلة؟.
+قبل أن تكتب أي قانون، اقرأ السؤال وابحث عن العبارة الحاسمة:.
+«فُصلت عن البطارية» أو «فُصلت عن المصدر»: الشحنة ثابتة (Qk = Q).
+«ما زالت متصلة» أو «والمتسعة متصلة بالبطارية»: فرق الجهد ثابت (ΔVk = ΔV).
+ملاحظة للامتحان: ضع هذه العبارة في المعطيات صراحة، مثلاً: «مفصولة ⇐ الشحنة ثابتة»، فالمصحح يعطي عليها درجة أحياناً.
+التنبيه الثاني: «ازدادت سعتها بمقدار …».
+هذه العبارة تعني أن السعة الجديدة = السعة القديمة + الزيادة.
+مثال: سعة 30 μF ازدادت بمقدار 60 μF، إذن Ck = 30 + 60 = 90 μF، وليست 60 μF.
+أما عبارة «ازدادت سعتها إلى 90 μF» فتعني أن Ck = 90 μF مباشرة. انتبه للفرق بين «بمقدار» و «إلى».
+التنبيه الثالث: حساب k من فرقي الجهد.
+إذا أُعطي فرق الجهد قبل العازل وبعده والمتسعة مفصولة: k = ΔV / ΔVk.
+مثال: هبط فرق الجهد من 20 V إلى 10 V، إذن k = 20 / 10 = 2.
+التنبيه الرابع: ثابت العزل ليس له وحدة.
+لا تكتب بجانب k أي وحدة؛ لأنه نسبة بين كميتين من النوع نفسه.
+طريقة الحل.
+احسب ما قبل العازل أولاً: الشحنة من Q = C ΔV.
+حدِّد الحالة من نص السؤال: مفصولة (الشحنة ثابتة) أم متصلة (فرق الجهد ثابت).
+احسب السعة الجديدة Ck = k C، أو من «الزيادة».
+مفصولة: ΔVk = ΔV/k و Qk = Q. متصلة: Qk = k Q و ΔVk = ΔV.
+إذا كان k مجهولاً فاحسبه من k = Ck/C، أو للمفصولة من k = ΔV/ΔVk.
+إذا أعطيت الطاقة بعد العازل فاستعمل الصيغة التي فيها المجهول وحده.</script>
+<script>
+const btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,speaking=false;
+const txt=document.getElementById('say').textContent;speechSynthesis.getVoices();
+function chunks(t){const out=[];let cur='';for(const s of t.split(/(?<=[.؟!:\n])/)){if((cur+s).length>220){if(cur)out.push(cur);cur=s}else cur+=s}if(cur)out.push(cur);return out}
+function tts(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const cs=chunks(txt);cs.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ if(i==cs.length-1)u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u)});speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else tts()};
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];if(speaking){speechSynthesis.cancel();tts()}};
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+document.querySelectorAll('.sol .show').forEach(b=>b.onclick=()=>{const s=b.closest('.sol');s.classList.toggle('hidden');b.textContent=s.classList.contains('hidden')?'👁 أظهر الحل':'🙈 أخفِ الحل'});
+</script>
+</body></html>
