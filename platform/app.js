@@ -49,7 +49,7 @@
     view.innerHTML = `<h1>إعداد حساب الأستاذ</h1><p class="mute">مرة واحدة فقط. رمز الإعداد تجده في الملف SETUP-CODE.txt داخل مجلد بيانات المنصة على الخادم.</p>
       <div id="err" class="err" hidden></div>
       <form id="f" class="card"><label>رمز الإعداد<input id="code" class="ltr" required></label><label>الاسم<input id="name" value="الأستاذ عبد الحسن الدهر"></label>
-      <label>رقم الهاتف<input id="phone" class="ltr" inputmode="tel" required></label><label>كلمة المرور (٨ أحرف على الأقل)<input id="pw" type="password" class="ltr" minlength="8" required></label>
+      <label>رقم الهاتف<input id="phone" class="ltr" inputmode="tel" required></label><label>كلمة المرور (٤ أرقام على الأقل)<input id="pw" type="password" class="ltr" inputmode="numeric" minlength="4" required></label>
       <button class="btn block">إنشاء حساب الأستاذ</button></form>`;
     $("#f").onsubmit = async (e) => { e.preventDefault(); const b = e.target.querySelector("button"); busy(b, true);
       try { await A.setup({ code: $("#code").value, name: $("#name").value, phone: $("#phone").value, password: $("#pw").value }); go("#/teacher"); }
@@ -125,7 +125,7 @@
       <form id="f" class="card">
         <label data-up hidden>الاسم الثلاثي<input id="name" autocomplete="name"></label>
         <label>رقم الهاتف<input class="ltr" id="phone" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXXX" required></label>
-        <label>كلمة المرور<input class="ltr" id="pass" type="password" autocomplete="current-password" minlength="6" required></label>
+        <label>كلمة المرور<input class="ltr" id="pass" type="password" autocomplete="current-password" minlength="4" required></label>
         <button class="btn block" id="go">دخول</button>
       </form>
       <p class="small mute">بعد التسجيل يُفتح لك الفصل الأول مجاناً، وبقية الفصول بكارت التفعيل.</p>`;
