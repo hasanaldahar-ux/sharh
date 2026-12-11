@@ -3,7 +3,7 @@
 // كل الطلبات: POST server/api.php?a=<الأمر> بجسم JSON، والجلسة في الترويسة Authorization: Bearer <token>
 //
 // مسار البيانات (قاعدة البيانات، المحتوى المدفوع، رمز الإعداد) يُقرأ من إعداد، ولا يكون أبداً داخل مجلد المستودع:
-//   1) متغير البيئة FAHM_DATA_DIR ، أو
+//   1) متغيرا البيئة FAHM_DATA_DIR (مجلد البيانات) و FAHM_DB (ملف قاعدة البيانات، اختياري)، أو
 //   2) ملف إعداد PHP يعيد مصفوفة ['data_dir' => '...'] ، مساره في متغير البيئة FAHM_CONFIG ،
 //      وإلا يُبحث عن fahm-config.php في المجلد الذي فوق جذر الموقع (DOCUMENT_ROOT/..).
 // مفاتيح اختيارية في ملف الإعداد: umaraa_verify_url و umaraa_secret (دخول طلاب الأمراء ببطاقة المدرسة)، free_chapters.
@@ -28,6 +28,7 @@ function cfg(): array {
   if (!$file && !empty($_SERVER['DOCUMENT_ROOT'])) $file = dirname(rtrim($_SERVER['DOCUMENT_ROOT'], '/')) . '/fahm-config.php';
   if ($file && is_file($file)) { $x = include $file; if (is_array($x)) $c = $x; }
   if (getenv('FAHM_DATA_DIR')) $c['data_dir'] = getenv('FAHM_DATA_DIR');
+  if (getenv('FAHM_DB')) $c['db'] = getenv('FAHM_DB');
   return $c;
 }
 function data_dir(): string {
@@ -36,17 +37,29 @@ function data_dir(): string {
   if (!$raw) fail('الخادم غير مهيأ بعد: حدّد مجلد البيانات (FAHM_DATA_DIR أو fahm-config.php)', 503);
   $real = realpath($raw);
   if (!$real || !is_writable($real)) fail('مجلد البيانات غير موجود أو غير قابل للكتابة', 503);
-  // حماية: مجلد البيانات لا يكون داخل المستودع (الذي يُسحب من GitHub ويُعرض على الويب)
-  $repo = realpath(__DIR__ . '/../..');
-  if ($repo && ($real === $repo || str_starts_with($real . '/', $repo . '/'))) fail('مجلد البيانات يجب أن يكون خارج مجلد الموقع', 503);
+  if (inside_repo($real)) fail('مجلد البيانات يجب أن يكون خارج مجلد الموقع', 503);
   return $d = $real;
+}
+// حماية: لا بيانات داخل المستودع (الذي يُسحب من GitHub ويُعرض على الويب)
+function inside_repo(string $path): bool {
+  $repo = realpath(__DIR__ . '/../..');
+  return $repo && ($path === $repo || str_starts_with($path . '/', $repo . '/'));
+}
+// مسار قاعدة البيانات: FAHM_DB (أو 'db' في ملف الإعداد)، وإلا fahm.db داخل مجلد البيانات
+function db_path(): string {
+  $p = cfg()['db'] ?? '';
+  if (!$p) return data_dir() . '/fahm.db';
+  $dir = realpath(dirname($p));
+  if (!$dir || !is_writable($dir)) fail('مجلد قاعدة البيانات غير موجود أو غير قابل للكتابة', 503);
+  if (inside_repo($dir)) fail('قاعدة البيانات يجب أن تكون خارج مجلد الموقع', 503);
+  return $dir . '/' . basename($p);
 }
 function free_chapters(): array { return array_map('intval', cfg()['free_chapters'] ?? [1]); }
 
 /* ------------------------------ قاعدة البيانات ------------------------------ */
 function db(): PDO {
   static $db = null; if ($db) return $db;
-  $db = new PDO('sqlite:' . data_dir() . '/fahm.db', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+  $db = new PDO('sqlite:' . db_path(), null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
   $db->exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
   $db->exec(<<<SQL
     CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, kind TEXT NOT NULL CHECK (kind IN ('public','school','teacher')),
