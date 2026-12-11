@@ -7,6 +7,7 @@ if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
 for f in ["index.html", "app.css", "app.js", "api.js", "logo.png", "icon-192.png", "icon-180.png"]:
     shutil.copy(os.path.join(SRC, f), OUT)
+shutil.copytree(os.path.join(SRC, "fonts"), os.path.join(OUT, "fonts"))
 C = {"index": json.load(open(os.path.join(SRC, "content/index.json"), encoding="utf8"))}
 for c in C["index"]:
     C["ch%d" % c["ch"]] = json.load(open(os.path.join(SRC, "content/ch%d.json" % c["ch"]), encoding="utf8"))
