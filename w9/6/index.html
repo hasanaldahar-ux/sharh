@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح واجبات ص6 · الفيزياء النووية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.95;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 30px;border-bottom:4px solid var(--or);position:relative;overflow:hidden}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+header img{position:absolute;left:10px;top:10px;width:64px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:10px 12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}.rate{background:#eee9fb;color:var(--pu)}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 12px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18.5px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+.sol{border:2px solid #e3dcfa;border-radius:14px;margin:14px 0;overflow:hidden;background:#fff}
+.sol .st{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:6px 12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sol .st span{background:var(--or);color:var(--pu);border-radius:6px;padding:0 8px;font-size:13px;align-self:center}
+.sol .sq{padding:8px 12px;background:#faf8ff;border-bottom:1px dashed #ddd}
+.sol .sb{padding:6px 12px 10px}
+.sol .ln{margin:4px 0}
+.sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
+.sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}.m.mw{white-space:normal;display:inline-block;max-width:100%}
+.sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:normal;overflow-wrap:anywhere}
+.sol .ans{display:inline-block;direction:ltr;unicode-bidi:plaintext;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
+.sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
+.sol .tx{margin:4px 0;color:#333}
+.sol.hidden .sb{display:none}
+.sol .show{font-family:inherit;border:0;background:#eee9fb;color:var(--pu);font-weight:700;border-radius:8px;padding:6px 14px;margin:8px 12px;cursor:pointer}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.wm{position:fixed;left:50%;top:55%;width:60vmin;transform:translate(-50%,-50%);opacity:.05;pointer-events:none;z-index:0}
+main,header{position:relative;z-index:1}
+</style></head><body>
+<img class="wm" src="../../logo.png" alt="">
+<header><img src="../../logo.png" alt=""><div class="who">أ. عبد الحسن الدهر · ملزمة الواجبات · السادس العلمي</div>
+<span class="ch">واجبات الفصل التاسع · الفيزياء النووية · صفحة 6</span>
+<h1>قوانين الموضوع الثاني: تكافؤ الكتلة والطاقة والنقص الكتلي وطاقة الربط</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<div class="note" id="nt" style="display:none"></div></div>
+<section>
+<p>لماذا لا تتطاير البروتونات من النواة مع أنها تتنافر؟ لأن قوة نووية قوية تربطها. والدليل المدهش: كتلة النواة أقل من مجموع كتل مكوناتها! هذا النقص هو طاقة الربط. هذه الصفحة تشرح القوانين الثلاثة الأولى.</p>
+</section>
+<section>
+<h2>الفكرة ببساطة</h2>
+<p>خذ 6 بروتونات و 6 نيوترونات منفصلة وزنها، ثم اجمعها في نواة كاربون وزنها مرة أخرى: ستجد الكتلة نقصت قليلاً. أين ذهبت الكتلة؟ تحولت إلى طاقة تحررت عند تكوين النواة <span class="m">(E = m c²)</span>. ولكي نفكك النواة من جديد يجب أن نعطيها هذه الطاقة نفسها، لذلك نسميها طاقة الربط.</p>
+</section>
+<section>
+<h2>القانون الأول: تكافؤ الكتلة والطاقة</h2>
+<div class="f">E = m c²<small>الطاقة تساوي الكتلة في مربع سرعة الضوء</small></div>
+<div class="f">E = Δm × 931<small>الطاقة بالمليون إلكترون فولط تساوي الكتلة بوحدة <span class="m">u</span> في 931</small></div>
+<p>متى أستعمله: الكتلة بالكيلوغرام تعطي الطاقة بالجول، والكتلة بوحدة <span class="m">u</span> نضربها في 931 فتعطي الطاقة بالـ <span class="m">MeV</span>.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>حوِّل الغرام إلى كيلوغرام، وللتحويل من الجول إلى <span class="m">MeV</span> اقسم على <span class="m">1.6×10⁻¹³</span>.</div>
+</section>
+<section>
+<h2>القانون الثاني: النقص الكتلي</h2>
+<div class="f">Δm = Z MH + N mn − M<small>النقص الكتلي يساوي كتلة البروتونات زائد كتلة النيوترونات ناقص كتلة الذرة</small></div>
+<div class="f">N = A − Z<small>عدد النيوترونات يساوي العدد الكتلي ناقص العدد الذري</small></div>
+<ul><li><span class="m">Δm</span>: النقص الكتلي <span class="m">(u)</span>.</li><li><span class="m">MH</span>: كتلة ذرة الهيدروجين <span class="m">= 1.007825 u</span>، و <span class="m">mn</span>: كتلة النيوترون <span class="m">= 1.008665 u</span>.</li><li><span class="m">M</span>: كتلة ذرة النواة المعنية <span class="m">(u)</span>.</li></ul>
+<p>لماذا نستعمل كتلة ذرة الهيدروجين لا كتلة البروتون؟ لأن الكتل المعطاة كتل ذرات (فيها إلكترونات)، فنستعمل ذرة الهيدروجين (بروتون + إلكترون) لكي تختصر كتل الإلكترونات.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>نضرب <span class="m">MH</span> في <span class="m">Z</span> (لا في <span class="m">A)</span>، ونضرب <span class="m">mn</span> في <span class="m">N = A − Z</span>.</div>
+</section>
+<section>
+<h2>القانون الثالث: طاقة الربط النووية</h2>
+<div class="f">Eb = Δm × 931<small>طاقة الربط تساوي النقص الكتلي في 931</small></div>
+<div class="f">Eb = (Z MH + N mn − M) × 931<small>طاقة الربط بكتل الذرات مباشرة</small></div>
+<ul><li><span class="m">Eb</span>: طاقة الربط <span class="m">(MeV)</span>، و 931: الطاقة المكافئة لوحدة الكتلة الذرية <span class="m">(MeV/u)</span>.</li></ul>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>لتحويل طاقة الربط إلى الجول نضرب في <span class="m">1.6×10⁻¹³</span>.</div>
+<div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. كتلة النواة مقارنة بمجموع كتل مكوناتها منفصلة:</div><div class="qo"><button data-ok="0">a) أكبر</button><button data-ok="1">b) أقل</button><button data-ok="0">c) تساويها</button><button data-ok="0">d) ضعفها</button></div><div class="qw">✓ الفرق هو النقص الكتلي.</div></div><div class="q"><div class="qq">2. في نواة <span class="m">¹⁴₇N</span> عدد النيوترونات:</div><div class="qo"><button data-ok="0">a) 14</button><button data-ok="1">b) 7</button><button data-ok="0">c) 21</button><button data-ok="0">d) 2</button></div><div class="qw">✓ <span class="m">N = 14 − 7</span>.</div></div></div>
+</section>
+<nav><a href="../5/">→ الصفحة 5</a><a href="../7/">الصفحة 7 ←</a></nav>
+</main>
+<footer>شرح ملزمة الواجبات · أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 6 من ملزمة واجبات الفصل التاسع. قوانين الموضوع الثاني: تكافؤ الكتلة والطاقة والنقص الكتلي وطاقة الربط.
+لماذا لا تتطاير البروتونات من النواة مع أنها تتنافر؟ لأن قوة نووية قوية تربطها. والدليل المدهش: كتلة النواة أقل من مجموع كتل مكوناتها! هذا النقص هو طاقة الربط. هذه الصفحة تشرح القوانين الثلاثة الأولى.
+الفكرة ببساطة.
+خذ 6 بروتونات و 6 نيوترونات منفصلة وزنها، ثم اجمعها في نواة كاربون وزنها مرة أخرى: ستجد الكتلة نقصت قليلاً. أين ذهبت الكتلة؟ تحولت إلى طاقة تحررت عند تكوين النواة (E = m c²). ولكي نفكك النواة من جديد يجب أن نعطيها هذه الطاقة نفسها، لذلك نسميها طاقة الربط.
+القانون الأول: تكافؤ الكتلة والطاقة.
+الطاقة تساوي الكتلة في مربع سرعة الضوء
+الطاقة بالمليون إلكترون فولط تساوي الكتلة بوحدة u في 931
+متى أستعمله: الكتلة بالكيلوغرام تعطي الطاقة بالجول، والكتلة بوحدة u نضربها في 931 فتعطي الطاقة بالـ MeV.
+ملاحظة للامتحان: حوِّل الغرام إلى كيلوغرام، وللتحويل من الجول إلى MeV اقسم على 1.6×10⁻¹³.
+القانون الثاني: النقص الكتلي.
+النقص الكتلي يساوي كتلة البروتونات زائد كتلة النيوترونات ناقص كتلة الذرة
+عدد النيوترونات يساوي العدد الكتلي ناقص العدد الذري
+Δm: النقص الكتلي (u).
+MH: كتلة ذرة الهيدروجين = 1.007825 u، و mn: كتلة النيوترون = 1.008665 u.
+M: كتلة ذرة النواة المعنية (u).
+لماذا نستعمل كتلة ذرة الهيدروجين لا كتلة البروتون؟ لأن الكتل المعطاة كتل ذرات (فيها إلكترونات)، فنستعمل ذرة الهيدروجين (بروتون + إلكترون) لكي تختصر كتل الإلكترونات.
+ملاحظة للامتحان: نضرب MH في Z (لا في A)، ونضرب mn في N = A − Z.
+القانون الثالث: طاقة الربط النووية.
+طاقة الربط تساوي النقص الكتلي في 931
+طاقة الربط بكتل الذرات مباشرة
+Eb: طاقة الربط (MeV)، و 931: الطاقة المكافئة لوحدة الكتلة الذرية (MeV/u).
+ملاحظة للامتحان: لتحويل طاقة الربط إلى الجول نضرب في 1.6×10⁻¹³.</script>
+<script>
+const btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,speaking=false;
+const txt=document.getElementById('say').textContent;speechSynthesis.getVoices();
+function chunks(t){const out=[];let cur='';for(const s of t.split(/(?<=[.؟!:\n])/)){if((cur+s).length>220){if(cur)out.push(cur);cur=s}else cur+=s}if(cur)out.push(cur);return out}
+function tts(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const cs=chunks(txt);cs.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ if(i==cs.length-1)u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u)});speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else tts()};
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];if(speaking){speechSynthesis.cancel();tts()}};
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+document.querySelectorAll('.sol .show').forEach(b=>b.onclick=()=>{const s=b.closest('.sol');s.classList.toggle('hidden');b.textContent=s.classList.contains('hidden')?'👁 أظهر الحل':'🙈 أخفِ الحل'});
+</script>
+</body></html>

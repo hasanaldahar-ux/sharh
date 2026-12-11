@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح واجبات ص17 · الفيزياء النووية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.95;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 30px;border-bottom:4px solid var(--or);position:relative;overflow:hidden}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+header img{position:absolute;left:10px;top:10px;width:64px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:10px 12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}.rate{background:#eee9fb;color:var(--pu)}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 12px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18.5px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+.sol{border:2px solid #e3dcfa;border-radius:14px;margin:14px 0;overflow:hidden;background:#fff}
+.sol .st{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:6px 12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sol .st span{background:var(--or);color:var(--pu);border-radius:6px;padding:0 8px;font-size:13px;align-self:center}
+.sol .sq{padding:8px 12px;background:#faf8ff;border-bottom:1px dashed #ddd}
+.sol .sb{padding:6px 12px 10px}
+.sol .ln{margin:4px 0}
+.sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
+.sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}.m.mw{white-space:normal;display:inline-block;max-width:100%}
+.sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:normal;overflow-wrap:anywhere}
+.sol .ans{display:inline-block;direction:ltr;unicode-bidi:plaintext;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
+.sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
+.sol .tx{margin:4px 0;color:#333}
+.sol.hidden .sb{display:none}
+.sol .show{font-family:inherit;border:0;background:#eee9fb;color:var(--pu);font-weight:700;border-radius:8px;padding:6px 14px;margin:8px 12px;cursor:pointer}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.wm{position:fixed;left:50%;top:55%;width:60vmin;transform:translate(-50%,-50%);opacity:.05;pointer-events:none;z-index:0}
+main,header{position:relative;z-index:1}
+</style></head><body>
+<img class="wm" src="../../logo.png" alt="">
+<header><img src="../../logo.png" alt=""><div class="who">أ. عبد الحسن الدهر · ملزمة الواجبات · السادس العلمي</div>
+<span class="ch">واجبات الفصل التاسع · الفيزياء النووية · صفحة 17</span>
+<h1>الواجبان 1 و 2 للموضوع الثالث</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<div class="note" id="nt" style="display:none"></div></div>
+<section>
+<p>آخر واجبات الملزمة: برهان انحلال ألفا للبلوتونيوم، وتفاعل نووي ماص للطاقة.</p>
+<div class="sol hidden"><div class="st">واجب 1<span>مسألة 7 من الكتاب (غير وزاري)</span></div><div class="sq">برهن على أن نواة البلوتونيوم <span class="m">(²³⁶₉₄Pu)</span> تحقق شرط الانحلال التلقائي إلى نواة اليورانيوم <span class="m">(²³²₉₂U)</span> بوساطة انحلال ألفا، واكتب المعادلة النووية للانحلال. الكتل الذرية: <span class="m">(Pu = 236.046071 u)</span> ، <span class="m">(U = 232.037168 u)</span>.</div><button class="show">👁 أظهر الحل</button><div class="sb"><div class="ln"><span class="lb">المعطيات:</span> <span class="m">Mp = 236.046071 u</span> ، <span class="m">Md = 232.037168 u</span> ، <span class="m">M</span>α <span class="m">= 4.002603 u</span></div><div class="rq">المطلوب الأول: المعادلة النووية</div><div><span class="ans">²³⁶₉₄Pu → ²³²₉₂U + ⁴₂He</span></div><div class="tx">موزونة: <span class="m">236 = 232 + 4</span> و <span class="m">94 = 92 + 2</span>.</div><div class="rq">المطلوب الثاني: البرهان</div><div class="ln"><span class="lb">القانون:</span></div><span class="mx">Qα = [Mp − Md − Mα] × 931</span><span class="mx">Qα = [236.046071 − 232.037168 − 4.002603] × 931</span><span class="mx">Qα = 0.0063 × 931</span><div><span class="ans">Qα ≈ 5.865 MeV</span></div><div class="sn">📌 بما أن <span class="m">Q</span>α موجبة فإن نواة البلوتونيوم تحقق شرط الانحلال التلقائي. وكتلة ألفا من الثوابت لأن السؤال لم يذكرها.</div></div></div>
+<div class="sol hidden"><div class="st">واجب 2<span>مثال 5 من الكتاب ، وزاري 2017 د1 تط خ</span></div><div class="sq">في التفاعل النووي الآتي: <span class="m">(⁴₂He + ¹⁴₇N → ¹⁷₈O + ¹₁H)</span> جد طاقة التفاعل النووي بوحدة <span class="m">(MeV)</span>، ثم بيِّن نوع التفاعل. الكتل الذرية: <span class="m">(N = 14.003074 u)</span> ، <span class="m">(He = 4.002603 u)</span> ، <span class="m">(O = 16.999132 u)</span> ، <span class="m">(H = 1.007825 u)</span>.</div><button class="show">👁 أظهر الحل</button><div class="sb"><div class="ln"><span class="lb">المعطيات:</span> <span class="m">Ma = 4.002603 u</span> ، <span class="m">MX = 14.003074 u</span> ، <span class="m">MY = 16.999132 u</span> ، <span class="m">Mb = 1.007825 u</span></div><div class="ln"><span class="lb">القانون:</span></div><span class="mx">Q = [Ma + MX − MY − Mb] × 931</span><span class="mx">Q = [4.002603 + 14.003074 − 16.999132 − 1.007825] × 931</span><span class="mx">Q = [18.005677 − 18.006957] × 931 = −0.00128 × 931</span><div><span class="ans">Q ≈ −1.192 MeV</span></div><div class="rq">نوع التفاعل</div><div><span class="ans">التفاعل ماص للطاقة لأن Q &lt; 0</span></div><div class="sn">📌 هذا أول تفاعل نووي صناعي (رذرفورد <span class="m">1919)</span>. ولكي يحدث يجب أن تمتلك جسيمة ألفا طاقة حركية تعوض هذا النقص.</div></div></div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>بهذا الواجب تنتهي ملزمة الواجبات بجزأيها. راجع مخططات الفصل: خصائص النواة، وطاقة الربط، والطاقة النووية.</div>
+</section>
+<nav><a href="../16/">→ الصفحة 16</a><a href="../">فهرس الفصل</a></nav>
+</main>
+<footer>شرح ملزمة الواجبات · أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 17 من ملزمة واجبات الفصل التاسع. الواجبان 1 و 2 للموضوع الثالث.
+آخر واجبات الملزمة: برهان انحلال ألفا للبلوتونيوم، وتفاعل نووي ماص للطاقة.
+واجب 1. برهن على أن نواة البلوتونيوم (²³⁶₉₄Pu) تحقق شرط الانحلال التلقائي إلى نواة اليورانيوم (²³²₉₂U) بوساطة انحلال ألفا، واكتب المعادلة النووية للانحلال. الكتل الذرية: (Pu = 236.046071 u) ، (U = 232.037168 u).
+المطلوب الأول: المعادلة النووية
+موزونة: 236 = 232 + 4 و 94 = 92 + 2.
+المطلوب الثاني: البرهان
+بما أن Qα موجبة فإن نواة البلوتونيوم تحقق شرط الانحلال التلقائي. وكتلة ألفا من الثوابت لأن السؤال لم يذكرها.
+واجب 2. في التفاعل النووي الآتي: (⁴₂He + ¹⁴₇N → ¹⁷₈O + ¹₁H) جد طاقة التفاعل النووي بوحدة (MeV)، ثم بيِّن نوع التفاعل. الكتل الذرية: (N = 14.003074 u) ، (He = 4.002603 u) ، (O = 16.999132 u) ، (H = 1.007825 u).
+نوع التفاعل
+هذا أول تفاعل نووي صناعي (رذرفورد 1919). ولكي يحدث يجب أن تمتلك جسيمة ألفا طاقة حركية تعوض هذا النقص.
+ملاحظة للامتحان: بهذا الواجب تنتهي ملزمة الواجبات بجزأيها. راجع مخططات الفصل: خصائص النواة، وطاقة الربط، والطاقة النووية.</script>
+<script>
+const btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,speaking=false;
+const txt=document.getElementById('say').textContent;speechSynthesis.getVoices();
+function chunks(t){const out=[];let cur='';for(const s of t.split(/(?<=[.؟!:\n])/)){if((cur+s).length>220){if(cur)out.push(cur);cur=s}else cur+=s}if(cur)out.push(cur);return out}
+function tts(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const cs=chunks(txt);cs.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ if(i==cs.length-1)u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u)});speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else tts()};
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];if(speaking){speechSynthesis.cancel();tts()}};
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+document.querySelectorAll('.sol .show').forEach(b=>b.onclick=()=>{const s=b.closest('.sol');s.classList.toggle('hidden');b.textContent=s.classList.contains('hidden')?'👁 أظهر الحل':'🙈 أخفِ الحل'});
+</script>
+</body></html>
