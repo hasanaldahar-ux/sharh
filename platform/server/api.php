@@ -154,7 +154,9 @@ try {
       $f = data_dir() . '/SETUP-CODE.txt';
       if (!is_file($f)) { file_put_contents($f, strtoupper(bin2hex(random_bytes(4))) . "\n"); chmod($f, 0600); }
       throttle('setup:' . ip(), 10, 3600, 'محاولات كثيرة، انتظر ساعة');
-      if (!hash_equals(trim(file_get_contents($f)), strtoupper($s('code', 20)))) { hit('setup:' . ip()); fail('رمز الإعداد غير صحيح. تجده في الملف SETUP-CODE.txt داخل مجلد بيانات المنصة'); }
+      // الرمز بعد التنظيف: أرقام عربية إلى لاتينية، حروف كبيرة، بلا مسافات أو رموز، والحرف O يُقرأ صفراً
+      $norm = fn($x) => strtr(preg_replace('/[^0-9A-Z]/', '', strtoupper(latin((string) $x))), ['O' => '0']);
+      if ($norm($s('code', 40)) === '' || !hash_equals($norm(file_get_contents($f)), $norm($s('code', 40)))) { hit('setup:' . ip()); fail('رمز الإعداد غير صحيح. تجده في الملف SETUP-CODE.txt داخل مجلد بيانات المنصة'); }
       $ph = norm_phone($s('phone')); $pw = (string) ($in['password'] ?? '');
       $pw = latin($pw); if (strlen($pw) < 4) fail('كلمة مرور الأستاذ ٤ أرقام على الأقل');
       q("INSERT INTO users (kind, name, phone, pass) VALUES ('teacher', ?, ?, ?)", [$s('name') ?: 'الأستاذ', $ph, password_hash($pw, PASSWORD_DEFAULT)]);
