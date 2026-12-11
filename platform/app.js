@@ -133,58 +133,297 @@
   }
 
   /* ------------------------- الرئيسية ------------------------- */
+  /* ===================== التصميم الجديد: الأيقونات والتقدم والتنقل ===================== */
+  const IC = {
+    sun: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><g class="c2"><circle cx="24" cy="24" r="9"/><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.5 10.5l3.5 3.5M34 34l3.5 3.5M10.5 37.5l3.5-3.5M34 14l3.5-3.5"/></g></svg>',
+    path: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><g class="c1"><path d="M10 40c0-8 8-8 14-14s4-14 14-14"/><circle cx="10" cy="40" r="4"/><circle cx="24" cy="26" r="4"/><circle cx="38" cy="12" r="4"/></g></svg>',
+    atom: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.4" aria-hidden="true"><circle class="f3" cx="24" cy="24" r="3.5"/><g class="c3 orbit"><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/></g></svg>',
+    bolt: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path class="c2" d="M27 4L11 27h12l-3 17 17-24H25z"/></svg>',
+    exam: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="c1"><rect x="10" y="6" width="28" height="36" rx="4"/><path d="M17 16h14M17 24h14M17 32h8"/></g></svg>',
+    user: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><g class="c3"><circle cx="24" cy="17" r="8"/><path d="M8 42c2-9 8-13 16-13s14 4 16 13"/></g></svg>',
+    book: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path class="c1" d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg>',
+    flask: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="c3" d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>',
+    qmark: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="c2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></g></svg>',
+    pen: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="c1" d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>',
+    cards: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><g class="c3"><rect x="6" y="12" width="26" height="30" rx="4"/><path d="M16 6h22a4 4 0 0 1 4 4v24"/></g></svg>',
+    star: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path class="c2" d="M24 5l5.6 12 13 1.4-9.7 8.8 2.7 12.8L24 33.5 12.4 40l2.7-12.8L5.4 18.4l13-1.4z"/></svg>',
+    note: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><g class="c1"><path d="M10 6h22l8 8v28H10z"/><path d="M17 22l14 14M31 22L17 36"/></g></svg>',
+    chart: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="c1" d="M6 40V20M18 40V8M30 40V26M42 40V14"/></svg>',
+    target: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" aria-hidden="true"><g class="c2"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3"/></g></svg>',
+    card: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><g class="c2"><rect x="5" y="12" width="38" height="26" rx="4"/><path d="M5 20h38M12 31h8"/></g></svg>',
+    fire: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>',
+  };
+  const BK = {}; const bankOf = (ch) => BK[ch] || (BK[ch] = A.bank(ch).catch((e) => { delete BK[ch]; throw e; }));
+  const NAVI = [["home", "يومي", "sun"], ["path", "المسار", "path"], ["lab", "المختبر", "atom"], ["train", "تدرّب", "bolt"], ["me", "حسابي", "user"]];
+  function nav(cur) {
+    let n = $(".nav");
+    if (!cur) { if (n) n.remove(); document.body.classList.remove("hasnav"); return; }
+    if (!n) {
+      n = document.createElement("nav"); n.className = "nav"; n.setAttribute("aria-label", "الأقسام");
+      n.innerHTML = NAVI.map(([k, t, i]) => `<a href="#/${k}" data-k="${k}">${IC[i]}<span>${t}</span></a>`).join("");
+      document.body.appendChild(n); document.body.classList.add("hasnav");
+    }
+    n.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.k === cur));
+  }
+  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", lab: "lab", train: "train", exams: "train", quiz: "train", me: "me", activate: "me", teacher: "me", today: "home" };
+
+  // التقدم محفوظ في الجهاز لكل حساب: أيام النشاط، مستوى كل سؤال، صندوق البطاقات، الأخطاء، آخر موضوع
+  const day = (d) => (d || new Date()).toISOString().slice(0, 10);
+  const PK = () => "plat-prog:" + ((A.user() || {}).id || "x");
+  function prog() { const p = loadJ(PK(), {}); p.days = p.days || {}; p.m = p.m || {}; p.box = p.box || {}; p.wrong = p.wrong || {}; p.goal = p.goal || 10; return p; }
+  const saveP = (p) => saveJ(PK(), p);
+  function did(n) { const p = prog(); p.days[day()] = (p.days[day()] || 0) + (n || 1); saveP(p); }
+  function streak(p) { let s = 0, d = new Date(); if (!p.days[day(d)]) d.setDate(d.getDate() - 1); while (p.days[day(d)]) { s++; d.setDate(d.getDate() - 1); } return s; }
+  function rate(q, ch, s) { // s: 2 صح، 1 جزئياً، 0 خطأ
+    const p = prog(), k = q.id; const lv = p.m[k] || 0;
+    p.m[k] = s === 2 ? Math.min(4, lv + 1) : s === 1 ? lv : Math.max(0, lv - 1);
+    const b = p.box[k] || { b: 0 }; b.b = s === 2 ? Math.min(5, b.b + 1) : s === 1 ? b.b : 0; b.ch = ch;
+    b.due = day(new Date(Date.now() + [0, 1, 3, 7, 14, 30][b.b] * 864e5)); p.box[k] = b;
+    if (s === 0) p.wrong[k] = ch; else if (s === 2) delete p.wrong[k];
+    p.days[day()] = (p.days[day()] || 0) + 1; saveP(p);
+  }
+  const qPool = (bank) => bank.qs.filter((q) => !SKIP.includes(q.tag));
+  function topicLv(p, bank, t) { const qs = qPool(bank).filter((q) => q.t === t); if (!qs.length) return { lv: 0, n: 0, touched: false }; let s = 0, tch = false; qs.forEach((q) => { if (p.m[q.id] != null) tch = true; s += p.m[q.id] || 0; }); return { lv: Math.round(s / qs.length), n: qs.length, touched: tch, pct: Math.round((25 * s) / qs.length) }; }
+  const LVN = ["جديد", "بدأت", "جيد", "متقن", "ممتاز"];
+  const lvDots = (lv) => `<span class="lvl" aria-label="${LVN[lv]}">${[1, 2, 3, 4].map((i) => `<i class="${i <= lv ? "on" : ""}"></i>`).join("")}</span>`;
+  function ringSvg(v, max) { const c = 2 * Math.PI * 22, f = Math.min(1, max ? v / max : 0) * c; return `<svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle class="bg" cx="27" cy="27" r="22"/><circle class="fg" cx="27" cy="27" r="22" stroke-dasharray="${f.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 27 27)"/></svg>`; }
+  const bookUrl = (ch, part) => (C.bookBase || "../app/") + "part" + part + "/index.html#" + (ch === 1 ? "N1Logo.dc.html" : "N" + ch + "P03.dc.html");
+  const hwUrl = (ch) => (A.mode === "classroom" ? null : "../w" + ch + "/1/");
+  function setLast(o) { const p = prog(); p.last = o; saveP(p); }
+  async function chapterPct(p, ch) { try { const b = await bankOf(ch); const ts = b.topics.map((t) => topicLv(p, b, t.num)).filter((x) => x.n); return ts.length ? Math.round(ts.reduce((s, x) => s + x.pct, 0) / ts.length) : 0; } catch (e) { return 0; } }
+
+  /* ------------------------- يومي ------------------------- */
   async function pageHome() {
-    const u = A.user();
-    view.innerHTML = `<p class="mute">جارٍ التحميل…</p>`;
-    const [idx, open, atts] = await Promise.all([index(), A.chapters(), A.myAttempts()]);
-    const best = {}; atts.forEach((a) => { const p = Math.round((100 * a.score) / a.total); best[a.chapter] = Math.max(best[a.chapter] || 0, p); });
-    const avg = atts.length ? Math.round(atts.reduce((s, a) => s + (100 * a.score) / a.total, 0) / atts.length) : 0;
+    const u = A.user(), cls = A.mode === "classroom";
+    const [idx, open] = await Promise.all([index(), A.chapters()]);
+    const p = prog(), st = streak(p), today = p.days[day()] || 0;
+    const last = p.last || { ch: open[0] || 1, title: "الفصل " + ar(open[0] || 1) + ": " + idx[0].title, href: "#/ch/" + (open[0] || 1) };
+    const lastPct = await chapterPct(p, last.ch);
+    // مهمة اليوم: أضعف موضوع بدأه الطالب، وإلا أول موضوع لم يبدأه
+    let task = null;
+    for (const ch of open) { const b = await bankOf(ch); for (const t of b.topics) { const x = topicLv(p, b, t.num); if (!x.n) continue; if (x.touched && x.lv < 3 && (!task || !task.touched || x.lv < task.lv)) task = { ch, t: t.num, title: t.title, lv: x.lv, touched: true }; else if (!x.touched && !task) task = { ch, t: t.num, title: t.title, lv: 0, touched: false }; } if (task && task.touched) break; }
+    const due = Object.values(p.box).filter((b) => b.due <= day() && open.includes(b.ch)).length;
+    const exam = C.examDate ? Math.max(0, Math.ceil((new Date(C.examDate) - Date.now()) / 864e5)) : null;
+    let mastered = 0; for (const ch of open) { const b = await bankOf(ch); b.topics.forEach((t) => { if (topicLv(p, b, t.num).lv >= 3) mastered++; }); }
     const needCard = u.kind === "public" && open.length < 9;
-    const cls = A.mode === "classroom";
-    view.innerHTML = `<h1>${cls ? "فيزياء السادس العلمي" : "أهلاً " + esc(u.name.split(" ")[0])}</h1>
-      ${cls ? `<p class="mute">اختر الفصل: الشرح التفاعلي والمختبرات، ثم اختبار الصف.</p>` : `<div class="stats"><div><b>${ar(atts.length)}</b>اختبار أنجزته</div><div><b>${atts.length ? ar(avg) + "٪" : "—"}</b>معدل درجاتك</div><div><b>${ar(open.length)} / ٩</b>فصول مفتوحة</div></div>`}
-      ${needCard ? `<a class="act" href="#/activate"><span class="i">🎟️</span><span><b>فعّل كارت الاشتراك</b><span>اشترِ الكارت من المكتبة واكتب رقمه هنا لتفتح بقية الفصول</span></span></a>` : ""}
-      ${u.kind === "teacher" ? `<a class="act" href="#/teacher"><span class="i">📊</span><span><b>لوحة الأستاذ</b><span>الطلاب ودرجاتهم، وطباعة الكارتات</span></span></a>` : ""}
-      ${canToday() ? `<a class="act today" href="#/today"><span class="i">🎯</span><span><b>أسئلة اليوم</b><span>اختر الفصل والمواضيع والشعبة، ثم اختر طالباً فتظهر له أسئلة عشوائية يجيب عنها شفوياً</span></span></a>` : ""}
-      <h2>الفصول</h2>
-      <div class="grid">${idx.map((c) => {
-        const lock = !open.includes(c.ch);
-        return `<a class="ch${lock ? " lock" : ""}" href="${lock ? "#/activate" : "#/ch/" + c.ch}"><span class="n">الفصل ${ar(c.ch)}</span><b>${esc(c.title)}</b>
-          ${cls ? `<span class="small mute">${ar(c.mcq)} سؤال اختيار من متعدد</span>` : `<div class="bar"><i style="width:${best[c.ch] || 0}%"></i></div><span class="small mute">${lock ? "يُفتح بالكارت" : best[c.ch] != null ? "أفضل درجة " + ar(best[c.ch]) + "٪" : "لم تبدأ بعد"}</span>`}</a>`;
-      }).join("")}</div>`;
+    const hour = new Date().getHours();
+    view.innerHTML = `<div class="hello"><div><small>${cls ? "نسخة الصف" : hour < 12 ? "صباح الخير" : "مساء الخير"}</small><b>${cls ? "فيزياء السادس العلمي" : u.kind === "teacher" ? "أهلاً أستاذ" : esc(u.name.split(" ").slice(0, 2).join(" "))}</b></div>
+        ${cls ? "" : `<span class="pill" title="أيام متتالية">${IC.fire}${ar(st)} ${st === 1 ? "يوم" : "يوماً"}</span>`}</div>
+      <a class="hero2" href="${esc(last.href)}"><small>${p.last ? "أكمل من حيث توقفت" : "ابدأ من هنا"}</small><b>${esc(last.title)}</b><div class="bar"><i style="width:${lastPct}%"></i></div><span class="go">${ar(lastPct)}٪ من الفصل · متابعة ←</span></a>
+      ${cls ? "" : `<div class="duo"><div class="box">${ringSvg(today, p.goal)}<div><small>هدف اليوم</small><b>${ar(Math.min(today, p.goal))} من ${ar(p.goal)}</b></div></div>
+        <div class="box"><div><small>${exam != null ? "إلى الامتحان الوزاري" : "مواضيع أتقنتها"}</small><b style="color:var(--sage)">${exam != null ? ar(exam) + " يوماً" : ar(mastered)}</b></div></div></div>`}
+      ${task ? `<a class="task" href="#/practice/${task.ch}/${encodeURIComponent(task.t)}">${IC.bolt}<div><small>${task.touched ? "مهمة اليوم: أضعف مواضيعك" : "مهمة اليوم: موضوع جديد"}</small><b>${esc(task.title)}</b></div><span class="go">ابدأ</span></a>` : ""}
+      ${due ? `<a class="task" href="#/practice/due">${IC.cards}<div><small>بطاقات حان وقت مراجعتها</small><b>${ar(due)} بطاقة</b></div><span class="go">راجع</span></a>` : ""}
+      ${needCard ? `<a class="act" href="#/activate">${IC.card}<span><b>فعّل كارت الاشتراك</b><span>اشترِ الكارت من المكتبة واكتب رقمه لتفتح بقية الفصول</span></span></a>` : ""}
+      <div class="tiles">
+        <a class="tile" href="#/path">${IC.path}<b>المسار</b><small>${ar(idx.length)} فصول، موضوعاً بعد موضوع</small></a>
+        <a class="tile" href="#/lab">${IC.atom}<b>المختبر</b><small>كل التجارب الحية</small></a>
+        <a class="tile" href="#/train">${IC.bolt}<b>التدريب</b><small>اختبار سريع وبطاقات ووزاري</small></a>
+        <a class="tile" href="#/exams">${IC.exam}<b>الامتحانات</b><small>بوقت ودرجة</small></a>
+        ${canToday() ? `<a class="tile" href="#/today">${IC.target}<b>أسئلة اليوم</b><small>أسئلة شفوية لطلاب الشعبة</small></a>` : ""}
+        ${u.kind === "teacher" ? `<a class="tile" href="#/teacher">${IC.chart}<b>لوحة الأستاذ</b><small>الطلاب والدرجات والكارتات</small></a>` : ""}
+        ${cls || u.kind === "teacher" ? "" : `<a class="tile" href="#/me">${IC.user}<b>حسابي</b><small>تقدّمي والأوسمة</small></a>`}
+      </div>`;
+  }
+
+  /* ------------------------- المسار ------------------------- */
+  async function pagePath() {
+    const [idx, open] = await Promise.all([index(), A.chapters()]); const p = prog();
+    const pcts = await Promise.all(idx.map((c) => (open.includes(c.ch) ? chapterPct(p, c.ch) : 0)));
+    const cur = idx.findIndex((c, i) => open.includes(c.ch) && pcts[i] < 75);
+    view.innerHTML = `<h1>المسار</h1><p class="mute">الفصول التسعة بالترتيب. افتح الفصل لترى مواضيعه.</p>
+      <div class="path">${idx.map((c, i) => { const lock = !open.includes(c.ch), lv = Math.min(4, Math.floor(pcts[i] / 25));
+        return `<a class="pn l${lv}${i === cur ? " cur" : ""}" href="${lock ? "#/activate" : "#/ch/" + c.ch}"><span class="dot">${lock ? "🔒" : ar(c.ch)}</span><span class="tx"><b>${esc(c.title)}</b><small>${lock ? "يُفتح بالكارت" : ar(pcts[i]) + "٪ إتقان"}</small></span></a>`; }).join("")}</div>`;
   }
 
   async function pageChapter(ch) {
-    const [idx, open, atts] = await Promise.all([index(), A.chapters(), A.myAttempts()]);
-    const c = idx.find((x) => x.ch === ch); if (!c) return go("#/home");
+    const [idx, open] = await Promise.all([index(), A.chapters()]);
+    const c = idx.find((x) => x.ch === ch); if (!c) return go("#/path");
     if (!open.includes(ch)) return go("#/activate");
-    const bookPage = ch === 1 ? "N1Logo.dc.html" : "N" + ch + "P03.dc.html";
-    const book = (C.bookBase || "../app/") + "part" + c.part + "/index.html#" + bookPage;
-    const mine = atts.filter((a) => a.chapter === ch);
-    const kinds = { mcq: "اختيار من متعدد", theory: "أسئلة الإنشاء", prob: "المسائل" };
-    view.innerHTML = `<p><a href="#/home">→ الفصول</a></p><h1>الفصل ${ar(ch)}: ${esc(c.title)}</h1>
-      <a class="act" href="${book}"><span class="i">📖</span><span><b>الشرح التفاعلي والمختبرات</b><span>صفحات الملزمة مع المحاكاة ثلاثية الأبعاد</span></span></a>
-      ${c.mcq ? `<a class="act" href="#/quiz/${ch}/mcq"><span class="i">📝</span><span><b>اختبار الاختيار من متعدد</b><span>${ar(Math.min(10, c.mcq))} أسئلة في كل مرة، مع شرح كل جواب · يُصحَّح فوراً</span></span></a>` : ""}
-      ${c.theory ? `<a class="act" href="#/quiz/${ch}/theory"><span class="i">✍️</span><span><b>أسئلة الإنشاء والتعاريف</b><span>${ar(c.theory)} سؤالاً وزارياً: أجب في ذهنك أو على الورق، ثم قارن بالجواب النموذجي</span></span></a>` : ""}
-      ${c.prob ? `<a class="act" href="#/quiz/${ch}/prob"><span class="i">🧮</span><span><b>المسائل</b><span>${ar(c.prob)} مسائل بالحل الكامل: حلّ على الورق ثم قارن</span></span></a>` : ""}
-      ${A.mode === "classroom" ? "" : `<h2>محاولاتك في هذا الفصل</h2>
-      ${mine.length ? `<div class="tw"><table><tr><th>النوع</th><th>الدرجة</th><th>التاريخ</th></tr>${mine.slice(0, 15).map((a) => `<tr><td>${kinds[a.kind]}</td><td>${ar(a.score)} من ${ar(a.total)}</td><td>${new Date(a.created_at).toLocaleDateString("ar-IQ")}</td></tr>`).join("")}</table></div>` : `<p class="mute">لا محاولات بعد. ابدأ بالشرح ثم جرّب الاختبار.</p>`}`}`;
+    const bank = await bankOf(ch), p = prog(), pct = await chapterPct(p, ch);
+    const ts = bank.topics.map((t) => ({ ...t, ...topicLv(p, bank, t.num) })).filter((t) => t.n);
+    const cur = ts.findIndex((t) => t.lv < 3);
+    setLast({ ch, title: "الفصل " + ar(ch) + ": " + c.title, href: "#/ch/" + ch });
+    const hw = hwUrl(ch);
+    view.innerHTML = `<p><a href="#/path">→ المسار</a></p><p class="mute small" style="margin:0">الفصل ${ar(ch)} من ٩</p><h1>${esc(c.title)}</h1>
+      <div class="row0"><div class="bar" style="flex:1"><i style="width:${pct}%"></i></div><b class="small" style="color:var(--pu2)">${ar(pct)}٪</b></div>
+      <div class="acts"><a href="${bookUrl(ch, c.part)}">${IC.book}الشرح</a><a href="#/lab/${ch}">${IC.flask}المحاكاة</a>${c.mcq ? `<a href="#/quiz/${ch}/mcq">${IC.qmark}اختبار</a>` : `<a href="#/practice/${ch}/all">${IC.qmark}أسئلة</a>`}${hw ? `<a href="${hw}">${IC.pen}الواجبات</a>` : `<a href="#/practice/${ch}/all">${IC.pen}تدريب</a>`}</div>
+      <h2>المواضيع</h2><div class="path">${ts.map((t, i) => `<a class="pn l${t.lv}${i === cur ? " cur" : ""}" href="#/topic/${ch}/${encodeURIComponent(t.num)}"><span class="dot"><bdi dir="ltr">${ar(t.num)}</bdi></span><span class="tx"><b>${esc(t.title)}</b><small>${LVN[t.lv]} ${lvDots(t.lv)} · ${ar(t.n)} سؤالاً</small></span></a>`).join("")}</div>`;
   }
 
+  async function pageTopic(ch, t) {
+    const [idx, open] = await Promise.all([index(), A.chapters()]); if (!open.includes(ch)) return go("#/activate");
+    const c = idx.find((x) => x.ch === ch), bank = await bankOf(ch), tp = bank.topics.find((x) => x.num === t); if (!tp) return go("#/ch/" + ch);
+    const p = prog(), x = topicLv(p, bank, t), qs = qPool(bank).filter((q) => q.t === t);
+    const tags = {}; qs.forEach((q) => (tags[q.tag] = (tags[q.tag] || 0) + 1));
+    setLast({ ch, title: tp.title, href: "#/topic/" + ch + "/" + encodeURIComponent(t) });
+    const hw = hwUrl(ch);
+    view.innerHTML = `<p><a href="#/ch/${ch}">→ ${esc(c.title)}</a></p><p class="mute small" style="margin:0">الموضوع <bdi dir="ltr">${ar(t)}</bdi></p><h1>${esc(tp.title)}</h1>
+      <p>الإتقان: <b>${LVN[x.lv]}</b> ${lvDots(x.lv)}</p>
+      <div class="acts"><a href="${bookUrl(ch, c.part)}">${IC.book}الشرح</a><a href="#/lab/${ch}">${IC.flask}المحاكاة</a><a href="#/practice/${ch}/${encodeURIComponent(t)}">${IC.qmark}الأسئلة</a>${hw ? `<a href="${hw}">${IC.pen}الواجبات</a>` : ""}</div>
+      <div class="card"><b>في هذا الموضوع ${ar(qs.length)} سؤالاً من الملزمة</b><div class="chips" style="margin-top:8px">${Object.entries(tags).map(([k, n]) => `<span class="pill" style="color:var(--pu2)">${esc(k)} · ${ar(n)}</span>`).join("")}</div>
+      <p class="small mute">كل سؤال تجيب عنه صحيحاً يرفع إتقانك، والسؤال الذي تخطئ فيه يذهب إلى دفتر أخطائك ويعود إليك لاحقاً.</p>
+      <a class="btn block" href="#/practice/${ch}/${encodeURIComponent(t)}">ابدأ أسئلة الموضوع</a></div>`;
+  }
+
+  /* ------------------------- التدريب بأسئلة الملزمة ------------------------- */
+  async function pagePractice(a, b) {
+    const open = await A.chapters(), p = prog(); let items = [], title = "", back = "#/train";
+    const pickN = (arr, n) => shuffle(arr).slice(0, n);
+    if (a === "due" || a === "wrong") {
+      const keys = Object.entries(a === "due" ? p.box : p.wrong).filter(([k, v]) => (a === "due" ? v.due <= day() && open.includes(v.ch) : !k.startsWith("m") && open.includes(v)));
+      const byCh = {}; keys.forEach(([k, v]) => { const ch = a === "due" ? v.ch : v; (byCh[ch] = byCh[ch] || []).push(k); });
+      for (const ch of Object.keys(byCh)) { const bk = await bankOf(+ch); items.push(...bk.qs.filter((q) => byCh[ch].includes(q.id)).map((q) => ({ q, ch: +ch }))); }
+      items = pickN(items, 10); title = a === "due" ? "مراجعة البطاقات" : "دفتر أخطائي";
+      if (!items.length) { view.innerHTML = `<p><a href="#/train">→ التدريب</a></p><h1>${title}</h1><div class="card"><p>${a === "due" ? "لا بطاقات تنتظر المراجعة اليوم. أحسنت!" : "دفترك فارغ: لا أسئلة أخطأت فيها بعد."}</p><a class="btn" href="#/path">تدرّب على موضوع</a></div>`; return; }
+    } else if (a === "wz") {
+      for (const ch of open) { const bk = await bankOf(ch); items.push(...bk.qs.filter((q) => (q.src || "").startsWith(b)).map((q) => ({ q, ch }))); }
+      items = pickN(items, 10); title = "أسئلة وزارية · " + ar(b); back = "#/train";
+    } else {
+      const ch = +a; if (!open.includes(ch)) return go("#/activate");
+      const bk = await bankOf(ch); const pool = qPool(bk).filter((q) => b === "all" || q.t === b);
+      // الأسئلة التي لم يتقنها أولاً
+      items = shuffle(pool).sort((x, y) => (p.m[x.id] || 0) - (p.m[y.id] || 0)).slice(0, 8).map((q) => ({ q, ch }));
+      const tp = bk.topics.find((x) => x.num === b); title = tp ? tp.title : "أسئلة الفصل " + ar(ch); back = tp ? "#/topic/" + ch + "/" + encodeURIComponent(b) : "#/ch/" + ch;
+    }
+    let i = 0; const res = [];
+    function show() {
+      const { q, ch } = items[i];
+      view.innerHTML = `<p><a href="${back}">→ رجوع</a></p><h1>${esc(title)}</h1>
+        <div class="prog"><span>السؤال ${ar(i + 1)} من ${ar(items.length)}</span><span>${lvDots(p.m[q.id] || 0)}</span></div><div class="bar"><i style="width:${(100 * i) / items.length}%"></i></div>
+        <div class="card"><div class="tmeta"><span class="tag">${esc(q.tag)}</span>${q.src ? `<span class="small mute">وزاري ${esc(q.src)}</span>` : ""}</div>
+        <div class="q" style="margin-top:10px">${esc(q.q)}</div><p class="small mute">أجب في ذهنك أو على الورق، ثم اضغط لإظهار الجواب.</p>
+        <button class="btn ghost block" id="show">أظهر الجواب</button><div id="after"></div></div>`;
+      $("#show").onclick = () => {
+        $("#show").remove();
+        $("#after").innerHTML = `<div class="ans">${q.a || ""}</div><p class="small mute" style="margin-top:10px">قيّم جوابك بصدق:</p><div class="self"><button data-s="2">✓ أجبت صح</button><button data-s="1">◐ جزئياً</button><button data-s="0">✗ لم أعرف</button></div>`;
+        view.querySelectorAll(".self button").forEach((bt) => (bt.onclick = () => { const s = +bt.dataset.s; rate(q, ch, s); res.push(s); i++; i < items.length ? show() : finish(); }));
+      };
+    }
+    function finish() {
+      const ok = res.filter((s) => s === 2).length, part = res.filter((s) => s === 1).length;
+      view.innerHTML = `<div class="card res"><p class="mute">${esc(title)}</p><div class="big">${ar(ok)} / ${ar(items.length)}</div><p>${part ? ar(part) + " جزئياً · " : ""}${ar(items.length - ok - part)} ذهبت إلى دفتر أخطائك</p>
+        <div class="row"><a class="btn" href="#" id="again">جولة أخرى</a><a class="btn ghost" href="${back}">رجوع</a></div></div>`;
+      $("#again").onclick = (e) => { e.preventDefault(); route(true); };
+    }
+    show();
+  }
+
+  /* ------------------------- المختبر ------------------------- */
+  const LABS = [
+    ["cap", 1, "المتسعة", "السعة والعازل والشحن والتفريغ وربط المتسعات"],
+    ["induct", 2, "الحث الكهرومغناطيسي", "فراداي ولنز، الساق المتحركة، المولد والمحرك"],
+    ["field", 2, "الشحنة في المجالين", "القوة الكهربائية وقوة لورنز على الشحنة"],
+    ["ac", 3, "التيار المتناوب", "RLC والرنين والقدرة"],
+    ["young", 5, "تجربة يونك", "تداخل الضوء من شقين", 1],
+    ["thinfilm", 5, "الأغشية الرقيقة", "ألوان الغشاء الرقيق", 1],
+    ["diffraction", 5, "الحيود", "شق مفرد وشقان ومحزز", 1],
+    ["polarization", 5, "الاستقطاب", "المرشحات والسكر وزاوية بروستر", 1],
+    ["scatter", 5, "الاستطارة", "زرقة السماء وحمرة الغروب", 1],
+    ["photo", 6, "الظاهرة الكهروضوئية", "الضوء والمعدن وجهد الجامع"],
+    ["quantum", 6, "الفيزياء الحديثة", "الجسم الأسود ودي برولي واللادقة والنسبية"],
+    ["semi", 7, "شبه الموصل", "الأواصر والإلكترونات والفجوات والتطعيم"],
+    ["diode", 7, "الثنائي البلوري", "منطقة الاستنزاف والانحياز والانهيار"],
+    ["elec", 7, "الإلكترونيات", "حزم الطاقة والمقومات والترانزستور"],
+    ["atom", 8, "الأطياف الذرية والليزر", "أنموذج بور والأطياف والأشعة السينية"],
+    ["nuc", 9, "الفيزياء النووية", "طاقة الربط والانحلال والانشطار"],
+  ];
+  const loaded = {};
+  function loadJs(src) { return loaded[src] || (loaded[src] = new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { delete loaded[src]; no(new Error("تعذّر تحميل المختبر")); }; document.head.appendChild(s); })); }
+  async function openLab(name, is3d) {
+    const base = (C.bookBase || "../app/") + "part1/";
+    toast("جارٍ تجهيز التجربة…");
+    try { if (is3d) { await loadJs(base + "lab3d.js"); LAB3D.open(name); } else { await loadJs(base + "phys.js"); PHYS.open(name); } $("#toast").hidden = true; }
+    catch (e) { toast(e.message); }
+  }
+  async function pageLab(ch) {
+    const idx = await index(); ch = +ch || 0;
+    const list = LABS.filter((l) => !ch || l[1] === ch);
+    view.innerHTML = `<h1>المختبر</h1><p class="mute">جرّب الظاهرة بيدك: غيّر القيم وراقب النتيجة.</p>
+      <div class="seg"><a href="#/lab" class="${ch ? "" : "on"}">الكل</a>${idx.filter((c) => LABS.some((l) => l[1] === c.ch)).map((c) => `<a href="#/lab/${c.ch}" class="${ch === c.ch ? "on" : ""}">الفصل ${ar(c.ch)}</a>`).join("")}</div>
+      ${list.length ? `<div class="tiles">${list.map((l) => `<button class="lab" data-n="${l[0]}" data-3="${l[4] ? 1 : ""}"><span class="n">الفصل ${ar(l[1])}</span>${IC.atom}<b>${l[2]}</b><small>${l[3]}</small></button>`).join("")}</div>` : `<div class="card"><p>تجارب هذا الفصل داخل الشرح التفاعلي: افتح صفحة الموضوع واضغط على الشكل.</p></div>`}`;
+    view.querySelectorAll(".lab").forEach((b) => (b.onclick = () => openLab(b.dataset.n, !!b.dataset["3"])));
+  }
+
+  /* ------------------------- التدريب والامتحانات ------------------------- */
+  async function pageTrain() {
+    const open = await A.chapters(), p = prog();
+    const due = Object.values(p.box).filter((b) => b.due <= day() && open.includes(b.ch)).length, wrong = Object.entries(p.wrong).filter(([k, c]) => !k.startsWith("m") && open.includes(c)).length;
+    const years = {}; for (const ch of open) { const b = await bankOf(ch); b.qs.forEach((q) => { const y = (/^\d{4}/.exec(q.src || "") || [])[0]; if (y) years[y] = (years[y] || 0) + 1; }); }
+    view.innerHTML = `<h1>التدريب</h1><div class="seg"><a href="#/train" class="on">تدرّب</a><a href="#/exams">الامتحانات</a></div>
+      <div class="tiles">
+        <a class="tile" href="#/quiz/mix/mcq">${IC.bolt}<b>اختبار سريع</b><small>عشرة أسئلة اختيار من كل الفصول المفتوحة</small></a>
+        <a class="tile" href="#/practice/due">${IC.cards}<b>البطاقات</b><small>${due ? ar(due) + " بطاقة حان وقتها" : "التعاريف والتعاليل تعود في وقتها"}</small></a>
+        <a class="tile" href="#/practice/wrong">${IC.note}<b>دفتر أخطائي</b><small>${wrong ? ar(wrong) + " سؤالاً تنتظرك" : "يمتلئ تلقائياً من أخطائك"}</small></a>
+        <a class="tile" href="#/path">${IC.path}<b>حسب الموضوع</b><small>اختر الفصل ثم الموضوع</small></a>
+      </div>
+      <h2>الأسئلة الوزارية حسب السنة</h2>
+      ${Object.keys(years).length ? `<div class="chips">${Object.keys(years).sort().reverse().map((y) => `<a class="pill" style="color:var(--pu2);text-decoration:none" href="#/practice/wz/${y}">${ar(y)} · ${ar(years[y])}</a>`).join("")}</div>` : `<p class="mute">لا أسئلة وزارية في الفصول المفتوحة بعد.</p>`}`;
+  }
+  async function pageExams() {
+    const [idx, open, atts] = await Promise.all([index(), A.chapters(), A.myAttempts()]);
+    const best = {}; atts.forEach((a) => { const q = Math.round((100 * a.score) / a.total); best[a.chapter] = Math.max(best[a.chapter] || 0, q); });
+    view.innerHTML = `<h1>الامتحانات</h1><div class="seg"><a href="#/train">تدرّب</a><a href="#/exams" class="on">الامتحانات</a></div>
+      <a class="act" href="#/quiz/all/mcq">${IC.exam}<span><b>الامتحان الشامل</b><span>عشرون سؤالاً من كل الفصول المفتوحة في عشرين دقيقة</span></span></a>
+      <h2>امتحان كل فصل</h2><div class="grid">${idx.map((c) => { const lock = !open.includes(c.ch);
+        return `<a class="ch${lock ? " lock" : ""}" href="${lock ? "#/activate" : "#/quiz/" + c.ch + "/mcq"}"><span class="n">الفصل ${ar(c.ch)}</span><b>${esc(c.title)}</b><div class="bar"><i style="width:${best[c.ch] || 0}%"></i></div><span class="small mute">${lock ? "يُفتح بالكارت" : best[c.ch] != null ? "أفضل درجة " + ar(best[c.ch]) + "٪" : ar(Math.min(10, c.mcq)) + " أسئلة · بلا وقت"}</span></a>`; }).join("")}</div>`;
+  }
+
+  /* ------------------------- حسابي ------------------------- */
+  async function pageMe() {
+    const u = A.user(), cls = A.mode === "classroom";
+    const [idx, open, atts] = await Promise.all([index(), A.chapters(), A.myAttempts()]); const p = prog();
+    const answered = Object.values(p.days).reduce((s, n) => s + n, 0), st = streak(p);
+    const pcts = await Promise.all(idx.map((c) => (open.includes(c.ch) ? chapterPct(p, c.ch) : 0)));
+    const B = [["أول اختبار", atts.length > 0 || answered > 0, IC.star], ["٧ أيام متتالية", st >= 7, IC.fire.replace("<svg", '<svg style="color:var(--gold)"')], ["١٠٠ سؤال", answered >= 100, IC.target], ["إتقان فصل", pcts.some((x) => x >= 75), IC.path], ["درجة كاملة", atts.some((a) => a.score === a.total), IC.exam]];
+    const theme = localStorage.getItem("plat-theme") === "dark", big = localStorage.getItem("plat-big") === "1";
+    view.innerHTML = `<h1>${cls ? "الإعدادات" : esc(u.kind === "teacher" ? "الأستاذ" : u.name)}</h1>
+      ${cls ? "" : `<div class="stats"><div><b>${ar(answered)}</b>سؤالاً أجبت عنه</div><div><b>${ar(st)}</b>أيام متتالية</div><div><b>${ar(atts.length)}</b>اختباراً</div></div>
+      <h2>تقدّمي في الفصول</h2><div class="card">${idx.map((c, i) => `<div style="margin:6px 0"><div class="prog"><span>${ar(c.ch)}. ${esc(c.title)}</span><span>${open.includes(c.ch) ? ar(pcts[i]) + "٪" : "🔒"}</span></div><div class="bar"><i style="width:${pcts[i]}%"></i></div></div>`).join("")}</div>
+      <h2>الأوسمة</h2><div class="badges">${B.map(([t, g, i]) => `<div class="badge${g ? " got" : ""}">${i}${t}</div>`).join("")}</div>`}
+      ${u.kind === "public" ? `<h2>الاشتراك</h2><a class="act" href="#/activate">${IC.card}<span><b>تفعيل كارت</b><span>الفصول المفتوحة: ${ar(open.length)} من ٩</span></span></a>` : ""}
+      ${u.kind === "teacher" ? `<h2>للأستاذ</h2><a class="act" href="#/teacher">${IC.chart}<span><b>لوحة الأستاذ</b><span>الطلاب ودرجاتهم، وطباعة الكارتات</span></span></a><a class="act" href="#/today">${IC.target}<span><b>أسئلة اليوم</b><span>اختبار شفوي للشعبة</span></span></a>` : ""}
+      <h2>الإعدادات</h2><div class="card">
+        <label class="switch"><span>الوضع الليلي</span><input type="checkbox" id="thm" ${theme ? "checked" : ""} style="width:24px;height:24px;min-height:0"></label>
+        <label class="switch"><span>خط أكبر</span><input type="checkbox" id="bigf" ${big ? "checked" : ""} style="width:24px;height:24px;min-height:0"></label>
+        ${cls ? "" : `<label class="switch"><span>هدف اليوم (عدد الأسئلة)</span><select id="goal" style="width:auto">${[5, 10, 15, 20, 30].map((n) => `<option ${n === p.goal ? "selected" : ""} value="${n}">${ar(n)}</option>`).join("")}</select></label>`}
+      </div>
+      ${cls ? "" : `<button class="btn ghost block" id="out2">تسجيل الخروج</button>`}`;
+    $("#thm").onchange = (e) => { localStorage.setItem("plat-theme", e.target.checked ? "dark" : "light"); applyTheme(); };
+    $("#bigf").onchange = (e) => { localStorage.setItem("plat-big", e.target.checked ? "1" : "0"); applyTheme(); };
+    if ($("#goal")) $("#goal").onchange = (e) => { const q = prog(); q.goal = +e.target.value; saveP(q); toast("حُفظ هدف اليوم"); };
+    if ($("#out2")) $("#out2").onclick = async () => { await A.signOut(); go("#/login"); };
+  }
+  function applyTheme() {
+    const d = localStorage.getItem("plat-theme") === "dark";
+    document.documentElement.toggleAttribute("data-theme", false); if (d) document.documentElement.setAttribute("data-theme", "dark");
+    document.body.classList.toggle("big", localStorage.getItem("plat-big") === "1");
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = d ? "#1E1013" : "#F5E9D6";
+  }
+  applyTheme();
+
   /* ------------------------- الاختبارات ------------------------- */
-  async function pageQuiz(ch, kind) {
-    const open = await A.chapters(); if (!open.includes(ch)) return go("#/activate");
-    const data = await A.content(ch);
-    const pool = data[kind] || []; if (!pool.length) return go("#/ch/" + ch);
-    const n = kind === "mcq" ? Math.min(10, pool.length) : Math.min(kind === "prob" ? 3 : 8, pool.length);
+  async function pageQuiz(chArg, kind) {
+    const open = await A.chapters();
+    const multi = chArg === "mix" || chArg === "all"; const ch = multi ? 0 : +chArg;
+    if (!multi && !open.includes(ch)) return go("#/activate");
+    let pool = [];
+    if (multi) { for (const c of open) { const d = await A.content(c); (d.mcq || []).forEach((q, k) => pool.push({ ...q, _c: c, _k: c + ":" + k })); } kind = "mcq"; }
+    else { const data = await A.content(ch); pool = (data[kind] || []).map((q, k) => ({ ...q, _c: ch, _k: ch + ":" + k })); }
+    if (!pool.length) return go(multi ? "#/train" : "#/ch/" + ch);
+    const n = chArg === "all" ? Math.min(20, pool.length) : kind === "mcq" ? Math.min(10, pool.length) : Math.min(kind === "prob" ? 3 : 8, pool.length);
     const qs = shuffle(pool).slice(0, n);
+    const limit = chArg === "all" ? n * 60 : 0, t0 = Date.now(); let tick = null;
     let i = 0, score = 0; const detail = [];
     const total = kind === "mcq" ? n : n * 2;
-    const title = { mcq: "اختبار الاختيار من متعدد", theory: "أسئلة الإنشاء", prob: "المسائل" }[kind];
+    const title = chArg === "all" ? "الامتحان الشامل" : chArg === "mix" ? "اختبار سريع" : { mcq: "اختبار الاختيار من متعدد", theory: "أسئلة الإنشاء", prob: "المسائل" }[kind];
+    const backH = multi ? (chArg === "all" ? "#/exams" : "#/train") : "#/ch/" + ch, backT = multi ? "رجوع" : "الفصل " + ar(ch);
+    const clock = () => { const left = Math.max(0, limit - Math.floor((Date.now() - t0) / 1000)); return ar(Math.floor(left / 60)) + ":" + ar(String(left % 60).padStart(2, "0")); };
+    if (limit) { tick = setInterval(() => { const el = $("#clk"); if (!el) return clearInterval(tick); el.textContent = clock(); if (Date.now() - t0 >= limit * 1000) { clearInterval(tick); finish(); } }, 1000); view._cleanup = () => clearInterval(tick); }
 
     function shell(inner) {
-      view.innerHTML = `<p><a href="#/ch/${ch}">→ الفصل ${ar(ch)}</a></p><h1>${title}</h1>
-        <div class="prog"><span>السؤال ${ar(i + 1)} من ${ar(n)}</span><span>${kind === "mcq" ? "الصحيح: " + ar(score) : ""}</span></div>
+      view.innerHTML = `<p><a href="${backH}">→ ${backT}</a></p><h1>${title}</h1>
+        <div class="prog"><span>السؤال ${ar(i + 1)} من ${ar(n)}</span><span>${limit ? `<span class="timer" id="clk">${clock()}</span>` : kind === "mcq" ? "الصحيح: " + ar(score) : ""}</span></div>
         <div class="bar"><i style="width:${(100 * i) / n}%"></i></div><div class="card">${inner}</div>`;
     }
     function next() { i++; i < n ? show() : finish(); }
@@ -196,6 +435,7 @@
         view.querySelectorAll(".opts button").forEach((b) => (b.onclick = () => {
           const k = +b.dataset.k, ok = k === q.a; if (ok) score++;
           detail.push(ok ? 1 : 0);
+          { const pp = prog(); pp.days[day()] = (pp.days[day()] || 0) + 1; if (!ok) pp.wrong["m" + q._k] = q._c; else delete pp.wrong["m" + q._k]; saveP(pp); }
           view.querySelectorAll(".opts button").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("ok"); });
           if (!ok) b.classList.add("no");
           $("#after").innerHTML = `${q.why ? `<div class="why"><b>${ok ? "✓ صحيح" : "✗ الجواب الصحيح مظلل بالأخضر"}</b><br>${esc(q.why)}</div>` : ""}<p></p><button class="btn block" id="nx">${i + 1 < n ? "السؤال التالي" : "النتيجة"}</button>`;
@@ -216,12 +456,14 @@
         };
       }
     }
+    let done = false;
     async function finish() {
+      if (done) return; done = true; if (tick) clearInterval(tick);
       const pct = Math.round((100 * score) / total);
-      view.innerHTML = `<div class="card res"><p class="mute">${title} · الفصل ${ar(ch)}</p><div class="big">${ar(pct)}٪</div>
+      view.innerHTML = `<div class="card res"><p class="mute">${title}${multi ? "" : " · الفصل " + ar(ch)}</p><div class="big">${ar(pct)}٪</div>
         <p>${ar(score)} من ${ar(total)}</p><p>${pct >= 90 ? "ممتاز! أنت جاهز لهذا الفصل." : pct >= 60 ? "جيد. راجع الأسئلة التي أخطأت فيها في الشرح." : "راجع شرح الفصل ثم أعد المحاولة."}</p>
-        <div class="row"><a class="btn" href="#/quiz/${ch}/${kind}" id="again">محاولة جديدة</a><a class="btn ghost" href="#/ch/${ch}">العودة للفصل</a></div><p class="small mute" id="sv">${A.mode === "classroom" ? "" : "جارٍ حفظ الدرجة…"}</p></div>`;
-      if (A.mode !== "classroom") try { await A.saveAttempt({ chapter: ch, kind, score, total, detail }); $("#sv").textContent = "حُفظت الدرجة ✓"; }
+        <div class="row"><a class="btn" href="#" id="again">محاولة جديدة</a><a class="btn ghost" href="${backH}">رجوع</a></div><p class="small mute" id="sv">${A.mode === "classroom" || multi ? "" : "جارٍ حفظ الدرجة…"}</p></div>`;
+      if (A.mode !== "classroom" && !multi) try { await A.saveAttempt({ chapter: ch, kind, score, total, detail }); $("#sv").textContent = "حُفظت الدرجة ✓"; }
       catch (e) { $("#sv").textContent = "لم تُحفظ الدرجة: " + e.message; }
       $("#again").onclick = (e) => { e.preventDefault(); route(true); };
     }
@@ -441,14 +683,24 @@
     if (!u && !pub.includes(parts[0])) { if (parts[0] === "activate") sessionStorage.setItem("afterLogin", h); return go("#/login"); }
     if (u && pub.includes(parts[0])) return go("#/home");
     window.scrollTo(0, 0);
+    nav(u ? NAVOF[parts[0]] || "home" : null);
+    view.style.animation = "none"; void view.offsetWidth; view.style.animation = "";
+    const P1 = decodeURIComponent(parts[1] || ""), P2 = decodeURIComponent(parts[2] || "");
     try {
       switch (parts[0]) {
         case "": case "login": return pageLogin();
         case "school": return pageSchool();
         case "public": return pagePublic();
         case "home": return await pageHome();
+        case "path": return await pagePath();
         case "ch": return await pageChapter(+parts[1]);
-        case "quiz": return await pageQuiz(+parts[1], parts[2]);
+        case "topic": return await pageTopic(+parts[1], P2);
+        case "practice": return await pagePractice(P1, P2);
+        case "lab": return await pageLab(P1);
+        case "train": return await pageTrain();
+        case "exams": return await pageExams();
+        case "me": return await pageMe();
+        case "quiz": return await pageQuiz(P1, parts[2]);
         case "activate": return await pageActivate();
         case "teacher": return await pageTeacher();
         case "today": return await pageToday(parts[1], parts[2]);
