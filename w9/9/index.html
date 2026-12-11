@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح واجبات ص9 · الفيزياء النووية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.95;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 30px;border-bottom:4px solid var(--or);position:relative;overflow:hidden}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+header img{position:absolute;left:10px;top:10px;width:64px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:10px 12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}.rate{background:#eee9fb;color:var(--pu)}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 12px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18.5px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+.sol{border:2px solid #e3dcfa;border-radius:14px;margin:14px 0;overflow:hidden;background:#fff}
+.sol .st{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:6px 12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sol .st span{background:var(--or);color:var(--pu);border-radius:6px;padding:0 8px;font-size:13px;align-self:center}
+.sol .sq{padding:8px 12px;background:#faf8ff;border-bottom:1px dashed #ddd}
+.sol .sb{padding:6px 12px 10px}
+.sol .ln{margin:4px 0}
+.sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
+.sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}.m.mw{white-space:normal;display:inline-block;max-width:100%}
+.sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:normal;overflow-wrap:anywhere}
+.sol .ans{display:inline-block;direction:ltr;unicode-bidi:plaintext;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
+.sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
+.sol .tx{margin:4px 0;color:#333}
+.sol.hidden .sb{display:none}
+.sol .show{font-family:inherit;border:0;background:#eee9fb;color:var(--pu);font-weight:700;border-radius:8px;padding:6px 14px;margin:8px 12px;cursor:pointer}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.wm{position:fixed;left:50%;top:55%;width:60vmin;transform:translate(-50%,-50%);opacity:.05;pointer-events:none;z-index:0}
+main,header{position:relative;z-index:1}
+</style></head><body>
+<img class="wm" src="../../logo.png" alt="">
+<header><img src="../../logo.png" alt=""><div class="who">أ. عبد الحسن الدهر · ملزمة الواجبات · السادس العلمي</div>
+<span class="ch">واجبات الفصل التاسع · الفيزياء النووية · صفحة 9</span>
+<h1>المسائل المحلولة 1 و 2 و 3 للموضوع الثاني</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<div class="note" id="nt" style="display:none"></div></div>
+<section>
+<p>مسألة على تكافؤ الكتلة والطاقة، ثم طاقة ربط الكاربون كاملة، ثم المقارنة بين نواتين.</p>
+<div class="sol"><div class="st">مسألة محلولة 1<span>مسألة 1 من الكتاب (غير وزاري)</span></div><div class="sq">وضع وقود نووي داخل مفاعل نووي، وبعد حدوث التفاعل كان النقص في كتلته الذي تحول إلى طاقة نووية يساوي <span class="m">(0.25g)</span>. جد مقدار الطاقة النووية الناتجة بوحدة <span class="m">(MeV)</span>.</div><div class="sb"><div class="ln"><span class="lb">المعطيات:</span> <span class="m">m = 0.25 g</span> ، <span class="m">c = 3×10⁸ m/s</span></div><div class="ln"><span class="lb">التحويلات:</span> <span class="m">m = 0.25×10⁻³ kg</span></div><div class="ln"><span class="lb">القانون:</span></div><span class="mx">E = m c²</span><span class="mx">E = 0.25×10⁻³ × 9×10¹⁶ = 2.25×10¹³ J</span><span class="mx">E = (2.25×10¹³) / (1.6×10⁻¹³)</span><div><span class="ans">E ≈ 1.406×10²⁶ MeV</span></div><div class="sn">📌 الكتلة بالكيلوغرام أعطت الطاقة بالجول، فقسمنا على <span class="m">1.6×10⁻¹³</span> لتصبح بالـ <span class="m">MeV</span>.</div></div></div>
+<div class="sol"><div class="st">مسألة محلولة 2<span>مسألة 5 من الكتاب ، وزاري 2014 د2 ، 2017 د2 أ ، 2021 د1 تط ، 2023 د1 تط ، 2024 د2 أ محاولات ، 2024 د2 تط محاولات</span></div><div class="sq">للنواة <span class="m">(¹²₆C)</span> جد: <span class="m">a</span>- النقص الكتلي بوحدة <span class="m">(u). b</span>- طاقة الربط النووية بوحدة <span class="m">(MeV). c</span>- معدل طاقة الربط لكل نيوكليون. مع العلم أن كتلة ذرة الكاربون <span class="m">(12u)</span>.</div><div class="sb"><div class="ln"><span class="lb">المعطيات:</span> <span class="m">A = 12</span> ، <span class="m">Z = 6</span> ، <span class="m">M = 12 u</span> ، <span class="m">MH = 1.007825 u</span> ، <span class="m">mn = 1.008665 u</span></div><div class="ln"><span class="lb">التحويلات:</span> <span class="m">N = 12 − 6 = 6</span></div><div class="rq">المطلوب <span class="m">a</span>: النقص الكتلي</div><div class="ln"><span class="lb">القانون:</span></div><span class="mx">Δm = Z MH + N mn − M</span><span class="mx">Δm = 6 × 1.007825 + 6 × 1.008665 − 12 = 6.04695 + 6.05199 − 12</span><div><span class="ans">Δm = 0.09894 u</span></div><div class="rq">المطلوب <span class="m">b</span>: طاقة الربط</div><div class="ln"><span class="lb">القانون:</span></div><span class="mx">Eb = Δm × 931</span><span class="mx">Eb = 0.09894 × 931</span><div><span class="ans">Eb ≈ 92.113 MeV</span></div><div class="rq">المطلوب <span class="m">c</span>: المعدل لكل نيوكليون</div><div class="ln"><span class="lb">القانون:</span></div><span class="mx">E′b = Eb / A</span><span class="mx">E′b = 92.113 / 12</span><div><span class="ans">E′b ≈ 7.676 MeV/nucleon</span></div><div class="sn">📌 في 2024 د2 طُلبت طاقة الربط بالجول أيضاً: <span class="m mw">Eb = 92.113 × 1.6×10⁻¹³ ≈ 1.474×10⁻¹¹ J</span>.</div></div></div>
+<div class="sol"><div class="st">مسألة محلولة 3<span>مسألة 6 من الكتاب ، وزاري 2022 د2 تط ، 2024 د1 تط محاولات</span></div><div class="sq">أي من النواتين تمتلك طاقة ربط نووية أكبر: نواة <span class="m">(³₁H)</span> أم نواة <span class="m">(³₂He)</span>؟ جد الجواب بوحدة <span class="m">(MeV)</span>. مع العلم أن الكتل الذرية: <span class="m">(³₁H = 3.016050 u)</span> ، <span class="m">(³₂He = 3.016030 u)</span>.</div><div class="sb"><div class="ln"><span class="lb">المعطيات:</span> <span class="m">M(³H) = 3.016050 u</span> ، <span class="m">M(³He) = 3.016030 u</span></div><div class="ln"><span class="lb">التحويلات:</span> <span class="m">³₁H: Z = 1</span> ، <span class="m">N = 2 | ³₂He: Z = 2</span> ، <span class="m">N = 1</span></div><div class="rq">طاقة ربط <span class="m">³₁H</span></div><div class="ln"><span class="lb">القانون:</span></div><span class="mx">Eb = (Z MH + N mn − M) × 931</span><span class="mx">Eb = (1.007825 + 2.017330 − 3.016050) × 931 = 0.009105 × 931</span><div><span class="ans">Eb(³H) ≈ 8.477 MeV</span></div><div class="rq">طاقة ربط <span class="m">³₂He</span></div><span class="mx">Eb = (2.015650 + 1.008665 − 3.016030) × 931 = 0.008285 × 931</span><div><span class="ans">Eb(³He) ≈ 7.713 MeV</span></div><div class="sn">📌 طاقة ربط <span class="m">³₁H</span> أكبر. السبب: نواة الهيليوم فيها بروتونان يتنافران، فتقل طاقة ربطها قليلاً.</div></div></div>
+</section>
+<nav><a href="../8/">→ الصفحة 8</a><a href="../10/">الصفحة 10 ←</a></nav>
+</main>
+<footer>شرح ملزمة الواجبات · أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 9 من ملزمة واجبات الفصل التاسع. المسائل المحلولة 1 و 2 و 3 للموضوع الثاني.
+مسألة على تكافؤ الكتلة والطاقة، ثم طاقة ربط الكاربون كاملة، ثم المقارنة بين نواتين.
+مسألة محلولة 1. وضع وقود نووي داخل مفاعل نووي، وبعد حدوث التفاعل كان النقص في كتلته الذي تحول إلى طاقة نووية يساوي (0.25g). جد مقدار الطاقة النووية الناتجة بوحدة (MeV).
+الكتلة بالكيلوغرام أعطت الطاقة بالجول، فقسمنا على 1.6×10⁻¹³ لتصبح بالـ MeV.
+مسألة محلولة 2. للنواة (¹²₆C) جد: a- النقص الكتلي بوحدة (u). b- طاقة الربط النووية بوحدة (MeV). c- معدل طاقة الربط لكل نيوكليون. مع العلم أن كتلة ذرة الكاربون (12u).
+المطلوب a: النقص الكتلي
+المطلوب b: طاقة الربط
+المطلوب c: المعدل لكل نيوكليون
+في 2024 د2 طُلبت طاقة الربط بالجول أيضاً: Eb = 92.113 × 1.6×10⁻¹³ ≈ 1.474×10⁻¹¹ J.
+مسألة محلولة 3. أي من النواتين تمتلك طاقة ربط نووية أكبر: نواة (³₁H) أم نواة (³₂He)؟ جد الجواب بوحدة (MeV). مع العلم أن الكتل الذرية: (³₁H = 3.016050 u) ، (³₂He = 3.016030 u).
+طاقة ربط ³₁H
+طاقة ربط ³₂He
+طاقة ربط ³₁H أكبر. السبب: نواة الهيليوم فيها بروتونان يتنافران، فتقل طاقة ربطها قليلاً.</script>
+<script>
+const btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,speaking=false;
+const txt=document.getElementById('say').textContent;speechSynthesis.getVoices();
+function chunks(t){const out=[];let cur='';for(const s of t.split(/(?<=[.؟!:\n])/)){if((cur+s).length>220){if(cur)out.push(cur);cur=s}else cur+=s}if(cur)out.push(cur);return out}
+function tts(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const cs=chunks(txt);cs.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ if(i==cs.length-1)u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u)});speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else tts()};
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];if(speaking){speechSynthesis.cancel();tts()}};
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+document.querySelectorAll('.sol .show').forEach(b=>b.onclick=()=>{const s=b.closest('.sol');s.classList.toggle('hidden');b.textContent=s.classList.contains('hidden')?'👁 أظهر الحل':'🙈 أخفِ الحل'});
+</script>
+</body></html>
