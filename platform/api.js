@@ -18,13 +18,23 @@
   const phoneEmail = (p) => "p" + normPhone(p) + "@" + (C.emailDomain || "alumaraa-school.com");
   const normCode = (c) => latin(c).toUpperCase().replace(/[^A-Z0-9]/g, "");
 
-  // في نسخة الفلاش تكون الأسئلة داخل content.js (المتصفح يمنع قراءة ملفات JSON من file://)
-  async function content(ch) {
-    if (window.CONTENT) return window.CONTENT["ch" + ch];
-    const r = await fetch("content/ch" + ch + ".json");
-    if (!r.ok) throw new Error("تعذّر تحميل أسئلة الفصل");
+  // محتوى الفصول: أسئلة الاختيار (quiz) وبنك الملزمة (bank) والمسائل (problems)
+  //  - نسخة الفلاش: كل شيء داخل content.js (المتصفح يمنع قراءة JSON من file://)
+  //  - بعد تشغيل الخادم وضبط protectedContent: true يُطلب الفصل المدفوع من الخادم، والخادم يتحقق من الاشتراك أولاً
+  const PATH = { quiz: (ch) => "content/ch" + ch + ".json", bank: (ch) => "content/bank/ch" + ch + ".json", problems: (ch) => "content/problems/ch" + ch + ".json" };
+  const FREE = C.freeChapters || [1];
+  async function getC(kind, ch) {
+    const W = window.CONTENT;
+    if (W) return kind === "quiz" ? W["ch" + ch] : (W[kind] || {})["ch" + ch] || (kind === "problems" ? { ch, items: [] } : undefined);
+    if (LIVE && C.protectedContent && !FREE.includes(+ch)) {
+      if (!sess) throw new Error("سجّل الدخول أولاً");
+      return http("/functions/v1/chapter-content", { method: "POST", body: JSON.stringify({ ch: +ch, kind }) });
+    }
+    const r = await fetch(PATH[kind](ch));
+    if (!r.ok) { if (kind === "problems" && r.status === 404) return { ch, items: [] }; throw new Error("تعذّر تحميل أسئلة الفصل"); }
     return r.json();
   }
+  const content = (ch) => getC("quiz", ch);
 
   /* ------------------------------ live ------------------------------ */
   const SK = "plat-session";
@@ -88,7 +98,7 @@
     },
     async signOut() { try { await http("/auth/v1/logout", { method: "POST" }); } catch (e) {} save(null); },
     chapters: () => rpc("my_chapters"),
-    redeem: (code) => rpc("redeem_card", { p_code: normCode(code) }),
+    async redeem(code) { const j = await rpc("redeem_card", { p_code: normCode(code) }); if (j && j.error) throw new Error(j.error); return j; },
     saveAttempt: (a) => http("/rest/v1/attempts", { method: "POST", body: JSON.stringify({ ...a, user_id: sess.user.id }), headers: { Prefer: "return=minimal" } }),
     myAttempts: () => http("/rest/v1/attempts?select=chapter,kind,score,total,created_at&user_id=eq." + sess.user.id + "&order=created_at.desc&limit=200"),
     teacherOverview: () => rpc("teacher_overview"),
@@ -189,12 +199,8 @@
   window.API = C.classroom ? classroom : LIVE ? live : demo;
   window.API.index = async () => (window.CONTENT ? window.CONTENT.index : (await fetch("content/index.json")).json());
   // بنك «أسئلة اليوم» (أسئلة الملزمة مصنفة بالمواضيع)
-  window.API.bank = async (ch) => {
-    if (window.CONTENT && window.CONTENT.bank) return window.CONTENT.bank["ch" + ch];
-    const r = await fetch("content/bank/ch" + ch + ".json");
-    if (!r.ok) throw new Error("تعذّر تحميل أسئلة الفصل");
-    return r.json();
-  };
+  window.API.bank = (ch) => getC("bank", ch);
+  window.API.problems = (ch) => getC("problems", ch);
   window.API.normPhone = normPhone;
   window.API.latin = latin;
 })();

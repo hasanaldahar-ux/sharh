@@ -292,3 +292,27 @@ input,select,textarea{transition:border-color .2s var(--e-out),box-shadow .2s va
 [data-theme=dark] .hero2 .bar i{background:linear-gradient(90deg,#E3A72F,#F3D9A4)}
 [data-theme=dark] .pn.cur .dot{color:#0F1222}
 [data-theme=dark] a,[data-theme=dark] .btn.ghost,[data-theme=dark] .timer,[data-theme=dark] .seg a.on,[data-theme=dark] .nav a.on{color:var(--pu)}[data-theme=dark] .btn.ghost{border-color:var(--pu)}[data-theme=dark] .btn,[data-theme=dark] .tile,[data-theme=dark] .hero2{color:var(--on)}[data-theme=dark] .tile{color:var(--ink)}
+
+/* المسائل */
+.mth{font-family:"Cambria Math","STIX Two Math","Noto Sans Math","Segoe UI",Tahoma,sans-serif;unicode-bidi:isolate;white-space:nowrap;font-size:1.02em}
+.mth sub,.mth sup{font-size:.7em;line-height:0}
+.prob .pq{font-size:18px;font-weight:600;line-height:2}
+.pin{display:flex;align-items:center;gap:10px;margin:16px 0 8px;flex-wrap:nowrap}
+.pin .pl{display:block;font-weight:700;font-size:18px;white-space:nowrap}
+.pin input{flex:1;min-width:0;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;text-align:left;direction:ltr}
+.pin input.good{border-color:var(--ok);background:var(--okb)}
+.pin input.bad{border-color:var(--no);animation:nok .38s var(--e-out)}
+.pin .pu{font-weight:700;color:var(--mute);white-space:nowrap}
+.pfb{min-height:26px;font-weight:600;font-size:15px;margin-bottom:6px}.pfb.ok{color:var(--ok)}.pfb.no{color:var(--no)}.pfb.warn{color:var(--gold)}
+.prob .row0 .btn{flex:1;min-width:120px}.prob .row0 .btn small{font-weight:500;opacity:.8}
+.hs{margin:14px 0 0;padding-inline-start:22px;display:grid;gap:8px}
+.hs li{background:var(--pn2);border-radius:12px;padding:10px 14px;animation:rise .32s var(--e-out) both;line-height:1.9}
+.hs li::marker{font-weight:800;color:var(--gold)}
+.ps{line-height:2.1;overflow-x:auto}.ps .mth{white-space:normal}
+.pts{margin:12px 0}
+textarea.mine{margin-top:4px;background:var(--pn);color:var(--ink);border-color:var(--line);resize:vertical;min-height:84px}
+textarea.mine.done{background:var(--pn2);color:var(--mute)}
+@media (min-width:1280px){.prob .pq{font-size:24px}.pin .pl,.pin input{font-size:26px}}
+.hs .mth{white-space:normal;overflow-wrap:anywhere}.prob .pq .mth{display:inline-block;max-width:100%;white-space:nowrap;overflow-x:auto;vertical-align:bottom}
+.prob{overflow-wrap:anywhere}
+.pin input{max-width:340px}
