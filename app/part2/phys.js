@@ -18,7 +18,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
 .ph-tabs button{flex:none;font-family:inherit;border:1px solid #2c3870;background:#141c3d;color:#aab6e8;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer}
 .ph-tabs button.on{background:#1d4ed8;border-color:#3b82f6;color:#fff}
 .ph-main{display:grid;grid-template-columns:1fr 300px;height:calc(100vh - 116px);min-height:480px}
-@media(max-width:820px){.ph-main{grid-template-columns:1fr;height:auto}.ph-view{height:58vh}}
+@media(max-width:820px){.ph-main{grid-template-columns:1fr;height:auto}.ph-view{height:62vh}.ph-cap{font-size:12.5px!important;line-height:1.55!important;padding:5px 9px!important}}
 .ph-view{position:relative;background:radial-gradient(ellipse at 50% 30%,#1c2550 0%,#0b1022 80%);touch-action:none}
 .ph-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ph-cap{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(10,14,35,.9);border:1px solid #3346a0;border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.75;color:#f1f5ff;pointer-events:none}
@@ -119,8 +119,8 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     cur = { stop() { cancelAnimationFrame(raf); } };
     const loop = t => {
       const dt = Math.max(0, Math.min(0.05, (t - last) / 1000)); last = Math.max(last, t);
-      const f = fitCanvas(cv); ctx.setTransform(f.d, 0, 0, f.d, 0, 0);
-      if (inst) { if (!paused) inst.step(dt); inst.draw(ctx, f.w, f.h); }
+      const f = fitCanvas(cv), VW = 820, sc = f.w < VW ? f.w / VW : 1; ctx.setTransform(f.d * sc, 0, 0, f.d * sc, 0, 0);
+      if (inst) { if (!paused) inst.step(dt); inst.draw(ctx, f.w / sc, f.h / sc); }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -713,16 +713,25 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       g.fillStyle = o.mat[4] === 'p' ? 'rgba(56,189,248,.18)' : 'rgba(167,139,250,.22)'; g.fillRect(xL + 3, yTop, gap - 6, hh);
       g.strokeStyle = 'rgba(196,181,253,.6)'; g.strokeRect(xL + 3, yTop, gap - 6, hh);
       // molecules
-      const nx = Math.max(2, Math.floor((gap - 10) / 26)), ny = Math.max(2, Math.floor(hh / 26));
+      const nx = Math.max(1, Math.floor((gap - 10) / 28)), ny = Math.max(2, Math.floor(hh / 26));
       for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
         const x = xL + 8 + (i + .5) * (gap - 16) / nx, y = yTop + (j + .5) * hh / ny;
-        let ang, sep;
-        if (o.mat[4] === 'p') { const rnd = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453 % 1 * 6.283 + o.t * 0.6 * ((i + j) % 2 ? 1 : -1); const al = Math.min(1, o.Efrac); ang = rnd * (1 - al); sep = 7; }
-        else { ang = 0; sep = 1 + 6 * Math.min(1, o.Efrac); }
-        // field points from + plate (left) to − plate (right): dipole − end toward + plate (left), + end toward right
-        g.save(); g.translate(x, y); g.rotate(ang);
-        g.beginPath(); g.ellipse(0, 0, 9, 6, 0, 0, 7); g.strokeStyle = 'rgba(226,232,240,.35)'; g.lineWidth = 1; g.stroke();
-        g.fillStyle = '#60a5fa'; g.beginPath(); g.arc(-sep / 2, 0, 3, 0, 7); g.fill(); g.fillStyle = '#f87171'; g.beginPath(); g.arc(sep / 2, 0, 3, 0, 7); g.fill();
+        const al = Math.min(1, o.Efrac), rnd = (Math.sin(i * 12.9898 + j * 78.233) * 43758.5453 % 1) * 6.283;
+        g.save(); g.translate(x, y);
+        if (o.mat[4] === 'p') {
+          // polar molecule = permanent dipole: random orientation, rotates to line up with the field (− end toward the + plate)
+          const ang = (rnd + Math.sin(o.t * 1.7 + i * 1.3 + j * 2.1) * 0.5) * (1 - al);
+          g.rotate(ang);
+          g.beginPath(); g.ellipse(0, 0, 10, 6, 0, Math.PI / 2, Math.PI * 1.5); g.fillStyle = 'rgba(96,165,250,.85)'; g.fill();
+          g.beginPath(); g.ellipse(0, 0, 10, 6, 0, -Math.PI / 2, Math.PI / 2); g.fillStyle = 'rgba(248,113,113,.85)'; g.fill();
+          g.fillStyle = '#fff'; g.font = '700 9px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('−', -5, 0); g.fillText('+', 5, 0);
+        } else {
+          // non-polar molecule: nucleus at the centre of its electron cloud; the field pulls them apart -> induced dipole
+          const dx = 4.5 * al;
+          g.beginPath(); g.ellipse(-dx, 0, 8 + 3 * al, 8 - 1.5 * al, 0, 0, 7); g.fillStyle = `rgba(96,165,250,${0.35 + 0.25 * al})`; g.fill(); g.strokeStyle = 'rgba(147,197,253,.7)'; g.lineWidth = 1; g.stroke();
+          g.beginPath(); g.arc(dx * 0.8, 0, 3, 0, 7); g.fillStyle = '#f87171'; g.fill();
+          if (al > 0.3) { g.fillStyle = '#fff'; g.font = '700 9px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('−', -dx - 7, 0); g.fillText('+', dx + 5, -6); }
+        }
         g.restore();
       }
       if (o.Efrac > 0.05) { // induced surface charges
@@ -758,33 +767,38 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
 
   // ---------------- factors, dielectric, connected vs isolated, breakdown
   function geom(api, ui, pre) {
-    const S = { A: pre.A ?? 200, d: pre.d ?? 2, V: pre.V ?? 120, mat: pre.mat || 'glass', ins: pre.ins ?? 0, conn: pre.conn ?? true, Q: 0, broke: 0, t: 0, insT: pre.ins ?? 0 };
+    const S = { A: pre.A ?? 400, d: pre.d ?? 2, V: pre.V ?? 120, mat: pre.mat || 'glass', ins: pre.ins ?? 0, conn: pre.conn ?? true, Q: 0, broke: 0, t: 0, insT: pre.ins ?? 0, al: 0 }; let ready = false;
     let M; const r1 = ui.row();
     const bConn = ui.button(r1, '', '', () => { S.conn = !S.conn; if (S.conn) S.broke = 0; sync(); });
     const bIns = ui.button(r1, '', 'gold', () => { S.insT = S.insT > 0.5 ? 0 : 1; sync(); });
-    const sA = ui.slider('المساحة المتقابلة A', 20, 400, 5, S.A, v => v + ' cm²', v => { S.A = v; });
+    const r2 = ui.row();
+    const bPol = ui.button(r2, '💧 عازل قطبي', '', () => { selM.set('water'); S.ins = 0; S.insT = 1; sync(); });
+    const bNon = ui.button(r2, '🧊 عازل غير قطبي', '', () => { selM.set('glass'); S.ins = 0; S.insT = 1; sync(); });
+    const sA = ui.slider('المساحة المتقابلة A (بإزاحة إحدى الصفيحتين)', 20, 400, 5, S.A, v => v + ' cm²', v => { S.A = v; });
     const sD = ui.slider('البعد بين الصفيحتين d', 0.2, 8, 0.1, S.d, v => v.toFixed(1) + ' mm', v => { S.d = v; });
     const sV = ui.slider('فولطية البطارية', 0, 2000, 10, S.V, v => v + ' V', v => { S.V = v; });
-    ui.select('المادة العازلة', MATS.map(m => [m[0], m[1]]), S.mat, k => { S.mat = k; });
+    const selM = ui.select('المادة العازلة', MATS.map(m => [m[0], m[1]]), S.mat, k => { S.mat = k; S.al = 0; if (ready) sync(); });
     M = ui.meters([['C', 'السعة C'], ['Q', 'الشحنة Q'], ['V', 'فرق الجهد ΔV'], ['E', 'المجال بين الصفيحتين'], ['U', 'الطاقة المختزنة PE', 1]]);
     const G = ui.graph();
     const mat = () => MATS.find(m => m[0] === S.mat);
     const keff = () => 1 + (mat()[2] - 1) * S.ins;
     const C = () => keff() * EPS * (S.A * 1e-4) / (S.d * 1e-3);
-    function sync() { bConn.textContent = S.conn ? '🔌 افصل البطارية' : '🔌 صِل البطارية'; bConn.className = 'ph-btn ' + (S.conn ? 'on' : ''); bIns.textContent = S.insT > 0.5 ? '⬅ أخرج العازل' : '➡ أدخل العازل'; }
-    sync(); S.Q = C() * S.V;
+    function sync() { bConn.textContent = S.conn ? '② افصل البطارية وضع الفولطميتر' : '① أعد الشحن بالبطارية'; bConn.className = 'ph-btn ' + (S.conn ? 'on' : ''); bIns.textContent = S.insT > 0.5 ? '⬅ أخرج العازل' : '➡ أدخل العازل'; const pol = mat()[4] === 'p'; bPol.classList.toggle('on', pol); bNon.classList.toggle('on', !pol); }
+    ready = true; sync(); S.Q = C() * S.V;
     const hist = [];
     function cap() {
       const m = mat(), dv = S.Q / C();
+      const polTxt = S.ins > 0.9 ? (m[4] === 'p' ? ' <b>العازل قطبي</b>: جزيئاته ثنائيات قطب دائمية مرتبة عشوائياً، والمجال يجعلها <b>تصطف</b> بموازاته فيتولد مجال Ed معاكس.' : ' <b>العازل غير قطبي</b>: مركز الشحنة الموجبة لجزيئاته منطبق على مركز السالبة، والمجال <b>يزيح</b> الشحنتين فيتحول كل جزيء إلى <b>ثنائي قطب</b> فيتولد مجال Ed معاكس.') : '';
       if (S.broke > 0) return `<b>انهيار كهربائي للعازل!</b> المجال تجاوز قوة العزل (${fmtE(m[3])}) فعبرت شرارة خلال العازل وتفرغت المتسعة. لهذا يُكتب على كل متسعة <b>أقصى فرق جهد</b> تعمل عنده.`;
-      if (S.conn && S.ins > 0.05) return `المتسعة <b>متصلة بالبطارية</b>: فرق الجهد ثابت (ΔV = ${S.V} V) لثبوت فولطية المصدر، وإدخال العازل <b>يزيد السعة</b> k مرة، فتسحب البطارية <b>شحنة إضافية</b>: Qk = k Q. والمجال يبقى ثابتاً لثبوت ΔV و d.`;
-      if (!S.conn && S.ins > 0.05) return `المتسعة <b>مفصولة عن البطارية</b>: الشحنة ثابتة لا تجد طريقاً للخروج. العازل يتولد فيه مجال Ed <b>يعاكس</b> مجال الصفيحتين فيضعفه: Ek = E/k، ف<b>يقل فرق الجهد</b> ΔVk = ΔV/k (هذه تجربة فاراداي) و<b>تزداد السعة</b> Ck = kC.`;
-      if (S.conn) return 'المتسعة متصلة بالبطارية: غيّر <b>المساحة</b> (C ∝ A) أو <b>البعد</b> (C ∝ 1/d) وراقب السعة والشحنة. ثم افصل البطارية وأدخل العازل لترى تجربة فاراداي.';
-      return `المتسعة مفصولة: الشحنة ثابتة (Q = ${fmtQ(S.Q)}). إذا قللت المساحة يزداد فرق الجهد، وإذا زدت البعد يزداد فرق الجهد، لأن ΔV = Q/C. أدخل العازل وراقب الفولطميتر.`;
+      if (S.conn && S.ins > 0.05) return `المتسعة <b>متصلة بالبطارية</b>: فرق الجهد ثابت (ΔV = ${S.V} V) لثبوت فولطية المصدر، وإدخال العازل <b>يزيد السعة</b> k مرة، فتسحب البطارية <b>شحنة إضافية</b>: Qk = k Q. والمجال يبقى ثابتاً لثبوت ΔV و d.` + polTxt;
+      if (!S.conn && S.ins > 0.05) return `المتسعة <b>مفصولة عن البطارية</b>: الشحنة ثابتة لا تجد طريقاً للخروج. العازل يتولد فيه مجال Ed <b>يعاكس</b> مجال الصفيحتين فيضعفه: Ek = E/k، ف<b>يقل فرق الجهد</b> ΔVk = ΔV/k (هذه تجربة فاراداي) و<b>تزداد السعة</b> Ck = kC.` + polTxt;
+      if (S.conn) return 'المتسعة متصلة بالبطارية: أزِح إحدى الصفيحتين جانباً لتغيير <b>المساحة المتقابلة</b> (C ∝ A) أو <b>البعد</b> (C ∝ 1/d) وراقب السعة والشحنة. ثم افصل البطارية وأدخل العازل لترى تجربة فاراداي.';
+      return `المتسعة مفصولة: الشحنة ثابتة (Q = ${fmtQ(S.Q)}). إذا أزحت إحدى الصفيحتين فقلّت المساحة المتقابلة يزداد فرق الجهد، وإذا زدت البعد يزداد فرق الجهد، لأن ΔV = Q/C. أدخل العازل وراقب الفولطميتر.`;
     }
     return {
       step(dt) {
         S.t += dt; S.ins += (S.insT - S.ins) * Math.min(1, dt * 2.5); if (Math.abs(S.ins - S.insT) < 0.002) S.ins = S.insT;
+        { const Ef = S.Q / C() / (S.d * 1e-3), tgt = S.ins > 0.98 ? Math.min(1, Ef / 3e4) : 0; S.al += (tgt - S.al) * Math.min(1, dt * (tgt > S.al ? 0.6 : 3)); }
         if (S.broke > 0) { S.broke -= dt; if (S.broke <= 0) S.broke = 0; return; }
         if (S.conn) S.Q += (C() * S.V - S.Q) * Math.min(1, dt * 6);
         const E = S.Q / C() / (S.d * 1e-3);
@@ -795,23 +809,37 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       },
       draw(g, w, h) {
         g.clearRect(0, 0, w, h);
-        const cx = w * 0.44, cy = h * 0.42, hPl = Math.min(h * 0.55, 60 + Math.sqrt(S.A) * 14), gap = 30 + S.d * 34;
+        // plates have a FIXED size (400 cm²); the facing area A is changed by sliding the right plate sideways (as in the book)
+        const AMAX = 400, hFull = Math.max(120, Math.min(230, (h - 330) / 2)), sh = hFull * (1 - S.A / AMAX), cx = w * 0.44, gap = 30 + S.d * 34;
+        const yTop = 95, hPl = hFull - sh, cy = yTop + sh + hPl / 2, cyL = yTop + hFull / 2, cyR = yTop + sh + hFull / 2;
         const dv = S.Q / C(), E = dv / (S.d * 1e-3), Evac = S.Q / (EPS * S.A * 1e-4);
         const m = mat();
-        const { xL, xR } = drawCap(g, cx, cy, hPl, gap, { ins: S.ins, mat: m, t: S.t, Efrac: Math.min(1, E / 2e5), Eshow: Math.min(1, E / 6e5), qFrac: Math.min(1, S.Q / 2.5e-7) });
+        const { xL, xR } = drawCap(g, cx, cy, hPl, gap, { ins: S.ins, mat: m, t: S.t, Efrac: S.al, Eshow: Math.min(1, E / 1.2e5), qFrac: Math.min(1, S.Q / 4e-8) });
+        // non-facing parts of the two plates (no field between them)
+        g.fillStyle = '#cbd5e1'; if (sh > 0.5) { g.fillRect(xL - 8, yTop, 8, sh); g.fillRect(xR, yTop + hFull, 8, sh); }
+        if (sh > 6) { g.setLineDash([5, 4]); g.strokeStyle = 'rgba(148,163,184,.55)'; g.lineWidth = 1; g.strokeRect(xR, yTop, 8, sh); g.setLineDash([]);
+          H.arrow(g, xR + 26, yTop + 4, xR + 26, yTop + sh - 2, '#facc15', 2, 7); H.text(g, 'إزاحة', xR + 52, yTop + sh / 2, { s: 12, c: '#facc15' }); }
+        g.strokeStyle = 'rgba(250,204,21,.7)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(xL - 20, yTop + sh); g.lineTo(xL - 20, yTop + hFull); g.stroke();
+        H.text(g, 'A', xL - 32, cy, { s: 14, c: '#facc15', dir: 'ltr' });
         if (S.broke > 1.6) spark(g, xL, xR, cy, S.t);
-        // circuit: battery on the left/below with switch
-        const yb = cy + hPl / 2 + 70; g.strokeStyle = '#a5b4fc'; g.lineWidth = 2.5;
-        g.beginPath(); g.moveTo(xL - 4, cy); g.lineTo(xL - 60, cy); g.lineTo(xL - 60, yb); g.lineTo(cx - 18, yb); g.moveTo(cx + 18, yb); g.lineTo(xR + 60, yb); g.lineTo(xR + 60, cy); g.lineTo(xR + 4, cy); g.stroke();
-        // switch gap
-        if (!S.conn) { g.fillStyle = '#0b1022'; g.fillRect(xR + 50, cy + 20, 20, 40); g.strokeStyle = '#a5b4fc'; g.beginPath(); g.moveTo(xR + 60, cy + 60); g.lineTo(xR + 85, cy + 30); g.stroke(); H.text(g, 'مفصولة', xR + 100, cy + 45, { s: 12, c: '#fca5a5' }); }
-        g.strokeStyle = '#fde68a'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 8, yb - 18); g.lineTo(cx - 8, yb + 18); g.moveTo(cx + 8, yb - 10); g.lineTo(cx + 8, yb + 10); g.stroke();
-        H.text(g, '+', cx - 20, yb - 22, { s: 15, c: '#f87171' }); H.text(g, '−', cx + 20, yb - 22, { s: 15, c: '#60a5fa' }); H.text(g, 'بطارية ' + S.V + ' V', cx, yb + 30, { s: 12, c: '#fde68a' });
-        // voltmeter on top
-        const vy = cy - hPl / 2 - 50; g.strokeStyle = '#64748b'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(xL - 4, cy - hPl / 2); g.lineTo(xL - 4, vy); g.lineTo(cx - 24, vy); g.moveTo(cx + 24, vy); g.lineTo(xR + 4, vy); g.lineTo(xR + 4, cy - hPl / 2); g.stroke();
-        g.beginPath(); g.arc(cx, vy, 24, 0, 7); g.fillStyle = '#0b1023'; g.fill(); g.strokeStyle = '#4ade80'; g.lineWidth = 2; g.stroke(); H.text(g, 'V', cx, vy + 9, { s: 11, c: '#4ade80' }); H.text(g, dv.toFixed(0), cx, vy - 5, { s: 13, c: '#4ade80', dir: 'ltr' });
+        // circuit: battery below with switch
+        const yb = yTop + 2 * hFull + 50; g.strokeStyle = '#a5b4fc'; g.lineWidth = 2.5;
+        // step 1: battery charges the plates; step 2: battery removed and a voltmeter put in its place (as in the book)
+        const gw = S.conn ? 18 : 30;
+        g.beginPath(); g.moveTo(xL - 4, cyL); g.lineTo(xL - 60, cyL); g.lineTo(xL - 60, yb); g.lineTo(cx - gw, yb); g.moveTo(cx + gw, yb); g.lineTo(xR + 80, yb); g.lineTo(xR + 80, cyR); g.lineTo(xR + 4, cyR); g.stroke();
+        if (S.conn) {
+          g.strokeStyle = '#fde68a'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 8, yb - 18); g.lineTo(cx - 8, yb + 18); g.moveTo(cx + 8, yb - 10); g.lineTo(cx + 8, yb + 10); g.stroke();
+          H.text(g, '+', cx - 20, yb - 22, { s: 15, c: '#f87171' }); H.text(g, '−', cx + 20, yb - 22, { s: 15, c: '#60a5fa' }); H.text(g, 'بطارية ' + S.V + ' V', cx, yb + 30, { s: 12, c: '#fde68a' });
+        } else {
+          g.beginPath(); g.arc(cx, yb, 30, 0, 7); g.fillStyle = '#0b1023'; g.fill(); g.strokeStyle = '#4ade80'; g.lineWidth = 2.5; g.stroke();
+          H.text(g, 'V', cx, yb + 13, { s: 12, c: '#4ade80', dir: 'ltr' }); H.text(g, dv.toFixed(0), cx, yb - 6, { s: 15, c: '#4ade80', dir: 'ltr' });
+          H.text(g, '+', cx - 40, yb - 20, { s: 14, c: '#f87171' }); H.text(g, '−', cx + 40, yb - 20, { s: 14, c: '#60a5fa' });
+          H.text(g, 'فولطميتر: ' + dv.toFixed(1) + ' V', cx, yb + 46, { s: 13, c: '#4ade80' });
+        }
+        H.text(g, S.conn ? 'الخطوة 1: شحن المتسعة بربطها بالبطارية' : 'الخطوة 2: فُصلت البطارية ورُبط بدلها فولطميتر بين الصفيحتين', cx, yTop - 52, { s: 14, c: '#facc15' });
         H.text(g, 'd', cx, cy + hPl / 2 + 16, { s: 13, c: '#cbd5ff', dir: 'ltr' }); H.arrow(g, cx - 10, cy + hPl / 2 + 16, xL + 2, cy + hPl / 2 + 16, '#94a3b8', 1, 5); H.arrow(g, cx + 10, cy + hPl / 2 + 16, xR - 2, cy + hPl / 2 + 16, '#94a3b8', 1, 5);
-        if (S.ins > 0.05) H.text(g, 'E⃗k = E⃗ + E⃗d', cx, cy - hPl / 2 - 12, { s: 12, c: '#c4b5fd', dir: 'ltr' });
+        if (S.ins > 0.05) H.text(g, 'Ek = E − Ed', cx, cy - hPl / 2 - 12, { s: 12, c: '#c4b5fd', dir: 'ltr' });
+        if (S.ins > 0.5) H.text(g, m[4] === 'p' ? (S.al > 0.8 ? 'جزيئات قطبية: اصطفّت ثنائيات القطب مع المجال' : 'جزيئات قطبية: ثنائيات قطب دائمية تدور لتصطف مع المجال') : (S.al > 0.3 ? 'جزيئات غير قطبية: تحوّل كل جزيء إلى ثنائي قطب كهربائي' : 'جزيئات غير قطبية: مركز الشحنة الموجبة ينطبق على مركز السالبة'), cx, cy + hPl / 2 + 40, { s: 13, c: m[4] === 'p' ? '#7dd3fc' : '#c4b5fd' });
         M.C.textContent = fmtC(C()); M.Q.textContent = fmtQ(S.Q); M.V.textContent = dv.toFixed(1) + ' V'; M.E.textContent = fmtE(E); M.U.textContent = fmtJ(0.5 * C() * dv * dv);
         api.cap(cap());
         const P = H.plot(G, { x0: Math.max(0, S.t - 12), x1: Math.max(12, S.t), y0: 0, y1: Math.max(10, ...hist.map(p => p[1])) * 1.15, xl: 't (s)', yl: 'ΔV (V)' });
@@ -824,8 +852,8 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   function charge(api, ui, pre) {
     const S = { V: pre.V ?? 12, C: pre.C ?? 1000, R: pre.R ?? 2, sw: ({discharge:'dis'})[pre.sw] || pre.sw || 'charge', Q: (pre.sw === 'discharge' || pre.sw === 'dis') ? (pre.C ?? 1000) * 1e-6 * (pre.V ?? 12) : 0, t: 0, I: 0 };
     const r = ui.row();
-    const b1 = ui.button(r, '⚡ اشحن (المفتاح إلى البطارية)', '', () => { S.sw = 'charge'; sync(); });
-    const b2 = ui.button(r, '💡 فرّغ خلال المصباح', '', () => { S.sw = 'dis'; sync(); });
+    const b1 = ui.button(r, '⚡ شحن (المفتاح 1)', '', () => { S.sw = 'charge'; sync(); });
+    const b2 = ui.button(r, '💡 تفريغ (المفتاح 2)', '', () => { S.sw = 'dis'; sync(); });
     const b3 = ui.button(null, '⏸ افتح المفتاح', '', () => { S.sw = 'open'; sync(); });
     ui.slider('فولطية البطارية', 1, 24, 1, S.V, v => v + ' V', v => S.V = v);
     ui.slider('السعة C', 100, 4700, 100, S.C, v => v + ' µF', v => S.C = v);
@@ -844,31 +872,67 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       },
       draw(g, w, h) {
         g.clearRect(0, 0, w, h);
-        const C = S.C * 1e-6, Vc = S.Q / C, cx = w * 0.45, cy = h * 0.36, frac = Math.min(1, Vc / 24);
-        drawCap(g, cx, cy, 150, 70, { ins: 0, Eshow: frac, qFrac: frac, t: S.t, Efrac: 0 });
-        // loop: capacitor on top, battery bottom-left, lamp bottom-right, switch at bottom middle
-        const L = cx - 200, Rr = cx + 200, B = cy + 190;
-        g.strokeStyle = '#a5b4fc'; g.lineWidth = 2.5; g.beginPath();
-        g.moveTo(cx - 43, cy); g.lineTo(L, cy); g.lineTo(L, B); g.lineTo(cx - 30, B);
-        g.moveTo(cx + 43, cy); g.lineTo(Rr, cy); g.lineTo(Rr, B); g.lineTo(cx + 30, B); g.stroke();
-        // battery branch on left (vertical), lamp branch on right (vertical) – switch selects
-        battery(g, L, (cy + B) / 2, S.V);
-        const lb = Math.min(1, Math.abs(S.I * 1e3) / 12); g.beginPath(); g.arc(Rr, (cy + B) / 2, 18, 0, 7); g.fillStyle = `rgba(253,224,71,${0.15 + lb * 0.85})`; g.shadowColor = '#fde047'; g.shadowBlur = lb * 40; g.fill(); g.shadowBlur = 0; g.strokeStyle = '#fde68a'; g.stroke(); H.text(g, 'مصباح / R', Rr + 50, (cy + B) / 2, { s: 12, c: '#fde68a' });
-        // switch
-        g.fillStyle = '#facc15'; g.beginPath(); g.arc(cx, B, 5, 0, 7); g.fill(); g.strokeStyle = '#facc15'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx, B);
-        if (S.sw === 'charge') g.lineTo(cx - 30, B); else if (S.sw === 'dis') g.lineTo(cx + 30, B); else g.lineTo(cx, B - 28); g.stroke();
-        H.text(g, S.sw === 'charge' ? 'المفتاح: شحن' : S.sw === 'dis' ? 'المفتاح: تفريغ' : 'المفتاح مفتوح', cx, B + 24, { s: 12, c: '#facc15' });
-        // moving electrons along the active loop
-        if (Math.abs(S.I) > 1e-6) {
-          const side = S.sw === 'charge' ? L : Rr;
-          const pts = [[cx + 43 * (side < cx ? -1 : 1), cy], [side, cy], [side, B], [cx, B]];
-          const segLen = []; let tot = 0; for (let i = 0; i < 3; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); segLen.push(l); tot += l; }
-          for (const u of dots) { let s = u * tot, i = 0; while (i < 2 && s > segLen[i]) { s -= segLen[i]; i++; } const f = s / segLen[i]; const x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f; g.beginPath(); g.arc(x, y, 3, 0, 7); g.fillStyle = '#38bdf8'; g.fill(); }
+        // circuit laid out exactly like the book's figure (29): K switch (1 = battery/charge, 2 = L2/discharge)
+        const C = S.C * 1e-6, Vc = S.Q / C, frac = Math.min(1, Vc / 24), Imax = Math.max(0.1, S.V / S.R), iA = Math.abs(S.I * 1e3), lev = Math.min(1, iA / Imax);
+        const W = Math.min(w - 90, 660), cx = w / 2, yM = h * 0.4, hh = Math.max(95, Math.min(150, h * 0.2));
+        const xl = cx - W / 2, xr = cx + W / 2, yT = yM - hh, yB = yM + hh;
+        const xL2 = xl + W * 0.22, yL1 = yM + hh * 0.5, xG = xl + W * 0.24, xC = xl + W * 0.54, xR = xl + W * 0.3, xBt = xl + W * 0.64;
+        const xP = xr - 72, t2 = [xr, yM - 38], t1 = [xr, yM + 38];
+        const ch = S.sw === 'charge', ds = S.sw === 'dis', live = iA > 0.002;
+        const ON = '#a5b4fc', OFF = '#4b5577';
+        const wire = (pts, on) => { g.strokeStyle = on ? ON : OFF; g.lineWidth = 2.6; g.lineJoin = 'round'; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
+        const dot = (x, y) => { g.beginPath(); g.arc(x, y, 4, 0, 7); g.fillStyle = '#fde68a'; g.fill(); };
+        // ---- wires (left vertical through L1, top through L2, bottom through R + battery, middle through G + C)
+        wire([[xl, yM], [xl, yL1 - 17]], ch); wire([[xl, yL1 + 17], [xl, yB], [xR - 26, yB]], ch);
+        wire([[xR + 26, yB], [xBt - 9, yB]], ch); wire([[xBt + 9, yB], [xr, yB], t1], ch);
+        wire([[xl, yM], [xl, yT], [xL2 - 17, yT]], ds); wire([[xL2 + 17, yT], [xr, yT], t2], ds);
+        wire([[xl, yM], [xG - 22, yM]], ch || ds); wire([[xG + 22, yM], [xC - 30, yM]], ch || ds); wire([[xC + 30, yM], [xP, yM]], ch || ds);
+        dot(xl, yM);
+        // ---- capacitor A | B
+        drawCap(g, xC, yM, 84, 44, { ins: 0, Eshow: frac, qFrac: frac, t: S.t, Efrac: 0 });
+        H.text(g, 'A', xC - 26, yM - 58, { s: 15, c: '#fca5a5', dir: 'ltr' }); H.text(g, 'B', xC + 26, yM - 58, { s: 15, c: '#93c5fd', dir: 'ltr' });
+        H.text(g, 'المتسعة C', xC, yM + 62, { s: 12, c: '#cbd5e1' });
+        // ---- galvanometer G (needle deflects one way on charging, the other way on discharging)
+        g.beginPath(); g.arc(xG, yM, 22, 0, 7); g.fillStyle = '#0f172a'; g.fill(); g.strokeStyle = '#e2e8f0'; g.lineWidth = 2; g.stroke();
+        g.strokeStyle = '#64748b'; g.lineWidth = 1; g.beginPath(); g.arc(xG, yM + 10, 22, -Math.PI * 0.82, -Math.PI * 0.18); g.stroke();
+        const nd = (S.I >= 0 ? 1 : -1) * lev * 1.0; g.strokeStyle = '#f87171'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(xG, yM + 10); g.lineTo(xG + 22 * Math.sin(nd), yM + 10 - 22 * Math.cos(nd)); g.stroke();
+        H.text(g, 'G', xG, yM + 15, { s: 10, c: '#e2e8f0', dir: 'ltr' });
+        H.text(g, 'كلفانوميتر', xG, yM - 36, { s: 12, c: '#cbd5e1' });
+        if (live) { const d = S.I > 0 ? 1 : -1; H.arrow(g, xG - 18 * d, yM + 40, xG + 18 * d, yM + 40, '#f472b6', 2, 7); H.text(g, 'I', xG, yM + 52, { s: 11, c: '#f472b6', dir: 'ltr' }); }
+        // ---- lamps
+        function lamp(x, y, b, name, lx, ly) {
+          g.beginPath(); g.arc(x, y, 16, 0, 7); g.fillStyle = `rgba(253,224,71,${0.08 + b * 0.9})`; g.shadowColor = '#fde047'; g.shadowBlur = b * 45; g.fill(); g.shadowBlur = 0;
+          g.strokeStyle = '#fde68a'; g.lineWidth = 2; g.stroke();
+          g.beginPath(); g.moveTo(x - 11, y - 11); g.lineTo(x + 11, y + 11); g.moveTo(x + 11, y - 11); g.lineTo(x - 11, y + 11); g.stroke();
+          H.text(g, name, lx, ly, { s: 12, c: '#fde68a' });
+        }
+        lamp(xL2, yT, ds ? lev : 0, 'مصباح L₂', xL2, yT - 30);
+        lamp(xl, yL1, ch ? lev : 0, 'مصباح L₁', xl - 48, yL1);
+        // ---- resistor R (zigzag)
+        g.strokeStyle = '#e2e8f0'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(xR - 26, yB); for (let i = 0; i < 6; i++) g.lineTo(xR - 22 + i * 8.8, yB + (i % 2 ? 9 : -9)); g.lineTo(xR + 26, yB); g.stroke();
+        H.text(g, 'مقاومة R', xR, yB + 26, { s: 12, c: '#cbd5e1' });
+        // ---- battery: long plate (+) on the left, short plate (−) on the right
+        g.strokeStyle = '#fde68a'; g.lineWidth = 3; g.beginPath(); g.moveTo(xBt - 9, yB - 20); g.lineTo(xBt - 9, yB + 20); g.stroke(); g.lineWidth = 5; g.beginPath(); g.moveTo(xBt + 9, yB - 10); g.lineTo(xBt + 9, yB + 10); g.stroke();
+        H.text(g, '+', xBt - 22, yB - 18, { s: 16, c: '#f87171', dir: 'ltr' }); H.text(g, '−', xBt + 22, yB - 16, { s: 18, c: '#60a5fa', dir: 'ltr' });
+        H.text(g, 'بطارية ' + S.V.toFixed(0) + ' V', xBt, yB + 30, { s: 12, c: '#fde68a' });
+        // ---- switch K (pivot + two contacts)
+        dot(xP, yM); g.fillStyle = '#e2e8f0'; g.beginPath(); g.arc(t1[0], t1[1], 4.5, 0, 7); g.arc(t2[0], t2[1], 4.5, 0, 7); g.fill();
+        H.text(g, '1', t1[0] + 14, t1[1], { s: 14, c: '#e2e8f0', dir: 'ltr' }); H.text(g, '2', t2[0] + 14, t2[1], { s: 14, c: '#e2e8f0', dir: 'ltr' });
+        H.text(g, 'K', xP - 2, yM + 22, { s: 14, c: '#facc15', dir: 'ltr' });
+        const tip = ch ? t1 : ds ? t2 : [xr - 6, yM - 4];
+        g.strokeStyle = '#facc15'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(xP, yM); g.lineTo(tip[0], tip[1]); g.stroke();
+        H.text(g, ch ? 'المفتاح على (1): شحن' : ds ? 'المفتاح على (2): تفريغ' : 'المفتاح مفتوح', xr - 40, yT - 26, { s: 12, c: '#facc15' });
+        // ---- electrons (blue dots) move opposite to the conventional current
+        if (live) {
+          const pts = ch ? [[xC - 30, yM], [xl, yM], [xl, yB], [xr, yB], t1, [xP, yM], [xC + 30, yM]]
+            : [[xC + 30, yM], [xP, yM], t2, [xr, yT], [xl, yT], [xl, yM], [xC - 30, yM]];
+          const segLen = []; let tot = 0; for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); segLen.push(l); tot += l; }
+          for (const u of dots) { let s = u * tot, i = 0; while (i < segLen.length - 1 && s > segLen[i]) { s -= segLen[i]; i++; } const f = s / segLen[i]; const x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f; g.beginPath(); g.arc(x, y, 3, 0, 7); g.fillStyle = '#38bdf8'; g.fill(); }
         }
         const tau = S.R * 1e3 * C;
         M.Q.textContent = fmtQ(S.Q); M.V.textContent = Vc.toFixed(2) + ' V'; M.I.textContent = (S.I * 1e3).toFixed(2); M.T.textContent = tau.toFixed(2) + ' s';
-        api.cap(S.sw === 'charge' ? (Vc < S.V * 0.98 ? `<b>الشحن</b>: تنتقل الإلكترونات من الصفيحة المتصلة بالقطب الموجب إلى الصفيحة المتصلة بالقطب السالب خلال البطارية. التيار يبدأ كبيراً ثم <b>يتناقص</b> لأن فرق جهد المتسعة يقترب من فولطية المصدر.` : `اكتمل الشحن: فرق جهد المتسعة <b>يساوي</b> فولطية البطارية (${S.V} V)، فيتوقف التيار (صفر)، وتصبح المتسعة كأنها <b>مفتاح مفتوح</b> في دائرة التيار المستمر.`)
-          : S.sw === 'dis' ? (Math.abs(Vc) > 0.05 ? '<b>التفريغ</b>: المتسعة تعمل كمصدر مؤقت، تمر الإلكترونات من الصفيحة السالبة إلى الموجبة خلال المصباح فيتوهج، ثم يخفت تدريجياً مع تناقص الشحنة.' : 'انتهى التفريغ: الشحنة صفر، والمصباح انطفأ.')
+        api.cap(S.sw === 'charge' ? (Vc < S.V * 0.98 ? `<b>الشحن</b> (المفتاح على 1): يتوهج المصباح L₁ وينحرف مؤشر الكلفانوميتر G إلى أحد جانبي الصفر. تنتقل الإلكترونات من الصفيحة A إلى الصفيحة B خلال البطارية، فتصبح A موجبة و B سالبة. التيار يبدأ كبيراً ثم <b>يتناقص</b> لأن فرق جهد المتسعة يقترب من فولطية المصدر.` : `اكتمل الشحن: فرق جهد المتسعة <b>يساوي</b> فولطية البطارية (${S.V} V)، فيتوقف التيار (صفر)، وتصبح المتسعة كأنها <b>مفتاح مفتوح</b> في دائرة التيار المستمر.`)
+          : S.sw === 'dis' ? (Math.abs(Vc) > 0.05 ? '<b>التفريغ</b> (المفتاح على 2): المتسعة تعمل كمصدر مؤقت، فيتوهج المصباح L₂ ثم يخفت، وينحرف مؤشر الكلفانوميتر <b>بالاتجاه المعاكس</b> لانحرافه في الشحن ثم يعود إلى الصفر. تنتقل الإلكترونات من الصفيحة B إلى الصفيحة A.' : 'انتهى التفريغ: الشحنة صفر، وانطفأ المصباح L₂ وعاد مؤشر الكلفانوميتر إلى الصفر.')
           : 'المفتاح مفتوح: الشحنة <b>تبقى مختزنة</b> في المتسعة، ومعها الطاقة الكهربائية PE = ½ C ΔV².');
         const ymax = Math.max(S.V, 1) * 1.15;
         const P = H.plot(G, { x0: Math.max(0, S.t - 20), x1: Math.max(20, S.t), y0: -ymax, y1: ymax, xl: 't (s)', yl: 'ΔV (V) · I (mA)' });
@@ -1077,10 +1141,10 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
 
   PHYS.register('induct', {
     title: 'محاكي الحث الكهرومغناطيسي', sub: 'فراداي ولنز، الساق المتحركة، التيارات الدوامة، المولد، المحرك، المحولة، الحث المتبادل والذاتي',
-    modes: [['faraday', 'تجربة فراداي ولنز'], ['rod', 'الساق المتحركة'], ['eddy', 'التيارات الدوامة'], ['gen', 'المولد'], ['motor', 'المحرك'], ['trans', 'المحولة'], ['mutual', 'الحث المتبادل'], ['self', 'الحث الذاتي']],
+    modes: [['faraday', 'تجربة فراداي ولنز'], ['rod', 'الساق المتحركة'], ['eddy', 'التيارات الدوامة'], ['gen', 'المولد'], ['motor', 'المحرك'], ['trans', 'المحولة'], ['mutual', 'حلقة فراداي (الحث المتبادل)'], ['act1', 'نشاط (1): الحث بثلاث حالات'], ['self', 'الحث الذاتي']],
     create(api, ui, mode, pre) {
       pre = pre || {};
-      const f = { faraday, rod, eddy, gen, motor, trans, mutual, self }[mode] || faraday;
+      const f = { faraday, rod, eddy, gen, motor, trans, mutual, self, act1 }[mode] || faraday;
       return f(api, ui, pre);
     },
   });
@@ -1525,7 +1589,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const bAC = ui.button(row, '', '', () => { S.ac = !S.ac; S.closed = S.ac; S.auto = -1; sync(); });
     const bC = ui.button(null, '', 'gold wide', () => { S.core = !S.core; sync(); });
     ui.slider('فولطية مصدر الابتدائي', 1, 12, 0.5, S.V, v => v.toFixed(1) + ' V', v => { S.V = v; });
-    function sync() { bSw.textContent = S.ac ? 'مصدر مستمر + مفتاح' : S.closed ? '⏏ افتح المفتاح' : '⏎ أغلق المفتاح'; bSw.className = 'ph-btn ' + (!S.ac && S.closed ? 'on' : ''); bAC.textContent = S.ac ? '∿ المصدر متناوب (AC)' : '∿ استعمل مصدراً متناوباً'; bAC.className = 'ph-btn ' + (S.ac ? 'on' : ''); bC.textContent = S.core ? 'قلب حديد مطاوع مشترك: موجود (أخرجه)' : 'بلا قلب حديد (أدخل القلب)'; }
+    function sync() { bSw.textContent = S.ac ? 'مصدر مستمر + مفتاح' : S.closed ? '⏏ افتح المفتاح' : '⏎ أغلق المفتاح'; bSw.className = 'ph-btn ' + (!S.ac && S.closed ? 'on' : ''); bAC.textContent = S.ac ? '∿ المصدر متناوب (AC)' : '∿ استعمل مصدراً متناوباً'; bAC.className = 'ph-btn ' + (S.ac ? 'on' : ''); bC.textContent = S.core ? 'الحلقة من الحديد المطاوع (استبدلها بحلقة غير مغناطيسية)' : 'حلقة غير مغناطيسية (أعد حلقة الحديد)'; }
     sync();
     const M = ui.meters([['i1', 'تيار الابتدائي I1'], ['d', 'المعدل ΔI1/Δt'], ['e2', 'ε2 = −M ΔI1/Δt'], ['i2', 'تيار الثانوي I2'], ['M', 'معامل الحث المتبادل M', 1]]);
     const G1 = ui.graph(), G2 = ui.graph();
@@ -1546,31 +1610,39 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     }
     function draw(g, w, h) {
       g.clearRect(0, 0, w, h);
-      const hu = h - capHeight(api), k = K(w, hu);
-      const cy = Math.max(130, hu * 0.4), ry = Math.min(60 * k + 10, hu * 0.16), len = Math.min(w * 0.22, 200 * k + 20);
-      const xP0 = w * 0.5 - len - 26 * k, xP1 = w * 0.5 - 26 * k, xS0 = w * 0.5 + 26 * k, xS1 = w * 0.5 + len + 26 * k;
-      const e2 = -Mm() * S.di, i1n = clamp(Math.abs(S.i1) / 4, 0, 1);
-      if (S.core) { g.fillStyle = '#4b5563'; g.fillRect(xP0 - 20, cy - ry * 0.4, xS1 - xP0 + 40, ry * 0.8);  }
-      // field lines
-      if (i1n > 0.02) { g.save(); g.globalAlpha = 0.15 + 0.6 * i1n; const d = S.i1 > 0 ? 1 : -1; for (let j = -1; j <= 1; j++) H.arrow(g, d > 0 ? xP0 - 10 : xS1 + 10, cy + j * ry * 0.25, d > 0 ? xS1 + 10 : xP0 - 10, cy + j * ry * 0.25, '#60a5fa', 1.5, 8); g.restore(); }
-      const nP = 10, nS = 14, xsP = [], xsS = []; for (let i = 0; i < nP; i++) xsP.push(xP0 + (i + 0.5) * (xP1 - xP0) / nP); for (let i = 0; i < nS; i++) xsS.push(xS0 + (i + 0.5) * (xS1 - xS0) / nS);
-      coilHalf(g, xsP, cy, ry * 0.22, ry, false, '#92400e', 2.5); coilHalf(g, xsS, cy, ry * 0.22, ry, false, '#065f46', 2.5);
-      coilHalf(g, xsP, cy, ry * 0.22, ry, true, '#f59e0b', 3); coilHalf(g, xsS, cy, ry * 0.22, ry, true, '#34d399', 3);
-      H.text(g, w < 640 ? 'الابتدائي' : 'الملف الابتدائي', (xP0 + xP1) / 2, cy - ry - fs(k, 16), { s: fs(k, 13), c: '#fbbf24' }); H.text(g, w < 640 ? 'الثانوي' : 'الملف الثانوي', (xS0 + xS1) / 2, cy - ry - fs(k, 16), { s: fs(k, 13), c: '#34d399' });
-      // induced pole of secondary near face (Lenz): opposes change of primary flux (+x)
-      if (Math.abs(S.i2) > 2e-3) { const p = S.di * (S.i1 >= 0 ? 1 : 1) > 0 ? 'N' : 'S'; H.text(g, p, xS0 - 4, cy - ry - fs(k, 40), { s: fs(k, 17), c: p === 'N' ? '#f87171' : '#60a5fa', dir: 'ltr' }); H.text(g, 'قطب متولد', xS0 - 4, cy - ry - fs(k, 40) - 18, { s: 11, c: '#fca5a5' }); }
-      // primary circuit (below primary)
-      const gr = clamp(40 * k, 28, 46), by = Math.min(hu - gr * 0.5 - 28, cy + ry + gr + 50 * k);
-      line(g, [[xsP[0], cy + ry], [xsP[0], by], [xP0 + (xP1 - xP0) * 0.3, by]], '#a5b4fc', 2); line(g, [[xsP[nP - 1], cy + ry], [xsP[nP - 1], by], [xP0 + (xP1 - xP0) * 0.7 + 10, by]], '#a5b4fc', 2);
-      const bx = xP0 + (xP1 - xP0) * 0.38;
-      if (S.ac) { g.beginPath(); g.arc(bx + 18, by, 18, 0, 7); g.fillStyle = '#0b1023'; g.fill(); g.strokeStyle = '#fde68a'; g.lineWidth = 2; g.stroke(); H.text(g, '~', bx + 18, by, { s: 18, c: '#fde68a', dir: 'ltr' }); line(g, [[xP0 + (xP1 - xP0) * 0.3, by], [bx, by]], '#a5b4fc', 2); line(g, [[bx + 36, by], [xP0 + (xP1 - xP0) * 0.7 + 10, by]], '#a5b4fc', 2); }
-      else { battery(g, bx, by, k, ''); swDraw(g, bx + 10, by, xP0 + (xP1 - xP0) * 0.7 + 10, S.closed); }
-      H.text(g, S.ac ? `AC ${S.V} V , ${f} Hz` : `${S.V} V`, bx + 18, by + 26 * k + 8, { s: fs(k, 12), c: '#fde68a', dir: 'ltr' });
-      // secondary galvanometer
-      const gx = (xS0 + xS1) / 2;
-      line(g, [[xsS[0], cy + ry], [xsS[0], by], [gx - gr, by]], '#a5b4fc', 2); line(g, [[xsS[nS - 1], cy + ry], [xsS[nS - 1], by], [gx + gr, by]], '#a5b4fc', 2);
-      galv(g, gx, by, gr, S.i2 / 0.06, 'كلفانوميتر', fmt(S.i2, 'A'), k);
-      if (S.core && w >= 640) H.text(g, 'قلب حديد مطاوع', w * 0.5, by - 10, { s: fs(k, 12), c: '#9ca3af' });
+      // Faraday's iron ring (book figure 10): primary coil + battery + switch on the left, secondary coil + galvanometer on the right
+      const hu = h - capHeight(api), k = K(w, hu), e2 = -Mm() * S.di, i1n = clamp(Math.abs(S.i1) / 2, 0, 1);
+      const cx = w * 0.5, cy = Math.max(150, hu * 0.46), R = Math.min(hu * 0.22, w * 0.15), rw = R * 0.26;
+      // ring
+      g.save(); g.lineWidth = 2 * rw; g.strokeStyle = S.core ? '#4b5563' : 'rgba(148,163,184,.12)'; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+      g.lineWidth = 1.2; g.strokeStyle = 'rgba(226,232,240,.35)'; g.beginPath(); g.arc(cx, cy, R + rw, 0, 7); g.stroke(); g.beginPath(); g.arc(cx, cy, R - rw, 0, 7); g.stroke(); g.restore();
+      // magnetic flux circulating inside the ring
+      if (i1n > 0.01) { g.save(); g.globalAlpha = 0.25 + 0.7 * i1n * (S.core ? 1 : 0.35); const n = 18, ph0 = S.fl = (S.fl || 0) + 0.02 * Math.sign(S.i1);
+        g.setLineDash([6, 6]); g.strokeStyle = '#60a5fa'; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke(); g.setLineDash([]);
+        for (let i = 0; i < n; i++) { const a = ph0 + i * 2 * Math.PI / n, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), tx = -Math.sin(a), ty = Math.cos(a); H.arrow(g, x - tx * 5, y - ty * 5, x + tx * 6, y + ty * 6, '#93c5fd', 2, 6); }
+        g.restore(); H.text(g, 'الفيض Φ', cx, cy, { s: fs(k, 13), c: '#93c5fd' }); }
+      // windings
+      const wind = (a0, a1, n, back, front) => { const out = []; for (let i = 0; i < n; i++) { const a = a0 + (a1 - a0) * (i + 0.5) / n, c = Math.cos(a), s = Math.sin(a); out.push(a);
+        g.strokeStyle = front; g.lineWidth = 3.2; g.beginPath(); g.moveTo(cx + (R - rw * 1.25) * c, cy + (R - rw * 1.25) * s); g.lineTo(cx + (R + rw * 1.25) * c, cy + (R + rw * 1.25) * s); g.stroke(); } return out; };
+      const A = Math.PI, aP0 = A - 0.62, aP1 = A + 0.62, aS0 = -0.62, aS1 = 0.62;
+      wind(aP0, aP1, 9, '#92400e', '#f59e0b'); wind(aS0, aS1, 12, '#065f46', '#34d399');
+      const pt = (a, r) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      H.text(g, w < 640 ? 'الابتدائي' : 'الملف الابتدائي', cx - R - rw - fs(k, 8), cy - R * 0.95, { s: fs(k, 13), c: '#fbbf24' });
+      H.text(g, w < 640 ? 'الثانوي' : 'الملف الثانوي', cx + R + rw + fs(k, 8), cy - R * 0.95, { s: fs(k, 13), c: '#34d399' });
+      H.text(g, S.core ? 'حلقة مقفلة من الحديد المطاوع' : 'حلقة بلا حديد (اقتران ضعيف)', cx, cy + R + rw + fs(k, 16), { s: fs(k, 12), c: '#9ca3af' });
+      // primary circuit (left): battery vertical on the left wire, switch on the top wire
+      const [pxT, pyT] = pt(aP0 + 0.05, R + rw * 1.25), [pxB, pyB] = pt(aP1 - 0.05, R + rw * 1.25);
+      const xl = Math.max(30, cx - R - rw - 150 * k), yT = Math.max(56, cy - R - rw - 40 * k), yB = cy + R + rw + 44 * k;
+      line(g, [[pxT, pyT], [pxT, yT], [xl + (pxT - xl) * 0.62, yT]], '#a5b4fc', 2);
+      if (S.ac) { line(g, [[xl + (pxT - xl) * 0.3, yT], [xl, yT], [xl, cy - 22]], '#a5b4fc', 2); line(g, [[xl + (pxT - xl) * 0.3, yT], [xl + (pxT - xl) * 0.62, yT]], '#a5b4fc', 2); g.beginPath(); g.arc(xl, cy, 20, 0, 7); g.fillStyle = '#0b1023'; g.fill(); g.strokeStyle = '#fde68a'; g.lineWidth = 2; g.stroke(); H.text(g, '~', xl, cy, { s: 20, c: '#fde68a', dir: 'ltr' }); line(g, [[xl, cy + 20], [xl, yB], [pxB, yB], [pxB, pyB]], '#a5b4fc', 2); }
+      else { swDraw(g, xl + (pxT - xl) * 0.3, yT, xl + (pxT - xl) * 0.62, S.closed); line(g, [[xl + (pxT - xl) * 0.3, yT], [xl, yT], [xl, cy - 10]], '#a5b4fc', 2); battery(g, xl, cy, k, '', true); line(g, [[xl, cy + 6], [xl, yB], [pxB, yB], [pxB, pyB]], '#a5b4fc', 2);
+        H.text(g, S.closed ? 'المفتاح مغلق' : 'المفتاح مفتوح', xl + (pxT - xl) * 0.46, yT - fs(k, 26), { s: fs(k, 12), c: '#e2e8f0' }); }
+      H.text(g, S.ac ? `AC ${S.V} V` : `${S.V} V`, xl - fs(k, 30), cy + fs(k, 22), { s: fs(k, 12), c: '#fde68a', dir: 'ltr' });
+      // secondary circuit (right): galvanometer
+      const [sxT, syT] = pt(aS0 - 0.05, R + rw * 1.25), [sxB, syB] = pt(aS1 + 0.05, R + rw * 1.25);
+      const gr = clamp(38 * k, 26, 44), xr = Math.min(w - gr - 12, cx + R + rw + 140 * k);
+      line(g, [[sxT, syT], [sxT, yT], [xr, yT], [xr, cy - gr]], '#a5b4fc', 2); line(g, [[xr, cy + gr * 0.5], [xr, yB], [sxB, yB], [sxB, syB]], '#a5b4fc', 2);
+      galv(g, xr, cy, gr, S.i2 / 0.06, 'كلفانوميتر', fmt(S.i2, 'A'), k);
       M.i1.textContent = fmt(S.i1, 'A'); M.d.textContent = fmt(S.di, 'A/s'); M.e2.textContent = fmt(e2, 'V'); M.i2.textContent = fmt(S.i2, 'A'); M.M.textContent = Mm().toFixed(2) + ' H  (L1 = ' + L1().toFixed(1) + ' H)';
       drawRoll(G1, r1, S.t, [{ i: 1, c: '#f59e0b', lab: 'I1 الابتدائي (A)' }], { yl: 'I1 (A)', min: 0.5 });
       drawRoll(G2, r2, S.t, [{ i: 1, c: '#34d399', lab: 'I2 الثانوي (mA)' }], { yl: 'I2 (mA)', min: 2 });
@@ -1580,6 +1652,97 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       else if (S.closed) cap('المفتاح <b>مغلق</b> والتيار في الابتدائي <b>ثابت</b> ← الفيض ثابت ← <b>لا تيار محتث</b>، ويعود مؤشر الكلفانوميتر إلى الصفر.');
       else if (changing) cap('لحظة <b>فتح</b> المفتاح: تيار الابتدائي <b>يتلاشى بسرعة</b> ← الفيض يتناقص ← ينحرف المؤشر إلى <b>الجهة المعاكسة</b> وبمقدار أكبر لسرعة التلاشي.');
       else cap('المفتاح <b>مفتوح</b> ولا تيار في الابتدائي ← لا فيض ← لا تيار محتث. أغلق المفتاح وراقب الكلفانوميتر.');
+    }
+    return { step, draw };
+  }
+
+  // =====================================================================================  activity (1): electromagnetic induction, three parts (book p.39, figs 11-a..d)
+  function act1(api, ui, pre) {
+    const cap = capper(api);
+    const S = { cs: clamp(+P(pre, 'case', 1), 1, 3) | 0, x: 0, mo: 'still', sp: 0.45, I1: 0, closed: false, phi: 0, dphi: 0, t: 0, fr: 0 };
+    const I0 = 1, gx = x => Math.pow(1 + Math.pow(6 * (1 - x), 2), -1.5);
+    const roll = Roll(6);
+    const rc = ui.row(), bc = {};
+    bc[1] = ui.button(rc, 'أولاً: ساق مغناطيسية', '', () => setCase(1));
+    bc[2] = ui.button(rc, 'ثانياً: ملف ابتدائي متحرك', '', () => setCase(2));
+    bc[3] = ui.button(null, 'ثالثاً: الابتدائي داخل الثانوي + مفتاح', 'wide', () => setCase(3));
+    const rm = ui.row(), bm = {};
+    bm.in = ui.button(rm, '➡ قرّب', '', () => setMo('in'));
+    bm.out = ui.button(rm, '⬅ أبعد', '', () => setMo('out'));
+    bm.still = ui.button(null, '⏸ أوقف (لا حركة نسبية)', 'wide', () => setMo('still'));
+    const bSw = ui.button(null, '', 'gold wide', () => { S.closed = !S.closed; syncSw(); });
+    const sSp = ui.slider('سرعة الحركة', 0.1, 1, 0.05, S.sp, v => (v * 40).toFixed(0) + ' cm/s', v => { S.sp = v; });
+    const M = ui.meters([['phi', 'الفيض الذي يخترق الثانوي (نسبي)'], ['d', 'ΔΦ/Δt'], ['i', 'التيار المحتث (μA)']]);
+    const G = ui.graph();
+    ui.note('<b>نستنتج:</b> تستحث ε<sub>ind</sub> وينساب تيار محتث في دائرة مقفلة <b>فقط عند تغير الفيض</b> المغناطيسي الذي يخترقها لوحدة الزمن، وتكون القطبية باتجاه معين عند <b>تزايد</b> الفيض وباتجاه معاكس عند <b>تناقصه</b>.');
+    function setMo(m) { S.mo = m; for (const k in bm) bm[k].classList.toggle('on', k === m); }
+    function syncSw() { bSw.textContent = S.closed ? '⏏ افتح المفتاح' : '⏎ أغلق المفتاح'; bSw.classList.toggle('on', S.closed); }
+    function setCase(c) {
+      S.cs = c; for (const k in bc) bc[k].classList.toggle('on', +k === c);
+      const mv = c !== 3; [bm.in, bm.out, bm.still].forEach(b => b.style.display = mv ? '' : 'none'); rm.style.display = mv ? '' : 'none'; sSp.el.style.display = mv ? '' : 'none';
+      bSw.style.display = mv ? 'none' : ''; S.closed = false; S.I1 = c === 2 ? I0 : 0; S.x = 0; setMo(mv ? 'still' : 'still'); syncSw(); roll.clear(); S.phi = flux(); S.dphi = 0;
+    }
+    function flux() { return S.cs === 3 ? 2.2 * S.I1 / I0 : (S.cs === 2 ? S.I1 / I0 : 1) * gx(S.x); }
+    setCase(S.cs); if (S.cs !== 3 && P(pre, 'motion', '') === 'in') setMo('in');
+    function step(dt) {
+      S.t += dt;
+      if (S.cs !== 3) {
+        if (S.mo === 'in') { S.x = Math.min(1, S.x + S.sp * dt); if (S.x >= 1) setMo('still'); }
+        else if (S.mo === 'out') { S.x = Math.max(0, S.x - S.sp * dt); if (S.x <= 0) setMo('still'); }
+        S.I1 = S.cs === 2 ? I0 : 0;
+      } else { const tau = S.closed ? 0.18 : 0.07; S.I1 += ((S.closed ? I0 : 0) - S.I1) * Math.min(1, dt / tau); }
+      const ph = flux(); S.dphi = (ph - S.phi) / Math.max(dt, 1e-4); S.phi = ph;
+      const scale = S.cs === 3 ? 13 : 3.2, target = clamp(-S.dphi / scale, -1.05, 1.05);
+      S.fr += (target - S.fr) * Math.min(1, dt * 14);
+      roll.push(S.t, [S.fr * 60]);
+    }
+    function draw(g, w, h) {
+      g.clearRect(0, 0, w, h);
+      const hu = h - capHeight(api), k = K(w, hu), cy = Math.max(110, hu * 0.36);
+      const ry = clamp(82 * k, 44, 92), Ls = clamp(250 * k, 150, 280), xs = w * 0.6, xs0 = xs - Ls / 2, xs1 = xs + Ls / 2, nS = 12;
+      const xsS = []; for (let i = 0; i < nS; i++) xsS.push(xs0 + (i + 0.5) * Ls / nS);
+      const range = Math.min(w * 0.3, 280 * k), xf = xs0 - 14 - (1 - S.x) * range; // right face of the moving source
+      const by = Math.min(hu - 56 * k - 20, cy + ry + 80 * k), gr = clamp(46 * k, 30, 52);
+      const fieldA = clamp(0.15 + 0.85 * (S.cs === 3 ? S.I1 : (S.cs === 2 ? 1 : 1) * gx(S.x) * 1.4), 0, 1);
+      // secondary coil back halves
+      coilHalf(g, xsS, cy, ry * 0.24, ry, false, '#065f46', 2.5);
+      if (S.cs === 1) {
+        const ml = 170 * k; magnet(g, xf - ml, xf, cy, 22 * k + 4, 'S', k);
+        g.save(); g.globalAlpha = 0.6 * fieldA; for (let j = -1; j <= 1; j++) H.arrow(g, xf + 4, cy + j * 14 * k, xf + 4 + 60 * k, cy + j * 26 * k, '#f87171', 1.6, 7); g.restore();
+        H.text(g, 'ساق مغناطيسية', xf - ml / 2, cy - 22 * k - fs(k, 16), { s: fs(k, 12), c: '#fca5a5' });
+      } else {
+        // primary (electromagnet): smaller coil; in part 3 it sits inside the secondary
+        const Lp = S.cs === 3 ? Ls * 1.25 : 130 * k, xp1 = S.cs === 3 ? xs1 - Ls * 0.15 : xf, xp0 = xp1 - Lp, rp = ry * 0.52, nP = 10, xsP = [];
+        for (let i = 0; i < nP; i++) xsP.push(xp0 + (i + 0.5) * Lp / nP);
+        g.fillStyle = 'rgba(148,163,184,.18)'; g.fillRect(xp0, cy - rp, Lp, 2 * rp);
+        coilHalf(g, xsP, cy, rp * 0.24, rp, false, '#92400e', 2.5); coilHalf(g, xsP, cy, rp * 0.24, rp, true, '#f59e0b', 3);
+        if (S.I1 > 0.02) { g.save(); g.globalAlpha = 0.25 + 0.6 * S.I1; for (let j = -1; j <= 1; j++) H.arrow(g, xp0 + 10, cy + j * rp * 0.4, xp1 + 50 * k, cy + j * rp * 0.4, '#60a5fa', 1.5, 7); g.restore();
+          H.text(g, 'N', xp1 + 8, cy - rp - 10, { s: fs(k, 15), c: '#f87171', dir: 'ltr' }); H.text(g, 'S', xp0 - 8, cy - rp - 10, { s: fs(k, 15), c: '#60a5fa', dir: 'ltr' }); }
+        H.text(g, S.cs === 3 ? 'الملف الابتدائي (داخل الثانوي)' : 'الملف الابتدائي (مغناطيس كهربائي)', (xp0 + xp1) / 2 - (S.cs === 3 ? Ls * 0.35 : 0), cy - (S.cs === 3 ? ry : rp) - fs(k, 34), { s: fs(k, 12), c: '#fbbf24' });
+        // its battery (moves with it in part 2; fixed with a switch in part 3)
+        const bx = S.cs === 3 ? xp0 + 30 * k : (xp0 + xp1) / 2, bby = by;
+        line(g, [[xsP[0], cy + rp], [xsP[0], bby], [bx - 12, bby]], '#a5b4fc', 2);
+        if (S.cs === 3) { const s0 = bx + 14, s1 = Math.min(xsP[nP - 1] - 10, bx + 70 * k); battery(g, bx, bby, k, '', false); swDraw(g, s0, bby, s1, S.closed); line(g, [[s1, bby], [xsP[nP - 1], bby], [xsP[nP - 1], cy + rp]], '#a5b4fc', 2);
+          H.text(g, S.closed ? 'المفتاح مغلق' : 'المفتاح مفتوح', (s0 + s1) / 2, bby + fs(k, 26), { s: fs(k, 12), c: '#e2e8f0' }); }
+        else { battery(g, bx, bby, k, '', false); line(g, [[bx + 8, bby], [xsP[nP - 1], bby], [xsP[nP - 1], cy + rp]], '#a5b4fc', 2); }
+      }
+      // secondary front halves + galvanometer
+      coilHalf(g, xsS, cy, ry * 0.24, ry, true, '#34d399', 3);
+      H.text(g, 'الملف الثانوي', xs, cy - ry - fs(k, 16), { s: fs(k, 13), c: '#34d399' });
+      const gxp = xs1 + 70 * k > w - gr - 10 ? xs : xs1 + 30 * k + gr;
+      line(g, [[xsS[0], cy + ry], [xsS[0], by + gr * 0.9], [gxp - gr, by + gr * 0.9]], '#a5b4fc', 2); line(g, [[xsS[nS - 1], cy + ry], [xsS[nS - 1], by - gr * 1.2], [gxp, by - gr * 1.2], [gxp, by - gr * 0.95]], '#a5b4fc', 2);
+      galv(g, gxp, by, gr, S.fr, 'كلفانوميتر', '', k);
+      // induced pole on the face of the secondary (Lenz)
+      if (Math.abs(S.fr) > 0.06) { const p = S.dphi > 0 ? 'N' : 'S'; H.text(g, p, xs0 - 6, cy + ry + fs(k, 18), { s: fs(k, 17), c: p === 'N' ? '#f87171' : '#60a5fa', dir: 'ltr' }); H.text(g, 'قطب متولد', xs0 - 6, cy + ry + fs(k, 36), { s: 11, c: '#fca5a5' }); }
+      M.phi.textContent = S.phi.toFixed(3); M.d.textContent = S.dphi.toFixed(2); M.i.textContent = (S.fr * 60).toFixed(1);
+      drawRoll(G, roll, S.t, [{ i: 1, c: '#34d399', lab: 'قراءة الكلفانوميتر' }], { yl: 'I (μA)', min: 20 });
+      const mv = S.mo !== 'still', defl = Math.abs(S.fr) > 0.05;
+      if (S.cs === 1) cap(!mv ? (defl ? 'توقفت الساق ← يعود المؤشر إلى الصفر.' : '<b>أولاً</b> – الشكل (11-a): الساق المغناطيسية <b>ساكنة</b> نسبة للملف ← مؤشر الكلفانوميتر يبقى عند <b>صفر</b> التدريجة، لا تيار في دائرة الملف. اضغط «قرّب» ثم «أبعد».')
+        : S.mo === 'in' ? 'الشكل (11-b): <b>تقريب</b> الساق ← الفيض الذي يخترق الملف <b>يتزايد</b> ← ينحرف المؤشر على <b>أحد جانبي</b> الصفر (تيار محتث) رغم عدم وجود بطارية في الدائرة.' : 'الشكل (11-b): <b>إبعاد</b> الساق ← الفيض <b>يتناقص</b> ← ينحرف المؤشر <b>باتجاه معاكس</b>.');
+      else if (S.cs === 2) cap(!mv ? '<b>ثانياً</b> – الشكل (11-c): الملف الابتدائي المربوط بالبطارية يعمل <b>مغناطيساً كهربائياً</b>. عندما لا توجد حركة نسبية بين الملفين يكون المؤشر عند <b>الصفر</b>. قرّبه ثم أبعده.'
+        : S.mo === 'in' ? 'تقريب الملف الابتدائي من وجه الثانوي ← الفيض يتزايد ← ينحرف المؤشر على أحد جانبي الصفر.' : 'إبعاد الملف الابتدائي ← الفيض يتناقص ← ينحرف المؤشر <b>باتجاه معاكس</b>.');
+      else cap(defl ? (S.dphi > 0 ? 'لحظة <b>إغلاق</b> المفتاح: التيار في الابتدائي ينمو ← الفيض في الثانوي يتزايد ← ينحرف المؤشر على أحد جانبي الصفر.' : 'لحظة <b>فتح</b> المفتاح: التيار يتلاشى ← الفيض يتناقص ← ينحرف المؤشر <b>باتجاه معاكس</b>.')
+        : S.closed ? 'المفتاح <b>مغلق</b> والتيار ثابت ← الفيض ثابت ← لا تيار محتث، المؤشر عند <b>الصفر</b>. افتح المفتاح الآن.' : '<b>ثالثاً</b> – الشكل (11-d): الملف الابتدائي <b>داخل</b> الثانوي وكلاهما ثابت. أغلق المفتاح ثم افتحه وراقب المؤشر: ينحرف <b>فقط في لحظتي</b> الإغلاق والفتح وباتجاهين متعاكسين.');
     }
     return { step, draw };
   }
@@ -5844,21 +6007,78 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   // ------------------------------------------------------------------ wire mode: F = B I L sinθ
   function wireSim(api, ui, pre) {
     const S = { I: pre.I != null ? clamp(+pre.I, 0, 20) : 5, B: pre.B != null ? clamp(+pre.B, 0, 1) : 0.4, L: pre.L != null ? clamp(+pre.L, 0.05, 0.5) : 0.3,
-      th: pre.th != null ? clamp(+pre.th, 0, 180) : 90, rev: false, graph: 'Fth' };
+      th: pre.th != null ? clamp(+pre.th, 0, 180) : 90, rev: false, graph: 'Fth', view: ['into', 'out', 'plane'].includes(pre.view) ? pre.view : (pre.th != null && +pre.th !== 90 ? 'plane' : 'into') };
     let ph = 0, Fshow = 0, clock = 0;
-    const F = (th = S.th, I = S.I) => S.B * I * S.L * Math.sin(th * Math.PI / 180);
+    const F = (th = S.view === 'plane' ? S.th : 90, I = S.I) => S.B * I * S.L * Math.sin(th * Math.PI / 180);
+    const r0 = ui.row();
+    const vB = { into: ui.button(r0, '× B داخل الصفحة', '', () => setView('into')), out: ui.button(r0, '• B خارج الصفحة', '', () => setView('out')), plane: ui.button(null, 'N ← → S  المجال في مستوى الصفحة', '', () => setView('plane')) };
+    function setView(v) { S.view = v; for (const k in vB) vB[k].className = 'ph-btn ' + (k === v ? 'on' : ''); if (sTh) { sTh.el.style.display = v === 'plane' ? '' : 'none'; b90.style.display = v === 'plane' ? '' : 'none'; } }
     const r1 = ui.row();
     const bRev = ui.button(r1, '⇄ اعكس اتجاه التيار', '', () => { S.rev = !S.rev; bRev.className = 'ph-btn ' + (S.rev ? 'gold' : ''); });
-    ui.button(r1, '⟂ اجعل θ = 90°', '', () => sTh.set(90));
+    let sTh = null; const b90 = ui.button(r1, '⟂ اجعل θ = 90°', '', () => sTh.set(90));
     ui.slider('التيار I', 0, 20, 0.5, S.I, v => v + ' A', v => { S.I = v; });
     ui.slider('كثافة الفيض B', 0, 1, 0.01, S.B, v => v.toFixed(2) + ' T', v => { S.B = v; });
     ui.slider('طول السلك داخل المجال L', 0.05, 0.5, 0.01, S.L, v => v.toFixed(2) + ' m', v => { S.L = v; });
-    const sTh = ui.slider('الزاوية θ بين السلك و B', 0, 180, 1, S.th, v => v + '°', v => { S.th = v; });
+    sTh = ui.slider('الزاوية θ بين السلك و B', 0, 180, 1, S.th, v => v + '°', v => { S.th = v; });
+    setView(S.view);
     ui.select('المخطط', [['Fth', 'القوة – الزاوية θ'], ['FI', 'القوة – التيار I']], S.graph, k => { S.graph = k; });
     const GC = ui.graph();
     const M = ui.meters([['F', 'F = BIL sinθ (N)'], ['d', 'اتجاه القوة'], ['s', 'sinθ'], ['BIL', 'BIL (N)'], ['n', 'عدد الإلكترونات المارة في الثانية = I/e', 1]]);
     ui.note('<b>القوة المغناطيسية في موصل يحمل تياراً:</b> F = BIL sinθ وهي مجموع القوى q(v×B) على الشحنات المتحركة داخله. تكون <b>أعظم</b> عندما يكون السلك عمودياً على المجال (θ = 90°) و<b>صفراً</b> عندما يكون موازياً له. اتجاهها بقاعدة الكف اليمنى: الأصابع من I نحو B فيشير الإبهام إلى F (عمودية على المستوي الذي يحويهما).');
     let geo;
+    function drawGraph() {
+      const thE = S.view === 'plane' ? S.th : 90, f = F();
+        if (S.graph === 'Fth') {
+          const ym = Math.max(0.05, S.B * S.I * S.L) * 1.15, Pl = H.plot(GC, { x0: 0, x1: 180, y0: 0, y1: ym, xl: 'θ (°)', yl: 'F (N)', xt: [45, 90, 135] });
+          Pl.g.strokeStyle = '#f472b6'; Pl.g.lineWidth = 2.5; Pl.g.beginPath(); for (let t = 0; t <= 180; t += 2) { const X = Pl.X(t), Y = Pl.Y(F(t)); t ? Pl.g.lineTo(X, Y) : Pl.g.moveTo(X, Y); } Pl.g.stroke();
+          Pl.g.fillStyle = '#fff'; Pl.g.beginPath(); Pl.g.arc(Pl.X(thE), Pl.Y(f), 5, 0, 7); Pl.g.fill();
+          H.text(Pl.g, 'F = BIL sinθ', Pl.X(90), Pl.Y(ym * 0.45), { s: 11, c: '#f9a8d4', dir: 'ltr' });
+        } else {
+          const ym = Math.max(0.05, S.B * 20 * S.L) * 1.1, Pl = H.plot(GC, { x0: 0, x1: 20, y0: 0, y1: ym, xl: 'I (A)', yl: 'F (N)', xt: [5, 10, 15] });
+          Pl.g.strokeStyle = '#f472b6'; Pl.g.lineWidth = 2.5; Pl.g.beginPath(); Pl.g.moveTo(Pl.X(0), Pl.Y(0)); Pl.g.lineTo(Pl.X(20), Pl.Y(F(thE, 20))); Pl.g.stroke();
+          Pl.g.fillStyle = '#fff'; Pl.g.beginPath(); Pl.g.arc(Pl.X(S.I), Pl.Y(f), 5, 0, 7); Pl.g.fill();
+          H.text(Pl.g, 'الميل = BL sinθ', Pl.X(13), Pl.Y(F(thE, 20) * 0.45) + 14, { s: 11, c: '#f9a8d4' });
+        }
+    }
+    // B perpendicular to the page: × = into the page, • = out of the page (as drawn in the book); F lies in the page
+    function perpView(g, w, h, f, top, bot, cx, cy) {
+      const inB = S.view === 'into', dI = S.rev ? -1 : 1, fx = -dI * (inB ? 1 : -1), Fmax = 10, fr = clamp(Math.abs(Fshow) / Fmax, 0, 1);
+      const R = Math.min(w * 0.42, 340), x0 = cx - R, x1 = cx + R, y0 = top + 26, y1 = bot - 34;
+      g.fillStyle = 'rgba(124,58,237,.07)'; g.fillRect(x0, y0, x1 - x0, y1 - y0); g.strokeStyle = 'rgba(167,139,250,.35)'; g.lineWidth = 1; g.strokeRect(x0, y0, x1 - x0, y1 - y0);
+      const step = 34; g.save(); g.globalAlpha = clamp(0.25 + S.B * 0.75, 0.25, 1); g.strokeStyle = g.fillStyle = '#a78bfa'; g.lineWidth = 2;
+      for (let x = x0 + step / 2; x < x1; x += step) for (let y = y0 + step / 2; y < y1; y += step) {
+        if (inB) { g.beginPath(); g.moveTo(x - 6, y - 6); g.lineTo(x + 6, y + 6); g.moveTo(x + 6, y - 6); g.lineTo(x - 6, y + 6); g.stroke(); }
+        else { g.beginPath(); g.arc(x, y, 6.5, 0, 7); g.stroke(); g.beginPath(); g.arc(x, y, 2.4, 0, 7); g.fill(); }
+      }
+      g.restore();
+      H.text(g, `B = ${S.B.toFixed(2)} T  ${inB ? '× داخل الصفحة' : '• خارج الصفحة'}`, cx, y0 - 13, { s: 14, c: '#c4b5fd' });
+      // wire (vertical, in the page), pushed sideways by the force
+      const Lpx = S.L / 0.5 * (y1 - y0 - 30), on = S.I > 0 && S.B > 0, wx = cx + (on ? fx * fr * 55 : 0), wy1 = cy - Lpx / 2, wy2 = cy + Lpx / 2;
+      g.save(); g.lineCap = 'round'; g.strokeStyle = '#d97706'; g.lineWidth = 10; g.beginPath(); g.moveTo(wx, wy1); g.lineTo(wx, wy2); g.stroke();
+      g.strokeStyle = '#fbbf24'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(wx, wy1); g.lineTo(wx, wy2); g.stroke(); g.restore();
+      // leads
+      g.strokeStyle = '#94a3b8'; g.lineWidth = 2; g.beginPath(); g.moveTo(wx, wy1); g.lineTo(cx, y0 - 2); g.moveTo(wx, wy2); g.lineTo(cx, y1 + 2); g.stroke();
+      H.text(g, dI > 0 ? '−' : '+', cx + 16, y0 + 4, { s: 16, c: '#e2e8f0', dir: 'ltr' }); H.text(g, dI > 0 ? '+' : '−', cx + 16, y1 - 4, { s: 16, c: '#e2e8f0', dir: 'ltr' });
+      if (S.I > 0) {
+        const n = Math.max(4, Math.round(Lpx / 30));
+        for (let i = 0; i < n; i++) { const s = ((i / n - ph) % 1 + 1) % 1; g.fillStyle = '#f87171'; g.beginPath(); g.arc(wx, wy1 + (wy2 - wy1) * s, 3.6, 0, 7); g.fill(); }
+        const ay = cy - Lpx * 0.28; H.arrow(g, wx - fx * 24, ay + dI * 20, wx - fx * 24, ay - dI * 20, '#fbbf24', 3, 10);
+        H.text(g, 'I = ' + S.I + ' A', wx - fx * 62, ay, { s: 14, c: '#fbbf24', dir: 'ltr' });
+      }
+      if (on) {
+        const len = 30 + 70 * fr; H.arrow(g, wx + fx * 8, cy, wx + fx * (8 + len), cy, '#f472b6', 4, 13);
+        H.text(g, 'F', wx + fx * (20 + len), cy - 2, { s: 17, c: '#f472b6', dir: 'ltr' });
+      }
+      H.text(g, on ? `F = BIL = ${sci(f, 3)} N  ${fx < 0 ? '← نحو اليسار' : 'نحو اليمين →'}` : 'F = 0', cx, y1 + 18, { s: 14, c: '#f472b6' });
+      let cap;
+      if (S.I === 0) cap = 'لا يوجد تيار ⇐ لا توجد شحنات متحركة في السلك ⇐ <b>لا قوة مغناطيسية</b> (F = 0).';
+      else if (S.B === 0) cap = 'لا يوجد مجال مغناطيسي (B = 0) فلا تتأثر الشحنات المتحركة بقوة ⇐ F = 0.';
+      else cap = `المجال <b>${inB ? 'داخل الصفحة (×)' : 'خارج الصفحة (•)'}</b> والسلك في مستوى الصفحة، فالسلك <b>عمودي</b> على المجال (θ = 90°) والقوة أعظم ما يمكن: <b>F = BIL = ${S.B.toFixed(2)}×${S.I}×${S.L.toFixed(2)} = ${sci(f, 3)} N</b>. اتجاهها بقاعدة الكف اليمنى في مستوى الصفحة <b>${fx < 0 ? 'نحو اليسار' : 'نحو اليمين'}</b>، فيندفع السلك بذلك الاتجاه. اعكس التيار أو المجال لتنعكس القوة.`;
+      api.cap(cap);
+      M.F.textContent = sci(f, 3); M.d.textContent = !on ? '—' : fx < 0 ? '← يسار' : 'يمين →'; M.s.textContent = '1.000'; M.BIL.textContent = sci(S.B * S.I * S.L, 3);
+      M.n.textContent = S.I > 0 ? sci(S.I / QE, 3) : '0';
+      drawGraph();
+    }
     return {
       step(dt) { clock += dt; ph += dt * S.I * 0.06 * (S.rev ? -1 : 1); Fshow += (F() - Fshow) * Math.min(1, dt * 5); },
       draw(g, w, h) {
@@ -5867,6 +6087,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         const iw = 110, ih = 92, ix = 12, iy = 46, pw = Math.min(70, w * 0.12), wide = w - 2 * (iw + 22 + pw) > 260;
         const capH = getCapH(api, h), top = wide ? 50 : iy + ih + 8, bot = h - capH - (wide ? 0 : 20), cx = w / 2, cy = (top + bot) / 2 + 10, ah = bot - top;
         const gap = Math.min(wide ? w - 2 * (iw + 22 + pw) : w - 2 * pw - 30, ah * 1.4), xl = cx - gap / 2, xr = cx + gap / 2, ph_ = Math.min(ah * 0.8, gap * 0.85);
+        if (S.view !== 'plane') { perpView(g, w, h, f, top, bot, cx, cy); return; }
         // magnet poles
         g.fillStyle = '#b91c1c'; H.rr(g, xl - pw, cy - ph_ / 2, pw, ph_, 8); g.fill(); g.fillStyle = '#1d4ed8'; H.rr(g, xr, cy - ph_ / 2, pw, ph_, 8); g.fill();
         H.text(g, 'N', xl - pw / 2, cy, { s: 26, c: '#fff', dir: 'ltr' }); H.text(g, 'S', xr + pw / 2, cy, { s: 26, c: '#fff', dir: 'ltr' });
@@ -5922,18 +6143,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         api.cap(cap);
         M.F.textContent = sci(f, 3); M.d.textContent = Math.abs(f) < 1e-9 || S.I === 0 ? '—' : into ? '⊗ داخل' : '⊙ خارج'; M.s.textContent = sn.toFixed(3); M.BIL.textContent = sci(S.B * S.I * S.L, 3);
         M.n.textContent = S.I > 0 ? sci(S.I / QE, 3) : '0';
-        // graph
-        if (S.graph === 'Fth') {
-          const ym = Math.max(0.05, S.B * S.I * S.L) * 1.15, Pl = H.plot(GC, { x0: 0, x1: 180, y0: 0, y1: ym, xl: 'θ (°)', yl: 'F (N)', xt: [45, 90, 135] });
-          Pl.g.strokeStyle = '#f472b6'; Pl.g.lineWidth = 2.5; Pl.g.beginPath(); for (let t = 0; t <= 180; t += 2) { const X = Pl.X(t), Y = Pl.Y(F(t)); t ? Pl.g.lineTo(X, Y) : Pl.g.moveTo(X, Y); } Pl.g.stroke();
-          Pl.g.fillStyle = '#fff'; Pl.g.beginPath(); Pl.g.arc(Pl.X(S.th), Pl.Y(f), 5, 0, 7); Pl.g.fill();
-          H.text(Pl.g, 'F = BIL sinθ', Pl.X(90), Pl.Y(ym * 0.45), { s: 11, c: '#f9a8d4', dir: 'ltr' });
-        } else {
-          const ym = Math.max(0.05, S.B * 20 * S.L) * 1.1, Pl = H.plot(GC, { x0: 0, x1: 20, y0: 0, y1: ym, xl: 'I (A)', yl: 'F (N)', xt: [5, 10, 15] });
-          Pl.g.strokeStyle = '#f472b6'; Pl.g.lineWidth = 2.5; Pl.g.beginPath(); Pl.g.moveTo(Pl.X(0), Pl.Y(0)); Pl.g.lineTo(Pl.X(20), Pl.Y(F(S.th, 20))); Pl.g.stroke();
-          Pl.g.fillStyle = '#fff'; Pl.g.beginPath(); Pl.g.arc(Pl.X(S.I), Pl.Y(f), 5, 0, 7); Pl.g.fill();
-          H.text(Pl.g, 'الميل = BL sinθ', Pl.X(13), Pl.Y(F(S.th, 20) * 0.45) + 14, { s: 11, c: '#f9a8d4' });
-        }
+        drawGraph();
       },
     };
   }
