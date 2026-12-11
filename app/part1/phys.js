@@ -93,13 +93,14 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     ensure(); close();
     const S = SIMS[name]; if (!S) { console.warn('no sim', name); return; }
     const root = el('div', 'ph');
-    const top = el('div', 'ph-top', `<div class="ph-title">${S.title}<small>${S.sub || ''}</small></div>`);
+    const only = preset && preset.only; // open one mode as a standalone lab (no mode tabs)
+    const top = el('div', 'ph-top', `<div class="ph-title">${(only && preset.title) || S.title}<small>${(only && preset.sub) || S.sub || ''}</small></div>`);
     const bReset = el('button', '', '↺ إعادة'); const bPause = el('button', '', '⏸ إيقاف'); const bX = el('button', 'x', '✕ إغلاق');
     top.append(bReset, bPause, bX);
     const tabs = el('div', 'ph-tabs');
     const main = el('div', 'ph-main'); const view = el('div', 'ph-view'); const cv = el('canvas'); const cap = el('div', 'ph-cap'); view.append(cv, cap); if (window.DAHR_WM) view.appendChild(DAHR_WM('tr'));
     const panel = el('div', 'ph-panel'); main.append(view, panel);
-    root.append(top); if (S.modes) root.append(tabs); root.append(main);
+    root.append(top); if (S.modes && !only) root.append(tabs); root.append(main);
     ov.innerHTML = ''; ov.appendChild(root); ov.classList.add('on');
     let paused = false;
     const ctx = cv.getContext('2d');
