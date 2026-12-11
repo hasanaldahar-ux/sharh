@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.dahr.physics",
+    "sha256_cert_fingerprints": ["66:91:51:B4:19:32:3B:46:80:7E:E1:77:8C:B8:B1:9C:12:9A:EC:E4:38:AC:57:5B:C8:B3:EF:DA:71:BC:B5:77"]
+  }
+}]
