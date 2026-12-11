@@ -49,7 +49,7 @@ input.ltr{direction:ltr;text-align:right}
 .ch{display:block;text-decoration:none;color:inherit;background:var(--pn);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
 .ch .n{display:inline-block;background:var(--pu3);color:var(--pu);border-radius:8px;padding:0 8px;font-size:13px;font-weight:700}
 .ch b{display:block;font-size:17px;margin:6px 0}
-.ch.lock{opacity:.7}.ch.lock::after{content:"🔒";position:absolute;top:12px;left:14px}
+.ch.lock{opacity:.72}
 .bar{height:8px;background:var(--pu3);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pu2);border-radius:8px;transition:width .6s ease}
 .stats{display:flex;gap:10px;flex-wrap:wrap}.stats div{flex:1;min-width:120px;background:var(--pn);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.stats b{display:block;font-size:22px;color:var(--pu)}
 .act{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;background:var(--pn);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
@@ -142,7 +142,7 @@ input[type=checkbox]{accent-color:var(--pu2)}
 .box small{display:block;color:var(--mute);font-size:12px}.box b{font-family:var(--hd);font-size:19px;font-weight:800}
 .ring{width:54px;height:54px;flex-shrink:0}.ring circle{fill:none;stroke-width:7}.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dasharray .8s ease}
 .task{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;background:var(--pn);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:12px}
-.task svg{width:28px;height:28px;flex-shrink:0;stroke:var(--gold);animation:fl 2.4s ease-in-out infinite}
+.task svg{width:28px;height:28px;flex-shrink:0;stroke:var(--gold)}
 @keyframes fl{0%,100%{opacity:1}50%{opacity:.45}}
 .task small{display:block;color:var(--mute);font-size:12px}.task b{font-weight:600}.task .go{margin-inline-start:auto;color:var(--gold);font-weight:700;font-size:14px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -188,3 +188,106 @@ input[type=checkbox]{accent-color:var(--pu2)}
 .ch .n{background:var(--pn2);color:var(--pu2)}
 .lvl{display:inline-flex;gap:3px;vertical-align:middle}.lvl i{width:8px;height:8px;border-radius:50%;background:var(--line)}.lvl i.on{background:var(--gold)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== صقل (حرفة الواجهة) ===== */
+:root{--e-out:cubic-bezier(.23,1,.32,1);--sh1:0 1px 2px rgb(58 18 25/.05),0 6px 18px -8px rgb(58 18 25/.14);--sh2:0 2px 4px rgb(58 18 25/.06),0 16px 32px -12px rgb(58 18 25/.24);--ring:0 0 0 3px color-mix(in srgb,var(--gold) 45%,transparent)}
+[data-theme=dark]{--sh1:0 1px 2px rgb(0 0 0/.3),0 6px 18px -8px rgb(0 0 0/.5);--sh2:0 2px 4px rgb(0 0 0/.35),0 16px 32px -12px rgb(0 0 0/.6)}
+::selection{background:color-mix(in srgb,var(--pu2) 22%,transparent);color:inherit}
+html{scrollbar-color:color-mix(in srgb,var(--pu2) 35%,var(--line)) transparent;-webkit-tap-highlight-color:transparent}
+input,textarea{caret-color:var(--pu2)}
+a{text-underline-offset:4px;text-decoration-thickness:1.5px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:12px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;box-shadow:var(--ring);border-color:var(--gold)}
+h1{letter-spacing:-.01em;text-wrap:balance}h2{text-wrap:balance;margin-top:28px}
+.stats b,.box b,.timer,.prog,.pill,.res .big,.pn .dot,.hero2 .go{font-variant-numeric:tabular-nums}
+
+/* السطوح: عمق هادئ */
+.card,.box,.tile,.task,.act,.lab,.badge,.stats div,.ch,.tq,.gate a,.stud,.acts a,.acts button{box-shadow:var(--sh1);border-color:color-mix(in srgb,var(--line) 80%,transparent)}
+.top{box-shadow:0 1px 0 var(--line)}
+.demo{border-bottom:1px solid var(--line)}
+
+/* البطاقة الرئيسية */
+.hero2{position:relative;overflow:hidden;isolation:isolate;padding:22px 22px 18px;box-shadow:var(--sh2);background:radial-gradient(120% 140% at 100% 0,color-mix(in srgb,#fff 10%,var(--pu2)) 0,var(--pu2) 55%,color-mix(in srgb,#000 14%,var(--pu2)) 100%)}
+.hero2::after{content:"";position:absolute;z-index:-1;inset-inline-end:-40px;bottom:-60px;width:190px;height:190px;border-radius:50%;border:22px solid rgb(255 255 255/.06);box-shadow:0 0 0 30px rgb(255 255 255/.03)}
+.hero2 small{opacity:.8}
+.hero2 b{font-size:23px}
+.hero2 .bar{height:6px;background:rgb(255 255 255/.16)}.hero2 .bar i{background:linear-gradient(90deg,var(--gold2),#F3D9A4)}
+.hero2 .go{display:inline-flex;margin-top:12px;background:rgb(255 255 255/.12);border-radius:999px;padding:4px 12px}
+
+/* الأرقام */
+.box{padding:14px 16px}.box b{font-size:22px;line-height:1.3}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{min-width:0;border-radius:18px;padding:12px 14px;font-size:13px;color:var(--mute);line-height:1.5}
+.stats b{font-family:var(--hd);font-size:28px;font-weight:800;line-height:1.2;margin-bottom:2px}
+.chb{margin:4px 0 14px}.chb:last-child{margin-bottom:4px}.chb .prog{margin-bottom:4px;color:var(--ink)}.chb .prog span:last-child{color:var(--mute)}
+.ic.lk{width:18px;height:18px;vertical-align:-3px}
+.pn .dot .ic.lk{width:24px;height:24px}
+
+/* المربعات */
+.tile{padding:14px 16px 16px;gap:6px}
+.tile .ic{width:34px;height:34px;margin-bottom:4px}
+.tile small{font-size:12.5px}
+@media (min-width:700px){.tile{padding:18px 20px 20px}.tile .ic{width:40px;height:40px}}
+.task .go{background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:999px;padding:4px 14px}
+
+/* الضغط واللمس */
+.btn,.tile,.act,.lab,.hero2,.task,.opts button,.chips button,.self button,.gate a,.judge button,.acts a,.acts button,.seg a,.stud,.ch,.box,.dots button,#who button{transition:transform .16s var(--e-out),box-shadow .2s var(--e-out),background-color .2s var(--e-out),border-color .2s var(--e-out),color .2s var(--e-out)}
+.btn:active,.tile:active,.act:active,.lab:active,.hero2:active,.task:active,.opts button:not(:disabled):active,.chips button:active,.self button:active,.gate a:active,.acts a:active,.acts button:active,.seg a:active,.stud:active,.ch:active,.dots button:active,#who button:active{transform:scale(.97)}
+.judge button:active{transform:scale(.96)}
+.pn:active .dot{transform:scale(.94)}
+.nav a:active svg{transform:scale(.9)}
+@media (hover:none){.tile:hover,.act:hover,.lab:hover,.hero2:hover,.acts a:hover,.acts button:hover{transform:none}.tile:hover .ic,.act:hover .ic{transform:none}.pn:hover .dot{transform:none}.nav a:hover svg{transform:none}}
+@media (hover:hover){
+ .tile:hover,.lab:hover,.act:hover,.task:hover,.ch:hover,.gate a:hover,.stud:hover{box-shadow:var(--sh2)}
+ .btn:hover{filter:brightness(1.08)}.btn.ghost:hover{background:var(--pn2);filter:none}
+ .opts button:not(:disabled):hover{border-color:var(--pu2);background:color-mix(in srgb,var(--pu2) 5%,var(--pn))}
+ .self button:hover,.chips button:hover{border-color:var(--pu2)}
+}
+.btn{box-shadow:0 1px 2px rgb(58 18 25/.12),inset 0 1px 0 rgb(255 255 255/.1)}
+.btn.ghost{box-shadow:none}
+
+/* أسئلة الاختيار */
+.opts button{padding:12px 16px;line-height:1.6}
+.opts button.ok{animation:okp .42s var(--e-out);box-shadow:0 0 0 1px var(--ok) inset;font-weight:600}
+.opts button.no{animation:nok .38s var(--e-out)}
+@keyframes okp{0%{transform:scale(.97)}55%{transform:scale(1.015)}100%{transform:none}}
+@keyframes nok{0%,100%{transform:none}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.why,.ans{animation:rise .32s var(--e-out) both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* دخول الصفحة: لحظة واحدة متدرجة */
+#view{animation:none}
+#view>*{animation:rise .42s var(--e-out) both}
+#view>*:nth-child(2){animation-delay:.04s}#view>*:nth-child(3){animation-delay:.08s}#view>*:nth-child(4){animation-delay:.12s}#view>*:nth-child(5){animation-delay:.16s}#view>*:nth-child(n+6){animation-delay:.2s}
+.bar i{transition:width .9s var(--e-out)}
+
+/* شريط التنقل */
+.nav{box-shadow:0 -6px 20px -12px rgb(58 18 25/.25);background:color-mix(in srgb,var(--pn) 92%,transparent);backdrop-filter:saturate(1.3) blur(12px)}
+.nav a::before{transition:transform .3s var(--e-out)}
+.nav a.on::before{transform:scaleX(1)}.nav a:not(.on)::before{transform:scaleX(0);background:var(--pu2)}
+.nav a.on span{font-weight:700}
+@media (min-width:1000px){.nav{box-shadow:-6px 0 20px -14px rgb(58 18 25/.25)}.nav a{margin:0 6px}.nav a::before{display:none}.nav a.on{background:var(--pu3);color:var(--pu2)}.nav a:hover:not(.on){background:var(--pn2)}}
+
+/* مفاتيح الإعدادات */
+.switch{font-weight:600}
+input.tg{appearance:none;-webkit-appearance:none;width:48px;height:28px;min-height:0;padding:0;border-radius:999px;border:0;background:var(--line);position:relative;cursor:pointer;flex-shrink:0;transition:background-color .2s var(--e-out)}
+input.tg::after{content:"";position:absolute;top:3px;left:23px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:transform .25s var(--e-out)}
+input.tg:checked{background:var(--pu2)}input.tg:checked::after{transform:translateX(-20px)}
+.switch select{min-height:40px;padding:4px 12px;border-radius:10px}
+
+/* الدخول والنماذج */
+.gate a{border-radius:20px;padding:18px 20px}
+.gate b{font-family:var(--hd);font-weight:800}
+input,select,textarea{transition:border-color .2s var(--e-out),box-shadow .2s var(--e-out)}
+
+/* المسار والأوسمة */
+.pn .dot{box-shadow:inset 0 -5px 0 rgb(0 0 0/.14),var(--sh1)}
+.badge.got{box-shadow:var(--sh1),0 0 0 1px var(--gold) inset}
+
+@media (prefers-reduced-motion:reduce){#view>*,.why,.ans,.opts button{animation:none!important}}
+.box b{white-space:nowrap}
+@media (max-width:420px){.box{padding:12px;gap:10px}.box b{font-size:19px}.ring{width:46px;height:46px}}
+.badges{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+[data-theme=dark] .hero2{background:radial-gradient(120% 140% at 100% 0,#9A3346 0,#7A1F2E 55%,#561421 100%);color:#F9EEDC}
+[data-theme=dark] .hero2 .bar i{background:linear-gradient(90deg,#E3A72F,#F3D9A4)}
+[data-theme=dark] .pn.cur .dot{color:#2A171B}
