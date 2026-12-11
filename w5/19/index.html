@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح واجبات ص19 · البصريات الفيزيائية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.95;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 30px;border-bottom:4px solid var(--or);position:relative;overflow:hidden}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+header img{position:absolute;left:10px;top:10px;width:64px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:10px 12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}.rate{background:#eee9fb;color:var(--pu)}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 12px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18.5px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+.sol{border:2px solid #e3dcfa;border-radius:14px;margin:14px 0;overflow:hidden;background:#fff}
+.sol .st{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:6px 12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sol .st span{background:var(--or);color:var(--pu);border-radius:6px;padding:0 8px;font-size:13px;align-self:center}
+.sol .sq{padding:8px 12px;background:#faf8ff;border-bottom:1px dashed #ddd}
+.sol .sb{padding:6px 12px 10px}
+.sol .ln{margin:4px 0}
+.sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
+.sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
+.sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
+.sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
+.sol .tx{margin:4px 0;color:#333}
+.sol.hidden .sb{display:none}
+.sol .show{font-family:inherit;border:0;background:#eee9fb;color:var(--pu);font-weight:700;border-radius:8px;padding:6px 14px;margin:8px 12px;cursor:pointer}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.wm{position:fixed;left:50%;top:55%;width:60vmin;transform:translate(-50%,-50%);opacity:.05;pointer-events:none;z-index:0}
+main,header{position:relative;z-index:1}
+</style></head><body>
+<img class="wm" src="../../logo.png" alt="">
+<header><img src="../../logo.png" alt=""><div class="who">أ. عبد الحسن الدهر · ملزمة الواجبات · السادس العلمي</div>
+<span class="ch">واجبات الفصل الخامس · البصريات الفيزيائية · صفحة 19</span>
+<h1>الموضوع الرابع: التحويلات وطريقة الحل والتنبيهات</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<div class="note" id="nt" style="display:none"></div></div>
+<section>
+<p>مسائل الاستقطاب قصيرة، والخطوة الأهم أن تعرف من أين تأتي بمعامل الانكسار.</p>
+</section>
+<section>
+<h2>القانون الخامس: التحويلات</h2>
+<ul><li><span class="m">1 nm = 10⁻⁹ m</span> (الضوء المرئي من نحو <span class="m">400 nm</span> للبنفسجي إلى <span class="m">700 nm</span> للأحمر).</li><li>الزوايا بالدرجات ومعامل الانكسار بلا وحدة، فلا تحويل في مسائل هذا الموضوع؛ استعمل قيم <span class="m">sin</span> و <span class="m">tan</span> المعطاة في السؤال.</li></ul>
+</section>
+<section>
+<h2>طريقة الحل خطوة خطوة</h2>
+<ul><li>إذا أُعطيت الزاوية الحرجة<span class="m">: n = 1 / sin θc</span> أولاً.</li><li>زاوية الاستقطاب<span class="m">: tan θp = n</span>، ثم نجد <span class="m">θp</span> من قيمة <span class="m">tan</span> المعطاة.</li><li>إذا أُعطيت زاوية الاستقطاب: نعوضها في <span class="m">tan θp = n</span> فنجد <span class="m">n</span> مباشرة.</li><li>تحقق: الزاوية بين المنعكس والمنكسر عند <span class="m">θp</span> تساوي <span class="m">90°</span>.</li></ul>
+</section>
+<section>
+<h2>التنبيهات</h2>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>زاوية السقوط التي يصبح عندها الشعاع المنعكس مستقطباً كلياً هي زاوية الاستقطاب <span class="m">θp</span>.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>استعمل قيم الدوال المعطاة<span class="m">: sin 34.4° = 0.565</span> و <span class="m">tan 60.5° = 1.77</span> و <span class="m">tan 48° = 1.110</span>.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا سقط الضوء عمودياً على السطح (زاوية السقوط صفر) لا يحصل استقطاب بالانعكاس.</div>
+<div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. «الشعاع المنعكس أصبح مستقطباً كلياً عند زاوية سقوط <span class="m">56°</span>». معامل الانكسار:</div><div class="qo"><button data-ok="0">a) <span class="m">sin 56°</span></button><button data-ok="1">b) <span class="m">tan 56°</span></button><button data-ok="0">c) <span class="m">1/sin 56°</span></button><button data-ok="0">d) <span class="m">cos 56°</span></button></div><div class="qw">✓ زاوية السقوط هي <span class="m">θp</span>، و <span class="m">n = tan θp</span>.</div></div></div>
+</section>
+<nav><a href="../18/">→ الصفحة 18</a><a href="../20/">الصفحة 20 ←</a></nav>
+</main>
+<footer>شرح ملزمة الواجبات · أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 19 من ملزمة واجبات الفصل الخامس. الموضوع الرابع: التحويلات وطريقة الحل والتنبيهات.
+مسائل الاستقطاب قصيرة، والخطوة الأهم أن تعرف من أين تأتي بمعامل الانكسار.
+القانون الخامس: التحويلات.
+1 nm = 10⁻⁹ m (الضوء المرئي من نحو 400 nm للبنفسجي إلى 700 nm للأحمر).
+الزوايا بالدرجات ومعامل الانكسار بلا وحدة، فلا تحويل في مسائل هذا الموضوع؛ استعمل قيم sin و tan المعطاة في السؤال.
+طريقة الحل خطوة خطوة.
+إذا أُعطيت الزاوية الحرجة: n = 1 / sin θc أولاً.
+زاوية الاستقطاب: tan θp = n، ثم نجد θp من قيمة tan المعطاة.
+إذا أُعطيت زاوية الاستقطاب: نعوضها في tan θp = n فنجد n مباشرة.
+تحقق: الزاوية بين المنعكس والمنكسر عند θp تساوي 90°.
+التنبيهات.
+ملاحظة للامتحان: زاوية السقوط التي يصبح عندها الشعاع المنعكس مستقطباً كلياً هي زاوية الاستقطاب θp.
+ملاحظة للامتحان: استعمل قيم الدوال المعطاة: sin 34.4° = 0.565 و tan 60.5° = 1.77 و tan 48° = 1.110.
+ملاحظة للامتحان: إذا سقط الضوء عمودياً على السطح (زاوية السقوط صفر) لا يحصل استقطاب بالانعكاس.</script>
+<script>
+const btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,speaking=false;
+const txt=document.getElementById('say').textContent;speechSynthesis.getVoices();
+function chunks(t){const out=[];let cur='';for(const s of t.split(/(?<=[.؟!:\n])/)){if((cur+s).length>220){if(cur)out.push(cur);cur=s}else cur+=s}if(cur)out.push(cur);return out}
+function tts(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const cs=chunks(txt);cs.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ if(i==cs.length-1)u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u)});speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else tts()};
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];if(speaking){speechSynthesis.cancel();tts()}};
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+document.querySelectorAll('.sol .show').forEach(b=>b.onclick=()=>{const s=b.closest('.sol');s.classList.toggle('hidden');b.textContent=s.classList.contains('hidden')?'👁 أظهر الحل':'🙈 أخفِ الحل'});
+</script>
+</body></html>
