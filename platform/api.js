@@ -1,9 +1,11 @@
 // طبقة البيانات: وضعان بنفس الواجهة
-//  - live: Supabase (الحسابات والدرجات والكارتات على الخادم)
+//  - php: خادم «فهم» (server/api.php) على fahmiq.com: الحسابات والدرجات والتقدم والكارتات والفصول المدفوعة
+//  - live: Supabase (قديم، احتياطي)
 //  - demo: كل شيء في ذاكرة الهاتف، لتجربة المنصة قبل ربط الخادم
 (function () {
   const C = window.PLATFORM_CONFIG || {};
   const LIVE = !!(C.supabaseUrl && C.supabaseAnonKey);
+  let PHP = false; try { PHP = C.backend === "php" && ((C.phpHosts || []).includes(location.hostname) || localStorage.getItem("fahm-php") === "1"); } catch (e) {}
   const ALL = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
   // أرقام عربية/فارسية إلى لاتينية، والهاتف العراقي إلى صيغة واحدة 07XXXXXXXXX
@@ -26,6 +28,11 @@
   async function getC(kind, ch) {
     const W = window.CONTENT;
     if (W) return kind === "quiz" ? W["ch" + ch] : (W[kind] || {})["ch" + ch] || (kind === "problems" ? { ch, items: [] } : undefined);
+    if (PHP && !FREE.includes(+ch)) {
+      // الفصل المدفوع من الخادم بعد التحقق من الاشتراك؛ وإن لم يُرفع بعد إلى الخادم يُقرأ من الموقع مؤقتاً
+      try { return await php.call("content", { ch: +ch, kind }); }
+      catch (e) { if (e.status !== 404) throw e; }
+    }
     if (LIVE && C.protectedContent && !FREE.includes(+ch)) {
       if (!sess) throw new Error("سجّل الدخول أولاً");
       return http("/functions/v1/chapter-content", { method: "POST", body: JSON.stringify({ ch: +ch, kind }) });
@@ -114,6 +121,46 @@
     content,
   };
 
+
+  /* ------------------------------ php: خادم «فهم» ------------------------------ */
+  const PK = "fahm-session";
+  let ps = null; try { ps = JSON.parse(localStorage.getItem(PK) || "null"); } catch (e) {}
+  const psave = (s) => { ps = s; s ? localStorage.setItem(PK, JSON.stringify(s)) : localStorage.removeItem(PK); };
+  const php = {
+    mode: "live", backend: "php",
+    async call(a, body) {
+      const h = { "Content-Type": "application/json" }; if (ps) h.Authorization = "Bearer " + ps.token;
+      let r; try { r = await fetch((C.apiUrl || "server/api.php") + "?a=" + a, { method: "POST", headers: h, body: JSON.stringify(body || {}) }); }
+      catch (e) { throw new Error("لا يوجد اتصال بالإنترنت"); }
+      let j = null; try { j = await r.json(); } catch (e) {}
+      if (r.status === 401 && ps) { psave(null); }
+      if (!r.ok) { const er = new Error((j && j.error) || "حدث خطأ في الخادم، حاول مرة أخرى"); er.status = r.status; throw er; }
+      return j;
+    },
+    user: () => (ps && ps.user) || null,
+    async schoolLogin(a) { const j = await this.call("school", a); if (j.need_pin) return j; psave(j); return j.user; },
+    async signUp(a) { const j = await this.call("signup", a); psave(j); return j.user; },
+    async signIn(a) { const j = await this.call("signin", a); psave(j); return j.user; },
+    async setup(a) { const j = await this.call("setup", a); psave(j); return j.user; },
+    status: () => php.call("status"),
+    async signOut() { try { await this.call("signout"); } catch (e) {} psave(null); },
+    chapters: () => php.call("chapters"),
+    redeem: (code) => php.call("redeem", { code }),
+    saveAttempt: (a) => php.call("attempt", a),
+    myAttempts: () => php.call("attempts"),
+    teacherOverview: () => php.call("overview"),
+    weekly: () => php.call("weekly"),
+    roster: async () => (ps && ps.user && ps.user.kind === "teacher" ? php.call("roster") : null),
+    rosterPut: (sections) => php.call("roster_put", { sections }),
+    contentPut: (ch, kind, data) => php.call("content_put", { ch, kind, data }),
+    contentList: () => php.call("content_list"),
+    makeCards: (count, plan, chapter, batch, seller) => php.call("make_cards", { count, plan, chapter, batch, seller }),
+    // التقدم (المستوى والبطاقات والأيام) يُحفظ على الخادم أيضاً ليبقى عند تغيير الهاتف
+    pullProg: () => php.call("progress_get"),
+    pushProg: (data) => php.call("progress_put", { data }),
+    content,
+  };
+
   /* ------------------------------ demo ------------------------------ */
   const DK = "plat-demo";
   const load = () => {
@@ -196,7 +243,7 @@
     async signOut() {},
   };
 
-  window.API = C.classroom ? classroom : LIVE ? live : demo;
+  window.API = C.classroom ? classroom : PHP ? php : LIVE ? live : demo;
   window.API.index = async () => (window.CONTENT ? window.CONTENT.index : (await fetch("content/index.json")).json());
   // بنك «أسئلة اليوم» (أسئلة الملزمة مصنفة بالمواضيع)
   window.API.bank = (ch) => getC("bank", ch);

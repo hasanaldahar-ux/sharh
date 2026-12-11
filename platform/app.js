@@ -27,7 +27,7 @@
 
   function header() {
     const u = A.user();
-    $("#demo").hidden = A.mode !== "demo";
+    $("#demo").hidden = true; // ملاحظة الوضع التجريبي تظهر في «حسابي» فقط
     if (A.mode === "classroom") { $("#who").innerHTML = '<span class="small">نسخة الصف · تعمل بدون إنترنت</span>'; return; }
     $("#who").innerHTML = u ? esc(u.kind === "teacher" ? "الأستاذ" : u.name.split(" ")[0]) + ' <button id="out">خروج</button>' : "";
     const o = $("#out"); if (o) o.onclick = async () => { await A.signOut(); go("#/login"); };
@@ -39,7 +39,21 @@
       <p class="mute">الشرح التفاعلي، والمختبرات، والامتحانات، في مكان واحد</p></div>
       <div class="gate">
         <a href="#/public"><b>الدخول برقم الهاتف</b><span>سجّل برقم هاتفك، والفصل الأول مجاني للتجربة</span></a>
-      </div>`;
+      </div><p class="small center" id="setupL" hidden><a href="#/setup">إعداد حساب الأستاذ (أول مرة)</a></p>`;
+    if (A.status) A.status().then((r) => { if (!r.ready && $("#setupL")) $("#setupL").hidden = false; }).catch(() => {});
+  }
+
+  // أول تشغيل على الخادم: إنشاء حساب الأستاذ برمز الإعداد الموجود في مجلد البيانات
+  function pageSetup() {
+    if (!A.setup) return go("#/login");
+    view.innerHTML = `<h1>إعداد حساب الأستاذ</h1><p class="mute">مرة واحدة فقط. رمز الإعداد تجده في الملف SETUP-CODE.txt داخل مجلد بيانات المنصة على الخادم.</p>
+      <div id="err" class="err" hidden></div>
+      <form id="f" class="card"><label>رمز الإعداد<input id="code" class="ltr" required></label><label>الاسم<input id="name" value="الأستاذ عبد الحسن الدهر"></label>
+      <label>رقم الهاتف<input id="phone" class="ltr" inputmode="tel" required></label><label>كلمة المرور (٨ أحرف على الأقل)<input id="pw" type="password" class="ltr" minlength="8" required></label>
+      <button class="btn block">إنشاء حساب الأستاذ</button></form>`;
+    $("#f").onsubmit = async (e) => { e.preventDefault(); const b = e.target.querySelector("button"); busy(b, true);
+      try { await A.setup({ code: $("#code").value, name: $("#name").value, phone: $("#phone").value, password: $("#pw").value }); go("#/teacher"); }
+      catch (x) { $("#err").textContent = x.message; $("#err").hidden = false; } finally { busy(b, false); } };
   }
 
   function pageSchool() {
@@ -176,7 +190,17 @@
   const day = (d) => (d || new Date()).toISOString().slice(0, 10);
   const PK = () => "plat-prog:" + ((A.user() || {}).id || "x");
   function prog() { const p = loadJ(PK(), {}); p.days = p.days || {}; p.m = p.m || {}; p.box = p.box || {}; p.wrong = p.wrong || {}; p.goal = p.goal || 10; return p; }
-  const saveP = (p) => saveJ(PK(), p);
+  // يُحفظ في الهاتف فوراً، وعلى الخادم بعد ثانيتين من آخر تغيير (ليبقى التقدم عند تغيير الهاتف)
+  let pushT = null;
+  const saveP = (p) => { p.ts = Date.now(); saveJ(PK(), p); if (A.pushProg) { clearTimeout(pushT); pushT = setTimeout(() => A.pushProg(prog()).catch(() => {}), 2000); } };
+  let pulled = false;
+  async function pullProg() {
+    if (pulled || !A.pullProg || !A.user()) return; pulled = true;
+    try { const r = await A.pullProg(); const loc = loadJ(PK(), null);
+      if (r && r.data && (!loc || (r.data.ts || 0) > (loc.ts || 0))) saveJ(PK(), r.data);
+      else if (loc && (!r || !r.data || (loc.ts || 0) > (r.data.ts || 0))) A.pushProg(loc).catch(() => {});
+    } catch (e) { pulled = false; }
+  }
   function did(n) { const p = prog(); p.days[day()] = (p.days[day()] || 0) + (n || 1); saveP(p); }
   function streak(p) { let s = 0, d = new Date(); if (!p.days[day(d)]) d.setDate(d.getDate() - 1); while (p.days[day(d)]) { s++; d.setDate(d.getDate() - 1); } return s; }
   function rate(q, ch, s) { // s: 2 صح، 1 جزئياً، 0 خطأ
@@ -299,14 +323,15 @@
       <a class="hero2" href="${esc(last.href)}"><small>${p.last ? "أكمل من حيث توقفت" : "ابدأ من هنا"}</small><b>${esc(fixT(last.title))}</b><div class="bar"><i style="width:${lastPct}%"></i></div><span class="go">${ar(lastPct)}٪ من الفصل · متابعة ←</span></a>
       ${cls ? "" : `<div class="duo"><div class="box">${ringSvg(today, p.goal)}<div><small>هدف اليوم</small><b>${ar(Math.min(today, p.goal))} من ${ar(p.goal)}</b></div></div>
         <div class="box"><div><small>${exam != null ? "إلى الامتحان الوزاري" : "مواضيع أتقنتها"}</small><b style="color:var(--sage)">${exam != null ? ar(exam) + " يوماً" : ar(mastered)}</b></div></div></div>`}
+      ${!cls && u.kind !== "teacher" && !Object.keys(p.days).length ? `<a class="task diag" href="#/quiz/mix/mcq">${IC.target}<div><small>أول خطوة لك في «فهم»</small><b>اختبار تحديد المستوى: ١٠ أسئلة سريعة</b></div><span class="go">ابدأ</span></a>` : ""}
       ${task ? `<a class="task" href="#/practice/${task.ch}/${encodeURIComponent(task.t)}">${IC.bolt}<div><small>${task.touched ? "مهمة اليوم: أضعف مواضيعك" : "مهمة اليوم: موضوع جديد"}</small><b>${esc(task.title)}</b></div><span class="go">ابدأ</span></a>` : ""}
       ${dp ? `<a class="task" href="#/prob/${dp.ch}/all/${dp.it.id}">${IC.calc}<div><small>${dpDone ? "مسألة اليوم · حللتها اليوم" : "مسألة اليوم · " + chN(dp.ch)}</small><b>${esc(dp.it.title)}</b></div><span class="go">${dpDone ? "أعد" : "حلّ"}</span></a>` : ""}
       ${due ? `<a class="task" href="#/practice/due">${IC.cards}<div><small>بطاقات حان وقت مراجعتها</small><b>${ar(due)} بطاقة</b></div><span class="go">راجع</span></a>` : ""}
       ${needCard ? `<a class="act" href="#/activate">${IC.card}<span><b>فعّل كارت الاشتراك</b><span>اشترِ الكارت من المكتبة واكتب رقمه لتفتح بقية الفصول</span></span></a>` : ""}
       <div class="tiles">
-        <a class="tile" href="#/path">${IC.path}<b>المسار</b><small>${ar(idx.length)} فصول، موضوعاً بعد موضوع</small></a>
+        ${cls ? `<a class="tile" href="#/path">${IC.path}<b>المسار</b><small>${ar(idx.length)} فصول، موضوعاً بعد موضوع</small></a>
         <a class="tile" href="#/lab">${IC.atom}<b>المختبر</b><small>كل التجارب الحية</small></a>
-        <a class="tile" href="#/train">${IC.bolt}<b>التدريب</b><small>اختبار سريع وبطاقات ووزاري</small></a>
+        <a class="tile" href="#/train">${IC.bolt}<b>التدريب</b><small>اختبار سريع وبطاقات ووزاري</small></a>` : ""}
         <a class="tile" href="#/exams">${IC.exam}<b>الامتحانات</b><small>بوقت ودرجة</small></a>
         ${canToday() ? `<a class="tile" href="#/today">${IC.target}<b>أسئلة اليوم</b><small>أسئلة شفوية لطلاب الشعبة</small></a>` : ""}
         ${u.kind === "teacher" ? `<a class="tile" href="#/teacher">${IC.chart}<b>لوحة الأستاذ</b><small>الطلاب والدرجات والكارتات</small></a>` : ""}
@@ -468,6 +493,7 @@
     const B = [["أول اختبار", atts.length > 0 || answered > 0, IC.star], ["٧ أيام متتالية", st >= 7, IC.fire.replace("<svg", '<svg style="color:var(--gold)"')], ["١٠٠ سؤال", answered >= 100, IC.target], ["إتقان فصل", pcts.some((x) => x >= 75), IC.path], ["درجة كاملة", atts.some((a) => a.score === a.total), IC.exam]];
     const theme = localStorage.getItem("plat-theme") === "dark", big = localStorage.getItem("plat-big") === "1";
     view.innerHTML = `<h1>${cls ? "الإعدادات" : esc(u.kind === "teacher" ? "الأستاذ" : u.name)}</h1>
+      ${A.mode === "demo" ? `<p class="demo-note">وضع تجريبي: الحسابات والدرجات محفوظة في هذا الهاتف فقط.</p>` : ""}
       ${cls ? "" : `<div class="stats"><div><b>${ar(answered)}</b>سؤالاً أجبت عنه</div><div><b>${ar(st)}</b>أيام متتالية</div><div><b>${ar(atts.length)}</b>اختباراً</div></div>
       <h2>تقدّمي في الفصول</h2><div class="card">${idx.map((c, i) => `<div class="chb"><div class="prog"><span>${ar(c.ch)}. ${esc(c.title)}</span><span>${open.includes(c.ch) ? ar(pcts[i]) + "٪" : IC.lock}</span></div><div class="bar"><i style="width:${pcts[i]}%"></i></div></div>`).join("")}</div>
       <h2>الأوسمة</h2><div class="badges">${B.map(([t, g, i]) => `<div class="badge${g ? " got" : ""}">${i}${t}</div>`).join("")}</div>`}
@@ -591,13 +617,39 @@
       <h2>طباعة كارتات اشتراك</h2>
       <form id="fc" class="card"><div class="row">
         <label>النوع<select id="plan"><option value="year">كارت السنة (كل الفصول)</option><option value="chapter">كارت فصل واحد</option></select></label>
-        <label id="chw" hidden>الفصل<select id="chap">${idx.map((c) => `<option value="${c.ch}">${ar(c.ch)}. ${esc(c.title)}</option>`).join("")}</select></label>
+        <label id="chw" hidden>الفصل<select id="chap">${idx.map((c) => `<option value="${c.ch}">${chN(c.ch)}: ${esc(c.title)}</option>`).join("")}</select></label>
         <label>العدد<input id="cnt" type="number" min="1" max="500" value="10" class="ltr"></label></div>
         <div class="row"><label>اسم الدفعة<input id="batch" value="دفعة ${new Date().toLocaleDateString("ar-IQ")}"></label><label>المكتبة أو المندوب<input id="seller" placeholder="مثلاً: مكتبة النور، الكرادة"></label></div>
         <button class="btn" id="mk">إنشاء الكارتات وطباعتها</button></form>
+      <div id="wk"></div>
+      ${A.contentPut ? `<h2>رفع المحتوى إلى الخادم</h2><div class="card">
+        <p class="small mute">الفصول المدفوعة تُحفظ على الخادم فقط ولا تظهر إلا لمن فعّل الكارت. اختر مجلد «content-bucket» (فيه ch2 … ch9، وفي كل واحد quiz.json و bank.json و problems.json).</p>
+        <input type="file" id="cdir" webkitdirectory multiple><p class="small" id="cst"></p>
+        <p class="small mute">أسماء الطلاب حسب الشعب (لأسئلة اليوم): اختر ملف roster.js من نسخة الصف. تبقى الأسماء على الخادم ولا يراها غير الأستاذ.</p>
+        <input type="file" id="rfile" accept=".js,.json"><p class="small" id="rst"></p></div>` : ""}
       <h2>طلاب المدرسة</h2>${table(school)}
       <h2>طلاب من العراق</h2>${table(pub)}`;
     $("#plan").onchange = () => ($("#chw").hidden = $("#plan").value !== "chapter");
+    if (A.weekly) A.weekly().then((w) => {
+      const pc = (x) => (x == null ? "—" : ar(x) + "٪");
+      $("#wk").innerHTML = `<h2>تقرير الأسبوع</h2><div class="card"><p>نشط هذا الأسبوع <b>${ar(w.active)}</b> من ${ar(w.students)} طالباً. الكارتات: ${ar(w.cards.used || 0)} مفعّل من ${ar(w.cards.made || 0)}، منها ${ar(w.cards.week || 0)} هذا الأسبوع.</p>
+        ${w.by_chapter.length ? `<div class="tw"><table><tr><th>الفصل</th><th>اختبارات</th><th>المعدل</th></tr>${w.by_chapter.map((r) => `<tr><td>${chN(r.chapter)}</td><td>${ar(r.n)}</td><td${r.pct < 50 ? ' style="color:var(--no);font-weight:700"' : ""}>${pc(r.pct)}</td></tr>`).join("")}</table></div>` : `<p class="mute">لا اختبارات هذا الأسبوع.</p>`}
+        ${w.inactive.length ? `<p class="small"><b>انقطعوا أكثر من أسبوع:</b> ${w.inactive.map((r) => esc(r.name) + (r.section ? " (" + esc(r.section) + ")" : "")).join("، ")}</p>` : ""}</div>`;
+    }).catch(() => {});
+    if ($("#cdir")) $("#cdir").onchange = async (e) => {
+      const fs = [...e.target.files].filter((f) => /ch([1-9])[\/](quiz|bank|problems)\.json$/.test(f.webkitRelativePath || f.name)); let ok = 0;
+      if (!fs.length) { $("#cst").textContent = "لم أجد ملفات بالشكل ch2/quiz.json"; return; }
+      for (const f of fs) { const m = /ch([1-9])[\/](quiz|bank|problems)\.json$/.exec(f.webkitRelativePath || f.name);
+        $("#cst").textContent = "جارٍ رفع " + m[0] + " …";
+        try { await A.contentPut(+m[1], m[2], JSON.parse(await f.text())); ok++; } catch (x) { toast(m[0] + ": " + x.message); } }
+      $("#cst").textContent = "رُفع " + ar(ok) + " من " + ar(fs.length) + " ملفاً ✓";
+    };
+    if ($("#rfile")) $("#rfile").onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      try { const t = await f.text(), j = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+        const r = await A.rosterPut(j.sections || []); SRV = null; $("#rst").textContent = "حُفظت أسماء " + ar(r.count) + " طالباً ✓"; }
+      catch (x) { $("#rst").textContent = "تعذّر: " + x.message; }
+    };
     $("#fc").onsubmit = async (e) => {
       e.preventDefault(); const b = $("#mk"); busy(b, true);
       try {
@@ -769,9 +821,10 @@
     const parts = h.slice(2).split("?")[0].split("/");
     const u = A.user();
     header();
-    const pub = ["login", "school", "public", ""];
+    const pub = ["login", "school", "public", "setup", ""];
     if (!u && !pub.includes(parts[0])) { if (parts[0] === "activate") sessionStorage.setItem("afterLogin", h); return go("#/login"); }
     if (u && pub.includes(parts[0])) return go("#/home");
+    if (u) await pullProg();
     window.scrollTo(0, 0);
     nav(u ? NAVOF[parts[0]] || "home" : null);
     view.style.animation = "none"; void view.offsetWidth; view.style.animation = "";
@@ -781,6 +834,7 @@
         case "": case "login": return pageLogin();
         case "school": return pageSchool();
         case "public": return pagePublic();
+        case "setup": return pageSetup();
         case "home": return await pageHome();
         case "path": return await pagePath();
         case "ch": return await pageChapter(+parts[1]);

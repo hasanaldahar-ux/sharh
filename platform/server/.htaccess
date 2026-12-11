@@ -1,0 +1,10 @@
+# تمرير ترويسة الجلسة إلى PHP، ومنع عرض أي ملف آخر في هذا المجلد
+CGIPassAuth On
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+<FilesMatch "^(?!api\.php$).*$">
+Require all denied
+</FilesMatch>
