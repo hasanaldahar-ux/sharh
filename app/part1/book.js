@@ -7,6 +7,8 @@
   fit(); addEventListener('resize', fit);
   const sel = document.getElementById('chsel');
   if (sel) sel.onchange = () => { const m0 = /^N(\d)/.exec(sel.value); if (m0 && window.__fillTopics) window.__fillTopics(true, m0[1]); const p = document.querySelector('.pg[data-src="' + sel.value + '"]'); if (p) p.scrollIntoView({behavior: 'smooth'}); sel.value = ''; };
+  // فتح فصل مباشرة من رابط مثل part1/#N2P03.dc.html (تستعمله منصة الفيزياء)
+  const h0 = decodeURIComponent(location.hash.slice(1)); if (sel && /^N\d/.test(h0) && sel.querySelector('option[value="' + h0 + '"]')) setTimeout(() => { sel.value = h0; sel.onchange(); }, 400);
   const norm = s => s.replace(/\s+/g, ' ').trim();
   // ---- chapter topics menu ----
   const tp = document.getElementById('tpsel'), TOP = [];
