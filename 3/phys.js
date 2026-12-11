@@ -811,7 +811,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         const vy = cy - hPl / 2 - 50; g.strokeStyle = '#64748b'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(xL - 4, cy - hPl / 2); g.lineTo(xL - 4, vy); g.lineTo(cx - 24, vy); g.moveTo(cx + 24, vy); g.lineTo(xR + 4, vy); g.lineTo(xR + 4, cy - hPl / 2); g.stroke();
         g.beginPath(); g.arc(cx, vy, 24, 0, 7); g.fillStyle = '#0b1023'; g.fill(); g.strokeStyle = '#4ade80'; g.lineWidth = 2; g.stroke(); H.text(g, 'V', cx, vy + 9, { s: 11, c: '#4ade80' }); H.text(g, dv.toFixed(0), cx, vy - 5, { s: 13, c: '#4ade80', dir: 'ltr' });
         H.text(g, 'd', cx, cy + hPl / 2 + 16, { s: 13, c: '#cbd5ff', dir: 'ltr' }); H.arrow(g, cx - 10, cy + hPl / 2 + 16, xL + 2, cy + hPl / 2 + 16, '#94a3b8', 1, 5); H.arrow(g, cx + 10, cy + hPl / 2 + 16, xR - 2, cy + hPl / 2 + 16, '#94a3b8', 1, 5);
-        if (S.ins > 0.05) H.text(g, 'E⃗k = E⃗ + E⃗d', cx, cy - hPl / 2 - 12, { s: 12, c: '#c4b5fd', dir: 'ltr' });
+        if (S.ins > 0.05) H.text(g, 'Ek = E − Ed', cx, cy - hPl / 2 - 12, { s: 12, c: '#c4b5fd', dir: 'ltr' });
         M.C.textContent = fmtC(C()); M.Q.textContent = fmtQ(S.Q); M.V.textContent = dv.toFixed(1) + ' V'; M.E.textContent = fmtE(E); M.U.textContent = fmtJ(0.5 * C() * dv * dv);
         api.cap(cap());
         const P = H.plot(G, { x0: Math.max(0, S.t - 12), x1: Math.max(12, S.t), y0: 0, y1: Math.max(10, ...hist.map(p => p[1])) * 1.15, xl: 't (s)', yl: 'ΔV (V)' });

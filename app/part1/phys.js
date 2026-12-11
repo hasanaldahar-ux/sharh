@@ -838,7 +838,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         }
         H.text(g, S.conn ? 'الخطوة 1: شحن المتسعة بربطها بالبطارية' : 'الخطوة 2: فُصلت البطارية ورُبط بدلها فولطميتر بين الصفيحتين', cx, yTop - 52, { s: 14, c: '#facc15' });
         H.text(g, 'd', cx, cy + hPl / 2 + 16, { s: 13, c: '#cbd5ff', dir: 'ltr' }); H.arrow(g, cx - 10, cy + hPl / 2 + 16, xL + 2, cy + hPl / 2 + 16, '#94a3b8', 1, 5); H.arrow(g, cx + 10, cy + hPl / 2 + 16, xR - 2, cy + hPl / 2 + 16, '#94a3b8', 1, 5);
-        if (S.ins > 0.05) H.text(g, 'E⃗k = E⃗ + E⃗d', cx, cy - hPl / 2 - 12, { s: 12, c: '#c4b5fd', dir: 'ltr' });
+        if (S.ins > 0.05) H.text(g, 'Ek = E − Ed', cx, cy - hPl / 2 - 12, { s: 12, c: '#c4b5fd', dir: 'ltr' });
         if (S.ins > 0.5) H.text(g, m[4] === 'p' ? (S.al > 0.8 ? 'جزيئات قطبية: اصطفّت ثنائيات القطب مع المجال' : 'جزيئات قطبية: ثنائيات قطب دائمية تدور لتصطف مع المجال') : (S.al > 0.3 ? 'جزيئات غير قطبية: تحوّل كل جزيء إلى ثنائي قطب كهربائي' : 'جزيئات غير قطبية: مركز الشحنة الموجبة ينطبق على مركز السالبة'), cx, cy + hPl / 2 + 40, { s: 13, c: m[4] === 'p' ? '#7dd3fc' : '#c4b5fd' });
         M.C.textContent = fmtC(C()); M.Q.textContent = fmtQ(S.Q); M.V.textContent = dv.toFixed(1) + ' V'; M.E.textContent = fmtE(E); M.U.textContent = fmtJ(0.5 * C() * dv * dv);
         api.cap(cap());
