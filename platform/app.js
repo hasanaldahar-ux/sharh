@@ -432,7 +432,7 @@
     const base = (C.bookBase || "../app/") + "part1/";
     toast("جارٍ تجهيز التجربة…");
     // ثنائي الأبعاد: يُفتح على جزء الموضوع وحده (only) بعنوان الموضوع
-    try { if (is3d) { await loadJs(base + "lab3d.js"); LAB3D.open(name, mode || undefined); } else { await loadJs(base + "phys.js"); PHYS.open(name, mode ? { mode, only: 1, title } : null); } $("#toast").hidden = true; }
+    try { if (is3d) { await loadJs(base + "lab3d.js"); LAB3D.open(name, mode || undefined); } else { await loadJs(base + "phys.js"); PHYS.open(name, mode ? { mode, only: 1, title, sub: "محاكاة تفاعلية" } : null); } $("#toast").hidden = true; }
     catch (e) { toast(e.message); }
   }
 
