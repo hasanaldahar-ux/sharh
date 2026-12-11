@@ -38,7 +38,7 @@
     view.innerHTML = `<div class="hero"><img src="logo.png" alt=""><h1>أهلاً بك في منصة الفيزياء</h1>
       <p class="mute">الشرح التفاعلي، والمختبرات، والامتحانات، في مكان واحد</p></div>
       <div class="gate">
-        <a href="#/public"><b>📱 الدخول برقم الهاتف</b><span>سجّل برقم هاتفك، والفصل الأول مجاني للتجربة</span></a>
+        <a href="#/public"><b>الدخول برقم الهاتف</b><span>سجّل برقم هاتفك، والفصل الأول مجاني للتجربة</span></a>
       </div>`;
   }
 
@@ -135,6 +135,7 @@
   /* ------------------------- الرئيسية ------------------------- */
   /* ===================== التصميم الجديد: الأيقونات والتقدم والتنقل ===================== */
   const IC = {
+    lock: '<svg class="ic lk" viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" aria-label="مقفل"><g class="c1"><rect x="11" y="21" width="26" height="20" rx="4"/><path d="M17 21v-5a7 7 0 0 1 14 0v5"/></g></svg>',
     sun: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><g class="c2"><circle cx="24" cy="24" r="9"/><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.5 10.5l3.5 3.5M34 34l3.5 3.5M10.5 37.5l3.5-3.5M34 14l3.5-3.5"/></g></svg>',
     path: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><g class="c1"><path d="M10 40c0-8 8-8 14-14s4-14 14-14"/><circle cx="10" cy="40" r="4"/><circle cx="24" cy="26" r="4"/><circle cx="38" cy="12" r="4"/></g></svg>',
     atom: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.4" aria-hidden="true"><circle class="f3" cx="24" cy="24" r="3.5"/><g class="c3 orbit"><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/></g></svg>',
@@ -233,7 +234,7 @@
     const cur = idx.findIndex((c, i) => open.includes(c.ch) && pcts[i] < 75);
     view.innerHTML = `<h1>المسار</h1><p class="mute">الفصول التسعة بالترتيب. افتح الفصل لترى مواضيعه.</p>
       <div class="path">${idx.map((c, i) => { const lock = !open.includes(c.ch), lv = Math.min(4, Math.floor(pcts[i] / 25));
-        return `<a class="pn l${lv}${i === cur ? " cur" : ""}" href="${lock ? "#/activate" : "#/ch/" + c.ch}"><span class="dot">${lock ? "🔒" : ar(c.ch)}</span><span class="tx"><b>${esc(c.title)}</b><small>${lock ? "يُفتح بالكارت" : ar(pcts[i]) + "٪ إتقان"}</small></span></a>`; }).join("")}</div>`;
+        return `<a class="pn l${lv}${i === cur ? " cur" : ""}" href="${lock ? "#/activate" : "#/ch/" + c.ch}"><span class="dot">${lock ? IC.lock : ar(c.ch)}</span><span class="tx"><b>${esc(c.title)}</b><small>${lock ? "يُفتح بالكارت" : ar(pcts[i]) + "٪ إتقان"}</small></span></a>`; }).join("")}</div>`;
   }
 
   async function pageChapter(ch) {
@@ -379,13 +380,13 @@
     const theme = localStorage.getItem("plat-theme") === "dark", big = localStorage.getItem("plat-big") === "1";
     view.innerHTML = `<h1>${cls ? "الإعدادات" : esc(u.kind === "teacher" ? "الأستاذ" : u.name)}</h1>
       ${cls ? "" : `<div class="stats"><div><b>${ar(answered)}</b>سؤالاً أجبت عنه</div><div><b>${ar(st)}</b>أيام متتالية</div><div><b>${ar(atts.length)}</b>اختباراً</div></div>
-      <h2>تقدّمي في الفصول</h2><div class="card">${idx.map((c, i) => `<div style="margin:6px 0"><div class="prog"><span>${ar(c.ch)}. ${esc(c.title)}</span><span>${open.includes(c.ch) ? ar(pcts[i]) + "٪" : "🔒"}</span></div><div class="bar"><i style="width:${pcts[i]}%"></i></div></div>`).join("")}</div>
+      <h2>تقدّمي في الفصول</h2><div class="card">${idx.map((c, i) => `<div class="chb"><div class="prog"><span>${ar(c.ch)}. ${esc(c.title)}</span><span>${open.includes(c.ch) ? ar(pcts[i]) + "٪" : IC.lock}</span></div><div class="bar"><i style="width:${pcts[i]}%"></i></div></div>`).join("")}</div>
       <h2>الأوسمة</h2><div class="badges">${B.map(([t, g, i]) => `<div class="badge${g ? " got" : ""}">${i}${t}</div>`).join("")}</div>`}
       ${u.kind === "public" ? `<h2>الاشتراك</h2><a class="act" href="#/activate">${IC.card}<span><b>تفعيل كارت</b><span>الفصول المفتوحة: ${ar(open.length)} من ٩</span></span></a>` : ""}
       ${u.kind === "teacher" ? `<h2>للأستاذ</h2><a class="act" href="#/teacher">${IC.chart}<span><b>لوحة الأستاذ</b><span>الطلاب ودرجاتهم، وطباعة الكارتات</span></span></a><a class="act" href="#/today">${IC.target}<span><b>أسئلة اليوم</b><span>اختبار شفوي للشعبة</span></span></a>` : ""}
       <h2>الإعدادات</h2><div class="card">
-        <label class="switch"><span>الوضع الليلي</span><input type="checkbox" id="thm" ${theme ? "checked" : ""} style="width:24px;height:24px;min-height:0"></label>
-        <label class="switch"><span>خط أكبر</span><input type="checkbox" id="bigf" ${big ? "checked" : ""} style="width:24px;height:24px;min-height:0"></label>
+        <label class="switch"><span>الوضع الليلي</span><input type="checkbox" id="thm" class="tg" ${theme ? "checked" : ""}></label>
+        <label class="switch"><span>خط أكبر</span><input type="checkbox" id="bigf" class="tg" ${big ? "checked" : ""}></label>
         ${cls ? "" : `<label class="switch"><span>هدف اليوم (عدد الأسئلة)</span><select id="goal" style="width:auto">${[5, 10, 15, 20, 30].map((n) => `<option ${n === p.goal ? "selected" : ""} value="${n}">${ar(n)}</option>`).join("")}</select></label>`}
       </div>
       ${cls ? "" : `<button class="btn ghost block" id="out2">تسجيل الخروج</button>`}`;
