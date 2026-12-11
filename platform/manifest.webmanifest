@@ -1,6 +1,6 @@
 {
- "name": "منصة الفيزياء – أ. عبد الحسن الدهر",
- "short_name": "منصة الفيزياء",
+ "name": "فهم – منصة طلاب العراق",
+ "short_name": "فهم",
  "lang": "ar", "dir": "rtl",
  "start_url": "./", "scope": "./",
  "display": "standalone",

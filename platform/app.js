@@ -35,7 +35,7 @@
 
   /* ------------------------- الدخول ------------------------- */
   function pageLogin() {
-    view.innerHTML = `<div class="hero"><img src="logo.png" alt=""><h1>أهلاً بك في منصة الفيزياء</h1>
+    view.innerHTML = `<div class="hero"><img src="logo.png" alt=""><h1>أهلاً بك في «فهم»</h1>
       <p class="mute">الشرح التفاعلي، والمختبرات، والامتحانات، في مكان واحد</p></div>
       <div class="gate">
         <a href="#/public"><b>الدخول برقم الهاتف</b><span>سجّل برقم هاتفك، والفصل الأول مجاني للتجربة</span></a>
@@ -618,7 +618,7 @@
     view.innerHTML = `<div class="noprint"><p><a href="#/teacher">→ لوحة الأستاذ</a></p><h1>${ar(codes.length)} كارت جاهز للطباعة</h1>
       <p class="mute">كل كارت يُستعمل مرة واحدة. اطبعها، وقصّها، وغطِّ الرقم بملصق فضي قبل البيع.</p>
       <button class="btn" onclick="print()">🖨️ طباعة</button><p></p></div>
-      <div class="sheet">${codes.map((c) => `<div class="kart"><img class="q" src="${qrImg(base + "#/activate?code=" + c)}" alt=""><div><b>منصة الفيزياء · أ. عبد الحسن الدهر</b><small>${esc(what)}</small><code>${fmt(c)}</code><small>امسح الرمز أو اكتب الرقم في «تفعيل الكارت»</small></div></div>`).join("")}</div>`;
+      <div class="sheet">${codes.map((c) => `<div class="kart"><img class="q" src="${qrImg(base + "#/activate?code=" + c)}" alt=""><div><b>فهم · الفيزياء · أ. عبد الحسن الدهر</b><small>${esc(what)}</small><code>${fmt(c)}</code><small>امسح الرمز أو اكتب الرقم في «تفعيل الكارت»</small></div></div>`).join("")}</div>`;
   }
 
   /* ------------------------- أسئلة اليوم (اختبار شفوي في الصف) ------------------------- */

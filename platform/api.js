@@ -15,7 +15,7 @@
     if (!/^07\d{9}$/.test(d)) throw new Error("اكتب رقم الهاتف العراقي كاملاً، مثل 07701234567");
     return d;
   }
-  const phoneEmail = (p) => "p" + normPhone(p) + "@" + (C.emailDomain || "alumaraa-school.com");
+  const phoneEmail = (p) => "p" + normPhone(p) + "@" + (C.emailDomain || "fahmiq.com");
   const normCode = (c) => latin(c).toUpperCase().replace(/[^A-Z0-9]/g, "");
 
   // محتوى الفصول: أسئلة الاختيار (quiz) وبنك الملزمة (bank) والمسائل (problems)

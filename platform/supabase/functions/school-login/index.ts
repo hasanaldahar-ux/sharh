@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
   if (!allowed.includes(st.grade_code)) return reply({ error: "المنصة لطلاب السادس العلمي فقط." }, 403);
 
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-  const email = `s${String(st.student_no).replace(/\D/g, "")}@${Deno.env.get("EMAIL_DOMAIN") ?? "alumaraa-school.com"}`;
+  const email = `s${String(st.student_no).replace(/\D/g, "")}@${Deno.env.get("EMAIL_DOMAIN") ?? "fahmiq.com"}`;
   const password = randomPassword();
   const { data: prof } = await admin.from("profiles").select("id").eq("student_no", st.student_no).maybeSingle();
   let id = prof?.id as string | undefined;
