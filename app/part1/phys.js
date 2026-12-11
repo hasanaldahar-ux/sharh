@@ -758,11 +758,11 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
 
   // ---------------- factors, dielectric, connected vs isolated, breakdown
   function geom(api, ui, pre) {
-    const S = { A: pre.A ?? 200, d: pre.d ?? 2, V: pre.V ?? 120, mat: pre.mat || 'glass', ins: pre.ins ?? 0, conn: pre.conn ?? true, Q: 0, broke: 0, t: 0, insT: pre.ins ?? 0 };
+    const S = { A: pre.A ?? 400, d: pre.d ?? 2, V: pre.V ?? 120, mat: pre.mat || 'glass', ins: pre.ins ?? 0, conn: pre.conn ?? true, Q: 0, broke: 0, t: 0, insT: pre.ins ?? 0 };
     let M; const r1 = ui.row();
     const bConn = ui.button(r1, '', '', () => { S.conn = !S.conn; if (S.conn) S.broke = 0; sync(); });
     const bIns = ui.button(r1, '', 'gold', () => { S.insT = S.insT > 0.5 ? 0 : 1; sync(); });
-    const sA = ui.slider('المساحة المتقابلة A', 20, 400, 5, S.A, v => v + ' cm²', v => { S.A = v; });
+    const sA = ui.slider('المساحة المتقابلة A (بإزاحة إحدى الصفيحتين)', 20, 400, 5, S.A, v => v + ' cm²', v => { S.A = v; });
     const sD = ui.slider('البعد بين الصفيحتين d', 0.2, 8, 0.1, S.d, v => v.toFixed(1) + ' mm', v => { S.d = v; });
     const sV = ui.slider('فولطية البطارية', 0, 2000, 10, S.V, v => v + ' V', v => { S.V = v; });
     ui.select('المادة العازلة', MATS.map(m => [m[0], m[1]]), S.mat, k => { S.mat = k; });
@@ -779,8 +779,8 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       if (S.broke > 0) return `<b>انهيار كهربائي للعازل!</b> المجال تجاوز قوة العزل (${fmtE(m[3])}) فعبرت شرارة خلال العازل وتفرغت المتسعة. لهذا يُكتب على كل متسعة <b>أقصى فرق جهد</b> تعمل عنده.`;
       if (S.conn && S.ins > 0.05) return `المتسعة <b>متصلة بالبطارية</b>: فرق الجهد ثابت (ΔV = ${S.V} V) لثبوت فولطية المصدر، وإدخال العازل <b>يزيد السعة</b> k مرة، فتسحب البطارية <b>شحنة إضافية</b>: Qk = k Q. والمجال يبقى ثابتاً لثبوت ΔV و d.`;
       if (!S.conn && S.ins > 0.05) return `المتسعة <b>مفصولة عن البطارية</b>: الشحنة ثابتة لا تجد طريقاً للخروج. العازل يتولد فيه مجال Ed <b>يعاكس</b> مجال الصفيحتين فيضعفه: Ek = E/k، ف<b>يقل فرق الجهد</b> ΔVk = ΔV/k (هذه تجربة فاراداي) و<b>تزداد السعة</b> Ck = kC.`;
-      if (S.conn) return 'المتسعة متصلة بالبطارية: غيّر <b>المساحة</b> (C ∝ A) أو <b>البعد</b> (C ∝ 1/d) وراقب السعة والشحنة. ثم افصل البطارية وأدخل العازل لترى تجربة فاراداي.';
-      return `المتسعة مفصولة: الشحنة ثابتة (Q = ${fmtQ(S.Q)}). إذا قللت المساحة يزداد فرق الجهد، وإذا زدت البعد يزداد فرق الجهد، لأن ΔV = Q/C. أدخل العازل وراقب الفولطميتر.`;
+      if (S.conn) return 'المتسعة متصلة بالبطارية: أزِح إحدى الصفيحتين جانباً لتغيير <b>المساحة المتقابلة</b> (C ∝ A) أو <b>البعد</b> (C ∝ 1/d) وراقب السعة والشحنة. ثم افصل البطارية وأدخل العازل لترى تجربة فاراداي.';
+      return `المتسعة مفصولة: الشحنة ثابتة (Q = ${fmtQ(S.Q)}). إذا أزحت إحدى الصفيحتين فقلّت المساحة المتقابلة يزداد فرق الجهد، وإذا زدت البعد يزداد فرق الجهد، لأن ΔV = Q/C. أدخل العازل وراقب الفولطميتر.`;
     }
     return {
       step(dt) {
@@ -795,20 +795,28 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       },
       draw(g, w, h) {
         g.clearRect(0, 0, w, h);
-        const cx = w * 0.44, cy = h * 0.42, hPl = Math.min(h * 0.55, 60 + Math.sqrt(S.A) * 14), gap = 30 + S.d * 34;
+        // plates have a FIXED size (400 cm²); the facing area A is changed by sliding the right plate sideways (as in the book)
+        const AMAX = 400, hFull = Math.max(120, Math.min(230, (h - 330) / 2)), sh = hFull * (1 - S.A / AMAX), cx = w * 0.44, gap = 30 + S.d * 34;
+        const yTop = 95, hPl = hFull - sh, cy = yTop + sh + hPl / 2, cyL = yTop + hFull / 2, cyR = yTop + sh + hFull / 2;
         const dv = S.Q / C(), E = dv / (S.d * 1e-3), Evac = S.Q / (EPS * S.A * 1e-4);
         const m = mat();
         const { xL, xR } = drawCap(g, cx, cy, hPl, gap, { ins: S.ins, mat: m, t: S.t, Efrac: Math.min(1, E / 2e5), Eshow: Math.min(1, E / 6e5), qFrac: Math.min(1, S.Q / 2.5e-7) });
+        // non-facing parts of the two plates (no field between them)
+        g.fillStyle = '#cbd5e1'; if (sh > 0.5) { g.fillRect(xL - 8, yTop, 8, sh); g.fillRect(xR, yTop + hFull, 8, sh); }
+        if (sh > 6) { g.setLineDash([5, 4]); g.strokeStyle = 'rgba(148,163,184,.55)'; g.lineWidth = 1; g.strokeRect(xR, yTop, 8, sh); g.setLineDash([]);
+          H.arrow(g, xR + 26, yTop + 4, xR + 26, yTop + sh - 2, '#facc15', 2, 7); H.text(g, 'إزاحة', xR + 52, yTop + sh / 2, { s: 12, c: '#facc15' }); }
+        g.strokeStyle = 'rgba(250,204,21,.7)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(xL - 20, yTop + sh); g.lineTo(xL - 20, yTop + hFull); g.stroke();
+        H.text(g, 'A', xL - 32, cy, { s: 14, c: '#facc15', dir: 'ltr' });
         if (S.broke > 1.6) spark(g, xL, xR, cy, S.t);
-        // circuit: battery on the left/below with switch
-        const yb = cy + hPl / 2 + 70; g.strokeStyle = '#a5b4fc'; g.lineWidth = 2.5;
-        g.beginPath(); g.moveTo(xL - 4, cy); g.lineTo(xL - 60, cy); g.lineTo(xL - 60, yb); g.lineTo(cx - 18, yb); g.moveTo(cx + 18, yb); g.lineTo(xR + 60, yb); g.lineTo(xR + 60, cy); g.lineTo(xR + 4, cy); g.stroke();
+        // circuit: battery below with switch
+        const yb = yTop + 2 * hFull + 50; g.strokeStyle = '#a5b4fc'; g.lineWidth = 2.5;
+        g.beginPath(); g.moveTo(xL - 4, cyL); g.lineTo(xL - 60, cyL); g.lineTo(xL - 60, yb); g.lineTo(cx - 18, yb); g.moveTo(cx + 18, yb); g.lineTo(xR + 80, yb); g.lineTo(xR + 80, cyR); g.lineTo(xR + 4, cyR); g.stroke();
         // switch gap
-        if (!S.conn) { g.fillStyle = '#0b1022'; g.fillRect(xR + 50, cy + 20, 20, 40); g.strokeStyle = '#a5b4fc'; g.beginPath(); g.moveTo(xR + 60, cy + 60); g.lineTo(xR + 85, cy + 30); g.stroke(); H.text(g, 'مفصولة', xR + 100, cy + 45, { s: 12, c: '#fca5a5' }); }
+        if (!S.conn) { g.fillStyle = '#0b1022'; g.fillRect(xR + 70, cyR + 20, 20, 40); g.strokeStyle = '#a5b4fc'; g.beginPath(); g.moveTo(xR + 80, cyR + 60); g.lineTo(xR + 105, cyR + 30); g.stroke(); H.text(g, 'مفصولة', xR + 120, cyR + 45, { s: 12, c: '#fca5a5' }); }
         g.strokeStyle = '#fde68a'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 8, yb - 18); g.lineTo(cx - 8, yb + 18); g.moveTo(cx + 8, yb - 10); g.lineTo(cx + 8, yb + 10); g.stroke();
         H.text(g, '+', cx - 20, yb - 22, { s: 15, c: '#f87171' }); H.text(g, '−', cx + 20, yb - 22, { s: 15, c: '#60a5fa' }); H.text(g, 'بطارية ' + S.V + ' V', cx, yb + 30, { s: 12, c: '#fde68a' });
         // voltmeter on top
-        const vy = cy - hPl / 2 - 50; g.strokeStyle = '#64748b'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(xL - 4, cy - hPl / 2); g.lineTo(xL - 4, vy); g.lineTo(cx - 24, vy); g.moveTo(cx + 24, vy); g.lineTo(xR + 4, vy); g.lineTo(xR + 4, cy - hPl / 2); g.stroke();
+        const vy = yTop - 50; g.strokeStyle = '#64748b'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(xL - 4, yTop); g.lineTo(xL - 4, vy); g.lineTo(cx - 24, vy); g.moveTo(cx + 24, vy); g.lineTo(xR + 4, vy); g.lineTo(xR + 4, yTop + sh); g.stroke();
         g.beginPath(); g.arc(cx, vy, 24, 0, 7); g.fillStyle = '#0b1023'; g.fill(); g.strokeStyle = '#4ade80'; g.lineWidth = 2; g.stroke(); H.text(g, 'V', cx, vy + 9, { s: 11, c: '#4ade80' }); H.text(g, dv.toFixed(0), cx, vy - 5, { s: 13, c: '#4ade80', dir: 'ltr' });
         H.text(g, 'd', cx, cy + hPl / 2 + 16, { s: 13, c: '#cbd5ff', dir: 'ltr' }); H.arrow(g, cx - 10, cy + hPl / 2 + 16, xL + 2, cy + hPl / 2 + 16, '#94a3b8', 1, 5); H.arrow(g, cx + 10, cy + hPl / 2 + 16, xR - 2, cy + hPl / 2 + 16, '#94a3b8', 1, 5);
         if (S.ins > 0.05) H.text(g, 'E⃗k = E⃗ + E⃗d', cx, cy - hPl / 2 - 12, { s: 12, c: '#c4b5fd', dir: 'ltr' });
