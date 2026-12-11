@@ -333,3 +333,28 @@ h1{font-weight:800;letter-spacing:-.015em}
 .top{background:color-mix(in srgb,var(--pn) 92%,transparent)}
 .demo{background:var(--pu3);color:var(--pu)}
 .tag{border-radius:6px}
+
+/* ===== أيقونات بأسلوب Duolingo داخل هوية هوستنكر ===== */
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{align-items:center;text-align:center;padding:16px 6px 14px;gap:8px;box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.tile b{font-size:14.5px;line-height:1.35}
+.tile small{display:none}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+@media (hover:hover){.tile:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line)}}
+.tile .ic,.acts .ic,.task>.ic{--c:#673DE6;--t:#EBE4FF;--s:#C9B8FF;border-radius:50%;background:var(--t);box-shadow:0 3px 0 var(--s);flex-shrink:0}
+.tile .ic{width:60px;height:60px;padding:13px;margin:0}
+.tile .ic *,.acts .ic *,.task>.ic *{stroke:var(--c)}.tile .ic .f3,.acts .ic .f3,.task>.ic .f3{fill:var(--c);stroke:none}
+.tile:nth-child(6n+2) .ic,.acts>*:nth-child(4n+2) .ic{--c:#008361;--t:#DEF4F0;--s:#8FDCC8}
+.tile:nth-child(6n+3) .ic,.acts>*:nth-child(4n+3) .ic,.task>.ic{--c:#B05F00;--t:#FFF1D6;--s:#FFD27A}
+.tile:nth-child(6n+4) .ic,.acts>*:nth-child(4n+4) .ic{--c:#D63163;--t:#FFE8EF;--s:#FFB3C8}
+.tile:nth-child(6n+5) .ic{--c:#1D7FD8;--t:#E1F0FF;--s:#A6D0FF}
+.tile:nth-child(6n+6) .ic{--c:#7A4FE0;--t:#F3E9FF;--s:#D9C2FF}
+.task:nth-of-type(even)>.ic{--c:#1D7FD8;--t:#E1F0FF;--s:#A6D0FF}
+.acts .ic{width:44px;height:44px;padding:10px}
+.acts a,.acts button{gap:8px;padding:14px 4px 12px}
+.task>.ic{width:46px;height:46px;padding:10px}
+[data-theme=dark] .tile .ic,[data-theme=dark] .acts .ic,[data-theme=dark] .task>.ic{background:color-mix(in srgb,var(--c) 22%,var(--pn));box-shadow:0 3px 0 color-mix(in srgb,var(--c) 45%,var(--pn))}
+[data-theme=dark] .tile .ic *,[data-theme=dark] .acts .ic *,[data-theme=dark] .task>.ic *{stroke:color-mix(in srgb,var(--c) 55%,#fff)}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tile small{display:block;font-size:12px}.tile .ic{width:68px;height:68px;padding:15px}}
+.tile:hover .ic{transform:scale(1.08)}
+.brand b{font-size:22px;letter-spacing:0;line-height:1.15}
