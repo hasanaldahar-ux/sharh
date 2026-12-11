@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح واجبات ص16 · الحث الكهرومغناطيسي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#2e1a7a;--pu2:#5b2fc9;--or:#f5a623;--bg:#f6f4fb;--tx:#1d1a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.95;font-size:17px}
+header{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:18px 16px 30px;border-bottom:4px solid var(--or);position:relative;overflow:hidden}
+header .who{font-size:13px;opacity:.85}
+header .ch{display:inline-block;background:var(--or);color:var(--pu);font-weight:700;border-radius:8px;padding:0 10px;font-size:13px;margin:6px 0}
+header h1{margin:4px 0 0;font-size:21px;line-height:1.5}
+header img{position:absolute;left:10px;top:10px;width:64px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:14px}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(46,26,122,.15);padding:10px 12px;margin:-28px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player button{font-family:inherit;border:0;border-radius:10px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:var(--pu);color:#fff}.rate{background:#eee9fb;color:var(--pu)}
+.note{font-size:12px;color:#777;width:100%}
+section{background:#fff;border-radius:14px;padding:6px 16px 12px;margin-bottom:14px}
+h2{color:var(--pu);font-size:18.5px;margin:14px 0 4px;border-right:5px solid var(--or);padding-right:8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-right:22px}li{margin:4px 0}
+.f{direction:ltr;text-align:center;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:20px;background:#f1edfd;border-radius:10px;padding:10px;margin:10px 0;color:var(--pu)}
+.f small{display:block;direction:rtl;font-family:'Cairo',sans-serif;font-size:14px;color:#555;margin-top:4px}
+.tip{background:#fff6e5;border:1px solid #f5d28a;border-radius:10px;padding:8px 12px;margin:10px 0}
+.tip b{color:#b36b00}
+.sol{border:2px solid #e3dcfa;border-radius:14px;margin:14px 0;overflow:hidden;background:#fff}
+.sol .st{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:6px 12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sol .st span{background:var(--or);color:var(--pu);border-radius:6px;padding:0 8px;font-size:13px;align-self:center}
+.sol .sq{padding:8px 12px;background:#faf8ff;border-bottom:1px dashed #ddd}
+.sol .sb{padding:6px 12px 10px}
+.sol .ln{margin:4px 0}
+.sol .lb{display:inline-block;min-width:74px;font-weight:700;color:var(--pu2);font-size:14.5px}
+.sol .rq{margin-top:10px;font-weight:700;color:#b36b00}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px}
+.sol .mx{display:block;direction:ltr;text-align:left;padding:2px 10px;font-family:'Cambria Math','STIX Two Math','Noto Sans Math',serif;font-size:17.5px;overflow-x:auto;white-space:nowrap}
+.sol .ans{display:inline-block;direction:ltr;margin:6px 10px;padding:3px 14px;border:2px solid var(--pu);border-radius:10px;background:#efe9ff;font-weight:700;color:var(--pu);font-family:'Cambria Math','STIX Two Math',serif;font-size:18px}
+.sol .sn{background:#fff6e5;border-radius:8px;padding:4px 10px;margin:6px 0;font-size:15px}
+.sol .tx{margin:4px 0;color:#333}
+.sol.hidden .sb{display:none}
+.sol .show{font-family:inherit;border:0;background:#eee9fb;color:var(--pu);font-weight:700;border-radius:8px;padding:6px 14px;margin:8px 12px;cursor:pointer}
+.quiz{border:2px solid #e3dcfa;border-radius:12px;padding:10px;margin:12px 0}
+.q{border-bottom:1px dashed #ddd;padding:8px 0}.q:last-child{border:0}
+.qq{font-weight:700;margin-bottom:6px}
+.qo{display:grid;gap:6px}.qo button{font-family:inherit;text-align:right;border:1px solid #ddd;background:#faf9ff;border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.qo button.ok{background:#d3f9d8;border-color:#2b8a3e}.qo button.no{background:#ffe3e3;border-color:#c92a2a}
+.qw{display:none;background:#f1edfd;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px}.q.done .qw{display:block}
+nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+nav a{flex:1;text-align:center;background:var(--pu);color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:700}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:13px;color:#777;padding:10px 0 30px}
+.wm{position:fixed;left:50%;top:55%;width:60vmin;transform:translate(-50%,-50%);opacity:.05;pointer-events:none;z-index:0}
+main,header{position:relative;z-index:1}
+</style></head><body>
+<img class="wm" src="../../logo.png" alt="">
+<header><img src="../../logo.png" alt=""><div class="who">أ. عبد الحسن الدهر · ملزمة الواجبات · السادس العلمي</div>
+<span class="ch">واجبات الفصل الثاني · الحث الكهرومغناطيسي · صفحة 16</span>
+<h1>قوانين الموضوع الثالث: المولد الكهربائي (المساحة والقوة الدافعة العظمى والآنية)</h1></header>
+<main>
+<div class="player"><button class="play" id="pl">▶ استمع للشرح</button><button class="rate" id="rt">السرعة ×1</button>
+<div class="note" id="nt" style="display:none"></div></div>
+<section>
+<p>ننتقل إلى أهم تطبيق للحث الكهرومغناطيسي: المولد الكهربائي. ملف يدور داخل مجال مغناطيسي، فيتغير الفيض الذي يخترقه باستمرار، فتتولد فيه قوة دافعة متناوبة. هذه الصفحة تشرح القوانين الثلاثة الأولى: مساحة اللفة، والقوة الدافعة العظمى، والقوة الدافعة الآنية.</p>
+</section>
+<section>
+<h2>فكرة المولد ببساطة</h2>
+<p>تخيل باباً يدور حول مفصله والريح تهب عليه. عندما يكون الباب مواجهاً للريح يمر عبره أكبر قدر من الهواء، وعندما يصبح موازياً لها لا يمر شيء. كذلك ملف المولد: الفيض الذي يخترقه يتغير من أعظم قيمة إلى صفر ثم إلى أعظم قيمة بالاتجاه المعاكس، وهذا التغير المستمر في الفيض يولد قوة دافعة كهربائية محتثة حسب قانون فراداي. ولأن الفيض يتغير بشكل جيبي فإن القوة الدافعة الناتجة متناوبة جيبية.</p>
+</section>
+<section>
+<h2>القانون الأول: مساحة لفة الملف</h2>
+<div class="f">A = π r²<small>مساحة اللفة الدائرية تساوي باي في مربع نصف القطر</small></div>
+<div class="f">r = D / 2<small>نصف القطر يساوي القطر على اثنين</small></div>
+<div class="f">A = a × b<small>مساحة اللفة المستطيلة تساوي الطول في العرض</small></div>
+<ul><li><span class="m">A</span>: مساحة اللفة الواحدة <span class="m">(m²)</span>.</li><li><span class="m">r</span>: نصف القطر، و <span class="m">D</span>: القطر <span class="m">(m)</span>.</li><li><span class="m">a</span> و <span class="m">b</span>: بُعدا المستطيل <span class="m">(m)</span>.</li></ul>
+<p>في أغلب مسائل المولد لا تُعطى المساحة مباشرة، بل يُعطى القطر (ملف دراجة هوائية) أو البعدان (ملف مستطيل)، فتكون الخطوة الأولى دائماً حساب المساحة بالمتر المربع.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>حوِّل الطول إلى المتر قبل التربيع: قطر <span class="m">4 cm</span> يعني <span class="m">r = 2 cm = 2×10⁻² m</span>، ثم <span class="m">A = π × (2×10⁻²)² = 4π×10⁻⁴ m²</span>.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا أُعطيت المساحة بالسنتيمتر المربع فاضربها في <span class="m">10⁻⁴</span>: مثلاً <span class="m">100 cm² = 100×10⁻⁴ = 10⁻² m²</span>.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>لا تعوض <span class="m">π = 3.14</span> في المساحة إذا كانت <span class="m">B</span> مكتوبة بدلالة <span class="m">π</span>، لأنها ستختصر.</div>
+</section>
+<section>
+<h2>القانون الثاني: المقدار الأعظم للقوة الدافعة المحتثة</h2>
+<div class="f">εmax = N A B ω<small>أعظم قوة دافعة تساوي عدد اللفات في المساحة في كثافة الفيض في السرعة الزاوية</small></div>
+<div class="f">ω = 2π f<small>السرعة الزاوية تساوي اثنين باي في التردد</small></div>
+<ul><li><span class="m">εmax</span>: أعظم فولطية محتثة على طرفي الملف <span class="m">(V)</span>.</li><li><span class="m">N</span>: عدد لفات الملف.</li><li><span class="m">A</span>: مساحة اللفة الواحدة <span class="m">(m²)</span>.</li><li><span class="m">B</span>: كثافة الفيض المغناطيسي <span class="m">(T</span> أو <span class="m">Wb/m²)</span>.</li><li><span class="m">ω</span>: السرعة الزاوية التي يدور بها الملف <span class="m">(rad/s)</span>.</li><li><span class="m">f</span>: تردد الدوران <span class="m">(Hz)</span>.</li></ul>
+<p>لماذا تظهر هذه الكميات الأربع؟ كل لفة تعطي قوة دافعة، فإذا كثرت اللفات <span class="m">(N)</span> زادت القوة الدافعة. والمساحة الأكبر <span class="m">(A)</span> والمجال الأقوى <span class="m">(B)</span> يعنيان فيضاً أكبر يتغير. والدوران الأسرع <span class="m">(ω)</span> يعني تغيراً أسرع في الفيض، وقانون فراداي يقول إن القوة الدافعة تتناسب مع سرعة تغير الفيض.</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b><span class="m">1 Wb/m² = 1 T</span>، فالوحدتان بمعنى واحد.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>إذا كانت <span class="m">B</span> مثل <span class="m">(1/π T)</span> و <span class="m">A</span> فيها <span class="m">π</span> فاختصر <span class="m">π</span> مع <span class="m">π</span>: مثلاً <span class="m">4π×10⁻⁴ × (1/π) = 4×10⁻⁴</span>.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>مضاعفة السرعة الزاوية تضاعف <span class="m">εmax</span> وتضاعف التردد معاً.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>القانون يمكن أن يُقلب: إذا أعطيت <span class="m">εmax</span> وطُلبت <span class="m">ω</span> نقسم<span class="m">: ω = εmax / (N A B)</span>.</div>
+</section>
+<section>
+<h2>القانون الثالث: القوة الدافعة الآنية</h2>
+<div class="f">εinst = εmax sin(ωt)<small>القوة الدافعة في لحظة معينة تساوي العظمى في جيب الزاوية</small></div>
+<ul><li><span class="m">εinst</span>: القوة الدافعة الآنية <span class="m">(V)</span>.</li><li><span class="m">t</span>: الزمن المقيس من الوضع الذي كانت فيه القوة الدافعة صفراً <span class="m">(s)</span>.</li><li><span class="m">ωt</span>: الزاوية التي دارها الملف خلال الزمن <span class="m">t</span>، بالراديان.</li></ul>
+<p>القوة الدافعة لا تبقى عند قيمتها العظمى، بل تتأرجح بين <span class="m">+εmax</span> و <span class="m">−εmax</span>. القانون الثالث يخبرنا بقيمتها في لحظة معينة. نبدأ العد من لحظة الصفر (عندما يكون مستوى الملف عمودياً على المجال، فيكون الفيض أعظم ما يمكن ومعدل تغيره صفراً).</p>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>احسب <span class="m">ωt</span> أولاً ثم حوِّلها إلى درجات<span class="m">: π/6 rad = 30°</span> و <span class="m">π/3 rad = 60°</span> و <span class="m">π/2 rad = 90°</span>.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>مثال سريع<span class="m">: ω = 15π rad/s</span> و <span class="m">t = 1/90 s</span> تعطي <span class="m">ωt = 15π/90 = π/6 = 30°</span>، فـ <span class="m">sin30° = 0.5</span>.</div>
+<div class="tip"><b>📌 ملاحظة للامتحان: </b>لا تحسب جيب الزاوية بالراديان على أنها درجات؛ هذا أكثر الأخطاء شيوعاً.</div>
+<div class="quiz"><div class="qq">📝 اختبر نفسك</div><div class="q"><div class="qq">1. ملف دائري قطره <span class="m">4 cm</span>، مساحة اللفة الواحدة:</div><div class="qo"><button data-ok="1">a) <span class="m">4π×10⁻⁴ m²</span></button><button data-ok="0">b) <span class="m">16π×10⁻⁴ m²</span></button><button data-ok="0">c) <span class="m">4π m²</span></button><button data-ok="0">d) <span class="m">2π×10⁻² m²</span></button></div><div class="qw">✓ <span class="m">r = 2 cm = 2×10⁻² m</span>، و <span class="m">A = π r² = π × 4×10⁻⁴ = 4π×10⁻⁴ m²</span>.</div></div><div class="q"><div class="qq">2. إذا ضوعفت السرعة الزاوية لملف المولد فإن <span class="m">εmax</span>:</div><div class="qo"><button data-ok="0">a) تبقى ثابتة</button><button data-ok="1">b) تتضاعف</button><button data-ok="0">c) تقل إلى النصف</button><button data-ok="0">d) تتضاعف أربع مرات</button></div><div class="qw">✓ <span class="m">εmax = N A B ω</span> تتناسب طردياً مع <span class="m">ω</span>.</div></div><div class="q"><div class="qq">3. <span class="m">ω = 30π rad/s</span> و <span class="m">t = 1/90 s</span>، الزاوية <span class="m">ωt</span> تساوي:</div><div class="qo"><button data-ok="0">a) <span class="m">30°</span></button><button data-ok="0">b) <span class="m">45°</span></button><button data-ok="1">c) <span class="m">60°</span></button><button data-ok="0">d) <span class="m">90°</span></button></div><div class="qw">✓ <span class="m">ωt = 30π/90 = π/3 rad = 60°</span>.</div></div></div>
+</section>
+<nav><a href="../15/">→ الصفحة 15</a><a href="../17/">الصفحة 17 ←</a></nav>
+</main>
+<footer>شرح ملزمة الواجبات · أ. عبد الحسن الدهر · ‎@ph_aldahar</footer>
+<script type="text/plain" id="say">شرح الصفحة 16 من ملزمة واجبات الفصل الثاني. قوانين الموضوع الثالث: المولد الكهربائي (المساحة والقوة الدافعة العظمى والآنية).
+ننتقل إلى أهم تطبيق للحث الكهرومغناطيسي: المولد الكهربائي. ملف يدور داخل مجال مغناطيسي، فيتغير الفيض الذي يخترقه باستمرار، فتتولد فيه قوة دافعة متناوبة. هذه الصفحة تشرح القوانين الثلاثة الأولى: مساحة اللفة، والقوة الدافعة العظمى، والقوة الدافعة الآنية.
+فكرة المولد ببساطة.
+تخيل باباً يدور حول مفصله والريح تهب عليه. عندما يكون الباب مواجهاً للريح يمر عبره أكبر قدر من الهواء، وعندما يصبح موازياً لها لا يمر شيء. كذلك ملف المولد: الفيض الذي يخترقه يتغير من أعظم قيمة إلى صفر ثم إلى أعظم قيمة بالاتجاه المعاكس، وهذا التغير المستمر في الفيض يولد قوة دافعة كهربائية محتثة حسب قانون فراداي. ولأن الفيض يتغير بشكل جيبي فإن القوة الدافعة الناتجة متناوبة جيبية.
+القانون الأول: مساحة لفة الملف.
+مساحة اللفة الدائرية تساوي باي في مربع نصف القطر
+نصف القطر يساوي القطر على اثنين
+مساحة اللفة المستطيلة تساوي الطول في العرض
+A: مساحة اللفة الواحدة (m²).
+r: نصف القطر، و D: القطر (m).
+a و b: بُعدا المستطيل (m).
+في أغلب مسائل المولد لا تُعطى المساحة مباشرة، بل يُعطى القطر (ملف دراجة هوائية) أو البعدان (ملف مستطيل)، فتكون الخطوة الأولى دائماً حساب المساحة بالمتر المربع.
+ملاحظة للامتحان: حوِّل الطول إلى المتر قبل التربيع: قطر 4 cm يعني r = 2 cm = 2×10⁻² m، ثم A = π × (2×10⁻²)² = 4π×10⁻⁴ m².
+ملاحظة للامتحان: إذا أُعطيت المساحة بالسنتيمتر المربع فاضربها في 10⁻⁴: مثلاً 100 cm² = 100×10⁻⁴ = 10⁻² m².
+ملاحظة للامتحان: لا تعوض π = 3.14 في المساحة إذا كانت B مكتوبة بدلالة π، لأنها ستختصر.
+القانون الثاني: المقدار الأعظم للقوة الدافعة المحتثة.
+أعظم قوة دافعة تساوي عدد اللفات في المساحة في كثافة الفيض في السرعة الزاوية
+السرعة الزاوية تساوي اثنين باي في التردد
+εmax: أعظم فولطية محتثة على طرفي الملف (V).
+N: عدد لفات الملف.
+A: مساحة اللفة الواحدة (m²).
+B: كثافة الفيض المغناطيسي (T أو Wb/m²).
+ω: السرعة الزاوية التي يدور بها الملف (rad/s).
+f: تردد الدوران (Hz).
+لماذا تظهر هذه الكميات الأربع؟ كل لفة تعطي قوة دافعة، فإذا كثرت اللفات (N) زادت القوة الدافعة. والمساحة الأكبر (A) والمجال الأقوى (B) يعنيان فيضاً أكبر يتغير. والدوران الأسرع (ω) يعني تغيراً أسرع في الفيض، وقانون فراداي يقول إن القوة الدافعة تتناسب مع سرعة تغير الفيض.
+ملاحظة للامتحان: 1 Wb/m² = 1 T، فالوحدتان بمعنى واحد.
+ملاحظة للامتحان: إذا كانت B مثل (1/π T) و A فيها π فاختصر π مع π: مثلاً 4π×10⁻⁴ × (1/π) = 4×10⁻⁴.
+ملاحظة للامتحان: مضاعفة السرعة الزاوية تضاعف εmax وتضاعف التردد معاً.
+ملاحظة للامتحان: القانون يمكن أن يُقلب: إذا أعطيت εmax وطُلبت ω نقسم: ω = εmax / (N A B).
+القانون الثالث: القوة الدافعة الآنية.
+القوة الدافعة في لحظة معينة تساوي العظمى في جيب الزاوية
+εinst: القوة الدافعة الآنية (V).
+t: الزمن المقيس من الوضع الذي كانت فيه القوة الدافعة صفراً (s).
+ωt: الزاوية التي دارها الملف خلال الزمن t، بالراديان.
+القوة الدافعة لا تبقى عند قيمتها العظمى، بل تتأرجح بين +εmax و −εmax. القانون الثالث يخبرنا بقيمتها في لحظة معينة. نبدأ العد من لحظة الصفر (عندما يكون مستوى الملف عمودياً على المجال، فيكون الفيض أعظم ما يمكن ومعدل تغيره صفراً).
+ملاحظة للامتحان: احسب ωt أولاً ثم حوِّلها إلى درجات: π/6 rad = 30° و π/3 rad = 60° و π/2 rad = 90°.
+ملاحظة للامتحان: مثال سريع: ω = 15π rad/s و t = 1/90 s تعطي ωt = 15π/90 = π/6 = 30°، فـ sin30° = 0.5.
+ملاحظة للامتحان: لا تحسب جيب الزاوية بالراديان على أنها درجات؛ هذا أكثر الأخطاء شيوعاً.</script>
+<script>
+const btn=document.getElementById('pl'),rb=document.getElementById('rt');
+const rates=[1,1.25,1.5,0.85];let ri=0,speaking=false;
+const txt=document.getElementById('say').textContent;speechSynthesis.getVoices();
+function chunks(t){const out=[];let cur='';for(const s of t.split(/(?<=[.؟!:\n])/)){if((cur+s).length>220){if(cur)out.push(cur);cur=s}else cur+=s}if(cur)out.push(cur);return out}
+function tts(){const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));const nt=document.getElementById('nt');
+ if(!v){nt.textContent='الصوت العربي غير متوفر في هذا الجهاز؛ اقرأ الشرح المكتوب أدناه.';nt.style.display='block';return}
+ const cs=chunks(txt);cs.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=v.lang;u.voice=v;u.rate=rates[ri];
+ if(i==cs.length-1)u.onend=()=>{speaking=false;btn.textContent='▶ استمع للشرح'};speechSynthesis.speak(u)});speaking=true;btn.textContent='⏸ إيقاف'}
+btn.onclick=()=>{if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent='▶ استمع للشرح'}else tts()};
+rb.onclick=()=>{ri=(ri+1)%rates.length;rb.textContent='السرعة ×'+rates[ri];if(speaking){speechSynthesis.cancel();tts()}};
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.ok==='1'){b.classList.add('ok');q.classList.add('done')}else b.classList.add('no')}));
+document.querySelectorAll('.sol .show').forEach(b=>b.onclick=()=>{const s=b.closest('.sol');s.classList.toggle('hidden');b.textContent=s.classList.contains('hidden')?'👁 أظهر الحل':'🙈 أخفِ الحل'});
+</script>
+</body></html>
