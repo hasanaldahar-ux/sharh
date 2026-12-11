@@ -18,7 +18,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
 .ph-tabs button{flex:none;font-family:inherit;border:1px solid #2c3870;background:#141c3d;color:#aab6e8;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer}
 .ph-tabs button.on{background:#1d4ed8;border-color:#3b82f6;color:#fff}
 .ph-main{display:grid;grid-template-columns:1fr 300px;height:calc(100vh - 116px);min-height:480px}
-@media(max-width:820px){.ph-main{grid-template-columns:1fr;height:auto}.ph-view{height:58vh}}
+@media(max-width:820px){.ph-main{grid-template-columns:1fr;height:auto}.ph-view{height:62vh}.ph-cap{font-size:12.5px!important;line-height:1.55!important;padding:5px 9px!important}}
 .ph-view{position:relative;background:radial-gradient(ellipse at 50% 30%,#1c2550 0%,#0b1022 80%);touch-action:none}
 .ph-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ph-cap{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(10,14,35,.9);border:1px solid #3346a0;border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.75;color:#f1f5ff;pointer-events:none}
@@ -119,8 +119,8 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     cur = { stop() { cancelAnimationFrame(raf); } };
     const loop = t => {
       const dt = Math.max(0, Math.min(0.05, (t - last) / 1000)); last = Math.max(last, t);
-      const f = fitCanvas(cv); ctx.setTransform(f.d, 0, 0, f.d, 0, 0);
-      if (inst) { if (!paused) inst.step(dt); inst.draw(ctx, f.w, f.h); }
+      const f = fitCanvas(cv), VW = 820, sc = f.w < VW ? f.w / VW : 1; ctx.setTransform(f.d * sc, 0, 0, f.d * sc, 0, 0);
+      if (inst) { if (!paused) inst.step(dt); inst.draw(ctx, f.w / sc, f.h / sc); }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -5844,21 +5844,78 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   // ------------------------------------------------------------------ wire mode: F = B I L sinθ
   function wireSim(api, ui, pre) {
     const S = { I: pre.I != null ? clamp(+pre.I, 0, 20) : 5, B: pre.B != null ? clamp(+pre.B, 0, 1) : 0.4, L: pre.L != null ? clamp(+pre.L, 0.05, 0.5) : 0.3,
-      th: pre.th != null ? clamp(+pre.th, 0, 180) : 90, rev: false, graph: 'Fth' };
+      th: pre.th != null ? clamp(+pre.th, 0, 180) : 90, rev: false, graph: 'Fth', view: ['into', 'out', 'plane'].includes(pre.view) ? pre.view : (pre.th != null && +pre.th !== 90 ? 'plane' : 'into') };
     let ph = 0, Fshow = 0, clock = 0;
-    const F = (th = S.th, I = S.I) => S.B * I * S.L * Math.sin(th * Math.PI / 180);
+    const F = (th = S.view === 'plane' ? S.th : 90, I = S.I) => S.B * I * S.L * Math.sin(th * Math.PI / 180);
+    const r0 = ui.row();
+    const vB = { into: ui.button(r0, '× B داخل الصفحة', '', () => setView('into')), out: ui.button(r0, '• B خارج الصفحة', '', () => setView('out')), plane: ui.button(null, 'N ← → S  المجال في مستوى الصفحة', '', () => setView('plane')) };
+    function setView(v) { S.view = v; for (const k in vB) vB[k].className = 'ph-btn ' + (k === v ? 'on' : ''); if (sTh) { sTh.el.style.display = v === 'plane' ? '' : 'none'; b90.style.display = v === 'plane' ? '' : 'none'; } }
     const r1 = ui.row();
     const bRev = ui.button(r1, '⇄ اعكس اتجاه التيار', '', () => { S.rev = !S.rev; bRev.className = 'ph-btn ' + (S.rev ? 'gold' : ''); });
-    ui.button(r1, '⟂ اجعل θ = 90°', '', () => sTh.set(90));
+    let sTh = null; const b90 = ui.button(r1, '⟂ اجعل θ = 90°', '', () => sTh.set(90));
     ui.slider('التيار I', 0, 20, 0.5, S.I, v => v + ' A', v => { S.I = v; });
     ui.slider('كثافة الفيض B', 0, 1, 0.01, S.B, v => v.toFixed(2) + ' T', v => { S.B = v; });
     ui.slider('طول السلك داخل المجال L', 0.05, 0.5, 0.01, S.L, v => v.toFixed(2) + ' m', v => { S.L = v; });
-    const sTh = ui.slider('الزاوية θ بين السلك و B', 0, 180, 1, S.th, v => v + '°', v => { S.th = v; });
+    sTh = ui.slider('الزاوية θ بين السلك و B', 0, 180, 1, S.th, v => v + '°', v => { S.th = v; });
+    setView(S.view);
     ui.select('المخطط', [['Fth', 'القوة – الزاوية θ'], ['FI', 'القوة – التيار I']], S.graph, k => { S.graph = k; });
     const GC = ui.graph();
     const M = ui.meters([['F', 'F = BIL sinθ (N)'], ['d', 'اتجاه القوة'], ['s', 'sinθ'], ['BIL', 'BIL (N)'], ['n', 'عدد الإلكترونات المارة في الثانية = I/e', 1]]);
     ui.note('<b>القوة المغناطيسية في موصل يحمل تياراً:</b> F = BIL sinθ وهي مجموع القوى q(v×B) على الشحنات المتحركة داخله. تكون <b>أعظم</b> عندما يكون السلك عمودياً على المجال (θ = 90°) و<b>صفراً</b> عندما يكون موازياً له. اتجاهها بقاعدة الكف اليمنى: الأصابع من I نحو B فيشير الإبهام إلى F (عمودية على المستوي الذي يحويهما).');
     let geo;
+    function drawGraph() {
+      const thE = S.view === 'plane' ? S.th : 90, f = F();
+        if (S.graph === 'Fth') {
+          const ym = Math.max(0.05, S.B * S.I * S.L) * 1.15, Pl = H.plot(GC, { x0: 0, x1: 180, y0: 0, y1: ym, xl: 'θ (°)', yl: 'F (N)', xt: [45, 90, 135] });
+          Pl.g.strokeStyle = '#f472b6'; Pl.g.lineWidth = 2.5; Pl.g.beginPath(); for (let t = 0; t <= 180; t += 2) { const X = Pl.X(t), Y = Pl.Y(F(t)); t ? Pl.g.lineTo(X, Y) : Pl.g.moveTo(X, Y); } Pl.g.stroke();
+          Pl.g.fillStyle = '#fff'; Pl.g.beginPath(); Pl.g.arc(Pl.X(thE), Pl.Y(f), 5, 0, 7); Pl.g.fill();
+          H.text(Pl.g, 'F = BIL sinθ', Pl.X(90), Pl.Y(ym * 0.45), { s: 11, c: '#f9a8d4', dir: 'ltr' });
+        } else {
+          const ym = Math.max(0.05, S.B * 20 * S.L) * 1.1, Pl = H.plot(GC, { x0: 0, x1: 20, y0: 0, y1: ym, xl: 'I (A)', yl: 'F (N)', xt: [5, 10, 15] });
+          Pl.g.strokeStyle = '#f472b6'; Pl.g.lineWidth = 2.5; Pl.g.beginPath(); Pl.g.moveTo(Pl.X(0), Pl.Y(0)); Pl.g.lineTo(Pl.X(20), Pl.Y(F(thE, 20))); Pl.g.stroke();
+          Pl.g.fillStyle = '#fff'; Pl.g.beginPath(); Pl.g.arc(Pl.X(S.I), Pl.Y(f), 5, 0, 7); Pl.g.fill();
+          H.text(Pl.g, 'الميل = BL sinθ', Pl.X(13), Pl.Y(F(thE, 20) * 0.45) + 14, { s: 11, c: '#f9a8d4' });
+        }
+    }
+    // B perpendicular to the page: × = into the page, • = out of the page (as drawn in the book); F lies in the page
+    function perpView(g, w, h, f, top, bot, cx, cy) {
+      const inB = S.view === 'into', dI = S.rev ? -1 : 1, fx = -dI * (inB ? 1 : -1), Fmax = 10, fr = clamp(Math.abs(Fshow) / Fmax, 0, 1);
+      const R = Math.min(w * 0.42, 340), x0 = cx - R, x1 = cx + R, y0 = top + 26, y1 = bot - 34;
+      g.fillStyle = 'rgba(124,58,237,.07)'; g.fillRect(x0, y0, x1 - x0, y1 - y0); g.strokeStyle = 'rgba(167,139,250,.35)'; g.lineWidth = 1; g.strokeRect(x0, y0, x1 - x0, y1 - y0);
+      const step = 34; g.save(); g.globalAlpha = clamp(0.25 + S.B * 0.75, 0.25, 1); g.strokeStyle = g.fillStyle = '#a78bfa'; g.lineWidth = 2;
+      for (let x = x0 + step / 2; x < x1; x += step) for (let y = y0 + step / 2; y < y1; y += step) {
+        if (inB) { g.beginPath(); g.moveTo(x - 6, y - 6); g.lineTo(x + 6, y + 6); g.moveTo(x + 6, y - 6); g.lineTo(x - 6, y + 6); g.stroke(); }
+        else { g.beginPath(); g.arc(x, y, 6.5, 0, 7); g.stroke(); g.beginPath(); g.arc(x, y, 2.4, 0, 7); g.fill(); }
+      }
+      g.restore();
+      H.text(g, `B = ${S.B.toFixed(2)} T  ${inB ? '× داخل الصفحة' : '• خارج الصفحة'}`, cx, y0 - 13, { s: 14, c: '#c4b5fd' });
+      // wire (vertical, in the page), pushed sideways by the force
+      const Lpx = S.L / 0.5 * (y1 - y0 - 30), on = S.I > 0 && S.B > 0, wx = cx + (on ? fx * fr * 55 : 0), wy1 = cy - Lpx / 2, wy2 = cy + Lpx / 2;
+      g.save(); g.lineCap = 'round'; g.strokeStyle = '#d97706'; g.lineWidth = 10; g.beginPath(); g.moveTo(wx, wy1); g.lineTo(wx, wy2); g.stroke();
+      g.strokeStyle = '#fbbf24'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(wx, wy1); g.lineTo(wx, wy2); g.stroke(); g.restore();
+      // leads
+      g.strokeStyle = '#94a3b8'; g.lineWidth = 2; g.beginPath(); g.moveTo(wx, wy1); g.lineTo(cx, y0 - 2); g.moveTo(wx, wy2); g.lineTo(cx, y1 + 2); g.stroke();
+      H.text(g, dI > 0 ? '−' : '+', cx + 16, y0 + 4, { s: 16, c: '#e2e8f0', dir: 'ltr' }); H.text(g, dI > 0 ? '+' : '−', cx + 16, y1 - 4, { s: 16, c: '#e2e8f0', dir: 'ltr' });
+      if (S.I > 0) {
+        const n = Math.max(4, Math.round(Lpx / 30));
+        for (let i = 0; i < n; i++) { const s = ((i / n - ph) % 1 + 1) % 1; g.fillStyle = '#f87171'; g.beginPath(); g.arc(wx, wy1 + (wy2 - wy1) * s, 3.6, 0, 7); g.fill(); }
+        const ay = cy - Lpx * 0.28; H.arrow(g, wx - fx * 24, ay + dI * 20, wx - fx * 24, ay - dI * 20, '#fbbf24', 3, 10);
+        H.text(g, 'I = ' + S.I + ' A', wx - fx * 62, ay, { s: 14, c: '#fbbf24', dir: 'ltr' });
+      }
+      if (on) {
+        const len = 30 + 70 * fr; H.arrow(g, wx + fx * 8, cy, wx + fx * (8 + len), cy, '#f472b6', 4, 13);
+        H.text(g, 'F', wx + fx * (20 + len), cy - 2, { s: 17, c: '#f472b6', dir: 'ltr' });
+      }
+      H.text(g, on ? `F = BIL = ${sci(f, 3)} N  ${fx < 0 ? '← نحو اليسار' : 'نحو اليمين →'}` : 'F = 0', cx, y1 + 18, { s: 14, c: '#f472b6' });
+      let cap;
+      if (S.I === 0) cap = 'لا يوجد تيار ⇐ لا توجد شحنات متحركة في السلك ⇐ <b>لا قوة مغناطيسية</b> (F = 0).';
+      else if (S.B === 0) cap = 'لا يوجد مجال مغناطيسي (B = 0) فلا تتأثر الشحنات المتحركة بقوة ⇐ F = 0.';
+      else cap = `المجال <b>${inB ? 'داخل الصفحة (×)' : 'خارج الصفحة (•)'}</b> والسلك في مستوى الصفحة، فالسلك <b>عمودي</b> على المجال (θ = 90°) والقوة أعظم ما يمكن: <b>F = BIL = ${S.B.toFixed(2)}×${S.I}×${S.L.toFixed(2)} = ${sci(f, 3)} N</b>. اتجاهها بقاعدة الكف اليمنى في مستوى الصفحة <b>${fx < 0 ? 'نحو اليسار' : 'نحو اليمين'}</b>، فيندفع السلك بذلك الاتجاه. اعكس التيار أو المجال لتنعكس القوة.`;
+      api.cap(cap);
+      M.F.textContent = sci(f, 3); M.d.textContent = !on ? '—' : fx < 0 ? '← يسار' : 'يمين →'; M.s.textContent = '1.000'; M.BIL.textContent = sci(S.B * S.I * S.L, 3);
+      M.n.textContent = S.I > 0 ? sci(S.I / QE, 3) : '0';
+      drawGraph();
+    }
     return {
       step(dt) { clock += dt; ph += dt * S.I * 0.06 * (S.rev ? -1 : 1); Fshow += (F() - Fshow) * Math.min(1, dt * 5); },
       draw(g, w, h) {
@@ -5867,6 +5924,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         const iw = 110, ih = 92, ix = 12, iy = 46, pw = Math.min(70, w * 0.12), wide = w - 2 * (iw + 22 + pw) > 260;
         const capH = getCapH(api, h), top = wide ? 50 : iy + ih + 8, bot = h - capH - (wide ? 0 : 20), cx = w / 2, cy = (top + bot) / 2 + 10, ah = bot - top;
         const gap = Math.min(wide ? w - 2 * (iw + 22 + pw) : w - 2 * pw - 30, ah * 1.4), xl = cx - gap / 2, xr = cx + gap / 2, ph_ = Math.min(ah * 0.8, gap * 0.85);
+        if (S.view !== 'plane') { perpView(g, w, h, f, top, bot, cx, cy); return; }
         // magnet poles
         g.fillStyle = '#b91c1c'; H.rr(g, xl - pw, cy - ph_ / 2, pw, ph_, 8); g.fill(); g.fillStyle = '#1d4ed8'; H.rr(g, xr, cy - ph_ / 2, pw, ph_, 8); g.fill();
         H.text(g, 'N', xl - pw / 2, cy, { s: 26, c: '#fff', dir: 'ltr' }); H.text(g, 'S', xr + pw / 2, cy, { s: 26, c: '#fff', dir: 'ltr' });
@@ -5922,18 +5980,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         api.cap(cap);
         M.F.textContent = sci(f, 3); M.d.textContent = Math.abs(f) < 1e-9 || S.I === 0 ? '—' : into ? '⊗ داخل' : '⊙ خارج'; M.s.textContent = sn.toFixed(3); M.BIL.textContent = sci(S.B * S.I * S.L, 3);
         M.n.textContent = S.I > 0 ? sci(S.I / QE, 3) : '0';
-        // graph
-        if (S.graph === 'Fth') {
-          const ym = Math.max(0.05, S.B * S.I * S.L) * 1.15, Pl = H.plot(GC, { x0: 0, x1: 180, y0: 0, y1: ym, xl: 'θ (°)', yl: 'F (N)', xt: [45, 90, 135] });
-          Pl.g.strokeStyle = '#f472b6'; Pl.g.lineWidth = 2.5; Pl.g.beginPath(); for (let t = 0; t <= 180; t += 2) { const X = Pl.X(t), Y = Pl.Y(F(t)); t ? Pl.g.lineTo(X, Y) : Pl.g.moveTo(X, Y); } Pl.g.stroke();
-          Pl.g.fillStyle = '#fff'; Pl.g.beginPath(); Pl.g.arc(Pl.X(S.th), Pl.Y(f), 5, 0, 7); Pl.g.fill();
-          H.text(Pl.g, 'F = BIL sinθ', Pl.X(90), Pl.Y(ym * 0.45), { s: 11, c: '#f9a8d4', dir: 'ltr' });
-        } else {
-          const ym = Math.max(0.05, S.B * 20 * S.L) * 1.1, Pl = H.plot(GC, { x0: 0, x1: 20, y0: 0, y1: ym, xl: 'I (A)', yl: 'F (N)', xt: [5, 10, 15] });
-          Pl.g.strokeStyle = '#f472b6'; Pl.g.lineWidth = 2.5; Pl.g.beginPath(); Pl.g.moveTo(Pl.X(0), Pl.Y(0)); Pl.g.lineTo(Pl.X(20), Pl.Y(F(S.th, 20))); Pl.g.stroke();
-          Pl.g.fillStyle = '#fff'; Pl.g.beginPath(); Pl.g.arc(Pl.X(S.I), Pl.Y(f), 5, 0, 7); Pl.g.fill();
-          H.text(Pl.g, 'الميل = BL sinθ', Pl.X(13), Pl.Y(F(S.th, 20) * 0.45) + 14, { s: 11, c: '#f9a8d4' });
-        }
+        drawGraph();
       },
     };
   }
