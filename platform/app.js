@@ -38,14 +38,13 @@
     view.innerHTML = `<div class="hero"><img src="logo.png" alt=""><h1>أهلاً بك في منصة الفيزياء</h1>
       <p class="mute">الشرح التفاعلي، والمختبرات، والامتحانات، في مكان واحد</p></div>
       <div class="gate">
-        <a href="#/school"><b>🏫 طالب في مدارس الأمراء</b><span>ادخل ببطاقة المدرسة نفسها (الباركود)، مجاناً</span></a>
-        <a href="#/public"><b>📱 طالب من خارج المدرسة</b><span>سجّل برقم هاتفك، والفصل الأول مجاني للتجربة</span></a>
+        <a href="#/public"><b>📱 الدخول برقم الهاتف</b><span>سجّل برقم هاتفك، والفصل الأول مجاني للتجربة</span></a>
       </div>`;
   }
 
   function pageSchool() {
     let stream = null, timer = null, pendingToken = null;
-    view.innerHTML = `<h1>دخول طلاب مدارس الأمراء</h1>
+    view.innerHTML = `<h1>الدخول ببطاقة المدرسة</h1>
       <div class="tabs"><button data-t="cam" class="on">مسح البطاقة</button><button data-t="code">رقم الطالب</button></div>
       <div id="err" class="err" hidden></div>
       <section data-p="cam" class="card">
@@ -106,7 +105,7 @@
   }
 
   function pagePublic() {
-    view.innerHTML = `<h1>طالب من خارج المدرسة</h1>
+    view.innerHTML = `<h1>الدخول برقم الهاتف</h1>
       <div class="tabs"><button data-t="in" class="on">دخول</button><button data-t="up">حساب جديد</button></div>
       <div id="err" class="err" hidden></div>
       <form id="f" class="card">
