@@ -399,7 +399,7 @@
     const d = localStorage.getItem("plat-theme") === "dark";
     document.documentElement.toggleAttribute("data-theme", false); if (d) document.documentElement.setAttribute("data-theme", "dark");
     document.body.classList.toggle("big", localStorage.getItem("plat-big") === "1");
-    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = d ? "#1E1013" : "#F5E9D6";
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = d ? "#0F1222" : "#ECEEF6";
   }
   applyTheme();
 
