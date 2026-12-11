@@ -713,16 +713,25 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       g.fillStyle = o.mat[4] === 'p' ? 'rgba(56,189,248,.18)' : 'rgba(167,139,250,.22)'; g.fillRect(xL + 3, yTop, gap - 6, hh);
       g.strokeStyle = 'rgba(196,181,253,.6)'; g.strokeRect(xL + 3, yTop, gap - 6, hh);
       // molecules
-      const nx = Math.max(2, Math.floor((gap - 10) / 26)), ny = Math.max(2, Math.floor(hh / 26));
+      const nx = Math.max(1, Math.floor((gap - 10) / 28)), ny = Math.max(2, Math.floor(hh / 26));
       for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
         const x = xL + 8 + (i + .5) * (gap - 16) / nx, y = yTop + (j + .5) * hh / ny;
-        let ang, sep;
-        if (o.mat[4] === 'p') { const rnd = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453 % 1 * 6.283 + o.t * 0.6 * ((i + j) % 2 ? 1 : -1); const al = Math.min(1, o.Efrac); ang = rnd * (1 - al); sep = 7; }
-        else { ang = 0; sep = 1 + 6 * Math.min(1, o.Efrac); }
-        // field points from + plate (left) to − plate (right): dipole − end toward + plate (left), + end toward right
-        g.save(); g.translate(x, y); g.rotate(ang);
-        g.beginPath(); g.ellipse(0, 0, 9, 6, 0, 0, 7); g.strokeStyle = 'rgba(226,232,240,.35)'; g.lineWidth = 1; g.stroke();
-        g.fillStyle = '#60a5fa'; g.beginPath(); g.arc(-sep / 2, 0, 3, 0, 7); g.fill(); g.fillStyle = '#f87171'; g.beginPath(); g.arc(sep / 2, 0, 3, 0, 7); g.fill();
+        const al = Math.min(1, o.Efrac), rnd = (Math.sin(i * 12.9898 + j * 78.233) * 43758.5453 % 1) * 6.283;
+        g.save(); g.translate(x, y);
+        if (o.mat[4] === 'p') {
+          // polar molecule = permanent dipole: random orientation, rotates to line up with the field (− end toward the + plate)
+          const ang = (rnd + Math.sin(o.t * 1.7 + i * 1.3 + j * 2.1) * 0.5) * (1 - al);
+          g.rotate(ang);
+          g.beginPath(); g.ellipse(0, 0, 10, 6, 0, Math.PI / 2, Math.PI * 1.5); g.fillStyle = 'rgba(96,165,250,.85)'; g.fill();
+          g.beginPath(); g.ellipse(0, 0, 10, 6, 0, -Math.PI / 2, Math.PI / 2); g.fillStyle = 'rgba(248,113,113,.85)'; g.fill();
+          g.fillStyle = '#fff'; g.font = '700 9px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('−', -5, 0); g.fillText('+', 5, 0);
+        } else {
+          // non-polar molecule: nucleus at the centre of its electron cloud; the field pulls them apart -> induced dipole
+          const dx = 4.5 * al;
+          g.beginPath(); g.ellipse(-dx, 0, 8 + 3 * al, 8 - 1.5 * al, 0, 0, 7); g.fillStyle = `rgba(96,165,250,${0.35 + 0.25 * al})`; g.fill(); g.strokeStyle = 'rgba(147,197,253,.7)'; g.lineWidth = 1; g.stroke();
+          g.beginPath(); g.arc(dx * 0.8, 0, 3, 0, 7); g.fillStyle = '#f87171'; g.fill();
+          if (al > 0.3) { g.fillStyle = '#fff'; g.font = '700 9px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('−', -dx - 7, 0); g.fillText('+', dx + 5, -6); }
+        }
         g.restore();
       }
       if (o.Efrac > 0.05) { // induced surface charges
@@ -758,33 +767,38 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
 
   // ---------------- factors, dielectric, connected vs isolated, breakdown
   function geom(api, ui, pre) {
-    const S = { A: pre.A ?? 400, d: pre.d ?? 2, V: pre.V ?? 120, mat: pre.mat || 'glass', ins: pre.ins ?? 0, conn: pre.conn ?? true, Q: 0, broke: 0, t: 0, insT: pre.ins ?? 0 };
+    const S = { A: pre.A ?? 400, d: pre.d ?? 2, V: pre.V ?? 120, mat: pre.mat || 'glass', ins: pre.ins ?? 0, conn: pre.conn ?? true, Q: 0, broke: 0, t: 0, insT: pre.ins ?? 0, al: 0 }; let ready = false;
     let M; const r1 = ui.row();
     const bConn = ui.button(r1, '', '', () => { S.conn = !S.conn; if (S.conn) S.broke = 0; sync(); });
     const bIns = ui.button(r1, '', 'gold', () => { S.insT = S.insT > 0.5 ? 0 : 1; sync(); });
+    const r2 = ui.row();
+    const bPol = ui.button(r2, '💧 عازل قطبي', '', () => { selM.set('water'); S.ins = 0; S.insT = 1; sync(); });
+    const bNon = ui.button(r2, '🧊 عازل غير قطبي', '', () => { selM.set('glass'); S.ins = 0; S.insT = 1; sync(); });
     const sA = ui.slider('المساحة المتقابلة A (بإزاحة إحدى الصفيحتين)', 20, 400, 5, S.A, v => v + ' cm²', v => { S.A = v; });
     const sD = ui.slider('البعد بين الصفيحتين d', 0.2, 8, 0.1, S.d, v => v.toFixed(1) + ' mm', v => { S.d = v; });
     const sV = ui.slider('فولطية البطارية', 0, 2000, 10, S.V, v => v + ' V', v => { S.V = v; });
-    ui.select('المادة العازلة', MATS.map(m => [m[0], m[1]]), S.mat, k => { S.mat = k; });
+    const selM = ui.select('المادة العازلة', MATS.map(m => [m[0], m[1]]), S.mat, k => { S.mat = k; S.al = 0; if (ready) sync(); });
     M = ui.meters([['C', 'السعة C'], ['Q', 'الشحنة Q'], ['V', 'فرق الجهد ΔV'], ['E', 'المجال بين الصفيحتين'], ['U', 'الطاقة المختزنة PE', 1]]);
     const G = ui.graph();
     const mat = () => MATS.find(m => m[0] === S.mat);
     const keff = () => 1 + (mat()[2] - 1) * S.ins;
     const C = () => keff() * EPS * (S.A * 1e-4) / (S.d * 1e-3);
-    function sync() { bConn.textContent = S.conn ? '🔌 افصل البطارية' : '🔌 صِل البطارية'; bConn.className = 'ph-btn ' + (S.conn ? 'on' : ''); bIns.textContent = S.insT > 0.5 ? '⬅ أخرج العازل' : '➡ أدخل العازل'; }
-    sync(); S.Q = C() * S.V;
+    function sync() { bConn.textContent = S.conn ? '🔌 افصل البطارية' : '🔌 صِل البطارية'; bConn.className = 'ph-btn ' + (S.conn ? 'on' : ''); bIns.textContent = S.insT > 0.5 ? '⬅ أخرج العازل' : '➡ أدخل العازل'; const pol = mat()[4] === 'p'; bPol.classList.toggle('on', pol); bNon.classList.toggle('on', !pol); }
+    ready = true; sync(); S.Q = C() * S.V;
     const hist = [];
     function cap() {
       const m = mat(), dv = S.Q / C();
+      const polTxt = S.ins > 0.9 ? (m[4] === 'p' ? ' <b>العازل قطبي</b>: جزيئاته ثنائيات قطب دائمية مرتبة عشوائياً، والمجال يجعلها <b>تصطف</b> بموازاته فيتولد مجال Ed معاكس.' : ' <b>العازل غير قطبي</b>: مركز الشحنة الموجبة لجزيئاته منطبق على مركز السالبة، والمجال <b>يزيح</b> الشحنتين فيتحول كل جزيء إلى <b>ثنائي قطب</b> فيتولد مجال Ed معاكس.') : '';
       if (S.broke > 0) return `<b>انهيار كهربائي للعازل!</b> المجال تجاوز قوة العزل (${fmtE(m[3])}) فعبرت شرارة خلال العازل وتفرغت المتسعة. لهذا يُكتب على كل متسعة <b>أقصى فرق جهد</b> تعمل عنده.`;
-      if (S.conn && S.ins > 0.05) return `المتسعة <b>متصلة بالبطارية</b>: فرق الجهد ثابت (ΔV = ${S.V} V) لثبوت فولطية المصدر، وإدخال العازل <b>يزيد السعة</b> k مرة، فتسحب البطارية <b>شحنة إضافية</b>: Qk = k Q. والمجال يبقى ثابتاً لثبوت ΔV و d.`;
-      if (!S.conn && S.ins > 0.05) return `المتسعة <b>مفصولة عن البطارية</b>: الشحنة ثابتة لا تجد طريقاً للخروج. العازل يتولد فيه مجال Ed <b>يعاكس</b> مجال الصفيحتين فيضعفه: Ek = E/k، ف<b>يقل فرق الجهد</b> ΔVk = ΔV/k (هذه تجربة فاراداي) و<b>تزداد السعة</b> Ck = kC.`;
+      if (S.conn && S.ins > 0.05) return `المتسعة <b>متصلة بالبطارية</b>: فرق الجهد ثابت (ΔV = ${S.V} V) لثبوت فولطية المصدر، وإدخال العازل <b>يزيد السعة</b> k مرة، فتسحب البطارية <b>شحنة إضافية</b>: Qk = k Q. والمجال يبقى ثابتاً لثبوت ΔV و d.` + polTxt;
+      if (!S.conn && S.ins > 0.05) return `المتسعة <b>مفصولة عن البطارية</b>: الشحنة ثابتة لا تجد طريقاً للخروج. العازل يتولد فيه مجال Ed <b>يعاكس</b> مجال الصفيحتين فيضعفه: Ek = E/k، ف<b>يقل فرق الجهد</b> ΔVk = ΔV/k (هذه تجربة فاراداي) و<b>تزداد السعة</b> Ck = kC.` + polTxt;
       if (S.conn) return 'المتسعة متصلة بالبطارية: أزِح إحدى الصفيحتين جانباً لتغيير <b>المساحة المتقابلة</b> (C ∝ A) أو <b>البعد</b> (C ∝ 1/d) وراقب السعة والشحنة. ثم افصل البطارية وأدخل العازل لترى تجربة فاراداي.';
       return `المتسعة مفصولة: الشحنة ثابتة (Q = ${fmtQ(S.Q)}). إذا أزحت إحدى الصفيحتين فقلّت المساحة المتقابلة يزداد فرق الجهد، وإذا زدت البعد يزداد فرق الجهد، لأن ΔV = Q/C. أدخل العازل وراقب الفولطميتر.`;
     }
     return {
       step(dt) {
         S.t += dt; S.ins += (S.insT - S.ins) * Math.min(1, dt * 2.5); if (Math.abs(S.ins - S.insT) < 0.002) S.ins = S.insT;
+        { const Ef = S.Q / C() / (S.d * 1e-3), tgt = S.ins > 0.98 ? Math.min(1, Ef / 3e4) : 0; S.al += (tgt - S.al) * Math.min(1, dt * (tgt > S.al ? 0.6 : 3)); }
         if (S.broke > 0) { S.broke -= dt; if (S.broke <= 0) S.broke = 0; return; }
         if (S.conn) S.Q += (C() * S.V - S.Q) * Math.min(1, dt * 6);
         const E = S.Q / C() / (S.d * 1e-3);
@@ -800,7 +814,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         const yTop = 95, hPl = hFull - sh, cy = yTop + sh + hPl / 2, cyL = yTop + hFull / 2, cyR = yTop + sh + hFull / 2;
         const dv = S.Q / C(), E = dv / (S.d * 1e-3), Evac = S.Q / (EPS * S.A * 1e-4);
         const m = mat();
-        const { xL, xR } = drawCap(g, cx, cy, hPl, gap, { ins: S.ins, mat: m, t: S.t, Efrac: Math.min(1, E / 2e5), Eshow: Math.min(1, E / 6e5), qFrac: Math.min(1, S.Q / 2.5e-7) });
+        const { xL, xR } = drawCap(g, cx, cy, hPl, gap, { ins: S.ins, mat: m, t: S.t, Efrac: S.al, Eshow: Math.min(1, E / 6e5), qFrac: Math.min(1, S.Q / 2.5e-7) });
         // non-facing parts of the two plates (no field between them)
         g.fillStyle = '#cbd5e1'; if (sh > 0.5) { g.fillRect(xL - 8, yTop, 8, sh); g.fillRect(xR, yTop + hFull, 8, sh); }
         if (sh > 6) { g.setLineDash([5, 4]); g.strokeStyle = 'rgba(148,163,184,.55)'; g.lineWidth = 1; g.strokeRect(xR, yTop, 8, sh); g.setLineDash([]);
@@ -820,6 +834,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         g.beginPath(); g.arc(cx, vy, 24, 0, 7); g.fillStyle = '#0b1023'; g.fill(); g.strokeStyle = '#4ade80'; g.lineWidth = 2; g.stroke(); H.text(g, 'V', cx, vy + 9, { s: 11, c: '#4ade80' }); H.text(g, dv.toFixed(0), cx, vy - 5, { s: 13, c: '#4ade80', dir: 'ltr' });
         H.text(g, 'd', cx, cy + hPl / 2 + 16, { s: 13, c: '#cbd5ff', dir: 'ltr' }); H.arrow(g, cx - 10, cy + hPl / 2 + 16, xL + 2, cy + hPl / 2 + 16, '#94a3b8', 1, 5); H.arrow(g, cx + 10, cy + hPl / 2 + 16, xR - 2, cy + hPl / 2 + 16, '#94a3b8', 1, 5);
         if (S.ins > 0.05) H.text(g, 'E⃗k = E⃗ + E⃗d', cx, cy - hPl / 2 - 12, { s: 12, c: '#c4b5fd', dir: 'ltr' });
+        if (S.ins > 0.5) H.text(g, m[4] === 'p' ? (S.al > 0.8 ? 'جزيئات قطبية: اصطفّت ثنائيات القطب مع المجال' : 'جزيئات قطبية: ثنائيات قطب دائمية تدور لتصطف مع المجال') : (S.al > 0.3 ? 'جزيئات غير قطبية: تحوّل كل جزيء إلى ثنائي قطب كهربائي' : 'جزيئات غير قطبية: مركز الشحنة الموجبة ينطبق على مركز السالبة'), cx, yTop + 2 * hFull + 18, { s: 13, c: m[4] === 'p' ? '#7dd3fc' : '#c4b5fd' });
         M.C.textContent = fmtC(C()); M.Q.textContent = fmtQ(S.Q); M.V.textContent = dv.toFixed(1) + ' V'; M.E.textContent = fmtE(E); M.U.textContent = fmtJ(0.5 * C() * dv * dv);
         api.cap(cap());
         const P = H.plot(G, { x0: Math.max(0, S.t - 12), x1: Math.max(12, S.t), y0: 0, y1: Math.max(10, ...hist.map(p => p[1])) * 1.15, xl: 't (s)', yl: 'ΔV (V)' });
