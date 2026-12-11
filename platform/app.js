@@ -295,7 +295,13 @@
   const RK = "plat-roster", TK = "plat-today";
   const loadJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const saveJ = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-  const roster = () => loadJ(RK, null) || window.ROSTER || { sections: [] };
+  // المصدر: تعديل الأستاذ على هذا الجهاز، ثم قاعدة البيانات المحمية (للأستاذ فقط)، ثم ملف roster.js في نسخة الصف
+  let SRV = null;
+  const roster = () => loadJ(RK, null) || SRV || window.ROSTER || { sections: [] };
+  async function loadSrvRoster() {
+    if (SRV || !A.roster || (A.user() || {}).kind !== "teacher") return;
+    try { const r = await A.roster(); if (r && r.sections.length) SRV = r; } catch (e) { toast(e.message); }
+  }
   const today = () => loadJ(TK, null);
   const canToday = () => A.mode === "classroom" || (A.user() || {}).kind === "teacher";
   const SKIP = ["اشتق", "نشاط"];
@@ -303,6 +309,7 @@
 
   async function pageToday(sub, arg) {
     if (!canToday()) return go("#/home");
+    await loadSrvRoster();
     if (sub === "roster") return pageRoster();
     const T = today();
     if (!T || sub === "setup") return pageTodaySetup(T);

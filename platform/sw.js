@@ -1,5 +1,5 @@
 // تخزين واجهة المنصة للعمل بإنترنت ضعيف. البيانات (الدرجات والحسابات) لا تُخزَّن هنا.
-const V = "platform-v2";
+const V = "platform-v3";
 const CORE = ["./", "index.html", "app.css", "app.js", "api.js", "config.js", "logo.png", "content/index.json"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())));

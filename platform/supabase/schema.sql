@@ -144,3 +144,20 @@ create policy "own attempts write" on public.attempts for insert with check (use
 
 grant execute on function public.my_chapters, public.redeem_card, public.make_cards, public.teacher_overview to authenticated;
 revoke execute on function public.my_chapters, public.redeem_card, public.make_cards, public.teacher_overview from anon;
+
+-- قائمة طلاب الأستاذ حسب الشعب (لأسئلة اليوم ولوحة الأستاذ)
+-- محمية بالكامل: لا يقرؤها إلا الأستاذ. الطالب لا يرى منها شيئاً، ويرى حسابه فقط من جدول profiles.
+-- الأسماء لا تُرفع إلى GitHub أبداً؛ تُضاف بملف roster-seed.sql الخاص من SQL Editor.
+create table if not exists public.roster (
+  id bigserial primary key,
+  school text not null,          -- بنين / بنات
+  section text not null,         -- A, B, أ, ب, الانتساب ...
+  name text not null,
+  study text,                    -- نوع الدراسة
+  ord int,
+  unique (school, section, name)
+);
+alter table public.roster enable row level security;
+revoke all on public.roster from anon;
+drop policy if exists "teacher roster" on public.roster;
+create policy "teacher roster" on public.roster for all using (public.is_teacher()) with check (public.is_teacher());

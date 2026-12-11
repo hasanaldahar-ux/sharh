@@ -92,6 +92,14 @@
     saveAttempt: (a) => http("/rest/v1/attempts", { method: "POST", body: JSON.stringify({ ...a, user_id: sess.user.id }), headers: { Prefer: "return=minimal" } }),
     myAttempts: () => http("/rest/v1/attempts?select=chapter,kind,score,total,created_at&user_id=eq." + sess.user.id + "&order=created_at.desc&limit=200"),
     teacherOverview: () => rpc("teacher_overview"),
+    // أسماء الطلاب: للأستاذ فقط (محمية في قاعدة البيانات)
+    async roster() {
+      if (!sess || !sess.user || sess.user.kind !== "teacher") return null;
+      const rows = await http("/rest/v1/roster?select=school,section,name&order=school.asc,section.asc,ord.asc,name.asc");
+      const m = new Map();
+      for (const r of rows || []) { const k = r.school + " " + r.section; if (!m.has(k)) m.set(k, []); m.get(k).push(r.name); }
+      return { sections: [...m].map(([name, students]) => ({ name, students })) };
+    },
     makeCards: (n, plan, chapter, batch, seller) => rpc("make_cards", { p_count: n, p_plan: plan, p_chapter: chapter, p_batch: batch, p_seller: seller }),
     content,
   };
