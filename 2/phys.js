@@ -1044,6 +1044,56 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     for (const an of [0, Math.PI]) { const px = x + r * Math.cos(an), py = y + r * Math.sin(an), tx = -Math.sin(an) * dir, ty = Math.cos(an) * dir; g.beginPath(); g.moveTo(px + tx * 6, py + ty * 6); g.lineTo(px - tx * 2 - ty * 5, py - ty * 2 + tx * 5); g.lineTo(px - tx * 2 + ty * 5, py - ty * 2 - tx * 5); g.fill(); }
     g.restore();
   }
+  // ----- glossy 3D solenoid + glowing field lines (style requested by the teacher) -----
+  const FLC = {};
+  function dipoleLines(L, R, n, sp) {
+    sp = sp || 1; // local units: axis along +x, N face at +x, centre at origin. stadium-shaped loops like a real solenoid picture; points follow the field direction
+    const key = L.toFixed(0) + '|' + R.toFixed(0) + '|' + n + '|' + sp; if (FLC[key]) return FLC[key];
+    const out = [], bz = (p0, p1, p2, p3, m, arr) => { for (let i = 1; i <= m; i++) { const t = i / m, u = 1 - t; arr.push([u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]); } };
+    for (let i = 0; i < n; i++) for (const sg of [-1, 1]) {
+      const y0 = sg * R * Math.max(0.12, 0.88 - 0.14 * i), hh = sg * R * (1 + sp * (0.35 + 0.62 * Math.pow(i + 1, 1.25))), e = R * sp * (0.7 + 0.5 * i) + L * 0.06 * i, xh = L / 2;
+      const pts = [[xh, y0]];
+      bz([xh, y0], [xh + e * 1.05, y0], [xh + e, hh], [xh - L * 0.08, hh], 18, pts);
+      pts.push([-xh + L * 0.08, hh]);
+      bz([-xh + L * 0.08, hh], [-xh - e, hh], [-xh - e * 1.05, y0], [-xh, y0], 18, pts);
+      out.push({ pts, closed: true });
+    }
+    for (const f of [-0.6, -0.2, 0.2, 0.6]) out.push({ pts: [[-L / 2, f * R], [L / 2, f * R]], inner: true });
+    return (FLC[key] = out);
+  }
+  // draw lines of a dipole whose N face is at (xN,yN) and S face at (xS,yS) (screen), radius R (screen px). a: 0..1 strength, t: time
+  function glowField(g, xS, yS, xN, yN, R, a, t, opt) {
+    if (a < 0.02) return; opt = opt || {};
+    const L = Math.hypot(xN - xS, yN - yS), cx = (xS + xN) / 2, cy = (yS + yN) / 2, an = Math.atan2(yN - yS, xN - xS), lines = dipoleLines(L, R, opt.n || 5, opt.sp || 1);
+    g.save(); g.translate(cx, cy); g.rotate(an); g.lineCap = 'round'; g.lineJoin = 'round';
+    if (opt.clip) { g.beginPath(); g.rect(opt.clip[0], opt.clip[1], opt.clip[2], opt.clip[3]); g.clip(); }
+    const A = clamp(a, 0, 1), col = opt.col || '120,200,255';
+    for (const ln of lines) { if (ln.inner && opt.noInner) continue; const p = ln.pts;
+      g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) g.lineTo(p[i][0], p[i][1]);
+      g.setLineDash([]); g.strokeStyle = `rgba(${col},${0.13 * A})`; g.lineWidth = 7; g.stroke();
+      g.strokeStyle = `rgba(${col},${0.75 * A})`; g.lineWidth = 1.5; g.stroke();
+      g.strokeStyle = `rgba(240,250,255,${0.85 * A})`; g.lineWidth = 2.4; g.setLineDash([2, 44]); g.lineDashOffset = -(t * 60) % 46; g.stroke(); }
+    g.restore(); g.setLineDash([]);
+  }
+  // horizontal solenoid split into back / front passes so field lines can run inside it
+  const COILPAL = { gold: ['#5b3a06', '#f9e08b', '#d39b1c', '#6b4206', '251,191,36'], copper: ['#5a2306', '#ffc48a', '#e0762a', '#6a2a08', '251,146,60'], green: ['#064e3b', '#a7f3d0', '#10b981', '#064e3b', '52,211,153'] };
+  function solenoidBack(g, x0, x1, cy, ry, n, o) {
+    o = o || {}; const rx = Math.max(3, ry * 0.26);
+    if (o.core !== false) { const gr = g.createLinearGradient(0, cy - ry * 0.8, 0, cy + ry * 0.8); gr.addColorStop(0, '#334155'); gr.addColorStop(0.35, '#64748b'); gr.addColorStop(1, '#0f172a');
+      g.fillStyle = gr; g.fillRect(x0 - rx * 0.6, cy - ry * 0.78, x1 - x0 + rx * 1.2, ry * 1.56);
+      g.fillStyle = '#1e293b'; g.beginPath(); g.ellipse(x0 - rx * 0.6, cy, rx * 0.9, ry * 0.78, 0, 0, 7); g.fill(); }
+    const pitch = (x1 - x0) / n; g.strokeStyle = COILPAL[o.pal || 'gold'][3]; g.lineWidth = Math.max(2, pitch * 0.55);
+    for (let i = 0; i < n; i++) { const x = x0 + (i + 0.5) * pitch; g.beginPath(); g.ellipse(x, cy, rx, ry, 0, Math.PI / 2, Math.PI * 1.5); g.stroke(); }
+  }
+  function solenoidFront(g, x0, x1, cy, ry, n, o) {
+    o = o || {}; const rx = Math.max(3, ry * 0.26), P = COILPAL[o.pal || 'gold'], on = clamp(o.on || 0, 0, 1), pitch = (x1 - x0) / n, lw = Math.max(2.4, pitch * 0.62);
+    if (o.core !== false) { g.fillStyle = '#475569'; g.beginPath(); g.ellipse(x1 + rx * 0.6, cy, rx * 0.9, ry * 0.78, 0, 0, 7); g.fill(); g.strokeStyle = '#94a3b8'; g.lineWidth = 1; g.stroke(); }
+    const gr = g.createLinearGradient(0, cy - ry, 0, cy + ry); gr.addColorStop(0, P[0]); gr.addColorStop(0.28, P[1]); gr.addColorStop(0.55, P[2]); gr.addColorStop(1, P[3]);
+    for (let i = 0; i < n; i++) { const x = x0 + (i + 0.5) * pitch;
+      if (on > 0.03) { g.strokeStyle = `rgba(${P[4]},${0.28 * on})`; g.lineWidth = lw * 2.4; g.beginPath(); g.ellipse(x, cy, rx, ry, 0, -Math.PI / 2, Math.PI / 2); g.stroke(); }
+      g.strokeStyle = gr; g.lineWidth = lw; g.beginPath(); g.ellipse(x, cy, rx, ry, 0, -Math.PI / 2, Math.PI / 2); g.stroke();
+      g.strokeStyle = 'rgba(255,250,220,.75)'; g.lineWidth = Math.max(0.8, lw * 0.22); g.beginPath(); g.ellipse(x, cy, rx, ry, 0, -1.25, -0.55); g.stroke(); }
+  }
   function coilHalf(g, xs, cy, rx, ry, front, col, lw) { g.strokeStyle = col; g.lineWidth = lw; for (const x of xs) { g.beginPath(); g.ellipse(x, cy, rx, ry, 0, front ? -Math.PI / 2 : Math.PI / 2, front ? Math.PI / 2 : Math.PI * 1.5); g.stroke(); } }
   function zig(g, x, y0, y1, n, amp) { g.beginPath(); g.moveTo(x, y0); for (let i = 1; i < 2 * n; i++) g.lineTo(x + (i % 2 ? amp : -amp), y0 + (y1 - y0) * i / (2 * n)); g.lineTo(x, y1); g.stroke(); }
   function dotsOnPath(g, pts, phase, c, n) { // moving charge dots along a polyline (phase in path-length units)
@@ -1124,14 +1174,13 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       const cy = Math.max(70, hu * 0.36), ry = Math.min(0.03 * ppm, hu * 0.17), mh = Math.min(0.02 * ppm, ry * 0.62);
       const nv = clamp(Math.round(S.N / 25), 4, 20), xs = []; for (let i = 0; i < nv; i++) xs.push(X((i + 0.5) / nv * LC));
       const rx = Math.max(3, ry * 0.25), Inorm = clamp(Math.abs(S.Ish) / 0.03, 0, 1);
-      // field lines of magnet (schematic, through the coil)
-      const mx0 = X(S.p - Lm), mx1 = X(S.p);
-      g.save(); g.globalAlpha = 0.28; g.strokeStyle = '#93c5fd'; g.lineWidth = 1.2;
-      for (let j = 1; j <= 3; j++) { const e = j * mh * 0.9; g.beginPath(); g.moveTo(mx1, cy - mh * 0.3); g.bezierCurveTo(mx1 + 60 * k * j, cy - e * 2.2, mx0 - 60 * k * j, cy - e * 2.2, mx0, cy - mh * 0.3); g.stroke(); g.beginPath(); g.moveTo(mx1, cy + mh * 0.3); g.bezierCurveTo(mx1 + 60 * k * j, cy + e * 2.2, mx0 - 60 * k * j, cy + e * 2.2, mx0, cy + mh * 0.3); g.stroke(); }
-      g.restore();
-      coilHalf(g, xs, cy, rx, ry, false, '#92400e', 2.5);
+      const mx0 = X(S.p - Lm), mx1 = X(S.p), nTv = clamp(Math.round(S.N / 10), 10, 30), dldI = -S.emf;
+      solenoidBack(g, X(0), X(LC), cy, ry, nTv, { core: false });
+      // glowing field lines of the magnet (and of the induced current in the coil)
+      if (S.pole === 'N') glowField(g, mx0, cy, mx1, cy, mh, 0.9, S.t); else glowField(g, mx1, cy, mx0, cy, mh, 0.9, S.t);
+      if (Inorm > 0.06) { if (dldI > 0) glowField(g, X(LC), cy, X(0), cy, ry * 0.8, Inorm * 0.8, S.t, { col: '110,231,183', noInner: true, n: 3 }); else glowField(g, X(0), cy, X(LC), cy, ry * 0.8, Inorm * 0.8, S.t, { col: '110,231,183', noInner: true, n: 3 }); }
       magnet(g, mx0, mx1, cy, mh, S.pole === 'N' ? 'S' : 'N', k);
-      coilHalf(g, xs, cy, rx, ry, true, Inorm > 0.05 ? '#fbbf24' : '#d97706', 3);
+      solenoidFront(g, X(0), X(LC), cy, ry, nTv, { core: false, on: Inorm });
       // induced current arrows on front arcs: up when dλ/dt>0 (B_ind toward −x)
       const dld = -S.emf; // dλ/dt
       if (Inorm > 0.04) { g.save(); g.globalAlpha = clamp(Inorm * 1.5, 0.3, 1); for (let i = 0; i < nv; i += 2) { const x = xs[i] + rx; H.arrow(g, x, cy + (dld > 0 ? 14 : -14), x, cy + (dld > 0 ? -14 : 14), '#4ade80', 3, 9); } g.restore(); }
@@ -1705,6 +1754,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         // vertical bar magnet
         const yb = ry0 - S.zb * u, yt = yb - Lr * u, mw = 0.34 * u; yTopObj = yt; yBotObj = yb;
         const botN = S.pole === 'N';
+        if (botN) glowField(g, cx, yt, cx, yb, mw / 2, 0.75, S.t, { n: 4, sp: 2.6 }); else glowField(g, cx, yb, cx, yt, mw / 2, 0.75, S.t, { n: 4, sp: 2.6 });
         g.fillStyle = botN ? '#dc2626' : '#2563eb'; g.fillRect(cx - mw / 2, yb - Lr * u / 2, mw, Lr * u / 2); g.fillStyle = botN ? '#2563eb' : '#dc2626'; g.fillRect(cx - mw / 2, yt, mw, Lr * u / 2);
         g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1; g.strokeRect(cx - mw / 2, yt, mw, Lr * u);
         H.text(g, botN ? 'N' : 'S', cx, yb - 0.25 * u, { s: fs(k, 17), c: '#fff', dir: 'ltr' }); H.text(g, botN ? 'S' : 'N', cx, yt + 0.25 * u, { s: fs(k, 17), c: '#fff', dir: 'ltr' });
@@ -1841,18 +1891,18 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       const by = Math.min(hu - 56 * k - 20, cy + ry + 80 * k), gr = clamp(46 * k, 30, 52);
       const fieldA = clamp(0.15 + 0.85 * (S.cs === 3 ? S.I1 : (S.cs === 2 ? 1 : 1) * gx(S.x) * 1.4), 0, 1);
       // secondary coil back halves
-      coilHalf(g, xsS, cy, ry * 0.24, ry, false, '#065f46', 2.5);
+      solenoidBack(g, xs0, xs1, cy, ry, 16, { pal: 'copper', core: false });
       if (S.cs === 1) {
-        const ml = 170 * k; magnet(g, xf - ml, xf, cy, 22 * k + 4, 'S', k);
-        g.save(); g.globalAlpha = 0.6 * fieldA; for (let j = -1; j <= 1; j++) H.arrow(g, xf + 4, cy + j * 14 * k, xf + 4 + 60 * k, cy + j * 26 * k, '#f87171', 1.6, 7); g.restore();
+        const ml = 170 * k; glowField(g, xf - ml, cy, xf, cy, 22 * k + 4, 0.95, S.t); magnet(g, xf - ml, xf, cy, 22 * k + 4, 'S', k);
         H.text(g, 'ساق مغناطيسية', xf - ml / 2, cy - 22 * k - fs(k, 16), { s: fs(k, 12), c: '#fca5a5' });
       } else {
         // primary (electromagnet): smaller coil; in part 3 it sits inside the secondary
         const Lp = S.cs === 3 ? Ls * 1.25 : 130 * k, xp1 = S.cs === 3 ? xs1 - Ls * 0.15 : xf, xp0 = xp1 - Lp, rp = ry * 0.52, nP = 10, xsP = [];
         for (let i = 0; i < nP; i++) xsP.push(xp0 + (i + 0.5) * Lp / nP);
-        g.fillStyle = 'rgba(148,163,184,.18)'; g.fillRect(xp0, cy - rp, Lp, 2 * rp);
-        coilHalf(g, xsP, cy, rp * 0.24, rp, false, '#92400e', 2.5); coilHalf(g, xsP, cy, rp * 0.24, rp, true, '#f59e0b', 3);
-        if (S.I1 > 0.02) { g.save(); g.globalAlpha = 0.25 + 0.6 * S.I1; for (let j = -1; j <= 1; j++) H.arrow(g, xp0 + 10, cy + j * rp * 0.4, xp1 + 50 * k, cy + j * rp * 0.4, '#60a5fa', 1.5, 7); g.restore();
+        solenoidBack(g, xp0, xp1, cy, rp, 14, { pal: 'gold' });
+        glowField(g, xp0, cy, xp1, cy, rp, S.cs === 3 ? S.I1 : 0.95, S.t, { n: 4 });
+        solenoidFront(g, xp0, xp1, cy, rp, 14, { pal: 'gold', on: S.I1 });
+        if (S.I1 > 0.02) {
           H.text(g, 'N', xp1 + 8, cy - rp - 10, { s: fs(k, 15), c: '#f87171', dir: 'ltr' }); H.text(g, 'S', xp0 - 8, cy - rp - 10, { s: fs(k, 15), c: '#60a5fa', dir: 'ltr' }); }
         H.text(g, S.cs === 3 ? 'الملف الابتدائي (داخل الثانوي)' : 'الملف الابتدائي (مغناطيس كهربائي)', (xp0 + xp1) / 2 - (S.cs === 3 ? Ls * 0.35 : 0), cy - (S.cs === 3 ? ry : rp) - fs(k, 34), { s: fs(k, 12), c: '#fbbf24' });
         // its battery (moves with it in part 2; fixed with a switch in part 3)
@@ -1863,7 +1913,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         else { battery(g, bx, bby, k, '', false); line(g, [[bx + 8, bby], [xsP[nP - 1], bby], [xsP[nP - 1], cy + rp]], '#a5b4fc', 2); }
       }
       // secondary front halves + galvanometer
-      coilHalf(g, xsS, cy, ry * 0.24, ry, true, '#34d399', 3);
+      solenoidFront(g, xs0, xs1, cy, ry, 16, { pal: 'copper', core: false, on: Math.abs(S.fr) });
       H.text(g, 'الملف الثانوي', xs, cy - ry - fs(k, 16), { s: fs(k, 13), c: '#34d399' });
       const gxp = xs1 + 70 * k > w - gr - 10 ? xs : xs1 + 30 * k + gr;
       line(g, [[xsS[0], cy + ry], [xsS[0], by + gr * 0.9], [gxp - gr, by + gr * 0.9]], '#a5b4fc', 2); line(g, [[xsS[nS - 1], cy + ry], [xsS[nS - 1], by - gr * 1.2], [gxp, by - gr * 1.2], [gxp, by - gr * 0.95]], '#a5b4fc', 2);
@@ -1924,11 +1974,11 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       const xL = w * 0.16, xR = w * 0.84, yT = Math.max(96, hu * 0.2), yB = Math.min(hu - 40 * k, hu * 0.78), cx = w * 0.5;
       // top branch: coil between xL and xR ; neon below the coil in parallel ; bottom branch: battery + switch + ammeter
       const ry = clamp(26 * k, 16, 32), x0 = cx - 120 * k - 20, x1 = cx + 120 * k + 20, nT = clamp(Math.round(S.L * 1.2) + 6, 6, 26), xs = []; for (let i = 0; i < nT; i++) xs.push(x0 + (i + 0.5) * (x1 - x0) / nT);
-      if (S.L > 2) { g.fillStyle = '#4b5563'; g.fillRect(x0 - 8, yT - ry * 0.35, x1 - x0 + 16, ry * 0.7); }
       const iN = clamp(S.i / 2, 0, 1);
-      coilHalf(g, xs, yT, Math.max(3, ry * 0.3), ry, false, '#92400e', 2.5);
-      if (iN > 0.02) { g.save(); g.globalAlpha = 0.2 + 0.6 * iN; H.arrow(g, x0 - 10, yT, x1 + 22, yT, '#60a5fa', 2, 8); g.restore(); }
-      coilHalf(g, xs, yT, Math.max(3, ry * 0.3), ry, true, '#f59e0b', 3);
+      solenoidBack(g, x0, x1, yT, ry, nT, { core: S.L > 2 });
+      glowField(g, x0, yT, x1, yT, ry * 0.85, iN, S.t, { n: 3 });
+      solenoidFront(g, x0, x1, yT, ry, nT, { core: S.L > 2, on: iN });
+      { const lw = 190 * Math.max(0.8, k); g.fillStyle = 'rgba(8,12,32,.82)'; H.rr(g, cx - lw / 2, yT - ry - 30, lw, 26, 8); g.fill(); }
       H.text(g, `ملف L = ${S.L.toFixed(1)} H , R = ${S.R} Ω`, cx, yT - ry - 16, { s: fs(k, 13), c: '#fbbf24', dir: 'rtl' });
       line(g, [[xs[0], yT], [xL, yT], [xL, yB]], '#a5b4fc', 2); line(g, [[xs[nT - 1], yT], [xR, yT], [xR, yB]], '#a5b4fc', 2);
       // neon branch (parallel to coil)
