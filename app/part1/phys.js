@@ -824,8 +824,8 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   function charge(api, ui, pre) {
     const S = { V: pre.V ?? 12, C: pre.C ?? 1000, R: pre.R ?? 2, sw: ({discharge:'dis'})[pre.sw] || pre.sw || 'charge', Q: (pre.sw === 'discharge' || pre.sw === 'dis') ? (pre.C ?? 1000) * 1e-6 * (pre.V ?? 12) : 0, t: 0, I: 0 };
     const r = ui.row();
-    const b1 = ui.button(r, '⚡ اشحن (المفتاح إلى البطارية)', '', () => { S.sw = 'charge'; sync(); });
-    const b2 = ui.button(r, '💡 فرّغ خلال المصباح', '', () => { S.sw = 'dis'; sync(); });
+    const b1 = ui.button(r, '⚡ شحن (المفتاح 1)', '', () => { S.sw = 'charge'; sync(); });
+    const b2 = ui.button(r, '💡 تفريغ (المفتاح 2)', '', () => { S.sw = 'dis'; sync(); });
     const b3 = ui.button(null, '⏸ افتح المفتاح', '', () => { S.sw = 'open'; sync(); });
     ui.slider('فولطية البطارية', 1, 24, 1, S.V, v => v + ' V', v => S.V = v);
     ui.slider('السعة C', 100, 4700, 100, S.C, v => v + ' µF', v => S.C = v);
@@ -844,31 +844,67 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       },
       draw(g, w, h) {
         g.clearRect(0, 0, w, h);
-        const C = S.C * 1e-6, Vc = S.Q / C, cx = w * 0.45, cy = h * 0.36, frac = Math.min(1, Vc / 24);
-        drawCap(g, cx, cy, 150, 70, { ins: 0, Eshow: frac, qFrac: frac, t: S.t, Efrac: 0 });
-        // loop: capacitor on top, battery bottom-left, lamp bottom-right, switch at bottom middle
-        const L = cx - 200, Rr = cx + 200, B = cy + 190;
-        g.strokeStyle = '#a5b4fc'; g.lineWidth = 2.5; g.beginPath();
-        g.moveTo(cx - 43, cy); g.lineTo(L, cy); g.lineTo(L, B); g.lineTo(cx - 30, B);
-        g.moveTo(cx + 43, cy); g.lineTo(Rr, cy); g.lineTo(Rr, B); g.lineTo(cx + 30, B); g.stroke();
-        // battery branch on left (vertical), lamp branch on right (vertical) – switch selects
-        battery(g, L, (cy + B) / 2, S.V);
-        const lb = Math.min(1, Math.abs(S.I * 1e3) / 12); g.beginPath(); g.arc(Rr, (cy + B) / 2, 18, 0, 7); g.fillStyle = `rgba(253,224,71,${0.15 + lb * 0.85})`; g.shadowColor = '#fde047'; g.shadowBlur = lb * 40; g.fill(); g.shadowBlur = 0; g.strokeStyle = '#fde68a'; g.stroke(); H.text(g, 'مصباح / R', Rr + 50, (cy + B) / 2, { s: 12, c: '#fde68a' });
-        // switch
-        g.fillStyle = '#facc15'; g.beginPath(); g.arc(cx, B, 5, 0, 7); g.fill(); g.strokeStyle = '#facc15'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx, B);
-        if (S.sw === 'charge') g.lineTo(cx - 30, B); else if (S.sw === 'dis') g.lineTo(cx + 30, B); else g.lineTo(cx, B - 28); g.stroke();
-        H.text(g, S.sw === 'charge' ? 'المفتاح: شحن' : S.sw === 'dis' ? 'المفتاح: تفريغ' : 'المفتاح مفتوح', cx, B + 24, { s: 12, c: '#facc15' });
-        // moving electrons along the active loop
-        if (Math.abs(S.I) > 1e-6) {
-          const side = S.sw === 'charge' ? L : Rr;
-          const pts = [[cx + 43 * (side < cx ? -1 : 1), cy], [side, cy], [side, B], [cx, B]];
-          const segLen = []; let tot = 0; for (let i = 0; i < 3; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); segLen.push(l); tot += l; }
-          for (const u of dots) { let s = u * tot, i = 0; while (i < 2 && s > segLen[i]) { s -= segLen[i]; i++; } const f = s / segLen[i]; const x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f; g.beginPath(); g.arc(x, y, 3, 0, 7); g.fillStyle = '#38bdf8'; g.fill(); }
+        // circuit laid out exactly like the book's figure (29): K switch (1 = battery/charge, 2 = L2/discharge)
+        const C = S.C * 1e-6, Vc = S.Q / C, frac = Math.min(1, Vc / 24), Imax = Math.max(0.1, S.V / S.R), iA = Math.abs(S.I * 1e3), lev = Math.min(1, iA / Imax);
+        const W = Math.min(w - 90, 660), cx = w / 2, yM = h * 0.4, hh = Math.max(95, Math.min(150, h * 0.2));
+        const xl = cx - W / 2, xr = cx + W / 2, yT = yM - hh, yB = yM + hh;
+        const xL2 = xl + W * 0.22, yL1 = yM + hh * 0.5, xG = xl + W * 0.24, xC = xl + W * 0.54, xR = xl + W * 0.3, xBt = xl + W * 0.64;
+        const xP = xr - 72, t2 = [xr, yM - 38], t1 = [xr, yM + 38];
+        const ch = S.sw === 'charge', ds = S.sw === 'dis', live = iA > 0.002;
+        const ON = '#a5b4fc', OFF = '#4b5577';
+        const wire = (pts, on) => { g.strokeStyle = on ? ON : OFF; g.lineWidth = 2.6; g.lineJoin = 'round'; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
+        const dot = (x, y) => { g.beginPath(); g.arc(x, y, 4, 0, 7); g.fillStyle = '#fde68a'; g.fill(); };
+        // ---- wires (left vertical through L1, top through L2, bottom through R + battery, middle through G + C)
+        wire([[xl, yM], [xl, yL1 - 17]], ch); wire([[xl, yL1 + 17], [xl, yB], [xR - 26, yB]], ch);
+        wire([[xR + 26, yB], [xBt - 9, yB]], ch); wire([[xBt + 9, yB], [xr, yB], t1], ch);
+        wire([[xl, yM], [xl, yT], [xL2 - 17, yT]], ds); wire([[xL2 + 17, yT], [xr, yT], t2], ds);
+        wire([[xl, yM], [xG - 22, yM]], ch || ds); wire([[xG + 22, yM], [xC - 30, yM]], ch || ds); wire([[xC + 30, yM], [xP, yM]], ch || ds);
+        dot(xl, yM);
+        // ---- capacitor A | B
+        drawCap(g, xC, yM, 84, 44, { ins: 0, Eshow: frac, qFrac: frac, t: S.t, Efrac: 0 });
+        H.text(g, 'A', xC - 26, yM - 58, { s: 15, c: '#fca5a5', dir: 'ltr' }); H.text(g, 'B', xC + 26, yM - 58, { s: 15, c: '#93c5fd', dir: 'ltr' });
+        H.text(g, 'المتسعة C', xC, yM + 62, { s: 12, c: '#cbd5e1' });
+        // ---- galvanometer G (needle deflects one way on charging, the other way on discharging)
+        g.beginPath(); g.arc(xG, yM, 22, 0, 7); g.fillStyle = '#0f172a'; g.fill(); g.strokeStyle = '#e2e8f0'; g.lineWidth = 2; g.stroke();
+        g.strokeStyle = '#64748b'; g.lineWidth = 1; g.beginPath(); g.arc(xG, yM + 10, 22, -Math.PI * 0.82, -Math.PI * 0.18); g.stroke();
+        const nd = (S.I >= 0 ? 1 : -1) * lev * 1.0; g.strokeStyle = '#f87171'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(xG, yM + 10); g.lineTo(xG + 22 * Math.sin(nd), yM + 10 - 22 * Math.cos(nd)); g.stroke();
+        H.text(g, 'G', xG, yM + 15, { s: 10, c: '#e2e8f0', dir: 'ltr' });
+        H.text(g, 'كلفانوميتر', xG, yM - 36, { s: 12, c: '#cbd5e1' });
+        if (live) { const d = S.I > 0 ? 1 : -1; H.arrow(g, xG - 18 * d, yM + 40, xG + 18 * d, yM + 40, '#f472b6', 2, 7); H.text(g, 'I', xG, yM + 52, { s: 11, c: '#f472b6', dir: 'ltr' }); }
+        // ---- lamps
+        function lamp(x, y, b, name, lx, ly) {
+          g.beginPath(); g.arc(x, y, 16, 0, 7); g.fillStyle = `rgba(253,224,71,${0.08 + b * 0.9})`; g.shadowColor = '#fde047'; g.shadowBlur = b * 45; g.fill(); g.shadowBlur = 0;
+          g.strokeStyle = '#fde68a'; g.lineWidth = 2; g.stroke();
+          g.beginPath(); g.moveTo(x - 11, y - 11); g.lineTo(x + 11, y + 11); g.moveTo(x + 11, y - 11); g.lineTo(x - 11, y + 11); g.stroke();
+          H.text(g, name, lx, ly, { s: 12, c: '#fde68a' });
+        }
+        lamp(xL2, yT, ds ? lev : 0, 'مصباح L₂', xL2, yT - 30);
+        lamp(xl, yL1, ch ? lev : 0, 'مصباح L₁', xl - 48, yL1);
+        // ---- resistor R (zigzag)
+        g.strokeStyle = '#e2e8f0'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(xR - 26, yB); for (let i = 0; i < 6; i++) g.lineTo(xR - 22 + i * 8.8, yB + (i % 2 ? 9 : -9)); g.lineTo(xR + 26, yB); g.stroke();
+        H.text(g, 'مقاومة R', xR, yB + 26, { s: 12, c: '#cbd5e1' });
+        // ---- battery: long plate (+) on the left, short plate (−) on the right
+        g.strokeStyle = '#fde68a'; g.lineWidth = 3; g.beginPath(); g.moveTo(xBt - 9, yB - 20); g.lineTo(xBt - 9, yB + 20); g.stroke(); g.lineWidth = 5; g.beginPath(); g.moveTo(xBt + 9, yB - 10); g.lineTo(xBt + 9, yB + 10); g.stroke();
+        H.text(g, '+', xBt - 22, yB - 18, { s: 16, c: '#f87171', dir: 'ltr' }); H.text(g, '−', xBt + 22, yB - 16, { s: 18, c: '#60a5fa', dir: 'ltr' });
+        H.text(g, 'بطارية ' + S.V.toFixed(0) + ' V', xBt, yB + 30, { s: 12, c: '#fde68a' });
+        // ---- switch K (pivot + two contacts)
+        dot(xP, yM); g.fillStyle = '#e2e8f0'; g.beginPath(); g.arc(t1[0], t1[1], 4.5, 0, 7); g.arc(t2[0], t2[1], 4.5, 0, 7); g.fill();
+        H.text(g, '1', t1[0] + 14, t1[1], { s: 14, c: '#e2e8f0', dir: 'ltr' }); H.text(g, '2', t2[0] + 14, t2[1], { s: 14, c: '#e2e8f0', dir: 'ltr' });
+        H.text(g, 'K', xP - 2, yM + 22, { s: 14, c: '#facc15', dir: 'ltr' });
+        const tip = ch ? t1 : ds ? t2 : [xr - 6, yM - 4];
+        g.strokeStyle = '#facc15'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(xP, yM); g.lineTo(tip[0], tip[1]); g.stroke();
+        H.text(g, ch ? 'المفتاح على (1): شحن' : ds ? 'المفتاح على (2): تفريغ' : 'المفتاح مفتوح', xr - 40, yT - 26, { s: 12, c: '#facc15' });
+        // ---- electrons (blue dots) move opposite to the conventional current
+        if (live) {
+          const pts = ch ? [[xC - 30, yM], [xl, yM], [xl, yB], [xr, yB], t1, [xP, yM], [xC + 30, yM]]
+            : [[xC + 30, yM], [xP, yM], t2, [xr, yT], [xl, yT], [xl, yM], [xC - 30, yM]];
+          const segLen = []; let tot = 0; for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); segLen.push(l); tot += l; }
+          for (const u of dots) { let s = u * tot, i = 0; while (i < segLen.length - 1 && s > segLen[i]) { s -= segLen[i]; i++; } const f = s / segLen[i]; const x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f; g.beginPath(); g.arc(x, y, 3, 0, 7); g.fillStyle = '#38bdf8'; g.fill(); }
         }
         const tau = S.R * 1e3 * C;
         M.Q.textContent = fmtQ(S.Q); M.V.textContent = Vc.toFixed(2) + ' V'; M.I.textContent = (S.I * 1e3).toFixed(2); M.T.textContent = tau.toFixed(2) + ' s';
-        api.cap(S.sw === 'charge' ? (Vc < S.V * 0.98 ? `<b>الشحن</b>: تنتقل الإلكترونات من الصفيحة المتصلة بالقطب الموجب إلى الصفيحة المتصلة بالقطب السالب خلال البطارية. التيار يبدأ كبيراً ثم <b>يتناقص</b> لأن فرق جهد المتسعة يقترب من فولطية المصدر.` : `اكتمل الشحن: فرق جهد المتسعة <b>يساوي</b> فولطية البطارية (${S.V} V)، فيتوقف التيار (صفر)، وتصبح المتسعة كأنها <b>مفتاح مفتوح</b> في دائرة التيار المستمر.`)
-          : S.sw === 'dis' ? (Math.abs(Vc) > 0.05 ? '<b>التفريغ</b>: المتسعة تعمل كمصدر مؤقت، تمر الإلكترونات من الصفيحة السالبة إلى الموجبة خلال المصباح فيتوهج، ثم يخفت تدريجياً مع تناقص الشحنة.' : 'انتهى التفريغ: الشحنة صفر، والمصباح انطفأ.')
+        api.cap(S.sw === 'charge' ? (Vc < S.V * 0.98 ? `<b>الشحن</b> (المفتاح على 1): يتوهج المصباح L₁ وينحرف مؤشر الكلفانوميتر G إلى أحد جانبي الصفر. تنتقل الإلكترونات من الصفيحة A إلى الصفيحة B خلال البطارية، فتصبح A موجبة و B سالبة. التيار يبدأ كبيراً ثم <b>يتناقص</b> لأن فرق جهد المتسعة يقترب من فولطية المصدر.` : `اكتمل الشحن: فرق جهد المتسعة <b>يساوي</b> فولطية البطارية (${S.V} V)، فيتوقف التيار (صفر)، وتصبح المتسعة كأنها <b>مفتاح مفتوح</b> في دائرة التيار المستمر.`)
+          : S.sw === 'dis' ? (Math.abs(Vc) > 0.05 ? '<b>التفريغ</b> (المفتاح على 2): المتسعة تعمل كمصدر مؤقت، فيتوهج المصباح L₂ ثم يخفت، وينحرف مؤشر الكلفانوميتر <b>بالاتجاه المعاكس</b> لانحرافه في الشحن ثم يعود إلى الصفر. تنتقل الإلكترونات من الصفيحة B إلى الصفيحة A.' : 'انتهى التفريغ: الشحنة صفر، وانطفأ المصباح L₂ وعاد مؤشر الكلفانوميتر إلى الصفر.')
           : 'المفتاح مفتوح: الشحنة <b>تبقى مختزنة</b> في المتسعة، ومعها الطاقة الكهربائية PE = ½ C ΔV².');
         const ymax = Math.max(S.V, 1) * 1.15;
         const P = H.plot(G, { x0: Math.max(0, S.t - 20), x1: Math.max(20, S.t), y0: -ymax, y1: ymax, xl: 't (s)', yl: 'ΔV (V) · I (mA)' });
