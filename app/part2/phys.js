@@ -160,15 +160,17 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   window.PHYS = { register(name, def) { SIMS[name] = def; }, open, close, H, has: n => !!SIMS[n] };
 })();
 // Photoelectric effect: real model. Photon energy E=1240/λ eV; electron emitted only if E>w with KE uniform in [0, E-w]
-// and direction uniform in ±40°; motion between plates under uniform field a = V/d (e/m = 1, d = 1). Collected if it reaches C
+// and direction uniform in ±70°; motion between plates under uniform field a = V/d (e/m = 1, d = 1). Collected if it reaches C
 // before hitting the tube wall. The ammeter reading is the same model evaluated by Monte Carlo, so curve and animation agree.
 (function () {
   const H = PHYS.H;
   const METALS = [['Cs', 'سيزيوم (w = 2.1 eV)', 2.1], ['Na', 'صوديوم (w = 2.3 eV)', 2.3], ['Ca', 'كالسيوم (w = 2.9 eV)', 2.9],
     ['Zn', 'خارصين (w = 4.3 eV)', 4.3], ['Cu', 'نحاس (w = 4.7 eV)', 4.7], ['Pt', 'بلاتين (w = 6.35 eV)', 6.35]];
   const HALF = 0.5; // tube half-height in units of d
+  const VS = 0.45;
+  const SPREAD = 70; // emission half-angle (deg): oblique electrons need a larger positive V, giving the gradual rise of figure (6)   // drawing squeezes the vertical so the tube looks slender like the book's figure
   // fixed random samples (KE fraction u, angle th) so the curve is smooth and reproducible
-  const SAMP = []; { let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 1500; i++) SAMP.push([r(), (r() * 2 - 1) * 40 * Math.PI / 180]); }
+  const SAMP = []; { let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 1500; i++) SAMP.push([r(), (r() * 2 - 1) * SPREAD * Math.PI / 180]); }
   function collected(KE, th, V) { // does an electron with KE (eV), angle th reach the collector?
     const v = Math.sqrt(2 * KE), vx = v * Math.cos(th), vy = Math.abs(v * Math.sin(th)), a = V;
     let t;
@@ -219,19 +221,26 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         if (S.V <= -vs) return `جهد الجامع السالب (${S.V.toFixed(2)} V) أكبر مقداراً من جهد القطع <b>${vs.toFixed(2)} V</b>: كل إلكترون يتوقف ويعود قبل الوصول إلى الجامع، ف<b>التيار صفر</b>. (e·Vs = KEmax)`;
         if (S.V < 0) return `الجهد سالب: المجال يعرقل الإلكترونات، فيصل فقط من طاقته الحركية أكبر من e×${(-S.V).toFixed(2)}. ولذلك <b>يقل التيار</b> كلما زاد الجهد السالب.`;
         const fr = fraction(vs, S.V);
-        if (fr > 0.97) return `<b>تيار الإشباع</b>: كل الإلكترونات المتحررة تصل إلى الجامع، فزيادة الجهد لا تزيد التيار. وتيار الإشباع يتناسب مع <b>الشدة</b> (عدد الفوتونات).`;
+        if (fr > 0.94) return `<b>تيار الإشباع</b>: كل الإلكترونات المتحررة تصل إلى الجامع، فزيادة الجهد لا تزيد التيار. وتيار الإشباع يتناسب مع <b>الشدة</b> (عدد الفوتونات).`;
         return `الجهد موجب: المجال يجذب الإلكترونات نحو الجامع فيزداد التيار مع زيادة الجهد، لأن الإلكترونات المائلة كانت تضيع على جدار الأنبوبة.`;
       }
 
-      // geometry (px), recomputed each frame
+      // geometry (px), recomputed each frame — tube drawn like the malzama's figure (4)/(5)
       let geo;
       function layout(w, h) {
-        const tw = Math.min(w * 0.55, 600, h * 0.6), cx = w * 0.45, cy = Math.max(h * 0.32, tw * 0.4 + 40);
-        const x0 = cx - tw / 2, x1 = cx + tw / 2;
-        const xE = x1 - tw * 0.15, xC = x0 + tw * 0.15, th = 2 * HALF * (xE - xC) * 1.08, ph = 2 * HALF * (xE - xC) * 0.95;
-        geo = { tw, th, cx, cy, x0, x1, xE, xC, ph, d: xE - xC, lamp: [x1 + 60, Math.max(70, cy - th * 0.95)] };
+        const tw = Math.max(260, Math.min(w * 0.62, 680, (h - 250) / 0.7));
+        const d = tw * 0.7, R = HALF * d * VS * 1.1, ry = HALF * d * VS * 0.96, crx = R * 0.3, prx = R * 0.22;
+        const cx = w * 0.45, cy = 60 + R + Math.max(110, R * 1.7);
+        const x0 = cx - tw / 2, x1 = cx + tw / 2, xE = cx + d / 2, xC = cx - d / 2;
+        const lamp = [xC + d * 0.1, cy - R - Math.max(110, R * 1.7)];
+        // quartz window = side tube on the line from E's centre to the lamp
+        const vx = lamp[0] - xE, vy = lamp[1] - cy, len = Math.hypot(vx, vy), ux = vx / len, uy = vy / len;
+        const tb = (R * 0.92) / -vy * len; // distance from E centre to where the line meets the tube top
+        const wb = [xE + ux * tb, cy + uy * tb], wl = Math.min(len - tb - 34, R * 0.95), we = [wb[0] + ux * wl, wb[1] + uy * wl];
+        const xl = x0 - crx - 34, xr = x1 + crx + 34, yv = cy + R + 66, yb = yv + 66;
+        geo = { tw, d, R, ry, crx, prx, cx, cy, x0, x1, xE, xC, lamp, ux, uy, wb, we, ww: R * 0.5, xl, xr, yv, yb };
       }
-      const toPx = (s, y) => [geo.xE - s * geo.d, geo.cy + y * geo.d];
+      const toPx = (s, y) => [geo.xE - s * geo.d, geo.cy + y * geo.d * VS];
 
       return {
         step(dt) {
@@ -243,7 +252,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
             const p = ph.splice(i, 1)[0];
             const y = p.off * HALF;
             if (E() > S.w) {
-              const KE = Math.random() * KEm(), th = (Math.random() * 2 - 1) * 40 * Math.PI / 180, v = Math.sqrt(2 * KE);
+              const KE = Math.random() * KEm(), th = (Math.random() * 2 - 1) * SPREAD * Math.PI / 180, v = Math.sqrt(2 * KE);
               el.push({ s: 0, y, vx: v * Math.cos(th), vy: v * Math.sin(th), life: 0 });
             } else flashes.push({ y, t: 0 });
           }
@@ -259,57 +268,103 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         },
         draw(g, w, h) {
           layout(w, h); g.clearRect(0, 0, w, h);
-          const { cx, cy, tw, th, x0, x1, xE, xC, ph: plh } = geo;
-          // dark room overlay feel
+          const { cx, cy, tw, R, ry, crx, prx, x0, x1, xE, xC, wb, we, ww, ux, uy, xl, xr, yv, yb } = geo;
+          const col = H.wlColor(S.nm), [lx, ly] = geo.lamp, lit = S.on && S.I > 0;
+          const pos = S.V >= 0; // + on collector C when V ≥ 0
           if (!S.on) { g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, 0, w, h); }
-          // tube
-          g.save(); H.rr(g, x0, cy - th / 2, tw, th, th / 2); g.fillStyle = 'rgba(160,190,255,.08)'; g.fill(); g.strokeStyle = 'rgba(180,200,255,.6)'; g.lineWidth = 2; g.stroke(); g.restore();
-          H.text(g, 'أنبوبة مفرغة من الهواء بنافذة كوارتز', cx, cy - th / 2 - 12, { s: 12, c: '#9fb0e8' });
-          // plates
-          g.fillStyle = '#c0c8d8'; g.fillRect(xE - 5, cy - plh / 2, 10, plh); g.fillStyle = '#8aa1c8'; g.fillRect(xC - 5, cy - plh / 2, 10, plh);
-          H.text(g, 'E', xE + 16, cy - plh / 2 + 4, { s: 16, c: '#fff' }); H.text(g, 'الباعث', xE + 22, cy + plh / 2 + 14, { s: 12, c: '#cbd5ff' });
-          H.text(g, 'C', xC - 16, cy - plh / 2 + 4, { s: 16, c: '#fff' }); H.text(g, 'الجامع', xC - 20, cy + plh / 2 + 14, { s: 12, c: '#cbd5ff' });
-          // field sign on plates
-          const sgn = S.V > 0.02 ? ['+', '−'] : S.V < -0.02 ? ['−', '+'] : ['', ''];
-          for (let k = -2; k <= 2; k++) { H.text(g, sgn[0], xC + 14, cy + k * plh / 5.5, { s: 14, c: S.V > 0 ? '#f87171' : '#60a5fa' }); H.text(g, sgn[1], xE - 14, cy + k * plh / 5.5, { s: 14, c: S.V > 0 ? '#60a5fa' : '#f87171' }); }
-          // lamp + beam
-          const [lx, ly] = geo.lamp, col = H.wlColor(S.nm);
-          g.save(); g.translate(lx, ly); g.fillStyle = '#2b3359'; H.rr(g, -26, -22, 52, 44, 10); g.fill();
-          g.beginPath(); g.arc(-26, 0, 16, 0, 7); g.fillStyle = S.on && S.I > 0 ? col : '#333'; g.shadowColor = col; g.shadowBlur = S.on ? 8 + S.I * 0.3 : 0; g.fill(); g.restore();
-          H.text(g, S.on ? 'مصدر ضوئي' : 'المصباح مطفأ', lx, ly + 36, { s: 12, c: '#cbd5ff' });
-          if (S.on && S.I > 0) {
-            g.save(); g.globalAlpha = 0.06 + S.I / 100 * 0.22; g.fillStyle = col; g.beginPath(); g.moveTo(lx - 40, ly - 12); g.lineTo(xE + 4, cy - plh / 2); g.lineTo(xE + 4, cy + plh / 2); g.lineTo(lx - 40, ly + 12); g.fill(); g.restore();
-          }
-          // photons as wave packets
+          const ell = (x, y, rx, ry2) => { g.beginPath(); g.ellipse(x, y, rx, ry2, 0, 0, Math.PI * 2); };
+          const wire = '#a5b4fc';
+
+          // ---- circuit (behind the tube), as in figure (5): A in series on E side, V across the source, variable DC source
+          g.strokeStyle = wire; g.lineWidth = 2.5; g.lineJoin = 'round'; g.beginPath();
+          g.moveTo(x1 + crx * 0.3, cy); g.lineTo(xr, cy); g.lineTo(xr, yb); g.lineTo(cx + 34, yb);
+          g.moveTo(cx - 34, yb); g.lineTo(xl, yb); g.lineTo(xl, cy); g.lineTo(x0 - crx * 0.3, cy);
+          g.moveTo(xl, yv); g.lineTo(cx - 24, yv); g.moveTo(cx + 24, yv); g.lineTo(xr, yv); g.stroke();
+          for (const [x, y] of [[xl, yv], [xr, yv]]) { g.beginPath(); g.arc(x, y, 3.5, 0, 7); g.fillStyle = wire; g.fill(); }
+          // voltmeter
+          g.beginPath(); g.arc(cx, yv, 22, 0, 7); g.fillStyle = '#facc15'; g.fill(); g.strokeStyle = '#3b2f00'; g.lineWidth = 2; g.stroke();
+          H.text(g, 'V', cx, yv + 1, { s: 18, c: '#1e1b4b', dir: 'ltr' });
+          H.text(g, `${S.V.toFixed(2)} V`, cx - 70, yv - 13, { s: 14, c: '#fde68a', dir: 'ltr' });
+          H.text(g, 'فولطميتر', cx + 62, yv - 13, { s: 11, c: '#cbd5ff' });
+          // variable DC source: long plate = +, connected to C when V ≥ 0
+          { const bx = cx, L = pos ? -1 : 1; g.strokeStyle = '#fde68a'; g.lineCap = 'round';
+            const plate = (x, hh, lw) => { g.lineWidth = lw; g.beginPath(); g.moveTo(x, yb - hh); g.lineTo(x, yb + hh); g.stroke(); };
+            plate(bx + L * 22, 20, 3); plate(bx + L * 8, 11, 5); plate(bx - L * 8, 20, 3); plate(bx - L * 22, 11, 5);
+            g.strokeStyle = '#fb923c'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(bx - 30, yb + 24); g.lineTo(bx + 30, yb - 26); g.stroke();
+            g.beginPath(); g.moveTo(bx + 30, yb - 26); g.lineTo(bx + 19, yb - 24); g.lineTo(bx + 26, yb - 16); g.closePath(); g.fillStyle = '#fb923c'; g.fill(); g.lineCap = 'butt';
+            H.text(g, '+', bx + L * 34, yb - 24, { s: 16, c: '#f87171' }); H.text(g, '−', bx - L * 34, yb - 24, { s: 16, c: '#60a5fa' });
+            H.text(g, 'مصدر فولطية مستمرة يمكن تغيير جهده', bx, yb + 36, { s: 12, c: '#cbd5ff' }); }
+          // ammeter (analog) on the E side
+          { const ay = (cy + yv) / 2 + 6; g.beginPath(); g.arc(xr, ay, 27, 0, 7); g.fillStyle = '#0b1023'; g.fill(); g.strokeStyle = '#facc15'; g.lineWidth = 2.5; g.stroke();
+            g.strokeStyle = 'rgba(250,204,21,.5)'; g.lineWidth = 1; for (let k = 0; k <= 5; k++) { const a = Math.PI * (1.15 + 0.14 * k); g.beginPath(); g.moveTo(xr + 18 * Math.cos(a), ay + 10 + 18 * Math.sin(a)); g.lineTo(xr + 23 * Math.cos(a), ay + 10 + 23 * Math.sin(a)); g.stroke(); }
+            const full = ISCALE * 100, ang = Math.PI * (1.15 + 0.7 * Math.min(1, Ishow / full));
+            g.strokeStyle = '#f87171'; g.lineWidth = 2; g.beginPath(); g.moveTo(xr, ay + 10); g.lineTo(xr + 24 * Math.cos(ang), ay + 10 + 24 * Math.sin(ang)); g.stroke();
+            H.text(g, 'µA', xr, ay + 17, { s: 10, c: '#facc15', dir: 'ltr' }); H.text(g, Ishow.toFixed(2), xr + 50, ay - 4, { s: 14, c: '#4ade80', dir: 'ltr' });
+            H.text(g, 'أميتر', xr + 50, ay + 14, { s: 11, c: '#cbd5ff' }); }
+
+          // ---- quartz window (side tube) and light source
+          { const px = -uy * ww / 2, py = ux * ww / 2;
+            g.save(); g.beginPath(); g.moveTo(wb[0] + px, wb[1] + py); g.lineTo(we[0] + px, we[1] + py); g.lineTo(we[0] - px, we[1] - py); g.lineTo(wb[0] - px, wb[1] - py); g.closePath();
+            const gw = g.createLinearGradient(wb[0] + px, wb[1] + py, wb[0] - px, wb[1] - py); gw.addColorStop(0, 'rgba(200,215,255,.30)'); gw.addColorStop(.45, 'rgba(235,242,255,.10)'); gw.addColorStop(1, 'rgba(120,140,200,.28)');
+            g.fillStyle = gw; g.fill(); g.strokeStyle = 'rgba(190,205,255,.75)'; g.lineWidth = 1.6; g.stroke();
+            g.translate(we[0], we[1]); g.rotate(Math.atan2(uy, ux)); g.beginPath(); g.ellipse(0, 0, ww * 0.16, ww / 2, 0, 0, 7);
+            g.fillStyle = 'rgba(165,243,252,.35)'; g.fill(); g.strokeStyle = 'rgba(165,243,252,.9)'; g.stroke(); g.restore();
+            H.text(g, 'نافذة كوارتز', we[0] - ww - 50, we[1] + 6, { s: 12, c: '#a5f3fc' }); }
+          { g.save(); g.translate(lx, ly); g.rotate(Math.atan2(-uy, -ux));
+            g.fillStyle = '#2b3359'; H.rr(g, -14, -20, 46, 40, 9); g.fill(); g.strokeStyle = '#4b5694'; g.lineWidth = 1.5; g.stroke();
+            g.beginPath(); g.arc(-12, 0, 15, 0, 7); g.fillStyle = lit ? col : '#333'; g.shadowColor = col; g.shadowBlur = lit ? 10 + S.I * 0.3 : 0; g.fill(); g.restore();
+            H.text(g, S.on ? 'مصدر ضوئي' : 'المصباح مطفأ', lx - 6, ly - 34, { s: 12, c: '#cbd5ff' }); }
+
+          // ---- glass tube (evacuated cylinder)
+          g.save();
+          g.beginPath(); g.moveTo(x0, cy - R); g.lineTo(x1, cy - R); g.ellipse(x1, cy, crx, R, 0, -Math.PI / 2, Math.PI / 2); g.lineTo(x0, cy + R); g.ellipse(x0, cy, crx, R, 0, Math.PI / 2, Math.PI * 1.5); g.closePath();
+          const gt = g.createLinearGradient(0, cy - R, 0, cy + R);
+          gt.addColorStop(0, 'rgba(220,230,255,.30)'); gt.addColorStop(.18, 'rgba(200,215,255,.12)'); gt.addColorStop(.6, 'rgba(120,140,210,.10)'); gt.addColorStop(1, 'rgba(70,85,150,.32)');
+          g.fillStyle = gt; g.fill(); g.strokeStyle = 'rgba(190,205,255,.75)'; g.lineWidth = 2; g.stroke();
+          ell(x1, cy, crx, R); g.fillStyle = 'rgba(150,165,220,.16)'; g.fill(); g.strokeStyle = 'rgba(190,205,255,.55)'; g.lineWidth = 1.5; g.stroke();
+          g.globalAlpha = .14; g.fillStyle = '#fff'; H.rr(g, x0 + crx * 1.3, cy - R * 0.8, tw - crx * 2.3, R * 0.07, R * 0.035); g.fill(); g.globalAlpha = 1;
+          g.restore();
+          H.text(g, 'أنبوبة مفرغة من الهواء', cx, cy + R + 18, { s: 12, c: '#9fb0e8' });
+          // electrode leads through the end caps
+          g.strokeStyle = '#94a3b8'; g.lineWidth = 2; g.beginPath(); g.moveTo(xE + prx * 0.6, cy); g.lineTo(x1 + crx * 0.3, cy); g.moveTo(xC - prx * 0.6, cy); g.lineTo(x0 - crx * 0.3, cy); g.stroke();
+
+          // ---- beam through the window onto the emitter
+          if (lit) { g.save(); g.globalAlpha = 0.06 + S.I / 100 * 0.2; g.fillStyle = col; g.beginPath();
+            g.moveTo(lx - uy * 10, ly + ux * 10); g.lineTo(xE - prx * 0.4, cy - ry * 0.85); g.lineTo(xE - prx * 0.4, cy + ry * 0.85); g.lineTo(lx + uy * 10, ly - ux * 10); g.fill(); g.restore(); }
+
+          // ---- plates (discs seen obliquely, as in the book): E = emitter/cathode, C = collector/anode
+          const plate = (x, base, edge, sign) => {
+            const pg = g.createLinearGradient(x - prx, cy - ry, x + prx, cy + ry); pg.addColorStop(0, '#f1f5f9'); pg.addColorStop(.45, base); pg.addColorStop(1, edge);
+            g.save(); ell(x, cy, prx, ry); g.fillStyle = pg; g.shadowColor = sign > 0 ? '#f87171' : '#60a5fa'; g.shadowBlur = Math.abs(S.V) > 0.02 ? 12 : 0; g.fill();
+            g.shadowBlur = 0; g.lineWidth = 2.5; g.strokeStyle = Math.abs(S.V) > 0.02 ? (sign > 0 ? '#f87171' : '#60a5fa') : '#3b82b0'; g.stroke(); g.restore();
+          };
+          plate(xC, '#bfe3f7', '#4f8fc4', pos ? 1 : -1);
+          plate(xE, '#d6dde8', '#8592a8', pos ? -1 : 1);
+          // labels with live polarity
+          const badge = (x, y, plus) => { if (Math.abs(S.V) <= 0.02) return; g.beginPath(); g.arc(x, y, 10, 0, 7); g.fillStyle = plus ? '#dc2626' : '#2563eb'; g.fill(); H.text(g, plus ? '+' : '−', x, y + 0.5, { s: 15, c: '#fff' }); };
+          const ty = cy - R - 30;
+          H.text(g, 'اللوح الجامع C', xC - 6, ty, { s: 13, c: '#e0e7ff' }); H.text(g, '(الأنود)', xC - 6, ty + 16, { s: 11, c: '#a5b4fc' });
+          H.text(g, 'اللوح الباعث E', xE + 10, ty, { s: 13, c: '#e0e7ff' }); H.text(g, '(الكاثود)', xE + 10, ty + 16, { s: 11, c: '#a5b4fc' });
+          g.strokeStyle = 'rgba(165,180,252,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(xC - 6, ty + 24); g.lineTo(xC, cy - ry); g.moveTo(xE + 10, ty + 24); g.lineTo(xE, cy - ry); g.stroke();
+          badge(xC - 62, ty + 6, pos); badge(xE + 66, ty + 6, !pos);
+          if (S.V < -0.02) H.text(g, 'القطبية معكوسة: الباعث موجب والجامع سالب', cx, cy + R + 34, { s: 12, c: '#fca5a5' });
+
+          // ---- photons (wave packets) travelling from the lamp to the emitter face
           for (const p of ph) {
-            const tx = xE + 6, ty = cy + p.off * HALF * geo.d;
-            const x = lx - 40 + (tx - (lx - 40)) * p.t, y = ly + (ty - ly) * p.t, ang = Math.atan2(ty - ly, tx - (lx - 40));
+            const tx = xE - prx * 0.5, ty2 = cy + p.off * HALF * geo.d * VS * 0.9;
+            const x = lx + (tx - lx) * p.t, y = ly + (ty2 - ly) * p.t, ang = Math.atan2(ty2 - ly, tx - lx);
             g.save(); g.translate(x, y); g.rotate(ang); g.strokeStyle = col; g.lineWidth = 2; g.shadowColor = col; g.shadowBlur = 6; g.beginPath();
             const k = 2 * Math.PI / Math.max(5, S.nm / 40);
             for (let i = -14; i <= 14; i++) { const a = Math.exp(-i * i / 70) * 5; const yy = a * Math.sin(k * i); i === -14 ? g.moveTo(i, yy) : g.lineTo(i, yy); }
             g.stroke(); g.restore();
           }
-          for (const f of flashes) { if (f.wall) { const [x, y] = toPx(f.s, Math.sign(f.y) * HALF); g.beginPath(); g.arc(x, y, 3 + f.t * 8, 0, 7); g.strokeStyle = `rgba(56,189,248,${1 - f.t * 2})`; g.lineWidth = 1.5; g.stroke(); continue; } const [x, y] = toPx(0, f.y); g.beginPath(); g.arc(x + 6, y, 4 + f.t * 16, 0, 7); g.strokeStyle = `rgba(255,140,60,${1 - f.t * 2})`; g.lineWidth = 2; g.stroke(); }
+          for (const f of flashes) {
+            if (f.wall) { const [x] = toPx(f.s, 0), y = cy + Math.sign(f.y) * R; g.beginPath(); g.arc(x, y, 3 + f.t * 8, 0, 7); g.strokeStyle = `rgba(56,189,248,${1 - f.t * 2})`; g.lineWidth = 1.5; g.stroke(); continue; }
+            const [x, y] = toPx(0, f.y * 0.9); g.beginPath(); g.arc(x - prx * 0.5, y, 4 + f.t * 16, 0, 7); g.strokeStyle = `rgba(255,140,60,${1 - f.t * 2})`; g.lineWidth = 2; g.stroke();
+          }
           // electrons
           for (const e of el) { const [x, y] = toPx(e.s, e.y); g.beginPath(); g.arc(x, y, 4.2, 0, 7); g.fillStyle = '#38bdf8'; g.shadowColor = '#38bdf8'; g.shadowBlur = 8; g.fill(); g.shadowBlur = 0; H.text(g, '−', x, y - 0.5, { s: 10, c: '#002' }); }
-          // circuit
-          const yb = Math.min(h - 120, cy + th / 2 + 150), xa = x1 - 10;
-          g.strokeStyle = '#a5b4fc'; g.lineWidth = 2.5; g.beginPath();
-          g.moveTo(xC, cy + plh / 2); g.lineTo(xC, yb); g.lineTo(cx - 30, yb); g.moveTo(cx + 30, yb); g.lineTo(xa, yb); g.lineTo(xa, cy); g.lineTo(xE + 5, cy); g.stroke();
-          // battery with polarity
-          const pos = S.V >= 0; g.lineWidth = 3; g.strokeStyle = '#fde68a';
-          g.beginPath(); g.moveTo(cx - 8, yb - 18); g.lineTo(cx - 8, yb + 18); g.moveTo(cx + 8, yb - 10); g.lineTo(cx + 8, yb + 10); g.stroke();
-          H.text(g, pos ? '+' : '−', cx - 20, yb - 22, { s: 15, c: pos ? '#f87171' : '#60a5fa' }); H.text(g, pos ? '−' : '+', cx + 20, yb - 22, { s: 15, c: pos ? '#60a5fa' : '#f87171' });
-          H.text(g, 'مصدر فولطية مستمرة متغيرة', cx, yb + 32, { s: 12, c: '#cbd5ff' });
-          // ammeter (analog)
-          const ay = (cy + th / 2 + yb) / 2; g.beginPath(); g.arc(xa, ay, 30, 0, 7); g.fillStyle = '#0b1023'; g.fill(); g.strokeStyle = '#facc15'; g.lineWidth = 2.5; g.stroke();
-          const full = ISCALE * 100, ang = Math.PI * (1.15 + 0.7 * Math.min(1, Ishow / full));
-          g.strokeStyle = '#f87171'; g.lineWidth = 2; g.beginPath(); g.moveTo(xa, ay + 12); g.lineTo(xa + 26 * Math.cos(ang), ay + 12 + 26 * Math.sin(ang)); g.stroke();
-          H.text(g, 'µA', xa, ay + 20, { s: 11, c: '#facc15', dir: 'ltr' }); H.text(g, Ishow.toFixed(2), xa, ay - 42, { s: 14, c: '#4ade80', dir: 'ltr' });
-          // voltmeter between plates (drawn as label)
-          H.text(g, `V = ${S.V.toFixed(2)} V`, cx, yb - 34, { s: 14, c: '#fde68a', dir: 'ltr' });
-          // current direction (conventional) when flowing
-          if (Ishow > 0.05) H.text(g, 'سريان الإلكترونات من E إلى C داخل الأنبوبة ←', cx, cy + th / 2 + 16, { s: 12, c: '#7dd3fc' });
+          if (Ishow > 0.05 && S.V >= -0.02) H.text(g, '← الإلكترونات الضوئية تنتقل من E إلى C', cx, cy + R + 34, { s: 11, c: '#7dd3fc' });
           // energy box
           const e = E(); H.text(g, `hf = ${e.toFixed(2)} eV   ،   w = ${S.w} eV   ،   KEmax = hf − w = ${Math.max(0, e - S.w).toFixed(2)} eV`, cx, 18, { s: 13, c: e > S.w ? '#86efac' : '#fca5a5', dir: 'ltr' });
 
