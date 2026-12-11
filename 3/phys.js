@@ -1102,19 +1102,29 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     for (let j = 0; j < n; j++) { let s = ((phase + j * sp) % L + L) % L; for (let i = 0; i < seg.length; i++) { if (s <= seg[i]) { const f = s / seg[i]; g.beginPath(); g.arc(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f, 3, 0, 7); g.fill(); break; } s -= seg[i]; } }
   }
   function poles(g, xN, xS, cy, pw, ph, k) { // generator / motor magnet poles (N left, S right)
-    g.fillStyle = '#dc2626'; H.rr(g, xN - pw, cy - ph / 2, pw, ph, 6); g.fill(); g.fillStyle = '#2563eb'; H.rr(g, xS, cy - ph / 2, pw, ph, 6); g.fill();
+    const face = (x, c0, c1, c2) => { const gr = g.createLinearGradient(x, 0, x + pw, 0); gr.addColorStop(0, c0); gr.addColorStop(0.45, c1); gr.addColorStop(1, c2); g.fillStyle = gr; H.rr(g, x, cy - ph / 2, pw, ph, 8); g.fill(); g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 1; g.stroke(); };
+    face(xN - pw, '#7f1d1d', '#ef4444', '#b91c1c'); face(xS, '#1e3a8a', '#3b82f6', '#1e40af');
     H.text(g, 'N', xN - pw / 2, cy, { s: fs(k, 22), c: '#fff', dir: 'ltr' }); H.text(g, 'S', xS + pw / 2, cy, { s: fs(k, 22), c: '#fff', dir: 'ltr' });
-    g.save(); g.globalAlpha = 0.35; for (let i = -2; i <= 2; i++) H.arrow(g, xN + 4, cy + i * ph * 0.19, xS - 4, cy + i * ph * 0.19, '#93c5fd', 1.2, 6); g.restore();
+    const t = performance.now() / 1000; g.save(); g.lineCap = 'round';
+    for (let i = -3; i <= 3; i++) { const y = cy + i * ph * 0.14; g.beginPath(); g.moveTo(xN + 2, y); g.lineTo(xS - 2, y);
+      g.setLineDash([]); g.strokeStyle = 'rgba(120,200,255,.12)'; g.lineWidth = 7; g.stroke(); g.strokeStyle = 'rgba(120,200,255,.55)'; g.lineWidth = 1.4; g.stroke();
+      g.strokeStyle = 'rgba(240,250,255,.85)'; g.lineWidth = 2.4; g.setLineDash([2, 40]); g.lineDashOffset = -(t * 60) % 42; g.stroke(); }
+    g.restore(); g.setLineDash([]);
   }
   function rotor(g, cx, cy, a, hc, th, nT, sideDir, k) { // rectangular coil rotating about vertical axis; th = angle between normal and B
     const s = Math.sin(th), c = Math.cos(th), xa = cx - a * s, xb = cx + a * s; // side A at −a·sinθ (depth +a·cosθ)
     const front = c >= 0 ? 'A' : 'B';
     g.save();
     g.fillStyle = s >= 0 ? 'rgba(250,204,21,.14)' : 'rgba(56,189,248,.14)'; g.fillRect(Math.min(xa, xb), cy - hc / 2, Math.abs(xb - xa), hc);
-    const n = clamp(Math.round(nT), 1, 5);
-    for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * 2.2; g.strokeStyle = '#f59e0b'; g.lineWidth = 2; g.strokeRect(Math.min(xa, xb) + o * s, cy - hc / 2 + o, Math.abs(xb - xa), hc); }
-    g.lineWidth = 4; g.strokeStyle = front === 'A' ? '#fcd34d' : '#b45309'; g.beginPath(); g.moveTo(xa, cy - hc / 2); g.lineTo(xa, cy + hc / 2); g.stroke();
-    g.strokeStyle = front === 'B' ? '#fcd34d' : '#b45309'; g.beginPath(); g.moveTo(xb, cy - hc / 2); g.lineTo(xb, cy + hc / 2); g.stroke();
+    const n = clamp(Math.round(nT) + 2, 3, 7), on = clamp(Math.abs(sideDir), 0, 1);
+    const side = (x, fr) => { const gr = g.createLinearGradient(x - 6, 0, x + 6, 0); if (fr) { gr.addColorStop(0, '#6b4206'); gr.addColorStop(0.4, '#fde68a'); gr.addColorStop(0.7, '#d39b1c'); gr.addColorStop(1, '#5b3a06'); } else { gr.addColorStop(0, '#3b2504'); gr.addColorStop(0.5, '#8a5a12'); gr.addColorStop(1, '#3b2504'); }
+      if (fr && on > 0.05) { g.strokeStyle = `rgba(251,191,36,${0.25 * on})`; g.lineWidth = 18; g.beginPath(); g.moveTo(x, cy - hc / 2); g.lineTo(x, cy + hc / 2); g.stroke(); }
+      g.strokeStyle = gr; g.lineWidth = 10; g.beginPath(); g.moveTo(x, cy - hc / 2); g.lineTo(x, cy + hc / 2); g.stroke(); };
+    const xbk = front === 'A' ? xb : xa, xfr = front === 'A' ? xa : xb;
+    side(xbk, false);
+    for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * 1.8; g.strokeStyle = i % 2 ? '#e0a526' : '#b7791f'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(xa, cy - hc / 2 + o); g.lineTo(xb, cy - hc / 2 + o); g.moveTo(xa, cy + hc / 2 + o); g.lineTo(xb, cy + hc / 2 + o); g.stroke(); }
+    side(xfr, true);
+    g.strokeStyle = 'rgba(255,250,220,.7)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(xfr - 2, cy - hc / 2 + 4); g.lineTo(xfr - 2, cy + hc / 2 - 4); g.stroke();
     // axis
     g.strokeStyle = '#94a3b8'; g.lineWidth = 2; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(cx, cy - hc / 2 - 22 * k); g.lineTo(cx, cy + hc / 2 + 10); g.stroke(); g.setLineDash([]);
     // current arrows: sideDir = +1 means side A current points down (screen)
@@ -1127,10 +1137,10 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
 
   PHYS.register('induct', {
     title: 'محاكي الحث الكهرومغناطيسي', sub: 'فراداي ولنز، الساق المتحركة، التيارات الدوامة، المولد، المحرك، المحولة، الحث المتبادل والذاتي',
-    modes: [['faraday', 'تجربة فراداي ولنز'], ['rod', 'الساق المتحركة'], ['eddy', 'التيارات الدوامة'], ['gen', 'المولد'], ['motor', 'المحرك'], ['trans', 'المحولة'], ['mutual', 'حلقة فراداي (الحث المتبادل)'], ['act1', 'نشاط (1): الحث بثلاث حالات'], ['lenz', 'قانون لنز (كل الحالات)'], ['self', 'الحث الذاتي']],
+    modes: [['faraday', 'تجربة فراداي ولنز'], ['rod', 'الساق المتحركة'], ['eddy', 'التيارات الدوامة'], ['gen', 'المولد'], ['motor', 'المحرك'], ['trans', 'المحولة'], ['mutual', 'حلقة فراداي (الحث المتبادل)'], ['act1', 'نشاط (1): الحث بثلاث حالات'], ['lenz', 'قانون لنز (كل الحالات)'], ['iron', 'ساق حديد داخل ملف'], ['self', 'الحث الذاتي']],
     create(api, ui, mode, pre) {
       pre = pre || {};
-      const f = { faraday, rod, eddy, gen, motor, trans, mutual, self, act1, lenz }[mode] || faraday;
+      const f = { faraday, rod, eddy, gen, motor, trans, mutual, self, act1, lenz, iron }[mode] || faraday;
       return f(api, ui, pre);
     },
   });
@@ -1599,18 +1609,24 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       const hu = h - capHeight(api), k = K(w, hu), e2 = -Mm() * S.di, i1n = clamp(Math.abs(S.i1) / 2, 0, 1);
       const cx = w * 0.5, cy = Math.max(150, hu * 0.46), R = Math.min(hu * 0.22, w * 0.15), rw = R * 0.26;
       // ring
-      g.save(); g.lineWidth = 2 * rw; g.strokeStyle = S.core ? '#4b5563' : 'rgba(148,163,184,.12)'; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+      g.save(); g.lineWidth = 2 * rw; if (S.core) { const rg = g.createRadialGradient(cx, cy, R - rw, cx, cy, R + rw); rg.addColorStop(0, '#1f2937'); rg.addColorStop(0.35, '#9ca3af'); rg.addColorStop(0.6, '#6b7280'); rg.addColorStop(1, '#111827'); g.strokeStyle = rg; } else g.strokeStyle = 'rgba(148,163,184,.12)'; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
       g.lineWidth = 1.2; g.strokeStyle = 'rgba(226,232,240,.35)'; g.beginPath(); g.arc(cx, cy, R + rw, 0, 7); g.stroke(); g.beginPath(); g.arc(cx, cy, R - rw, 0, 7); g.stroke(); g.restore();
       // magnetic flux circulating inside the ring
       if (i1n > 0.01) { g.save(); g.globalAlpha = 0.25 + 0.7 * i1n * (S.core ? 1 : 0.35); const n = 18, ph0 = S.fl = (S.fl || 0) + 0.02 * Math.sign(S.i1);
-        g.setLineDash([6, 6]); g.strokeStyle = '#60a5fa'; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke(); g.setLineDash([]);
-        for (let i = 0; i < n; i++) { const a = ph0 + i * 2 * Math.PI / n, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), tx = -Math.sin(a), ty = Math.cos(a); H.arrow(g, x - tx * 5, y - ty * 5, x + tx * 6, y + ty * 6, '#93c5fd', 2, 6); }
-        g.restore(); H.text(g, 'الفيض Φ', cx, cy, { s: fs(k, 13), c: '#93c5fd' }); }
+        const sg = Math.sign(S.i1) || 1; g.lineCap = 'round';
+        for (const rr of [R - rw * 0.55, R, R + rw * 0.55]) { g.beginPath(); g.arc(cx, cy, rr, 0, 7); g.setLineDash([]); g.strokeStyle = 'rgba(120,200,255,.18)'; g.lineWidth = 7; g.stroke(); g.strokeStyle = 'rgba(140,210,255,.8)'; g.lineWidth = 1.5; g.stroke();
+          g.strokeStyle = 'rgba(240,250,255,.95)'; g.lineWidth = 2.6; g.setLineDash([2, 30]); g.lineDashOffset = -sg * (ph0 * 600) % 32; g.stroke(); }
+        g.setLineDash([]); for (let i = 0; i < 6; i++) { const a = ph0 + i * Math.PI / 3, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), tx = -Math.sin(a) * sg, ty = Math.cos(a) * sg; H.arrow(g, x - tx * 5, y - ty * 5, x + tx * 7, y + ty * 7, '#e0f2fe', 2, 7); }
+        void n; g.restore(); H.text(g, 'الفيض Φ', cx, cy, { s: fs(k, 13), c: '#93c5fd' }); }
       // windings
       const wind = (a0, a1, n, back, front) => { const out = []; for (let i = 0; i < n; i++) { const a = a0 + (a1 - a0) * (i + 0.5) / n, c = Math.cos(a), s = Math.sin(a); out.push(a);
-        g.strokeStyle = front; g.lineWidth = 3.2; g.beginPath(); g.moveTo(cx + (R - rw * 1.25) * c, cy + (R - rw * 1.25) * s); g.lineTo(cx + (R + rw * 1.25) * c, cy + (R + rw * 1.25) * s); g.stroke(); } return out; };
+        const x0 = cx + (R - rw * 1.25) * c, y0 = cy + (R - rw * 1.25) * s, x1 = cx + (R + rw * 1.25) * c, y1 = cy + (R + rw * 1.25) * s, P = COILPAL[front];
+        const gr = g.createLinearGradient(x0 - s * 4, y0 + c * 4, x0 + s * 4, y0 - c * 4); gr.addColorStop(0, P[0]); gr.addColorStop(0.45, P[1]); gr.addColorStop(0.7, P[2]); gr.addColorStop(1, P[3]);
+        const lw = Math.max(4, (a1 - a0) / n * R * 0.75), on = back;
+        if (on > 0.03) { g.strokeStyle = `rgba(${P[4]},${0.3 * on})`; g.lineWidth = lw * 2.2; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
+        g.lineCap = 'round'; g.strokeStyle = gr; g.lineWidth = lw; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.lineCap = 'butt'; } return out; };
       const A = Math.PI, aP0 = A - 0.62, aP1 = A + 0.62, aS0 = -0.62, aS1 = 0.62;
-      wind(aP0, aP1, 9, '#92400e', '#f59e0b'); wind(aS0, aS1, 12, '#065f46', '#34d399');
+      wind(aP0, aP1, 11, i1n, 'gold'); wind(aS0, aS1, 14, clamp(Math.abs(S.i2) / 0.15, 0, 1), 'copper');
       const pt = (a, r) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
       H.text(g, w < 640 ? 'الابتدائي' : 'الملف الابتدائي', cx - R - rw - fs(k, 8), cy - R * 0.95, { s: fs(k, 13), c: '#fbbf24' });
       H.text(g, w < 640 ? 'الثانوي' : 'الملف الثانوي', cx + R + rw + fs(k, 8), cy - R * 0.95, { s: fs(k, 13), c: '#34d399' });
@@ -1929,6 +1945,80 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         : S.mo === 'in' ? 'تقريب الملف الابتدائي من وجه الثانوي ← الفيض يتزايد ← ينحرف المؤشر على أحد جانبي الصفر.' : 'إبعاد الملف الابتدائي ← الفيض يتناقص ← ينحرف المؤشر <b>باتجاه معاكس</b>.');
       else cap(defl ? (S.dphi > 0 ? 'لحظة <b>إغلاق</b> المفتاح: التيار في الابتدائي ينمو ← الفيض في الثانوي يتزايد ← ينحرف المؤشر على أحد جانبي الصفر.' : 'لحظة <b>فتح</b> المفتاح: التيار يتلاشى ← الفيض يتناقص ← ينحرف المؤشر <b>باتجاه معاكس</b>.')
         : S.closed ? 'المفتاح <b>مغلق</b> والتيار ثابت ← الفيض ثابت ← لا تيار محتث، المؤشر عند <b>الصفر</b>. افتح المفتاح الآن.' : '<b>ثالثاً</b> – الشكل (11-d): الملف الابتدائي <b>داخل</b> الثانوي وكلاهما ثابت. أغلق المفتاح ثم افتحه وراقب المؤشر: ينحرف <b>فقط في لحظتي</b> الإغلاق والفتح وباتجاهين متعاكسين.');
+    }
+    return { step, draw };
+  }
+
+  // =====================================================================================  soft-iron rod pushed into a coil in a DC circuit with a lamp (ch2 Q1 choice 5, fig 61)
+  function iron(api, ui, pre) {
+    const cap = capper(api);
+    const V = 6, Rt = 6, L0 = 0.4, MU = 9;
+    const S = { f: 0, mo: 'still', sp: 0.55, closed: true, I: V / Rt, lam: L0 * V / Rt, t: 0, emf: 0, base: V / Rt };
+    const roll = Roll(6);
+    const rm = ui.row(), bm = {};
+    bm.in = ui.button(rm, '⬅ أدخل ساق الحديد', '', () => setMo('in'));
+    bm.out = ui.button(rm, '➡ أخرج الساق', '', () => setMo('out'));
+    const bSw = ui.button(null, '', 'gold wide', () => { S.closed = !S.closed; syncSw(); });
+    ui.slider('سرعة إدخال الساق', 0.15, 1.2, 0.05, S.sp, v => (v * 40).toFixed(0) + ' cm/s', v => { S.sp = v; });
+    const M = ui.meters([['I', 'تيار الدائرة I'], ['L', 'معامل الحث الذاتي للملف L'], ['e', 'ε المحتثة في الملف'], ['b', 'توهج المصباح (نسبة للأصلي)']]);
+    const G = ui.graph();
+    ui.note('<b>الجواب (b) يقل:</b> إدخال ساق الحديد المطاوع يزيد النفوذية فيزداد الفيض الذي يخترق الملف، فتتولد في الملف <b>في أثناء دخول الساق</b> قوة دافعة كهربائية محتثة <b>تعاكس الفولطية الموضوعة</b> (قانون لنز) فيقل التيار ويقل توهج المصباح. وبعد توقف الساق يعود التوهج كما كان.');
+    function setMo(m) { S.mo = m; bm.in.classList.toggle('on', m === 'in'); bm.out.classList.toggle('on', m === 'out'); }
+    function syncSw() { bSw.textContent = S.closed ? '⏏ افتح المفتاح' : '⏎ أغلق المفتاح'; bSw.classList.toggle('on', S.closed); }
+    syncSw(); if (P(pre, 'motion', '') === 'in') setMo('in');
+    const Lf = f => L0 * (1 + (MU - 1) * f);
+    function step(dt) {
+      S.t += dt; const n = 20, h = dt / n, f0 = S.f;
+      for (let i = 0; i < n; i++) {
+        if (S.mo === 'in') { S.f = Math.min(1, S.f + S.sp * 0.55 * h); if (S.f >= 1) setMo('still'); }
+        else if (S.mo === 'out') { S.f = Math.max(0, S.f - S.sp * 0.55 * h); if (S.f <= 0) setMo('still'); }
+        const L = Lf(S.f);
+        if (S.closed) { S.lam += (V - S.I * Rt) * h; S.I = S.lam / L; }
+        else { S.I = Math.max(0, S.I - S.I * h / 0.01); S.lam = S.I * L; }
+      }
+      const L = Lf(S.f), dL = (Lf(S.f) - Lf(f0)) / dt; S.emf = S.closed ? -(S.I * dL) : 0; void L;
+      roll.push(S.t, [S.I]);
+    }
+    function draw(g, w, h) {
+      g.clearRect(0, 0, w, h);
+      const hu = h - capHeight(api), k = K(w, hu), cx = w * 0.5, cy = Math.max(120, hu * 0.33);
+      const Lc = clamp(300 * k, 200, 360), ry = clamp(56 * k, 36, 64), x0 = cx - Lc / 2, x1 = cx + Lc / 2, nT = 18, pitch = Lc / nT;
+      const In = clamp(S.I / S.base, 0, 1.6), Ln = Lf(S.f) / Lf(1);
+      // field lines strength ~ flux (L·I)
+      solenoidBack(g, x0, x1, cy, ry, nT, { core: false, pal: 'gold' });
+      const rr = ry * 0.5, rl = Lc * 1.05, rx0 = x0 + 6 + (1 - S.f) * (Lc + 40 * k), rx1 = rx0 + rl;
+      glowField(g, x0, cy, x1, cy, ry * 0.8, clamp(0.25 + 0.75 * Ln * In, 0, 1) * (S.I > 0.01 ? 1 : 0), S.t, { n: clamp(Math.round(2 + 4 * Ln), 2, 6) });
+      // iron rod (inside part drawn between back and front halves)
+      const rg = g.createLinearGradient(0, cy - rr, 0, cy + rr); rg.addColorStop(0, '#374151'); rg.addColorStop(0.3, '#d1d5db'); rg.addColorStop(0.6, '#6b7280'); rg.addColorStop(1, '#1f2937');
+      g.fillStyle = rg; g.fillRect(rx0, cy - rr, rl, 2 * rr); g.fillStyle = '#4b5563'; g.beginPath(); g.ellipse(rx1, cy, rr * 0.28, rr, 0, 0, 7); g.fill();
+      solenoidFront(g, x0, x1, cy, ry, nT, { core: false, pal: 'gold', on: clamp(In, 0, 1) });
+      g.save(); g.beginPath(); g.rect(x1 + ry * 0.3, cy - rr - 2, w, 2 * rr + 4); g.clip(); g.fillStyle = rg; g.fillRect(rx0, cy - rr, rl, 2 * rr); g.restore();
+      g.fillStyle = '#4b5563'; g.beginPath(); g.ellipse(rx1, cy, rr * 0.28, rr, 0, 0, 7); g.fill();
+      H.text(g, 'ساق من الحديد المطاوع', Math.min(w - 90, Math.max(x1 + 70, (Math.max(rx0, x1) + rx1) / 2)), cy - rr - fs(k, 16), { s: fs(k, 12.5), c: '#d1d5db' });
+      if (S.mo !== 'still') H.arrow(g, rx1 + 16, cy, rx1 + 16 + (S.mo === 'in' ? -40 : 40) * k, cy, '#e2e8f0', 3, 10);
+      H.text(g, 'ملف محلزن مجوف L', cx, cy - ry - fs(k, 18), { s: fs(k, 13), c: '#fbbf24' });
+      // series circuit: battery, switch, lamp, resistor
+      const yB = Math.min(hu - 54 * k, cy + ry + 150 * k), xa = x0 + pitch / 2, xb = x1 - pitch / 2, xl = Math.max(30, x0 - 50 * k), xr = Math.min(w - 30, x1 + 50 * k);
+      line(g, [[xa, cy + ry], [xa, cy + ry + 18 * k], [xl, cy + ry + 18 * k], [xl, yB]], '#a5b4fc', 2);
+      line(g, [[xb, cy + ry], [xb, cy + ry + 18 * k], [xr, cy + ry + 18 * k], [xr, yB]], '#a5b4fc', 2);
+      const xBat = xl + (xr - xl) * 0.16, xSw0 = xl + (xr - xl) * 0.3, xSw1 = xl + (xr - xl) * 0.42, xLamp = xl + (xr - xl) * 0.6, xR0 = xl + (xr - xl) * 0.74, xR1 = xl + (xr - xl) * 0.88, lr = 15 * k + 5;
+      line(g, [[xl, yB], [xBat - 8, yB]], '#a5b4fc', 2); battery(g, xBat, yB, k, V + ' V'); line(g, [[xBat + 6, yB], [xSw0, yB]], '#a5b4fc', 2);
+      swDraw(g, xSw0, yB, xSw1, S.closed); H.text(g, 'مفتاح', (xSw0 + xSw1) / 2, yB + fs(k, 22), { s: fs(k, 12), c: '#e2e8f0' });
+      line(g, [[xSw1, yB], [xLamp - lr, yB]], '#a5b4fc', 2); lamp(g, xLamp, yB, lr, clamp(Math.pow(S.I / S.base, 2), 0, 1.6), '255,214,102'); line(g, [[xLamp + lr, yB], [xR0, yB]], '#a5b4fc', 2);
+      H.text(g, 'مصباح', xLamp, yB + lr + fs(k, 14), { s: fs(k, 12), c: '#fde68a' });
+      g.strokeStyle = '#e2e8f0'; g.lineWidth = 2; g.beginPath(); g.moveTo(xR0, yB); const zn = 6; for (let i = 1; i < 2 * zn; i++) g.lineTo(xR0 + (xR1 - xR0) * i / (2 * zn), yB + (i % 2 ? -8 : 8)); g.lineTo(xR1, yB); g.stroke();
+      H.text(g, 'R', (xR0 + xR1) / 2, yB + fs(k, 22), { s: fs(k, 13), c: '#e2e8f0', dir: 'ltr' }); line(g, [[xR1, yB], [xr, yB]], '#a5b4fc', 2);
+      // current dots
+      if (S.I > 0.02) dotsOnPath(g, [[xBat + 6, yB], [xr, yB], [xr, cy + ry + 18 * k], [xb, cy + ry + 18 * k]], S.t * 60 * S.I, 'rgba(250,204,21,.9)', 10);
+      // induced emf label
+      if (Math.abs(S.emf) > 0.05) { const opp = S.emf < 0; H.text(g, `ε محتثة = ${S.emf.toFixed(2)} V  ${opp ? '(تعاكس الفولطية الموضوعة)' : '(باتجاه الفولطية الموضوعة)'}`, cx, cy + ry + fs(k, 40), { s: fs(k, 13), c: opp ? '#f87171' : '#4ade80' }); }
+      M.I.textContent = fmt(S.I, 'A'); M.L.textContent = Lf(S.f).toFixed(2) + ' H'; M.e.textContent = S.emf.toFixed(2) + ' V'; M.b.textContent = (Math.pow(S.I / S.base, 2) * 100).toFixed(0) + ' %';
+      drawRoll(G, roll, S.t, [{ i: 1, c: '#facc15', lab: 'I (A)' }], { yl: 'I (A)', pos: 1, min: 1.2 });
+      if (!S.closed) cap('المفتاح <b>مفتوح</b> ← لا تيار والمصباح مطفأ. أغلق المفتاح.');
+      else if (S.mo === 'in') cap('<b>في أثناء دخول الساق:</b> تزداد النفوذية فيزداد الفيض الذي يخترق الملف ← تتولد في الملف قوة دافعة كهربائية محتثة <b>تعاكس الفولطية الموضوعة</b> (قانون لنز) ← <b>يقل التيار ويقل توهج المصباح</b>.');
+      else if (S.mo === 'out') cap('<b>في أثناء إخراج الساق:</b> يتناقص الفيض ← تتولد ε محتثة <b>باتجاه</b> الفولطية الموضوعة لتعاكس النقصان ← يزداد التيار لحظياً فيزداد التوهج.');
+      else if (Math.abs(S.I - S.base) > 0.01) cap('توقفت الساق ← الفيض يتجه نحو الثبات ← تتلاشى ε المحتثة ويعود التيار إلى <bdi dir="ltr">V/R</bdi>.');
+      else cap(S.f > 0.5 ? 'الساق ساكنة داخل الملف ← الفيض <b>ثابت</b> ← لا ε محتثة ← التيار <bdi dir="ltr">I = V/R</bdi> والتوهج عاد كما كان (لاحظ خطوط المجال أكثف بوجود الحديد). أخرج الساق.' : 'المفتاح <b>مغلق</b> والتيار ثابت ← توهج المصباح ثابت. اضغط «أدخل ساق الحديد» وراقب المصباح والأميتر.');
     }
     return { step, draw };
   }
