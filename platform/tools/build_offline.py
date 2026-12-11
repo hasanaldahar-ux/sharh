@@ -5,7 +5,7 @@ SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1]
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
-for f in ["index.html", "app.css", "app.js", "api.js", "logo.png", "icon-192.png", "icon-180.png"]:
+for f in ["index.html", "app.css", "app.js", "api.js", "logo.png", "fahm-96.png", "fahm-512.png", "icon-192.png", "icon-180.png"]:
     shutil.copy(os.path.join(SRC, f), OUT)
 shutil.copytree(os.path.join(SRC, "fonts"), os.path.join(OUT, "fonts"))
 C = {"index": json.load(open(os.path.join(SRC, "content/index.json"), encoding="utf8"))}

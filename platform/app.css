@@ -358,3 +358,6 @@ h1{font-weight:800;letter-spacing:-.015em}
 @media (min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tile small{display:block;font-size:12px}.tile .ic{width:68px;height:68px;padding:15px}}
 .tile:hover .ic{transform:scale(1.08)}
 .brand b{font-size:22px;letter-spacing:0;line-height:1.15}
+/* شعار «فهم» */
+.brand img{border:0!important;background:transparent!important;border-radius:11px}
+.hero img.fl{border:0!important;background:transparent!important;border-radius:22px;box-shadow:0 10px 24px rgb(80 37 209/.28)}
