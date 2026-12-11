@@ -1141,10 +1141,10 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
 
   PHYS.register('induct', {
     title: 'محاكي الحث الكهرومغناطيسي', sub: 'فراداي ولنز، الساق المتحركة، التيارات الدوامة، المولد، المحرك، المحولة، الحث المتبادل والذاتي',
-    modes: [['faraday', 'تجربة فراداي ولنز'], ['rod', 'الساق المتحركة'], ['eddy', 'التيارات الدوامة'], ['gen', 'المولد'], ['motor', 'المحرك'], ['trans', 'المحولة'], ['mutual', 'حلقة فراداي (الحث المتبادل)'], ['act1', 'نشاط (1): الحث بثلاث حالات'], ['self', 'الحث الذاتي']],
+    modes: [['faraday', 'تجربة فراداي ولنز'], ['rod', 'الساق المتحركة'], ['eddy', 'التيارات الدوامة'], ['gen', 'المولد'], ['motor', 'المحرك'], ['trans', 'المحولة'], ['mutual', 'حلقة فراداي (الحث المتبادل)'], ['act1', 'نشاط (1): الحث بثلاث حالات'], ['lenz', 'قانون لنز (كل الحالات)'], ['self', 'الحث الذاتي']],
     create(api, ui, mode, pre) {
       pre = pre || {};
-      const f = { faraday, rod, eddy, gen, motor, trans, mutual, self, act1 }[mode] || faraday;
+      const f = { faraday, rod, eddy, gen, motor, trans, mutual, self, act1, lenz }[mode] || faraday;
       return f(api, ui, pre);
     },
   });
@@ -1652,6 +1652,206 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       else if (S.closed) cap('المفتاح <b>مغلق</b> والتيار في الابتدائي <b>ثابت</b> ← الفيض ثابت ← <b>لا تيار محتث</b>، ويعود مؤشر الكلفانوميتر إلى الصفر.');
       else if (changing) cap('لحظة <b>فتح</b> المفتاح: تيار الابتدائي <b>يتلاشى بسرعة</b> ← الفيض يتناقص ← ينحرف المؤشر إلى <b>الجهة المعاكسة</b> وبمقدار أكبر لسرعة التلاشي.');
       else cap('المفتاح <b>مفتوح</b> ولا تيار في الابتدائي ← لا فيض ← لا تيار محتث. أغلق المفتاح وراقب الكلفانوميتر.');
+    }
+    return { step, draw };
+  }
+
+  // =====================================================================================  Lenz's law: every case in chapter 2 (figs 25, 26, 51, 57-60, 65 + the falling-magnet question)
+  function lenz(api, ui, pre) {
+    const cap = capper(api);
+    const CASES = [['nIn', 'تقريب القطب الشمالي N من الحلقة – الشكل (25)'], ['nOut', 'إبعاد القطب الشمالي N عن الحلقة – الشكل (26)'], ['sIn', 'تقريب القطب الجنوبي S من الحلقة'], ['sOut', 'إبعاد القطب الجنوبي S عن الحلقة'],
+      ['fall', 'ساق تسقط سقوطاً حراً خلال حلقة مقفلة – الشكل (59)'], ['open', 'ساق تسقط خلال حلقة غير مقفلة (مفتوحة) – الشكل (60)'], ['coil', 'ملف وبطارية ومفتاح تواجهه حلقة – س8 الشكل (65)'], ['plane', 'حلقة في مجال عمودي على الصفحة يتغير – الشكلان (51) و(58)']];
+    let cs = P(pre, 'case', 'nIn'); if (!CASES.some(c => c[0] === cs)) cs = 'nIn';
+    const g0 = 9.8, Lr = 1.6, NQ = 24;
+    const S = { cs, pole: 'N', zb: 2.6, v: 0, mo: 'still', closed: true, Ic: 0, sw: false, Bp: 0.5, Bdir: P(pre, 'bdir', 'out') === 'in' ? -1 : 1, Bmo: 'still', phi: 0, dphi: 0, I: 0, F: 0, a: g0, t: 0, run: false };
+    const phiAt = zb => { let s = 0; for (let i = 0; i < NQ; i++) { const hh = zb + (i + 0.5) / NQ * Lr; s += 0.5 / Math.pow(hh * hh + 1, 1.5); } return s / NQ * 3; }; // flux (downward) of a vertical rod magnet, N at bottom
+    const dphiAt = zb => (phiAt(zb + 1e-3) - phiAt(zb - 1e-3)) / 2e-3;
+    let dmax = 0; for (let z = -3; z < 3; z += 0.02) dmax = Math.max(dmax, Math.abs(dphiAt(z)));
+    const cDamp = 0.55 * g0 / (dmax * dmax * Math.sqrt(2 * g0 * 2.2));
+    const roll = Roll(6);
+    let ready = false;
+    const sel = ui.select('الحالة', CASES, S.cs, k => { if (ready) setCase(k); });
+    const rm = ui.row(), bm = {};
+    bm.in = ui.button(rm, '⬇ قرّب', '', () => setMo('in')); bm.out = ui.button(rm, '⬆ أبعد', '', () => setMo('out'));
+    const bStill = ui.button(null, '⏸ أوقف (فيض ثابت)', 'wide', () => setMo('still'));
+    const bDrop = ui.button(null, '▶ أسقط الساق', 'gold wide', () => drop());
+    const bSw = ui.button(null, '', 'gold wide', () => { S.sw = !S.sw; syncBtns(); });
+    const rB = ui.row(), bB = {};
+    bB.up = ui.button(rB, '⬆ زِد B', '', () => { S.Bmo = 'up'; syncBtns(); }); bB.dn = ui.button(rB, '⬇ أنقص B', '', () => { S.Bmo = 'down'; syncBtns(); });
+    const bBst = ui.button(null, '⏸ ثبّت B', 'wide', () => { S.Bmo = 'still'; syncBtns(); });
+    const bBd = ui.button(null, '', 'wide', () => { S.Bdir *= -1; S.phi = flux(); syncBtns(); });
+    const M = ui.meters([['phi', 'الفيض Φ (نسبي)'], ['d', 'ΔΦ/Δt'], ['I', 'التيار المحتث (نسبي)'], ['a', 'تعجيل الساق a (m/s²)']]);
+    const G = ui.graph();
+    ui.note('<b>قانون لنز:</b> التيار المحتث يكون باتجاه يولّد مجالاً مغناطيسياً محتثاً <b>يعاكس التغير في الفيض</b> الذي ولّده: الفيض يتزايد ← B<sub>ind</sub> معاكس لـ B ← تنافر. الفيض يتناقص ← B<sub>ind</sub> باتجاه B ← تجاذب. الحلقة غير المقفلة: تتولد ε<sub>ind</sub> فقط ولا ينساب تيار فلا قوة.');
+    function vert() { return ['nIn', 'nOut', 'sIn', 'sOut', 'fall', 'open'].indexOf(S.cs) >= 0; }
+    function setMo(m) { S.mo = m; syncBtns(); }
+    function drop() { S.zb = 2.4; S.v = 0; S.run = true; roll.clear(); S.phi = flux(); }
+    function syncBtns() {
+      const c = S.cs, mag = ['nIn', 'nOut', 'sIn', 'sOut'].indexOf(c) >= 0, fall = c === 'fall' || c === 'open', pl = c === 'plane';
+      rm.style.display = mag ? '' : 'none'; bStill.style.display = mag ? '' : 'none'; bDrop.style.display = fall ? '' : 'none'; bSw.style.display = c === 'coil' ? '' : 'none';
+      rB.style.display = pl ? '' : 'none'; bBst.style.display = pl ? '' : 'none'; bBd.style.display = pl ? '' : 'none'; M.a.parentNode.style.display = fall ? '' : 'none';
+      bm.in.classList.toggle('on', S.mo === 'in'); bm.out.classList.toggle('on', S.mo === 'out'); bStill.classList.toggle('on', S.mo === 'still');
+      bSw.textContent = S.sw ? '⏏ افتح المفتاح' : '⏎ أغلق المفتاح'; bSw.classList.toggle('on', S.sw);
+      bB.up.classList.toggle('on', S.Bmo === 'up'); bB.dn.classList.toggle('on', S.Bmo === 'down'); bBst.classList.toggle('on', S.Bmo === 'still');
+      bBd.textContent = S.Bdir > 0 ? 'المجال خارج من الصفحة • (اجعله داخلاً ×)' : 'المجال داخل في الصفحة × (اجعله خارجاً •)';
+    }
+    function setCase(c) {
+      S.cs = c; S.closed = c !== 'open'; S.pole = c[0] === 's' ? 'S' : 'N'; S.run = false; S.v = 0; S.I = 0; S.F = 0; roll.clear();
+      if (c === 'nIn' || c === 'sIn') { S.zb = 2.6; S.mo = 'in'; } else if (c === 'nOut' || c === 'sOut') { S.zb = 0.75; S.mo = 'out'; } else S.mo = 'still';
+      if (c === 'fall' || c === 'open') { S.zb = 2.4; S.run = true; }
+      if (c === 'coil') { S.sw = false; S.Ic = 0; }
+      if (c === 'plane') { S.Bp = 0.5; S.Bmo = 'up'; }
+      S.phi = flux(); S.dphi = 0; syncBtns();
+    }
+    function flux() {
+      if (vert()) return (S.pole === 'N' ? 1 : -1) * phiAt(S.zb);
+      if (S.cs === 'coil') return 0.8 * S.Ic;
+      return S.Bdir * S.Bp; // plane: + = out of the page
+    }
+    const LY = { sH: 600, tY: 52 };
+    ready = true; setCase(S.cs);
+    function step(dt) {
+      S.t += dt; const sdt = dt * 0.45; // slow motion
+      const c = S.cs;
+      if (c === 'nIn' || c === 'sIn' || c === 'nOut' || c === 'sOut') {
+        const sp = 1.2; S.v = S.mo === 'in' ? -sp : S.mo === 'out' ? sp : 0;
+        S.zb = clamp(S.zb + S.v * sdt, 0.7, 2.7); if ((S.zb <= 0.7 && S.mo === 'in') || (S.zb >= 2.7 && S.mo === 'out')) { S.mo = 'still'; S.v = 0; syncBtns(); }
+      } else if (c === 'fall' || c === 'open') {
+        if (S.run) { const d = dphiAt(S.zb), I = S.closed ? -(S.pole === 'N' ? 1 : -1) * d * S.v : 0; S.F = S.closed ? -cDamp * d * d * S.v : 0; S.a = -g0 + S.F; S.v += S.a * sdt; S.zb += S.v * sdt; void I;
+          if (S.zb < -Lr - 2.6) { S.run = false; S.auto = 1.2; } }
+        else if (S.auto > 0) { S.auto -= dt; if (S.auto <= 0) drop(); }
+      } else if (c === 'coil') { const tau = S.sw ? 0.3 : 0.1; S.Ic += ((S.sw ? 1 : 0) - S.Ic) * Math.min(1, sdt / tau); }
+      else { const r = 0.35; if (S.Bmo === 'up') { S.Bp += r * sdt; if (S.Bp >= 1) { S.Bp = 1; S.Bmo = 'still'; syncBtns(); } } else if (S.Bmo === 'down') { S.Bp -= r * sdt; if (S.Bp <= 0) { S.Bp = 0; S.Bmo = 'still'; syncBtns(); } } }
+      const ph = flux(); S.dphi = (ph - S.phi) / Math.max(sdt, 1e-5); S.phi = ph;
+      const Iref = c === 'coil' ? 1.6 : c === 'plane' ? 0.35 : (c === 'fall' || c === 'open') ? 6 : 1.6;
+      S.I = S.closed ? S.dphi / Iref : 0; if (Math.abs(S.I) < 0.01) S.I = 0;
+      if (!(c === 'fall' || c === 'open')) S.a = 0;
+      roll.push(S.t, [S.I, (c === 'fall' || c === 'open') ? -S.a / g0 : 0]);
+    }
+    // helpers
+    function vArrow(g, x, y0, y1, col, lw, lab, k) { H.arrow(g, x, y0, x, y1, col, lw, 10); if (lab) H.text(g, lab, x + 16 * k + 8, (y0 + y1) / 2, { s: fs(k, 13), c: col, dir: 'ltr' }); }
+    function ringCurrentArrows(g, cx, cy, a, b, ccwTop, lvl, col) { // ccw as seen from above = decreasing t on the screen ellipse
+      g.save(); g.globalAlpha = clamp(0.35 + lvl, 0, 1);
+      for (const t of [Math.PI * 0.28, Math.PI * 0.5, Math.PI * 0.72]) { const x = cx + a * Math.cos(t), y = cy + b * Math.sin(t), d = ccwTop ? -1 : 1, tx = -a * Math.sin(t) * d, ty = b * Math.cos(t) * d, n = Math.hypot(tx, ty); H.arrow(g, x - tx / n * 10, y - ty / n * 10, x + tx / n * 10, y + ty / n * 10, col, 3, 10); }
+      g.restore();
+    }
+    function table(g, x0, y0, wT, rows, k) {
+      const rh = fs(k, 24), hT = rows.length * rh + 14; g.fillStyle = 'rgba(8,12,32,.88)'; H.rr(g, x0, y0, wT, hT, 10); g.fill(); g.strokeStyle = '#334155'; g.lineWidth = 1; g.stroke();
+      rows.forEach(([l, v, c], i) => { const y = y0 + 7 + rh * (i + 0.5); H.text(g, l, x0 + wT - 10, y, { s: fs(k, 12.5), c: '#94a3b8', a: 'right' }); H.text(g, v, x0 + 10, y, { s: fs(k, 13.5), c: c || '#e2e8f0', a: 'left' }); });
+    }
+    function draw(g, w, h) {
+      g.clearRect(0, 0, w, h);
+      const hu = h - capHeight(api), k = K(w, hu), c = S.cs, lvl = clamp(Math.abs(S.I), 0, 1), on = lvl > 0.04;
+      const port = hu > w * 0.95, hTab = 7 * fs(k, 24) + 14;
+      const wT = port ? Math.min(w - 24, 470) : clamp(300 * k, 230, 330), xT = port ? (w - wT) / 2 : w - wT - 12, scW = port ? w : xT - 10;
+      LY.sH = port ? hu - hTab - 16 : hu; LY.tY = port ? hu - hTab - 8 : Math.max(80, hu * 0.1);
+      const inc = S.dphi > 0, decSign = Math.sign(S.phi) * Math.sign(S.dphi); // >0: |flux| grows
+      const fluxTxt = !S.closed && Math.abs(S.dphi) > 0.02 ? (decSign > 0 ? 'يتزايد' : 'يتناقص') : Math.abs(S.dphi) < 0.02 ? 'ثابت' : decSign > 0 ? 'يتزايد' : 'يتناقص';
+      if (c === 'plane') return drawPlane(g, w, hu, k, scW, xT, wT, lvl, on, fluxTxt);
+      const cx = scW * 0.5, ry0 = LY.sH * 0.6, a = clamp(Math.min(105 * k, scW * 0.26), 55, 125), b = a * 0.3, u = Math.min(a, (ry0 - 22) / 4.45);
+      // B direction at the ring (down = +phi)
+      const Bdown = S.phi >= 0, BindUp = on ? S.I > 0 : null; // I>0 <=> induced field up (opposes increase of downward flux)
+      // ring back half
+      const ringCol = '#d97706';
+      g.lineWidth = 6; g.strokeStyle = '#92400e'; g.beginPath(); g.ellipse(cx, ry0, a, b, 0, Math.PI, Math.PI * 2); g.stroke();
+      let yTopObj, yBotObj;
+      if (c === 'coil') {
+        const ny = 9, cy0 = ry0 - 2.3 * u, ca = a * 0.62, cb = ca * 0.3; yTopObj = cy0 - 0.5 * u; yBotObj = cy0 + 0.5 * u;
+        g.fillStyle = 'rgba(148,163,184,.18)'; g.fillRect(cx - ca, yTopObj, 2 * ca, u);
+        for (let i = 0; i < ny; i++) { const y = yTopObj + (i + 0.5) * u / ny; g.strokeStyle = '#92400e'; g.lineWidth = 2.5; g.beginPath(); g.ellipse(cx, y, ca, cb, 0, Math.PI, Math.PI * 2); g.stroke(); g.strokeStyle = '#f59e0b'; g.lineWidth = 3; g.beginPath(); g.ellipse(cx, y, ca, cb, 0, 0, Math.PI); g.stroke(); }
+        if (S.Ic > 0.03) { ringCurrentArrows(g, cx, yBotObj - u * 0.1, ca, cb, false, S.Ic, '#fbbf24'); H.text(g, 'تيار الملف', cx - ca - fs(k, 40), yBotObj - u * 0.1, { s: fs(k, 12), c: '#fbbf24' });
+          H.text(g, 'N', cx + ca + 14, yBotObj, { s: fs(k, 16), c: '#f87171', dir: 'ltr' }); H.text(g, 'S', cx + ca + 14, yTopObj, { s: fs(k, 16), c: '#60a5fa', dir: 'ltr' }); }
+        // battery + switch
+        const bx = cx - ca - 70 * k; line(g, [[cx - ca, yTopObj + 4], [bx, yTopObj + 4], [bx, (yTopObj + yBotObj) / 2 - 16]], '#a5b4fc', 2); battery(g, bx, (yTopObj + yBotObj) / 2, k, '', true);
+        line(g, [[bx, (yTopObj + yBotObj) / 2 + 8], [bx, yBotObj + 24 * k], [bx + 26 * k, yBotObj + 24 * k]], '#a5b4fc', 2); swDraw(g, bx + 26 * k, yBotObj + 24 * k, bx + 60 * k, S.sw); line(g, [[bx + 60 * k, yBotObj + 24 * k], [cx - ca, yBotObj + 24 * k], [cx - ca, yBotObj - 4]], '#a5b4fc', 2);
+        H.text(g, 'الملف', cx, yTopObj - fs(k, 14), { s: fs(k, 13), c: '#fbbf24' });
+      } else {
+        // vertical bar magnet
+        const yb = ry0 - S.zb * u, yt = yb - Lr * u, mw = 0.34 * u; yTopObj = yt; yBotObj = yb;
+        const botN = S.pole === 'N';
+        g.fillStyle = botN ? '#dc2626' : '#2563eb'; g.fillRect(cx - mw / 2, yb - Lr * u / 2, mw, Lr * u / 2); g.fillStyle = botN ? '#2563eb' : '#dc2626'; g.fillRect(cx - mw / 2, yt, mw, Lr * u / 2);
+        g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1; g.strokeRect(cx - mw / 2, yt, mw, Lr * u);
+        H.text(g, botN ? 'N' : 'S', cx, yb - 0.25 * u, { s: fs(k, 17), c: '#fff', dir: 'ltr' }); H.text(g, botN ? 'S' : 'N', cx, yt + 0.25 * u, { s: fs(k, 17), c: '#fff', dir: 'ltr' });
+        if (Math.abs(S.v) > 0.05) H.arrow(g, cx + mw / 2 + 14, (yt + yb) / 2 - 14 * Math.sign(-S.v), cx + mw / 2 + 14, (yt + yb) / 2 + 14 * Math.sign(-S.v), '#e2e8f0', 2, 8), H.text(g, 'v', cx + mw / 2 + 26, (yt + yb) / 2, { s: fs(k, 13), c: '#e2e8f0', dir: 'ltr' });
+      }
+      // external field lines through the ring
+      const fa = clamp(Math.abs(S.phi) * 1.4, 0.15, 0.9);
+      g.save(); g.globalAlpha = fa;
+      for (const dx of [-0.75, -0.4, 0.4, 0.75]) { const x1 = cx + dx * a, yA = ry0 - 0.9 * u, yB = ry0 + 0.9 * u; H.arrow(g, x1, Bdown ? yA : yB, x1, Bdown ? yB : yA, '#a78bfa', 1.6, 8); }
+      g.restore(); H.text(g, 'B المؤثر', cx - a - fs(k, 30), ry0 + 0.55 * u, { s: fs(k, 12.5), c: '#c4b5fd' });
+      // induced field (inside the ring, off the axis)
+      if (on && S.closed) { const x = cx + 0.18 * a + 0.34 * u * 0.5; vArrow(g, x, BindUp ? ry0 + 0.75 * u : ry0 - 0.75 * u, BindUp ? ry0 - 0.75 * u : ry0 + 0.75 * u, '#4ade80', 4, 'B', k); H.text(g, 'ind', x + 16 * k + 22, (ry0) + 8, { s: 10, c: '#4ade80', dir: 'ltr' }); }
+      // ring front half (+ gap if open) and current
+      g.lineWidth = 6; g.strokeStyle = ringCol; g.beginPath(); if (S.closed) g.ellipse(cx, ry0, a, b, 0, 0, Math.PI); else { g.ellipse(cx, ry0, a, b, 0, 0, Math.PI * 0.45); g.moveTo(cx + a * Math.cos(Math.PI * 0.55), ry0 + b * Math.sin(Math.PI * 0.55)); g.ellipse(cx, ry0, a, b, 0, Math.PI * 0.55, Math.PI); } g.stroke();
+      if (!S.closed) H.text(g, 'فجوة', cx, ry0 + b + fs(k, 14), { s: fs(k, 12), c: '#fca5a5' });
+      H.text(g, S.closed ? 'حلقة مقفلة' : 'حلقة غير مقفلة', cx - a - fs(k, 34), ry0 - 4, { s: fs(k, 12.5), c: '#fbbf24' });
+      if (on && S.closed) { ringCurrentArrows(g, cx, ry0, a, b, BindUp, lvl, '#f472b6'); H.text(g, 'I', cx + a * 0.25, ry0 + b + fs(k, 16), { s: fs(k, 15), c: '#f472b6', dir: 'ltr' }); }
+      // face of the ring seen from above (book style)
+      const ix = cx + a + 40 * k + 10, iy = ry0 - 1.5 * u, ir = clamp(26 * k, 18, 30);
+      g.beginPath(); g.arc(ix, iy, ir, 0, 7); g.fillStyle = '#fff7e6'; g.fill(); g.strokeStyle = '#d97706'; g.lineWidth = 3; g.stroke();
+      const facePole = on && S.closed ? (BindUp ? 'N' : 'S') : '–';
+      H.text(g, facePole, ix, iy, { s: fs(k, 20), c: facePole === 'N' ? '#b91c1c' : facePole === 'S' ? '#1d4ed8' : '#64748b', dir: 'ltr' });
+      if (on && S.closed) circArrow(g, ix, iy, ir + 9, BindUp, '#f472b6', 1);
+      H.text(g, 'الوجه العلوي من الأعلى', ix, iy + ir + fs(k, 22), { s: fs(k, 11), c: '#94a3b8' });
+      // force on the magnet / ring
+      let ftype = 'لا توجد قوة', fcol = '#94a3b8';
+      if (on && S.closed) { const rep = decSign > 0; ftype = rep ? 'تنافر' : 'تجاذب'; fcol = rep ? '#f87171' : '#38bdf8';
+        const above = c === 'coil' || S.zb > -Lr / 2, upOnObj = rep === above, fx = c === 'coil' ? cx + a * 0.62 + 48 : cx - 0.17 * u - 26, fy = (yTopObj + yBotObj) / 2, L = 26 + 40 * lvl;
+        H.arrow(g, fx, fy, fx, fy + (upOnObj ? -L : L), fcol, 4, 11); H.text(g, 'F', fx - 14, fy + (upOnObj ? -L : L) / 2, { s: fs(k, 15), c: fcol, dir: 'ltr' }); }
+      // info table (the book's Lenz summary)
+      const curTxt = !S.closed ? 'لا ينساب (ε فقط)' : !on ? 'لا يوجد' : (BindUp ? 'عكس عقارب الساعة' : 'مع عقارب الساعة') + ' (من الأعلى)';
+      const rows = [['الفيض في الحلقة', fluxTxt, fluxTxt === 'ثابت' ? '#94a3b8' : '#fde68a'], ['B المؤثر', Bdown ? '↓ نحو الأسفل' : '↑ نحو الأعلى', '#c4b5fd'],
+        ['B المحتث', !S.closed || !on ? '—' : (BindUp ? '↑' : '↓') + (BindUp === Bdown ? ' معاكس لـ B' : ' باتجاه B'), '#4ade80'], ['التيار المحتث', curTxt, '#f472b6'],
+        ['قطب الوجه العلوي', facePole === '–' ? '—' : facePole, '#fca5a5'], ['نوع القوة', ftype, fcol]];
+      if (c === 'coil' && on) rows[3] = ['التيار المحتث', decSign > 0 ? 'معاكس لتيار الملف' : 'باتجاه تيار الملف', '#f472b6'];
+      if (c === 'fall' || c === 'open') rows.push(['تعجيل الساق', Math.abs(S.a + g0) < 0.05 ? 'a = g' : 'a < g', '#fde68a']);
+      table(g, xT, LY.tY, wT, rows, k);
+      meters(); explain(fluxTxt, ftype, BindUp, Bdown);
+    }
+    function drawPlane(g, w, hu, k, scW, xT, wT, lvl, on, fluxTxt) {
+      const cx = scW * 0.5, cy = LY.sH * 0.45, R = clamp(Math.min(scW * 0.26, LY.sH * 0.26), 50, 130), x0 = cx - R * 1.7, x1 = cx + R * 1.7, y0 = cy - R * 1.5, y1 = cy + R * 1.5;
+      g.fillStyle = 'rgba(124,58,237,.07)'; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+      const out = S.Bdir > 0, step = 30; g.save(); g.globalAlpha = clamp(0.15 + S.Bp * 0.8, 0.12, 0.95); g.strokeStyle = g.fillStyle = '#a78bfa'; g.lineWidth = 1.8;
+      for (let x = x0 + step / 2; x < x1; x += step) for (let y = y0 + step / 2; y < y1; y += step) { if (Math.hypot(x - cx, y - cy) < R * 0.62) continue;
+        if (!out) { g.beginPath(); g.moveTo(x - 5, y - 5); g.lineTo(x + 5, y + 5); g.moveTo(x + 5, y - 5); g.lineTo(x - 5, y + 5); g.stroke(); } else { g.beginPath(); g.arc(x, y, 5.5, 0, 7); g.stroke(); g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill(); } }
+      g.restore();
+      H.text(g, `B المؤثر ${out ? '• خارج من الصفحة' : '× داخل في الصفحة'} = ${S.Bp.toFixed(2)} T`, cx, y0 - 12, { s: fs(k, 13), c: '#c4b5fd' });
+      // ring with a gap at the bottom joined to R
+      g.strokeStyle = '#d97706'; g.lineWidth = 6; g.beginPath(); g.arc(cx, cy, R, Math.PI / 2 + 0.12, Math.PI / 2 - 0.12 + Math.PI * 2); g.stroke();
+      const gx0 = cx + R * Math.cos(Math.PI / 2 + 0.12), gx1 = cx + R * Math.cos(Math.PI / 2 - 0.12), gy = cy + R * Math.sin(Math.PI / 2 - 0.12), ry = y1 + 26 * k;
+      line(g, [[gx0, gy], [gx0, ry], [cx - 30, ry]], '#d97706', 3); line(g, [[gx1, gy], [gx1, ry], [cx + 30, ry]], '#d97706', 3);
+      g.strokeStyle = '#e2e8f0'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx - 30, ry); for (let i = 0; i < 6; i++) g.lineTo(cx - 25 + i * 10, ry + (i % 2 ? 8 : -8)); g.lineTo(cx + 30, ry); g.stroke(); H.text(g, 'R', cx, ry + fs(k, 20), { s: fs(k, 14), c: '#e2e8f0', dir: 'ltr' });
+      // induced current: cw on screen when an out-of-page flux grows (book fig 58)
+      const cwS = on ? (S.I > 0) === out : null; // I>0 opposes growth of signed flux
+      let bindOut = null;
+      if (on) { bindOut = !cwS; g.save(); g.globalAlpha = clamp(0.4 + lvl, 0, 1);
+        for (const t of [-Math.PI * 0.8, -Math.PI * 0.3, Math.PI * 0.05, Math.PI * 0.95]) { const x = cx + R * Math.cos(t), y = cy + R * Math.sin(t), d = cwS ? 1 : -1, tx = -Math.sin(t) * d, ty = Math.cos(t) * d; H.arrow(g, x - tx * 10, y - ty * 10, x + tx * 10, y + ty * 10, '#f472b6', 3, 10); }
+        const dR = cwS ? -1 : 1; H.arrow(g, cx - 22 * dR, ry - 18, cx + 22 * dR, ry - 18, '#f472b6', 2.5, 9); g.restore();
+        // induced field symbol at the centre
+        g.save(); g.strokeStyle = g.fillStyle = '#4ade80'; g.lineWidth = 3; const rr = R * 0.32; g.beginPath(); g.arc(cx, cy, rr, 0, 7); g.stroke();
+        if (bindOut) { g.beginPath(); g.arc(cx, cy, rr * 0.25, 0, 7); g.fill(); } else { const q = rr * 0.6; g.beginPath(); g.moveTo(cx - q, cy - q); g.lineTo(cx + q, cy + q); g.moveTo(cx + q, cy - q); g.lineTo(cx - q, cy + q); g.stroke(); }
+        g.restore(); H.text(g, 'B ind', cx, cy + R * 0.32 + fs(k, 14), { s: fs(k, 12), c: '#4ade80', dir: 'ltr' }); }
+      const rows = [['الفيض في الحلقة', fluxTxt, fluxTxt === 'ثابت' ? '#94a3b8' : '#fde68a'], ['B المؤثر', out ? '• خارج من الصفحة' : '× داخل في الصفحة', '#c4b5fd'],
+        ['B المحتث', !on ? '—' : (bindOut ? '• خارج' : '× داخل') + (bindOut === out ? ' (باتجاه B)' : ' (معاكس لـ B)'), '#4ade80'], ['التيار في الحلقة', !on ? 'لا يوجد' : cwS ? 'مع عقارب الساعة' : 'عكس عقارب الساعة', '#f472b6'],
+        ['التيار في R', !on ? '—' : cwS ? 'من اليمين إلى اليسار' : 'من اليسار إلى اليمين', '#f472b6']];
+      table(g, xT, LY.tY, wT, rows, k);
+      meters();
+      cap(!on ? `الفيض <b>ثابت</b> ← لا يتولد تيار محتث. اضغط «زِد B» أو «أنقص B».` : `الفيض ${fluxTxt === 'يتزايد' ? '<b>يتزايد</b> ← يتولد تيار محتث يولد مجالاً محتثاً <b>معاكساً</b> للمجال المؤثر' : '<b>يتناقص</b> ← يتولد تيار محتث يولد مجالاً محتثاً <b>باتجاه</b> المجال المؤثر'} (قانون لنز)، فيدور التيار في الحلقة <b>${cwS ? 'مع' : 'عكس'} عقارب الساعة</b> وينساب في R <b>${cwS ? 'من اليمين إلى اليسار' : 'من اليسار إلى اليمين'}</b>.`);
+    }
+    function meters() {
+      M.phi.textContent = S.phi.toFixed(3); M.d.textContent = S.dphi.toFixed(2); M.I.textContent = S.closed ? S.I.toFixed(2) : '0 (حلقة مفتوحة)'; M.a.textContent = (S.cs === 'fall' || S.cs === 'open') ? (-S.a).toFixed(2) + '  (g = 9.8)' : '—';
+      drawRoll(G, roll, S.t, (S.cs === 'fall' || S.cs === 'open') ? [{ i: 1, c: '#f472b6', lab: 'I المحتث' }, { i: 2, c: '#fde68a', lab: 'a / g' }] : [{ i: 1, c: '#f472b6', lab: 'I المحتث' }], { yl: '', min: 1 });
+    }
+    function explain(fluxTxt, ftype, BindUp, Bdown) {
+      const c = S.cs;
+      if (c === 'open') return cap('الحلقة <b>غير مقفلة</b>: تتولد فيها <b>قوة دافعة كهربائية محتثة فقط</b> ولا ينساب تيار محتث، فلا يتولد مجال مغناطيسي محتث ولا تتأثر الساق بأية قوة؛ لذا تسقط <b>بتعجيل الجاذبية g</b> (لاحظ a في الجدول والمخطط).');
+      if (c === 'fall') return cap(S.zb > -Lr / 2 ? '<b>اقتراب</b> القطب الشمالي يزيد الفيض ← تيار محتث عكس عقارب الساعة (من الأعلى) يولد في الوجه العلوي <b>قطباً شمالياً يتنافر</b> مع القطب المقترب ← قوة معرقلة نحو الأعلى ← تسقط الساق <b>بتعجيل أصغر من g</b>.'
+        : 'بعد مرور الساق <b>يتناقص</b> الفيض ← ينعكس التيار المحتث ← تتولد قوة <b>تجاذب</b> تسحب الساق نحو الأعلى (تعرقل ابتعادها) ← يبقى <b>a &lt; g</b>.');
+      if (c === 'coil') return cap(!S.sw && S.Ic < 0.03 ? '(a) المفتاح <b>مفتوح</b>: لا فيض يخترق الحلقة ← لا تيار محتث. أغلق المفتاح.' : fluxTxt === 'يتزايد' ? '(b) لحظة <b>إغلاق</b> المفتاح: الفيض يتزايد ← تيار محتث في الحلقة <b>معاكس لتيار لفات الملف</b> ← قطب مماثل لقطب الملف المواجه ← <b>تنافر</b>.' : fluxTxt === 'يتناقص' ? '(c) لحظة <b>فتح</b> المفتاح: الفيض يتناقص ← تيار محتث <b>باتجاه تيار لفات الملف</b> ← قطب مخالف ← <b>تجاذب</b>.' : 'المفتاح مغلق والتيار ثابت ← الفيض ثابت ← لا تيار محتث. افتح المفتاح الآن.');
+      const P_ = S.pole === 'N' ? 'الشمالي' : 'الجنوبي';
+      if (fluxTxt === 'ثابت') return cap(`الساق ساكنة نسبة للحلقة ← الفيض <b>ثابت</b> ← لا تيار محتث ولا قوة. اضغط «قرّب» أو «أبعد».`);
+      cap(fluxTxt === 'يتزايد' ? `تقريب القطب ${P_} يزيد الفيض الذي يخترق الحلقة ← تيار محتث <b>${BindUp ? 'عكس' : 'مع'} عقارب الساعة</b> (من الأعلى) يولد مجالاً محتثاً <b>معاكساً</b> للمجال المؤثر ← يتولد في الوجه المقابل قطب <b>${S.pole === 'N' ? 'شمالي' : 'جنوبي'}</b> يتنافر مع القطب المقترب (لنز).`
+        : `إبعاد القطب ${P_} يقلل الفيض ← تيار محتث <b>${BindUp ? 'عكس' : 'مع'} عقارب الساعة</b> (من الأعلى) يولد مجالاً محتثاً <b>باتجاه</b> المجال المؤثر ← يتولد في الوجه المقابل قطب <b>${S.pole === 'N' ? 'جنوبي' : 'شمالي'}</b> يتجاذب مع القطب المبتعد (لنز).`);
     }
     return { step, draw };
   }
