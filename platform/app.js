@@ -35,7 +35,7 @@
 
   /* ------------------------- الدخول ------------------------- */
   function pageLogin() {
-    view.innerHTML = `<div class="hero"><img src="logo.png" alt=""><h1>أهلاً بك في «فهم»</h1>
+    view.innerHTML = `<div class="hero"><img class="fl" src="fahm-512.png" alt="فهم"><h1>أهلاً بك في «فهم»</h1>
       <p class="mute">الشرح التفاعلي، والمختبرات، والامتحانات، في مكان واحد</p></div>
       <div class="gate">
         <a href="#/public"><b>الدخول برقم الهاتف</b><span>سجّل برقم هاتفك، والفصل الأول مجاني للتجربة</span></a>
