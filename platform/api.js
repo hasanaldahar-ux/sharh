@@ -18,7 +18,9 @@
   const phoneEmail = (p) => "p" + normPhone(p) + "@" + (C.emailDomain || "alumaraa-school.com");
   const normCode = (c) => latin(c).toUpperCase().replace(/[^A-Z0-9]/g, "");
 
+  // في نسخة الفلاش تكون الأسئلة داخل content.js (المتصفح يمنع قراءة ملفات JSON من file://)
   async function content(ch) {
+    if (window.CONTENT) return window.CONTENT["ch" + ch];
     const r = await fetch("content/ch" + ch + ".json");
     if (!r.ok) throw new Error("تعذّر تحميل أسئلة الفصل");
     return r.json();
@@ -165,7 +167,19 @@
     content,
   };
 
-  window.API = LIVE ? live : demo;
+  /* ---------------- classroom: نسخة الشاشة بدون إنترنت ولا تسجيل دخول ---------------- */
+  const classroom = {
+    ...demo,
+    mode: "classroom",
+    user: () => ({ id: "class", kind: "classroom", name: "الأستاذ" }),
+    chapters: async () => ALL,
+    async saveAttempt() {},
+    async myAttempts() { return []; },
+    async signOut() {},
+  };
+
+  window.API = C.classroom ? classroom : LIVE ? live : demo;
+  window.API.index = async () => (window.CONTENT ? window.CONTENT.index : (await fetch("content/index.json")).json());
   window.API.normPhone = normPhone;
   window.API.latin = latin;
 })();
