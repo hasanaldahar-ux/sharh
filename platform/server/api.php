@@ -388,6 +388,14 @@ try {
       out($r);
     }
 
+    case 'upcoming': { // البث القادم في كل المواد (يبقى ظاهراً ثلاث ساعات بعد موعده). المواعيد بتوقيت بغداد
+      me();
+      $r = rows("SELECT i.id, i.subject_id, i.title, i.starts_at, s.name subject FROM items i JOIN subjects s ON s.id = i.subject_id
+        WHERE i.type = 'live' AND s.active = 1 AND i.starts_at >= strftime('%Y-%m-%dT%H:%M', 'now') ORDER BY i.starts_at LIMIT 20");
+      foreach ($r as &$x) { $x['id'] = (int) $x['id']; $x['subject_id'] = (int) $x['subject_id']; }
+      out($r);
+    }
+
     case 'item_put': { // المدرّس يرفع: فيديو، درس إلكتروني، ملزمة، امتحان، بث مباشر
       $id = (int) ($in['id'] ?? 0); $old = $id ? row('SELECT * FROM items WHERE id = ?', [$id]) : null;
       if ($id && !$old) fail('العنصر غير موجود', 404);
