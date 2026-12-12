@@ -34,5 +34,15 @@
 `POST api.php?a=<أمر>` بجسم JSON، والجلسة في `Authorization: Bearer <token>` (تبقى ١٨٠ يوماً).
 عام: ping (GET)، status، setup، signup، signin، school، signout.
 الطالب: me، chapters، redeem، attempt، attempts، progress_get، progress_put، content.
-الأستاذ: overview، weekly، make_cards، roster، roster_put، content_put، content_list.
+المالك (الأستاذ الذي أنشأ الحساب الأول): overview، weekly، make_cards، roster، roster_put، content_put، content_list.
+
+## البنية ٢: الأدوار والمواد ومحتوى المدرّسين
+عند أول طلب بعد التحديث تُرحَّل قاعدة البيانات مرة واحدة دون حذف شيء: عمود `users.role` (owner / teacher / student)، الأستاذ الموجود يصير المالك، تُضاف مواد السادس العلمي السبع، وتُفتح الفترة المجانية (`settings.free_all = 1`: كل الفصول لكل مسجَّل).
+- الأدوار تُفحص في الخادم: المالك له كل شيء. المدرّس يرفع محتوى موادّه فقط، ولا يصل إلى الحسابات ولا الكارتات ولا الأرقام. الطالب يقرأ.
+- عام: settings، subjects.
+- المسجَّلون: items (محتوى مادة)، file (تنزيل PDF)، password_put.
+- المدرّس والمالك: item_put (فيديو يوتيوب، درس إلكتروني، ملزمة، امتحان، بث مباشر بموعد)، item_del.
+- المالك فقط: teachers، teacher_put، teacher_del، subject_put، settings_put (إنهاء الفترة المجانية أو فتحها)، stats (أرقام اللوحة)، audit (سجل النشاط).
+- الملازم والامتحانات: رابط https أو ملف PDF حتى ٦٠ ميغا يُحفظ في `files/` داخل مجلد البيانات. الملف الكبير يُرفع بالأمر upload أجزاءً (٢ ميغا للجزء: `{i:0,data}` ثم `{i,upload,at,data}` حيث at حجم ما وصل)، ثم يُسلَّم `upload` إلى item_put. بهذا لا يتجاوز أي طلب حد الرفع في الخادم.
+- كلمة مرور المدرّس ٨ خانات على الأقل، وكذلك كلمة المالك عند تغييرها.
 حدود المحاولات: الدخول ٨ أخطاء لكل رقم في ربع ساعة و٢٠ في اليوم، الكارت ٥ أخطاء في الساعة.

@@ -75,8 +75,35 @@ function db(): PDO {
     CREATE TABLE IF NOT EXISTS roster (id INTEGER PRIMARY KEY, school TEXT NOT NULL, section TEXT NOT NULL, name TEXT NOT NULL, ord INTEGER NOT NULL DEFAULT 0);
     CREATE TABLE IF NOT EXISTS throttle (k TEXT NOT NULL, at INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS throttle_k ON throttle(k, at);
+    CREATE TABLE IF NOT EXISTS subjects (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, ord INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1);
+    CREATE TABLE IF NOT EXISTS teacher_subjects (user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, subject_id INTEGER NOT NULL REFERENCES subjects(id) ON DELETE CASCADE, PRIMARY KEY (user_id, subject_id));
+    CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, subject_id INTEGER NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
+      type TEXT NOT NULL CHECK (type IN ('video','lesson','booklet','exam','live')), chapter TEXT NOT NULL DEFAULT '', title TEXT NOT NULL,
+      yt TEXT, url TEXT, file TEXT, body TEXT, starts_at TEXT, created_by INTEGER REFERENCES users(id) ON DELETE SET NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')));
+    CREATE INDEX IF NOT EXISTS items_subject ON items(subject_id, type, id);
+    CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY, user_id INTEGER, action TEXT NOT NULL, detail TEXT, ip TEXT, at TEXT NOT NULL DEFAULT (datetime('now')));
   SQL);
+  migrate($db);
   return $db;
+}
+// الترحيل إلى البنية ٢: دور لكل حساب (owner/teacher/student)، مواد السادس العلمي، والفترة المجانية. يُنفَّذ مرة واحدة ولا يحذف شيئاً.
+const SUBJECTS = ['الفيزياء', 'الكيمياء', 'الأحياء', 'الرياضيات', 'اللغة العربية', 'اللغة الإنكليزية', 'التربية الإسلامية'];
+function migrate(PDO $db): void {
+  $done = fn() => (int) $db->query("SELECT v FROM settings WHERE k = 'schema'")->fetchColumn() >= 2;
+  if ($done()) return;
+  $db->exec('BEGIN IMMEDIATE'); // طلب واحد فقط يرحّل؛ والبقية تنتظر ثم تجد الترحيل منجزاً
+  if ($done()) { $db->exec('COMMIT'); return; }
+  $cols = array_column($db->query('PRAGMA table_info(users)')->fetchAll(), 'name');
+  if (!in_array('role', $cols, true)) $db->exec('ALTER TABLE users ADD COLUMN role TEXT');
+  // الأستاذ الموجود قبل الترحيل هو المالك؛ وكل من سواه طالب
+  $db->exec("UPDATE users SET role = CASE WHEN kind = 'teacher' THEN 'owner' ELSE 'student' END WHERE role IS NULL");
+  $st = $db->prepare('INSERT OR IGNORE INTO subjects (name, ord) VALUES (?, ?)');
+  foreach (SUBJECTS as $i => $n) $st->execute([$n, $i + 1]);
+  $db->exec("INSERT OR IGNORE INTO teacher_subjects (user_id, subject_id) SELECT u.id, s.id FROM users u, subjects s WHERE u.role = 'owner' AND s.name = 'الفيزياء'");
+  $db->exec("INSERT OR IGNORE INTO settings (k, v) VALUES ('free_all', '1')");
+  $db->exec("INSERT INTO settings (k, v) VALUES ('schema', '2') ON CONFLICT(k) DO UPDATE SET v = '2'");
+  $db->exec('COMMIT');
 }
 function q(string $sql, array $p = []): PDOStatement { $s = db()->prepare($sql); $s->execute($p); return $s; }
 function row(string $sql, array $p = []) { return q($sql, $p)->fetch() ?: null; }
@@ -100,7 +127,29 @@ function throttle(string $k, int $max, int $win, string $msg): void {
   if ($n >= $max) fail($msg, 429);
 }
 function hit(string $k): void { q('INSERT INTO throttle (k, at) VALUES (?, ?)', [$k, time()]); }
-function public_user(array $u): array { return ['id' => (string) $u['id'], 'kind' => $u['kind'], 'name' => $u['name'], 'phone' => $u['phone'], 'student_no' => $u['student_no'], 'section' => $u['section']]; }
+function role(array $u): string { return $u['role'] ?? ($u['kind'] === 'teacher' ? 'owner' : 'student'); }
+function public_user(array $u): array {
+  $r = ['id' => (string) $u['id'], 'kind' => $u['kind'], 'role' => role($u), 'name' => $u['name'], 'phone' => $u['phone'], 'student_no' => $u['student_no'], 'section' => $u['section']];
+  if ($r['role'] !== 'student') $r['subjects'] = my_subjects($u);
+  return $r;
+}
+// المواد التي يرفع لها هذا الحساب: المالك كلها، والمدرّس موادّه فقط
+function my_subjects(array $u): array {
+  if (role($u) === 'owner') return array_map('intval', array_column(rows('SELECT id FROM subjects ORDER BY ord'), 'id'));
+  if (role($u) !== 'teacher') return [];
+  return array_map('intval', array_column(rows('SELECT subject_id id FROM teacher_subjects WHERE user_id = ?', [$u['id']]), 'id'));
+}
+function setting(string $k, string $def = ''): string { $r = row('SELECT v FROM settings WHERE k = ?', [$k]); return $r ? $r['v'] : $def; }
+function free_all(): bool { return setting('free_all', '0') === '1'; }
+function audit(?array $u, string $action, string $detail = ''): void {
+  q('INSERT INTO audit (user_id, action, detail, ip) VALUES (?, ?, ?, ?)', [$u['id'] ?? null, $action, mb_substr($detail, 0, 300), ip()]);
+}
+// رابط يوتيوب إلى معرّف الفيديو (١١ خانة). يقبل youtu.be و watch?v= و live/ و embed/ و shorts/
+function yt_id(string $url): string {
+  $url = trim($url);
+  if (preg_match('~^https?://(?:www\.|m\.)?(?:youtu\.be/|youtube\.com/(?:watch\?(?:[^#]*&)?v=|live/|embed/|shorts/))([A-Za-z0-9_-]{11})(?:[?&#/].*)?$~', $url, $m)) return $m[1];
+  fail('رابط يوتيوب غير صحيح. انسخ رابط الفيديو كما هو من يوتيوب');
+}
 function new_session(int $uid): array {
   $t = bin2hex(random_bytes(32));
   q('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, datetime(\'now\', ?))', [hash('sha256', $t), $uid, '+' . SESSION_DAYS . ' days']);
@@ -117,11 +166,19 @@ function me(bool $required = true): ?array {
   $t = bearer(); $u = null;
   if ($t) $u = row('SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > datetime(\'now\')', [hash('sha256', $t)]);
   if (!$u && $required) fail('انتهت الجلسة، سجّل الدخول مرة أخرى', 401);
+  // آخر ظهور: يُحدَّث مرة كل عشر دقائق على الأكثر، لتعرف لوحة المالك من دخل اليوم
+  if ($u) q("UPDATE users SET last_at = datetime('now') WHERE id = ? AND (last_at IS NULL OR last_at < datetime('now','-10 minutes'))", [$u['id']]);
   return $u;
 }
-function teacher(): array { $u = me(); if ($u['kind'] !== 'teacher') fail('للأستاذ فقط', 403); return $u; }
+function owner(): array { $u = me(); if (role($u) !== 'owner') fail('للمالك فقط', 403); return $u; }
+// من يرفع محتوى هذه المادة: المالك، أو مدرّسها
+function editor(int $subject): array {
+  $u = me(); if (!row('SELECT 1 FROM subjects WHERE id = ?', [$subject])) fail('المادة غير موجودة', 404);
+  if (!in_array($subject, my_subjects($u), true)) fail('هذه المادة ليست من موادّك', 403);
+  return $u;
+}
 function my_chapters(array $u): array {
-  if ($u['kind'] !== 'public') return ALL_CH;
+  if ($u['kind'] !== 'public' || free_all()) return ALL_CH; // الفترة المجانية: كل الفصول لكل مسجَّل
   $s = rows('SELECT plan, chapter FROM subs WHERE user_id = ? AND expires_at > datetime(\'now\')', [$u['id']]);
   foreach ($s as $x) if ($x['plan'] === 'year') return ALL_CH;
   $ch = free_chapters(); foreach ($s as $x) if ($x['chapter']) $ch[] = (int) $x['chapter'];
@@ -159,9 +216,10 @@ try {
       if ($norm($s('code', 40)) === '' || !hash_equals($norm(file_get_contents($f)), $norm($s('code', 40)))) { hit('setup:' . ip()); fail('رمز الإعداد غير صحيح. تجده في الملف SETUP-CODE.txt داخل مجلد بيانات المنصة'); }
       $ph = norm_phone($s('phone')); $pw = (string) ($in['password'] ?? '');
       $pw = latin($pw); if (strlen($pw) < 4) fail('كلمة مرور الأستاذ ٤ أرقام على الأقل');
-      q("INSERT INTO users (kind, name, phone, pass) VALUES ('teacher', ?, ?, ?)", [$s('name') ?: 'الأستاذ', $ph, password_hash($pw, PASSWORD_DEFAULT)]);
-      @unlink($f);
-      out(new_session((int) db()->lastInsertId()));
+      q("INSERT INTO users (kind, role, name, phone, pass) VALUES ('teacher', 'owner', ?, ?, ?)", [$s('name') ?: 'الأستاذ', $ph, password_hash($pw, PASSWORD_DEFAULT)]);
+      $id = (int) db()->lastInsertId(); @unlink($f);
+      q("INSERT OR IGNORE INTO teacher_subjects (user_id, subject_id) SELECT ?, id FROM subjects WHERE name = 'الفيزياء'", [$id]);
+      out(new_session($id));
     }
 
     case 'signup': {
@@ -171,7 +229,7 @@ try {
       throttle('signup:' . ip(), 20, 3600, 'محاولات كثيرة، انتظر قليلاً');
       hit('signup:' . ip());
       if (row('SELECT 1 FROM users WHERE phone = ?', [$ph])) fail('هذا الرقم مسجل من قبل. اختر «دخول»');
-      q("INSERT INTO users (kind, name, phone, pass) VALUES ('public', ?, ?, ?)", [$name, $ph, password_hash($pw, PASSWORD_DEFAULT)]);
+      q("INSERT INTO users (kind, role, name, phone, pass) VALUES ('public', 'student', ?, ?, ?)", [$name, $ph, password_hash($pw, PASSWORD_DEFAULT)]);
       out(new_session((int) db()->lastInsertId()));
     }
 
@@ -182,7 +240,9 @@ try {
       throttle('inday:' . $ph, 20, 86400, 'أُغلق الدخول لهذا الرقم يوماً كاملاً بسبب محاولات خاطئة كثيرة');
       $u = row('SELECT * FROM users WHERE phone = ?', [$ph]);
       if ($u && $u['kind'] === 'teacher') $pw = latin($pw);
-      if (!$u || !$u['pass'] || !password_verify($pw, $u['pass'])) { hit('in:' . $ph); hit('inip:' . ip()); hit('inday:' . $ph); fail('رقم الهاتف أو كلمة المرور غير صحيحة'); }
+      if (!$u || !$u['pass'] || !password_verify($pw, $u['pass'])) { hit('in:' . $ph); hit('inip:' . ip()); hit('inday:' . $ph);
+        audit($u, 'signin_fail', $u && role($u) !== 'student' ? 'حساب إداري' : ''); fail('رقم الهاتف أو كلمة المرور غير صحيحة'); }
+      if (role($u) !== 'student') audit($u, 'signin');
       if (password_needs_rehash($u['pass'], PASSWORD_DEFAULT)) q('UPDATE users SET pass = ? WHERE id = ?', [password_hash($pw, PASSWORD_DEFAULT), $u['id']]);
       out(new_session((int) $u['id']));
     }
@@ -200,7 +260,7 @@ try {
       $no = 'U' . preg_replace('/\D/', '', (string) $r['student_no']);
       $u = row('SELECT * FROM users WHERE student_no = ?', [$no]);
       if ($u) q('UPDATE users SET name = ?, section = ? WHERE id = ?', [$r['name'], $r['section'] ?? null, $u['id']]);
-      else { q("INSERT INTO users (kind, name, student_no, section) VALUES ('school', ?, ?, ?)", [$r['name'], $no, $r['section'] ?? null]); $u = ['id' => db()->lastInsertId()]; }
+      else { q("INSERT INTO users (kind, role, name, student_no, section) VALUES ('school', 'student', ?, ?, ?)", [$r['name'], $no, $r['section'] ?? null]); $u = ['id' => db()->lastInsertId()]; }
       out(new_session((int) $u['id']));
     }
 
@@ -253,7 +313,7 @@ try {
 
     /* ---------------------- الأستاذ ---------------------- */
     case 'overview': {
-      teacher();
+      owner();
       $r = rows("SELECT u.id, u.kind, u.name, u.phone, u.student_no, u.section, u.last_at, count(a.id) attempts,
           round(avg(100.0 * a.score / a.total)) avg_pct, max(a.created_at) last_try, group_concat(DISTINCT a.chapter) chs,
           sum(a.created_at > datetime('now','-7 days')) week_n, round(avg(CASE WHEN a.created_at > datetime('now','-7 days') THEN 100.0 * a.score / a.total END)) week_pct
@@ -263,7 +323,7 @@ try {
       out($r);
     }
     case 'weekly': { // تقرير الأسبوع: أضعف الفصول وأكثر الطلاب نشاطاً ومن انقطع
-      teacher();
+      owner();
       $byCh = rows("SELECT chapter, count(*) n, round(avg(100.0 * score / total)) pct FROM attempts WHERE created_at > datetime('now','-7 days') GROUP BY chapter ORDER BY chapter");
       $active = (int) row("SELECT count(DISTINCT user_id) n FROM attempts WHERE created_at > datetime('now','-7 days')")['n'];
       $total = (int) row("SELECT count(*) n FROM users WHERE kind <> 'teacher'")['n'];
@@ -273,7 +333,7 @@ try {
       out(['by_chapter' => $byCh, 'active' => $active, 'students' => $total, 'inactive' => $gone, 'cards' => $cards]);
     }
     case 'make_cards': {
-      teacher(); $n = (int) ($in['count'] ?? 0); $plan = $s('plan', 10); $ch = $plan === 'chapter' ? (int) ($in['chapter'] ?? 0) : null;
+      owner(); $n = (int) ($in['count'] ?? 0); $plan = $s('plan', 10); $ch = $plan === 'chapter' ? (int) ($in['chapter'] ?? 0) : null;
       if ($n < 1 || $n > 500) fail('العدد من ١ إلى ٥٠٠');
       if (!in_array($plan, ['chapter', 'year'], true) || ($plan === 'chapter' && !in_array($ch, ALL_CH, true))) fail('نوع الكارت غير صالح');
       $out = []; db()->beginTransaction();
@@ -281,23 +341,23 @@ try {
         $k = ''; foreach (str_split(random_bytes(12)) as $b) $k .= CARD_ALPHA[ord($b) % 32];
         if (q('INSERT OR IGNORE INTO cards (code, plan, chapter, batch, seller) VALUES (?, ?, ?, ?, ?)', [$k, $plan, $ch, $s('batch', 60), $s('seller', 80) ?: null])->rowCount()) $out[] = $k;
       }
-      db()->commit(); out($out);
+      db()->commit(); audit(me(), 'make_cards', "$n × $plan" . ($ch ? " فصل $ch" : '')); out($out);
     }
     case 'roster': {
-      teacher(); $m = [];
+      owner(); $m = [];
       foreach (rows('SELECT school, section, name FROM roster ORDER BY school, section, ord, name') as $r) $m[trim($r['school'] . ' ' . $r['section'])][] = $r['name'];
       $sec = []; foreach ($m as $k => $v) $sec[] = ['name' => $k, 'students' => $v];
       out(['sections' => $sec]);
     }
     case 'roster_put': { // يستبدل قائمة الطلاب كلها: {sections:[{name, students:[...]}]}
-      teacher(); $secs = $in['sections'] ?? null; if (!is_array($secs)) fail('ملف الأسماء غير صالح');
+      owner(); $secs = $in['sections'] ?? null; if (!is_array($secs)) fail('ملف الأسماء غير صالح');
       db()->beginTransaction(); q('DELETE FROM roster'); $n = 0;
       foreach ($secs as $sec) { $nm = mb_substr(trim((string) ($sec['name'] ?? '')), 0, 60); $i = 0;
         foreach (($sec['students'] ?? []) as $st) { $st = mb_substr(trim((string) $st), 0, 80); if ($st === '' || $nm === '') continue; q('INSERT INTO roster (school, section, name, ord) VALUES (?, ?, ?, ?)', ['', $nm, $st, $i++]); $n++; } }
       db()->commit(); out(['ok' => true, 'count' => $n]);
     }
     case 'content_put': { // رفع محتوى فصل مدفوع إلى مجلد البيانات (لا يمر عبر GitHub)
-      teacher(); $ch = (int) ($in['ch'] ?? 0); $kind = $s('kind', 10);
+      owner(); $ch = (int) ($in['ch'] ?? 0); $kind = $s('kind', 10);
       if (!in_array($ch, ALL_CH, true) || !in_array($kind, ['quiz', 'bank', 'problems'], true)) fail('اسم الملف غير صالح');
       if (!is_array($in['data'] ?? null)) fail('الملف ليس JSON صالحاً');
       $dir = data_dir() . "/content/ch$ch"; if (!is_dir($dir)) mkdir($dir, 0700, true);
@@ -305,9 +365,190 @@ try {
       out(['ok' => true]);
     }
     case 'content_list': {
-      teacher(); $r = [];
+      owner(); $r = [];
       foreach (ALL_CH as $c) foreach (['quiz', 'bank', 'problems'] as $k) $r["ch$c/$k"] = is_file(data_dir() . "/content/ch$c/$k.json");
       out($r);
+    }
+    /* ---------------------- المواد والمحتوى (البنية ٢) ---------------------- */
+    case 'settings': out(['free_all' => free_all()]);
+
+    case 'subjects': { // المواد مع مدرّسيها وعدد ما رُفع في كل قسم
+      $r = [];
+      foreach (rows('SELECT id, name FROM subjects WHERE active = 1 ORDER BY ord, id') as $x) $r[(int) $x['id']] = ['id' => (int) $x['id'], 'name' => $x['name'], 'teachers' => [], 'counts' => ['video' => 0, 'lesson' => 0, 'booklet' => 0, 'exam' => 0, 'live' => 0]];
+      foreach (rows('SELECT ts.subject_id s, u.name FROM teacher_subjects ts JOIN users u ON u.id = ts.user_id ORDER BY u.id') as $x) if (isset($r[$x['s']])) $r[$x['s']]['teachers'][] = $x['name'];
+      foreach (rows('SELECT subject_id s, type, count(*) n FROM items GROUP BY subject_id, type') as $x) if (isset($r[$x['s']])) $r[$x['s']]['counts'][$x['type']] = (int) $x['n'];
+      out(array_values($r));
+    }
+
+    case 'items': { // محتوى مادة: للمسجَّلين فقط
+      me(); $sub = (int) ($in['subject'] ?? 0);
+      $r = rows("SELECT i.id, i.type, i.chapter, i.title, i.yt, i.url, i.file IS NOT NULL has_file, i.body, i.starts_at, i.created_at, u.name teacher
+        FROM items i LEFT JOIN users u ON u.id = i.created_by WHERE i.subject_id = ? ORDER BY i.type, i.chapter, i.id", [$sub]);
+      foreach ($r as &$x) { $x['id'] = (int) $x['id']; $x['has_file'] = (bool) $x['has_file']; }
+      out($r);
+    }
+
+    case 'upcoming': { // البث القادم في كل المواد (يبقى ظاهراً ثلاث ساعات بعد موعده). المواعيد بتوقيت بغداد
+      me();
+      $r = rows("SELECT i.id, i.subject_id, i.title, i.starts_at, s.name subject FROM items i JOIN subjects s ON s.id = i.subject_id
+        WHERE i.type = 'live' AND s.active = 1 AND i.starts_at >= strftime('%Y-%m-%dT%H:%M', 'now') ORDER BY i.starts_at LIMIT 20");
+      foreach ($r as &$x) { $x['id'] = (int) $x['id']; $x['subject_id'] = (int) $x['subject_id']; }
+      out($r);
+    }
+
+    case 'item_put': { // المدرّس يرفع: فيديو، درس إلكتروني، ملزمة، امتحان، بث مباشر
+      $id = (int) ($in['id'] ?? 0); $old = $id ? row('SELECT * FROM items WHERE id = ?', [$id]) : null;
+      if ($id && !$old) fail('العنصر غير موجود', 404);
+      $sub = $old ? (int) $old['subject_id'] : (int) ($in['subject'] ?? 0); $u = editor($sub);
+      $type = $old ? $old['type'] : $s('type', 10); $title = $s('title', 160);
+      if (!in_array($type, ['video', 'lesson', 'booklet', 'exam', 'live'], true)) fail('نوع المحتوى غير صالح');
+      if (mb_strlen($title) < 2) fail('اكتب عنوان الدرس');
+      $yt = null; $url = null; $body = null; $at = null; $file = $old['file'] ?? null;
+      if ($type === 'video' || $type === 'live') $yt = yt_id($s('link', 300));
+      if ($type === 'live') { $at = $s('starts_at', 16); if (!preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d$/', $at)) fail('حدّد موعد البث باليوم والساعة'); }
+      if ($type === 'lesson') { $body = mb_substr((string) ($in['body'] ?? ''), 0, 60000); if (mb_strlen(trim($body)) < 10) fail('اكتب نص الدرس'); }
+      if ($type === 'booklet' || $type === 'exam') {
+        $url = $s('link', 500);
+        if ($url !== '' && !preg_match('~^https://[^\s<>"]+$~', $url)) fail('الرابط يجب أن يبدأ بـ https://');
+        $pdf = (string) ($in['pdf'] ?? '');
+        if ($pdf !== '') { // ملف PDF صغير يُحفظ في مجلد البيانات، خارج المستودع
+          $bin = base64_decode($pdf, true);
+          if ($bin === false || !str_starts_with($bin, '%PDF-')) fail('الملف ليس PDF صالحاً');
+          if (strlen($bin) > 4_000_000) fail('الملف أكبر من ٤ ميغا. ارفعه إلى Google Drive أو تيليغرام وضع رابطه');
+          $dir = data_dir() . '/files'; if (!is_dir($dir)) mkdir($dir, 0700, true);
+          $new = bin2hex(random_bytes(16)) . '.pdf'; file_put_contents("$dir/$new", $bin);
+          if ($file) @unlink("$dir/$file"); $file = $new;
+        }
+        $up = $s('upload', 40);
+        if ($up !== '') { // ملف كبير رُفع أجزاءً بالأمر upload
+          if (!preg_match('/^[a-f0-9]{32}$/', $up)) fail('رقم الرفع غير صالح');
+          $part = data_dir() . "/uploads/{$u['id']}-$up.part";
+          if (!is_file($part) || !str_starts_with((string) file_get_contents($part, false, null, 0, 5), '%PDF-')) fail('لم يكتمل رفع الملف، أعد المحاولة');
+          $dir = data_dir() . '/files'; if (!is_dir($dir)) mkdir($dir, 0700, true);
+          $new = bin2hex(random_bytes(16)) . '.pdf'; rename($part, "$dir/$new");
+          if ($file) @unlink("$dir/$file"); $file = $new;
+        }
+        if ($url === '') $url = null;
+        if (!$url && !$file) fail('ضع رابط الملف أو ارفع ملف PDF');
+      }
+      $p = [$s('chapter', 80), $title, $yt, $url, $file, $body, $at];
+      if ($old) q('UPDATE items SET chapter = ?, title = ?, yt = ?, url = ?, file = ?, body = ?, starts_at = ? WHERE id = ?', [...$p, $id]);
+      else { q('INSERT INTO items (chapter, title, yt, url, file, body, starts_at, subject_id, type, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [...$p, $sub, $type, $u['id']]); $id = (int) db()->lastInsertId(); }
+      audit($u, $old ? 'item_edit' : 'item_add', "$type: $title");
+      out(['ok' => true, 'id' => $id]);
+    }
+
+    case 'upload': { // رفع ملف PDF كبير أجزاءً متتالية (كل جزء ٢ ميغا تقريباً)، ثم يُسلَّم رقم الرفع إلى item_put
+      $u = me(); if (role($u) === 'student') fail('للمدرّس فقط', 403);
+      $dir = data_dir() . '/uploads'; if (!is_dir($dir)) mkdir($dir, 0700, true);
+      foreach (glob("$dir/*.part") ?: [] as $old) if (filemtime($old) < time() - 86400) @unlink($old); // رفع لم يكتمل منذ يوم
+      $i = (int) ($in['i'] ?? -1); $id = $i === 0 ? bin2hex(random_bytes(16)) : $s('upload', 40);
+      if ($i < 0 || !preg_match('/^[a-f0-9]{32}$/', $id)) fail('طلب رفع غير صالح');
+      $bin = base64_decode((string) ($in['data'] ?? ''), true);
+      if ($bin === false || $bin === '' || strlen($bin) > 3_000_000) fail('جزء الملف غير صالح');
+      $f = "$dir/{$u['id']}-$id.part";
+      if ($i === 0) { if (!str_starts_with($bin, '%PDF-')) fail('الملف ليس PDF صالحاً'); file_put_contents($f, $bin); }
+      else {
+        if (!is_file($f)) fail('انقطع الرفع، أعد المحاولة من البداية');
+        if (filesize($f) !== (int) ($in['at'] ?? -1)) fail('ترتيب الأجزاء غير صحيح، أعد المحاولة');
+        if (filesize($f) + strlen($bin) > 60_000_000) { @unlink($f); fail('الملف أكبر من ٦٠ ميغا'); }
+        file_put_contents($f, $bin, FILE_APPEND);
+      }
+      clearstatcache(true, $f);
+      out(['upload' => $id, 'size' => filesize($f)]);
+    }
+
+    case 'item_del': {
+      $x = row('SELECT * FROM items WHERE id = ?', [(int) ($in['id'] ?? 0)]); if (!$x) fail('العنصر غير موجود', 404);
+      $u = editor((int) $x['subject_id']);
+      if ($x['file']) @unlink(data_dir() . '/files/' . $x['file']);
+      q('DELETE FROM items WHERE id = ?', [$x['id']]); audit($u, 'item_del', $x['type'] . ': ' . $x['title']);
+      out(['ok' => true]);
+    }
+
+    case 'file': { // تنزيل ملف ملزمة أو امتحان: للمسجَّلين فقط
+      me(); $x = row('SELECT file, title FROM items WHERE id = ?', [(int) ($in['id'] ?? 0)]);
+      $f = $x && $x['file'] && preg_match('/^[a-f0-9]{32}\.pdf$/', $x['file']) ? data_dir() . '/files/' . $x['file'] : '';
+      if (!$f || !is_file($f)) fail('الملف غير موجود', 404);
+      header('Content-Type: application/pdf'); header('Content-Length: ' . filesize($f)); readfile($f); exit;
+    }
+
+    case 'password_put': { // تغيير كلمة المرور: المالك والمدرّس ٨ خانات على الأقل، والطالب ٦
+      $u = me(); $old = (string) ($in['old'] ?? ''); $new = (string) ($in['new'] ?? '');
+      throttle('pw:' . $u['id'], 8, 900, 'محاولات كثيرة، انتظر ربع ساعة');
+      if ($u['kind'] === 'teacher' && role($u) === 'owner' && !password_verify($old, (string) $u['pass'])) $old = latin($old);
+      if (!$u['pass'] || !password_verify($old, $u['pass'])) { hit('pw:' . $u['id']); fail('كلمة المرور الحالية غير صحيحة'); }
+      $min = role($u) === 'student' ? 6 : 8;
+      if (strlen($new) < $min) fail("كلمة المرور الجديدة $min خانات على الأقل");
+      q('UPDATE users SET pass = ? WHERE id = ?', [password_hash($new, PASSWORD_DEFAULT), $u['id']]);
+      q('DELETE FROM sessions WHERE user_id = ? AND token <> ?', [$u['id'], hash('sha256', bearer())]); // تُغلق الجلسات الأخرى
+      audit($u, 'password_change'); out(['ok' => true]);
+    }
+
+    /* ---------------------- المالك ---------------------- */
+    case 'teachers': {
+      owner(); $r = rows("SELECT id, name, phone, role, last_at FROM users WHERE role IN ('owner','teacher') ORDER BY role = 'owner' DESC, id");
+      foreach ($r as &$x) { $x['subjects'] = array_map('intval', array_column(rows('SELECT subject_id id FROM teacher_subjects WHERE user_id = ?', [$x['id']]), 'id')); $x['id'] = (string) $x['id']; }
+      out($r);
+    }
+    case 'teacher_put': { // إضافة مدرّس أو تعديله: الاسم والهاتف وكلمة المرور وموادّه
+      $me = owner(); $id = (int) ($in['id'] ?? 0); $name = $s('name', 80); $ph = norm_phone($s('phone')); $pw = (string) ($in['password'] ?? '');
+      $subs = array_values(array_unique(array_map('intval', is_array($in['subjects'] ?? null) ? $in['subjects'] : [])));
+      if (mb_strlen($name) < 3) fail('اكتب اسم المدرّس');
+      foreach ($subs as $x) if (!row('SELECT 1 FROM subjects WHERE id = ?', [$x])) fail('مادة غير موجودة');
+      $old = $id ? row("SELECT * FROM users WHERE id = ? AND role IN ('owner','teacher')", [$id]) : null; if ($id && !$old) fail('المدرّس غير موجود', 404);
+      $dup = row('SELECT id FROM users WHERE phone = ?', [$ph]); if ($dup && (int) $dup['id'] !== $id) fail('هذا الرقم مسجل لحساب آخر');
+      if ((!$old || $pw !== '') && strlen($pw) < 8) fail('كلمة مرور المدرّس ٨ خانات على الأقل');
+      db()->beginTransaction();
+      if ($old) { q('UPDATE users SET name = ?, phone = ? WHERE id = ?', [$name, $ph, $id]);
+        if ($pw !== '') { q('UPDATE users SET pass = ? WHERE id = ?', [password_hash($pw, PASSWORD_DEFAULT), $id]); if ($id !== (int) $me['id']) q('DELETE FROM sessions WHERE user_id = ?', [$id]); } }
+      else { q("INSERT INTO users (kind, role, name, phone, pass) VALUES ('teacher', 'teacher', ?, ?, ?)", [$name, $ph, password_hash($pw, PASSWORD_DEFAULT)]); $id = (int) db()->lastInsertId(); }
+      q('DELETE FROM teacher_subjects WHERE user_id = ?', [$id]);
+      foreach ($subs as $x) q('INSERT INTO teacher_subjects (user_id, subject_id) VALUES (?, ?)', [$id, $x]);
+      db()->commit(); audit($me, $old ? 'teacher_edit' : 'teacher_add', $name);
+      out(['ok' => true, 'id' => (string) $id]);
+    }
+    case 'teacher_del': { // يُحذف حساب المدرّس ويبقى ما رفعه
+      $me = owner(); $x = row("SELECT * FROM users WHERE id = ? AND role = 'teacher'", [(int) ($in['id'] ?? 0)]); if (!$x) fail('المدرّس غير موجود', 404);
+      q('DELETE FROM users WHERE id = ?', [$x['id']]); audit($me, 'teacher_del', $x['name']); out(['ok' => true]);
+    }
+    case 'subject_put': { // إضافة مادة أو تعديل اسمها وترتيبها وإظهارها
+      $me = owner(); $id = (int) ($in['id'] ?? 0); $name = $s('name', 60); if (mb_strlen($name) < 2) fail('اكتب اسم المادة');
+      $dup = row('SELECT id FROM subjects WHERE name = ?', [$name]); if ($dup && (int) $dup['id'] !== $id) fail('هذه المادة موجودة');
+      $ord = (int) ($in['ord'] ?? 99); $act = empty($in['hidden']) ? 1 : 0;
+      if ($id) { if (!q('UPDATE subjects SET name = ?, ord = ?, active = ? WHERE id = ?', [$name, $ord, $act, $id])->rowCount()) fail('المادة غير موجودة', 404); }
+      else { q('INSERT INTO subjects (name, ord, active) VALUES (?, ?, ?)', [$name, $ord, $act]); $id = (int) db()->lastInsertId(); }
+      audit($me, 'subject_put', $name); out(['ok' => true, 'id' => $id]);
+    }
+    case 'settings_put': { // الفترة المجانية: تفتح كل الفصول لكل مسجَّل
+      $me = owner(); $v = empty($in['free_all']) ? '0' : '1';
+      q("INSERT INTO settings (k, v) VALUES ('free_all', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", [$v]);
+      audit($me, 'free_all', $v === '1' ? 'مجانية' : 'بالكارت'); out(['free_all' => $v === '1']);
+    }
+    case 'stats': { // لوحة المالك: كل الأرقام في طلب واحد
+      owner();
+      $n = fn(string $sql, array $p = []) => (int) row($sql, $p)['n'];
+      $st = "role = 'student'"; $day = "datetime(date('now','+3 hours'),'-3 hours')"; // بداية اليوم بتوقيت بغداد
+      out([
+        'students' => $n("SELECT count(*) n FROM users WHERE $st"),
+        'new_today' => $n("SELECT count(*) n FROM users WHERE $st AND created_at >= $day"),
+        'new_week' => $n("SELECT count(*) n FROM users WHERE $st AND created_at > datetime('now','-7 days')"),
+        'active_today' => $n("SELECT count(*) n FROM users WHERE $st AND last_at >= $day"),
+        'active_week' => $n("SELECT count(*) n FROM users WHERE $st AND last_at > datetime('now','-7 days')"),
+        'attempts_today' => row("SELECT count(*) n, round(avg(100.0 * score / total)) pct FROM attempts WHERE created_at >= $day"),
+        'attempts_week' => row("SELECT count(*) n, round(avg(100.0 * score / total)) pct FROM attempts WHERE created_at > datetime('now','-7 days')"),
+        'by_chapter' => rows("SELECT chapter, count(*) n, count(DISTINCT user_id) students, round(avg(100.0 * score / total)) pct FROM attempts GROUP BY chapter ORDER BY chapter"),
+        'signups' => rows("SELECT date(created_at,'+3 hours') day, count(*) n FROM users WHERE $st AND created_at > datetime('now','-14 days') GROUP BY day ORDER BY day"),
+        'teachers' => $n("SELECT count(*) n FROM users WHERE role = 'teacher'"),
+        'items' => rows('SELECT s.id, s.name, count(i.id) n, max(i.created_at) last FROM subjects s LEFT JOIN items i ON i.subject_id = s.id GROUP BY s.id ORDER BY s.ord'),
+        'cards' => row("SELECT count(*) made, coalesce(sum(used_by IS NOT NULL), 0) used FROM cards"),
+        'failed_logins_today' => $n("SELECT count(*) n FROM audit WHERE action = 'signin_fail' AND at >= $day"),
+        'free_all' => free_all(),
+      ]);
+    }
+    case 'audit': { // سجل النشاط: آخر ٢٠٠ حدث
+      owner();
+      out(rows('SELECT a.at, a.action, a.detail, a.ip, u.name FROM audit a LEFT JOIN users u ON u.id = a.user_id ORDER BY a.id DESC LIMIT 200'));
     }
     default: fail('أمر غير معروف', 404);
   }
