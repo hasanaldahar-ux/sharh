@@ -411,6 +411,15 @@ try {
           $new = bin2hex(random_bytes(16)) . '.pdf'; file_put_contents("$dir/$new", $bin);
           if ($file) @unlink("$dir/$file"); $file = $new;
         }
+        $up = $s('upload', 40);
+        if ($up !== '') { // ملف كبير رُفع أجزاءً بالأمر upload
+          if (!preg_match('/^[a-f0-9]{32}$/', $up)) fail('رقم الرفع غير صالح');
+          $part = data_dir() . "/uploads/{$u['id']}-$up.part";
+          if (!is_file($part) || !str_starts_with((string) file_get_contents($part, false, null, 0, 5), '%PDF-')) fail('لم يكتمل رفع الملف، أعد المحاولة');
+          $dir = data_dir() . '/files'; if (!is_dir($dir)) mkdir($dir, 0700, true);
+          $new = bin2hex(random_bytes(16)) . '.pdf'; rename($part, "$dir/$new");
+          if ($file) @unlink("$dir/$file"); $file = $new;
+        }
         if ($url === '') $url = null;
         if (!$url && !$file) fail('ضع رابط الملف أو ارفع ملف PDF');
       }
@@ -419,6 +428,26 @@ try {
       else { q('INSERT INTO items (chapter, title, yt, url, file, body, starts_at, subject_id, type, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [...$p, $sub, $type, $u['id']]); $id = (int) db()->lastInsertId(); }
       audit($u, $old ? 'item_edit' : 'item_add', "$type: $title");
       out(['ok' => true, 'id' => $id]);
+    }
+
+    case 'upload': { // رفع ملف PDF كبير أجزاءً متتالية (كل جزء ٢ ميغا تقريباً)، ثم يُسلَّم رقم الرفع إلى item_put
+      $u = me(); if (role($u) === 'student') fail('للمدرّس فقط', 403);
+      $dir = data_dir() . '/uploads'; if (!is_dir($dir)) mkdir($dir, 0700, true);
+      foreach (glob("$dir/*.part") ?: [] as $old) if (filemtime($old) < time() - 86400) @unlink($old); // رفع لم يكتمل منذ يوم
+      $i = (int) ($in['i'] ?? -1); $id = $i === 0 ? bin2hex(random_bytes(16)) : $s('upload', 40);
+      if ($i < 0 || !preg_match('/^[a-f0-9]{32}$/', $id)) fail('طلب رفع غير صالح');
+      $bin = base64_decode((string) ($in['data'] ?? ''), true);
+      if ($bin === false || $bin === '' || strlen($bin) > 3_000_000) fail('جزء الملف غير صالح');
+      $f = "$dir/{$u['id']}-$id.part";
+      if ($i === 0) { if (!str_starts_with($bin, '%PDF-')) fail('الملف ليس PDF صالحاً'); file_put_contents($f, $bin); }
+      else {
+        if (!is_file($f)) fail('انقطع الرفع، أعد المحاولة من البداية');
+        if (filesize($f) !== (int) ($in['at'] ?? -1)) fail('ترتيب الأجزاء غير صحيح، أعد المحاولة');
+        if (filesize($f) + strlen($bin) > 60_000_000) { @unlink($f); fail('الملف أكبر من ٦٠ ميغا'); }
+        file_put_contents($f, $bin, FILE_APPEND);
+      }
+      clearstatcache(true, $f);
+      out(['upload' => $id, 'size' => filesize($f)]);
     }
 
     case 'item_del': {
