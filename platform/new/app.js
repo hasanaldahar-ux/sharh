@@ -315,5 +315,7 @@
   addEventListener("hashchange", route);
   // الضغط على تبويب الصفحة الحالية يحدّثها
   addEventListener("click", (e) => { const l = e.target.closest && e.target.closest(".nav a"); if (l && l.getAttribute("href") === location.hash) { e.preventDefault(); route(); } });
+  // جلسة أُنشئت في الواجهة السابقة لا تحمل الدور ولا المواد: تُحدَّث بيانات الحساب من الخادم عند الفتح
+  if (S && (!S.user.role || (S.user.role !== "student" && !S.user.subjects))) api("me").then((u) => { if (S) { save({ token: S.token, user: u }); route(); } }).catch(() => {});
   route();
 })();
