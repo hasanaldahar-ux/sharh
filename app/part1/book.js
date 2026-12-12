@@ -1,4 +1,4 @@
-(function(){var st=document.createElement('style');st.textContent='html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.pgsims{top:12px!important;left:338px!important}.pgsims .tog{width:34px;height:34px;padding:0!important;font-size:17px!important;display:grid;place-items:center;border-radius:50%!important}.pgsims:not(.closed){background:rgba(255,255,255,.96);padding:6px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}@media(max-width:820px){.ph-view{height:50vh!important}.ph-cap{font-size:12.5px!important;line-height:1.55!important;padding:5px 9px!important}}';document.head.appendChild(st)})();
+(function(){var st=document.createElement('style');st.textContent='html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.pgsims{top:12px!important;left:338px!important}.pgsims .tog{width:34px;height:34px;padding:0!important;font-size:17px!important;display:grid;place-items:center;border-radius:50%!important}@keyframes fdmv{from{offset-distance:0%}to{offset-distance:100%}}.flowdot{offset-rotate:0deg;animation-name:fdmv;animation-timing-function:linear;animation-iteration-count:infinite;animation-fill-mode:both}.pgsims:not(.closed){background:rgba(255,255,255,.96);padding:6px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}@media(max-width:820px){.ph-view{height:50vh!important}.ph-cap{font-size:12.5px!important;line-height:1.55!important;padding:5px 9px!important}}';document.head.appendChild(st)})();
 /* BIGZ */(function(){function z(){var w=innerWidth,h=innerHeight,k=Math.max(1,Math.min(3,Math.min(w/1500,h/850)));document.documentElement.style.setProperty('--z',k.toFixed(3))}z();addEventListener('resize',z)})();
 // Interactive malzama viewer (full part): fit pages, chapter jump, question -> 3D lab links, per-page 2D/3D simulation chips
 (function () {
@@ -110,8 +110,9 @@
       if (!d) return;
       const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '2.6'); c.setAttribute('class', 'flowdot');
       const col = el.getAttribute('stroke') || getComputedStyle(el).stroke; c.setAttribute('fill', col && col !== 'none' ? col : '#f59e0b');
-      const am = document.createElementNS(NS, 'animateMotion'); am.setAttribute('dur', (1.6 + (n % 3) * 0.3) + 's'); am.setAttribute('repeatCount', 'indefinite'); am.setAttribute('path', d);
-      am.setAttribute('begin', (n * 0.25) + 's'); c.appendChild(am); el.parentNode.insertBefore(c, el.nextSibling); n++;
+      // CSS motion path (not SMIL): it can be paused, so the page is still while the teacher writes
+      c.style.offsetPath = 'path("' + d.replace(/"/g, '') + '")'; c.style.animationDuration = (1.6 + (n % 3) * 0.3) + 's'; c.style.animationDelay = (n * 0.25) + 's';
+      el.parentNode.insertBefore(c, el.nextSibling); n++;
     });
   }
   const fv = document.createElement('div'); fv.id = 'figview';
