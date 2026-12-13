@@ -118,7 +118,7 @@ function migrate3(PDO $db): void {
   $db->exec('COMMIT');
 }
 const GOVS = ['بغداد', 'البصرة', 'نينوى', 'أربيل', 'النجف', 'كربلاء', 'بابل', 'ذي قار', 'ميسان', 'واسط', 'الديوانية', 'المثنى', 'الأنبار', 'صلاح الدين', 'ديالى', 'كركوك', 'السليمانية', 'دهوك', 'حلبجة', 'خارج العراق'];
-const SRCS = ['direct', 'card', 'challenge', 'invite', 'qr'];
+const SRCS = ['direct', 'card', 'challenge', 'invite', 'qr', 'umaraa'];
 // رمز الدعوة: رقم الحساب بصيغة قصيرة (لا يكشف شيئاً، ويُعرف به من دعا من)
 function ref_code(int $id): string { return 'f' . base_convert((string) ($id * 7 + 1000), 10, 36); }
 function ref_id(string $c): ?int { if (!preg_match('/^f([0-9a-z]{1,10})$/', strtolower($c), $m)) return null; $n = (int) base_convert($m[1], 36, 10) - 1000; return $n > 0 && $n % 7 === 0 ? intdiv($n, 7) : null; }
@@ -285,6 +285,32 @@ try {
       $u = row('SELECT * FROM users WHERE student_no = ?', [$no]);
       if ($u) q('UPDATE users SET name = ?, section = ? WHERE id = ?', [$r['name'], $r['section'] ?? null, $u['id']]);
       else { q("INSERT INTO users (kind, role, name, student_no, section) VALUES ('school', 'student', ?, ?, ?)", [$r['name'], $no, $r['section'] ?? null]); $u = ['id' => db()->lastInsertId()]; }
+      out(new_session((int) $u['id']));
+    }
+
+    case 'sso': { // دخول مباشر من حساب الطالب في نظام الأمراء: تصريح موقَّع (HMAC-SHA256) صالح ٥ دقائق ويُستعمل مرة واحدة
+      // التصريح: base64url(JSON) + "." + hex(hmac_sha256(الجزء الأول، umaraa_sso_secret))
+      // JSON: {"sid":"رقم الطالب","name":"الاسم","section":"الشعبة","school":"اسم المدرسة","gov":"المحافظة","grade":"e6","exp":وقت الانتهاء unix,"nonce":"عشوائي"}
+      $sec = (string) (cfg()['umaraa_sso_secret'] ?? ''); if (strlen($sec) < 32) fail('الدخول من نظام الأمراء لم يُفعّل بعد', 503);
+      throttle('sso:' . ip(), 60, 900, 'محاولات كثيرة، انتظر ربع ساعة');
+      $t = (string) ($in['t'] ?? ''); $parts = explode('.', $t);
+      $bad = function (string $m) { hit('sso:' . ip()); fail($m, 401); };
+      if (count($parts) !== 2 || strlen($t) > 2000) $bad('رابط الدخول غير صالح');
+      if (!hash_equals(hash_hmac('sha256', $parts[0], $sec), strtolower($parts[1]))) $bad('رابط الدخول غير صالح');
+      $p = json_decode((string) base64_decode(strtr($parts[0], '-_', '+/')), true);
+      if (!is_array($p) || empty($p['sid']) || empty($p['name'])) $bad('رابط الدخول ناقص');
+      if ((int) ($p['exp'] ?? 0) < time() || (int) $p['exp'] > time() + 900) $bad('انتهت صلاحية رابط الدخول، افتحه مرة أخرى من نظام الأمراء');
+      if (($p['grade'] ?? 'e6') !== 'e6') fail('المنصة لطلاب السادس العلمي', 403);
+      $nk = 'ssonce:' . hash('sha256', (string) ($p['nonce'] ?? $parts[1]));
+      if (row('SELECT 1 FROM throttle WHERE k = ?', [$nk])) $bad('استُعمل رابط الدخول من قبل، افتحه مرة أخرى من نظام الأمراء');
+      hit($nk);
+      $no = 'U' . preg_replace('/[^0-9A-Za-z]/', '', (string) $p['sid']);
+      $name = mb_substr(trim((string) $p['name']), 0, 80); $section = mb_substr(trim((string) ($p['section'] ?? '')), 0, 40) ?: null;
+      $school = mb_substr(trim((string) ($p['school'] ?? '')), 0, 80) ?: 'مدارس الأمراء الأهلية';
+      $gov = (string) ($p['gov'] ?? (cfg()['umaraa_gov'] ?? '')); if (!in_array($gov, GOVS, true)) $gov = null;
+      $u = row('SELECT * FROM users WHERE student_no = ?', [$no]);
+      if ($u) q('UPDATE users SET name = ?, section = ?, school = ?, gov = coalesce(?, gov) WHERE id = ?', [$name, $section, $school, $gov, $u['id']]);
+      else { q("INSERT INTO users (kind, role, name, student_no, section, school, gov, src) VALUES ('school', 'student', ?, ?, ?, ?, ?, 'umaraa')", [$name, $no, $section, $school, $gov]); $u = ['id' => db()->lastInsertId()]; }
       out(new_session((int) $u['id']));
     }
 

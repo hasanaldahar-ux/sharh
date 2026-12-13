@@ -341,7 +341,7 @@
       ${task ? `<a class="task" href="#/practice/${task.ch}/${encodeURIComponent(task.t)}">${IC.bolt}<div><small>${task.touched ? "مهمة اليوم: أضعف مواضيعك" : "مهمة اليوم: موضوع جديد"}</small><b>${esc(task.title)}</b></div><span class="go">ابدأ</span></a>` : ""}
       ${dp ? `<a class="task" href="#/prob/${dp.ch}/all/${dp.it.id}">${IC.calc}<div><small>${dpDone ? "مسألة اليوم · حللتها اليوم" : "مسألة اليوم · " + chN(dp.ch)}</small><b>${esc(dp.it.title)}</b></div><span class="go">${dpDone ? "أعد" : "حلّ"}</span></a>` : ""}
       ${u.kind === "public" && (!u.school || !u.gov) ? `<a class="task" href="#/me">${IC.user}<div><small>خطوة صغيرة</small><b>أكمل بياناتك: مدرستك ومحافظتك</b></div><span class="go">أكمل</span></a>` : ""}
-      ${u.kind === "public" && u.ref ? `<a class="task" href="#/me">${IC.star}<div><small>ادعُ أصدقاءك</small><b>شارك رابطك الخاص مع زملائك</b></div><span class="go">شارك</span></a>` : ""}
+      ${u.kind !== "teacher" && u.ref ? `<a class="task" href="#/me">${IC.star}<div><small>ادعُ أصدقاءك</small><b>شارك رابطك الخاص مع زملائك</b></div><span class="go">شارك</span></a>` : ""}
       ${due ? `<a class="task" href="#/practice/due">${IC.cards}<div><small>بطاقات حان وقت مراجعتها</small><b>${ar(due)} بطاقة</b></div><span class="go">راجع</span></a>` : ""}
       ${needCard ? `<a class="act" href="#/activate">${IC.card}<span><b>فعّل كارت الاشتراك</b><span>اشترِ الكارت من المكتبة واكتب رقمه لتفتح بقية الفصول</span></span></a>` : ""}
       <div class="tiles">
@@ -546,7 +546,7 @@
         <label>المحافظة<select id="pgov"><option value="">اختر محافظتك</option>${GROW.GOVS.map((g) => `<option ${g === u.gov ? "selected" : ""}>${g}</option>`).join("")}</select></label>
         <label>المدرسة<input id="pschool" value="${esc(u.school || "")}" maxlength="80"></label>
         <p class="small mute">لنعرف أين وصلت المنصة فقط. لا يراها غير الأستاذ.</p><button class="btn" id="psv">حفظ</button></form>` : ""}
-      ${u.kind === "public" ? GROW.inviteHtml() : ""}
+      ${u.kind !== "teacher" ? GROW.inviteHtml() : ""}
       ${u.kind === "public" && open.length < 9 ? `<h2>الاشتراك</h2><a class="act" href="#/activate">${IC.card}<span><b>تفعيل كارت</b><span>الفصول المفتوحة: ${ar(open.length)} من ٩</span></span></a>` : ""}
       ${u.kind === "teacher" ? `<h2>للأستاذ</h2><a class="act" href="#/teacher">${IC.chart}<span><b>لوحة الأستاذ</b><span>الطلاب ودرجاتهم، وطباعة الكارتات</span></span></a><a class="act" href="#/today">${IC.target}<span><b>أسئلة اليوم</b><span>اختبار شفوي للشعبة</span></span></a>` : ""}
       <h2>الإعدادات</h2><div class="card">
@@ -693,7 +693,7 @@
       const L = rows.map((r) => [r.name, r.school, r.gov, r.ref_name, r.invited, r.phone || r.student_no, r.attempts, r.avg_pct, r.created_at, r.last_at].map((x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"').join(","));
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + [H.join(","), ...L].join("\r\n")], { type: "text/csv" })); a.download = "طلاب-منصة-الفيزياء.csv"; a.click(); };
     if (A.stats) A.stats().then((s) => {
-      const SRC = { direct: "دخل مباشرة", card: "من بطاقة نتيجة", challenge: "من رابط تحدٍّ", invite: "من رابط دعوة", qr: "من رمز QR في الملزمة" };
+      const SRC = { umaraa: "طالب الأمراء من نظام المدرسة", direct: "دخل مباشرة", card: "من بطاقة نتيجة", challenge: "من رابط تحدٍّ", invite: "من رابط دعوة", qr: "من رمز QR في الملزمة" };
       const bars = (list, lab, val) => { const mx = Math.max(1, ...list.map(val)); return list.map((x) => `<div class="hb"><span>${lab(x)}</span><i style="width:${(100 * val(x)) / mx}%"></i><b>${ar(val(x))}</b></div>`).join(""); };
       const vd = {}; s.visits.forEach((v) => (vd[v.day] = (vd[v.day] || 0) + v.n)); const sd = {}; s.signups.forEach((x) => (sd[x.day] = x.n));
       const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(Date.now() + 3 * 36e5 - i * 864e5).toISOString().slice(0, 10); days.push(d); }
@@ -912,7 +912,14 @@
     }));
   }
 
+  // دخول مباشر من نظام الأمراء: ?sso=<تصريح موقَّع>. يُحذف التصريح من العنوان فوراً
+  let ssoT = (location.search.match(/[?&]sso=([^&#]+)/) || [])[1] || "";
+  if (ssoT) history.replaceState(null, "", location.pathname + location.search.replace(/([?&])sso=[^&#]*&?/, "$1").replace(/[?&]$/, "") + location.hash);
   async function route(force) {
+    if (ssoT && A.sso) { const t = decodeURIComponent(ssoT); ssoT = "";
+      view.innerHTML = `<div class="card center"><p>جارٍ الدخول بحسابك في مدارس الأمراء…</p></div>`;
+      try { if (A.user()) await A.signOut(); await A.sso(t); sessionStorage.removeItem("afterLogin"); if (!/^#\/(c|home|quiz|ch|topic|practice|prob|lab|path|train|exams|me)\b/.test(location.hash)) location.hash = "#/home"; }
+      catch (e) { view.innerHTML = `<div class="card"><p class="err">${esc(e.message)}</p><a class="btn" href="#/login">الدخول برقم الهاتف</a></div>`; return; } }
     if (view._cleanup) { view._cleanup(); view._cleanup = null; }
     const h = location.hash || "#/";
     const parts = h.slice(2).split("?")[0].split("/");

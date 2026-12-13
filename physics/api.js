@@ -158,6 +158,7 @@
     // التقدم (المستوى والبطاقات والأيام) يُحفظ على الخادم أيضاً ليبقى عند تغيير الهاتف
     profilePut: async (a) => { const u = await php.call("profile_put", a); if (ps) psave({ token: ps.token, user: u }); return u; },
     visit: (src) => php.call("visit", { src }).catch(() => {}),
+    async sso(t) { const j = await this.call("sso", { t }); psave(j); return j.user; },
     stats: () => php.call("stats"),
     pullProg: () => php.call("progress_get"),
     pushProg: (data) => php.call("progress_put", { data }),
