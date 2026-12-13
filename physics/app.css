@@ -754,3 +754,11 @@ body.solo.mz .why>b.wno{color:#BE185D}
 .pbk{margin-top:8px}
 #mph{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 @media (min-width:900px){.mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}.mside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.mside #mph{grid-template-columns:1fr 1fr}}
+/* الزائر: شريط ذهبي فاتح فوق كل صفحة يدعوه إلى التسجيل */
+.gstrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;background:#FFF1D6;color:#5B3A00;border-bottom:2px solid #F5A623;padding:8px 14px;font-size:14px;text-align:center}
+.gstrip a{font-weight:700;color:#2E1065;text-decoration:underline;text-underline-offset:3px}
+[data-theme=dark] .gstrip{background:#2E2410;color:#F8EFD8}[data-theme=dark] .gstrip a{color:#FFD27A}
+.gtypes{display:grid;gap:10px}
+.gtypes button.act{width:100%;text-align:start;font:inherit;cursor:pointer}
+.glink a{color:var(--mute);font-size:14px}
+.gtypes .act{margin:0}

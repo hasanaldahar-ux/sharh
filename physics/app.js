@@ -107,7 +107,13 @@
     if (SOLO) { const br = $(".brand"); if (br) br.setAttribute("href", SOLOHOME); $("#who").innerHTML = '<button id="solox" class="btn ghost">🏠 الرئيسية</button>'; $("#solox").onclick = () => { if (window.opener && !window.opener.closed) { try { window.opener.focus(); } catch (_) {} window.close(); } else location.href = "../../" + encodeURI("منصة الفيزياء.html"); }; return; }
     $("#demo").hidden = true; // ملاحظة الوضع التجريبي تظهر في «حسابي» فقط
     if (A.mode === "classroom") { $("#who").innerHTML = '<span class="small">نسخة الصف · تعمل بدون إنترنت</span>'; return; }
-    $("#who").innerHTML = u ? esc(u.kind === "teacher" ? "الأستاذ" : u.name.split(" ")[0]) + ' <button id="out">خروج</button>' : "";
+    $("#who").innerHTML = u ? esc(u.kind === "teacher" ? "الأستاذ" : u.kind === "guest" ? "زائر" : u.name.split(" ")[0]) + ' <button id="out">خروج</button>' : "";
+    let gs = $("#gstrip");
+    if (u && u.kind === "guest") {
+      if (!gs) { gs = document.createElement("div"); gs.id = "gstrip"; gs.className = "gstrip"; view.parentNode.insertBefore(gs, view); }
+      gs.innerHTML = `<span>تتصفّح كزائر${u.gname ? " (" + esc(u.gname) + ")" : ""}: لا يُحفظ شيء.</span> <a href="#/login" id="greg">سجّل باسمك لتحفظ تقدمك</a>`;
+      $("#greg").onclick = async (e) => { e.preventDefault(); await A.signOut(); go("#/login"); };
+    } else if (gs) gs.remove();
     const o = $("#out"); if (o) o.onclick = async () => { await A.signOut(); go("#/login"); };
   }
 
@@ -125,6 +131,7 @@
         <p class="small mute center" style="margin:6px 0 0">المدرسة والمحافظة لمعرفة أين وصلت المنصة فقط، ولا يراها غير الأستاذ.</p></form>
         <p class="center"><a href="#/public">عندي حساب برقم الهاتف</a></p>`
       : `<div class="gate"><a href="#/public"><b>ادخل المنصة</b><span>سجّل برقم هاتفك، وكل الفصول مفتوحة لك مجاناً</span></a></div>`}
+      ${A.guest ? `<p class="center glink"><a href="#/guest">تصفّح كزائر (للمدرسين وأولياء الأمور)</a></p>` : ""}
       <p class="small center" id="setupL" hidden><a href="#/setup">إعداد حساب الأستاذ (أول مرة)</a></p>`;
     if (A.status) A.status().then((r) => { if (!r.ready && $("#setupL")) $("#setupL").hidden = false; }).catch(() => {});
     if ($("#qg")) $("#qg").onchange = async () => {
@@ -142,6 +149,17 @@
         const nx = sessionStorage.getItem("afterLogin"); sessionStorage.removeItem("afterLogin"); go(nx || "#/home"); }
       catch (x) { er.textContent = x.message; er.hidden = false; } finally { busy(b, false); }
     };
+  }
+
+  // الزائر: نقرة واحدة لنوعه، ثم يتصفّح كل شيء بلا حساب ولا يُحفظ له شيء
+  function pageGuest() {
+    if (!A.guest) return go("#/login");
+    const T = [["teacher", "مدرّس", "ترى ما يتعلّمه الطلاب وكيف يُمتحنون", "user"], ["parent", "وليّ أمر", "ترى ما يدرسه ابنك أو ابنتك", "star"], ["student", "طالب", "تجرّب المنصة قبل أن تسجّل", "bolt"]];
+    view.innerHTML = `<p><a href="#/login">→ الدخول</a></p><h1>تصفّح كزائر</h1>
+      <p class="mute">تصفّح كل الفصول والشرح والمختبر والامتحانات بلا تسجيل. لا يُحفظ شيء: لا تقدّم ولا درجات، وتزول عند إغلاق المنصة.</p>
+      <h2>من أنت؟</h2><div class="gtypes" id="gtypes">${T.map(([v, t, d, ic]) => `<button type="button" class="act" data-g="${v}">${IC[ic] || ""}<span><b>${t}</b><span>${d}</span></span></button>`).join("")}</div>
+      <p class="small mute">نعدّ الزوار حسب النوع فقط، بلا أسماء.</p>`;
+    view.querySelectorAll("#gtypes button").forEach((b) => (b.onclick = () => { A.guest(b.dataset.g); go("#/home"); }));
   }
 
   // أول تشغيل على الخادم: إنشاء حساب الأستاذ برمز الإعداد الموجود في مجلد البيانات
@@ -293,6 +311,8 @@
 
   // التقدم محفوظ في الجهاز لكل حساب: أيام النشاط، مستوى كل سؤال، صندوق البطاقات، الأخطاء، آخر موضوع
   const day = (d) => (d || new Date()).toISOString().slice(0, 10);
+  const isG = () => (A.user() || {}).kind === "guest";
+  const noShare = () => A.mode === "classroom" || isG(); // لا بطاقة نتيجة ولا تحدٍّ باسم أحد في نسخة الصف ولا للزائر
   const PK = () => "plat-prog:" + ((A.user() || {}).id || "x");
   function prog() { const p = loadJ(PK(), {}); p.days = p.days || {}; p.m = p.m || {}; p.box = p.box || {}; p.wrong = p.wrong || {}; p.wz = p.wz || {}; p.goal = p.goal || 10; return p; }
   // يُحفظ في الهاتف فوراً، وعلى الخادم بعد ثانيتين من آخر تغيير (ليبقى التقدم عند تغيير الهاتف)
@@ -300,7 +320,7 @@
   const saveP = (p) => { p.ts = Date.now(); saveJ(PK(), p); if (A.pushProg) { clearTimeout(pushT); pushT = setTimeout(() => A.pushProg(prog()).catch(() => {}), 2000); } };
   let pulled = false;
   async function pullProg() {
-    if (pulled || !A.pullProg || !A.user()) return; pulled = true;
+    if (pulled || !A.pullProg || !A.user() || isG()) return; pulled = true;
     try { const r = await A.pullProg(); const loc = loadJ(PK(), null);
       if (r && r.data && (!loc || (r.data.ts || 0) > (loc.ts || 0))) saveJ(PK(), r.data);
       else if (loc && (!r || !r.data || (loc.ts || 0) > (r.data.ts || 0))) A.pushProg(loc).catch(() => {});
@@ -462,7 +482,7 @@
       ${u.kind !== "teacher" && u.ref ? `<button class="task invite" id="hinv" type="button">${IC.star}<div><small>ادعُ أصدقاءك إلى المنصة</small><b>انشر دعوتك ستوري أو أرسل رابطك</b></div><span class="go">شارك</span></button>` : ""}
       ${cls ? "" : `<div class="duo"><div class="box">${ringSvg(today, p.goal)}<div><small>هدف اليوم</small><b>${ar(Math.min(today, p.goal))} من ${ar(p.goal)}</b></div></div>
         <div class="box"><div><small>${exam != null ? "إلى الامتحان الوزاري" : "مواضيع أتقنتها"}</small><b style="color:var(--sage)">${exam != null ? ar(exam) + " يوماً" : ar(mastered)}</b></div></div></div>`}
-      ${!cls && u.kind !== "teacher" && !p.place ? `<a class="task diag" href="#/placement">${IC.target}<div><small>أول خطوة لك في «كنز الفيزياء»</small><b>اختبار تحديد المستوى: نعرف من أين تبدأ</b></div><span class="go">ابدأ</span></a>` : ""}
+      ${!cls && u.kind !== "teacher" && u.kind !== "guest" && !p.place ? `<a class="task diag" href="#/placement">${IC.target}<div><small>أول خطوة لك في «كنز الفيزياء»</small><b>اختبار تحديد المستوى: نعرف من أين تبدأ</b></div><span class="go">ابدأ</span></a>` : ""}
       ${task ? `<a class="task" href="#/practice/${task.ch}/${encodeURIComponent(task.t)}">${IC.bolt}<div><small>${task.touched ? "مهمة اليوم: أضعف مواضيعك" : "مهمة اليوم: موضوع جديد"}</small><b>${esc(task.title)}</b></div><span class="go">ابدأ</span></a>` : ""}
       ${dp ? `<a class="task" href="#/prob/${dp.ch}/all/${dp.it.id}">${IC.calc}<div><small>${dpDone ? "مسألة اليوم · حللتها اليوم" : "مسألة اليوم · " + chN(dp.ch)}</small><b>${esc(dp.it.title)}</b></div><span class="go">${dpDone ? "أعد" : "حلّ"}</span></a>` : ""}
       ${u.kind === "public" && (!u.school || !u.gov) ? `<a class="task" href="#/me">${IC.user}<div><small>خطوة صغيرة</small><b>أكمل بياناتك: مدرستك ومحافظتك</b></div><span class="go">أكمل</span></a>` : ""}
@@ -571,7 +591,7 @@
     function finish() {
       const ok = res.filter((s) => s === 2).length, part = res.filter((s) => s === 1).length, lost = items.length - ok - part;
       view.innerHTML = `<div class="card res"><p class="mute">${esc(title)}</p><div class="big">${ar(ok)} / ${ar(items.length)}</div><p>${part ? ar(part) + " جزئياً · " : ""}${opt.lostT ? opt.lostT(lost) : ar(lost) + " ذهبت إلى دفتر أخطائك"}</p>${opt.foot ? opt.foot() : ""}
-        ${A.mode === "classroom" ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
+        ${noShare() ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
         <div class="row"><a class="btn" href="#" id="again">جولة أخرى</a><a class="btn ghost" href="${back}">${opt.backT || "رجوع"}</a></div></div>`;
       $("#again").onclick = (e) => { e.preventDefault(); route(true); };
       if ($("#gshare")) $("#gshare").onclick = () => GROW.shareCard({ title, pct: (100 * (ok + part / 2)) / items.length, line: ar(ok) + " صح من " + ar(items.length), streak: streak(prog()) });
@@ -863,7 +883,7 @@
       const pct = Math.round((100 * got) / total);
       $("#exres").innerHTML = `<div class="card res"><p class="mute">${esc(P.title)}</p><div class="big">${ar(pct)}٪</div><p>${ar(got)} من ${ar(total)} · ${ar(Math.round(P.secs / 60))} دقيقة</p>
         <p>${pct >= 90 ? "ممتاز! مستوى امتحان وزاري." : pct >= 60 ? "جيد. راجع الأسئلة التي أخطأت فيها." : "راجع الشرح ثم أعد الامتحان."}</p>
-        ${A.mode === "classroom" ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
+        ${noShare() ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
         <div class="row"><a class="btn" href="#/exam/${P.type}">امتحان جديد</a><a class="btn ghost" href="#/exams">الامتحانات</a></div><p class="small mute" id="sv"></p></div>`;
       if ($("#gshare")) $("#gshare").onclick = () => GROW.shareCard({ title: P.title, pct, line: ar(got) + " من " + ar(total), streak: streak(prog()) });
       P.items.forEach((x) => { if (x.k === "th") rate(x.q, x.ch, x.score === TH_PTS ? 2 : x.score ? 1 : 0); else savePr(x.it.id, x.score ? 3 : 0); });
@@ -1146,7 +1166,7 @@
         <p class="small mute">لنعرف أين وصلت المنصة فقط. لا يراها غير الأستاذ.</p><button class="btn" id="psv">حفظ</button></form>` : ""}
       ${u.kind === "public" && !u.phone && A.claim ? `<h2>احفظ حسابك</h2><form class="card" id="clm"><p class="small mute">دخلت بالاسم فقط، فحسابك محفوظ في هذا الهاتف. أضف رقم هاتفك وكلمة مرور لتدخل من أي جهاز ولا يضيع تقدمك. (اختياري)</p>
         <label>رقم الهاتف<input id="cph" class="ltr" inputmode="tel" placeholder="07XXXXXXXXX"></label><label>كلمة المرور<input id="cpw" class="ltr" type="password" autocomplete="new-password" minlength="6"></label><button class="btn" id="csv2">حفظ الحساب</button></form>` : ""}
-      ${u.kind !== "teacher" ? GROW.inviteHtml() : ""}
+      ${u.kind !== "teacher" && u.kind !== "guest" ? GROW.inviteHtml() : ""}
       ${u.kind === "public" && open.length < 9 ? `<h2>الاشتراك</h2><a class="act" href="#/activate">${IC.card}<span><b>تفعيل كارت</b><span>الفصول المفتوحة: ${ar(open.length)} من ٩</span></span></a>` : ""}
       ${u.kind === "teacher" ? `<h2>للأستاذ</h2><a class="act" href="#/teacher">${IC.chart}<span><b>لوحة الأستاذ</b><span>الطلاب ودرجاتهم، وطباعة الكارتات</span></span></a><a class="act" href="#/today">${IC.target}<span><b>أسئلة اليوم</b><span>اختبار شفوي للشعبة</span></span></a>` : ""}
       <h2>الإعدادات</h2><div class="card">
@@ -1209,7 +1229,7 @@
           { const pp = prog(); pp.days[day()] = (pp.days[day()] || 0) + 1; if (!ok) pp.wrong["m" + q._k] = q._c; else delete pp.wrong["m" + q._k]; saveP(pp); }
           view.querySelectorAll(".opts button").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("ok"); });
           if (!ok) b.classList.add("no");
-          $("#after").innerHTML = `${whyH(ok, q.why)}<p></p><button class="btn block" id="nx">${i + 1 < n ? "السؤال التالي" : "النتيجة"}</button>${A.mode === "classroom" ? "" : `<button class="btn ghost block gch" id="gch" type="button">⚔️ تحدَّ صديقك بهذا السؤال</button>`}`;
+          $("#after").innerHTML = `${whyH(ok, q.why)}<p></p><button class="btn block" id="nx">${i + 1 < n ? "السؤال التالي" : "النتيجة"}</button>${noShare() ? "" : `<button class="btn ghost block gch" id="gch" type="button">⚔️ تحدَّ صديقك بهذا السؤال</button>`}`;
           $("#nx").onclick = next; if ($("#gch")) $("#gch").onclick = () => GROW.challenge(q, q._c, ok);
         }));
       } else {
@@ -1233,7 +1253,7 @@
       const pct = Math.round((100 * score) / total);
       view.innerHTML = `<div class="card res"><p class="mute">${title}${multi ? "" : " · الفصل " + ar(ch)}</p><div class="big">${ar(pct)}٪</div>
         <p>${ar(score)} من ${ar(total)}</p><p>${pct >= 90 ? "ممتاز! أنت جاهز لهذا الفصل." : pct >= 60 ? "جيد. راجع الأسئلة التي أخطأت فيها في الشرح." : "راجع شرح الفصل ثم أعد المحاولة."}</p>
-        ${A.mode === "classroom" ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
+        ${noShare() ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
         <div class="row"><a class="btn" href="#" id="again">محاولة جديدة</a><a class="btn ghost" href="${backH}">رجوع</a></div><p class="small mute" id="sv">${A.mode === "classroom" || multi ? "" : "جارٍ حفظ الدرجة…"}</p></div>`;
       if ($("#gshare")) $("#gshare").onclick = () => GROW.shareCard({ title: title + (multi ? "" : " · " + chN(ch)), pct, line: pct >= 90 ? "ممتاز! جاهز لهذا الفصل" : pct >= 60 ? "جيد جداً، وأكمل التدريب" : "بداية قوية، والمرة القادمة أعلى", streak: streak(prog()) });
       if (A.mode !== "classroom" && !multi) try { await A.saveAttempt({ chapter: ch, kind, score, total, detail }); $("#sv").textContent = "حُفظت الدرجة ✓"; }
@@ -1322,7 +1342,7 @@
         view.innerHTML = `<div class="card res"><p class="mute">${title}</p><div class="big">${ar(pct)}٪</div><p><b>${lvl}</b> · ${ar(tot.ok)} صح من ${ar(tot.n)}</p>
           <div class="pl">${rows.map((x) => `<div class="hb"><span>${kind === "basics" ? esc(BASICS_GROUPS[x.g]) : chN(x.g)}</span><i style="width:${Math.max(4, x.pct)}%"></i><b>${ar(x.pct)}٪</b></div>`).join("")}</div>
           <ul class="adv">${advice}</ul>
-          ${A.mode === "classroom" ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
+          ${noShare() ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
           <div class="row">${go1}<a class="btn ghost" href="#/home">الرئيسية</a></div></div>`;
         if ($("#gshare")) $("#gshare").onclick = () => GROW.shareCard({ title: "اختبار تحديد المستوى", pct, line: lvl, streak: streak(prog()) });
       }
@@ -1359,7 +1379,7 @@
     const table = (list) => list.length ? `<div class="tw"><table><tr><th>الطالب</th><th>المدرسة</th><th>المحافظة</th><th>دعاه</th><th>الهاتف</th><th>اختبارات</th><th>المعدل</th><th>سجّل</th><th>آخر نشاط</th></tr>${list.map(tr).join("")}</table></div>` : `<p class="mute">لا يوجد طلاب بعد.</p>`;
     view.innerHTML = `<h1>لوحة الأستاذ</h1>
       <div class="stats"><div><b>${ar(rows.length)}</b>طالباً مسجّلاً</div><div><b>${ar(active)}</b>نشطون هذا الأسبوع</div><div><b>${ar(rows.filter((r) => r.invited).length)}</b>طالباً دعوا أصدقاءهم</div></div>
-      <div id="tpw"></div>
+      <div id="tpw"></div><div id="gvw"></div>
       <div id="spread"></div>
       <h2>كل الطلاب</h2><div class="row"><input id="tq" type="search" placeholder="ابحث باسم الطالب أو المدرسة أو المحافظة"><button class="btn ghost" id="csv" type="button" style="flex:0 0 auto">تنزيل Excel (CSV)</button></div><p class="small mute" id="tcnt"></p><div id="tall"></div>
       <h2>طباعة كارتات اشتراك</h2>
@@ -1379,6 +1399,10 @@
     const drawAll = () => { const q = $("#tq").value.trim(); const l = rows.filter((r) => !q || [r.name, r.school, r.gov, r.area, r.phone, r.ref_name].some((x) => (x || "").includes(q)));
       $("#tcnt").textContent = ar(l.length) + " من " + ar(rows.length) + " طالباً"; $("#tall").innerHTML = table(l.slice(0, 500)); };
     $("#tq").oninput = drawAll; drawAll();
+    if (A.guestVisits) A.guestVisits().then((v) => { if (!$("#gvw")) return; const c = { g_teacher: 0, g_parent: 0, g_student: 0 }, wk = new Date(Date.now() + 3 * 36e5 - 7 * 864e5).toISOString().slice(0, 10), cw = { ...c };
+      (v || []).forEach((x) => { if (x.src in c) { c[x.src] += x.n; if (x.day > wk) cw[x.src] += x.n; } });
+      $("#gvw").innerHTML = `<h2>زوار بلا تسجيل</h2><div class="card" id="guests"><div class="stats">${[["g_teacher", "مدرّس"], ["g_parent", "وليّ أمر"], ["g_student", "طالب"]].map(([k, t]) => `<div><b>${ar(c[k])}</b>${t}<br><span class="small mute">هذا الأسبوع ${ar(cw[k])}</span></div>`).join("")}</div>
+        <p class="small mute">آخر ١٤ يوماً، مرة لكل جهاز في اليوم، بلا أسماء.</p></div>`; }).catch(() => {});
     if (A.paperList) Promise.all([A.paperList("sent"), A.papersFrom ? A.papersFrom() : "school"]).then(([r, from]) => {
       if (!$("#tpw")) return;
       $("#tpw").innerHTML = `<h2>أوراق الامتحانات</h2><div class="card" id="tpapers"><p><b>${ar(r.waiting)} ورقة تنتظر التصحيح</b></p><a class="btn${r.waiting ? " gold" : " ghost"}" href="#/marking">${r.waiting ? "صحّح الأوراق" : "الأوراق المصحّحة"}</a>
@@ -1452,8 +1476,10 @@
   /* ------------------------- أسئلة اليوم (اختبار شفوي في الصف) ------------------------- */
   // الأستاذ يختار الفصل والمواضيع والشعبة، ثم يختار طالباً فتظهر له أسئلة عشوائية مختلفة يجيب عنها شفوياً، والأستاذ يضع صح أو خطأ
   const RK = "plat-roster", TK = "plat-today";
-  const loadJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
-  const saveJ = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  // الزائر: ما يخصه (plat-…:guest) في ذاكرة الجلسة فقط، فيزول بإغلاق المنصة ولا يبقى في الجهاز
+  const KS = (k) => (/:guest$/.test(k) ? sessionStorage : localStorage);
+  const loadJ = (k, d) => { try { return JSON.parse(KS(k).getItem(k)) || d; } catch (e) { return d; } };
+  const saveJ = (k, v) => KS(k).setItem(k, JSON.stringify(v));
   // المصدر: تعديل الأستاذ على هذا الجهاز، ثم قاعدة البيانات المحمية (للأستاذ فقط)، ثم ملف roster.js في نسخة الصف
   let SRV = null;
   const roster = () => loadJ(RK, null) || SRV || window.ROSTER || { sections: [] };
@@ -1650,7 +1676,7 @@
     const parts = h.slice(2).split("?")[0].split("/");
     const u = A.user();
     header();
-    const pub = ["login", "school", "public", "setup", ""];
+    const pub = ["login", "school", "public", "setup", "guest", ""];
     if (parts[0] === "c") { nav(u ? "train" : null); return pageChallenge(parts[1] || ""); }
     if (!u && !pub.includes(parts[0])) { if (parts[0] === "activate") sessionStorage.setItem("afterLogin", h); return go("#/login"); }
     if (u && pub.includes(parts[0])) return go(SOLO ? SOLOHOME : "#/home");
@@ -1666,8 +1692,9 @@
         case "school": return pageSchool();
         case "public": return pagePublic();
         case "setup": return pageSetup();
+        case "guest": return pageGuest();
         case "home": { const pp = prog(), uu = A.user();
-          if (A.mode !== "classroom" && uu.kind !== "teacher" && !pp.place && pp.placeSkip !== day()) return go("#/placement");
+          if (A.mode !== "classroom" && uu.kind !== "teacher" && uu.kind !== "guest" && !pp.place && pp.placeSkip !== day()) return go("#/placement");
           return await pageHome(); }
         case "path": return await pagePath();
         case "ch": return await pageChapter(+parts[1]);

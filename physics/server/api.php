@@ -139,7 +139,7 @@ function migrate4(PDO $db): void {
   $db->exec('COMMIT');
 }
 const GOVS = ['بغداد', 'البصرة', 'نينوى', 'أربيل', 'النجف', 'كربلاء', 'بابل', 'ذي قار', 'ميسان', 'واسط', 'الديوانية', 'المثنى', 'الأنبار', 'صلاح الدين', 'ديالى', 'كركوك', 'السليمانية', 'دهوك', 'حلبجة', 'خارج العراق'];
-const SRCS = ['direct', 'card', 'challenge', 'invite', 'qr', 'umaraa'];
+const SRCS = ['direct', 'card', 'challenge', 'invite', 'qr', 'umaraa', 'g_teacher', 'g_parent', 'g_student']; // g_*: زائر بلا حساب (مدرّس، ولي أمر، طالب)
 // رمز الدعوة: رقم الحساب بصيغة قصيرة (لا يكشف شيئاً، ويُعرف به من دعا من)
 function ref_code(int $id): string { return 'f' . base_convert((string) ($id * 7 + 1000), 10, 36); }
 function ref_id(string $c): ?int { if (!preg_match('/^f([0-9a-z]{1,10})$/', strtolower($c), $m)) return null; $n = (int) base_convert($m[1], 36, 10) - 1000; return $n > 0 && $n % 7 === 0 ? intdiv($n, 7) : null; }

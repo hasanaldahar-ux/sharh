@@ -164,6 +164,7 @@
     // التقدم (المستوى والبطاقات والأيام) يُحفظ على الخادم أيضاً ليبقى عند تغيير الهاتف
     profilePut: async (a) => { const u = await php.call("profile_put", a); if (ps) psave({ token: ps.token, user: u }); return u; },
     visit: (src) => php.call("visit", { src }).catch(() => {}),
+    guestVisits: async () => (await php.call("stats")).visits,
     schools: (gov) => php.call("schools", { gov }).catch(() => []),
     async quick(a) { const j = await this.call("quick", a); psave(j); return j.user; },
     claim: async (a) => { const u = await php.call("claim", a); if (ps) psave({ token: ps.token, user: u }); return u; },
@@ -218,7 +219,9 @@
     mode: "demo",
     user() { const d = load(); const u = me(d); return u && { id: u.id, kind: u.kind, name: u.name, student_no: u.student_no, section: u.section, phone: u.phone, school: u.school, gov: u.gov, ref: "f" + String(u.id).slice(-4) }; },
     async profilePut({ school, gov }) { const d = load(); const u = me(d); u.school = school; u.gov = gov; store(d); return this.user(); },
-    visit: async () => {},
+    visit: async (src) => { try { const V = JSON.parse(localStorage.getItem("plat-demo-visits") || "[]"), d = new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10), r = V.find((x) => x.day === d && x.src === src);
+      if (r) r.n++; else V.push({ day: d, src, n: 1 }); localStorage.setItem("plat-demo-visits", JSON.stringify(V)); } catch (e) {} },
+    guestVisits: async () => { try { return JSON.parse(localStorage.getItem("plat-demo-visits") || "[]"); } catch (e) { return []; } },
     async schoolLogin(a) {
       await wait(); const d = load();
       if (a.code !== undefined && !/^\d{4,6}$/.test(latin(a.pin || ""))) throw new Error("رقم الطالب أو الرمز السري غير صحيح");
@@ -355,6 +358,22 @@
   window.API.bank = (ch) => getC("bank", ch);
   window.API.problems = (ch) => getC("problems", ch);
   window.API.wz = (ch) => getC("wz", ch);
+  // الزائر: يتصفّح بلا حساب (للمدرسين وأولياء الأمور). نوعه في sessionStorage فقط، ولا يُحفظ له شيء على الخادم:
+  // لا محاولات ولا تقدّم ولا أوراق، وكل الفصول مفتوحة. الخادم يعدّ زيارته بلا اسم (visit بمصدر g_<النوع>)
+  if (window.API.mode !== "classroom") {
+    const B = window.API, GK = "kanz-guest", GT = { teacher: "مدرّس", parent: "وليّ أمر", student: "طالب" };
+    const gt = () => { try { return sessionStorage.getItem(GK); } catch (e) { return null; } };
+    const o = {}; ["user", "saveAttempt", "myAttempts", "chapters", "signOut", "paperCan", "papersMine", "pullProg", "pushProg"].forEach((k) => (o[k] = B[k]));
+    const g = () => !o.user.call(B) && GT[gt()];
+    const wrap = (k, f) => { const orig = o[k]; B[k] = function (...a) { return g() ? f(...a) : orig ? orig.apply(B, a) : undefined; }; };
+    wrap("user", () => ({ id: "guest", kind: "guest", gtype: gt(), name: "زائر", gname: GT[gt()] }));
+    wrap("saveAttempt", async () => {}); wrap("myAttempts", async () => []); wrap("chapters", async () => [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    wrap("paperCan", async () => ({ can: false })); wrap("papersMine", async () => []);
+    if (o.pullProg) wrap("pullProg", async () => null); if (o.pushProg) wrap("pushProg", async () => {});
+    B.signOut = async function (...a) { const was = g(); try { sessionStorage.removeItem(GK); } catch (e) {} if (!was && o.signOut) return o.signOut.apply(B, a); };
+    B.guest = (t) => { if (!GT[t]) return; if (o.user.call(B)) return; sessionStorage.setItem(GK, t); if (B.visit) B.visit("g_" + t); };
+    B.GUEST_TYPES = GT;
+  }
   window.API.normPhone = normPhone;
   window.API.latin = latin;
 })();
