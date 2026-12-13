@@ -122,17 +122,19 @@
       g.fillStyle = "#2E1065"; g.font = '800 112px "Cairo", sans-serif'; g.fillText(ar(pct) + "٪", cx, cy + 39);
       g.fillStyle = "#1E1533"; fit(o.line || "", '700 %px "Cairo", sans-serif', 43, 840); g.fillText(o.line || "", W / 2, 1188);
     }
-    // اسم الطالب والأيام المتتالية
+    // اسم الطالب والأيام المتتالية: في بطاقة النتيجة فقط (صورة الدعوة بلا اسم)
+    const nameT = !o.invite && withName && firstName() ? "بطل اليوم: " + firstName() : "", stk = o.streak > 1;
     let y = 1325; g.textAlign = "center"; g.fillStyle = "#fff";
-    if (withName && firstName()) { const t = (o.invite ? "يدعوك صديقك " : "بطل اليوم: ") + firstName(); fit(t, '700 %px "El Messiri", "Cairo", sans-serif', 54, 900); g.fillText(t, W / 2, y); y += 64; }
-    if (o.streak > 1) { g.fillStyle = "#FCD34D"; g.font = '700 38px "Cairo", sans-serif'; g.fillText("🔥 " + ar(o.streak) + " أيام متتالية من الدراسة", W / 2, y); }
-    // رمز QR والدعوة
-    rr(80, 1430, W - 160, 200, 30); g.fillStyle = "rgba(255,255,255,.14)"; g.fill();
-    drawQR(g, link(o.invite ? "invite" : "card"), 100, 1445, 170);
+    if (nameT) { fit(nameT, '700 %px "El Messiri", "Cairo", sans-serif', 54, 900); g.fillText(nameT, W / 2, y); y += 64; }
+    if (stk) { g.fillStyle = "#FCD34D"; g.font = '700 38px "Cairo", sans-serif'; g.fillText("🔥 " + ar(o.streak) + " أيام متتالية من الدراسة", W / 2, y); }
+    // رمز QR والدعوة: إن لم يُكتب سطر فوقه اقترب المربع من اللوحة حتى لا يبقى فراغ
+    const by = nameT || stk ? 1430 : 1340;
+    rr(80, by, W - 160, 200, 30); g.fillStyle = "rgba(255,255,255,.14)"; g.fill();
+    drawQR(g, link(o.invite ? "invite" : "card"), 100, by + 15, 170);
     const cta = o.invite ? "ادخل من رابطي وابدأ الآن" : "تكَدر تجيب أعلى؟ جرّب نفسك";
-    g.textAlign = "right"; g.fillStyle = "#fff"; fit(cta, '700 %px "Cairo", sans-serif', 45, 640); g.fillText(cta, W - 108, 1503);
-    g.fillStyle = "#FCD34D"; g.font = '600 31px "Cairo", sans-serif'; g.fillText("امسح الرمز وادخل المنصة مجاناً", W - 108, 1560);
-    g.direction = "ltr"; g.textAlign = "right"; g.fillStyle = "rgba(255,255,255,.8)"; g.font = '600 28px "Cairo", sans-serif'; g.fillText(base().replace(/^https?:\/\//, "").replace(/\/$/, ""), W - 108, 1604);
+    g.textAlign = "right"; g.fillStyle = "#fff"; fit(cta, '700 %px "Cairo", sans-serif', 45, 640); g.fillText(cta, W - 108, by + 73);
+    g.fillStyle = "#FCD34D"; g.font = '600 31px "Cairo", sans-serif'; g.fillText("امسح الرمز وادخل المنصة مجاناً", W - 108, by + 130);
+    g.direction = "ltr"; g.textAlign = "right"; g.fillStyle = "rgba(255,255,255,.8)"; g.font = '600 28px "Cairo", sans-serif'; g.fillText(base().replace(/^https?:\/\//, "").replace(/\/$/, ""), W - 108, by + 174);
     return cv;
   }
 
@@ -160,7 +162,7 @@
     const ov = sheet(`<h2>${inv ? "ادعُ أصدقاءك" : "شارك نتيجتك"}</h2>
       <p class="small mute">${inv ? "صورة دعوة بمقاس الستوري وعليها رابطك: كل من يدخل منه يُحسب لك." : "صورة بمقاس الستوري وعليها رابطك."} لا يُنشر شيء إلا إذا نشرته أنت.</p>
       <div class="gprev"><span class="mute small">لحظة…</span></div>
-      ${firstName() ? `<label class="switch"><span>اكتب اسمي (${esc(firstName())}) على الصورة</span><input type="checkbox" class="tg" id="gname"></label>` : ""}
+      ${!inv && firstName() ? `<label class="switch"><span>اكتب اسمي (${esc(firstName())}) على الصورة</span><input type="checkbox" class="tg" id="gname"></label>` : ""}
       <p class="gst">انشرها ستوري في:</p>
       <div class="gapps">${APPS.map((a) => `<button type="button" data-app="${a.id}"><i class="gapp ${a.id}">${a.ic}</i><span>${a.n}</span></button>`).join("")}</div>
       <div class="gtip" id="gtip" hidden></div>
