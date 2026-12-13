@@ -361,7 +361,7 @@
       ${u.kind !== "teacher" && u.ref ? `<button class="task invite" id="hinv" type="button">${IC.star}<div><small>ادعُ أصدقاءك إلى المنصة</small><b>أرسل رابطك لزملائك في واتساب</b></div><span class="go">شارك</span></button>` : ""}
       ${cls ? "" : `<div class="duo"><div class="box">${ringSvg(today, p.goal)}<div><small>هدف اليوم</small><b>${ar(Math.min(today, p.goal))} من ${ar(p.goal)}</b></div></div>
         <div class="box"><div><small>${exam != null ? "إلى الامتحان الوزاري" : "مواضيع أتقنتها"}</small><b style="color:var(--sage)">${exam != null ? ar(exam) + " يوماً" : ar(mastered)}</b></div></div></div>`}
-      ${!cls && u.kind !== "teacher" && !Object.keys(p.days).length ? `<a class="task diag" href="#/quiz/mix/mcq">${IC.target}<div><small>أول خطوة لك في «منصة الفيزياء»</small><b>اختبار تحديد المستوى: ١٠ أسئلة سريعة</b></div><span class="go">ابدأ</span></a>` : ""}
+      ${!cls && u.kind !== "teacher" && !p.place ? `<a class="task diag" href="#/placement">${IC.target}<div><small>أول خطوة لك في «منصة الفيزياء»</small><b>اختبار تحديد المستوى: نعرف من أين تبدأ</b></div><span class="go">ابدأ</span></a>` : ""}
       ${task ? `<a class="task" href="#/practice/${task.ch}/${encodeURIComponent(task.t)}">${IC.bolt}<div><small>${task.touched ? "مهمة اليوم: أضعف مواضيعك" : "مهمة اليوم: موضوع جديد"}</small><b>${esc(task.title)}</b></div><span class="go">ابدأ</span></a>` : ""}
       ${dp ? `<a class="task" href="#/prob/${dp.ch}/all/${dp.it.id}">${IC.calc}<div><small>${dpDone ? "مسألة اليوم · حللتها اليوم" : "مسألة اليوم · " + chN(dp.ch)}</small><b>${esc(dp.it.title)}</b></div><span class="go">${dpDone ? "أعد" : "حلّ"}</span></a>` : ""}
       ${u.kind === "public" && (!u.school || !u.gov) ? `<a class="task" href="#/me">${IC.user}<div><small>خطوة صغيرة</small><b>أكمل بياناتك: مدرستك ومحافظتك</b></div><span class="go">أكمل</span></a>` : ""}
@@ -669,6 +669,93 @@
     show();
   }
 
+  /* ------------------------- اختبار تحديد المستوى ------------------------- */
+  // يسأل الطالب أولاً: هل بدأ فيزياء السادس؟ إن نعم: إلى أي فصل وصل، والأسئلة من تلك الفصول.
+  // وإن لا: أسئلة الأساسيات من المراحل السابقة (basics.js) من الأبسط: وحدات، تحويلات، مساحات، كهربائية
+  const ADVICE = {
+    units: "احفظ وحدات الكميات الأساسية: الطول m، الزمن s، الكتلة kg، التيار A، فرق الجهد V، المقاومة Ω.",
+    conv: "راجع البادئات: كيلو 10³، سنتي 10⁻²، ميلي 10⁻³، ميكرو 10⁻⁶، نانو 10⁻⁹، بيكو 10⁻¹². ستحتاجها في كل مسألة.",
+    geo: "راجع قوانين المساحة: المستطيل (الطول × العرض)، الدائرة πr²، ونصف القطر = القطر ÷ ٢. مساحة الصفيحة تدخل في قانون سعة المتسعة.",
+    elec: "راجع قانون أوم V = IR وربط التوالي (التيار متساوٍ) والتوازي (الجهد متساوٍ). هي أساس الفصل الأول (ربط المتسعات).",
+  };
+  // الفصول التي درستها شعبة طالب الأمراء: من C.umaraaProgress في config.js (أول قاعدة تنطبق على المدرسة والشعبة)
+  function schoolPreset(u) {
+    if (!u || u.kind !== "school" || !Array.isArray(C.umaraaProgress)) return null;
+    const txt = (u.school || "") + " " + (u.section || ""), letter = String(u.section || "").trim().split(/\s+/).pop();
+    const r = C.umaraaProgress.find((x) => (!x.match || txt.includes(x.match)) && (!x.sections || x.sections.includes(letter)));
+    return r ? r.chapters : null;
+  }
+  async function pagePlacement() {
+    const idx = await index();
+    view.innerHTML = `<p><a href="#/home">→ الرئيسية</a></p><h1>اختبار تحديد المستوى</h1>
+      <div class="card"><p class="mute small" style="margin-top:0">أول خطوة: نعرف مستواك لنبدأ معك من المكان الصحيح. دقيقتان فقط.</p><p class="q">هل بدأت دراسة فيزياء السادس العلمي هذه السنة؟</p>
+      <div class="opts"><button id="pyes">نعم، أدرسها الآن في المدرسة</button><button id="pno">لا، لم أبدأ بعد</button></div></div>
+      <p class="center small"><a href="#" id="pskip">تخطَّ الآن وابدأ لاحقاً</a></p>`;
+    $("#pskip").onclick = (e) => { e.preventDefault(); const pp = prog(); pp.placeSkip = day(); saveP(pp); go("#/home"); };
+    $("#pno").onclick = async () => { await loadJs("basics.js"); run("basics", [], window.BASICS.map((q) => ({ q: q.q, o: q.o, a: 0, why: q.why, _g: q.g }))); };
+    const u = A.user(), preset = schoolPreset(u);
+    async function startChs(chs, btn) {
+      busy(btn, true); chs = chs.slice().sort((a, b) => a - b);
+      const per = {}; for (const c of chs) { try { per[c] = shuffle((await A.content(c)).mcq || []).map((q) => ({ ...q, _g: c })); } catch (e) { per[c] = []; } }
+      const n = Math.min(12, Math.max(8, chs.length * 2)), out = []; let k = 0; // نوزّع الأسئلة على الفصول بالتساوي
+      while (out.length < n && Object.values(per).some((l) => l.length)) { const c = chs[k++ % chs.length]; if (per[c].length) out.push(per[c].pop()); }
+      run("studied", chs, out);
+    }
+    // طالب الأمراء: الفصول التي درستها شعبته (من الإعدادات)، يؤكدها أو يغيّرها
+    if (preset) {
+      view.innerHTML = `<p><a href="#/home">→ الرئيسية</a></p><h1>اختبار تحديد المستوى</h1>
+        <div class="card"><p class="mute small" style="margin-top:0">أول خطوة: نعرف مستواك لنبدأ معك من المكان الصحيح.</p><p class="q">حسب شعبتك${u.section ? " (" + esc(u.section) + ")" : ""} درستم حتى الآن:</p><p><b>${preset.map(chN).join("، ")}</b></p>
+        <p class="small mute">ستأتيك الأسئلة من هذه الفصول فقط.</p><div class="row"><button class="btn" id="pok">نعم، ابدأ الاختبار</button><button class="btn ghost" id="pch">لا، غيّر الفصول</button></div></div>
+        <p class="center small"><a href="#" id="pskip2">تخطَّ الآن وابدأ لاحقاً</a></p>`;
+      $("#pskip2").onclick = (e) => { e.preventDefault(); const pp = prog(); pp.placeSkip = day(); saveP(pp); go("#/home"); };
+      $("#pok").onclick = (e) => startChs(preset, e.target);
+      $("#pch").onclick = () => pickChs();
+    }
+    $("#pyes") && ($("#pyes").onclick = () => pickChs());
+    function pickChs() {
+      view.innerHTML = `<p><a href="#/placement">→ رجوع</a></p><h1>اختبار تحديد المستوى</h1><div class="card"><p class="q">ما الفصول التي درستها في المدرسة؟</p>
+        <p class="small mute">اختر كل فصل أكملته أو بدأته. ستأتيك الأسئلة منها فقط.</p>
+        <div class="chk">${idx.map((c) => `<label><input type="checkbox" value="${c.ch}" ${(preset || []).includes(c.ch) ? "checked" : ""}> ${chN(c.ch)}: ${esc(c.title)}</label>`).join("")}</div>
+        <button class="btn block" id="pgo" style="margin-top:12px">ابدأ الاختبار</button></div>`;
+      $("#pgo").onclick = (e) => { const chs = [...view.querySelectorAll(".chk input:checked")].map((x) => +x.value); if (!chs.length) return toast("اختر فصلاً واحداً على الأقل"); startChs(chs, e.target); };
+    }
+    function run(kind, upto, qs) {
+      let i = 0; const res = {};
+      const chs = upto, last = chs.length ? Math.max(...chs) : 0;
+      const title = kind === "basics" ? "أسئلة الأساسيات" : "أسئلة " + (chs.length === 1 ? chN(chs[0]) : "فصولك: " + chs.map((c) => ORD[c]).join("، "));
+      function show() {
+        const q = qs[i], order = shuffle(q.o.map((t, k) => ({ t, k })));
+        view.innerHTML = `<p><a href="#/placement">→ إعادة</a></p><h1>${title}</h1><div class="prog"><span>السؤال ${ar(i + 1)} من ${ar(qs.length)}</span><span>${kind === "basics" ? esc(BASICS_GROUPS[q._g]) : chN(q._g)}</span></div>
+          <div class="bar"><i style="width:${(100 * i) / qs.length}%"></i></div><div class="card"><div class="q">${esc(q.q)}</div>
+          <div class="opts">${order.map((o) => `<button data-k="${o.k}"><bdi>${esc(o.t)}</bdi></button>`).join("")}</div><div id="after"></div></div>`;
+        view.querySelectorAll(".opts button").forEach((b) => (b.onclick = () => {
+          const ok = +b.dataset.k === q.a; const r = res[q._g] = res[q._g] || { ok: 0, n: 0 }; r.n++; if (ok) r.ok++;
+          view.querySelectorAll(".opts button").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("ok"); }); if (!ok) b.classList.add("no");
+          $("#after").innerHTML = `${q.why ? `<div class="why"><b>${ok ? "✓ صحيح" : "✗ الجواب الصحيح مظلل بالأخضر"}</b><br>${esc(q.why)}</div>` : ""}<p></p><button class="btn block" id="nx">${i + 1 < qs.length ? "السؤال التالي" : "النتيجة"}</button>`;
+          $("#nx").onclick = () => { i++; i < qs.length ? show() : finish(); };
+        }));
+      }
+      function finish() {
+        const tot = Object.values(res).reduce((a, r) => ({ ok: a.ok + r.ok, n: a.n + r.n }), { ok: 0, n: 0 }), pct = Math.round((100 * tot.ok) / Math.max(1, tot.n));
+        const rows = Object.entries(res).map(([g, r]) => ({ g, pct: Math.round((100 * r.ok) / r.n), r }));
+        const weak = rows.filter((x) => x.pct < 75).sort((a, b) => a.pct - b.pct);
+        const pp = prog(); pp.place = { kind, upto, pct, day: day() }; pp.days[day()] = (pp.days[day()] || 0) + tot.n; saveP(pp);
+        let advice, go1;
+        if (kind === "basics") { advice = weak.length ? weak.map((x) => `<li><b>${esc(BASICS_GROUPS[x.g])}:</b> ${ADVICE[x.g]}</li>`).join("") : "<li>أساسك قوي. أنت جاهز لتبدأ فيزياء السادس من أولها.</li>"; go1 = `<a class="btn" href="#/ch/1">ابدأ ${chN(1)}</a>`; }
+        else { const w = weak[0]; advice = w ? weak.map((x) => `<li>${chN(x.g)}: ${ar(x.pct)}٪، راجع شرحه وتدرّب على أسئلته.</li>`).join("") : `<li>ممتاز! أنت متمكن مما درسته، وتابع مع المدرسة.</li>`;
+          go1 = w ? `<a class="btn" href="#/ch/${w.g}">ابدأ بمراجعة ${chN(w.g)}</a>` : `<a class="btn" href="#/ch/${last}">${chN(last)}</a>`; }
+        const lvl = pct >= 85 ? "مستواك ممتاز" : pct >= 60 ? "مستواك جيد" : "نبدأ معك من الأساس";
+        view.innerHTML = `<div class="card res"><p class="mute">${title}</p><div class="big">${ar(pct)}٪</div><p><b>${lvl}</b> · ${ar(tot.ok)} صح من ${ar(tot.n)}</p>
+          <div class="pl">${rows.map((x) => `<div class="hb"><span>${kind === "basics" ? esc(BASICS_GROUPS[x.g]) : chN(x.g)}</span><i style="width:${Math.max(4, x.pct)}%"></i><b>${ar(x.pct)}٪</b></div>`).join("")}</div>
+          <ul class="adv">${advice}</ul>
+          ${A.mode === "classroom" ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
+          <div class="row">${go1}<a class="btn ghost" href="#/home">الرئيسية</a></div></div>`;
+        if ($("#gshare")) $("#gshare").onclick = () => GROW.shareCard({ title: "اختبار تحديد المستوى", pct, line: lvl, streak: streak(prog()) });
+      }
+      show();
+    }
+  }
+
   /* ------------------------- تفعيل الكارت ------------------------- */
   async function pageActivate() {
     const u = A.user();
@@ -970,7 +1057,9 @@
         case "school": return pageSchool();
         case "public": return pagePublic();
         case "setup": return pageSetup();
-        case "home": return await pageHome();
+        case "home": { const pp = prog(), uu = A.user();
+          if (A.mode !== "classroom" && uu.kind !== "teacher" && !pp.place && pp.placeSkip !== day()) return go("#/placement");
+          return await pageHome(); }
         case "path": return await pagePath();
         case "ch": return await pageChapter(+parts[1]);
         case "topic": return await pageTopic(+parts[1], P2);
@@ -982,6 +1071,7 @@
         case "exams": return await pageExams();
         case "me": return await pageMe();
         case "quiz": return await pageQuiz(P1, parts[2]);
+        case "placement": return await pagePlacement();
         case "activate": return await pageActivate();
         case "teacher": return await pageTeacher();
         case "today": return await pageToday(parts[1], parts[2]);

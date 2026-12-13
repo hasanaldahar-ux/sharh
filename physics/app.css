@@ -479,3 +479,6 @@ body.solo.mz input,body.solo.mz select,body.solo.mz textarea{background:#fff;col
 .quick .qh{display:flex;flex-direction:column;align-items:center;margin:0 0 6px}.quick .qh b{font-size:19px}
 button.task{width:100%;font:inherit;text-align:start;cursor:pointer}
 .task.invite{background:linear-gradient(135deg,#FFF7E6,#FDEBC8);border-color:#F5A623}
+.res .pl{text-align:start;margin:14px 0 6px}.res .adv{text-align:start;margin:8px 0 12px;padding-inline-start:20px;line-height:1.9}
+.chk{display:flex;flex-direction:column;gap:8px}.chk label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--pn);cursor:pointer;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--pu2);flex:0 0 auto}
