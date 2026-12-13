@@ -95,6 +95,17 @@
       if (!f) return;
       if (f.live && window.MINI && MINI[f.live]) { const svg = fig.querySelector('svg'); if (svg) MINI[f.live](fig, svg); }
     });
+    // sub-figures without a «الشكل (n)» caption (e.g. fig 3 a/b/c): matched by the svg's aria-label
+    (window.BOOK_FIGT || []).filter(t => t.page === key).forEach(t => {
+      pg.querySelectorAll('svg[aria-label]').forEach(svg => {
+        if (!norm(svg.getAttribute('aria-label')).startsWith(t.text)) return;
+        if (svg.parentElement && svg.parentElement.classList.contains('livefig')) return;
+        const box = document.createElement('div'); box.className = 'livefig'; box.style.cssText = 'position:relative;cursor:pointer;display:inline-block;line-height:0';
+        svg.parentNode.insertBefore(box, svg); box.appendChild(svg); if (window.getComputedStyle(svg).flexShrink === '0') box.style.flexShrink = '0';
+        const badge = document.createElement('div'); badge.className = 'figbadge'; badge.textContent = '▶ محاكاة'; box.appendChild(badge);
+        box.onclick = ev => { ev.stopPropagation(); openLab(t.lab, t.preset); };
+      });
+    });
   }
   // ---- generic live figures: particles flowing along arrows, and a build-up viewer ----
   const NS = 'http://www.w3.org/2000/svg';
