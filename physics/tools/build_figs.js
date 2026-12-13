@@ -61,6 +61,8 @@ const FIXES = [
 ];
 
 // «الشكل (8-c) و(9)» -> ['8-c','9'] ، «(10-a, b, c)» -> ['10-a','10-b','10-c','10'] ، «(11-a, 11-b)» -> ['11-a','11-b','11']
+// أرقام التعداد داخل نص السؤال تخرج من الملزمة ملتصقة بما بعدها (كانت شارات مرقمة): نفصلها ونضعها بين قوسين
+const unglue = (t) => t.replace(/(^|[\s:؟.،])([1-9])(?=[\u0621-\u064A])/g, '$1($2) ');
 function labels(cap) {
   const out = [];
   for (const m of cap.matchAll(/\(([^)]*)\)/g)) {
@@ -144,7 +146,8 @@ const cites = (t) => [...t.matchAll(CITE)].flatMap((m) => labels('(' + m[1] + ')
   const bankById = {}; for (const ch in banks) banks[ch].qs.forEach((q) => (bankById[q.id] = q));
   for (const d of qs) {
     const i = idx[d.ch] || 0; idx[d.ch] = i + 1; const q = bankById[d.ch + '-' + i]; if (!q) continue;
-    if (!d.head.startsWith(q.q.replace(/\s+/g, ' ').slice(0, 12))) throw new Error('ترتيب الأسئلة تغيّر عند ' + q.id + ': ' + q.q.slice(0, 30) + ' | ' + d.head);
+    q.q = unglue(q.q); // «1في دائرة…» تصير «(1) في دائرة…»
+    if (!unglue(d.head).startsWith(q.q.replace(/\s+/g, ' ').slice(0, 12))) throw new Error('ترتيب الأسئلة تغيّر عند ' + q.id + ': ' + q.q.slice(0, 30) + ' | ' + d.head);
     q.a = q.a.replace(/<div class="figbadge[^"]*">[^<]*<\/div>/g, ''); // زر محاكاة الملزمة لا يعمل هنا
     const atext = strip(q.a), inA = new Set();
     for (const m of q.a.matchAll(/<\/svg>\s*<\/div>\s*<span[^>]*>\s*الشكل\s*(?:<span[^>]*>)?\s*(\([^<]*)/g)) labels(m[1]).forEach((l) => { const k = resolve(d.ch, l, d.page); if (k) inA.add(k); });

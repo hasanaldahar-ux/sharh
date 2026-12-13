@@ -209,7 +209,9 @@
   const b64d = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
   function decode(s) {
     try { const o = JSON.parse(b64d(s)); if (!o || typeof o.q !== "string" || !Array.isArray(o.o) || o.o.length < 2 || o.o.length > 6 || !(o.a >= 0 && o.a < o.o.length)) return null;
-      return { q: o.q.slice(0, 600), o: o.o.map((x) => String(x).slice(0, 200)), a: +o.a, why: String(o.w || "").slice(0, 600), n: String(o.n || "").slice(0, 30), r: o.r ? 1 : 0, ch: +o.c || 0 }; }
+      // f: مفاتيح رسوم السؤال (ملفات content/figs)، لا يُقبل منها إلا ما كان بصيغة المفتاح تماماً
+      const fig = (Array.isArray(o.f) ? o.f : []).filter((k) => typeof k === "string" && /^[1-9]-[\w~-]{1,16}$/.test(k)).slice(0, 3);
+      return { q: o.q.slice(0, 600), o: o.o.map((x) => String(x).slice(0, 200)), a: +o.a, why: String(o.w || "").slice(0, 600), n: String(o.n || "").slice(0, 30), r: o.r ? 1 : 0, ch: +o.c || 0, fig }; }
     catch (e) { return null; }
   }
   function challenge(q, ch, right) {
@@ -218,7 +220,7 @@
       ${firstName() ? `<label class="switch"><span>أظهر اسمي (${esc(firstName())}) لصديقي</span><input type="checkbox" class="tg" id="gcn" checked></label>` : ""}
       <div class="row"><button class="btn" id="gcs" type="button">مشاركة</button><a class="btn ghost" id="gcw" target="_blank" rel="noopener">واتساب</a><a class="btn ghost" id="gct" target="_blank" rel="noopener">تلغرام</a></div>`);
     const make = () => { const n = (ov.querySelector("#gcn") || {}).checked ? firstName() : "";
-      const url = link("challenge", "#/c/" + b64e(JSON.stringify({ q: q.q, o: q.o, a: q.a, w: q.why || "", n, r: right ? 1 : 0, c: ch })))
+      const url = link("challenge", "#/c/" + b64e(JSON.stringify({ q: q.q, o: q.o, a: q.a, w: q.why || "", n, r: right ? 1 : 0, c: ch, ...(q.fig && q.fig.length ? { f: q.fig } : {}) })))
       const text = (n ? n + " يتحداك" : "أتحداك") + " في سؤال فيزياء 🔥 هل تعرف الجواب؟";
       ov.querySelector("#gcw").href = waLink(text, url); ov.querySelector("#gct").href = tgLink(text, url); return { url, text }; };
     make(); const cn = ov.querySelector("#gcn"); if (cn) cn.onchange = make;

@@ -25,6 +25,53 @@
   const go = (h) => { location.hash = h; };
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
+  /* ------------------------- رسوم الأسئلة ------------------------- */
+  // السؤال الذي يعتمد على شكل يحمل مفاتيح أشكاله: q.fig (تُعرض مع السؤال) و q.afig (مع الجواب).
+  // الشكل ملف SVG من أشكال الملزمة: content/figs/<المفتاح>.svg، يُجلب مرة واحدة (وفي نسخة الصف من window.FIGS).
+  // أسئلة الأساسيات تحمل رسمها في q.svg. الرسم دائماً على ورقة بيضاء، ويُفتح مكبّراً بالضغط عليه.
+  const FIGK = /^[1-9]-[\w~-]{1,16}$/, FIGC = {}, FIGZ = 1.7, FIGWAIT = '<span class="figwait">جارٍ تحميل الرسم…</span>';
+  const figAttr = (svg, n) => (new RegExp("\\s" + n + '="([^"]*)"').exec(svg.slice(0, svg.indexOf(">"))) || [])[1] || "";
+  const figW = (svg) => Math.round((+figAttr(svg, "data-w") || 260) * FIGZ) + "px"; // لا نكبّر الرسم فوق ١٫٧ من مقاسه في الملزمة
+  function figLoad(k) {
+    const c = FIGC[k] || (FIGC[k] = {});
+    return c.p || (c.p = (window.FIGS && window.FIGS[k] ? Promise.resolve(window.FIGS[k]) : fetch("content/figs/" + k + ".svg").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }))
+      .then((t) => { if (!/^<svg[\s>]/.test(t) || /<script|<foreignObject|\son\w+\s*=/i.test(t)) throw new Error("svg"); c.svg = t; }).catch(() => { c.err = true; })
+      .then(() => { c.done = true; document.querySelectorAll('figure.qfig[data-fig="' + k + '"]').forEach(figFill); }));
+  }
+  function figFill(el) { // يملأ مكان الرسم بعد اكتمال جلبه، أو يضع ملاحظة التعذّر وزر الإعادة
+    const c = FIGC[el.dataset.fig]; if (!c || !c.done) return;
+    el.classList.toggle("err", !!c.err);
+    if (c.err) { el.innerHTML = '<button type="button">تعذّر تحميل الرسم. اضغط لإعادة المحاولة</button>'; return; }
+    const cap = figAttr(c.svg, "data-cap"); el.style.setProperty("--fw", figW(c.svg)); el.title = "اضغط للتكبير";
+    el.innerHTML = c.svg + (cap ? "<figcaption>" + cap + "</figcaption>" : "");
+  }
+  function figHtml(q, f) { // f: "fig" رسوم السؤال، "afig" رسوم الجواب
+    if (!q) return ""; let h = f === "fig" && q.svg ? '<figure class="qfig" title="اضغط للتكبير" style="--fw:' + figW(q.svg) + '">' + q.svg + "</figure>" : "";
+    const keys = (Array.isArray(q[f]) ? q[f] : []).filter((k) => FIGK.test(k));
+    keys.forEach((k) => { figLoad(k); h += '<figure class="qfig" data-fig="' + k + '">' + FIGWAIT + "</figure>"; });
+    // ما جُلب من قبل يُرسم فوراً بعد أن توضع الصفحة (قبل أن تُعرض)
+    if (keys.length) Promise.resolve().then(() => document.querySelectorAll("figure.qfig[data-fig]:not(.err)").forEach((el) => { if (!el.querySelector("svg")) figFill(el); }));
+    return h;
+  }
+  const figWarm = (qs) => qs.forEach((q) => [].concat((q && q.fig) || [], (q && q.afig) || []).forEach((k) => { if (FIGK.test(k)) figLoad(k); })); // جلب رسوم الجولة مسبقاً
+  // الرسم مكبّراً: يظهر كاملاً بأكبر مقاس تسعه الشاشة. الرسم العريض على هاتف قائم يُدار ليأخذ طول الهاتف (يدير الطالب هاتفه)
+  function figZoom(svg) {
+    const ov = document.createElement("div"), s = svg.cloneNode(true), vb = (s.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number), ar0 = vb[2] > 0 && vb[3] > 0 ? vb[2] / vb[3] : 1.5;
+    ov.className = "figbox"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "الرسم مكبّراً");
+    ov.innerHTML = '<button type="button" class="figx" aria-label="إغلاق">✕ إغلاق</button><p class="fighint">أدر الهاتف لترى الرسم بأكبر مقاس</p>'; ov.appendChild(s);
+    const lay = () => {
+      const W = ov.clientWidth - 24, H = ov.clientHeight - 80, rot = H > W && ar0 > 1.25, w = rot ? Math.min(H, W * ar0) : Math.min(W, H * ar0); // w: طول الرسم على محوره الأفقي
+      s.style.width = Math.floor(w) + "px"; s.style.height = Math.floor(w / ar0) + "px"; s.classList.toggle("rot", rot); ov.classList.toggle("rot", rot);
+    };
+    const key = (e) => { if (e.key === "Escape") close(); }, close = () => { ov.remove(); removeEventListener("keydown", key); removeEventListener("resize", lay); };
+    ov.onclick = close; addEventListener("keydown", key); addEventListener("resize", lay); document.body.appendChild(ov); lay();
+  }
+  document.addEventListener("click", (e) => {
+    const f = e.target.closest ? e.target.closest("figure.qfig") : null; if (!f) return;
+    if (f.classList.contains("err")) { const k = f.dataset.fig; delete FIGC[k]; document.querySelectorAll('figure.qfig[data-fig="' + k + '"]').forEach((x) => { x.classList.remove("err"); x.innerHTML = FIGWAIT; }); figLoad(k); return; }
+    const s = f.querySelector("svg"); if (s) figZoom(s);
+  });
+
   // وضع «أسئلة اليوم» وحدها (يُفتح من زر الصف في منصة الفيزياء): لا قائمة ولا صفحات أخرى
   const SOLO = (location.search.match(/[?&]solo=(today|bank)\b/) || [])[1] || "";
   const SOLOHOME = SOLO === "bank" ? "#/train" : "#/today";
@@ -442,17 +489,17 @@
       items = shuffle(pool).sort((x, y) => (p.m[x.id] || 0) - (p.m[y.id] || 0)).slice(0, 8).map((q) => ({ q, ch }));
       const tp = bk.topics.find((x) => x.num === b); title = tp ? tp.title : "أسئلة الفصل " + ar(ch); back = tp ? "#/topic/" + ch + "/" + encodeURIComponent(b) : "#/ch/" + ch;
     }
-    let i = 0; const res = [];
+    let i = 0; const res = []; figWarm(items.map((x) => x.q));
     function show() {
       const { q, ch } = items[i];
       view.innerHTML = `<p><a href="${back}">→ رجوع</a></p><h1>${esc(title)}</h1>
         <div class="prog"><span>السؤال ${ar(i + 1)} من ${ar(items.length)}</span><span>${lvDots(p.m[q.id] || 0)}</span></div><div class="bar"><i style="width:${(100 * i) / items.length}%"></i></div>
         <div class="card"><div class="tmeta"><span class="tag">${esc(q.tag)}</span>${q.src ? `<span class="small mute">وزاري ${esc(q.src)}</span>` : ""}</div>
-        <div class="q" style="margin-top:10px">${esc(q.q)}</div><textarea id="mine" class="mine" rows="3" placeholder="اكتب جوابك هنا (أو على الورق)، ثم قارنه بالجواب النموذجي"></textarea>
+        <div class="q" style="margin-top:10px">${esc(q.q)}</div>${figHtml(q, "fig")}<textarea id="mine" class="mine" rows="3" placeholder="اكتب جوابك هنا (أو على الورق)، ثم قارنه بالجواب النموذجي"></textarea>
         <button class="btn ghost block" id="show" style="margin-top:10px">أظهر الجواب النموذجي</button><div id="after"></div></div>`;
       $("#show").onclick = () => {
         $("#show").remove(); const mn = $("#mine"); if (mn) { if (mn.value.trim()) { mn.readOnly = true; mn.classList.add("done"); } else mn.remove(); }
-        $("#after").innerHTML = `<div class="ans">${q.a || ""}</div><p class="small mute" style="margin-top:10px">قيّم جوابك بصدق:</p><div class="self"><button data-s="2">✓ أجبت صح</button><button data-s="1">◐ جزئياً</button><button data-s="0">✗ لم أعرف</button></div>`;
+        $("#after").innerHTML = `<div class="ans">${q.a || ""}${figHtml(q, "afig")}</div><p class="small mute" style="margin-top:10px">قيّم جوابك بصدق:</p><div class="self"><button data-s="2">✓ أجبت صح</button><button data-s="1">◐ جزئياً</button><button data-s="0">✗ لم أعرف</button></div>`;
         view.querySelectorAll(".self button").forEach((bt) => (bt.onclick = () => { const s = +bt.dataset.s; rate(q, ch, s); res.push(s); i++; i < items.length ? show() : finish(); }));
       };
     }
@@ -621,7 +668,7 @@
     view.innerHTML = `<div class="exhead"><b>${esc(P.title)}</b><span class="timer" id="clk" dir="ltr">${clock()}</span></div>
       <p class="small mute">${ar(P.items.length)} أسئلة · الدرجة من ${ar(total)}${P.short ? " · الأسئلة المتوفرة أقل من المطلوب لهذا الاختيار" : ""}. اكتب أجوبتك ثم اضغط «سلّم الامتحان».</p>
       ${P.items.map((x, i) => `<div class="tq exq" id="q${i}"><div class="exn"><span class="tag">${x.k === "th" ? "س" + ar(i + 1) + " · " + esc(x.q.tag) : "س" + ar(i + 1) + " · مسألة"}</span><span class="small mute">${chN(x.ch)} · ${ar(x.k === "th" ? TH_PTS : PR_PTS)} درجة${x.k === "th" && x.q.src ? " · وزاري " + esc(x.q.src) : ""}</span></div>
-        ${x.k === "th" ? `<div class="q">${esc(x.q.q)}</div><textarea class="mine" rows="3" data-i="${i}" placeholder="اكتب جوابك هنا"></textarea>`
+        ${x.k === "th" ? `<div class="q">${esc(x.q.q)}</div>${figHtml(x.q, "fig")}<textarea class="mine" rows="3" data-i="${i}" placeholder="اكتب جوابك هنا"></textarea>`
           : `<div class="pq">${ptpl(x.it.q, x.env)}</div><div class="pin"><label class="pl">${ptpl("$" + x.it.ask + " =$", x.env)}</label><input class="ltr" data-i="${i}" inputmode="decimal" placeholder="الناتج"><span class="px" dir="ltr"><b>×10</b><input class="ltr pexp" data-e="${i}" inputmode="numeric" placeholder="أس"></span>${x.it.unit ? `<span class="pu">${ptpl("$" + x.it.unit + "$", x.env)}</span>` : ""}</div>`}</div>`).join("")}
       <button class="btn gold block" id="sub">سلّم الامتحان</button>`;
     tick = setInterval(() => { const el = $("#clk"); if (!el) return clearInterval(tick); el.textContent = clock(); if (Date.now() - t0 >= lim * 1000) { clearInterval(tick); toast("انتهى الوقت، سُلّم الامتحان"); submit(); } }, 1000);
@@ -644,8 +691,8 @@
     view.innerHTML = `<div class="exhead"><b>تصحيح · ${esc(P.title)}</b><span class="timer" id="sc"></span></div>
       <p class="small mute">المسائل صُحّحت آلياً. في أسئلة الشرح قارن جوابك بالجواب النموذجي وقيّمه بصدق، ثم تظهر درجتك.</p>
       ${P.items.map((x, i) => `<div class="tq exq"><div class="exn"><span class="tag">س${ar(i + 1)}</span><span class="small mute">${ar(x.k === "th" ? TH_PTS : PR_PTS)} درجة</span></div>
-        ${x.k === "th" ? `<div class="q">${esc(x.q.q)}</div><div class="exmine"><small>جوابك</small>${x.mine ? esc(x.mine) : '<span class="mute">لم تكتب جواباً</span>'}</div>
-            <div class="ans">${x.q.a}</div><div class="self" data-i="${i}"><button data-s="1">✓ جوابي صحيح</button><button data-s="0.5">◐ نصفه</button><button data-s="0">✗ خطأ</button></div>`
+        ${x.k === "th" ? `<div class="q">${esc(x.q.q)}</div>${figHtml(x.q, "fig")}<div class="exmine"><small>جوابك</small>${x.mine ? esc(x.mine) : '<span class="mute">لم تكتب جواباً</span>'}</div>
+            <div class="ans">${x.q.a}${figHtml(x.q, "afig")}</div><div class="self" data-i="${i}"><button data-s="1">✓ جوابي صحيح</button><button data-s="0.5">◐ نصفه</button><button data-s="0">✗ خطأ</button></div>`
           : `<div class="pq">${ptpl(x.it.q, x.env)}</div><div class="exmine ${x.score ? "ok" : "no"}"><small>جوابك</small><span dir="ltr">${x.mine ? esc(x.mine) : "—"}</span> ${x.score ? "✓ صحيح" : "✗ الجواب الصحيح: <b dir=\"ltr\">" + fmtN(x.ans) + " " + esc(x.it.unit || "") + "</b>"}</div>
             <div class="why"><b>الحل</b><div class="ps">${ptpl(x.it.sol, x.env)}</div></div>`}</div>`).join("")}
       <div id="exres"></div>`;
@@ -749,7 +796,7 @@
       const q = qs[i];
       if (kind === "mcq") {
         const order = shuffle(q.o.map((t, k) => ({ t, k })));
-        shell(`<div class="q">${esc(q.q)}</div><div class="opts">${order.map((o) => `<button data-k="${o.k}">${esc(o.t)}</button>`).join("")}</div><div id="after"></div>`);
+        shell(`<div class="q">${esc(q.q)}</div>${figHtml(q, "fig")}<div class="opts">${order.map((o) => `<button data-k="${o.k}">${esc(o.t)}</button>`).join("")}</div><div id="after"></div>`);
         view.querySelectorAll(".opts button").forEach((b) => (b.onclick = () => {
           const k = +b.dataset.k, ok = k === q.a; if (ok) score++;
           detail.push(ok ? 1 : 0);
@@ -774,7 +821,7 @@
         };
       }
     }
-    let done = false;
+    let done = false; figWarm(qs);
     async function finish() {
       if (done) return; done = true; if (tick) clearInterval(tick);
       const pct = Math.round((100 * score) / total);
@@ -813,7 +860,7 @@
       <div class="opts"><button id="pyes">نعم، أدرسها الآن في المدرسة</button><button id="pno">لا، لم أبدأ بعد</button></div></div>
       <p class="center small"><a href="#" id="pskip">تخطَّ الآن وابدأ لاحقاً</a></p>`;
     $("#pskip").onclick = (e) => { e.preventDefault(); const pp = prog(); pp.placeSkip = day(); saveP(pp); go("#/home"); };
-    $("#pno").onclick = async () => { await loadJs("basics.js"); run("basics", [], window.BASICS.map((q) => ({ q: q.q, o: q.o, a: 0, why: q.why, _g: q.g }))); };
+    $("#pno").onclick = async () => { await loadJs("basics.js"); run("basics", [], window.BASICS.map((q) => ({ q: q.q, o: q.o, a: 0, why: q.why, _g: q.g, svg: q.svg }))); };
     const u = A.user(), preset = schoolPreset(u);
     async function startChs(chs, btn) {
       busy(btn, true); chs = chs.slice().sort((a, b) => a - b);
@@ -841,13 +888,13 @@
       $("#pgo").onclick = (e) => { const chs = [...view.querySelectorAll(".chk input:checked")].map((x) => +x.value); if (!chs.length) return toast("اختر فصلاً واحداً على الأقل"); startChs(chs, e.target); };
     }
     function run(kind, upto, qs) {
-      let i = 0; const res = {};
+      let i = 0; const res = {}; figWarm(qs);
       const chs = upto, last = chs.length ? Math.max(...chs) : 0;
       const title = kind === "basics" ? "أسئلة الأساسيات" : "أسئلة " + (chs.length === 1 ? chN(chs[0]) : "فصولك: " + chs.map((c) => ORD[c]).join("، "));
       function show() {
         const q = qs[i], order = shuffle(q.o.map((t, k) => ({ t, k })));
         view.innerHTML = `<p><a href="#/placement">→ إعادة</a></p><h1>${title}</h1><div class="prog"><span>السؤال ${ar(i + 1)} من ${ar(qs.length)}</span><span>${kind === "basics" ? esc(BASICS_GROUPS[q._g]) : chN(q._g)}</span></div>
-          <div class="bar"><i style="width:${(100 * i) / qs.length}%"></i></div><div class="card"><div class="q">${esc(q.q)}</div>
+          <div class="bar"><i style="width:${(100 * i) / qs.length}%"></i></div><div class="card"><div class="q">${esc(q.q)}</div>${figHtml(q, "fig")}
           <div class="opts">${order.map((o) => `<button data-k="${o.k}"><bdi>${esc(o.t)}</bdi></button>`).join("")}</div><div id="after"></div></div>`;
         view.querySelectorAll(".opts button").forEach((b) => (b.onclick = () => {
           const ok = +b.dataset.k === q.a; const r = res[q._g] = res[q._g] || { ok: 0, n: 0 }; r.n++; if (ok) r.ok++;
@@ -1102,8 +1149,8 @@
         <div class="row0"><a class="btn ghost" href="#/today">→ الطلاب</a></div></div>
         <div class="dots">${r.set.map((x, k) => `<button data-k="${k}" class="${r.marks[x] === 1 ? "ok" : r.marks[x] === 0 ? "no" : ""}${k === cur ? " cur" : ""}">${ar(k + 1)}</button>`).join("")}</div>
         ${q ? `<div class="tq"><div class="tmeta"><span class="tag">${esc(q.tag)}</span>${t ? `<span class="small mute">${`<bdi dir="ltr">${ar(t.num)}</bdi>`} ${esc(t.title)}</span>` : ""}${q.src ? `<span class="small mute">وزاري ${esc(q.src)}</span>` : ""}</div>
-          <div class="qq">${esc(q.q)}</div>${q.o ? `<div class="mz">${q.o}</div>` : ""}
-          <div class="mz ansz"${show ? "" : " hidden"}>${q.a}</div></div>
+          <div class="qq">${esc(q.q)}</div>${figHtml(q, "fig")}${q.o ? `<div class="mz">${q.o}</div>` : ""}
+          <div class="mz ansz"${show ? "" : " hidden"}>${q.a}${figHtml(q, "afig")}</div></div>
         <div class="judge"><button class="yes${r.marks[id] === 1 ? " on" : ""}" id="yes">✓ صح</button><button class="no${r.marks[id] === 0 ? " on" : ""}" id="no">✗ خطأ</button></div>
         <div class="row0 mid"><button class="btn ghost" id="sh">${show ? "إخفاء الجواب" : "👁 إظهار الجواب"}</button><button class="btn ghost" id="sw">🔁 سؤال آخر</button><button class="btn ghost" id="ab">🚫 غائب</button></div>` : `<p class="err">لا توجد أسئلة كافية في المواضيع المختارة.</p>`}
         ${s.done === s.total ? `<div class="card res"><div class="big">${ar(s.ok)} / ${ar(s.total)}</div><p>${s.ok === s.total ? "ممتاز 👏" : s.ok * 2 >= s.total ? "جيد" : "يحتاج مراجعة"}</p><button class="btn gold" id="nx">🎲 الطالب التالي</button> <a class="btn ghost" href="#/today">الطلاب</a></div>` : ""}`;
@@ -1137,7 +1184,7 @@
     const order = shuffle(c.o.map((t, k) => ({ t, k })));
     view.innerHTML = `<div class="chl"><div class="lgos"><img class="lgo" src="dahr-256.png" alt="الدهر"><img class="lgo" src="umaraa-256.png" alt="مدارس الأمراء"></div>
       <h1>${c.n ? esc(c.n) + " يتحداك! ⚔️" : "تحدٍّ في الفيزياء ⚔️"}</h1><p class="mute">${c.ch ? "سؤال من " + chN(c.ch) + " · " : ""}السادس العلمي</p></div>
-      <div class="card"><div class="q">${esc(c.q)}</div><div class="opts">${order.map((o) => `<button data-k="${o.k}">${esc(o.t)}</button>`).join("")}</div><div id="after"></div></div>`;
+      <div class="card"><div class="q">${esc(c.q)}</div>${figHtml(c, "fig")}<div class="opts">${order.map((o) => `<button data-k="${o.k}">${esc(o.t)}</button>`).join("")}</div><div id="after"></div></div>`;
     view.querySelectorAll(".opts button").forEach((b) => (b.onclick = () => {
       const ok = +b.dataset.k === c.a;
       view.querySelectorAll(".opts button").forEach((x) => { x.disabled = true; if (+x.dataset.k === c.a) x.classList.add("ok"); }); if (!ok) b.classList.add("no");
@@ -1145,7 +1192,7 @@
       $("#after").innerHTML = `${c.why ? `<div class="why"><b>${ok ? "✓ صحيح" : "✗ الجواب الصحيح مظلل بالأخضر"}</b><br>${esc(c.why)}</div>` : ""}<p class="vs">${vs}</p>
         ${u ? `<button class="btn block" id="back1" type="button">⚔️ تحدَّ صديقاً آخر بالسؤال نفسه</button><a class="btn ghost block" href="#/home" style="margin-top:8px">إلى المنصة</a>`
             : `<a class="btn gold block" href="#/login">ادخل المنصة مجاناً وتدرّب على مئات الأسئلة</a><p class="small mute center">شرح تفاعلي، مختبرات، واختبارات لكل فصول السادس العلمي · أ. عبد الحسن الدهر</p>`}`;
-      if ($("#back1")) $("#back1").onclick = () => GROW.challenge({ q: c.q, o: c.o, a: c.a, why: c.why }, c.ch, ok);
+      if ($("#back1")) $("#back1").onclick = () => GROW.challenge({ q: c.q, o: c.o, a: c.a, why: c.why, fig: c.fig }, c.ch, ok);
     }));
   }
 
@@ -1158,6 +1205,7 @@
       try { if (A.user()) await A.signOut(); await A.sso(t); sessionStorage.removeItem("afterLogin"); if (!/^#\/(c|home|quiz|ch|topic|practice|prob|lab|path|train|exams|me)\b/.test(location.hash)) location.hash = "#/home"; }
       catch (e) { view.innerHTML = `<div class="card"><p class="err">${esc(e.message)}</p><a class="btn" href="#/login">الدخول برقم الهاتف</a></div>`; return; } }
     if (view._cleanup) { view._cleanup(); view._cleanup = null; }
+    document.querySelectorAll(".figbox").forEach((x) => x.click()); // الرسم المكبّر لا يبقى فوق صفحة أخرى
     const h = location.hash || "#/";
     const parts = h.slice(2).split("?")[0].split("/");
     const u = A.user();
