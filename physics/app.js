@@ -41,7 +41,7 @@
 
   /* ------------------------- الدخول ------------------------- */
   function pageLogin() {
-    view.innerHTML = `<div class="hero"><div class="lgos"><img class="lgo" src="dahr-256.png" alt="الدهر"><img class="lgo" src="umaraa-256.png" alt="مدارس الأمراء الأهلية"></div><h1>أهلاً بك في «منصة الفيزياء»</h1>
+    view.innerHTML = `<div class="hero"><div class="lgos"><img class="lgo" src="dahr-256.png" alt="الدهر"><img class="lgo" src="umaraa-256.png" alt="مدارس الأمراء الأهلية"></div><h1>أهلاً بك في «كنز الفيزياء»</h1>
       <p class="mute">الشرح التفاعلي، والمختبرات، والامتحانات، في مكان واحد</p></div>
       ${A.quick ? `<form id="qf" class="card quick"><p class="qh"><b>ادخل مجاناً في ثوانٍ</b><span class="small mute">كل فصول السادس العلمي مفتوحة لك</span></p>
         <div id="qerr" class="err" hidden></div>
@@ -361,7 +361,7 @@
       ${u.kind !== "teacher" && u.ref ? `<button class="task invite" id="hinv" type="button">${IC.star}<div><small>ادعُ أصدقاءك إلى المنصة</small><b>أرسل رابطك لزملائك في واتساب</b></div><span class="go">شارك</span></button>` : ""}
       ${cls ? "" : `<div class="duo"><div class="box">${ringSvg(today, p.goal)}<div><small>هدف اليوم</small><b>${ar(Math.min(today, p.goal))} من ${ar(p.goal)}</b></div></div>
         <div class="box"><div><small>${exam != null ? "إلى الامتحان الوزاري" : "مواضيع أتقنتها"}</small><b style="color:var(--sage)">${exam != null ? ar(exam) + " يوماً" : ar(mastered)}</b></div></div></div>`}
-      ${!cls && u.kind !== "teacher" && !p.place ? `<a class="task diag" href="#/placement">${IC.target}<div><small>أول خطوة لك في «منصة الفيزياء»</small><b>اختبار تحديد المستوى: نعرف من أين تبدأ</b></div><span class="go">ابدأ</span></a>` : ""}
+      ${!cls && u.kind !== "teacher" && !p.place ? `<a class="task diag" href="#/placement">${IC.target}<div><small>أول خطوة لك في «كنز الفيزياء»</small><b>اختبار تحديد المستوى: نعرف من أين تبدأ</b></div><span class="go">ابدأ</span></a>` : ""}
       ${task ? `<a class="task" href="#/practice/${task.ch}/${encodeURIComponent(task.t)}">${IC.bolt}<div><small>${task.touched ? "مهمة اليوم: أضعف مواضيعك" : "مهمة اليوم: موضوع جديد"}</small><b>${esc(task.title)}</b></div><span class="go">ابدأ</span></a>` : ""}
       ${dp ? `<a class="task" href="#/prob/${dp.ch}/all/${dp.it.id}">${IC.calc}<div><small>${dpDone ? "مسألة اليوم · حللتها اليوم" : "مسألة اليوم · " + chN(dp.ch)}</small><b>${esc(dp.it.title)}</b></div><span class="go">${dpDone ? "أعد" : "حلّ"}</span></a>` : ""}
       ${u.kind === "public" && (!u.school || !u.gov) ? `<a class="task" href="#/me">${IC.user}<div><small>خطوة صغيرة</small><b>أكمل بياناتك: مدرستك ومحافظتك</b></div><span class="go">أكمل</span></a>` : ""}
@@ -927,7 +927,7 @@
     $("#tq").oninput = drawAll; drawAll();
     $("#csv").onclick = () => { const H = ["الاسم", "المدرسة", "المحافظة", "القضاء أو الناحية", "دعاه", "دعا", "الهاتف", "اختبارات", "المعدل", "سجّل", "آخر نشاط"];
       const L = rows.map((r) => [r.name, r.school, r.gov, r.area, r.ref_name, r.invited, r.phone || r.student_no, r.attempts, r.avg_pct, r.created_at, r.last_at].map((x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"').join(","));
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + [H.join(","), ...L].join("\r\n")], { type: "text/csv" })); a.download = "طلاب-منصة-الفيزياء.csv"; a.click(); };
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + [H.join(","), ...L].join("\r\n")], { type: "text/csv" })); a.download = "طلاب-كنز-الفيزياء.csv"; a.click(); };
     if (A.stats) A.stats().then((s) => {
       const SRC = { umaraa: "طالب الأمراء من نظام المدرسة", direct: "دخل مباشرة", card: "من بطاقة نتيجة", challenge: "من رابط تحدٍّ", invite: "من رابط دعوة", qr: "من رمز QR في الملزمة" };
       const bars = (list, lab, val) => { const mx = Math.max(1, ...list.map(val)); return list.map((x) => `<div class="hb"><span>${lab(x)}</span><i style="width:${(100 * val(x)) / mx}%"></i><b>${ar(val(x))}</b></div>`).join(""); };
@@ -985,7 +985,7 @@
     view.innerHTML = `<div class="noprint"><p><a href="#/teacher">→ لوحة الأستاذ</a></p><h1>${ar(codes.length)} كارت جاهز للطباعة</h1>
       <p class="mute">كل كارت يُستعمل مرة واحدة. اطبعها، وقصّها، وغطِّ الرقم بملصق فضي قبل البيع.</p>
       <button class="btn" onclick="print()">🖨️ طباعة</button><p></p></div>
-      <div class="sheet">${codes.map((c) => `<div class="kart"><img class="q" src="${qrImg(base + "#/activate?code=" + c)}" alt=""><div><b>منصة الفيزياء · أ. عبد الحسن الدهر</b><small>${esc(what)}</small><code>${fmt(c)}</code><small>امسح الرمز أو اكتب الرقم في «تفعيل الكارت»</small></div></div>`).join("")}</div>`;
+      <div class="sheet">${codes.map((c) => `<div class="kart"><img class="q" src="${qrImg(base + "#/activate?code=" + c)}" alt=""><div><b>كنز الفيزياء · أ. عبد الحسن الدهر</b><small>${esc(what)}</small><code>${fmt(c)}</code><small>امسح الرمز أو اكتب الرقم في «تفعيل الكارت»</small></div></div>`).join("")}</div>`;
   }
 
   /* ------------------------- أسئلة اليوم (اختبار شفوي في الصف) ------------------------- */
@@ -1133,7 +1133,7 @@
   /* ------------------------- «تحدَّ صديقك»: سؤال واحد يفتحه أي أحد ------------------------- */
   function pageChallenge(data) {
     const c = GROW.decode(data), u = A.user();
-    if (!c) { view.innerHTML = `<div class="card"><p>الرابط غير مكتمل. اطلب من صديقك أن يرسله مرة أخرى.</p><a class="btn" href="#/home">منصة الفيزياء</a></div>`; return; }
+    if (!c) { view.innerHTML = `<div class="card"><p>الرابط غير مكتمل. اطلب من صديقك أن يرسله مرة أخرى.</p><a class="btn" href="#/home">كنز الفيزياء</a></div>`; return; }
     const order = shuffle(c.o.map((t, k) => ({ t, k })));
     view.innerHTML = `<div class="chl"><div class="lgos"><img class="lgo" src="dahr-256.png" alt="الدهر"><img class="lgo" src="umaraa-256.png" alt="مدارس الأمراء"></div>
       <h1>${c.n ? esc(c.n) + " يتحداك! ⚔️" : "تحدٍّ في الفيزياء ⚔️"}</h1><p class="mute">${c.ch ? "سؤال من " + chN(c.ch) + " · " : ""}السادس العلمي</p></div>
