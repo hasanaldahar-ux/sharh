@@ -27,22 +27,24 @@
   // محتوى الفصول: أسئلة الاختيار (quiz) وبنك الملزمة (bank) والمسائل (problems)
   //  - نسخة الفلاش: كل شيء داخل content.js (المتصفح يمنع قراءة JSON من file://)
   //  - بعد تشغيل الخادم وضبط protectedContent: true يُطلب الفصل المدفوع من الخادم، والخادم يتحقق من الاشتراك أولاً
-  const PATH = { quiz: (ch) => "content/ch" + ch + ".json", bank: (ch) => "content/bank/ch" + ch + ".json", problems: (ch) => "content/problems/ch" + ch + ".json" };
+  //  - wz: المسائل الوزارية المحلولة (tools/build_wz.js). منشورة أصلاً في صفحات شرح الواجبات، فتُقرأ من الموقع دائماً ولا تُطلب من الخادم
+  const PATH = { quiz: (ch) => "content/ch" + ch + ".json", bank: (ch) => "content/bank/ch" + ch + ".json", problems: (ch) => "content/problems/ch" + ch + ".json", wz: (ch) => "content/wz/ch" + ch + ".json" };
+  const LIST = ["problems", "wz"]; // محتوى على هيئة { ch, items }: الفصل الذي لا ملف له قائمته فارغة
   const FREE = C.freeChapters || [1];
   async function getC(kind, ch) {
     const W = window.CONTENT;
-    if (W) return kind === "quiz" ? W["ch" + ch] : (W[kind] || {})["ch" + ch] || (kind === "problems" ? { ch, items: [] } : undefined);
-    if (PHP && !FREE.includes(+ch)) {
+    if (W) return kind === "quiz" ? W["ch" + ch] : (W[kind] || {})["ch" + ch] || (LIST.includes(kind) ? { ch, items: [] } : undefined);
+    if (PHP && !FREE.includes(+ch) && kind !== "wz") {
       // الفصل المدفوع من الخادم بعد التحقق من الاشتراك؛ وإن لم يُرفع بعد إلى الخادم يُقرأ من الموقع مؤقتاً
       try { return await php.call("content", { ch: +ch, kind }); }
       catch (e) { if (e.status !== 404) throw e; }
     }
-    if (LIVE && C.protectedContent && !FREE.includes(+ch)) {
+    if (LIVE && C.protectedContent && !FREE.includes(+ch) && kind !== "wz") {
       if (!sess) throw new Error("سجّل الدخول أولاً");
       return http("/functions/v1/chapter-content", { method: "POST", body: JSON.stringify({ ch: +ch, kind }) });
     }
     const r = await fetch(VQ(PATH[kind](ch)));
-    if (!r.ok) { if (kind === "problems" && r.status === 404) return { ch, items: [] }; throw new Error("تعذّر تحميل أسئلة الفصل"); }
+    if (!r.ok) { if (LIST.includes(kind) && r.status === 404) return { ch, items: [] }; throw new Error("تعذّر تحميل أسئلة الفصل"); }
     return r.json();
   }
   const content = (ch) => getC("quiz", ch);
@@ -261,6 +263,7 @@
   // بنك «أسئلة اليوم» (أسئلة الملزمة مصنفة بالمواضيع)
   window.API.bank = (ch) => getC("bank", ch);
   window.API.problems = (ch) => getC("problems", ch);
+  window.API.wz = (ch) => getC("wz", ch);
   window.API.normPhone = normPhone;
   window.API.latin = latin;
 })();

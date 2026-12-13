@@ -5,7 +5,8 @@ const J = (p) => JSON.parse(fs.readFileSync(path.join(PHYS, p), 'utf8'));
 const KEY = /^[1-9]-[\w~-]{1,16}$/, CITE = /الشكل(?:ين)?\s*\(/;
 const bank = (ch) => J(`content/bank/ch${ch}.json`).qs, mcq = (ch) => J(`content/ch${ch}.json`).mcq;
 const CHS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-const allKeys = () => { const s = new Set(); for (const ch of CHS) { bank(ch).forEach((q) => [].concat(q.fig || [], q.afig || []).forEach((k) => s.add(k))); mcq(ch).forEach((q) => (q.fig || []).forEach((k) => s.add(k))); } return [...s]; };
+const wz = (ch) => J(`content/wz/ch${ch}.json`).items; // المسائل الوزارية: رسم الدائرة مع السؤال والمخطط مع الحل
+const allKeys = () => { const s = new Set(); for (const ch of CHS) { bank(ch).concat(wz(ch)).forEach((q) => [].concat(q.fig || [], q.afig || []).forEach((k) => s.add(k))); mcq(ch).forEach((q) => (q.fig || []).forEach((k) => s.add(k))); } return [...s]; };
 const basics = () => { const w = {}; vm.runInNewContext(fs.readFileSync(path.join(PHYS, 'basics.js'), 'utf8'), { window: w }); return w.BASICS; };
 
 /* ------------------------------ البيانات ------------------------------ */

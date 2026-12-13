@@ -490,7 +490,8 @@ body.solo.mz input,body.solo.mz select,body.solo.mz textarea{background:#fff;col
 button.task{width:100%;font:inherit;text-align:start;cursor:pointer}
 .task.invite{background:linear-gradient(135deg,#FFF7E6,#FDEBC8);border-color:#F5A623}
 .res .pl{text-align:start;margin:14px 0 6px}.res .adv{text-align:start;margin:8px 0 12px;padding-inline-start:20px;line-height:1.9}
-.chk{display:flex;flex-direction:column;gap:8px}.chk label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--pn);cursor:pointer;font-weight:600}
+/* قائمة مربعات (div.chk) صفوفها بعرضها؛ أما المربع المفرد (label.chk) فيبقى في صف واحد مع نصه */
+div.chk{flex-direction:column;align-items:stretch}.chk label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--pn);cursor:pointer;font-weight:600}
 .chk input{width:20px;height:20px;accent-color:var(--pu2);flex:0 0 auto}
 /* الامتحانات */
 .act.exa{border:1.5px solid color-mix(in srgb,var(--pu2) 35%,var(--line))}
@@ -660,3 +661,36 @@ body.solo.mz .why>b.wno{color:#BE185D}
 [data-theme=dark] .task:not(.invite) .go{color:var(--gold)}
 .hero2 small{opacity:.94}
 [data-theme=dark] .ch .n{color:var(--pu)}
+
+/* مسائل الوزاريات (تدريب الوزاريات): بطاقة الدخول، صفحة اختيار الفصول، ونص المسألة وحلها كما في صفحات شرح الواجبات. أصناف w* تكتبها tools/build_wz.js */
+/* بطاقة الدخول في «تدرّب»: ورقة ملاحظات الملزمة (كريمي بحافة ذهبية) في الوضعين */
+.act.wzgo,[data-theme=dark] .act.wzgo{background:#FFFBEE;border:1.5px solid #EBD9A8;border-right:4px solid #F5A623;color:#1E1533}
+.act.wzgo b{font-family:var(--hd);font-size:17px;color:#2E1065}
+.act.wzgo span span{color:#5B4E7A}
+.act.wzgo .ic{--c:#B45309;--t:#FFF1D6;--s:#FFD27A}
+/* اختيار الفصول: اسم الفصل وتحته عدد وزارياته، والمختار بحد ذهبي */
+#wchs .wct{display:flex;flex-direction:column;min-width:0;line-height:1.55}
+#wchs .wct small{color:var(--mute);font-weight:500;font-size:12.5px}
+#wchs label.all{background:var(--pn2)}
+#wchs label.on{border-color:var(--gold2)}
+/* نص المسألة: الرموز والمقادير من اليسار إلى اليمين بخط الرياضيات */
+.wm{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:"Cambria Math","STIX Two Math","Noto Sans Math","Segoe UI",Tahoma,sans-serif}
+.wm.ww{white-space:normal;display:inline-block;max-width:100%}
+.wzp .pq{font-size:18px;line-height:2}
+@media (min-width:1280px){.wzp .pq{font-size:24px}} /* كنص مسائل المنصة الأخرى (.prob .pq) على الهاتف والحاسوب */
+.wzb{font-size:.7em;font-weight:700;color:var(--mute);white-space:nowrap}
+.wzb::before{content:"("}.wzb::after{content:")"}
+.wz.sim{display:block} /* الورود المشابه في سطره تحت دورات «وزاري» */
+.wz.sim b{background:#EDE7FB;color:#4C1D95}
+/* الحل خطوة بخطوة على ورقة بيضاء دائماً (كالجواب النموذجي): عناوين بنفسجية، خطوات بنية، معادلات من اليسار، ناتج في إطار، ملاحظة كريمية */
+.wsol{background:#FFFFFF;color:#1E1533;border:1px solid #E4DAF7;border-radius:12px;padding:10px 14px;margin-top:12px;line-height:1.95;animation:rise .32s var(--e-out) both}
+.wsol .wl{margin:4px 0}
+.wsol .wb{display:inline-block;min-width:70px;font-family:var(--hd);font-weight:700;color:#5B21B6}
+.wsol .wr{margin-top:12px;padding-top:8px;border-top:1px dashed #D9CCF5;font-family:var(--hd);font-weight:700;color:#92400E}
+.wsol .wr:first-child{margin-top:0;padding-top:0;border-top:0}
+.wsol .wt{margin:4px 0;color:#3B3355}
+.wsol .wx{display:block;direction:ltr;text-align:left;padding:2px 6px;font-family:"Cambria Math","STIX Two Math","Noto Sans Math","Segoe UI",Tahoma,sans-serif;font-size:1.04em;overflow-wrap:anywhere}
+.wsol .wf{display:block;width:-moz-fit-content;width:fit-content;max-width:100%;direction:ltr;unicode-bidi:plaintext;text-align:left;margin:6px auto 6px 0;padding:3px 12px;border:2px solid #5B21B6;border-radius:10px;background:#F3EEFF;color:#2E1065;font-weight:700;font-family:"Cambria Math","STIX Two Math","Noto Sans Math","Segoe UI",Tahoma,sans-serif;font-size:1.06em;overflow-wrap:anywhere}
+.wsol .wn{background:#FFFBEE;border:1px solid #EBD9A8;border-right:4px solid #F5A623;border-radius:10px;padding:6px 12px;margin:8px 0;font-size:.94em;line-height:1.85}
+.hwx{font-weight:700}
+@media (max-width:340px){.wm{white-space:normal}} /* شاشة أضيق من الهواتف المعتادة: المقدار الطويل يلتف بدل أن يخرج من مربعه */

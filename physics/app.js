@@ -33,7 +33,7 @@
     "صح/خطأ": "#E11D48", "اختر": "#7C3AED", "ما الفائدة": "#0E7490", "فكّر": "#A16207", "ارسم": "#92400E", "وضّح": "#0E7490", "مسألة": "#5B21B6" };
   const tcS = (tag) => ` style="--tc:${TAGC[tag] || TAGC["سؤال"]}"`; // يوضع على البطاقة (class="… qc") وعلى الشارة
   const tagH = (tag) => `<span class="tag"${tcS(tag)}>${esc(tag)}</span>`;
-  const wzH = (src) => { const ys = String(src || "").split("·").map((y) => y.trim()).filter(Boolean); return ys.length ? ` <span class="wz"><b>وزاري</b>${ys.map((y) => `<span>${esc(y)}</span>`).join(" <i>·</i> ")}</span>` : ""; }; // الفراغ حول النقطة هو موضع التفاف السطر: بدونه تصير السنوات كلها سطراً واحداً أعرض من الهاتف
+  const wzH = (src, sim) => { const ys = String(src || "").split("·").map((y) => y.trim()).filter(Boolean); return ys.length ? ` <span class="wz${sim ? " sim" : ""}"><b>${sim ? "ورد مشابهاً" : "وزاري"}</b>${ys.map((y) => `<span>${esc(y)}</span>`).join(" <i>·</i> ")}</span>` : ""; }; // الفراغ حول النقطة هو موضع التفاف السطر: بدونه تصير السنوات كلها سطراً واحداً أعرض من الهاتف
   // خيارات الاختيار: حرف لكل خيار (a b c d) كما في الملزمة، بترتيب مخلوط. يُستثنى من الخلط:
   //  - الخيار الذي يشير إلى ما قبله («كل الاحتمالات السابقة»، «ولا واحدة منها»): يبقى في مكانه (الأخير)
   //  - الخيارات التي هي تسميات أشكال ((a)… أو «الشكل a»): تبقى بترتيبها في صف واحد بلا حرف مكرر (كما على بطاقة التحدي)
@@ -100,7 +100,7 @@
   // وضع «أسئلة اليوم» وحدها (يُفتح من زر الصف في منصة الفيزياء): لا قائمة ولا صفحات أخرى
   const SOLO = (location.search.match(/[?&]solo=(today|bank)\b/) || [])[1] || "";
   const SOLOHOME = SOLO === "bank" ? "#/train" : "#/today";
-  const SOLOOK = SOLO === "bank" ? ["train", "exams", "quiz", "problems", "prob", "practice", "path", "ch", "topic"] : ["today"];
+  const SOLOOK = SOLO === "bank" ? ["train", "exams", "quiz", "problems", "prob", "practice", "wz", "path", "ch", "topic"] : ["today"];
   if (SOLO) document.body.classList.add("solo", "mz");
   function header() {
     const u = A.user();
@@ -289,12 +289,12 @@
     }
     n.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.k === cur));
   }
-  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", placement: "home", me: "me", activate: "me", teacher: "me", today: "home" };
+  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", wz: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", placement: "home", me: "me", activate: "me", teacher: "me", today: "home" };
 
   // التقدم محفوظ في الجهاز لكل حساب: أيام النشاط، مستوى كل سؤال، صندوق البطاقات، الأخطاء، آخر موضوع
   const day = (d) => (d || new Date()).toISOString().slice(0, 10);
   const PK = () => "plat-prog:" + ((A.user() || {}).id || "x");
-  function prog() { const p = loadJ(PK(), {}); p.days = p.days || {}; p.m = p.m || {}; p.box = p.box || {}; p.wrong = p.wrong || {}; p.goal = p.goal || 10; return p; }
+  function prog() { const p = loadJ(PK(), {}); p.days = p.days || {}; p.m = p.m || {}; p.box = p.box || {}; p.wrong = p.wrong || {}; p.wz = p.wz || {}; p.goal = p.goal || 10; return p; }
   // يُحفظ في الهاتف فوراً، وعلى الخادم بعد ثانيتين من آخر تغيير (ليبقى التقدم عند تغيير الهاتف)
   let pushT = null;
   const saveP = (p) => { p.ts = Date.now(); saveJ(PK(), p); if (A.pushProg) { clearTimeout(pushT); pushT = setTimeout(() => A.pushProg(prog()).catch(() => {}), 2000); } };
@@ -316,6 +316,8 @@
     if (s === 0) p.wrong[k] = ch; else if (s === 2) delete p.wrong[k];
     p.days[day()] = (p.days[day()] || 0) + 1; saveP(p);
   }
+  // المسألة الوزارية (تدريب الوزاريات): يُحفظ آخر تقييم للطالب (٢ صح، ١ جزئياً، ٠ لم يعرف). لا تدخل دفتر الأخطاء ولا البطاقات (هما لأسئلة الشرح)
+  function rateWz(w, s) { const p = prog(); p.wz[w.id] = s; p.days[day()] = (p.days[day()] || 0) + 1; saveP(p); }
   const qPool = (bank) => bank.qs.filter((q) => !SKIP.includes(q.tag));
   function topicLv(p, bank, t) { const qs = qPool(bank).filter((q) => q.t === t); if (!qs.length) return { lv: 0, n: 0, touched: false }; let s = 0, tch = false; qs.forEach((q) => { if (p.m[q.id] != null) tch = true; s += p.m[q.id] || 0; }); return { lv: Math.round(s / qs.length), n: qs.length, touched: tch, pct: Math.round((25 * s) / qs.length) }; }
   const LVN = ["جديد", "بدأت", "جيد", "متقن", "ممتاز"];
@@ -337,6 +339,7 @@
   const bookFresh = (part) => bookStamp(part).then((v) => { if (v) view.querySelectorAll('a[data-book="' + part + '"]').forEach((a) => a.setAttribute("href", a.getAttribute("href").replace(/index\.html(\?b=[^#]*)?#/, "index.html?b=" + v + "#"))); });
   // شرح الواجبات: صفحات خارج المنصة. hwBase عنوانها العام (موقع المدرسة يخدم مجلد المنصة وحده، فالرابط النسبي ../wN لا يعمل فيه)، وتُفتح في نافذة فوق المنصة
   const hwUrl = (ch) => (A.mode === "classroom" ? null : (C.hwBase || "../") + "w" + ch + "/1/");
+  const hwPage = (ch, pg) => (A.mode === "classroom" ? null : (C.hwBase || "../") + "w" + ch + "/" + pg + "/"); // صفحة شرح مسألة بعينها (فيها الشرح الصوتي)
   const hwA = (hw) => `<a href="${hw}"${/^https?:/.test(hw) ? ' target="_blank" rel="noopener"' : ""}>${IC.pen}الواجبات</a>`;
   function setLast(o) { const p = prog(); p.last = o; saveP(p); }
   async function chapterPct(p, ch) { try { const b = await bankOf(ch); const ts = b.topics.map((t) => topicLv(p, b, t.num)).filter((x) => x.n); return ts.length ? Math.round(ts.reduce((s, x) => s + x.pct, 0) / ts.length) : 0; } catch (e) { return 0; } }
@@ -512,6 +515,7 @@
 
   /* ------------------------- التدريب بأسئلة الملزمة ------------------------- */
   async function pagePractice(a, b) {
+    if (a === "wz") return location.replace("#/wz/go/all/th/" + (/^\d{4}$/.test(b) ? b : "all")); // رابط قديم: وزاريات سنة من كل الكتاب
     const open = await A.chapters(), p = prog(); let items = [], title = "", back = "#/train";
     const pickN = (arr, n) => shuffle(arr).slice(0, n);
     if (a === "due" || a === "wrong") {
@@ -520,9 +524,6 @@
       for (const ch of Object.keys(byCh)) { const bk = await bankOf(+ch); items.push(...bk.qs.filter((q) => byCh[ch].includes(q.id)).map((q) => ({ q, ch: +ch }))); }
       items = pickN(items, 10); title = a === "due" ? "مراجعة البطاقات" : "دفتر أخطائي";
       if (!items.length) { view.innerHTML = `<p><a href="#/train">→ التدريب</a></p><h1>${title}</h1><div class="card"><p>${a === "due" ? "لا بطاقات تنتظر المراجعة اليوم. أحسنت!" : "دفترك فارغ: لا أسئلة أخطأت فيها بعد."}</p><a class="btn" href="#/path">تدرّب على موضوع</a></div>`; return; }
-    } else if (a === "wz") {
-      for (const ch of open) { const bk = await bankOf(ch); items.push(...bk.qs.filter((q) => (q.src || "").startsWith(b)).map((q) => ({ q, ch }))); }
-      items = pickN(items, 10); title = "أسئلة وزارية · " + ar(b); back = "#/train";
     } else {
       const ch = +a; if (!open.includes(ch)) return go("#/activate");
       const bk = await bankOf(ch); const pool = qPool(bk).filter((q) => b === "all" || q.t === b);
@@ -530,29 +531,119 @@
       items = shuffle(pool).sort((x, y) => (p.m[x.id] || 0) - (p.m[y.id] || 0)).slice(0, 8).map((q) => ({ q, ch }));
       const tp = bk.topics.find((x) => x.num === b); title = tp ? tp.title : "أسئلة الفصل " + ar(ch); back = tp ? "#/topic/" + ch + "/" + encodeURIComponent(b) : "#/ch/" + ch;
     }
-    let i = 0; const res = []; figWarm(items.map((x) => x.q));
+    runCards(items, title, back);
+  }
+  // جولة بطاقات يقيّم فيها الطالب نفسه. البطاقة سؤال من بنك الملزمة { q, ch } (يكتب جوابه ثم يقارنه بالجواب النموذجي)
+  // أو مسألة وزارية { w, ch } (يحلها على الورق ثم يقارن بالحل خطوة بخطوة). opt: chName اسم الفصل فوق كل بطاقة،
+  // backT نص رابط الرجوع، lostT(n) سطر ما لم يعرفه في بطاقة النتيجة، foot() ما يُضاف إليها
+  function runCards(items, title, back, opt = {}) {
+    let i = 0; const res = [], p = prog(); figWarm(items.map((x) => x.q || x.w));
+    const self = (ok) => `<div class="self"><button data-s="2">✓ ${ok}</button><button data-s="1">◐ جزئياً</button><button data-s="0">✗ لم أعرف</button></div>`;
     function show() {
-      const { q, ch } = items[i];
-      view.innerHTML = `<p><a href="${back}">→ رجوع</a></p><h1>${esc(title)}</h1>
-        <div class="prog"><span>السؤال ${ar(i + 1)} من ${ar(items.length)}</span><span>${lvDots(p.m[q.id] || 0)}</span></div><div class="bar"><i style="width:${(100 * i) / items.length}%"></i></div>
-        <div class="card qc"${tcS(q.tag)}><div class="q">${tagH(q.tag)}${esc(q.q)}${wzH(q.src)}</div>${figHtml(q, "fig")}${q.o ? `<div class="qo">${q.o}</div>` : ""}
+      const { q, w, ch } = items[i];
+      view.innerHTML = `<p><a href="${back}">→ ${opt.backT || "رجوع"}</a></p><h1>${esc(title)}</h1>
+        <div class="prog"><span>السؤال ${ar(i + 1)} من ${ar(items.length)}</span><span>${opt.chName ? chN(ch) + " " : ""}${q ? lvDots(p.m[q.id] || 0) : ""}</span></div><div class="bar"><i style="width:${(100 * i) / items.length}%"></i></div>
+        ${q ? `<div class="card qc" data-id="${esc(q.id)}"${tcS(q.tag)}><div class="q">${tagH(q.tag)}${esc(q.q)}${wzH(q.src)}</div>${figHtml(q, "fig")}${q.o ? `<div class="qo">${q.o}</div>` : ""}
         <textarea id="mine" class="mine" rows="3" placeholder="اكتب جوابك هنا (أو على الورق)، ثم قارنه بالجواب النموذجي"></textarea>
-        <button class="btn ghost block" id="show" style="margin-top:10px">أظهر الجواب النموذجي</button><div id="after"></div></div>`;
+        <button class="btn ghost block" id="show" style="margin-top:10px">أظهر الجواب النموذجي</button><div id="after"></div></div>`
+        : `<div class="card qc wzp" data-id="${esc(w.id)}"${tcS("مسألة")}><div class="pq">${tagH("مسألة")}${w.q}${w.book ? ` <span class="wzb">${esc(w.book)}</span>` : ""}${wzH(w.src)}${wzH(w.sim, true)}</div>${figHtml(w, "fig")}
+        <textarea id="mine" class="mine" rows="3" placeholder="حلّها على الورق أولاً، ثم اكتب نواتجك هنا لتقارنها بالحل"></textarea>
+        <button class="btn ghost block" id="show" style="margin-top:10px">أظهر الحل</button><div id="after"></div></div>`}`;
       $("#show").onclick = () => {
         $("#show").remove(); const mn = $("#mine"); if (mn) { if (mn.value.trim()) { mn.readOnly = true; mn.classList.add("done"); } else mn.remove(); }
-        $("#after").innerHTML = `<div class="ans">${q.a || ""}${figHtml(q, "afig")}</div><p class="small mute" style="margin-top:10px">قيّم جوابك بصدق:</p><div class="self"><button data-s="2">✓ أجبت صح</button><button data-s="1">◐ جزئياً</button><button data-s="0">✗ لم أعرف</button></div>`;
-        view.querySelectorAll(".self button").forEach((bt) => (bt.onclick = () => { const s = +bt.dataset.s; rate(q, ch, s); res.push(s); i++; i < items.length ? show() : finish(); }));
+        const hw = w && hwPage(ch, w.pg);
+        $("#after").innerHTML = q ? `<div class="ans">${q.a || ""}${figHtml(q, "afig")}</div><p class="small mute" style="margin-top:10px">قيّم جوابك بصدق:</p>${self("أجبت صح")}`
+          : `<div class="wsol">${w.a}${figHtml(w, "afig")}</div>${hw ? `<p class="small" style="margin:10px 0 0"><a class="hwx" href="${hw}"${/^https?:/.test(hw) ? ' target="_blank" rel="noopener"' : ""}>🔊 استمع لشرح هذه المسألة في صفحة الواجبات</a></p>` : ""}<p class="small mute" style="margin-top:10px">قيّم حلك بصدق:</p>${self("حللتها صح")}`;
+        view.querySelectorAll(".self button").forEach((bt) => (bt.onclick = () => { const s = +bt.dataset.s; q ? rate(q, ch, s) : rateWz(w, s); res.push(s); i++; i < items.length ? show() : finish(); }));
       };
     }
     function finish() {
-      const ok = res.filter((s) => s === 2).length, part = res.filter((s) => s === 1).length;
-      view.innerHTML = `<div class="card res"><p class="mute">${esc(title)}</p><div class="big">${ar(ok)} / ${ar(items.length)}</div><p>${part ? ar(part) + " جزئياً · " : ""}${ar(items.length - ok - part)} ذهبت إلى دفتر أخطائك</p>
+      const ok = res.filter((s) => s === 2).length, part = res.filter((s) => s === 1).length, lost = items.length - ok - part;
+      view.innerHTML = `<div class="card res"><p class="mute">${esc(title)}</p><div class="big">${ar(ok)} / ${ar(items.length)}</div><p>${part ? ar(part) + " جزئياً · " : ""}${opt.lostT ? opt.lostT(lost) : ar(lost) + " ذهبت إلى دفتر أخطائك"}</p>${opt.foot ? opt.foot() : ""}
         ${A.mode === "classroom" ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
-        <div class="row"><a class="btn" href="#" id="again">جولة أخرى</a><a class="btn ghost" href="${back}">رجوع</a></div></div>`;
+        <div class="row"><a class="btn" href="#" id="again">جولة أخرى</a><a class="btn ghost" href="${back}">${opt.backT || "رجوع"}</a></div></div>`;
       $("#again").onclick = (e) => { e.preventDefault(); route(true); };
       if ($("#gshare")) $("#gshare").onclick = () => GROW.shareCard({ title, pct: (100 * (ok + part / 2)) / items.length, line: ar(ok) + " صح من " + ar(items.length), streak: streak(prog()) });
     }
     show();
+  }
+
+  /* ------------------------- تدريب الوزاريات ------------------------- */
+  // الطالب يختار الفصول (واحداً أو أكثر أو الكل) والنوع (شامل، شرح فقط، مسائل فقط) وربما سنة، فيتدرب على كل ما ورد وزارياً فيها:
+  //  - الشرح: أسئلة بنك الملزمة التي لها سنوات ورود (src)، ومنها الاشتقاقات والنشاطات التي وردت.
+  //  - المسائل: المسائل الوزارية المحلولة في صفحات شرح الواجبات (content/wz، تبنيها tools/build_wz.js): يحلها على الورق ثم يقارن ويقيّم نفسه.
+  // الترتيب: ما لم يُجب عنه بعد أولاً والأكثر وروداً قبل غيره، ثم ما أجابه والأضعف أولاً. والجولة تأخذ من كل فصل مختار بالدور.
+  // السنة تشمل كل دورات السؤال (لا أولها فقط) وما ورد فيها مشابهاً له. فحوصه: tools/tests/wz.test.js
+  const WZP = {}; const wzOf = (ch) => WZP[ch] || (WZP[ch] = A.wz(ch).catch(() => { delete WZP[ch]; return { ch, items: [] }; }));
+  const WZN = { mix: { th: 6, pr: 2 }, th: { th: 10, pr: 0 }, pr: { th: 0, pr: 3 } }; // حجم الجولة لكل نوع
+  const wzData = async (ch) => { const [bk, wz] = await Promise.all([bankOf(ch), wzOf(ch)]); return { th: bk.qs.filter((q) => q.src), pr: wz.items }; };
+  const sitsN = (x) => String(x.src || "").split("·").length;                       // عدد دورات الورود
+  const wzIn = (x, y) => !y || (x.src + "·" + (x.sim || "")).includes(y);
+  // «سؤال شرح واحد»، «سؤالا شرح»، «٥ أسئلة شرح»، «١٢ سؤال شرح»
+  const cntW = (n, one, two, few, sing) => (n === 1 ? one : n === 2 ? two : ar(n) + " " + (n % 100 >= 3 && n % 100 <= 10 ? few : sing));
+  const nTh = (n) => cntW(n, "سؤال شرح واحد", "سؤالا شرح", "أسئلة شرح", "سؤال شرح"), nPr = (n) => cntW(n, "مسألة واحدة", "مسألتان", "مسائل", "مسألة");
+  function wzPick(byCh, n, lvl) { // lvl(x): غير معرَّف لما لم يُجب عنه، وإلا مستواه (الأقل أضعف)
+    const out = [], turn = (lists) => { lists = lists.filter((l) => l.length); let k = Math.floor(Math.random() * (lists.length || 1)); while (out.length < n && lists.some((l) => l.length)) { const l = lists[k++ % lists.length]; if (l.length) out.push(l.shift()); } };
+    const lists = (f, cmp) => Object.keys(byCh).map((ch) => shuffle(byCh[ch].filter(f)).sort(cmp).map((x) => ({ x, ch: +ch })));
+    turn(lists((x) => lvl(x) == null, (a, b) => sitsN(b) - sitsN(a)));
+    turn(lists((x) => lvl(x) != null, (a, b) => lvl(a) - lvl(b) || sitsN(b) - sitsN(a)));
+    return out;
+  }
+  async function pageWz(a, cs, mode, year) {
+    if (a !== "go") return pageWzSetup();
+    const open = await A.chapters(), chs = cs === "all" ? open.slice() : String(cs || "").split(",").map(Number).filter((c, i, l) => open.includes(c) && l.indexOf(c) === i).sort((x, y) => x - y);
+    const N = WZN[mode]; if (!N || !chs.length) return go("#/wz");
+    const y = /^\d{4}$/.test(year || "") ? year : "", p = prog(), th = {}, pr = {};
+    await Promise.all(chs.map(async (ch) => { const d = await wzData(ch); th[ch] = d.th.filter((q) => wzIn(q, y)); pr[ch] = d.pr.filter((x) => wzIn(x, y)); }));
+    const total = (o) => Object.values(o).reduce((n, l) => n + l.length, 0); let nth = N.th, npr = N.pr;
+    if (mode === "mix") { if (!total(pr)) nth = WZN.th.th; if (!total(th)) npr = WZN.pr.pr; } // شامل والاختيار بلا مسائل (أو بلا شرح): جولة كاملة من الموجود
+    const items = wzPick(th, nth, (q) => p.m[q.id]).map(({ x, ch }) => ({ q: x, ch })).concat(wzPick(pr, npr, (x) => p.wz[x.id]).map(({ x, ch }) => ({ w: x, ch })));
+    const title = "وزاريات " + (chs.length === 1 ? chN(chs[0]) : chs.length === open.length ? "كل الفصول" : "الفصول: " + chs.map((c) => ORD[c]).join("، ")) + (y ? " · " + ar(y) : "");
+    if (!items.length) { view.innerHTML = `<p><a href="#/wz">→ تغيير الاختيار</a></p><h1>${esc(title)}</h1><div class="card"><p>لا أسئلة وزارية بهذا الاختيار. جرّب فصولاً أخرى أو «كل السنوات».</p></div>`; return; }
+    const foot = () => { const pp = prog(); let n = 0, d = 0;
+      if (mode !== "pr") Object.values(th).forEach((l) => l.forEach((q) => { n++; if (pp.m[q.id] != null) d++; }));
+      if (mode !== "th") Object.values(pr).forEach((l) => l.forEach((x) => { n++; if (pp.wz[x.id] != null) d++; }));
+      return `<p class="small mute" style="margin-bottom:4px">أجبت عن ${ar(d)} من ${ar(n)} في اختيارك</p><div class="bar"><i style="width:${(100 * d) / n}%"></i></div>`; };
+    runCards(items, title, "#/wz", { chName: chs.length > 1, backT: "تغيير الاختيار", foot, lostT: (n) => (!n ? "لم يفتك شيء" : n === 1 ? "واحد لم تعرفه: يعود إليك في جولة قادمة" : ar(n) + " لم تعرفها: تعود إليك في جولة قادمة") });
+  }
+  async function pageWzSetup() {
+    const [idx, open] = await Promise.all([index(), A.chapters()]); const chs = idx.filter((c) => open.includes(c.ch)), data = {};
+    await Promise.all(chs.map(async (c) => { data[c.ch] = await wzData(c.ch); }));
+    const years = new Set(); Object.values(data).forEach((d) => d.th.concat(d.pr).forEach((x) => ((x.src + "·" + (x.sim || "")).match(/\d{4}/g) || []).forEach((y) => years.add(y))));
+    // آخر اختيار للطالب، وإلا الفصول التي قال في اختبار المستوى إنه درسها
+    const p0 = prog(), sel = p0.wzSel || {}, studied = p0.place && p0.place.kind === "studied" ? p0.place.upto || [] : [];
+    const pre = (sel.chs || studied).filter((c) => open.includes(c)); let mode = WZN[sel.mode] ? sel.mode : "mix";
+    view.innerHTML = `<p><a href="#/train">→ التدريب</a></p><h1>تدريب الوزاريات</h1>
+      <p class="mute">كل ما ورد في الامتحانات الوزارية من الفصول التي تختارها. يبدأ بالأكثر تكراراً، ولا يعيد عليك سؤالاً أجبته حتى تنتهي من الجديد.</p>
+      <div class="card"><h3 style="margin-top:0">١. الفصول</h3>
+        <div class="chk" id="wchs"><label class="all"><input type="checkbox" id="wall"> <b>كل الفصول</b></label>
+          ${chs.map((c) => `<label><input type="checkbox" name="wc" value="${c.ch}"${pre.includes(c.ch) ? " checked" : ""}> <span class="wct"><b>${chN(c.ch)}: ${esc(c.title)}</b><small>${ar(data[c.ch].th.length)} شرح · ${nPr(data[c.ch].pr.length)}</small></span></label>`).join("")}</div>
+        <h3>٢. النوع</h3><div class="seg" id="wmode">${MODES.map(([v, t]) => `<a href="#" data-v="${v}"${v === mode ? ' class="on"' : ""}>${t}</a>`).join("")}</div>
+        <h3>٣. السنة <small class="mute">(اختياري)</small></h3>
+        <select id="wyear" aria-label="السنة"><option value="">كل السنوات</option>${[...years].sort().reverse().map((y) => `<option value="${y}"${sel.y === y ? " selected" : ""}>${ar(y)}</option>`).join("")}</select>
+        <p class="small" id="wsum" style="margin:14px 0 6px"></p><div class="bar" id="wbar"><i></i></div>
+        <button class="btn block" id="wgo" style="margin-top:14px">ابدأ التدريب</button></div>`;
+    const boxes = [...view.querySelectorAll("#wchs input[name=wc]")], pick = () => boxes.filter((x) => x.checked).map((x) => +x.value);
+    let n = 0;
+    function sum() {
+      const cs = pick(), y = $("#wyear").value, pp = prog(); let nth = 0, npr = 0, done = 0;
+      cs.forEach((ch) => { const d = data[ch];
+        if (mode !== "pr") d.th.forEach((q) => { if (wzIn(q, y)) { nth++; if (pp.m[q.id] != null) done++; } });
+        if (mode !== "th") d.pr.forEach((x) => { if (wzIn(x, y)) { npr++; if (pp.wz[x.id] != null) done++; } }); });
+      n = nth + npr; $("#wall").checked = cs.length === boxes.length; boxes.forEach((x) => x.closest("label").classList.toggle("on", x.checked));
+      $("#wsum").innerHTML = !cs.length ? "اختر الفصول التي تريد التدرب على وزارياتها." : !n ? "لا أسئلة وزارية بهذا الاختيار." :
+        `في اختيارك ${[nth ? `<b id="wnth">${nTh(nth)}</b>` : "", npr ? `<b id="wnpr">${nPr(npr)}</b>` : ""].filter(Boolean).join(" و")} مما ورد وزارياً${done ? `، أجبت عن <b id="wdone">${ar(done)}</b> منها` : ""}.`;
+      $("#wbar").hidden = !n; $("#wbar i").style.width = (n ? (100 * done) / n : 0) + "%";
+    }
+    boxes.forEach((x) => (x.onchange = sum)); $("#wyear").onchange = sum;
+    $("#wall").onchange = (e) => { boxes.forEach((x) => (x.checked = e.target.checked)); sum(); };
+    view.querySelectorAll("#wmode a").forEach((a) => (a.onclick = (e) => { e.preventDefault(); mode = a.dataset.v; view.querySelectorAll("#wmode a").forEach((x) => x.classList.toggle("on", x === a)); sum(); }));
+    $("#wgo").onclick = () => {
+      const cs = pick(), y = $("#wyear").value; if (!cs.length) return toast("اختر فصلاً واحداً على الأقل"); if (!n) return toast("لا أسئلة وزارية بهذا الاختيار");
+      const pp = prog(); pp.wzSel = { chs: cs, mode, y }; saveP(pp);
+      go("#/wz/go/" + (cs.length === boxes.length && cs.length > 1 ? "all" : cs.join(",")) + "/" + mode + "/" + (y || "all"));
+    };
+    sum();
   }
 
   /* ------------------------- المختبر ------------------------- */
@@ -620,17 +711,15 @@
   async function pageTrain() {
     const open = await A.chapters(), p = prog();
     const due = Object.values(p.box).filter((b) => b.due <= day() && open.includes(b.ch)).length, wrong = Object.entries(p.wrong).filter(([k, c]) => !k.startsWith("m") && open.includes(c)).length;
-    const years = {}; for (const ch of open) { const b = await bankOf(ch); b.qs.forEach((q) => { const y = (/^\d{4}/.exec(q.src || "") || [])[0]; if (y) years[y] = (years[y] || 0) + 1; }); }
     view.innerHTML = `<h1>التدريب</h1><div class="seg"><a href="#/train" class="on">تدرّب</a><a href="#/exams">الامتحانات</a></div>
+      <a class="act wzgo" href="#/wz">${IC.exam}<span><b>تدريب الوزاريات</b><span>كل ما ورد في الامتحانات الوزارية من الفصول التي تختارها: شرح أو مسائل أو شامل</span></span></a>
       <div class="tiles">
         <a class="tile" href="#/problems">${IC.calc}<b>مسائل بتصحيح فوري</b><small>أرقام مختلفة لكل طالب، مع تلميحات متدرجة</small></a>
         <a class="tile" href="#/quiz/mix/mcq">${IC.bolt}<b>اختبار سريع</b><small>عشرة أسئلة اختيار من كل الفصول المفتوحة</small></a>
         <a class="tile" href="#/practice/due">${IC.cards}<b>البطاقات</b><small>${due ? ar(due) + " بطاقة حان وقتها" : "التعاريف والتعاليل تعود في وقتها"}</small></a>
         <a class="tile" href="#/practice/wrong">${IC.note}<b>دفتر أخطائي</b><small>${wrong ? ar(wrong) + " سؤالاً تنتظرك" : "يمتلئ تلقائياً من أخطائك"}</small></a>
         <a class="tile" href="#/path">${IC.path}<b>حسب الموضوع</b><small>اختر الفصل ثم الموضوع</small></a>
-      </div>
-      <h2>الأسئلة الوزارية حسب السنة</h2>
-      ${Object.keys(years).length ? `<div class="chips">${Object.keys(years).sort().reverse().map((y) => `<a class="pill" style="color:var(--pu2);text-decoration:none" href="#/practice/wz/${y}">${ar(y)} · ${ar(years[y])}</a>`).join("")}</div>` : `<p class="mute">لا أسئلة وزارية في الفصول المفتوحة بعد.</p>`}`;
+      </div>`;
   }
   async function pageExams() {
     const [idx, open, atts] = await Promise.all([index(), A.chapters(), A.myAttempts()]);
@@ -1302,6 +1391,7 @@
         case "practice": return await pagePractice(P1, P2);
         case "lab": return await pageLab(P1);
         case "train": return await pageTrain();
+        case "wz": return await pageWz(parts[1], P2, parts[3], parts[4]);
         case "problems": return await pageProblems();
         case "prob": return await pageProb(+parts[1], P2, decodeURIComponent(parts[3] || ""));
         case "exams": return await pageExams();

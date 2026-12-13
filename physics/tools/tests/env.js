@@ -24,6 +24,7 @@ module.exports = async function (ROOT) {
     await ctx.addInitScript((s) => { if (!sessionStorage.getItem('__seeded')) { sessionStorage.setItem('__seeded', '1'); for (const k in s) localStorage.setItem(k, s[k]); } }, store);
     if (opt.init) await ctx.addInitScript(opt.init);
     const pg = await ctx.newPage(); pg.errors = []; pg.on('pageerror', (e) => pg.errors.push(String(e.message)));
+    if (process.env.KANZ_WAIT) pg.setDefaultTimeout(+process.env.KANZ_WAIT); // مهلة انتظار أقصر (بالملي ثانية) عند كتابة فحص جديد يُنتظر فشله
     pg.go = async (hash) => { await pg.goto(base + (hash || '')); await pg.waitForSelector('#view > *'); return pg; };
     return pg;
   }
