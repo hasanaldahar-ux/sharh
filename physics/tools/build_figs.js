@@ -4,7 +4,7 @@
 //   afig = الشكل الذي يذكره الجواب النموذجي أو يجاور السؤال في الملزمة، يظهر مع الجواب
 // ويكتب كل شكل مستعمل في physics/content/figs/<الفصل>-<رقم الشكل>.svg
 // التشغيل: node physics/tools/build_figs.js   (يحتاج playwright)   |   --report يطبع الربط بلا كتابة
-const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { applyBank } = require('./bank_opts.js');
 const ROOT = path.resolve(__dirname, '..', '..'), PHYS = path.join(ROOT, 'physics'), OUT = path.join(PHYS, 'content', 'figs');
 const REPORT = process.argv.includes('--report');
 const TAGS = ['فكّر', 'النوع a', 'النوع b', 'النوع c', 'النوع d', 'سؤال', 'تعريف', 'علل', 'ماذا يحصل', 'علام يعتمد', 'قارن', 'صح/خطأ', 'ما الفائدة', 'ارسم', 'اختر', 'اشتق', 'نشاط'];
@@ -181,7 +181,7 @@ const cites = (t) => [...t.matchAll(CITE)].flatMap((m) => labels('(' + m[1] + ')
     let svg = src ? src.svg : fs.readFileSync(xf, 'utf8').trim(); if (ALIAS[k]) { const cap = 'الشكل (' + k.split('-').slice(1).join('-') + ')'; svg = svg.replace(/data-cap="[^"]*"/, `data-cap="${cap}"`).replace(/aria-label="[^"]*"/, `aria-label="${cap}"`); }
     fs.writeFileSync(path.join(OUT, k + '.svg'), svg); bytes += svg.length;
   }
-  for (const ch in banks) fs.writeFileSync(path.join(PHYS, 'content', 'bank', `ch${ch}.json`), JSON.stringify(banks[ch]));
+  for (const ch in banks) { applyBank(banks[ch]); fs.writeFileSync(path.join(PHYS, 'content', 'bank', `ch${ch}.json`), JSON.stringify(banks[ch])); } // خيارات «اختر» بلا ما يكشف الجواب (bank_opts.js)
   for (const ch in mcqs) fs.writeFileSync(path.join(PHYS, 'content', `ch${ch}.json`), JSON.stringify(mcqs[ch]));
   console.log(`كُتب ${need.size} شكلاً (${Math.round(bytes / 1024)} KB) في ${path.relative(ROOT, OUT)}`);
 })();
