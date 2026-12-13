@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (25)" viewBox="0 0 262 214" style="direction:ltr" data-w="184" data-cap="الشكل (25)" role="img">
+<defs>
+<linearGradient id="g1b_cuAtB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9C46B"/><stop offset="1" stop-color="#C9760A"/></linearGradient>
+<linearGradient id="g1b_mnAtB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9408A"/><stop offset="1" stop-color="#8E1650"/></linearGradient>
+<linearGradient id="g1b_msAtB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5B8DEF"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
+<marker id="g1b_mfAtB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#0E8FDD"/></marker>
+<marker id="g1b_mbAtB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0.5 L9.5 5 L0 9.5 Z" fill="#1D4ED8"/></marker>
+<marker id="g1b_mvAtB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0.5 L9.5 5 L0 9.5 Z" fill="#0E9F8E"/></marker>
+<marker id="g1b_miAtB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2E1065"/></marker>
+</defs>
+<rect x="70" y="8" width="30" height="28" rx="3" fill="url(#g1b_msAtB)" stroke="#2E1065" stroke-width="1"/>
+<rect x="70" y="36" width="30" height="28" rx="3" fill="url(#g1b_mnAtB)" stroke="#2E1065" stroke-width="1"/>
+<text x="85" y="27" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#FFFFFF">S</text>
+<text x="85" y="55" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#FFFFFF">N</text>
+<path d="M50 14 V54" stroke="#0E9F8E" stroke-width="2.8" fill="none" marker-end="url(#g1b_mvAtB)"/>
+<text x="33" y="40" font-family="Georgia, serif" font-size="13" font-style="italic" font-weight="700" fill="#0B7D70">v</text>
+<path d="M33 28 H41 M41 28 l-3 -2 M41 28 l-3 2" stroke="#0B7D70" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="136" y="56" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="9.5" font-weight="700" fill="#0B6FB0">المجال الخارجي</text>
+<text x="170" y="56" font-family="Georgia, serif" font-size="12" font-style="italic" font-weight="700" fill="#0B6FB0">B</text>
+<path d="M169 45 H178 M178 45 l-3 -2 M178 45 l-3 2" stroke="#0B6FB0" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M19 142 A66 16 0 0 1 151 142" stroke="url(#g1b_cuAtB)" stroke-width="5" fill="none"/>
+<g stroke="#0E8FDD" stroke-width="1.6" fill="none"><path d="M78 64 L22 198" marker-end="url(#g1b_mfAtB)"/><path d="M82 64 L54 202" marker-end="url(#g1b_mfAtB)"/><path d="M88 64 L116 202" marker-end="url(#g1b_mfAtB)"/><path d="M92 64 L148 198" marker-end="url(#g1b_mfAtB)"/></g>
+<path d="M85 194 V100" stroke="#1D4ED8" stroke-width="3.6" fill="none" marker-end="url(#g1b_mbAtB)"/>
+<path d="M19 142 A66 16 0 0 0 151 142" stroke="url(#g1b_cuAtB)" stroke-width="5" fill="none"/>
+<path d="M52 170 Q85 181 116 171" stroke="#2E1065" stroke-width="1.8" fill="none" marker-end="url(#g1b_miAtB)"/>
+<text x="40" y="182" font-family="Georgia, serif" font-size="13" font-style="italic" font-weight="700" fill="#2E1065">I</text>
+<text x="85" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-style="italic" font-weight="700" fill="#1D4ED8">B<tspan font-size="8" dy="3">ind</tspan></text>
+<text x="30" y="110" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="9" font-weight="700" fill="#4C1D95">الوجه القريب</text>
+<circle cx="14" cy="124" r="8" fill="#FFFFFF" stroke="#C02672" stroke-width="1.4"/>
+<text x="14" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#C02672">N</text>
+<text x="212" y="76" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="9.5" font-weight="700" fill="#2E1065">عكس عقارب الساعة</text>
+<path d="M239.6 98.9 A36 36 0 0 0 184.4 98.9" stroke="#2E1065" stroke-width="1.8" fill="none" marker-end="url(#g1b_miAtB)"/>
+<circle cx="212" cy="122" r="26" fill="#FFF9EC" stroke="url(#g1b_cuAtB)" stroke-width="4.5"/>
+<text x="212" y="131" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#C02672">N</text>
+<text x="212" y="170" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="9" font-weight="600" fill="#4C1D95">الوجه كما يُرى</text>
+<text x="212" y="183" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="9" font-weight="600" fill="#4C1D95">من جهة المغناطيس</text>
+</svg>

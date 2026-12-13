@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (22)" viewBox="0 0 250 170" style="direction:ltr" data-w="176" data-cap="الشكل (22)" role="img">
+<rect x="8" y="90" width="234" height="74" fill="#DCEBFA"/>
+<path d="M8 90 H242" stroke="#2563EB" stroke-width="1.6"/>
+<path d="M130 14 V160" stroke="#8B7FB8" stroke-width="0.9" stroke-dasharray="3 3"/>
+<path d="M226 18 L130 90 L34 18 M130 90 L84 152" fill="none" stroke="#E8930C" stroke-width="2"/>
+<g stroke="#2E1065" stroke-width="1.1"><path d="M210 30 l12 0 M216 22 l0 16 M209 25 l14 10 M209 35 l14 -10"/></g>
+<g fill="#2E1065"><circle cx="106" cy="72" r="2"/><circle cx="90" cy="60" r="2"/><circle cx="74" cy="48" r="2"/><circle cx="58" cy="36" r="2"/><circle cx="115" cy="110" r="1.8"/><circle cx="101" cy="129" r="1.8"/></g>
+<g stroke="#2E1065" stroke-width="1.2"><path d="M117 122 l8 6 M103 141 l8 6"/></g>
+<path d="M130 70 A20 20 0 0 1 146 78" fill="none" stroke="#D61F4B" stroke-width="1.2"/>
+<path d="M122 84 L116 92 L124 98" fill="none" stroke="#2E1065" stroke-width="1"/>
+<text x="138" y="64" font-family="Georgia, serif" font-size="10" font-style="italic" font-weight="700" fill="#D61F4B">θ<tspan font-size="7" dy="2">p</tspan></text>
+<text x="92" y="100" font-family="Georgia, serif" font-size="9" font-weight="700" fill="#2E1065">90°</text>
+<text x="242" y="11" text-anchor="end" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">ضوء غير مستقطب ساقط</text>
+<text x="8" y="11" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">ضوء مستقطب منعكس</text>
+<text x="236" y="84" text-anchor="end" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#D61F4B">زاوية بروستر</text>
+<text x="12" y="84" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2563EB">هواء</text>
+<text x="12" y="104" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2563EB">ماء</text>
+<text x="146" y="142" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">ضوء نافذ (منكسر)</text>
+<text x="146" y="155" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">ومستقطب جزئيا</text>
+</svg>

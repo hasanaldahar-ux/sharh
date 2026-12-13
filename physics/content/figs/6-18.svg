@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (18)" viewBox="0 0 300 150" style="direction:ltr" data-w="200" data-cap="الشكل (18)" role="img">
+<defs><marker id="g13_mk6B04atB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<g transform="translate(96 30) rotate(-30)"><rect x="0" y="-8" width="34" height="16" rx="3" fill="#7DD3FC" stroke="#0369A1" stroke-width="0.8"/><rect x="34" y="-10" width="8" height="20" fill="#0EA5E9" stroke="#0369A1" stroke-width="0.8"/></g>
+<path d="M0 0 q3 -5 6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 l6 0" transform="translate(20 28) rotate(45)" fill="none" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#g13_mk6B04atB)"/>
+<circle cx="66" cy="78" r="5" fill="#1E3A8A"/>
+<path d="M72 78 H112" stroke="#B91C1C" stroke-width="1.4" marker-end="url(#g13_mk6B04atB)"/>
+<g transform="translate(246 30) rotate(-30)"><rect x="0" y="-8" width="34" height="16" rx="3" fill="#7DD3FC" stroke="#0369A1" stroke-width="0.8"/><rect x="34" y="-10" width="8" height="20" fill="#0EA5E9" stroke="#0369A1" stroke-width="0.8"/></g>
+<path d="M0 0 q3 -4 6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 l6 0" transform="translate(198 70) rotate(-42)" fill="none" stroke="#C2410C" stroke-width="1.2" marker-end="url(#g13_mk6B04atB)"/>
+<circle cx="192" cy="76" r="5" fill="#1E3A8A"/>
+<path d="M195 81 L226 116" stroke="#B91C1C" stroke-width="1.4" marker-end="url(#g13_mk6B04atB)"/>
+<path d="M150 6 V128" stroke="#C4B5FD" stroke-width="1" stroke-dasharray="3 3"/>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="70" y="12">(a) قبل التصادم</text><text x="100" y="58">فوتون ساقط</text><text x="66" y="98">الكترون</text><text x="222" y="12">(b) بعد التصادم</text><text x="268" y="70">فوتون مستطار</text><text x="250" y="122">الكترون مرتد</text><text x="150" y="145" fill="#4C1D95">شكل (18)</text></g>
+</svg>

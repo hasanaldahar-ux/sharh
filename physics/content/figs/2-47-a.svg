@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (47-a)" viewBox="360 0 180 160" style="direction:ltr" data-w="124" data-cap="الشكل (47-a)" role="img">
+<defs>
+<marker id="g1q_ma35atB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#2E1065"/></marker>
+<marker id="g1q_mc35atB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#6D28D9"/></marker>
+<marker id="g1q_mf35atB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2563EB"/></marker>
+<g id="g1q_coil35atB">
+<rect x="34" y="42" width="112" height="28" rx="12" fill="#FBE3B5" stroke="#C9760A" stroke-width="1.2"/>
+<path d="M52 39 L67 73 M67 39 L82 73 M82 39 L97 73 M97 39 L112 73 M112 39 L127 73" fill="none" stroke="#8B7FB8" stroke-width="1.1" stroke-dasharray="2 2"/>
+<g fill="none" stroke="#2E1065" stroke-width="1.7" stroke-linecap="round"><path d="M52 73 a7 17 0 0 1 0 -34"/><path d="M67 73 a7 17 0 0 1 0 -34"/><path d="M82 73 a7 17 0 0 1 0 -34"/><path d="M97 73 a7 17 0 0 1 0 -34"/><path d="M112 73 a7 17 0 0 1 0 -34"/><path d="M127 73 a7 17 0 0 1 0 -34 a7 17 0 0 1 7 17 V112"/><path d="M52 73 V112"/></g>
+<path d="M22 84 V110" stroke="#6D28D9" stroke-width="2" marker-end="url(#g1q_mc35atB)"/>
+<path d="M158 110 V84" stroke="#6D28D9" stroke-width="2" marker-end="url(#g1q_mc35atB)"/>
+</g>
+</defs>
+<path d="M180 8 V150 M360 8 V150" stroke="#C4B1EE" stroke-width="1" stroke-dasharray="3 3"/>
+<g>
+<use href="#g1q_coil35atB"/>
+<path d="M48 24 H128" stroke="#2E1065" stroke-width="1.3" marker-start="url(#g1q_ma35atB)" marker-end="url(#g1q_ma35atB)"/>
+<text x="90" y="17" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" font-weight="700" fill="#2E1065">ε<tspan font-size="8.5" dy="2">ind</tspan></text>
+<text x="36" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#D61F4B">+</text>
+<text x="142" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">−</text>
+<text x="90" y="92" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">تيار متناقص</text>
+<text x="62" y="106" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-style="italic" font-weight="700" fill="#2E1065">I</text>
+<path d="M56 122 H124" stroke="#2E1065" stroke-width="1.3" marker-start="url(#g1q_ma35atB)" marker-end="url(#g1q_ma35atB)"/>
+<text x="90" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-style="italic" font-weight="700" fill="#2E1065">V<tspan font-size="8.5" dy="2">applied</tspan></text>
+<text x="40" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">−</text>
+<text x="140" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#D61F4B">+</text>
+<text x="90" y="148" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#6D28D9">تيار متناقص (3)</text>
+</g>
+<g transform="translate(180 0)">
+<use href="#g1q_coil35atB"/>
+<path d="M48 24 H128" stroke="#2E1065" stroke-width="1.3" marker-start="url(#g1q_ma35atB)" marker-end="url(#g1q_ma35atB)"/>
+<text x="90" y="17" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" font-weight="700" fill="#2E1065">ε<tspan font-size="8.5" dy="2">ind</tspan></text>
+<text x="36" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">−</text>
+<text x="142" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#D61F4B">+</text>
+<text x="90" y="92" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">تيار متزايد</text>
+<text x="62" y="106" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-style="italic" font-weight="700" fill="#2E1065">I</text>
+<text x="124" y="106" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-style="italic" font-weight="700" fill="#2E1065">I</text>
+<path d="M56 122 H124" stroke="#2E1065" stroke-width="1.3" marker-start="url(#g1q_ma35atB)" marker-end="url(#g1q_ma35atB)"/>
+<text x="90" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-style="italic" font-weight="700" fill="#2E1065">V<tspan font-size="8.5" dy="2">applied</tspan></text>
+<text x="40" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">−</text>
+<text x="140" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#D61F4B">+</text>
+<text x="90" y="148" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#6D28D9">تيار متزايد (2)</text>
+</g>
+<g transform="translate(360 0)">
+<g fill="none" stroke="#2563EB" stroke-width="1.3"><path d="M166 48 H16" marker-end="url(#g1q_mf35atB)"/><path d="M166 56 H16" marker-end="url(#g1q_mf35atB)"/><path d="M166 64 H16" marker-end="url(#g1q_mf35atB)"/></g>
+<use href="#g1q_coil35atB"/>
+<g fill="none" stroke="#2563EB" stroke-width="1.3" opacity="0.85"><path d="M166 48 H16"/><path d="M166 56 H16"/><path d="M166 64 H16"/></g>
+<text x="90" y="20" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" font-weight="700" fill="#2E1065">ε<tspan font-size="8.5" dy="2">ind</tspan><tspan dy="-2"> = 0</tspan></text>
+<text x="100" y="92" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">التيار ثابت</text>
+<text x="76" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#2E1065">Φ<tspan font-size="8.5" dy="2">B</tspan></text>
+<text x="96" y="126" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#C02672">ثابت المقدار</text>
+<text x="90" y="148" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#6D28D9">تيار ثابت (1)</text>
+</g>
+</svg>

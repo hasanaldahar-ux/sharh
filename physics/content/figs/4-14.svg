@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (14)" viewBox="0 0 250 150" style="direction:ltr" data-w="200" data-cap="الشكل (14)" role="img">
+<path d="M10 78 H150" stroke="#A3A31A" stroke-width="5"/>
+<path d="M60 14 V72" stroke="#2E1065" stroke-width="3"/><path d="M54 72 H66" stroke="#2E1065" stroke-width="1.5"/>
+<path d="M60 84 V142" stroke="#2E1065" stroke-width="2" stroke-dasharray="3 3"/>
+<text x="118" y="70" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2563EB">مستوى الارض</text>
+<text x="112" y="104" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#D61F4B">الشكل التصوري</text><text x="112" y="117" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#D61F4B">للقطب الثاني للهوائي</text>
+<path d="M200 16 V140" stroke="#2E1065" stroke-width="2"/>
+<path d="M200 16 Q160 78 200 140" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+<path d="M234 16 Q204 50 200 78 Q204 106 234 140" fill="none" stroke="#E8930C" stroke-width="1.8"/>
+<circle cx="200" cy="78" r="8" fill="#FFFFFF" stroke="#2E1065" stroke-width="1.2"/><text x="200" y="82" text-anchor="middle" font-family="Georgia, serif" font-size="9" font-weight="700" fill="#2E1065">S</text>
+<g font-family="Georgia, serif" font-size="10" font-style="italic" font-weight="700"><text x="226" y="14" fill="#B86A00">V<tspan font-size="7" dy="2">max</tspan></text><text x="150" y="82" fill="#2563EB">I<tspan font-size="7" dy="2">max</tspan></text></g>
+</svg>

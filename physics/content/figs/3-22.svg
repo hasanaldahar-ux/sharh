@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-nb="1" aria-label="الشكل (22)" viewBox="0 0 240 160" style="direction:ltr;overflow:visible" data-w="186" data-cap="الشكل (22)" role="img">
+<defs><marker id="g2x_mk3B02htB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<path d="M78 130 V14" stroke="#2563EB" stroke-width="1.8" marker-end="url(#g2x_mk3B02htB)"/><path d="M78 130 H222" stroke="#2563EB" stroke-width="1.8" marker-end="url(#g2x_mk3B02htB)"/>
+<path d="M88 40 C90 96, 110 120, 170 122" fill="none" stroke="#2E1065" stroke-width="1.8"/>
+<path d="M150 72 Q126 80 118 100" fill="none" stroke="#2E1065" stroke-width="1.1" marker-end="url(#g2x_mk3B02htB)"/>
+<text x="46" y="24" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="11.6" fill="#2E1065">رادة السعة</text>
+<g font-family="Georgia, serif" font-size="12.9" font-style="italic" font-weight="700" fill="#2E1065"><text x="38" y="38">X<tspan font-size="9" dy="2.6">C</tspan></text><text x="156" y="68">(X<tspan font-size="9" dy="2.6">C</tspan><tspan dy="-2.6"> ∝ 1/f)</tspan></text><text x="198" y="94">C</text><text x="166" y="150">f</text></g>
+<text x="174" y="94" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="11.6" fill="#2E1065">بثبوت</text>
+<text x="196" y="150" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="11.6" fill="#2E1065">التردد</text>
+</svg>

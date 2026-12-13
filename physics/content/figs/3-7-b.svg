@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-nb="1" aria-label="الشكل (7-b)" viewBox="0 0 240 84" style="direction:ltr;overflow:visible" data-w="171" data-cap="الشكل (7-b)" role="img">
+<defs><marker id="g2f_mk3B01ftB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<path d="M22 14 V74" stroke="#2E1065" stroke-width="1.2"/>
+<path d="M22 50 H222" stroke="#2E1065" stroke-width="1.1" marker-end="url(#g2f_mk3B01ftB)"/>
+<path d="M22 50 H150" stroke="#D61F4B" stroke-width="2.8" marker-end="url(#g2f_mk3B01ftB)"/>
+<path d="M22 50 H96" stroke="#2563EB" stroke-width="2.8" marker-end="url(#g2f_mk3B01ftB)"/>
+<g font-family="Georgia, serif" font-size="15.4" font-style="italic" font-weight="700"><text x="82" y="40" fill="#2563EB">I<tspan font-size="10.5" dy="2.8">m</tspan></text><text x="134" y="40" fill="#D61F4B">V<tspan font-size="10.5" dy="2.8">m</tspan></text></g>
+<text x="200" y="68" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="12.6" fill="#2E1065">المحور X</text>
+<text x="190" y="16" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="13.3" fill="#2E1065">المخطط الاتجاهي</text>
+</svg>

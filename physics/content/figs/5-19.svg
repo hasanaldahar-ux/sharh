@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (19)" viewBox="0 0 290 130" style="direction:ltr" data-w="245" data-cap="الشكل (19)" role="img">
+<defs><marker id="gh_mk5B04ctB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<path d="M6 64 H282" stroke="#2E1065" stroke-width="1" marker-end="url(#gh_mk5B04ctB)"/>
+<polygon points="36,34 72,20 72,92 36,106" fill="#7C9CC4" fill-opacity="0.75" stroke="#475569" stroke-width="0.8"/>
+<g stroke="#DC2626" stroke-width="1" marker-end="url(#gh_mk5B04ctB)"><path d="M54 63 V40"/><path d="M54 63 V86"/><path d="M54 63 L68 52"/><path d="M54 63 L40 74"/><path d="M54 63 L68 72"/><path d="M54 63 L40 54"/></g>
+<ellipse cx="148" cy="64" rx="16" ry="36" fill="#F5B98F" stroke="#C2410C" stroke-width="0.8"/>
+<path d="M148 30 V98" stroke="#2E1065" stroke-width="1" stroke-dasharray="3 2"/>
+<path d="M148 30 V14 H160" stroke="#2E1065" stroke-width="0.8" fill="none"/>
+<polygon points="222,34 258,20 258,92 222,106" fill="#7C9CC4" fill-opacity="0.75" stroke="#475569" stroke-width="0.8"/>
+<g stroke="#DC2626" stroke-width="1.2" marker-end="url(#gh_mk5B04ctB)"><path d="M240 63 V38"/><path d="M240 63 V88"/></g>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="182" y="17">محور النفاذ</text><text x="100" y="44">خط انتشار</text><text x="100" y="55">الموجة</text><text x="148" y="113">مستقطب</text><text x="54" y="122">ضوء غير مستقطب</text><text x="240" y="122">ضوء مستقطب استوائياً</text></g>
+</svg>

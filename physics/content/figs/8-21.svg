@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (21)" viewBox="0 0 200 160" style="direction:ltr" data-w="138" data-cap="الشكل (21)" role="img">
+<defs><marker id="g2c_mk8B04atB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#D61F4B"/></marker><marker id="g2c_mk8B04btB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2E1065"/></marker></defs>
+<path d="M10 84 q4 -6 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 L80 84" fill="none" stroke="#D61F4B" stroke-width="1.5" marker-end="url(#g2c_mk8B04atB)"/>
+<path d="M92 84 H190" stroke="#2E1065" stroke-width="0.9" stroke-dasharray="6 4"/>
+<circle cx="92" cy="84" r="7" fill="#FFFFFF" stroke="#2E1065" stroke-width="1.3"/>
+<path d="M98 76 l4 -2 l2 -6 l4 -2 l2 -6 l4 -2 l2 -6 l4 -2 l2 -6 l4 -2 l2 -6 l4 -2 L140 18" fill="none" stroke="#D61F4B" stroke-width="1.5" marker-end="url(#g2c_mk8B04atB)"/>
+<path d="M97 90 L138 140" stroke="#2E1065" stroke-width="1.2" stroke-dasharray="5 3"/>
+<circle cx="130" cy="130" r="5" fill="#111111"/>
+<path d="M134 135 L146 150" stroke="#2E1065" stroke-width="1.3" marker-end="url(#g2c_mk8B04btB)"/>
+<path d="M122 84 A30 30 0 0 0 110 60" fill="none" stroke="#2E1065" stroke-width="1"/>
+<g font-family="Georgia, serif" font-weight="700" fill="#2E1065"><text x="36" y="102" font-size="12" font-style="italic">λ</text><text x="146" y="44" font-size="12" font-style="italic">λ′</text><text x="124" y="72" font-size="10" font-style="italic">θ</text></g>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="40" y="70">فوتون ساقط</text><text x="150" y="14">فوتون مستطار</text><text x="166" y="68">زاوية الاستطارة</text><text x="80" y="104">الهدف</text><text x="166" y="130">الكترون حر</text></g>
+</svg>

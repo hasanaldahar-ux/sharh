@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (13)" viewBox="0 0 120 120" style="direction:ltr" data-w="100" data-cap="الشكل (13)" role="img">
+<defs><radialGradient id="g10_gr6B03dtB"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E5E7EB"/><stop offset="1" stop-color="#1E1B3A"/></radialGradient></defs>
+<rect x="4" y="4" width="112" height="112" rx="6" fill="#1E1B3A"/>
+<circle cx="60" cy="60" r="24" fill="url(#g10_gr6B03dtB)"/>
+<g fill="none" stroke="#E5E7EB"><circle cx="60" cy="60" r="31" stroke-width="2"/><circle cx="60" cy="60" r="36" stroke-width="1.6"/><circle cx="60" cy="60" r="46" stroke-width="1.2"/></g>
+</svg>

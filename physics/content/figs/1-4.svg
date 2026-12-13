@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (4)" viewBox="0 0 330 190" style="direction:ltr" data-w="261" data-cap="الشكل (4)" role="img">
+<defs><marker id="g1_mk1B01dtB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#6D28D9"/></marker></defs>
+<text x="165" y="13" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#8A5200">المجال غير منتظم عند الحافات (يُهمل)</text>
+<path d="M116 84 H22 V174 H158 M172 174 H308 V84 H226" fill="none" stroke="#2E1065" stroke-width="1.8"/>
+<path d="M158 165 V183" stroke="#2E1065" stroke-width="1.8"/><path d="M172 169 V179" stroke="#2E1065" stroke-width="4"/>
+<text x="182" y="187" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#2E1065">ΔV</text>
+<polygon points="104,46 124,34 124,122 104,134" fill="#F2B84B" stroke="#8A5200" stroke-width="1.2"/>
+<polygon points="206,46 226,34 226,122 206,134" fill="#7C3AED" stroke="#2E1065" stroke-width="1.2"/>
+<g font-family="Georgia, serif" font-size="12" font-weight="700" text-anchor="middle"><text x="114" y="56" fill="#8A5200">+</text><text x="114" y="73" fill="#8A5200">+</text><text x="114" y="90" fill="#8A5200">+</text><text x="114" y="107" fill="#8A5200">+</text><text x="114" y="124" fill="#8A5200">+</text><text x="216" y="54" fill="#FFFFFF">−</text><text x="216" y="71" fill="#FFFFFF">−</text><text x="216" y="88" fill="#FFFFFF">−</text><text x="216" y="105" fill="#FFFFFF">−</text><text x="216" y="122" fill="#FFFFFF">−</text></g>
+<g stroke="#6D28D9" stroke-width="1.6"><path d="M128 48 H202" marker-end="url(#g1_mk1B01dtB)"/><path d="M128 65 H202" marker-end="url(#g1_mk1B01dtB)"/><path d="M128 82 H202" marker-end="url(#g1_mk1B01dtB)"/><path d="M128 99 H202" marker-end="url(#g1_mk1B01dtB)"/><path d="M128 116 H202" marker-end="url(#g1_mk1B01dtB)"/></g>
+<g fill="none" stroke="#8B5CF6" stroke-width="1.3" stroke-dasharray="4 3"><path d="M128 36 Q165 2 203 36" marker-end="url(#g1_mk1B01dtB)"/><path d="M128 41 Q165 20 203 41" marker-end="url(#g1_mk1B01dtB)"/><path d="M128 123 Q165 137 203 123" marker-end="url(#g1_mk1B01dtB)"/><path d="M128 128 Q165 154 203 128" marker-end="url(#g1_mk1B01dtB)"/></g>
+<text x="165" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" font-weight="700" fill="#6D28D9">E</text>
+<text x="165" y="77" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#6D28D9">عازل (فراغ أو هواء)</text>
+<path d="M118 149 H212" stroke="#6D28D9" stroke-width="1.3" marker-start="url(#g1_mk1B01dtB)" marker-end="url(#g1_mk1B01dtB)"/>
+<text x="165" y="161" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#2E1065">d</text>
+<text x="92" y="106" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#2E1065">A</text>
+<text x="62" y="42" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#8A5200">الصفيحة الموجبة</text>
+<text x="62" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#8A5200">(+Q)</text>
+<text x="268" y="42" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#4C1D95">الصفيحة السالبة</text>
+<text x="268" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#4C1D95">(−Q)</text>
+</svg>

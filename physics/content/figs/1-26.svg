@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (26)" viewBox="0 0 520 190" style="direction:ltr;background:rgb(250, 247, 255);border-radius:12px" data-w="192" data-cap="الشكل (26)" role="img">
+<defs>
+<clipPath id="ge_cpC1B06btB"><circle cx="300" cy="98" r="52"/></clipPath>
+<linearGradient id="ge_gcC1B06btB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C4B1EE"/><stop offset="0.5" stop-color="#F1E8FF"/><stop offset="1" stop-color="#C4B1EE"/></linearGradient>
+</defs>
+<path d="M92 142 V168 M120 142 V164" stroke="#2E1065" stroke-width="2.2"/>
+<g font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle"><text x="92" y="183" fill="#7A4A00">+</text><text x="120" y="181" fill="#4C1D95">−</text></g>
+<path d="M60 52 V140 A48 10 0 0 0 156 140 V52 Z" fill="url(#ge_gcC1B06btB)" stroke="#2E1065" stroke-width="1.4"/>
+<path d="M60 52 V140 A48 10 0 0 0 76 147 V59 A48 10 0 0 1 60 52 Z" fill="#4C1D95"/>
+<g stroke="#FFFFFF" stroke-width="1.6"><path d="M64 70 H72"/><path d="M64 88 H72"/><path d="M64 106 H72"/><path d="M64 124 H72"/></g>
+<ellipse cx="108" cy="52" rx="48" ry="10" fill="#C7A7EE" stroke="#2E1065" stroke-width="1.4"/>
+<ellipse cx="108" cy="52" rx="36" ry="6.5" fill="none" stroke="#6D28D9" stroke-width="0.9"/>
+<rect x="104" y="70" width="44" height="66" rx="4" fill="#FFFFFF" stroke="#2E1065" stroke-width="1.2"/>
+<g><rect x="108" y="74" width="7" height="58" fill="#E8A33A"/><rect x="115" y="74" width="7" height="58" fill="#5B21B6"/><rect x="122" y="74" width="7" height="58" fill="#E8A33A"/><rect x="129" y="74" width="7" height="58" fill="#5B21B6"/><rect x="136" y="74" width="8" height="58" fill="#E8A33A"/></g>
+<g stroke="#6D28D9" stroke-width="0.9" stroke-dasharray="4 3"><path d="M148 72 L262 62"/><path d="M148 134 L266 138"/></g>
+<g clip-path="url(#ge_cpC1B06btB)"><rect x="248" y="46" width="104" height="40" fill="#F2B84B"/><rect x="248" y="86" width="104" height="7" fill="#EDE3FF"/><rect x="248" y="93" width="104" height="57" fill="#7C3AED"/></g>
+<circle cx="300" cy="98" r="52" fill="none" stroke="#2E1065" stroke-width="1.6"/>
+<g font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle"><g fill="#7A4A00"><text x="274" y="80">+</text><text x="300" y="80">+</text><text x="326" y="80">+</text></g><g fill="#FFFFFF"><text x="274" y="110">−</text><text x="300" y="110">−</text><text x="326" y="110">−</text></g></g>
+<path d="M70 50 L78 30" stroke="#4C1D95" stroke-width="1"/>
+<text x="110" y="24" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#4C1D95">علامة القطب السالب</text>
+<path d="M330 64 H384" stroke="#7A4A00" stroke-width="1"/><circle cx="330" cy="64" r="2" fill="#7A4A00"/>
+<text x="440" y="60" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="10.5" fill="#7A4A00">ألمنيوم</text>
+<text x="440" y="74" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#7A4A00">الصفيحة الموجبة</text>
+<path d="M338 89.5 H384" stroke="#2E1065" stroke-width="1"/><circle cx="338" cy="89.5" r="2" fill="#2E1065"/>
+<text x="440" y="93" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#2E1065">طبقة عازلة رقيقة جدا</text>
+<path d="M330 124 H384" stroke="#6D28D9" stroke-width="1"/><circle cx="330" cy="124" r="2" fill="#2E1065"/>
+<text x="440" y="118" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="10.5" fill="#6D28D9">عجينة الكتروليتية</text>
+<text x="440" y="132" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#6D28D9">الصفيحة السالبة</text>
+</svg>

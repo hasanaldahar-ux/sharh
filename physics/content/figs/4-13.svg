@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (13)" viewBox="0 0 200 150" style="direction:ltr" data-w="147" data-cap="الشكل (13)" role="img">
+<path d="M20 68 H180" stroke="#8B7FB8" stroke-width="0.8" stroke-dasharray="3 3"/>
+<path d="M20 30 C60 30, 80 68, 100 68 S140 106, 180 106" fill="none" stroke="#4A4FB5" stroke-width="2"/>
+<path d="M20 68 C40 22, 160 22, 180 68" fill="none" stroke="#D61F4B" stroke-width="2"/>
+<path d="M20 116 H96 M104 116 H180" stroke="#2E1065" stroke-width="3"/>
+<path d="M97 116 V146 M103 116 V146" stroke="#2E1065" stroke-width="1.2"/>
+<text x="46" y="20" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#4A4FB5">الفولطية</text>
+<text x="100" y="20" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#D61F4B">التيار</text>
+<text x="48" y="130" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">هوائي نصف طول الموجة</text><text x="48" y="143" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">(الدايبول)</text>
+<text x="148" y="138" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">خط التغذية</text>
+</svg>

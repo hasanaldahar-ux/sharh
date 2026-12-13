@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (58)" viewBox="0 0 150 160" style="direction:ltr" data-w="113" data-cap="الشكل (58)" role="img">
+<defs><pattern id="g1y_pt39btB" x="4" y="2" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.7" fill="#7C3AED"/></pattern></defs>
+<rect x="8" y="6" width="134" height="148" fill="url(#g1y_pt39btB)" stroke="#2E1065" stroke-width="1"/>
+<rect x="108" y="12" width="20" height="18" fill="#FAF7FF"/><rect x="64" y="136" width="22" height="16" fill="#FAF7FF"/>
+<path d="M64 78 A30 30 0 1 1 86 78 V100 H108 V130 H91 l-3 -6 l-5 12 l-5 -12 l-5 12 l-5 -12 l-5 12 l-3 -6 H42 V100 H64 Z" fill="none" stroke="#2E1065" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="118" y="27" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-style="italic" font-weight="700" fill="#2E1065">B</text>
+<text x="75" y="149" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-style="italic" font-weight="700" fill="#2E1065">R</text>
+</svg>

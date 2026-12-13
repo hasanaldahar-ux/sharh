@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-nb="1" aria-label="الشكل (19-a)" viewBox="0 0 230 140" style="direction:ltr;overflow:visible" data-w="181" data-cap="الشكل (19-a)" role="img">
+<path d="M106 28 H30 V108 H98 M122 108 H190 V84 M190 62 V28 H114" fill="none" stroke="#2E1065" stroke-width="1.5"/>
+<path d="M106 18 V38 M114 18 V38" stroke="#2563EB" stroke-width="2.4"/>
+<text x="92" y="16" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" font-weight="700" fill="#2E1065">C</text>
+<text x="140" y="16" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="11.4" fill="#2E1065">متسعة</text>
+<path d="M34 52 H94 M126 52 H186" stroke="#2E1065" stroke-width="1"/>
+<path d="M40 49 L34 52 L40 55 M180 49 L186 52 L180 55" fill="none" stroke="#2E1065" stroke-width="1"/>
+<text x="110" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-style="italic" font-weight="700" fill="#2E1065">V<tspan font-size="9.5" dy="2.5">c</tspan></text>
+<circle cx="190" cy="73" r="11" fill="#FFFFFF" stroke="#D61F4B" stroke-width="1.6"/><text x="190" y="77" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#D61F4B">A</text>
+<text x="160" y="77" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="11.4" fill="#2E1065">أميتر</text>
+<circle cx="110" cy="108" r="12" fill="#FFF6E3" stroke="#C9760A" stroke-width="1.6"/>
+<path d="M102 108 q4 -8 8 0 t8 0" fill="none" stroke="#C02672" stroke-width="1.5"/>
+<text x="110" y="134" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="11.4" fill="#2E1065">مصدر للفولطية المتناوبة</text>
+</svg>

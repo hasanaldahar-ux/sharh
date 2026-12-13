@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-nb="1" aria-label="الشكل (7-a)" viewBox="0 0 260 165" style="direction:ltr;overflow:visible" data-w="236" data-cap="الشكل (7-a)" role="img">
+<defs><marker id="g2e_mk3B01etB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<path d="M40 140 V16" stroke="#2E1065" stroke-width="1.3" marker-end="url(#g2e_mk3B01etB)"/><path d="M40 140 H240" stroke="#2E1065" stroke-width="1.3" marker-end="url(#g2e_mk3B01etB)"/>
+<g stroke="#2E1065" stroke-width="1" stroke-dasharray="2 3"><path d="M176 76.6 H40"/><path d="M117 104 H40"/></g>
+<g stroke-width="1" stroke-dasharray="2 3"><path d="M176 76.6 V140" stroke="#D61F4B"/><path d="M117 104 V140" stroke="#2563EB"/></g>
+<path d="M40 140 L176 76.6" stroke="#D61F4B" stroke-width="2.6" marker-end="url(#g2e_mk3B01etB)"/>
+<path d="M40 140 L117 104" stroke="#2563EB" stroke-width="2.6" marker-end="url(#g2e_mk3B01etB)"/>
+<path d="M37 140 V79" stroke="#D61F4B" stroke-width="1.6" marker-end="url(#g2e_mk3B01etB)"/><path d="M43 140 V106" stroke="#2563EB" stroke-width="1.6" marker-end="url(#g2e_mk3B01etB)"/>
+<path d="M72 140 A32 32 0 0 0 69 126.5" fill="none" stroke="#2E1065" stroke-width="1"/>
+<path d="M226 104 A180 180 0 0 0 186 38" fill="none" stroke="#2E1065" stroke-width="1.2" marker-end="url(#g2e_mk3B01etB)"/>
+<g font-family="Georgia, serif" font-size="11" font-style="italic" font-weight="700" fill="#2E1065"><text x="30" y="82" text-anchor="end" fill="#D61F4B">V<tspan font-size="7.7" dy="2.2">R</tspan></text><text x="30" y="109" text-anchor="end" fill="#2563EB">I<tspan font-size="7.7" dy="2.2">R</tspan></text><text x="158" y="72" fill="#D61F4B">V<tspan font-size="7.7" dy="2.2">m</tspan></text><text x="92" y="100" fill="#2563EB">I<tspan font-size="7.7" dy="2.2">m</tspan></text><text x="78" y="136">ωt</text><text x="30" y="153">0</text></g>
+<text x="72" y="22" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.9" fill="#2E1065">المحور Y</text>
+<text x="222" y="155" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.9" fill="#2E1065">المحور X</text>
+<text x="150" y="14" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="10.5" fill="#2E1065">المخطط الطوري</text>
+<text x="222" y="30" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.9" fill="#2E1065">اتجاه الدوران</text>
+<text x="222" y="104" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.9" fill="#D61F4B">متجه الطور للفولطية</text>
+<text x="100" y="52" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.9" fill="#2563EB">متجه الطور للتيار</text>
+<path d="M100 56 L104 96" stroke="#8B7FB8" stroke-width="0.9"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (6)" viewBox="0 0 310 190" style="direction:ltr" data-w="193" data-cap="الشكل (6)" role="img">
+<defs>
+<g id="g2_dp1B02itB"><ellipse rx="14" ry="7.5" fill="#D9C8F5" stroke="#6D28D9" stroke-width="1.2"/><text x="-7" y="3" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#4C1D95">−</text><text x="7" y="3.5" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#8A5200">+</text></g>
+</defs>
+<text x="155" y="14" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="10.5" fill="#2E1065">عازل قطبي خارج المجال</text>
+<text x="155" y="30" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#C02672">دايبولات دائمية</text>
+<rect x="83" y="42" width="144" height="110" rx="5" fill="#EDE3FF" stroke="#B79CF0" stroke-width="1.2"/>
+<path d="M155 33 V50" stroke="#C02672" stroke-width="0.9" stroke-dasharray="3 2"/>
+<use href="#g2_dp1B02itB" transform="translate(112 58) rotate(20)"/><use href="#g2_dp1B02itB" transform="translate(155 60) rotate(-65)"/><use href="#g2_dp1B02itB" transform="translate(198 60) rotate(105)"/>
+<use href="#g2_dp1B02itB" transform="translate(112 84) rotate(170)"/><use href="#g2_dp1B02itB" transform="translate(155 86) rotate(-30)"/><use href="#g2_dp1B02itB" transform="translate(198 86) rotate(75)"/>
+<use href="#g2_dp1B02itB" transform="translate(112 110) rotate(215)"/><use href="#g2_dp1B02itB" transform="translate(155 110) rotate(50)"/><use href="#g2_dp1B02itB" transform="translate(198 110) rotate(200)"/>
+<use href="#g2_dp1B02itB" transform="translate(112 136) rotate(-90)"/><use href="#g2_dp1B02itB" transform="translate(155 136) rotate(135)"/><use href="#g2_dp1B02itB" transform="translate(198 136) rotate(10)"/>
+<text x="155" y="169" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#2E1065">اتجاهات عشوائية، المحصلة صفر</text>
+<text x="155" y="185" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#4C1D95">(a)</text>
+</svg>

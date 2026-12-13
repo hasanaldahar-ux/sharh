@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (32)" viewBox="0 0 180 120" style="direction:ltr" data-w="165" data-cap="الشكل (32)" role="img">
+<defs><marker id="g1s_mk7B07btB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<rect x="55" y="38" width="64" height="18" fill="#DC2626"/><rect x="55" y="56" width="64" height="10" fill="#93C5FD"/><rect x="55" y="66" width="64" height="18" fill="#7C83C9"/>
+<path d="M87 38 V20 H150 V100 H87 V84" fill="none" stroke="#1E1533" stroke-width="1.2"/>
+<path d="M108 20 l3 -4 l3 8 l3 -8 l3 8 l3 -8 l3 4" fill="none" stroke="#1E1533" stroke-width="1.1"/>
+<path d="M143 54 H157 M146 60 H154" stroke="#1E1533" stroke-width="1.8"/>
+<path d="M50 61 q-4 -5 -8 0 t-8 0 t-8 0" fill="none" stroke="#EA580C" stroke-width="1.3" marker-end="url(#g1s_mk7B07btB)"/>
+<path d="M124 61 q4 -5 8 0" fill="none" stroke="#EA580C" stroke-width="1.3"/>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="87" y="51" fill="#FFFFFF">p</text><text x="87" y="79" fill="#FFFFFF">n</text><text x="30" y="78">ضوء</text><text x="114" y="12">مقاومة R</text><text x="163" y="52" fill="#B91C1C">+</text><text x="87" y="114">تيار الكترونات ↑</text></g>
+</svg>

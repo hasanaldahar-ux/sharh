@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (6)" viewBox="0 0 200 150" style="direction:ltr" data-w="160" data-cap="الشكل (6)" role="img">
+<g stroke="#2E1065" stroke-width="1"><path d="M10 132 V14"/><path d="M76 132 V14"/><path d="M142 132 V14"/></g>
+<g fill="#D97706" stroke="#92400E" stroke-width="0.8">
+<rect x="14" y="26" width="52" height="12"/><rect x="14" y="104" width="52" height="12"/>
+<rect x="80" y="62" width="52" height="12"/><rect x="80" y="100" width="52" height="12"/>
+<rect x="146" y="96" width="52" height="12"/><rect x="146" y="104" width="52" height="12" fill="#B45309"/>
+</g>
+<g stroke="#0284C7" stroke-width="1"><path d="M40 40 V102"/><path d="M106 76 V98"/></g>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="40" y="22">حزمة التوصيل</text><text x="40" y="74">ثغرة واسعة</text><text x="40" y="126">حزمة التكافؤ</text><text x="40" y="144" font-weight="700">عازل</text>
+<text x="106" y="58">حزمة التوصيل</text><text x="116" y="90" font-size="8" text-anchor="start">ثغرة</text><text x="106" y="122">حزمة التكافؤ</text><text x="106" y="144" font-weight="700">شبه موصل</text>
+<text x="172" y="80">حزمتان</text><text x="172" y="91">متداخلتان</text><text x="172" y="124">توصيل+تكافؤ</text><text x="172" y="144" font-weight="700">موصل</text></g>
+</svg>

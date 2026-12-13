@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (28)" viewBox="0 0 220 140" style="direction:ltr" data-w="173" data-cap="الشكل (28)" role="img">
+<defs><marker id="g1p_mk7B06ftB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<path d="M10 82 H212" stroke="#4C1D95" stroke-width="1" marker-end="url(#g1p_mk7B06ftB)"/><path d="M110 132 V8" stroke="#4C1D95" stroke-width="1" marker-end="url(#g1p_mk7B06ftB)"/>
+<path d="M30 130 C34 96 36 88 48 86 L104 83 C120 82 130 80 138 70 C146 58 152 38 158 12" fill="none" stroke="#9F1239" stroke-width="1.8"/>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="140" y="94">600 mV</text><text x="203" y="96">V</text><text x="118" y="14">I</text><text x="178" y="64">انحياز أمامي</text><text x="56" y="60">انحياز عكسي</text><text x="80" y="102">تيار مقارب للصفر</text><text x="84" y="30">تيار الثنائي (mA)</text></g>
+</svg>

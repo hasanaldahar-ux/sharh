@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (23)" viewBox="0 0 280 170" style="direction:ltr" data-w="198" data-cap="الشكل (23)" role="img">
+<defs><marker id="g45_mk4B03dtB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<path d="M8 58 Q140 -6 272 58" fill="none" stroke="#2563EB" stroke-width="9" stroke-opacity="0.75"/>
+<path d="M8 170 Q140 90 272 170 Z" fill="#F59E0B"/>
+<path d="M8 170 Q140 98 272 170 Z" fill="#EA6A12" opacity="0.55"/>
+<path d="M62 141 V124 M57 141 L62 124 L67 141" stroke="#2E1065" stroke-width="1.3" fill="none"/>
+<path d="M216 141 V128 M212 141 L216 128 L220 141" stroke="#2E1065" stroke-width="1.3" fill="none"/>
+<path d="M64 124 L140 30" stroke="#2E1065" stroke-width="1.2" marker-end="url(#g45_mk4B03dtB)"/>
+<path d="M140 30 L214 126" stroke="#2E1065" stroke-width="1.2" marker-end="url(#g45_mk4B03dtB)"/>
+<path d="M68 134 Q120 112 178 120" fill="none" stroke="#2E1065" stroke-width="1.2" marker-end="url(#g45_mk4B03dtB)"/>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="140" y="11" fill="#1D4ED8">طبقة الايونوسفير</text><text x="215" y="152" fill="#FFFFFF">الأرض</text><text x="32" y="98">مرسل</text><text x="105" y="152" fill="#FFFFFF">الموجات الارضية</text><text x="70" y="70">الموجات السماوية</text><text x="216" y="76">الموجات المنعكسة</text><text x="246" y="112">مستقبل</text></g>
+<g font-family="Georgia, serif" font-size="9" fill="#2E1065" text-anchor="middle"><text x="236" y="30" fill="#1D4ED8">ionosphere</text><text x="32" y="108">transmitter</text><text x="105" y="163" fill="#FFFFFF">ground wave</text><text x="70" y="80">sky wave</text><text x="246" y="122">receiver</text><text x="215" y="163" fill="#FFFFFF" font-weight="700">Earth</text></g>
+</svg>

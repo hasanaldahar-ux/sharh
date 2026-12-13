@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (4)" viewBox="0 0 320 200" style="direction:ltr" data-w="192" data-cap="الشكل (4)" role="img">
+<defs>
+<linearGradient id="gs_gk6B01etB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F3F8"/><stop offset="0.5" stop-color="#D3D0DE"/><stop offset="1" stop-color="#A9A5B8"/></linearGradient>
+<marker id="gs_mk6B01etB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#D61F4B"/></marker>
+<marker id="gs_mk6B01ftB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2E1065"/></marker>
+</defs>
+<path d="M30 112 H18 V182 H278 V112 H262" fill="none" stroke="#2E1065" stroke-width="1.4"/>
+<path d="M176 76 L146 34 L166 22 L202 76 Z" fill="url(#gs_gk6B01etB)" stroke="#6B6880" stroke-width="1.1"/>
+<ellipse cx="156" cy="28" rx="11.5" ry="5" transform="rotate(-34 156 28)" fill="#E6F4FC" stroke="#6B6880" stroke-width="1"/>
+<rect x="44" y="76" width="210" height="72" rx="6" fill="url(#gs_gk6B01etB)" stroke="#6B6880" stroke-width="1.1"/>
+<ellipse cx="44" cy="112" rx="12" ry="36" fill="#E9E7F0" stroke="#6B6880" stroke-width="1.1"/>
+<ellipse cx="254" cy="112" rx="12" ry="36" fill="#C9C5D6" stroke="#6B6880" stroke-width="1.1"/>
+<path d="M30 112 H64" stroke="#2E1065" stroke-width="1.2"/><path d="M234 112 H262" stroke="#2E1065" stroke-width="1.2"/>
+<ellipse cx="70" cy="112" rx="8" ry="24" fill="#BFE0F2" stroke="#3B7EA8" stroke-width="1.2"/>
+<ellipse cx="230" cy="112" rx="8" ry="24" fill="#BFE0F2" stroke="#3B7EA8" stroke-width="1.2"/>
+<path d="M120 4 q 4 4 8 2 t 8 6 t 8 6 t 6 8 t 8 8 t 6 10 t 8 10 t 8 12 t 8 12 t 8 14 t 10 20 L226 106" fill="none" stroke="#D61F4B" stroke-width="1.4" marker-end="url(#gs_mk6B01etB)"/>
+<g fill="#F2C94C" stroke="#B88A00" stroke-width="1"><circle cx="160" cy="102" r="6"/><circle cx="160" cy="122" r="6"/></g>
+<g stroke="#2E1065" stroke-width="2" fill="none"><path d="M150 102 H118" marker-end="url(#gs_mk6B01ftB)"/><path d="M150 122 H118" marker-end="url(#gs_mk6B01ftB)"/></g>
+<g stroke="#2E1065" stroke-width="0.9" stroke-dasharray="4 3"><path d="M168 102 H222"/><path d="M168 122 H222"/></g>
+<circle cx="218" cy="182" r="11" fill="#FFFFFF" stroke="#2E1065" stroke-width="1.3"/><text x="218" y="186" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#2E1065">A</text>
+<rect x="80" y="172" width="40" height="20" fill="#FFFFFF"/>
+<g stroke="#2E1065" stroke-width="1.5"><path d="M92 170 V194"/><path d="M98 176 V188" stroke-width="3"/><path d="M104 170 V194"/><path d="M110 176 V188" stroke-width="3"/></g>
+<path d="M76 198 L118 166" stroke="#2E1065" stroke-width="1" marker-end="url(#gs_mk6B01ftB)"/>
+<g font-family="Georgia, serif" font-size="10" font-weight="700" fill="#2E1065"><text x="84" y="168">+</text><text x="114" y="168">−</text></g>
+<text x="58" y="56" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">اللوح الجامع (الموجب)</text>
+<text x="58" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#2E1065">(C)</text>
+<path d="M64 72 L70 90" stroke="#8B7FB8" stroke-width="0.9"/>
+<text x="268" y="56" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">اللوح الباعث (السالب)</text>
+<text x="268" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#2E1065">(E)</text>
+<path d="M258 72 L234 92" stroke="#8B7FB8" stroke-width="0.9"/>
+<text x="212" y="24" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">نافذة كوارتز</text>
+<text x="70" y="14" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">ضوء مؤثر ذو</text>
+<text x="70" y="26" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">تردد معين</text>
+<text x="160" y="142" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">الكترونات ضوئية</text>
+<text x="248" y="176" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">أميتر</text>
+<text x="162" y="166" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">مصدر فولطية مستمر</text>
+<text x="162" y="178" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">يمكن تغير جهده</text>
+</svg>

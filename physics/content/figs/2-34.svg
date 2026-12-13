@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (34)" viewBox="0 0 230 140" style="direction:ltr" data-w="180" data-cap="الشكل (34)" role="img">
+<defs>
+<marker id="g1i_mvTtB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#0E9F8E"/></marker>
+<marker id="g1i_mfTtB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C02672"/></marker>
+<marker id="g1i_mcTtB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#6D28D9"/></marker>
+<linearGradient id="g1i_feTtB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E6E9F0"/><stop offset="1" stop-color="#9AA5B8"/></linearGradient>
+</defs>
+<polygon points="20,98 200,98 216,86 36,86" fill="#E4DDF7" stroke="#2E1065" stroke-width="1.2"/>
+<rect x="20" y="98" width="180" height="30" fill="#CFC5EE" stroke="#2E1065" stroke-width="1.2"/>
+<polygon points="200,98 216,86 216,116 200,128" fill="#B7ABE0" stroke="#2E1065" stroke-width="1.2"/>
+<text x="110" y="118" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10" font-weight="700" fill="#2E1065">قضيب السكة</text>
+<ellipse cx="70" cy="92" rx="24" ry="4" fill="none" stroke="#6D28D9" stroke-width="1.5"/><path d="M68 96 h6" stroke="#6D28D9" stroke-width="1.5" marker-end="url(#g1i_mcTtB)"/>
+<ellipse cx="164" cy="92" rx="24" ry="4" fill="none" stroke="#6D28D9" stroke-width="1.5"/><path d="M166 96 h-6" stroke="#6D28D9" stroke-width="1.5" marker-end="url(#g1i_mcTtB)"/>
+<text x="66" y="82" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="8.5" font-weight="700" fill="#6D28D9">تيار دوام</text>
+<text x="170" y="82" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="8.5" font-weight="700" fill="#6D28D9">تيار دوام</text>
+<path d="M98 20 H132 M115 20 V30" stroke="#2E1065" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M108 72 L99 95" stroke="#0F8A7E" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M115 72 V95" stroke="#0F8A7E" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M122 72 L131 95" stroke="#0F8A7E" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M99.4 96 L99.3 91 L102.9 92.4 Z" fill="#0F8A7E"/><path d="M115 96.5 L113.1 91.8 L116.9 91.8 Z" fill="#0F8A7E"/><path d="M130.6 96 L127.1 92.4 L130.7 91 Z" fill="#0F8A7E"/><path d="M105 72 C84 88, 80 24, 103 31" stroke="#0F8A7E" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M89.2 48 L91.1 52.6 L87.3 52.6 Z" fill="#0F8A7E"/><path d="M125 72 C146 88, 150 24, 127 31" stroke="#0F8A7E" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M140.6 48 L142.5 52.6 L138.7 52.6 Z" fill="#0F8A7E"/><rect x="104" y="30" width="22" height="42" rx="2" fill="url(#g1i_feTtB)" stroke="#2E1065" stroke-width="1"/>
+<g stroke="#C9760A" stroke-width="2.6" stroke-linecap="round"><path d="M100 35 L130 38"/><path d="M100 41 L130 44"/><path d="M100 47 L130 50"/><path d="M100 53 L130 56"/><path d="M100 59 L130 62"/><path d="M100 65 L130 68"/></g>
+<text x="115" y="80" text-anchor="middle" font-family="Georgia, serif" font-size="9" font-weight="700" fill="#C02672">N</text>
+
+<text x="147" y="67" font-family="Georgia, serif" font-size="10" font-style="italic" font-weight="700" fill="#0F8A7E">B</text>
+<path d="M150 48 H200" stroke="#0E9F8E" stroke-width="2.2" marker-end="url(#g1i_mvTtB)"/>
+<text x="176" y="43" font-family="Georgia, serif" font-size="11" font-style="italic" font-weight="700" fill="#0B7D70">v</text>
+<path d="M82 48 H30" stroke="#C02672" stroke-width="2.2" marker-end="url(#g1i_mfTtB)"/>
+<text x="40" y="43" font-family="Georgia, serif" font-size="10.5" font-style="italic" font-weight="700" fill="#C02672">F<tspan font-size="7" dy="2">brake</tspan></text>
+<text x="176" y="16" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="9" font-weight="700" fill="#2E1065">مغناطيس كهربائي</text>
+<path d="M150 20 L132 34" stroke="#8B7FB8" stroke-width="0.9"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (24)" viewBox="0 0 510 176" style="direction:ltr;background:rgb(250, 247, 255);border-radius:12px" data-w="203" data-cap="الشكل (24)" role="img">
+<defs>
+<marker id="gc_maC1B05etB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#E8A33A"/></marker>
+<linearGradient id="gc_gcC1B05etB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4D7FF"/><stop offset="1" stop-color="#9F7AEA"/></linearGradient>
+</defs>
+<text x="190" y="17" text-anchor="end" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="10.5" fill="#2E1065">الطبقات مفرودة</text>
+<text x="34" y="17" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#4C1D95">(a)</text>
+<path d="M22 40 H58" stroke="#2E1065" stroke-width="1.6"/><circle cx="22" cy="40" r="3" fill="#2E1065"/>
+<path d="M176 104 H212" stroke="#2E1065" stroke-width="1.6"/><circle cx="212" cy="104" r="3" fill="#2E1065"/>
+<polygon points="64,30 184,30 170,50 50,50" fill="#F2B84B" stroke="#7A4A00" stroke-width="1.2"/>
+<polygon points="64,62 184,62 170,82 50,82" fill="#E4D7FF" stroke="#6D28D9" stroke-width="1.2"/>
+<polygon points="64,94 184,94 170,114 50,114" fill="#7C3AED" stroke="#2E1065" stroke-width="1.2"/>
+<polygon points="64,126 184,126 170,146 50,146" fill="#E4D7FF" stroke="#6D28D9" stroke-width="1.2"/>
+<text x="117" y="43.5" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#7A4A00">صفيحة معدنية</text>
+<text x="117" y="75.5" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#4C1D95">ورق مشمع (عازل)</text>
+<text x="117" y="107.5" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#FFFFFF">صفيحة معدنية</text>
+<text x="117" y="139.5" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#4C1D95">ورق مشمع (عازل)</text>
+<text x="117" y="166" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#6D28D9">ورقتان تفصلان الصفيحتين</text>
+<path d="M232 92 H256" stroke="#E8A33A" stroke-width="2.4" marker-end="url(#gc_maC1B05etB)"/>
+<text x="470" y="17" text-anchor="end" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="10.5" fill="#2E1065">الطبقات ملفوفة</text>
+<text x="300" y="17" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#4C1D95">(b)</text>
+<path d="M272 92 H300" stroke="#2E1065" stroke-width="1.6"/><circle cx="272" cy="92" r="3" fill="#2E1065"/>
+<path d="M430 92 H456" stroke="#2E1065" stroke-width="1.6"/><circle cx="456" cy="92" r="3" fill="#2E1065"/>
+<path d="M308 52 H408 A22 40 0 0 1 408 132 H308 Z" fill="url(#gc_gcC1B05etB)" stroke="#2E1065" stroke-width="1.3"/>
+<path d="M408 52 A22 40 0 0 0 408 132" fill="none" stroke="#6D28D9" stroke-width="0.9"/>
+<ellipse cx="308" cy="92" rx="22" ry="40" fill="#FFFFFF" stroke="#2E1065" stroke-width="1.3"/>
+<g fill="none" stroke-width="3"><ellipse cx="308" cy="92" rx="19" ry="35" stroke="#5B21B6"/><ellipse cx="308" cy="92" rx="15" ry="28" stroke="#E8A33A"/><ellipse cx="308" cy="92" rx="11" ry="21" stroke="#5B21B6"/><ellipse cx="308" cy="92" rx="7" ry="14" stroke="#E8A33A"/><ellipse cx="308" cy="92" rx="3" ry="7" stroke="#5B21B6"/></g>
+<path d="M300 92 H310" stroke="#2E1065" stroke-width="1.6"/><circle cx="310" cy="92" r="2.6" fill="#2E1065"/>
+<path d="M372 56 L404 40" stroke="#6D28D9" stroke-width="1"/><circle cx="372" cy="56" r="2" fill="#6D28D9"/>
+<text x="450" y="38" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#4C1D95">ورق مشمع (عازل)</text>
+<path d="M310 124 L330 146" stroke="#7A4A00" stroke-width="1"/><circle cx="310" cy="124" r="2" fill="#7A4A00"/>
+<text x="386" y="158" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#7A4A00">صفيحة معدنية (ورق قصدير)</text>
+</svg>

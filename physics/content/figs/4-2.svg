@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (2)" viewBox="0 0 260 140" style="direction:ltr" data-w="204" data-cap="الشكل (2)" role="img">
+<defs><marker id="g3l_mk4B01atB" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<g fill="none" stroke-width="1.6">
+<g stroke="#D61F4B"><ellipse cx="65" cy="72" rx="30" ry="9" transform="rotate(38 65 72)"/><ellipse cx="65" cy="72" rx="21" ry="6" transform="rotate(38 65 72)"/><ellipse cx="65" cy="72" rx="12" ry="3.5" transform="rotate(38 65 72)"/></g>
+<g stroke="#12A566"><ellipse cx="195" cy="72" rx="30" ry="9" transform="rotate(38 195 72)"/><ellipse cx="195" cy="72" rx="21" ry="6" transform="rotate(38 195 72)"/><ellipse cx="195" cy="72" rx="12" ry="3.5" transform="rotate(38 195 72)"/></g>
+</g>
+<path d="M30 118 L94 30" stroke="#12A566" stroke-width="7" stroke-linecap="round" marker-end="url(#g3l_mk4B01atB)"/>
+<path d="M160 118 L224 30" stroke="#D61F4B" stroke-width="7" stroke-linecap="round" marker-end="url(#g3l_mk4B01atB)"/>
+<path d="M130 8 V132" stroke="#E3D8FA" stroke-width="1"/>
+<text x="62" y="14" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#0B7A4B">المجال المغناطيسي المتغير</text>
+<text x="80" y="132" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#D61F4B">المجال الكهربائي المتغير</text>
+<text x="192" y="14" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#D61F4B">المجال الكهربائي المتغير</text>
+<text x="210" y="132" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#0B7A4B">المجال المغناطيسي المتغير</text>
+</svg>

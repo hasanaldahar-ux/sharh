@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (2)" viewBox="0 0 150 128" style="direction:ltr" data-w="129" data-cap="الشكل (2)" role="img">
+<defs><marker id="g16_mk7B01atB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2E1065"/></marker></defs>
+<path d="M18 112 V10" stroke="#2E1065" stroke-width="1.2" marker-end="url(#g16_mk7B01atB)"/>
+<path d="M30 30 A100 100 0 0 1 134 112" fill="none" stroke="#EAB308" stroke-width="7"/>
+<path d="M30 70 A58 58 0 0 1 82 112" fill="none" stroke="#9F1239" stroke-width="1.2"/>
+<circle cx="34" cy="104" r="11" fill="#CBD5E1" stroke="#475569"/>
+<g fill="#F43F5E" stroke="#9F1239" stroke-width="0.8"><circle cx="38" cy="31" r="4"/><circle cx="72" cy="40" r="4"/><circle cx="101" cy="59" r="4"/><circle cx="124" cy="86" r="4"/><circle cx="52" cy="75" r="3.5"/><circle cx="72" cy="92" r="3.5"/></g>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="28" y="9">الطاقة</text><text x="34" y="124">النواة</text><text x="78" y="124">المدار (1)</text><text x="128" y="124">المدار (2)</text></g>
+</svg>

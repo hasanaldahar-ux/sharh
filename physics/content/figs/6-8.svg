@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (8)" viewBox="0 0 230 170" style="direction:ltr" data-w="149" data-cap="الشكل (8)" role="img">
+<defs><marker id="gx_mk6B03atB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#2E1065"/></marker></defs>
+<path d="M58 12 V160 M58 110 H220" stroke="#2E1065" stroke-width="1.4" fill="none"/>
+<path d="M100 110 L205 20" stroke="#A21D5B" stroke-width="2"/>
+<path d="M100 110 L58 146" stroke="#A21D5B" stroke-width="1.2" stroke-dasharray="2 2.5"/>
+<path d="M30 112 V144" stroke="#2E1065" stroke-width="1" marker-start="url(#gx_mk6B03atB)" marker-end="url(#gx_mk6B03atB)"/>
+<rect x="84" y="5" width="112" height="19" rx="3" fill="#FFFFFF" stroke="#2E1065" stroke-width="1"/>
+<g font-family="Georgia, serif" font-size="11" fill="#2E1065"><text x="90" y="19">(KE)<tspan font-size="8" dy="3">max</tspan><tspan dy="-3"> = hf − w</tspan></text><text x="4" y="20">KE<tspan font-size="8" dy="3">(max)</tspan></text><text x="45" y="106">O</text><text x="96" y="125" font-style="italic">f<tspan font-size="8" dy="3">0</tspan></text><text x="212" y="126" font-style="italic">f</text><text x="46" y="160" font-style="italic">z</text><text x="8" y="132">−w</text></g>
+</svg>

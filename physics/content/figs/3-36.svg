@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (36)" viewBox="0 0 424 252" style="direction:ltr;overflow:visible" data-w="424" data-cap="الشكل (36)" role="img">
+<defs>
+<marker id="g3d_mk3B04btB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker>
+<g id="g3d_lc3B04btB" fill="none"><path d="M-20 -9 V-13 H20 V-2.5 M20 2.5 V13 H-20 V9" stroke="#2E1065" stroke-width="1.3"/><path d="M-20 -9 a3 3 0 0 0 0 6 a3 3 0 0 0 0 6 a3 3 0 0 0 0 6" stroke="#D61F4B" stroke-width="1.6"/><path d="M12 -2.5 H28 M12 2.5 H28" stroke="#C02672" stroke-width="2"/></g>
+<g id="g3d_ub3B04btB"><path d="M-20 0 H20" stroke="#2E1065" stroke-width="1"/><text x="-10" y="11" text-anchor="middle" font-family="'Times New Roman', serif" font-size="10" font-style="italic" font-weight="700" fill="#2E1065">U<tspan font-size="7.5" dy="2">B</tspan></text><text x="10" y="11" text-anchor="middle" font-family="'Times New Roman', serif" font-size="10" font-style="italic" font-weight="700" fill="#2E1065">U<tspan font-size="7.5" dy="2">E</tspan></text></g>
+</defs>
+<g stroke="#E8930C" stroke-width="2.4" fill="none">
+<path d="M84 106 L102 92" marker-end="url(#g3d_mk3B04btB)"/><path d="M172 74 H186" marker-end="url(#g3d_mk3B04btB)"/><path d="M242 74 H262" marker-end="url(#g3d_mk3B04btB)"/><path d="M322 92 L340 106" marker-end="url(#g3d_mk3B04btB)"/>
+<path d="M340 154 L322 168" marker-end="url(#g3d_mk3B04btB)"/><path d="M262 182 H242" marker-end="url(#g3d_mk3B04btB)"/><path d="M186 182 H172" marker-end="url(#g3d_mk3B04btB)"/><path d="M102 168 L84 154" marker-end="url(#g3d_mk3B04btB)"/>
+</g>
+<g font-family="'Times New Roman', serif" font-size="10" font-style="italic" font-weight="700" fill="#2E1065" text-anchor="middle">
+<g transform="translate(55 128)"><use href="#g3d_lc3B04btB"/><text x="-11" y="4">L</text><text x="7" y="4">C</text><text x="-2" y="-18">i = 0</text><text x="0" y="27" font-style="normal">(a)</text><text x="33" y="-4" font-style="normal">+</text><text x="33" y="10" font-style="normal">−</text></g>
+<g transform="translate(130 74)"><use href="#g3d_lc3B04btB"/><text x="-11" y="4">L</text><text x="7" y="4">C</text><text x="-2" y="-18">← i</text><text x="0" y="27" font-style="normal">(b)</text><text x="33" y="-4" font-style="normal">+</text><text x="33" y="10" font-style="normal">−</text></g>
+<g transform="translate(210 74)"><use href="#g3d_lc3B04btB"/><text x="-11" y="4">L</text><text x="7" y="4">C</text><text x="-2" y="-18">← max i</text><text x="0" y="27" font-style="normal">(c)</text></g>
+<g transform="translate(290 74)"><use href="#g3d_lc3B04btB"/><text x="-11" y="4">L</text><text x="7" y="4">C</text><text x="-2" y="-18">← i</text><text x="0" y="27" font-style="normal">(d)</text><text x="33" y="-4" font-style="normal">−</text><text x="33" y="10" font-style="normal">+</text></g>
+<g transform="translate(365 128)"><use href="#g3d_lc3B04btB"/><text x="-11" y="4">L</text><text x="7" y="4">C</text><text x="-2" y="-18">i = 0</text><text x="0" y="27" font-style="normal">(e)</text><text x="33" y="-4" font-style="normal">−</text><text x="33" y="10" font-style="normal">+</text></g>
+<g transform="translate(290 182)"><use href="#g3d_lc3B04btB"/><text x="-11" y="4">L</text><text x="7" y="4">C</text><text x="-2" y="-18">i →</text><text x="0" y="64" font-style="normal">(f)</text><text x="33" y="-4" font-style="normal">−</text><text x="33" y="10" font-style="normal">+</text></g>
+<g transform="translate(210 182)"><use href="#g3d_lc3B04btB"/><text x="-11" y="4">L</text><text x="7" y="4">C</text><text x="-2" y="-18">max i →</text><text x="0" y="64" font-style="normal">(g)</text></g>
+<g transform="translate(130 182)"><use href="#g3d_lc3B04btB"/><text x="-11" y="4">L</text><text x="7" y="4">C</text><text x="-2" y="-18">i →</text><text x="0" y="64" font-style="normal">(h)</text><text x="33" y="-4" font-style="normal">+</text><text x="33" y="10" font-style="normal">−</text></g>
+</g>
+<g transform="translate(130 34)"><use href="#g3d_ub3B04btB"/><rect x="-14" y="-10" width="8" height="10" fill="#0B7A4B"/><rect x="6" y="-10" width="8" height="10" fill="#3B2A8C"/></g>
+<g transform="translate(210 34)"><use href="#g3d_ub3B04btB"/><rect x="-14" y="-20" width="8" height="20" fill="#0B7A4B"/></g>
+<g transform="translate(290 34)"><use href="#g3d_ub3B04btB"/><rect x="-14" y="-10" width="8" height="10" fill="#0B7A4B"/><rect x="6" y="-10" width="8" height="10" fill="#3B2A8C"/></g>
+<g transform="translate(130 222)"><use href="#g3d_ub3B04btB"/><rect x="-14" y="-10" width="8" height="10" fill="#0B7A4B"/><rect x="6" y="-10" width="8" height="10" fill="#3B2A8C"/></g>
+<g transform="translate(210 222)"><use href="#g3d_ub3B04btB"/><rect x="-14" y="-20" width="8" height="20" fill="#0B7A4B"/></g>
+<g transform="translate(290 222)"><use href="#g3d_ub3B04btB"/><rect x="-14" y="-10" width="8" height="10" fill="#0B7A4B"/><rect x="6" y="-10" width="8" height="10" fill="#3B2A8C"/></g>
+<g transform="translate(40 192)"><use href="#g3d_ub3B04btB"/><rect x="6" y="-20" width="8" height="20" fill="#3B2A8C"/></g>
+<g transform="translate(384 192)"><use href="#g3d_ub3B04btB"/><rect x="6" y="-20" width="8" height="20" fill="#3B2A8C"/></g>
+</svg>

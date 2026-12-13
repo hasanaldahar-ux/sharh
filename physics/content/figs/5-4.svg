@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (4)" viewBox="0 0 270 172" style="direction:ltr" data-w="204" data-cap="الشكل (4)" role="img">
+<defs><clipPath id="g3_cp5B01ctB"><rect x="72" y="4" width="128" height="164"/></clipPath></defs>
+<g fill="#5BA4CF" stroke="#2563EB" stroke-width="0.8"><rect x="18" y="20" width="5" height="60"/><rect x="18" y="90" width="5" height="60"/><rect x="68" y="14" width="5" height="40"/><rect x="68" y="66" width="5" height="38"/><rect x="68" y="116" width="5" height="40"/></g>
+<g fill="none" stroke="#2E1065" stroke-width="0.9"><path d="M23 70 A15 15 0 0 1 23 100 M23 58 A27 27 0 0 1 23 112 M23 46 A39 39 0 0 1 23 124"/></g>
+<g clip-path="url(#g3_cp5B01ctB)" fill="none" stroke="#2E1065" stroke-width="0.8" opacity="0.75"><path d="M73 35 A25 25 0 0 1 73 85 M73 10 A50 50 0 0 1 73 110 M73 -15 A75 75 0 0 1 73 135 M73 -40 A100 100 0 0 1 73 160 M73 -65 A125 125 0 0 1 73 185"/><path d="M73 85 A25 25 0 0 1 73 135 M73 60 A50 50 0 0 1 73 160 M73 35 A75 75 0 0 1 73 185 M73 10 A100 100 0 0 1 73 210 M73 -15 A125 125 0 0 1 73 235"/></g>
+<g stroke="#D61F4B" stroke-width="0.8" stroke-dasharray="3 2"><path d="M73 85 L200 17 M73 85 L200 47 M73 85 L200 85 M73 85 L200 123 M73 85 L200 153"/></g>
+<rect x="200" y="10" width="14" height="150" fill="#222222"/>
+<g fill="#EEF0A8"><rect x="200" y="10" width="14" height="15"/><rect x="200" y="40" width="14" height="15"/><rect x="200" y="70" width="14" height="15"/><rect x="200" y="100" width="14" height="15"/><rect x="200" y="130" width="14" height="15"/></g>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="start"><text x="218" y="21">هدب مضيء</text><text x="218" y="36">هدب مظلم</text><text x="218" y="51">هدب مضيء</text><text x="218" y="66">هدب مظلم</text><text x="218" y="81">هدب مضيء</text><text x="218" y="96">هدب مظلم</text><text x="218" y="111">هدب مضيء</text><text x="218" y="126">هدب مظلم</text><text x="218" y="141">هدب مضيء</text><text x="218" y="156">هدب مظلم</text><text x="207" y="8" text-anchor="middle">شاشة</text></g>
+<g font-family="Georgia, serif" font-size="9" font-style="italic" font-weight="700" fill="#2E1065"><text x="54" y="58">S₁</text><text x="54" y="118">S₂</text></g>
+</svg>

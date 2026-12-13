@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (25)" viewBox="0 0 520 190" style="direction:ltr;background:rgb(250, 247, 255);border-radius:12px" data-w="192" data-cap="الشكل (25)" role="img">
+<defs>
+<marker id="gd_maC1B06atB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#E8A33A"/></marker>
+<pattern id="gd_htC1B06atB" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#FBE9C8"/><rect width="2.2" height="5" fill="#E0507E"/></pattern>
+</defs>
+<rect x="6" y="6" width="296" height="178" rx="10" fill="#F7F1FF"/>
+<text x="150" y="22" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="10.5" fill="#2E1065">منظر جانبي للمتسعة</text>
+<path d="M112 66 V146 M112 146 V172 H70" fill="none" stroke="#2E1065" stroke-width="1.6"/><circle cx="70" cy="172" r="3" fill="#2E1065"/>
+<path d="M150 172 H232" stroke="#2E1065" stroke-width="1.6"/><circle cx="232" cy="172" r="3" fill="#2E1065"/>
+<g fill="#F4CF7A" stroke="#B87400" stroke-width="1.2"><path d="M150 57 A40 9 0 0 0 150 75 Z"/><path d="M150 97 A40 9 0 0 0 150 115 Z"/><path d="M150 137 A40 9 0 0 0 150 155 Z"/></g>
+<rect x="146" y="38" width="8" height="134" fill="#7C3AED" stroke="#2E1065" stroke-width="0.8"/>
+<ellipse cx="150" cy="38" rx="15" ry="6" fill="#C4B1EE" stroke="#2E1065" stroke-width="1"/>
+<g fill="#8B5CF6" stroke="#2E1065" stroke-width="1.2"><path d="M108 84 H192 A42 9 0 0 1 108 84 Z"/><path d="M108 124 H192 A42 9 0 0 1 108 124 Z"/></g>
+<path d="M122 44 Q150 58 180 42" fill="none" stroke="#E8A33A" stroke-width="2.2" marker-end="url(#gd_maC1B06atB)"/>
+<path d="M86 76 L112 66" stroke="#B87400" stroke-width="1"/>
+<text x="52" y="88" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#7A4A00">مجموعة صفائح</text>
+<text x="52" y="101" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#7A4A00">ثابتة</text>
+<path d="M214 76 L190 86" stroke="#6D28D9" stroke-width="1"/><circle cx="190" cy="86" r="2" fill="#6D28D9"/>
+<text x="248" y="60" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#6D28D9">مجموعة صفائح</text>
+<text x="248" y="73" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#6D28D9">تدور حول محور</text>
+<path d="M172 102 L216 132" stroke="#6D28D9" stroke-width="1"/><circle cx="172" cy="102" r="2" fill="#6D28D9"/>
+<text x="250" y="140" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#6D28D9">الهواء عازل</text>
+<rect x="312" y="6" width="202" height="85" rx="10" fill="#F7F1FF"/>
+<text x="500" y="20" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#4C1D95">(a)</text>
+<circle cx="348" cy="50" r="28" fill="none" stroke="#B79CF0" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M348 22 A28 28 0 0 0 348 78 Z" fill="url(#gd_htC1B06atB)" stroke="#2E1065" stroke-width="1.3"/>
+<circle cx="348" cy="50" r="2.6" fill="#2E1065"/>
+<text x="440" y="38" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="10" fill="#2E1065">المساحة المتقابلة</text>
+<text x="440" y="53" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="10" fill="#2E1065">أكبر ما يمكن</text>
+<text x="440" y="76" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-style="italic" font-weight="700" fill="#7A4A00">C<tspan font-size="9" dy="3" font-style="normal">max</tspan></text>
+<rect x="312" y="99" width="202" height="85" rx="10" fill="#F7F1FF"/>
+<text x="500" y="113" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#4C1D95">(b)</text>
+<path d="M348 114 A28 28 0 0 0 348 170 Z" fill="#F0C98C" stroke="#2E1065" stroke-width="1.3"/>
+<path d="M348 142 L334 118 A28 28 0 0 1 362 166 Z" fill="#C7A7EE" stroke="#2E1065" stroke-width="1.3"/>
+<path d="M348 142 L348 114 A28 28 0 0 0 334 118 Z" fill="url(#gd_htC1B06atB)" stroke="#2E1065" stroke-width="1"/>
+<circle cx="348" cy="142" r="2.6" fill="#2E1065"/>
+<path d="M318 132 A32 32 0 0 1 372 116" fill="none" stroke="#E8A33A" stroke-width="2.2" marker-end="url(#gd_maC1B06atB)"/>
+<text x="440" y="131" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="10" fill="#2E1065">المساحة المتقابلة</text>
+<text x="440" y="146" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="10" fill="#2E1065">صغيرة جدا</text>
+<text x="440" y="169" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-style="italic" font-weight="700" fill="#7A4A00">C<tspan font-size="9" dy="3" font-style="normal">min</tspan></text>
+</svg>
