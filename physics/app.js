@@ -45,22 +45,28 @@
       <p class="mute">الشرح التفاعلي، والمختبرات، والامتحانات، في مكان واحد</p></div>
       ${A.quick ? `<form id="qf" class="card quick"><p class="qh"><b>ادخل مجاناً في ثوانٍ</b><span class="small mute">كل فصول السادس العلمي مفتوحة لك</span></p>
         <div id="qerr" class="err" hidden></div>
-        <label>اسمك<input id="qn" autocomplete="name" placeholder="مثلاً: علي حسن محمد" maxlength="80" required></label>
-        <label>محافظتك<select id="qg" required><option value="">اختر</option>${GROW.GOVS.map((g) => `<option>${g}</option>`).join("")}</select></label>
-        <label>مدرستك<input id="qs" placeholder="مثلاً: إعدادية الكرخ" maxlength="80" required></label>
+        <label>اسمك الثلاثي<input id="qn" autocomplete="name" placeholder="مثلاً: علي حسن محمد" maxlength="80" required><span class="small mute">اكتبه صحيحاً: هو الاسم الذي يظهر على بطاقة نتيجتك وشهادة التفوق.</span></label>
+        <label>محافظتك<select id="qg" required><option value="">اختر المحافظة</option>${GROW.GOVS.map((g) => `<option>${g}</option>`).join("")}</select></label>
+        <label id="qaw" hidden>القضاء أو الناحية <span class="small mute">(اختياري)</span><select id="qa"></select></label>
+        <label>مدرستك<input id="qs" list="qsl" placeholder="مثلاً: إعدادية الكرخ" maxlength="80" autocomplete="off" required><datalist id="qsl"></datalist></label>
         <button class="btn gold block" id="qgo">ادخل المنصة</button>
         <p class="small mute center" style="margin:6px 0 0">المدرسة والمحافظة لمعرفة أين وصلت المنصة فقط، ولا يراها غير الأستاذ.</p></form>
         <p class="center"><a href="#/public">عندي حساب برقم الهاتف</a></p>`
       : `<div class="gate"><a href="#/public"><b>ادخل المنصة</b><span>سجّل برقم هاتفك، وكل الفصول مفتوحة لك مجاناً</span></a></div>`}
       <p class="small center" id="setupL" hidden><a href="#/setup">إعداد حساب الأستاذ (أول مرة)</a></p>`;
     if (A.status) A.status().then((r) => { if (!r.ready && $("#setupL")) $("#setupL").hidden = false; }).catch(() => {});
+    if ($("#qg")) $("#qg").onchange = async () => {
+      const g = $("#qg").value, ar2 = GROW.areasOf(g);
+      $("#qa").innerHTML = `<option value="">اختر (أو اتركه)</option>${ar2.map((a) => `<option>${a}</option>`).join("")}<option>منطقة أخرى</option>`; $("#qaw").hidden = !ar2.length;
+      const list = g && A.schools ? await A.schools(g) : []; $("#qsl").innerHTML = list.map((x) => `<option value="${esc(x)}">`).join("");
+    };
     if ($("#qf")) $("#qf").onsubmit = async (e) => {
       e.preventDefault(); const er = $("#qerr"), b = $("#qgo"); er.hidden = true;
-      if ($("#qn").value.trim().length < 3) { er.textContent = "اكتب اسمك"; er.hidden = false; return; }
+      if ($("#qn").value.trim().split(/\s+/).length < 3) { er.textContent = "اكتب اسمك الثلاثي (ثلاث كلمات)"; er.hidden = false; return; }
       if (!$("#qg").value) { er.textContent = "اختر محافظتك"; er.hidden = false; return; }
       if ($("#qs").value.trim().length < 3) { er.textContent = "اكتب اسم مدرستك"; er.hidden = false; return; }
       busy(b, true);
-      try { await A.quick(Object.assign({ name: $("#qn").value.trim(), gov: $("#qg").value, school: $("#qs").value.trim() }, GROW.signupExtra()));
+      try { await A.quick(Object.assign({ name: $("#qn").value.trim(), gov: $("#qg").value, area: $("#qa").value, school: $("#qs").value.trim() }, GROW.signupExtra()));
         const nx = sessionStorage.getItem("afterLogin"); sessionStorage.removeItem("afterLogin"); go(nx || "#/home"); }
       catch (x) { er.textContent = x.message; er.hidden = false; } finally { busy(b, false); }
     };
@@ -688,7 +694,7 @@
     const school = rows.filter((r) => r.kind === "school"), pub = rows.filter((r) => r.kind === "public");
     const active = rows.filter((r) => r.last_at && Date.now() - new Date(r.last_at) < 7 * 864e5).length;
     const dt = (x) => (x ? new Date(String(x).replace(" ", "T") + "Z").toLocaleDateString("ar-IQ") : "—");
-    const tr = (r) => `<tr><td><b>${esc(r.name)}</b>${r.invited ? `<br><span class="small" style="color:var(--gold)">دعا ${ar(r.invited)}</span>` : ""}</td><td>${esc(r.school || "—")}</td><td>${esc(r.gov || "—")}</td><td>${esc(r.ref_name || "")}</td><td class="ltr">${esc(r.kind === "school" ? (r.student_no || "") + (r.section ? " · " + r.section : "") : r.phone || "")}</td><td>${ar(r.attempts)}</td><td>${r.avg_pct != null ? ar(r.avg_pct) + "٪" : "—"}</td><td>${dt(r.created_at)}</td><td>${dt(r.last_at)}</td></tr>`;
+    const tr = (r) => `<tr><td><b>${esc(r.name)}</b>${r.invited ? `<br><span class="small" style="color:var(--gold)">دعا ${ar(r.invited)}</span>` : ""}</td><td>${esc(r.school || "—")}</td><td>${esc(r.gov || "—")}${r.area ? `<br><span class="small mute">${esc(r.area)}</span>` : ""}</td><td>${esc(r.ref_name || "")}</td><td class="ltr">${esc(r.kind === "school" ? (r.student_no || "") + (r.section ? " · " + r.section : "") : r.phone || "")}</td><td>${ar(r.attempts)}</td><td>${r.avg_pct != null ? ar(r.avg_pct) + "٪" : "—"}</td><td>${dt(r.created_at)}</td><td>${dt(r.last_at)}</td></tr>`;
     const table = (list) => list.length ? `<div class="tw"><table><tr><th>الطالب</th><th>المدرسة</th><th>المحافظة</th><th>دعاه</th><th>الهاتف</th><th>اختبارات</th><th>المعدل</th><th>سجّل</th><th>آخر نشاط</th></tr>${list.map(tr).join("")}</table></div>` : `<p class="mute">لا يوجد طلاب بعد.</p>`;
     view.innerHTML = `<h1>لوحة الأستاذ</h1>
       <div class="stats"><div><b>${ar(rows.length)}</b>طالباً مسجّلاً</div><div><b>${ar(active)}</b>نشطون هذا الأسبوع</div><div><b>${ar(rows.filter((r) => r.invited).length)}</b>طالباً دعوا أصدقاءهم</div></div>
@@ -708,11 +714,11 @@
         <p class="small mute">أسماء الطلاب حسب الشعب (لأسئلة اليوم): اختر ملف roster.js من نسخة الصف. تبقى الأسماء على الخادم ولا يراها غير الأستاذ.</p>
         <input type="file" id="rfile" accept=".js,.json"><p class="small" id="rst"></p></div>` : ""}
 `;
-    const drawAll = () => { const q = $("#tq").value.trim(); const l = rows.filter((r) => !q || [r.name, r.school, r.gov, r.phone, r.ref_name].some((x) => (x || "").includes(q)));
+    const drawAll = () => { const q = $("#tq").value.trim(); const l = rows.filter((r) => !q || [r.name, r.school, r.gov, r.area, r.phone, r.ref_name].some((x) => (x || "").includes(q)));
       $("#tcnt").textContent = ar(l.length) + " من " + ar(rows.length) + " طالباً"; $("#tall").innerHTML = table(l.slice(0, 500)); };
     $("#tq").oninput = drawAll; drawAll();
-    $("#csv").onclick = () => { const H = ["الاسم", "المدرسة", "المحافظة", "دعاه", "دعا", "الهاتف", "اختبارات", "المعدل", "سجّل", "آخر نشاط"];
-      const L = rows.map((r) => [r.name, r.school, r.gov, r.ref_name, r.invited, r.phone || r.student_no, r.attempts, r.avg_pct, r.created_at, r.last_at].map((x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"').join(","));
+    $("#csv").onclick = () => { const H = ["الاسم", "المدرسة", "المحافظة", "القضاء أو الناحية", "دعاه", "دعا", "الهاتف", "اختبارات", "المعدل", "سجّل", "آخر نشاط"];
+      const L = rows.map((r) => [r.name, r.school, r.gov, r.area, r.ref_name, r.invited, r.phone || r.student_no, r.attempts, r.avg_pct, r.created_at, r.last_at].map((x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"').join(","));
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + [H.join(","), ...L].join("\r\n")], { type: "text/csv" })); a.download = "طلاب-منصة-الفيزياء.csv"; a.click(); };
     if (A.stats) A.stats().then((s) => {
       const SRC = { umaraa: "طالب الأمراء من نظام المدرسة", direct: "دخل مباشرة", card: "من بطاقة نتيجة", challenge: "من رابط تحدٍّ", invite: "من رابط دعوة", qr: "من رمز QR في الملزمة" };
@@ -726,6 +732,7 @@
           <p class="small mute"><span class="lg v"></span> فتحوا المنصة (بلا أسماء، مرة لكل جهاز في اليوم) · <span class="lg s"></span> سجّلوا حساباً</p></div>
         <div class="row" style="align-items:flex-start"><div class="card"><h3 style="margin-top:0">حسب المحافظة</h3>${s.by_gov.length ? bars(s.by_gov, (x) => esc(x.gov || "لم يحدّد"), (x) => x.n) : `<p class="mute">لا أحد بعد.</p>`}</div>
           <div class="card"><h3 style="margin-top:0">كيف وصلوا</h3>${s.by_src.length ? bars(s.by_src, (x) => SRC[x.src] || esc(x.src), (x) => x.n) : `<p class="mute">لا أحد بعد.</p>`}</div></div>
+        ${s.by_area && s.by_area.length ? `<div class="card"><h3 style="margin-top:0">حسب القضاء أو الناحية</h3>${bars(s.by_area, (x) => esc(x.area) + ` <span class="small mute">(${esc(x.gov || "")})</span>`, (x) => x.n)}</div>` : ""}
         <div class="row" style="align-items:flex-start"><div class="card"><h3 style="margin-top:0">أكثر المدارس</h3>${s.by_school.length ? `<div class="tw"><table><tr><th>المدرسة</th><th>المحافظة</th><th>الطلاب</th></tr>${s.by_school.map((x) => `<tr><td>${esc(x.school)}</td><td>${esc(x.gov || "—")}</td><td>${ar(x.n)}</td></tr>`).join("")}</table></div>` : `<p class="mute">لا أحد بعد.</p>`}</div>
           <div class="card"><h3 style="margin-top:0">🏆 أكثر من دعا أصدقاءه</h3>${s.inviters.length ? `<div class="tw"><table><tr><th>الطالب</th><th>المدرسة</th><th>سجّلوا من رابطه</th></tr>${s.inviters.map((x) => `<tr><td>${esc(x.name)}</td><td>${esc(x.school || "—")}</td><td>${ar(x.n)}</td></tr>`).join("")}</table></div>` : `<p class="mute">لم يسجّل أحد من رابط دعوة بعد.</p>`}</div></div>`;
     }).catch(() => {});
