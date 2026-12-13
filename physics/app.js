@@ -54,6 +54,7 @@
     if (keys.length) Promise.resolve().then(() => document.querySelectorAll("figure.qfig[data-fig]:not(.err)").forEach((el) => { if (!el.querySelector("svg")) figFill(el); }));
     return h;
   }
+  GROW.figSvg = (k) => (FIGK.test(k) ? figLoad(k).then(() => (FIGC[k] && !FIGC[k].err && FIGC[k].svg) || "") : Promise.resolve("")); // لبطاقة التحدي (grow.js)
   const figWarm = (qs) => qs.forEach((q) => [].concat((q && q.fig) || [], (q && q.afig) || []).forEach((k) => { if (FIGK.test(k)) figLoad(k); })); // جلب رسوم الجولة مسبقاً
   // الرسم مكبّراً: يظهر كاملاً بأكبر مقاس تسعه الشاشة. الرسم العريض على هاتف قائم يُدار ليأخذ طول الهاتف (يدير الطالب هاتفه)
   function figZoom(svg) {
@@ -1179,9 +1180,16 @@
 
   /* ------------------------- التوجيه ------------------------- */
   /* ------------------------- «تحدَّ صديقك»: سؤال واحد يفتحه أي أحد ------------------------- */
-  function pageChallenge(data) {
-    const c = GROW.decode(data), u = A.user();
-    if (!c) { view.innerHTML = `<div class="card"><p>الرابط غير مكتمل. اطلب من صديقك أن يرسله مرة أخرى.</p><a class="btn" href="#/home">كنز الفيزياء</a></div>`; return; }
+  async function pageChallenge(data) {
+    let c = GROW.decode(data); const u = A.user();
+    const bad = (msg) => { view.innerHTML = `<div class="card"><p>${msg}</p><a class="btn" href="#/home">ادخل كنز الفيزياء</a></div>`; };
+    if (!c) return bad("الرابط غير مكتمل. اطلب من صديقك أن يرسله مرة أخرى.");
+    if (c.short) { // رابط قصير: السؤال يُقرأ من محتوى الفصل ببصمة نصه (فإن عُدّل السؤال بعد إرسال الرابط لم يُعثر عليه)
+      view.innerHTML = `<div class="card center"><p class="mute">لحظة…</p></div>`;
+      let q = null; try { q = ((await A.content(c.ch)).mcq || []).find((x) => GROW.qhash(x.q) === c.h); } catch (e) {}
+      if (!q) return bad("هذا السؤال تغيّر بعد إرسال التحدي. ادخل المنصة وجرّب أسئلة الفصل، ثم تحدَّ صديقك بسؤال جديد.");
+      c = { q: q.q, o: q.o, a: q.a, why: q.why || "", n: c.n, r: c.r, ch: c.ch, fig: q.fig || [], _c: c.ch };
+    }
     const order = shuffle(c.o.map((t, k) => ({ t, k })));
     view.innerHTML = `<div class="chl"><div class="lgos"><img class="lgo" src="dahr-256.png" alt="الدهر"><img class="lgo" src="umaraa-256.png" alt="مدارس الأمراء"></div>
       <h1>${c.n ? esc(c.n) + " يتحداك! ⚔️" : "تحدٍّ في الفيزياء ⚔️"}</h1><p class="mute">${c.ch ? "سؤال من " + chN(c.ch) + " · " : ""}السادس العلمي</p></div>
@@ -1193,7 +1201,7 @@
       $("#after").innerHTML = `${c.why ? `<div class="why"><b>${ok ? "✓ صحيح" : "✗ الجواب الصحيح مظلل بالأخضر"}</b><br>${esc(c.why)}</div>` : ""}<p class="vs">${vs}</p>
         ${u ? `<button class="btn block" id="back1" type="button">⚔️ تحدَّ صديقاً آخر بالسؤال نفسه</button><a class="btn ghost block" href="#/home" style="margin-top:8px">إلى المنصة</a>`
             : `<a class="btn gold block" href="#/login">ادخل المنصة مجاناً وتدرّب على مئات الأسئلة</a><p class="small mute center">شرح تفاعلي، مختبرات، واختبارات لكل فصول السادس العلمي · أ. عبد الحسن الدهر</p>`}`;
-      if ($("#back1")) $("#back1").onclick = () => GROW.challenge({ q: c.q, o: c.o, a: c.a, why: c.why, fig: c.fig }, c.ch, ok);
+      if ($("#back1")) $("#back1").onclick = () => GROW.challenge({ q: c.q, o: c.o, a: c.a, why: c.why, fig: c.fig, _c: c._c }, c.ch, ok);
     }));
   }
 

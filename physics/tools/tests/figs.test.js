@@ -155,8 +155,9 @@ uitest('أسئلة اليوم (الأستاذ): الرسم مع السؤال، �
 
 uitest('التحدي: رابط سؤال فيه رسم يحمل الرسم، فيراه الصديق بلا تسجيل', async (env) => {
   const pg = await env.page(); await only(pg, 'content/ch1.json', (d) => ({ ...d, mcq: d.mcq.filter((q) => (q.fig || []).includes('1-37')) }));
-  await pg.go('#/quiz/1/mcq'); await pg.locator('.opts button').first().click(); await pg.click('#gch'); await pg.waitForSelector('.gsheet #gcw');
-  const wa = await pg.getAttribute('.gsheet #gcw', 'href'), url = decodeURIComponent(wa.split('text=')[1]).split('\n').pop(), hash = url.slice(url.indexOf('#'));
+  await pg.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => { window.__copied = String(t); return Promise.resolve(); } } }));
+  await pg.go('#/quiz/1/mcq'); await pg.locator('.opts button').first().click(); await pg.click('#gch'); await pg.waitForSelector('.gsheet .gprev img');
+  await pg.click('.gsheet #gcp'); const url = await pg.evaluate(() => window.__copied), hash = url.slice(url.indexOf('#'));
   assert.match(hash, /^#\/c\//, 'رابط التحدي: ' + url);
   const guest = await env.page({ user: null }); await guest.go(hash); await guest.waitForSelector('.opts button');
   await figShown(guest, '1-37', { after: '.card .q', before: '.card .opts', cap: 'الشكل (37)' });
