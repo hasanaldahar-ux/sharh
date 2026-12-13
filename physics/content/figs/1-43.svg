@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (43)" viewBox="0 0 240 150" style="direction:ltr;background:rgb(250, 247, 255);border-radius:12px" data-w="216" data-cap="الشكل (43)" role="img">
+<path d="M20 34 H220 L120 124 L20 34 M120 12 V140" fill="none" stroke="#2E1065" stroke-width="1.4"/>
+<g stroke="#D61F4B" stroke-width="2.2"><g transform="translate(70 34)"><rect x="-4" y="-8" width="8" height="16" fill="#FAF7FF" stroke="none"/><path d="M-3 -8 V8 M3 -8 V8"/></g><g transform="translate(170 34)"><rect x="-4" y="-8" width="8" height="16" fill="#FAF7FF" stroke="none"/><path d="M-3 -8 V8 M3 -8 V8"/></g><g transform="translate(70 79) rotate(42)"><rect x="-4" y="-8" width="8" height="16" fill="#FAF7FF" stroke="none"/><path d="M-3 -8 V8 M3 -8 V8"/></g><g transform="translate(170 79) rotate(-42)"><rect x="-4" y="-8" width="8" height="16" fill="#FAF7FF" stroke="none"/><path d="M-3 -8 V8 M3 -8 V8"/></g><g transform="translate(120 79) rotate(90)"><rect x="-4" y="-8" width="8" height="16" fill="#FAF7FF" stroke="none"/><path d="M-3 -8 V8 M3 -8 V8"/></g></g>
+<g fill="#D61F4B"><circle cx="120" cy="34" r="2.6"/><circle cx="120" cy="124" r="2.6"/><circle cx="120" cy="12" r="2.6"/><circle cx="120" cy="140" r="2.6"/></g>
+<g font-family="Georgia, serif" font-size="9" font-weight="700" fill="#2E1065">
+<text x="46" y="22">C<tspan font-size="7" dy="2">1</tspan><tspan dy="-2">=6μF</tspan></text>
+<text x="150" y="22">C<tspan font-size="7" dy="2">4</tspan><tspan dy="-2">=18μF</tspan></text>
+<text x="10" y="98">C<tspan font-size="7" dy="2">2</tspan><tspan dy="-2">=3μF</tspan></text>
+<text x="190" y="98">C<tspan font-size="7" dy="2">5</tspan><tspan dy="-2">=9μF</tspan></text>
+<text x="127" y="67">C<tspan font-size="7" dy="2">3</tspan><tspan dy="-2">=12μF</tspan></text>
+<text x="108" y="30" font-style="italic">a</text><text x="126" y="128" font-style="italic">b</text></g>
+</svg>

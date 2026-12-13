@@ -2,6 +2,7 @@
 // يستخرج أشكال الملزمة التفاعلية (app/part1 و app/part2) ويربطها بأسئلة البنك وأسئلة الاختيار:
 //   fig  = الشكل الذي يذكره نص السؤال، يظهر مع السؤال
 //   afig = الشكل الذي يذكره الجواب النموذجي أو يجاور السؤال في الملزمة، يظهر مع الجواب
+// ورسوم مسائل الوزاريات (content/wz: fig و afig) تُضم إليها: شكل من الملزمة برقمه، أو رسم مضاف يكتبه tools/wz_figs.js
 // ويكتب كل شكل مستعمل في physics/content/figs/<الفصل>-<رقم الشكل>.svg
 // التشغيل: node physics/tools/build_figs.js   (يحتاج playwright)   |   --report يطبع الربط بلا كتابة
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { applyBank } = require('./bank_opts.js');
@@ -173,7 +174,13 @@ const cites = (t) => [...t.matchAll(CITE)].flatMap((m) => labels('(' + m[1] + ')
     const q = mcqs[ch].mcq.find((x) => x.q.startsWith(head)); if (!q) throw new Error('سؤال اختيار غير موجود: ' + head);
     if (!byKey[key]) throw new Error('شكل غير موجود: ' + key); q.fig = [key]; need.add(key); nm++;
   }
-  console.log(`أشكال الملزمة ${figs.length} · أسئلة بنك معها شكل ${nf} · أجوبة معها شكل ${na} · اختيار ${nm} · أشكال مستعملة ${need.size}`);
+  // مسائل الوزاريات (content/wz): مفاتيح رسومها يضعها tools/build_wz.js (من tools/wz_figs.js): شكل من الملزمة برقمه، أو رسم مضاف في tools/figs-extra
+  let nw = 0;
+  for (let ch = 1; ch <= 9; ch++) {
+    const f = path.join(PHYS, 'content', 'wz', `ch${ch}.json`); if (!fs.existsSync(f)) continue;
+    for (const it of JSON.parse(fs.readFileSync(f, 'utf8')).items) { const ks = [].concat(it.fig || [], it.afig || []); if (ks.length) nw++; ks.forEach((k) => need.add(k)); }
+  }
+  console.log(`أشكال الملزمة ${figs.length} · أسئلة بنك معها شكل ${nf} · أجوبة معها شكل ${na} · اختيار ${nm} · مسائل وزارية معها رسم ${nw} · أشكال مستعملة ${need.size}`);
   if (REPORT) { console.log(log.join('\n')); return; }
   fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true }); let bytes = 0;
   for (const k of [...need].sort()) {

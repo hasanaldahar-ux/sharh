@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (19-a)" viewBox="0 0 240 128" style="direction:ltr;background:rgb(250, 247, 255);border-radius:12px" data-w="240" data-cap="الشكل (19-a)" role="img">
+<path d="M20 14 H225 V116 H20 Z M120 14 V116" fill="none" stroke="#2E1065" stroke-width="1.4"/>
+<g transform="translate(20 65) rotate(90)"><rect x="-4" y="-10" width="8" height="20" fill="#FAF7FF"/><path d="M-3 -10 V10" stroke="#2E1065" stroke-width="2"/><path d="M3 -5 V5" stroke="#2E1065" stroke-width="3.2"/></g>
+<g stroke="#D61F4B" stroke-width="2.2"><g transform="translate(120 42) rotate(90)"><rect x="-4" y="-8" width="8" height="16" fill="#FAF7FF" stroke="none"/><path d="M-3 -8 V8 M3 -8 V8"/></g><g transform="translate(120 90) rotate(90)"><rect x="-4" y="-8" width="8" height="16" fill="#FAF7FF" stroke="none"/><path d="M-3 -8 V8 M3 -8 V8"/></g><g transform="translate(225 65) rotate(90)"><rect x="-4" y="-8" width="8" height="16" fill="#FAF7FF" stroke="none"/><path d="M-3 -8 V8 M3 -8 V8"/></g></g>
+<g font-family="Georgia, serif" font-size="9" font-weight="700" fill="#2E1065">
+<text x="8" y="59">+</text><text x="8" y="80">−</text><text x="34" y="69">ΔV=12V</text>
+<text x="132" y="45">C<tspan font-size="7" dy="2">1</tspan><tspan dy="-2">=20μF</tspan></text>
+<text x="132" y="93">C<tspan font-size="7" dy="2">2</tspan><tspan dy="-2">=30μF</tspan></text>
+<text x="176" y="69">C<tspan font-size="7" dy="2">3</tspan><tspan dy="-2">=18μF</tspan></text></g>
+</svg>

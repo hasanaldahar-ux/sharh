@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 150" style="direction:ltr;background:rgb(250, 247, 255);border-radius:12px" data-w="230" data-cap="شكل المسألة" role="img" aria-label="شكل المسألة">
+<path d="M40 20 H180 V85 L186 88 L174 94 L186 100 L174 106 L186 112 L180 115 V130 H40 Z" fill="none" stroke="#2E1065" stroke-width="1.4"/>
+<g transform="translate(40 65) rotate(90)"><rect x="-4" y="-10" width="8" height="20" fill="#FAF7FF"/><path d="M-3 -10 V10" stroke="#2E1065" stroke-width="2"/><path d="M3 -5 V5" stroke="#2E1065" stroke-width="3.2"/></g>
+<g stroke="#D61F4B" stroke-width="2.2"><g transform="translate(180 50) rotate(90)"><rect x="-4" y="-8" width="8" height="16" fill="#FAF7FF" stroke="none"/><path d="M-3 -8 V8 M3 -8 V8"/></g></g>
+<g font-family="Georgia, serif" font-size="9" font-weight="700" fill="#2E1065"><text x="56" y="60">+</text><text x="56" y="77">−</text><text x="50" y="96">ΔV = 20V</text><text x="166" y="53" text-anchor="end">C = 80μF</text><text x="168" y="103" text-anchor="end">R = 25Ω</text></g>
+</svg>
