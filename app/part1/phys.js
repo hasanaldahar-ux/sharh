@@ -10215,13 +10215,8 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
 #ph-ov .ph-tabs button.on{background:linear-gradient(#FFD27A,#F5A623);border-color:#F5A623;color:#2E1065;font-weight:800}
 #ph-ov .ph-view{background:radial-gradient(ellipse at 50% 28%,#4A1D96 0%,#2E1065 48%,#1A0840 100%);overflow:hidden}
 #ph-ov .ph-view::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 120px),repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 120px);pointer-events:none}
-#ph-ov .ph-wall{position:absolute;left:22px;top:18px;z-index:0;pointer-events:none;perspective:900px}
-#ph-ov .ph-wall .sign{display:flex;flex-direction:row-reverse;align-items:center;gap:14px;direction:ltr;padding:10px 30px 10px 14px;border-radius:14px;background:linear-gradient(180deg,#17123A 0%,#0E0B26 100%);border:3px solid #E9B04A;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 12px 28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);transform:rotateY(-8deg) rotateZ(-1.2deg);transform-origin:left center}
-#ph-ov .ph-wall i{flex:none;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#F8F4FF 72%,#E6DCF7 100%);border:3px solid #E9B04A;display:grid;place-items:center}
-#ph-ov .ph-wall img{width:62px;height:62px;object-fit:contain}
-#ph-ov .ph-wall span{display:flex;flex-direction:column;align-items:flex-end;direction:rtl;font-family:'El Messiri','Alexandria',sans-serif;font-weight:800;font-size:29px;line-height:1.3;padding-left:6px;color:#fff;white-space:nowrap}
-#ph-ov .ph-wall span small{font-family:'El Messiri','Cairo',sans-serif;font-size:17px;font-weight:700;color:#F5B83D}
-@media(max-width:1100px){#ph-ov .ph-wall{transform:scale(.7);transform-origin:left top}}
+#ph-ov .ph-wall{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none}
+#ph-ov .ph-wall img{display:block;width:min(38vw,360px);height:auto;max-height:60%;object-fit:contain;opacity:.10;filter:brightness(0) invert(1)}
 #ph-ov .ph-view .dahr-wm{display:none}
 #ph-ov .ph-view canvas{z-index:1}
 #ph-ov .ph-cap{z-index:2}
@@ -10252,7 +10247,7 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
     const r = open0.apply(this, arguments);
     const ov = document.getElementById('ph-ov'); if (!ov) return r;
     const v = ov.querySelector('.ph-view'), wm = v && v.querySelector('.dahr-wm img'), src = wm ? wm.src : '';
-    if (v && src && !v.querySelector('.ph-wall')) { const w = document.createElement('div'); w.className = 'ph-wall'; w.innerHTML = '<div class="sign"><i><img alt="" src="' + src + '"></i><span>أ. عبد الحسن الدهر<small>ماجستير فيزياء · كنز الفيزياء</small></span></div>'; v.insertBefore(w, v.firstChild); }
+    if (v && src && !v.querySelector('.ph-wall')) { const w = document.createElement('div'); w.className = 'ph-wall'; w.innerHTML = '<img alt="" src="' + src + '">'; v.insertBefore(w, v.firstChild); }
     const t = ov.querySelector('.ph-top'); if (t && src && !t.querySelector('.ph-logo')) { const i = document.createElement('img'); i.className = 'ph-logo'; i.src = src; t.insertBefore(i, t.firstChild); }
     return r;
   };
