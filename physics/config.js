@@ -5,6 +5,7 @@ window.PLATFORM_CONFIG = {
   freeChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9],
   protectedContent: false,
   bookBase: "app/",          // الكتاب التفاعلي (نسخة الشاشة): alumaraa-school.com/physics/app/
+  hwBase: "https://hasanaldahar-ux.github.io/sharh/", // صفحات شرح الواجبات wN/ (عنوان رموز QR في ملزمة الواجبات)؛ ليست داخل مجلد المنصة على موقع المدرسة
   siteUrl: "https://alumaraa-school.com/physics/", // الرابط الذي يُطبع على بطاقات المشاركة وروابط الدعوة
   emailDomain: "alumaraa-school.com",
   // اختبار تحديد المستوى لطلاب الأمراء: الفصول التي درستها كل شعبة (أول قاعدة تنطبق). match يُبحث عنه في اسم المدرسة والشعبة،
