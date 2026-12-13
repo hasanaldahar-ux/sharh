@@ -1,0 +1,9 @@
+{
+ "name": "منصة الفيزياء · أ. عبد الحسن الدهر",
+ "short_name": "منصة الفيزياء",
+ "lang": "ar", "dir": "rtl",
+ "start_url": "./", "scope": "./",
+ "display": "standalone",
+ "background_color": "#F4F0FC", "theme_color": "#4B2A8C",
+ "icons": [{"src": "dahr-256.png", "sizes": "256x256", "type": "image/png"}]
+}
