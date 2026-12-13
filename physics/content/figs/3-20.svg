@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-nb="1" aria-label="الشكل (20)" viewBox="0 0 260 150" style="direction:ltr;overflow:visible" data-w="194" data-cap="الشكل (20)" role="img">
+<defs><marker id="g2u_mk3B02gtB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<path d="M56 108 H246 M76 10 V138" stroke="#8B7FB8" stroke-width="0.9"/>
+<path d="M76 108 H196" stroke="#2563EB" stroke-width="2.8" marker-end="url(#g2u_mk3B02gtB)"/>
+<path d="M76 108 V40" stroke="#D61F4B" stroke-width="2.8" marker-end="url(#g2u_mk3B02gtB)"/>
+<path d="M76 94 H90 V108" fill="none" stroke="#2E1065" stroke-width="1.1"/>
+<path d="M140 52 A64 64 0 0 0 106 24" fill="none" stroke="#2E1065" stroke-width="1.6" marker-end="url(#g2u_mk3B02gtB)"/>
+<g font-family="Georgia, serif" font-size="14.7" font-style="italic" font-weight="700"><text x="130" y="26" fill="#2E1065">ω</text><text x="58" y="36" fill="#D61F4B">I<tspan font-size="10.1" dy="2.7">m</tspan></text><text x="150" y="128" fill="#2563EB">V<tspan font-size="10.1" dy="2.7">m</tspan></text><text x="96" y="100" font-style="normal" font-size="13.4" fill="#2E1065">Φ = 90°</text></g>
+<text x="36" y="62" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="12.1" fill="#D61F4B">متجه الطور</text><text x="36" y="74" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="12.1" fill="#D61F4B">للتيار</text>
+<text x="204" y="92" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="12.1" fill="#2563EB">متجه الطور للفولطية</text>
+</svg>

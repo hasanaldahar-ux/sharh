@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (27)" viewBox="0 0 250 130" style="direction:ltr" data-w="212" data-cap="الشكل (27)" role="img">
+<defs><marker id="g1o_mk7B06etB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<g fill="none" stroke="#1E1533" stroke-width="1.3">
+<path d="M20 20 H52 M68 20 H100 V95 H66 M58 95 H20 V72 M20 48 V20"/>
+<path d="M20 48 l5 3 l-10 4 l10 4 l-10 4 l10 4 l-5 3"/>
+<path d="M58 87 V103 M62 90 V100 M66 87 V103"/>
+<path d="M145 20 H177 M193 20 H225 V95 H191 M183 95 H145 V72 M145 48 V20"/>
+<path d="M145 48 l5 3 l-10 4 l10 4 l-10 4 l10 4 l-5 3"/>
+<path d="M183 87 V103 M187 90 V100 M191 87 V103"/>
+</g>
+<path d="M52 13 V27 L66 20 Z" fill="#1E1533"/><path d="M67 13 V27" stroke="#1E1533" stroke-width="2"/>
+<path d="M177 13 V27 L191 20 Z" fill="#1E1533"/><path d="M192 13 V27" stroke="#1E1533" stroke-width="2"/>
+<path d="M44 34 H76" stroke="#DC2626" stroke-width="1.3" marker-end="url(#g1o_mk7B06etB)"/>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="60" y="46" fill="#B91C1C">I<tspan font-size="7" dy="2">F</tspan></text><text x="185" y="44" fill="#B91C1C">I = 0 A</text><text x="10" y="64">R</text><text x="135" y="64">R</text><text x="52" y="86" font-size="10" fill="#B91C1C">+</text><text x="72" y="86" font-size="10">−</text><text x="177" y="86" font-size="10">−</text><text x="197" y="86" font-size="10" fill="#B91C1C">+</text><text x="62" y="116">V<tspan font-size="7" dy="2">BIAS</tspan></text><text x="187" y="116">V<tspan font-size="7" dy="2">BIAS</tspan></text><text x="62" y="128">(a)</text><text x="187" y="128">(b)</text></g>
+</svg>

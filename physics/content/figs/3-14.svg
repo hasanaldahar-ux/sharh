@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-nb="1" aria-label="الشكل (14)" viewBox="0 0 230 150" style="direction:ltr;overflow:visible" data-w="190" data-cap="الشكل (14)" role="img">
+<defs><marker id="g2o_mk3B02ctB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<path d="M62 122 V14" stroke="#2563EB" stroke-width="1.8" marker-end="url(#g2o_mk3B02ctB)"/><path d="M62 122 H214" stroke="#2563EB" stroke-width="1.8" marker-end="url(#g2o_mk3B02ctB)"/>
+<path d="M62 122 L172 44" stroke="#D61F4B" stroke-width="2.4"/>
+<text x="30" y="20" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="10.9" fill="#2E1065">رادة الحث</text>
+<g font-family="Georgia, serif" font-size="12.1" font-style="italic" font-weight="700" fill="#2E1065"><text x="24" y="34">X<tspan font-size="8.5" dy="2.4">L</tspan></text><text x="160" y="84">X<tspan font-size="8.5" dy="2.4">L</tspan><tspan dy="-2.4"> ∝ f</tspan></text><text x="150" y="141">f</text></g>
+<text x="162" y="104" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="10.9" fill="#2E1065">بثبوت معامل الحث الذاتي (L)</text>
+<text x="180" y="141" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="10.9" fill="#2E1065">التردد</text>
+</svg>

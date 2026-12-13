@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (35)" viewBox="0 0 250 150" style="direction:ltr" data-w="183" data-cap="الشكل (35)" role="img">
+<defs><marker id="g2j_mk8B06ctB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#1E1B4B"/></marker></defs>
+<rect x="8" y="30" width="20" height="78" fill="#9CA3AF" stroke="#374151"/>
+<rect x="222" y="30" width="20" height="78" fill="#E5E7EB" stroke="#374151"/>
+<text transform="translate(21 69) rotate(-90)" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="8.5" fill="#111827">مرآة عاكسة كلياً</text>
+<text transform="translate(235 69) rotate(-90)" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="8.5" fill="#111827">مرآة عاكسة جزئياً</text>
+<text x="125" y="12" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#1E1B4B">ميكانيكية التغذية الراجعة</text>
+<g stroke="#1E1B4B" stroke-width="1" marker-end="url(#g2j_mk8B06ctB)"><path d="M72 16 L30 36"/><path d="M178 16 L220 36"/></g>
+<rect x="46" y="48" width="158" height="26" fill="#EF4444" stroke="#991B1B"/>
+<text x="125" y="65" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#FFFFFF">الوسط الفعال</text>
+<g fill="#FDE047" stroke="#A16207" stroke-width="0.8"><path d="M66 104 V92 H60 L72 80 L84 92 H78 V104 Z"/><path d="M104 104 V92 H98 L110 80 L122 92 H116 V104 Z"/><path d="M142 104 V92 H136 L148 80 L160 92 H154 V104 Z"/><path d="M180 104 V92 H174 L186 80 L198 92 H192 V104 Z"/></g>
+<rect x="40" y="104" width="170" height="26" fill="#FDE047" stroke="#A16207"/>
+<text x="125" y="121" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.5" fill="#1E1B4B">ميكانيكية التهيج (الضخ)</text>
+<text x="125" y="145" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#0E7490">شكل (35)</text>
+</svg>

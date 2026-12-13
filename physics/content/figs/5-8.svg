@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (8)" viewBox="0 0 200 54" style="direction:ltr" data-w="200" data-cap="الشكل (8)" role="img">
+<defs><linearGradient id="g7_wl5B02atB" x1="0" x2="1"><stop offset="0" stop-color="#C62828"/><stop offset="0.12" stop-color="#2563EB"/><stop offset="0.2" stop-color="#C62828"/><stop offset="0.3" stop-color="#7C3AED"/><stop offset="0.4" stop-color="#F3F0FF"/><stop offset="0.5" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#F3F0FF"/><stop offset="0.7" stop-color="#7C3AED"/><stop offset="0.8" stop-color="#C62828"/><stop offset="0.88" stop-color="#2563EB"/><stop offset="1" stop-color="#C62828"/></linearGradient></defs>
+<rect x="4" y="16" width="192" height="30" fill="url(#g7_wl5B02atB)" stroke="#C4B1EE"/>
+<text x="100" y="11" text-anchor="middle" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#2E1065">m = 0</text>
+</svg>

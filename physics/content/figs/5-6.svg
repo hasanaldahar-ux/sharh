@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (6)" viewBox="0 0 610 222" style="direction:ltr" data-w="357" data-cap="الشكل (6)" role="img">
+<defs><marker id="g5_mk5B02atB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker>
+<marker id="g5_mk5B02btB" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#1E3A8A"/></marker></defs>
+<path d="M103 120 L330 30 L330 120 Z" fill="#E8A49A" opacity="0.8"/>
+<path d="M103 95 L103 145 L123.2 134.8 Z" fill="#FADC2C"/>
+<g fill="#C08A5A" stroke="#7A4E2A" stroke-width="0.6"><rect x="98" y="30" width="5" height="61"/><rect x="98" y="99" width="5" height="42"/><rect x="98" y="149" width="5" height="41"/></g>
+<rect x="328" y="20" width="5" height="172" fill="#555555"/>
+<circle cx="32" cy="120" r="8" fill="#9C7A5C"/>
+<g fill="none" stroke="#6B2E1E" stroke-width="1.4"><path d="M44 110 A14 14 0 0 1 44 130 M50 104 A22 22 0 0 1 50 136 M56 98 A30 30 0 0 1 56 142"/></g>
+<g stroke="#1E3A8A" stroke-width="1.5" fill="none"><path d="M103 95 L330 30"/><path d="M103 145 L330 30"/></g>
+<path d="M210 64.4 L216 62.7" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#g5_mk5B02btB)"/>
+<path d="M240 75.6 L246 72.6" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#g5_mk5B02btB)"/>
+<path d="M103 120 L330 30" stroke="#2E1065" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M103 120 H330" stroke="#2E1065" stroke-width="1"/>
+<path d="M103 95 L123.2 134.8" stroke="#2E1065" stroke-width="0.8" stroke-dasharray="3 2"/>
+<path d="M150 120 A47 47 0 0 0 146.7 102.6" fill="none" stroke="#2E1065" stroke-width="0.9"/>
+<path d="M103 112 A17 17 0 0 0 110 110.5" fill="none" stroke="#2E1065" stroke-width="0.9"/>
+<g stroke="#2E1065" stroke-width="0.9"><path d="M78 95 V145" marker-start="url(#g5_mk5B02atB)" marker-end="url(#g5_mk5B02atB)"/><path d="M350 30 V120" marker-start="url(#g5_mk5B02atB)" marker-end="url(#g5_mk5B02atB)"/><path d="M103 200 H330" marker-start="url(#g5_mk5B02atB)" marker-end="url(#g5_mk5B02atB)"/></g>
+<g font-family="Georgia, serif" font-size="11" font-style="italic" fill="#2E1065"><text x="82" y="90">S₁</text><text x="82" y="160">S₂</text><text x="66" y="124">d</text><text x="86" y="124">Q</text><text x="152" y="113">θ</text><text x="106" y="108" font-size="9">θ</text><text x="117" y="152">δ</text><text x="200" y="58">r₁</text><text x="248" y="96">r₂</text><text x="326" y="16">P</text><text x="316" y="133">O</text><text x="356" y="80">y</text><text x="212" y="196">L</text></g>
+<g font-family="Georgia, serif" font-size="10" fill="#2E1065"><text x="14" y="146">Source</text><text x="290" y="212">Viewing screen</text><text x="200" y="218" font-style="italic">(a)</text></g>
+<path d="M392 10 V214" stroke="#E3D8FA" stroke-width="1"/>
+<g stroke="#1E3A8A" stroke-width="1.5" fill="none"><path d="M430 90 L550 0"/><path d="M430 140 L590 20"/></g>
+<path d="M500 37.5 L506 33" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#g5_mk5B02btB)"/>
+<path d="M545 53.75 L551 49.25" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#g5_mk5B02btB)"/>
+<path d="M430 90 V140" stroke="#2E1065" stroke-width="1"/>
+<path d="M430 90 L454 122" stroke="#2E1065" stroke-width="0.9" stroke-dasharray="3 2"/>
+<path d="M430 106 A16 16 0 0 0 439.6 102.8" fill="none" stroke="#2E1065" stroke-width="0.9"/>
+<circle cx="430" cy="90" r="2" fill="#2E1065"/><circle cx="430" cy="140" r="2" fill="#2E1065"/>
+<g font-family="Georgia, serif" font-size="11" font-style="italic" fill="#2E1065"><text x="412" y="92">S₁</text><text x="412" y="150">S₂</text><text x="418" y="120">d</text><text x="433" y="116" font-size="9">θ</text><text x="556" y="12">r₁</text><text x="590" y="36">r₂</text><text x="446" y="152">δ = r₂ − r₁ = d sin θ</text></g>
+<rect x="420" y="162" width="176" height="44" rx="5" fill="#FFFFFF" stroke="#4E9A3A" stroke-width="1.2"/>
+<g font-family="Georgia, serif" font-size="10" fill="#2E1065"><text x="428" y="176">The path difference</text><text x="428" y="189">between the two rays</text><text x="428" y="202" font-style="italic">is r₂ − r₁ = d sin θ.</text><text x="500" y="218" font-style="italic">(b)</text></g>
+</svg>

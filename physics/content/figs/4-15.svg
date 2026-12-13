@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (15)" viewBox="0 0 220 150" style="direction:ltr" data-w="161" data-cap="الشكل (15)" role="img">
+<defs><marker id="g3y_mk4B02btB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<path d="M140 40 V20 H18 V66 M18 74 V128 H140 V100" fill="none" stroke="#D63A6A" stroke-width="1.4"/>
+<path d="M6 66 H30 M6 74 H30" stroke="#2E1065" stroke-width="2"/><path d="M8 84 L28 56" stroke="#2E1065" stroke-width="1" marker-end="url(#g3y_mk4B02btB)"/>
+<path d="M140 40 a9 5 0 1 1 0 10 a9 5 0 1 1 0 10 a9 5 0 1 1 0 10 a9 5 0 1 1 0 10 a9 5 0 1 1 0 10 a9 5 0 1 1 0 10" fill="none" stroke="#2E1065" stroke-width="1.6"/>
+<path d="M180 40 a9 5 0 1 1 0 10 a9 5 0 1 1 0 10 a9 5 0 1 1 0 10 a9 5 0 1 1 0 10 a9 5 0 1 1 0 10 a9 5 0 1 1 0 10" fill="none" stroke="#2E1065" stroke-width="1.6"/>
+<path d="M180 40 V22 M180 22 L170 8 M180 22 L190 8 M180 100 V112 M168 112 H192 M168 118 H192 M180 118 V132" fill="none" stroke="#2E1065" stroke-width="1.4"/>
+<path d="M170 124 L190 106" stroke="#2E1065" stroke-width="1" marker-end="url(#g3y_mk4B02btB)"/>
+<path d="M166 134 H194" stroke="#2E1065" stroke-width="2"/><path d="M168 134 l-4 6 M174 134 l-4 6 M180 134 l-4 6 M186 134 l-4 6 M192 134 l-4 6" stroke="#2E1065" stroke-width="1"/>
+<text x="208" y="74" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">هوائي</text>
+<text x="74" y="112" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">دائرة مهتزة</text>
+</svg>

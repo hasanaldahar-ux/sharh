@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (13)" viewBox="0 0 330 92" style="direction:ltr" data-w="330" data-cap="الشكل (13)" role="img">
+<path d="M22 30 q8 -8 16 0 q8 4 6 14 q6 8 -2 16 q-4 10 -14 8 q-10 4 -14 -6 q-8 -8 -2 -16 q-2 -12 10 -16 Z" fill="#F97316" stroke="#C2410C" stroke-width="0.9"/>
+<rect x="70" y="26" width="10" height="44" fill="#56738A" stroke="#2E3F4E" stroke-width="0.8"/><rect x="73" y="40" width="4" height="16" fill="#FFFFFF"/>
+<g stroke="#E8C547" stroke-width="1"><path d="M48 44 H72 M48 48 H72 M48 52 H72 M80 46 H112 M80 50 H112"/></g>
+<path d="M112 24 L132 30 L132 72 L112 66 Z" fill="#CFEFFA" stroke="#5B9BC4" stroke-width="0.9"/>
+<rect x="160" y="22" width="160" height="52" fill="#111111"/>
+<g stroke-width="3"><path d="M184 32 V64" stroke="#5B21B6"/><path d="M200 31 V65" stroke="#3B82F6"/><path d="M236 30 V66" stroke="#2DD4BF"/><path d="M296 28 V68" stroke="#EF4444"/></g>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="34" y="14">بخار لغاز</text><text x="34" y="24">متوهج نفاذ</text><text x="75" y="84">شق</text><text x="122" y="84">موشور</text><text x="240" y="86">طيف انبعاث خطي</text></g>
+</svg>

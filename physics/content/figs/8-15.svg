@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (15)" viewBox="0 0 330 92" style="direction:ltr" data-w="330" data-cap="الشكل (15)" role="img">
+<defs><linearGradient id="g28_gk8B02ctB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5B21B6"/><stop offset="0.2" stop-color="#2563EB"/><stop offset="0.42" stop-color="#16A34A"/><stop offset="0.6" stop-color="#FACC15"/><stop offset="0.78" stop-color="#F97316"/><stop offset="1" stop-color="#DC2626"/></linearGradient></defs>
+<path d="M20 34 L23 44 L33 42 L26 49 L32 58 L22 53 L16 60 L17 51 L8 46 L18 43 Z" fill="#FACC15" stroke="#D97706" stroke-width="0.8"/>
+<path d="M44 34 q6 -6 12 0 q6 4 4 12 q4 8 -2 14 q-4 6 -12 4 q-8 -2 -6 -10 q-4 -10 4 -20 Z" fill="#E0F7FA" stroke="#0891B2" stroke-width="0.9"/>
+<rect x="76" y="26" width="10" height="44" fill="#56738A" stroke="#2E3F4E" stroke-width="0.8"/><rect x="79" y="40" width="4" height="16" fill="#FFFFFF"/>
+<g stroke="#E8C547" stroke-width="1"><path d="M60 46 H78 M60 50 H78 M86 46 H114 M86 50 H114"/></g>
+<path d="M114 24 L134 30 L134 72 L114 66 Z" fill="#CFEFFA" stroke="#5B9BC4" stroke-width="0.9"/>
+<rect x="160" y="22" width="160" height="52" fill="#111111"/>
+<path d="M172 34 L310 28 L310 68 L172 62 Z" fill="url(#g28_gk8B02ctB)"/>
+<g stroke="#111111" stroke-width="3"><path d="M190 30 V68"/><path d="M206 30 V68"/><path d="M248 28 V70"/><path d="M290 28 V70"/></g>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="54" y="14">بخار لغاز غير</text><text x="54" y="24">متوهج ونفاذ</text><text x="20" y="74">مصدر</text><text x="20" y="84">متوهج</text><text x="81" y="84">شق</text><text x="124" y="84">موشور</text><text x="240" y="86">طيف امتصاص</text></g>
+</svg>

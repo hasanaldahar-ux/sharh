@@ -12,9 +12,10 @@ module.exports = async function (ROOT) {
   const base = 'http://127.0.0.1:' + srv.address().port + '/physics/';
   const { chromium } = require('playwright'); const br = await chromium.launch(); const open = [];
   // صفحة هاتف جديدة. opt: user 'student' (الافتراضي) | 'teacher' | null (زائر)، placed: أنهى اختبار المستوى، dark: الوضع الليلي،
-  // store: قيم إضافية في localStorage، init: دالة تُنفَّذ قبل سكربتات الصفحة
+  // store: قيم إضافية في localStorage، init: دالة تُنفَّذ قبل سكربتات الصفحة، width/height/dsf: مقاس الشاشة ودقة التصوير
   async function page(opt = {}) {
-    const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ar-IQ' }); open.push(ctx);
+    const wide = opt.width && opt.width >= 900; // width: مقاس آخر (حاسوب أو شاشة الصف)، dsf: دقة الصورة عند التصوير
+    const ctx = await br.newContext({ viewport: { width: opt.width || 390, height: opt.height || 844 }, deviceScaleFactor: opt.dsf || 1, isMobile: !wide, hasTouch: !wide, locale: 'ar-IQ' }); open.push(ctx);
     const user = opt.user === undefined ? 'student' : opt.user, store = Object.assign({}, opt.store);
     store['plat-demo'] = JSON.stringify({ users: [{ id: 't', kind: 'teacher', name: 'الأستاذ عبد الحسن الدهر', phone: '07700000000', password: 'teacher' }, { id: 's1001', kind: 'school', name: 'عباس علي حسن', student_no: '1001', section: 'أ' }],
       cur: user === 'teacher' ? 't' : user === 'student' ? 's1001' : null, attempts: [], subs: [], cards: {} });

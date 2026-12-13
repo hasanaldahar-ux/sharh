@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (27-c)" viewBox="0 0 330 84" style="direction:ltr" data-w="330" data-cap="الشكل (27-c)" role="img">
+<defs><marker id="g2g_mk8B05dtB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#DC2626"/></marker></defs>
+<path d="M8 50 q4 -7 8 0 t8 0 t8 0 t8 0 t8 0 l10 0" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#g2g_mk8B05dtB)"/>
+<text x="30" y="38" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#2E1065">hf</text>
+<g stroke="#15803D" stroke-width="1.8"><path d="M72 30 H112"/><path d="M72 70 H112"/><path d="M214 30 H254"/><path d="M214 70 H254"/></g>
+<circle cx="92" cy="30" r="3.5" fill="#DC2626"/><circle cx="234" cy="70" r="3.5" fill="#DC2626"/>
+<g font-family="Georgia, serif" font-size="10" font-weight="700" fill="#2E1065"><text x="115" y="34">E<tspan font-size="7" dy="2">2</tspan></text><text x="115" y="74">E<tspan font-size="7" dy="2">1</tspan></text><text x="257" y="34">E<tspan font-size="7" dy="2">2</tspan></text><text x="257" y="74">E<tspan font-size="7" dy="2">1</tspan></text></g>
+<path d="M136 40 H184 V30 L208 50 L184 70 V60 H136 Z" fill="#F59E0B"/>
+<text x="168" y="54" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="8.5" fill="#FFFFFF">انبعاث محفز</text>
+<g fill="none" stroke="#DC2626" stroke-width="1.5"><path d="M274 44 q4 -7 8 0 t8 0 t8 0 t8 0 l12 0" marker-end="url(#g2g_mk8B05dtB)"/><path d="M274 58 q4 -7 8 0 t8 0 t8 0 t8 0 l12 0" marker-end="url(#g2g_mk8B05dtB)"/></g>
+<text x="296" y="32" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#2E1065">hf</text><text x="296" y="76" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#2E1065">hf</text>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="92" y="12">قبل</text><text x="270" y="12">بعد</text></g>
+</svg>

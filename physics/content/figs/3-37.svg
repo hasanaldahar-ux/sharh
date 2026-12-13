@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-nb="1" aria-label="الشكل (37)" viewBox="0 0 210 140" style="direction:ltr;overflow:visible" data-w="156" data-cap="الشكل (37)" role="img">
+<defs><marker id="g3e_mk3B04ctB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<path d="M30 132 V12" stroke="#2E1065" stroke-width="1.3" marker-end="url(#g3e_mk3B04ctB)"/><path d="M30 75 H192" stroke="#2E1065" stroke-width="1.3" marker-end="url(#g3e_mk3B04ctB)"/>
+<g fill="none" stroke="#8B7FB8" stroke-width="1" stroke-dasharray="3 3"><path d="M30 25 C60 60 110 73 180 75"/><path d="M30 125 C60 90 110 77 180 75"/></g>
+<path d="M30 25 C36 25 40 113 46 113 S56 47 62 47 S72 95 78 95 S88 61 94 61 S104 85 110 85 S120 69 126 69 S136 79 142 79 S152 73 158 73 S166 75 172 75" fill="none" stroke="#B4491A" stroke-width="2.2"/>
+<g font-family="'Times New Roman', serif" font-size="12.1" font-style="italic" font-weight="700" fill="#2E1065"><text x="24" y="29" text-anchor="end">A</text><text x="24" y="79" text-anchor="end" font-style="normal">0</text><text x="198" y="79">t</text><text x="36" y="14">x</text></g>
+</svg>

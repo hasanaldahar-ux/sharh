@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (9)" viewBox="0 0 210 124" style="direction:ltr" data-w="169" data-cap="الشكل (9)" role="img">
+<defs><marker id="g3s_mk4B01gtB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<rect x="4" y="46" width="62" height="34" fill="#5DBB4A"/><text x="35" y="67" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#FFFFFF">مذبذب كهربائي</text>
+<path d="M66 58 H96 M66 68 H96" stroke="#2E1065" stroke-width="1"/>
+<rect x="96" y="32" width="6" height="27" fill="#D61F4B"/><rect x="96" y="67" width="6" height="27" fill="#2563EB"/>
+<g fill="none" stroke="#2E1065" stroke-width="1"><path d="M102 56 A12 7 0 0 1 102 70" marker-end="url(#g3s_mk4B01gtB)"/><path d="M102 52 C118 26, 150 24, 152 63 C150 102, 118 100, 102 74" marker-end="url(#g3s_mk4B01gtB)"/><path d="M102 50 C122 8, 182 8, 184 63 C182 118, 122 118, 102 76" marker-end="url(#g3s_mk4B01gtB)"/></g>
+<g font-family="Georgia, serif" font-size="9" font-weight="700" fill="#12A566"><text x="114" y="66">⊗</text><text x="148" y="66">⊗</text><text x="180" y="66">⊗</text></g>
+<text x="80" y="22" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">ساقين معدنيين</text>
+<text x="156" y="11" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065">خطوط المجال الكهربائي</text>
+</svg>

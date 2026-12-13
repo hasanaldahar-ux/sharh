@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-nb="1" aria-label="الشكل (6)" viewBox="0 0 240 160" style="direction:ltr;overflow:visible" data-w="219" data-cap="الشكل (6)" role="img">
+<defs><marker id="g2d_mk3B01dtB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<g stroke="#8B7FB8" stroke-width="0.9" stroke-dasharray="3 3"><path d="M40 35 H225"/><path d="M40 55 H225"/></g>
+<path d="M40 152 V14" stroke="#2E1065" stroke-width="1.3" marker-end="url(#g2d_mk3B01dtB)"/><path d="M28 85 H230" stroke="#2E1065" stroke-width="1.3" marker-end="url(#g2d_mk3B01dtB)"/>
+<path d="M40 85 C53.65 18.75, 101.35 18.75, 115 85 S176.35 151.25, 190 85 C196 56, 207 40, 218 36" fill="none" stroke="#12A566" stroke-width="2.2"/>
+<path d="M40 85 C53.65 45.25, 101.35 45.25, 115 85 S176.35 124.75, 190 85 C196 68, 207 58, 218 56" fill="none" stroke="#E8930C" stroke-width="2.2"/>
+<g font-family="Georgia, serif" font-size="10.4" font-style="italic" font-weight="700" fill="#2E1065"><text x="34" y="38" text-anchor="end">V<tspan font-size="7.3" dy="2.1">m</tspan></text><text x="34" y="58" text-anchor="end">I<tspan font-size="7.3" dy="2.1">m</tspan></text><text x="34" y="98" text-anchor="end">0</text><text x="122" y="99">T/2</text><text x="194" y="99">T</text><text x="104" y="32" fill="#0B7A4B">V<tspan font-size="7.3" dy="2.1">R</tspan></text><text x="72" y="74" fill="#B86A00">I<tspan font-size="7.3" dy="2.1">R</tspan></text></g>
+<text x="180" y="16" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9.9" fill="#2E1065">المخطط البياني</text>
+</svg>

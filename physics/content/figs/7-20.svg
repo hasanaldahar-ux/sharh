@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (20)" viewBox="0 0 200 120" style="direction:ltr" data-w="167" data-cap="الشكل (20)" role="img">
+<defs><marker id="g1j_mk7B06atB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<rect x="50" y="10" width="50" height="40" fill="#374151"/><rect x="100" y="10" width="50" height="40" fill="#374151"/><rect x="98" y="10" width="4" height="40" fill="#FACC15"/>
+<path d="M50 30 H20 V100 H85 M115 100 H180 V30 H150" fill="none" stroke="#6B7280" stroke-width="1.6"/>
+<rect x="14" y="52" width="12" height="24" rx="2" fill="#FDE68A" stroke="#92400E" stroke-width="0.8"/>
+<path d="M92 92 V108 M100 96 V104" stroke="#1E1533" stroke-width="2"/>
+<path d="M85 100 H92 M100 100 H115" stroke="#6B7280" stroke-width="1.6"/>
+<path d="M62 64 H138" stroke="#DC2626" stroke-width="1.6" marker-end="url(#g1j_mk7B06atB)"/>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="75" y="34" fill="#FFFFFF">p</text><text x="125" y="34" fill="#FFFFFF">n</text><text x="8" y="66">R</text><text x="86" y="90" font-size="11" fill="#B91C1C">+</text><text x="108" y="90" font-size="11" fill="#1E3A8A">−</text><text x="100" y="78" fill="#B91C1C">تيار أمامي كبير</text><text x="100" y="118">فولطية الانحياز</text></g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (29)" viewBox="0 0 220 112" style="direction:ltr" data-w="216" data-cap="الشكل (29)" role="img">
+<g fill="none" stroke="#1E1533" stroke-width="1.2">
+<path d="M10 40 H32 M58 40 H78 M98 40 H100 V88 H62 M54 88 H10 V40"/>
+<path d="M120 40 H142 M168 40 H188 M208 40 H210 V88 H172 M164 88 H120 V40"/>
+<circle cx="45" cy="40" r="12"/><circle cx="88" cy="40" r="10"/><circle cx="155" cy="40" r="12"/><circle cx="198" cy="40" r="10"/>
+</g>
+<path d="M54 79 V97 M164 79 V97" stroke="#B91C1C" stroke-width="2"/><path d="M62 83 V93 M172 83 V93" stroke="#1E3A8A" stroke-width="3"/>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="11" text-anchor="middle"><text x="47" y="82" fill="#B91C1C">+</text><text x="69" y="82" fill="#1E3A8A">−</text><text x="157" y="82" fill="#B91C1C">+</text><text x="179" y="82" fill="#1E3A8A">−</text></g>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="8" fill="#4C1D95" text-anchor="middle"><text x="80" y="30">n</text><text x="97" y="30">p</text><text x="190" y="30">n</text><text x="208" y="34">p</text></g>
+<path d="M94 34 V46 L82 40 Z" fill="#1E1533"/><path d="M82 34 V46" stroke="#1E1533" stroke-width="1.8"/>
+<path d="M204 34 V46 L192 40 Z" fill="#1E1533"/><path d="M192 34 V46" stroke="#1E1533" stroke-width="1.8"/>
+<path d="M45 40 L45 31" stroke="#B91C1C" stroke-width="1.4"/><path d="M155 40 L163 32" stroke="#B91C1C" stroke-width="1.4"/>
+<rect x="190" y="2" width="16" height="12" fill="#6B7280"/><path d="M192 14 L188 26 H210 L204 14 Z" fill="#FDE68A" opacity="0.9"/>
+<rect x="80" y="2" width="16" height="12" fill="#6B7280"/>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="45" y="62">I = 0</text><text x="155" y="62" fill="#B91C1C">I ≠ 0</text><text x="55" y="110">لا ضوء (29)</text><text x="165" y="110">ضوء ساقط (30)</text><text x="45" y="20">A</text><text x="155" y="20">A</text></g>
+</svg>

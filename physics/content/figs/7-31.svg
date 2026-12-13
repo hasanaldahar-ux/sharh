@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="الشكل (31)" viewBox="0 0 110 100" style="direction:ltr" data-w="99" data-cap="الشكل (31)" role="img">
+<defs><marker id="g1r_mk7B07atB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<rect x="8" y="34" width="18" height="18" fill="#374151"/>
+<path d="M30 38 H52 M30 48 H52" stroke="#DC2626" stroke-width="1.3" marker-end="url(#g1r_mk7B07atB)"/>
+<path d="M72 6 V36 M72 52 V84" stroke="#B91C1C" stroke-width="2.4"/>
+<path d="M60 36 H84 L72 50 Z" fill="#DC2626"/><path d="M60 51 H84" stroke="#B91C1C" stroke-width="2.4"/>
+<g font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="9" fill="#2E1065" text-anchor="middle"><text x="55" y="96">رمز الخلية الشمسية (31)</text></g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-nb="1" aria-label="الشكل (12-a)" viewBox="0 0 270 150" style="direction:ltr;overflow:visible" data-w="202" data-cap="الشكل (12-a)" role="img">
+<defs><marker id="g2l_mk3B02atB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="context-stroke"/></marker></defs>
+<path d="M36 140 V12" stroke="#2E1065" stroke-width="1.3" marker-start="url(#g2l_mk3B02atB)" marker-end="url(#g2l_mk3B02atB)"/><path d="M28 76 H256" stroke="#2E1065" stroke-width="1.3" marker-end="url(#g2l_mk3B02atB)"/>
+<path d="M36 76 C49.1 25.6, 94.9 25.6, 108 76 S166.9 126.4, 180 76 S238.9 25.6, 252 76" fill="none" stroke="#E8930C" stroke-width="2.2" transform="translate(0 0)"/>
+<path d="M36 52 C62.2 52, 81.8 100, 108 100 S153.8 52, 180 52 S225.8 100, 252 100" fill="none" stroke="#12A566" stroke-width="2.2"/>
+<g font-family="Georgia, serif" font-size="13.4" font-style="italic" font-weight="700"><text x="152" y="24" fill="#B86A00">I<tspan font-size="9.4" dy="2.7">L</tspan></text><text x="62" y="118" fill="#0B7A4B">V<tspan font-size="9.4" dy="2.7">L</tspan></text><text x="258" y="70" fill="#2E1065">t</text></g>
+<text x="98" y="22" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="12" fill="#B86A00">منحني التيار الآني</text>
+<path d="M126 26 L88 38" stroke="#8B7FB8" stroke-width="0.9"/>
+<text x="108" y="134" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" font-size="12" fill="#0B7A4B">منحني الفولطية الآنية</text>
+<path d="M74 110 L92 97" stroke="#8B7FB8" stroke-width="0.9"/>
+</svg>
