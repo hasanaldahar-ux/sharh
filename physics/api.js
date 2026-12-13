@@ -164,6 +164,7 @@
     // التقدم (المستوى والبطاقات والأيام) يُحفظ على الخادم أيضاً ليبقى عند تغيير الهاتف
     profilePut: async (a) => { const u = await php.call("profile_put", a); if (ps) psave({ token: ps.token, user: u }); return u; },
     visit: (src) => php.call("visit", { src }).catch(() => {}),
+    guestVisits: async () => (await php.call("stats")).visits,
     schools: (gov) => php.call("schools", { gov }).catch(() => []),
     async quick(a) { const j = await this.call("quick", a); psave(j); return j.user; },
     claim: async (a) => { const u = await php.call("claim", a); if (ps) psave({ token: ps.token, user: u }); return u; },
@@ -172,7 +173,36 @@
     pullProg: () => php.call("progress_get"),
     pushProg: (data) => php.call("progress_put", { data }),
     content,
+    // امتحان يصحّحه الأستاذ: الطالب يرسل صور ورقته، والأستاذ يصحّحها من لوحته (الأوامر paper_* في server/api.php)
+    async blob(a, body) { // جواب ملف (صورة الورقة) لا JSON
+      const h = { "Content-Type": "application/json" }; if (ps) h.Authorization = "Bearer " + ps.token;
+      let r; try { r = await fetch((C.apiUrl || "server/api.php") + "?a=" + a, { method: "POST", headers: h, body: JSON.stringify(body || {}) }); }
+      catch (e) { throw new Error("لا يوجد اتصال بالإنترنت"); }
+      if (!r.ok) { let j = null; try { j = await r.json(); } catch (e) {} const er = new Error((j && j.error) || "تعذّر تحميل الملف"); er.status = r.status; throw er; }
+      return r.blob();
+    },
+    paperCan: () => php.call("paper_can").catch(() => ({ can: false })),
+    paperNew: (exam) => php.call("paper_new", { exam }),
+    async paperPage(id, blob, type) { // الصورة في طلب واحد، وملف PDF أجزاءً متتالية (كل جزء ١٫٤ ميغا). إن انقطع رفع الملف حُذف ما رُفع منه
+      if (type !== "pdf") return php.call("paper_page", { id, type, data: await b64(blob) });
+      const CH = 1400000; let r = null;
+      try { for (let at = 0; at < blob.size; at += CH) { const data = await b64(blob.slice(at, at + CH)); r = await php.call("paper_page", at ? { id, type, n: r.n, at, data } : { id, type, data }); } }
+      catch (e) { if (r) php.call("paper_page_del", { id, n: r.n }).catch(() => {}); throw e; }
+      return r;
+    },
+    paperPageDel: (id, n) => php.call("paper_page_del", { id, n }),
+    paperDone: (id, secs) => php.call("paper_done", { id, secs }),
+    papersMine: () => php.call("paper_mine"),
+    paperGet: (id) => php.call("paper_get", { id }),
+    paperFile: (id, n) => php.blob("paper_file", { id, n }),
+    paperDel: (id) => php.call("paper_del", { id }),
+    paperList: (status) => php.call("paper_list", { status }),
+    paperMark: (id, marks, note) => php.call("paper_mark", { id, marks, note }),
+    paperBack: (id, note) => php.call("paper_back", { id, note }),
+    papersFrom: async () => (await php.call("settings")).papers,
+    papersPut: (from) => php.call("papers_put", { from }),
   };
+  const b64 = (blob) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = () => no(new Error("تعذّر قراءة الملف")); r.readAsDataURL(blob); });
 
   /* ------------------------------ demo ------------------------------ */
   const DK = "plat-demo";
@@ -189,7 +219,9 @@
     mode: "demo",
     user() { const d = load(); const u = me(d); return u && { id: u.id, kind: u.kind, name: u.name, student_no: u.student_no, section: u.section, phone: u.phone, school: u.school, gov: u.gov, ref: "f" + String(u.id).slice(-4) }; },
     async profilePut({ school, gov }) { const d = load(); const u = me(d); u.school = school; u.gov = gov; store(d); return this.user(); },
-    visit: async () => {},
+    visit: async (src) => { try { const V = JSON.parse(localStorage.getItem("plat-demo-visits") || "[]"), d = new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10), r = V.find((x) => x.day === d && x.src === src);
+      if (r) r.n++; else V.push({ day: d, src, n: 1 }); localStorage.setItem("plat-demo-visits", JSON.stringify(V)); } catch (e) {} },
+    guestVisits: async () => { try { return JSON.parse(localStorage.getItem("plat-demo-visits") || "[]"); } catch (e) { return []; } },
     async schoolLogin(a) {
       await wait(); const d = load();
       if (a.code !== undefined && !/^\d{4,6}$/.test(latin(a.pin || ""))) throw new Error("رقم الطالب أو الرمز السري غير صحيح");
@@ -245,7 +277,68 @@
       store(d); return out;
     },
     content,
+    // امتحان يصحّحه الأستاذ في الوضع التجريبي: الأوراق وصورها في ذاكرة المتصفح، بنفس واجهة الخادم وقواعده الأساسية
+    async paperCan() { const u = me(load()); return dpOk(u, dpLoad()) ? { can: true, pages: 12 } : { can: false }; },
+    async paperNew(exam) {
+      const u = me(load()), P = dpLoad(); if (!dpOk(u, P)) throw new Error("إرسال الأوراق إلى الأستاذ غير متاح لحسابك");
+      const p = { id: ++P.seq, user: u.id, status: "draft", title: String(exam.title || "امتحان").slice(0, 120), exam, pages: [], seq: 0, max: exam.items.reduce((s, x) => s + x.pts, 0),
+        mark: null, marks: null, note: "", secs: null, created_at: dpNow(), sent_at: null, marked_at: null, seen_at: null };
+      P.list.push(p); dpSave(P); return { id: p.id };
+    },
+    async paperPage(id, blob, type) {
+      const P = dpLoad(), p = dpMine(P, id); if (!["draft", "back"].includes(p.status)) throw new Error("أُرسلت هذه الورقة إلى الأستاذ، فلا تتغير صورها");
+      if (p.pages.length >= 12) throw new Error("الورقة لا تزيد على ١٢ صورة");
+      const data = await b64(blob); p.pages.push({ n: ++p.seq, t: type === "pdf" ? "pdf" : "jpg", data }); dpSave(P);
+      return { n: p.seq, size: blob.size, pages: p.pages.map((x) => ({ n: x.n, t: x.t })) };
+    },
+    async paperPageDel(id, n) { const P = dpLoad(), p = dpMine(P, id); if (!["draft", "back"].includes(p.status)) throw new Error("أُرسلت هذه الورقة إلى الأستاذ، فلا تتغير صورها");
+      p.pages = p.pages.filter((x) => x.n !== n); dpSave(P); return { pages: p.pages.map((x) => ({ n: x.n, t: x.t })) }; },
+    async paperDone(id, secs) { const P = dpLoad(), p = dpMine(P, id); if (!["draft", "back"].includes(p.status)) throw new Error("أُرسلت هذه الورقة من قبل");
+      if (!p.pages.length) throw new Error("أضف صورة واحدة على الأقل من ورقتك");
+      if (p.status === "draft" && secs != null) p.secs = secs; p.status = "sent"; p.sent_at = dpNow(); p.seen_at = null; dpSave(P); return { ok: true }; },
+    async papersMine() { const u = me(load()); return dpLoad().list.filter((p) => p.user === u.id).reverse().map(dpRow); },
+    async paperGet(id) {
+      const d = load(), u = me(d), P = dpLoad(), p = P.list.find((x) => x.id === +id && (x.user === u.id || u.kind === "teacher")); if (!p) throw new Error("الورقة غير موجودة");
+      if (p.user === u.id && ["marked", "back"].includes(p.status) && !p.seen_at) { p.seen_at = dpNow(); dpSave(P); }
+      const st = d.users.find((x) => x.id === p.user) || {}, nx = P.list.find((x) => x.status === "sent" && x.id !== p.id);
+      return { ...dpRow(p), pages: p.pages.map((x) => ({ n: x.n, t: x.t })), exam: p.exam, marks: p.marks, secs: p.secs, student: { name: st.name, school: st.school || null, section: st.section || null, kind: st.kind }, next: u.kind === "teacher" && nx ? nx.id : null };
+    },
+    async paperFile(id, n) {
+      const u = me(load()), p = dpLoad().list.find((x) => x.id === +id && (x.user === u.id || u.kind === "teacher")), f = p && p.pages.find((x) => x.n === n); if (!f) throw new Error("الملف غير موجود");
+      const bin = atob(f.data), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+      return new Blob([a], { type: f.t === "pdf" ? "application/pdf" : "image/jpeg" });
+    },
+    async paperDel(id) { const u = me(load()), P = dpLoad(), p = P.list.find((x) => x.id === +id && (x.user === u.id || u.kind === "teacher")); if (!p) throw new Error("الورقة غير موجودة");
+      if (u.kind !== "teacher" && !["draft", "back"].includes(p.status)) throw new Error("الورقة عند الأستاذ الآن، فلا تُحذف");
+      P.list = P.list.filter((x) => x !== p); dpSave(P); return { ok: true }; },
+    async paperList(status) {
+      const d = load(); if (!me(d) || me(d).kind !== "teacher") throw new Error("للأستاذ فقط"); const P = dpLoad(), st = ["sent", "marked", "back"].includes(status) ? status : "sent";
+      const l = P.list.filter((p) => p.status === st); if (st !== "sent") l.reverse();
+      return { waiting: P.list.filter((p) => p.status === "sent").length, items: l.map((p) => { const s = d.users.find((x) => x.id === p.user) || {}; return { ...dpRow(p), name: s.name, school: s.school || null, section: s.section || null, kind: s.kind }; }) };
+    },
+    async paperMark(id, marks, note) {
+      const d = load(); if (!me(d) || me(d).kind !== "teacher") throw new Error("للأستاذ فقط"); const P = dpLoad(), p = P.list.find((x) => x.id === +id);
+      if (!p || !["sent", "marked"].includes(p.status)) throw new Error("هذه الورقة ليست عند الأستاذ الآن");
+      const it = p.exam.items; if (!Array.isArray(marks) || marks.length !== it.length) throw new Error("ضع درجة لكل سؤال");
+      marks = marks.map((m, i) => { if (typeof m !== "number" || !(m >= 0 && m <= it[i].pts)) throw new Error("درجة السؤال " + (i + 1) + " بين صفر و" + it[i].pts); return Math.round(m * 2) / 2; });
+      Object.assign(p, { status: "marked", marks, mark: marks.reduce((s, m) => s + m, 0), note: String(note || "").trim().slice(0, 1000), marked_at: dpNow(), seen_at: null }); dpSave(P);
+      return { ok: true, mark: p.mark, max: p.max };
+    },
+    async paperBack(id, note) {
+      const d = load(); if (!me(d) || me(d).kind !== "teacher") throw new Error("للأستاذ فقط"); const P = dpLoad(), p = P.list.find((x) => x.id === +id);
+      if (!p || p.status !== "sent") throw new Error("لا تُعاد إلا ورقة تنتظر التصحيح"); if (!String(note || "").trim()) throw new Error("اكتب السبب للطالب، مثل: الصورة غير واضحة");
+      Object.assign(p, { status: "back", note: String(note).trim().slice(0, 300), seen_at: null }); dpSave(P); return { ok: true };
+    },
+    async papersFrom() { return dpLoad().from; },
+    async papersPut(from) { if (!["school", "all", "off"].includes(from)) throw new Error("اختيار غير صالح"); const P = dpLoad(); P.from = from; dpSave(P); return { papers: from }; },
   };
+  const DPK = "plat-demo-papers", dpNow = () => new Date().toISOString().slice(0, 19).replace("T", " ");
+  const dpLoad = () => { let P = null; try { P = JSON.parse(localStorage.getItem(DPK) || "null"); } catch (e) {} return P || { seq: 0, from: "school", list: [] }; };
+  const dpSave = (P) => { try { localStorage.setItem(DPK, JSON.stringify(P)); } catch (e) { throw new Error("الوضع التجريبي: لا مساحة كافية في هذا المتصفح لحفظ الصور"); } };
+  const dpOk = (u, P) => !!u && u.kind !== "teacher" && (P.from === "all" || (P.from === "school" && u.kind === "school"));
+  const dpMine = (P, id) => { const u = me(load()), p = P.list.find((x) => x.id === +id && u && x.user === u.id); if (!p) throw new Error("الورقة غير موجودة"); return p; };
+  const dpRow = (p) => { const note = ["marked", "back"].includes(p.status);
+    return { id: p.id, status: p.status, title: p.title, max: p.max, mark: p.mark, note: note ? p.note : "", pages: p.pages.length, created_at: p.created_at, sent_at: p.sent_at, marked_at: p.marked_at, seen: !(note && !p.seen_at) }; };
 
   /* ---------------- classroom: نسخة الشاشة بدون إنترنت ولا تسجيل دخول ---------------- */
   const classroom = {
@@ -256,6 +349,7 @@
     async saveAttempt() {},
     async myAttempts() { return []; },
     async signOut() {},
+    paperCan: async () => ({ can: false }), papersMine: async () => [], // نسخة الصف بلا خادم: لا أوراق تُرسل
   };
 
   window.API = C.classroom ? classroom : PHP ? php : LIVE ? live : demo;
@@ -264,6 +358,22 @@
   window.API.bank = (ch) => getC("bank", ch);
   window.API.problems = (ch) => getC("problems", ch);
   window.API.wz = (ch) => getC("wz", ch);
+  // الزائر: يتصفّح بلا حساب (للمدرسين وأولياء الأمور). نوعه في sessionStorage فقط، ولا يُحفظ له شيء على الخادم:
+  // لا محاولات ولا تقدّم ولا أوراق، وكل الفصول مفتوحة. الخادم يعدّ زيارته بلا اسم (visit بمصدر g_<النوع>)
+  if (window.API.mode !== "classroom") {
+    const B = window.API, GK = "kanz-guest", GT = { teacher: "مدرّس", parent: "وليّ أمر", student: "طالب" };
+    const gt = () => { try { return sessionStorage.getItem(GK); } catch (e) { return null; } };
+    const o = {}; ["user", "saveAttempt", "myAttempts", "chapters", "signOut", "paperCan", "papersMine", "pullProg", "pushProg"].forEach((k) => (o[k] = B[k]));
+    const g = () => !o.user.call(B) && GT[gt()];
+    const wrap = (k, f) => { const orig = o[k]; B[k] = function (...a) { return g() ? f(...a) : orig ? orig.apply(B, a) : undefined; }; };
+    wrap("user", () => ({ id: "guest", kind: "guest", gtype: gt(), name: "زائر", gname: GT[gt()] }));
+    wrap("saveAttempt", async () => {}); wrap("myAttempts", async () => []); wrap("chapters", async () => [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    wrap("paperCan", async () => ({ can: false })); wrap("papersMine", async () => []);
+    if (o.pullProg) wrap("pullProg", async () => null); if (o.pushProg) wrap("pushProg", async () => {});
+    B.signOut = async function (...a) { const was = g(); try { sessionStorage.removeItem(GK); } catch (e) {} if (!was && o.signOut) return o.signOut.apply(B, a); };
+    B.guest = (t) => { if (!GT[t]) return; if (o.user.call(B)) return; sessionStorage.setItem(GK, t); if (B.visit) B.visit("g_" + t); };
+    B.GUEST_TYPES = GT;
+  }
   window.API.normPhone = normPhone;
   window.API.latin = latin;
 })();

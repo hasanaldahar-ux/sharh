@@ -107,7 +107,13 @@
     if (SOLO) { const br = $(".brand"); if (br) br.setAttribute("href", SOLOHOME); $("#who").innerHTML = '<button id="solox" class="btn ghost">🏠 الرئيسية</button>'; $("#solox").onclick = () => { if (window.opener && !window.opener.closed) { try { window.opener.focus(); } catch (_) {} window.close(); } else location.href = "../../" + encodeURI("منصة الفيزياء.html"); }; return; }
     $("#demo").hidden = true; // ملاحظة الوضع التجريبي تظهر في «حسابي» فقط
     if (A.mode === "classroom") { $("#who").innerHTML = '<span class="small">نسخة الصف · تعمل بدون إنترنت</span>'; return; }
-    $("#who").innerHTML = u ? esc(u.kind === "teacher" ? "الأستاذ" : u.name.split(" ")[0]) + ' <button id="out">خروج</button>' : "";
+    $("#who").innerHTML = u ? esc(u.kind === "teacher" ? "الأستاذ" : u.kind === "guest" ? "زائر" : u.name.split(" ")[0]) + ' <button id="out">خروج</button>' : "";
+    let gs = $("#gstrip");
+    if (u && u.kind === "guest") {
+      if (!gs) { gs = document.createElement("div"); gs.id = "gstrip"; gs.className = "gstrip"; view.parentNode.insertBefore(gs, view); }
+      gs.innerHTML = `<span>تتصفّح كزائر${u.gname ? " (" + esc(u.gname) + ")" : ""}: لا يُحفظ شيء.</span> <a href="#/login" id="greg">سجّل باسمك لتحفظ تقدمك</a>`;
+      $("#greg").onclick = async (e) => { e.preventDefault(); await A.signOut(); go("#/login"); };
+    } else if (gs) gs.remove();
     const o = $("#out"); if (o) o.onclick = async () => { await A.signOut(); go("#/login"); };
   }
 
@@ -125,6 +131,7 @@
         <p class="small mute center" style="margin:6px 0 0">المدرسة والمحافظة لمعرفة أين وصلت المنصة فقط، ولا يراها غير الأستاذ.</p></form>
         <p class="center"><a href="#/public">عندي حساب برقم الهاتف</a></p>`
       : `<div class="gate"><a href="#/public"><b>ادخل المنصة</b><span>سجّل برقم هاتفك، وكل الفصول مفتوحة لك مجاناً</span></a></div>`}
+      ${A.guest ? `<p class="center glink"><a href="#/guest">تصفّح كزائر (للمدرسين وأولياء الأمور)</a></p>` : ""}
       <p class="small center" id="setupL" hidden><a href="#/setup">إعداد حساب الأستاذ (أول مرة)</a></p>`;
     if (A.status) A.status().then((r) => { if (!r.ready && $("#setupL")) $("#setupL").hidden = false; }).catch(() => {});
     if ($("#qg")) $("#qg").onchange = async () => {
@@ -142,6 +149,17 @@
         const nx = sessionStorage.getItem("afterLogin"); sessionStorage.removeItem("afterLogin"); go(nx || "#/home"); }
       catch (x) { er.textContent = x.message; er.hidden = false; } finally { busy(b, false); }
     };
+  }
+
+  // الزائر: نقرة واحدة لنوعه، ثم يتصفّح كل شيء بلا حساب ولا يُحفظ له شيء
+  function pageGuest() {
+    if (!A.guest) return go("#/login");
+    const T = [["teacher", "مدرّس", "ترى ما يتعلّمه الطلاب وكيف يُمتحنون", "user"], ["parent", "وليّ أمر", "ترى ما يدرسه ابنك أو ابنتك", "star"], ["student", "طالب", "تجرّب المنصة قبل أن تسجّل", "bolt"]];
+    view.innerHTML = `<p><a href="#/login">→ الدخول</a></p><h1>تصفّح كزائر</h1>
+      <p class="mute">تصفّح كل الفصول والشرح والمختبر والامتحانات بلا تسجيل. لا يُحفظ شيء: لا تقدّم ولا درجات، وتزول عند إغلاق المنصة.</p>
+      <h2>من أنت؟</h2><div class="gtypes" id="gtypes">${T.map(([v, t, d, ic]) => `<button type="button" class="act" data-g="${v}">${IC[ic] || ""}<span><b>${t}</b><span>${d}</span></span></button>`).join("")}</div>
+      <p class="small mute">نعدّ الزوار حسب النوع فقط، بلا أسماء.</p>`;
+    view.querySelectorAll("#gtypes button").forEach((b) => (b.onclick = () => { A.guest(b.dataset.g); go("#/home"); }));
   }
 
   // أول تشغيل على الخادم: إنشاء حساب الأستاذ برمز الإعداد الموجود في مجلد البيانات
@@ -289,10 +307,12 @@
     }
     n.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.k === cur));
   }
-  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", wz: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", placement: "home", me: "me", activate: "me", teacher: "me", today: "home" };
+  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", wz: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", paper: "train", papers: "train", marking: "me", placement: "home", me: "me", activate: "me", teacher: "me", today: "home" };
 
   // التقدم محفوظ في الجهاز لكل حساب: أيام النشاط، مستوى كل سؤال، صندوق البطاقات، الأخطاء، آخر موضوع
   const day = (d) => (d || new Date()).toISOString().slice(0, 10);
+  const isG = () => (A.user() || {}).kind === "guest";
+  const noShare = () => A.mode === "classroom" || isG(); // لا بطاقة نتيجة ولا تحدٍّ باسم أحد في نسخة الصف ولا للزائر
   const PK = () => "plat-prog:" + ((A.user() || {}).id || "x");
   function prog() { const p = loadJ(PK(), {}); p.days = p.days || {}; p.m = p.m || {}; p.box = p.box || {}; p.wrong = p.wrong || {}; p.wz = p.wz || {}; p.goal = p.goal || 10; return p; }
   // يُحفظ في الهاتف فوراً، وعلى الخادم بعد ثانيتين من آخر تغيير (ليبقى التقدم عند تغيير الهاتف)
@@ -300,7 +320,7 @@
   const saveP = (p) => { p.ts = Date.now(); saveJ(PK(), p); if (A.pushProg) { clearTimeout(pushT); pushT = setTimeout(() => A.pushProg(prog()).catch(() => {}), 2000); } };
   let pulled = false;
   async function pullProg() {
-    if (pulled || !A.pullProg || !A.user()) return; pulled = true;
+    if (pulled || !A.pullProg || !A.user() || isG()) return; pulled = true;
     try { const r = await A.pullProg(); const loc = loadJ(PK(), null);
       if (r && r.data && (!loc || (r.data.ts || 0) > (loc.ts || 0))) saveJ(PK(), r.data);
       else if (loc && (!r || !r.data || (loc.ts || 0) > (r.data.ts || 0))) A.pushProg(loc).catch(() => {});
@@ -362,6 +382,13 @@
       .replace(/\$([^$]+)\$/g, (m, t) => `<span class="mth" dir="ltr">${t.replace(/_\{([^}]*)\}|_([A-Za-z0-9]+)/g, (q, a, b) => "<sub>" + (a || b) + "</sub>").replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>")}</span>`);
   }
   function penv(it) { const e = {}; if (it.rows) Object.assign(e, pick(it.rows)); for (const k in it.vars || {}) e[k] = pick(it.vars[k]); return e; }
+  // المعطيات بفهارسها (رقم صف المعطيات وفهرس قيمة كل متغير): هكذا تُحفظ مسألة الورقة التي يصحّحها الأستاذ، فتُعاد كتابتها عنده بالأرقام نفسها
+  function penvI(it) { const r = it.rows ? Math.floor(Math.random() * it.rows.length) : null, v = {}; for (const k in it.vars || {}) v[k] = Math.floor(Math.random() * it.vars[k].length); return { r, v, env: penvOf(it, r, v) }; }
+  function penvOf(it, r, v) { // يعيد null إن لم تطابق الفهارس المسألة (تغيّر بنك المسائل بعد الامتحان)
+    const e = {}; if (it.rows) { if (!Number.isInteger(r) || !it.rows[r]) return null; Object.assign(e, it.rows[r]); }
+    for (const k in it.vars || {}) { const i = (v || {})[k]; if (!Number.isInteger(i) || i < 0 || i >= it.vars[k].length) return null; e[k] = it.vars[k][i]; }
+    return e;
+  }
   function pnum(s) {
     let t = A.latin(String(s || "")).replace(/[٫,]/g, ".").replace(/\s+/g, "").replace(/−/g, "-");
     t = t.replace(/[x×*]10\^?\(?([+-]?\d+)\)?$/i, "e$1"); if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(t)) return NaN; return parseFloat(t);
@@ -445,13 +472,17 @@
     const needCard = u.kind === "public" && open.length < 9;
     const hour = new Date().getHours();
     const dp = await dailyProblem(open).catch(() => null), dpDone = dp && ((p.pr || {})[dp.it.id] || {}).day === day();
+    const pm = !cls && u.kind !== "teacher" && A.papersMine ? await A.papersMine().catch(() => []) : [];
+    const pw = !cls && u.kind === "teacher" && A.paperList ? ((await A.paperList("sent").catch(() => null)) || {}).waiting || 0 : 0;
     view.innerHTML = `<div class="hello"><div><small>${cls ? "نسخة الصف" : hour < 12 ? "صباح الخير" : "مساء الخير"}</small><b>${cls ? "فيزياء السادس العلمي" : u.kind === "teacher" ? "أهلاً أستاذ" : esc(u.name.split(" ").slice(0, 2).join(" "))}</b></div>
         ${cls ? "" : `<span class="pill" title="أيام متتالية">${IC.fire}${ar(st)} ${st === 1 ? "يوم" : "يوماً"}</span>`}</div>
       <a class="hero2" href="${esc(last.href)}"><small>${p.last ? "أكمل من حيث توقفت" : "ابدأ من هنا"}</small><b>${esc(fixT(last.title))}</b><div class="bar"><i style="width:${lastPct}%"></i></div><span class="go">${ar(lastPct)}٪ من الفصل · متابعة ←</span></a>
+      ${paperAlert(pm)}${cls ? "" : paperResume()}
+      ${pw ? `<a class="task pnew" href="#/marking">${IC.exam}<div><small>أوراق امتحانات تنتظر تصحيحك</small><b>${ar(pw)} ورقة</b></div><span class="go">صحّح</span></a>` : ""}
       ${u.kind !== "teacher" && u.ref ? `<button class="task invite" id="hinv" type="button">${IC.star}<div><small>ادعُ أصدقاءك إلى المنصة</small><b>انشر دعوتك ستوري أو أرسل رابطك</b></div><span class="go">شارك</span></button>` : ""}
       ${cls ? "" : `<div class="duo"><div class="box">${ringSvg(today, p.goal)}<div><small>هدف اليوم</small><b>${ar(Math.min(today, p.goal))} من ${ar(p.goal)}</b></div></div>
         <div class="box"><div><small>${exam != null ? "إلى الامتحان الوزاري" : "مواضيع أتقنتها"}</small><b style="color:var(--sage)">${exam != null ? ar(exam) + " يوماً" : ar(mastered)}</b></div></div></div>`}
-      ${!cls && u.kind !== "teacher" && !p.place ? `<a class="task diag" href="#/placement">${IC.target}<div><small>أول خطوة لك في «كنز الفيزياء»</small><b>اختبار تحديد المستوى: نعرف من أين تبدأ</b></div><span class="go">ابدأ</span></a>` : ""}
+      ${!cls && u.kind !== "teacher" && u.kind !== "guest" && !p.place ? `<a class="task diag" href="#/placement">${IC.target}<div><small>أول خطوة لك في «كنز الفيزياء»</small><b>اختبار تحديد المستوى: نعرف من أين تبدأ</b></div><span class="go">ابدأ</span></a>` : ""}
       ${task ? `<a class="task" href="#/practice/${task.ch}/${encodeURIComponent(task.t)}">${IC.bolt}<div><small>${task.touched ? "مهمة اليوم: أضعف مواضيعك" : "مهمة اليوم: موضوع جديد"}</small><b>${esc(task.title)}</b></div><span class="go">ابدأ</span></a>` : ""}
       ${dp ? `<a class="task" href="#/prob/${dp.ch}/all/${dp.it.id}">${IC.calc}<div><small>${dpDone ? "مسألة اليوم · حللتها اليوم" : "مسألة اليوم · " + chN(dp.ch)}</small><b>${esc(dp.it.title)}</b></div><span class="go">${dpDone ? "أعد" : "حلّ"}</span></a>` : ""}
       ${u.kind === "public" && (!u.school || !u.gov) ? `<a class="task" href="#/me">${IC.user}<div><small>خطوة صغيرة</small><b>أكمل بياناتك: مدرستك ومحافظتك</b></div><span class="go">أكمل</span></a>` : ""}
@@ -560,7 +591,7 @@
     function finish() {
       const ok = res.filter((s) => s === 2).length, part = res.filter((s) => s === 1).length, lost = items.length - ok - part;
       view.innerHTML = `<div class="card res"><p class="mute">${esc(title)}</p><div class="big">${ar(ok)} / ${ar(items.length)}</div><p>${part ? ar(part) + " جزئياً · " : ""}${opt.lostT ? opt.lostT(lost) : ar(lost) + " ذهبت إلى دفتر أخطائك"}</p>${opt.foot ? opt.foot() : ""}
-        ${A.mode === "classroom" ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
+        ${noShare() ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
         <div class="row"><a class="btn" href="#" id="again">جولة أخرى</a><a class="btn ghost" href="${back}">${opt.backT || "رجوع"}</a></div></div>`;
       $("#again").onclick = (e) => { e.preventDefault(); route(true); };
       if ($("#gshare")) $("#gshare").onclick = () => GROW.shareCard({ title, pct: (100 * (ok + part / 2)) / items.length, line: ar(ok) + " صح من " + ar(items.length), streak: streak(prog()) });
@@ -722,9 +753,12 @@
       </div>`;
   }
   async function pageExams() {
-    const [idx, open, atts] = await Promise.all([index(), A.chapters(), A.myAttempts()]);
+    const [idx, open, atts, pm] = await Promise.all([index(), A.chapters(), A.myAttempts(), A.papersMine && A.mode !== "classroom" ? A.papersMine().catch(() => []) : []]);
+    const sentN = pm.filter((x) => x.status !== "draft").length;
     const best = {}; atts.forEach((a) => { const q = Math.round((100 * a.score) / a.total); best[a.chapter] = Math.max(best[a.chapter] || 0, q); });
     view.innerHTML = `<h1>الامتحانات</h1><div class="seg"><a href="#/train">تدرّب</a><a href="#/exams" class="on">الامتحانات</a></div>
+      ${paperAlert(pm)}${paperResume()}
+      ${sentN ? `<a class="act" href="#/papers">${IC.exam}<span><b>أوراقي</b><span>${ar(sentN)} ${sentN === 1 ? "ورقة أرسلتها" : "أوراق أرسلتها"} إلى الأستاذ: الدرجات والملاحظات</span></span></a>` : ""}
       ${["daily", "monthly", "mid"].map((t) => `<a class="act exa" href="#/exam/${t}">${t === "daily" ? IC.bolt : t === "monthly" ? IC.exam : IC.star}<span><b>${EXT[t].name}</b><span>${EXT[t].sub} · شرح أو مسائل أو شامل</span></span></a>`).join("")}
       <h2>اختبارات سريعة (اختيار من متعدد)</h2>
       <a class="act" href="#/quiz/all/mcq">${IC.exam}<span><b>الاختبار الشامل السريع</b><span>عشرون سؤالاً من كل الفصول المفتوحة في عشرين دقيقة</span></span></a>
@@ -744,9 +778,9 @@
   const TH_PTS = 10, PR_PTS = 20; // درجة سؤال الشرح ودرجة المسألة
   async function pageExamSetup(type) {
     const X = EXT[type]; if (!X) return go("#/exams");
-    const [idx, open] = await Promise.all([index(), A.chapters()]); const chs = idx.filter((c) => open.includes(c.ch));
+    const [idx, open, pc] = await Promise.all([index(), A.chapters(), A.paperCan ? A.paperCan().catch(() => ({ can: false })) : { can: false }]); const chs = idx.filter((c) => open.includes(c.ch));
     const multi = type === "mid";
-    view.innerHTML = `<p><a href="#/exams">→ الامتحانات</a></p><h1>${X.name}</h1><p class="mute">${X.sub}</p>
+    view.innerHTML = `<p><a href="#/exams">→ الامتحانات</a></p><h1>${X.name}</h1><p class="mute">${X.sub}</p>${paperResume()}
       <div class="card"><h3 style="margin-top:0">${multi ? "١. الفصول الداخلة في الامتحان" : "١. الفصل"}</h3>
         ${multi ? `<div class="chk">${chs.map((c) => `<label><input type="checkbox" name="ec" value="${c.ch}"> ${chN(c.ch)}: ${esc(c.title)}</label>`).join("")}</div>`
           : `<select id="ech"><option value="">اختر الفصل</option>${chs.map((c) => `<option value="${c.ch}">${chN(c.ch)}: ${esc(c.title)}</option>`).join("")}</select>`}
@@ -754,11 +788,16 @@
           ${type === "monthly" ? `<div class="seg" id="escope"><a href="#" data-v="all" class="on">الفصل كاملاً</a><a href="#" data-v="some">مواضيع أختارها</a></div>` : ""}
           <div class="chk" id="etp"></div></div>
         <h3>${multi ? "٢" : "٣"}. نوع الأسئلة</h3><div class="seg" id="emode">${MODES.map(([v, t], i) => `<a href="#" data-v="${v}"${i ? "" : ' class="on"'}>${t}</a>`).join("")}</div>
+        ${pc.can || pc.why ? `<h3>${multi ? "٣" : "٤"}. من يصحّح؟</h3><div class="seg" id="ewho"><a href="#" data-v="sys" class="on">المنصة فوراً</a><a href="#" data-v="tch"${pc.can ? "" : ' class="off" aria-disabled="true"'}>الأستاذ يصحّح ورقتي</a></div>` : ""}
         <p class="small mute" id="ehint"></p><button class="btn block" id="ego">ابدأ الامتحان</button></div>`;
-    let mode = "mix", scope = "all";
+    let mode = "mix", scope = "all", who = "sys";
     const seg = (id, f) => view.querySelectorAll(`#${id} a`).forEach((a) => (a.onclick = (e) => { e.preventDefault(); view.querySelectorAll(`#${id} a`).forEach((x) => x.classList.toggle("on", x === a)); f(a.dataset.v); }));
-    const hint = () => { const n = X[mode]; $("#ehint").textContent = [n.th ? ar(n.th) + " أسئلة شرح" : "", n.pr ? ar(n.pr) + " مسائل" : ""].filter(Boolean).join(" و") + " · الوقت " + (X.min >= 60 ? ar(X.min / 60) + (X.min === 60 ? " ساعة" : " ساعة") : ar(X.min) + " دقيقة"); };
+    const hint = () => { const n = X[mode]; $("#ehint").textContent = [n.th ? ar(n.th) + " أسئلة شرح" : "", n.pr ? ar(n.pr) + " مسائل" : ""].filter(Boolean).join(" و") + " · الوقت " + (X.min >= 60 ? ar(X.min / 60) + (X.min === 60 ? " ساعة" : " ساعة") : ar(X.min) + " دقيقة")
+      + (who === "tch" ? ". تحلّ على ورقة ثم تصوّرها وترسلها، فيصحّحها الأستاذ وتصلك درجته." : ""); };
     seg("emode", (v) => { mode = v; hint(); }); hint();
+    // من يصحّح: المنصة فوراً (الأصل)، أو الأستاذ يصحّح ورقة الطالب المصوَّرة. لا يظهر إلا لمن يسمح له الأستاذ بإرسال الأوراق
+    view.querySelectorAll("#ewho a").forEach((a) => (a.onclick = (e) => { e.preventDefault(); if (a.classList.contains("off")) return toast(pc.why);
+      view.querySelectorAll("#ewho a").forEach((x) => x.classList.toggle("on", x === a)); who = a.dataset.v; hint(); }));
     if ($("#escope")) seg("escope", (v) => { scope = v; $("#etp").hidden = v === "all"; });
     if ($("#ech")) $("#ech").onchange = async () => {
       const ch = +$("#ech").value; $("#etw").hidden = !ch; if (!ch) return;
@@ -771,20 +810,30 @@
       else { const ch = +($("#ech").value || 0); if (!ch) return toast("اختر الفصل");
         const tps = type === "monthly" && scope === "all" ? null : [...view.querySelectorAll("[name=et]:checked")].map((x) => x.value);
         if (tps && !tps.length) return toast("اختر موضوعاً واحداً على الأقل"); sel = [{ ch, topics: tps }]; }
+      const old = who === "tch" ? curPaper() : null;
+      if (old && !confirm("عندك امتحان لم تُرسل ورقته بعد. هل تتركه وتبدأ امتحاناً جديداً؟")) return;
       busy(b, true);
-      try { const paper = await buildPaper(type, mode, sel); if (!paper.items.length) { busy(b, false); return toast("لا توجد أسئلة كافية لهذا الاختيار بعد، جرّب نوعاً آخر"); } examPaper(paper); }
+      try { const paper = await buildPaper(type, mode, sel, who); if (!paper.items.length) { busy(b, false); return toast("لا توجد أسئلة كافية لهذا الاختيار بعد، جرّب نوعاً آخر"); }
+        if (who !== "tch") return examPaper(paper);
+        if (old && old.id) await A.paperDel(old.id).catch(() => {});
+        setPaper({ v: 1, type, mode, title: paper.title, min: paper.min, t0: Date.now(), end: null, id: null, items: paper.items.map(paperRef) }); go("#/paper"); }
       catch (x) { busy(b, false); toast(x.message); }
     };
   }
   // نوزّع الأسئلة على الفصول بالتساوي، ونفضّل أسئلة الوزاري في الشهري ونصف السنة
-  async function buildPaper(type, mode, sel) {
+  // who = "tch" (الأستاذ يصحّح الورقة): المسائل وزارية محلولة بمعطياتها الأصلية (content/wz) حين يكون الاختيار فصلاً كاملاً؛ ومع مواضيع
+  // مختارة تُقدَّم مسائل تلك المواضيع ثم تُكمَّل من وزاريات الفصل (المسائل الوزارية غير مصنّفة بالمواضيع)
+  async function buildPaper(type, mode, sel, who) {
     const X = EXT[type], need = X[mode], th = {}, pr = {};
     for (const s of sel) {
       const bk = await bankOf(s.ch), pb = await probsOf(s.ch), inT = (t) => !s.topics || s.topics.includes(t);
       let tq = shuffle(qPool(bk).filter((q) => inT(q.t) && q.a)); if (type !== "daily") tq.sort((a, b) => (b.src ? 1 : 0) - (a.src ? 1 : 0));
       th[s.ch] = tq.map((q) => ({ k: "th", ch: s.ch, q }));
-      let pq = pb.items.filter((it) => inT(it.t)); if (pq.length < need.pr && s.topics) pq = pq.concat(pb.items.filter((it) => !inT(it.t))); // مسائل قليلة: نكمل من الفصل
-      pr[s.ch] = shuffle(pq).map((it) => { const env = penv(it); let ans; try { ans = pev(it.ans, env); } catch (e) { ans = NaN; } return { k: "pr", ch: s.ch, it, env, ans }; });
+      const mk = (it) => { const { r, v, env } = penvI(it); let ans; try { ans = pev(it.ans, env); } catch (e) { ans = NaN; } return { k: "pr", ch: s.ch, it, env, ans, r, v }; };
+      const inP = pb.items.filter((it) => inT(it.t)), outP = s.topics ? pb.items.filter((it) => !inT(it.t)) : [];
+      if (who === "tch") { const wz = need.pr ? shuffle((await wzOf(s.ch)).items).map((w) => ({ k: "wz", ch: s.ch, w })) : [];
+        pr[s.ch] = s.topics ? shuffle(inP).map(mk).concat(wz, shuffle(outP).map(mk)) : wz.concat(shuffle(inP).map(mk)); }
+      else pr[s.ch] = shuffle(inP.length < need.pr ? inP.concat(outP) : inP).map(mk); // مسائل قليلة: نكمل من الفصل
     }
     const take = (pool, n) => { const out = [], cs = sel.map((s) => s.ch); let i = 0, guard = 0; while (out.length < n && guard++ < 500) { const l = pool[cs[i++ % cs.length]]; if (l.length) out.push(l.shift()); else if (cs.every((c) => !pool[c].length)) break; } return out; };
     const items = take(th, need.th).concat(take(pr, need.pr));
@@ -834,7 +883,7 @@
       const pct = Math.round((100 * got) / total);
       $("#exres").innerHTML = `<div class="card res"><p class="mute">${esc(P.title)}</p><div class="big">${ar(pct)}٪</div><p>${ar(got)} من ${ar(total)} · ${ar(Math.round(P.secs / 60))} دقيقة</p>
         <p>${pct >= 90 ? "ممتاز! مستوى امتحان وزاري." : pct >= 60 ? "جيد. راجع الأسئلة التي أخطأت فيها." : "راجع الشرح ثم أعد الامتحان."}</p>
-        ${A.mode === "classroom" ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
+        ${noShare() ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
         <div class="row"><a class="btn" href="#/exam/${P.type}">امتحان جديد</a><a class="btn ghost" href="#/exams">الامتحانات</a></div><p class="small mute" id="sv"></p></div>`;
       if ($("#gshare")) $("#gshare").onclick = () => GROW.shareCard({ title: P.title, pct, line: ar(got) + " من " + ar(total), streak: streak(prog()) });
       P.items.forEach((x) => { if (x.k === "th") rate(x.q, x.ch, x.score === TH_PTS ? 2 : x.score ? 1 : 0); else savePr(x.it.id, x.score ? 3 : 0); });
@@ -849,6 +898,253 @@
       g.querySelectorAll("button").forEach((y) => y.classList.toggle("on", y === b)); draw();
     })));
     draw();
+  }
+
+  /* ===================== امتحان يصحّحه الأستاذ ===================== */
+  // الطالب يحل على ورقة، ثم يصوّرها ويرسل صورها؛ والأستاذ يصحّحها من لوحته ويضع درجة كل سؤال وملاحظة (أو يعيدها ليعاد تصويرها).
+  // الورقة تُحفظ مراجعَ إلى أسئلة المنصة (النوع والفصل والمعرّف) لا نصوصاً: شاشة الأستاذ تعيد كتابة السؤال وجوابه من محتوى المنصة،
+  // فلا يُعرض فيها نص HTML أرسله طالب. txt نص السؤال للمطابقة (إن تغيّر البنك بعد الامتحان عُرض هذا النص وحده، مهرَّباً).
+  // الامتحان الجاري يُحفظ في الهاتف (plat-paper:<الحساب>) فلا يضيع بإعادة تحميل الصفحة (iOS قد يعيدها عند الرجوع من الكاميرا)،
+  // وكل صورة تُرفع فور اختيارها إلى مسودة على الخادم. فحوصه: tools/tests/papers.test.js، وأوامر الخادم paper_* في server/api.php
+  const PPK = () => "plat-paper:" + ((A.user() || {}).id || "x");
+  const curPaper = () => loadJ(PPK(), null), setPaper = (S) => (S ? saveJ(PPK(), S) : localStorage.removeItem(PPK()));
+  const stripT = (h) => String(h).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+  const paperRef = (x) => (x.k === "th" ? { k: "th", ch: x.ch, id: x.q.id, pts: TH_PTS, txt: String(x.q.q).slice(0, 600) }
+    : x.k === "wz" ? { k: "wz", ch: x.ch, id: x.w.id, pts: PR_PTS, txt: stripT(x.w.q).slice(0, 600) }
+    : { k: "pr", ch: x.ch, id: x.it.id, pts: PR_PTS, txt: stripT(ptpl(x.it.q, x.env)).slice(0, 600), r: x.r, v: x.v });
+  // مراجع الورقة ← أسئلتها من محتوى المنصة. المرجع الذي لم يعد يطابق سؤالاً يبقى بنصه الاحتياطي (o.q و o.w و o.it غير معرّفة)
+  async function paperItems(refs) {
+    return Promise.all((refs || []).map(async (r) => {
+      const o = { ref: r, k: r.k, ch: r.ch, pts: r.pts };
+      try {
+        if (r.k === "th") { const q = (await bankOf(r.ch)).qs.find((x) => x.id === r.id); if (q && String(q.q).slice(0, 600) === r.txt) o.q = q; }
+        else if (r.k === "wz") { const w = (await wzOf(r.ch)).items.find((x) => x.id === r.id); if (w && stripT(w.q).slice(0, 600) === r.txt) o.w = w; }
+        else if (r.k === "pr") { const it = (await probsOf(r.ch)).items.find((x) => x.id === r.id), env = it && penvOf(it, r.r, r.v);
+          if (env && stripT(ptpl(it.q, env)).slice(0, 600) === r.txt) { o.it = it; o.env = env; try { o.ans = pev(it.ans, env); } catch (e) { o.ans = NaN; } } }
+      } catch (e) {}
+      return o;
+    }));
+  }
+  const itemTag = (o) => (o.q ? o.q.tag : o.k === "th" ? "سؤال" : "مسألة");
+  const itemQ = (o) => (o.q ? `<div class="q">${tagH(o.q.tag)}${esc(o.q.q)}${wzH(o.q.src)}</div>${figHtml(o.q, "fig")}${o.q.o ? `<div class="qo">${o.q.o}</div>` : ""}`
+    : o.w ? `<div class="pq">${tagH("مسألة")}${o.w.q}${o.w.book ? ` <span class="wzb">${esc(o.w.book)}</span>` : ""}${wzH(o.w.src)}${wzH(o.w.sim, true)}</div>${figHtml(o.w, "fig")}`
+    : o.it ? `<div class="pq">${tagH("مسألة")}${ptpl(o.it.q, o.env)}</div>`
+    : `<div class="q">${tagH(itemTag(o))}${esc(o.ref.txt)}</div><p class="small mute pold">نص السؤال كما كان عند الامتحان (تغيّر بنك الأسئلة بعده).</p>`);
+  const itemA = (o) => (o.q ? `<div class="ans">${o.q.a || ""}${figHtml(o.q, "afig")}</div>` : o.w ? `<div class="wsol">${o.w.a}${figHtml(o.w, "afig")}</div>`
+    : o.it ? `<div class="why"><b>الحل</b><div class="ps">${ptpl(o.it.sol, o.env)}</div><p>الناتج: <b dir="ltr">${fmtN(o.ans)} ${esc(o.it.unit || "")}</b></p></div>` : "");
+  const itemCard = (o, i, extra) => `<div class="tq exq qc${o.w ? " wzp" : ""}" id="q${i}"${tcS(itemTag(o))}><div class="exn"><span class="qn">س${ar(i + 1)}</span><span class="small mute">${chN(o.ch)} · ${ar(o.pts)} درجة</span></div>${itemQ(o)}${extra || ""}</div>`;
+  // بطاقة «أكمل امتحانك» حيث يحتاجها الطالب (الرئيسية وصفحتا الامتحانات)
+  const paperResume = () => { const S = A.mode === "classroom" ? null : curPaper(); return S ? `<a class="task pcur" href="#/paper">${IC.exam}<div><small>امتحان لم تُرسل ورقته بعد</small><b>${esc(S.title)}</b></div><span class="go">أكمل</span></a>` : ""; };
+  async function paperQuit(S) {
+    if (!confirm("هل تلغي هذا الامتحان؟ لن تُرسل ورقته إلى الأستاذ.")) return;
+    if (S.id && A.paperDel) await A.paperDel(S.id).catch(() => {}); setPaper(null); go("#/exams");
+  }
+  async function pagePaper() {
+    const S = curPaper(); if (!S || !A.paperNew) return go("#/exams");
+    if (!S.end && Date.now() - S.t0 >= S.min * 60e3) { S.end = S.t0 + S.min * 60e3; setPaper(S); } // مضى الوقت والصفحة مغلقة
+    const items = await paperItems(S.items); figWarm(items.map((o) => o.q || o.w));
+    return S.end ? paperAttach(S, items) : paperSolve(S, items);
+  }
+  function paperSolve(S, items) {
+    const lim = S.min * 60, total = S.items.reduce((n, x) => n + x.pts, 0); let tick = null;
+    const clock = () => { const left = Math.max(0, lim - Math.floor((Date.now() - S.t0) / 1000)); return ar(Math.floor(left / 60)) + ":" + ar(String(left % 60).padStart(2, "0")); };
+    view.innerHTML = `<div class="exhead"><b>${esc(S.title)}</b><span class="timer" id="clk" dir="ltr">${clock()}</span></div>
+      <div class="why pnote"><b>هذا الامتحان يصحّحه الأستاذ</b><p>حلّ على ورقة: اكتب اسمك في أعلاها ورقم كل سؤال قبل جوابه. حين تنتهي صوّر الورقة وأرسلها من هنا.</p></div>
+      <p class="small mute">${ar(items.length)} أسئلة · الدرجة من ${ar(total)}</p>
+      ${items.map((o, i) => itemCard(o, i)).join("")}
+      <button class="btn gold block" id="pdone" type="button">انتهيت من الحل: صوّر ورقتي</button>
+      <p class="pctr"><button class="lnk" id="pquit" type="button">ألغِ هذا الامتحان</button></p>`;
+    const finish = (auto) => { clearInterval(tick); S.end = Math.min(Date.now(), S.t0 + lim * 1000); setPaper(S); if (auto) toast("انتهى وقت الحل. صوّر ورقتك وأرسلها الآن"); route(true); };
+    tick = setInterval(() => { const el = $("#clk"); if (!el) return clearInterval(tick); el.textContent = clock(); if (Date.now() - S.t0 >= lim * 1000) finish(true); }, 1000);
+    view._cleanup = () => clearInterval(tick);
+    $("#pdone").onclick = () => finish(false); $("#pquit").onclick = () => paperQuit(S);
+  }
+  async function paperAttach(S, items) {
+    view.innerHTML = `<div class="exhead"><b>${esc(S.title)}</b><span class="pst st-draft">لم تُرسل بعد</span></div><h1>صوّر ورقتك وأرسلها</h1>
+      <div class="card" id="pup"><p class="mute">لحظة…</p></div>
+      <details class="card pqs"><summary>أسئلة الامتحان (${ar(items.length)})</summary>${items.map((o, i) => itemCard(o, i)).join("")}</details>
+      <p class="pctr"><button class="lnk" id="pquit" type="button">ألغِ هذا الامتحان</button></p>`;
+    $("#pquit").onclick = () => paperQuit(S);
+    const box = $("#pup"); let pages = [];
+    const open = async () => { const r = await A.paperNew({ type: S.type, mode: S.mode, title: S.title, min: S.min, items: S.items }); S.id = r.id; setPaper(S); };
+    try { if (S.id) { try { pages = (await A.paperGet(S.id)).pages; } catch (e) { S.id = null; } } if (!S.id) await open(); } // المسودة التي حُذفت من الخادم تُفتح من جديد
+    catch (e) { if (box.isConnected) { box.innerHTML = `<p class="err">${esc(e.message)}</p><button class="btn" id="pretry" type="button">إعادة المحاولة</button>`; $("#pretry").onclick = () => route(true); } return; }
+    if (!box.isConnected) return;
+    attachUI(box, S.id, pages, Math.round((S.end - S.t0) / 1000), () => {
+      setPaper(null); const p = prog(); p.papers = 1; p.days[day()] = (p.days[day()] || 0) + S.items.length; saveP(p);
+      view.innerHTML = `<div class="card res psent"><p class="mute">${esc(S.title)}</p><div class="big">✓</div><h2>وصلت ورقتك إلى الأستاذ</h2>
+        <p>حين يصحّحها تجد درجتك وملاحظته في «أوراقي»، ويظهر لك تنبيه في الصفحة الرئيسية.</p>
+        <div class="row"><a class="btn" href="#/papers/${S.id}">الأجوبة النموذجية</a><a class="btn ghost" href="#/exams">الامتحانات</a></div></div>`;
+      window.scrollTo(0, 0);
+    });
+  }
+  // صورة الورقة قبل الرفع: تُصغَّر إلى ٢٠٠٠ بكسل في ضلعها الأطول وتُحفظ JPEG (نحو ٣٠٠ كيلوبايت بدل عدة ميغات)، فتُرفع سريعاً على شبكة الهاتف.
+  // وإعادة رسمها تحذف ما تحمله صورة الكاميرا من بيانات (الموقع ونوع الهاتف)، فلا يصل إلى الخادم غير الصورة
+  async function shrink(file) {
+    let src = null, url = null;
+    try { src = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+    catch (e) { url = URL.createObjectURL(file); src = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(new Error("تعذّر فتح هذه الصورة. التقطها بكاميرا الهاتف مباشرة")); im.src = url; }); }
+    const w0 = src.naturalWidth || src.width, h0 = src.naturalHeight || src.height;
+    try {
+      for (const [side, q] of [[2000, 0.82], [1600, 0.72], [1200, 0.6]]) {
+        const k = Math.min(1, side / Math.max(w0, h0)), cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(w0 * k)); cv.height = Math.max(1, Math.round(h0 * k));
+        const cx = cv.getContext("2d"); cx.fillStyle = "#FFFFFF"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(src, 0, 0, cv.width, cv.height);
+        const blob = await new Promise((ok) => cv.toBlob(ok, "image/jpeg", q));
+        if (blob && blob.size <= 1200000) return blob;
+      }
+      throw new Error("الصورة كبيرة جداً، أعد التقاطها");
+    } finally { if (url) URL.revokeObjectURL(url); if (src.close) src.close(); }
+  }
+  // خطوة التصوير والإرسال (للورقة الجديدة، وللورقة التي أعادها الأستاذ): تعرض الصفحات المرفوعة مرقّمة، وتضيف وتحذف، ثم ترسل
+  function attachUI(box, id, pages, secs, onSent) {
+    const urls = {}; let working = 0;
+    box.innerHTML = `<p>صوّر كل صفحة من ورقتك صورة واضحة ومستقيمة، بترتيب الصفحات.</p>
+      <div class="pth" id="pth"></div>
+      <div class="row pbtns"><label class="btn" for="pcam">📷 صوّر صفحة</label><label class="btn ghost" for="pfile">اختر صوراً أو PDF</label></div>
+      <input type="file" id="pcam" class="vh" accept="image/*" capture="environment"><input type="file" id="pfile" class="vh" accept="image/*,application/pdf" multiple>
+      <p class="small" id="pst" role="status"></p>
+      <button class="btn gold block" id="psend" type="button" disabled>أرسل ورقتي إلى الأستاذ</button>
+      <p class="small mute">تصل ورقتك إلى الأستاذ وحده ليصحّحها، وتُحذف صورها من المنصة بعد ستين يوماً من تصحيحها.</p>`;
+    const st = (t, bad) => { const el = $("#pst", box); if (el) { el.textContent = t || ""; el.classList.toggle("err", !!(bad && t)); } };
+    const draw = () => { const th = $("#pth", box); if (!th) return;
+      th.innerHTML = pages.map((p, i) => `<figure class="pt" data-n="${p.n}">${p.t === "pdf" ? `<span class="ppdf">PDF</span>` : `<img alt="الصفحة ${ar(i + 1)}"${urls[p.n] ? ` src="${urls[p.n]}"` : ""}>`}<figcaption>${ar(i + 1)}</figcaption><button type="button" class="pdel" aria-label="احذف الصفحة ${ar(i + 1)}">✕</button></figure>`).join("");
+      $("#psend", box).disabled = !pages.length || working > 0; };
+    const thumbs = () => pages.forEach((p) => { if (p.t === "pdf" || urls[p.n] != null) return; urls[p.n] = "";
+      A.paperFile(id, p.n).then((b) => { urls[p.n] = URL.createObjectURL(b); const im = box.querySelector(`.pt[data-n="${p.n}"] img`); if (im) im.src = urls[p.n]; }).catch(() => { delete urls[p.n]; }); });
+    async function add(list) {
+      working++; draw();
+      try {
+        for (let i = 0; i < list.length; i++) { const f = list[i], pdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+          if (pages.length >= 12) throw new Error("الورقة لا تزيد على ١٢ صورة");
+          if (pdf ? f.size > 10e6 : !/^image\//.test(f.type) && !/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name)) throw new Error(pdf ? "ملف PDF أكبر من ١٠ ميغا. صوّر الصفحات بدلاً منه" : "أرسل صور الورقة أو ملف PDF فقط");
+          st(list.length > 1 ? "جارٍ رفع " + ar(i + 1) + " من " + ar(list.length) + "…" : pdf ? "جارٍ رفع الملف…" : "جارٍ رفع الصورة…");
+          const blob = pdf ? f : await shrink(f), r = await A.paperPage(id, blob, pdf ? "pdf" : "jpg");
+          pages = r.pages; if (!pdf) urls[r.n] = URL.createObjectURL(blob); draw(); }
+        st("");
+      } catch (e) { st(e.message, true); } finally { working--; draw(); }
+    }
+    box.querySelectorAll("input[type=file]").forEach((inp) => (inp.onchange = () => { const l = [...inp.files]; inp.value = ""; if (l.length) add(l); }));
+    box.onclick = async (e) => {
+      const d = e.target.closest(".pdel");
+      if (d) { const n = +d.closest(".pt").dataset.n; d.disabled = true;
+        try { pages = (await A.paperPageDel(id, n)).pages; if (urls[n]) URL.revokeObjectURL(urls[n]); delete urls[n]; draw(); } catch (x) { st(x.message, true); d.disabled = false; } return; }
+      const t = e.target.closest(".pt"); if (t && t.querySelector("img[src]")) paperView(pages.filter((p) => urls[p.n]).map((p) => urls[p.n]), pages.filter((p) => urls[p.n]).findIndex((p) => p.n === +t.dataset.n));
+    };
+    $("#psend", box).onclick = async (e) => { const b = e.currentTarget; busy(b, true); try { await A.paperDone(id, secs); onSent(); } catch (x) { busy(b, false); st(x.message, true); } };
+    draw(); thumbs();
+    const prev = view._cleanup; view._cleanup = () => { if (prev) prev(); Object.values(urls).forEach((u) => u && URL.revokeObjectURL(u)); };
+  }
+  // صورة الورقة مكبّرة: تكبير وتصغير وتدوير (للصورة الملتقطة جانبياً) وتنقّل بين الصفحات
+  function paperView(list, i) {
+    const ov = document.createElement("div"); let z = 1; list = list.slice();
+    ov.className = "pvw"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "صورة الورقة مكبّرة");
+    ov.innerHTML = `<div class="pvb"><button type="button" data-a="x">✕ إغلاق</button><button type="button" data-a="p" aria-label="الصفحة السابقة">›</button><span class="pvn"></span><button type="button" data-a="n" aria-label="الصفحة التالية">‹</button>
+      <button type="button" data-a="o" aria-label="تصغير">−</button><button type="button" data-a="i" aria-label="تكبير">+</button><button type="button" data-a="r" aria-label="تدوير الصورة">⟳</button></div><div class="pvs"><img alt=""></div>`;
+    const img = $("img", ov), lay = () => { img.src = list[i]; img.style.width = z * 100 + "%"; $(".pvn", ov).textContent = ar(i + 1) + " / " + ar(list.length);
+      $('[data-a="p"]', ov).disabled = i === 0; $('[data-a="n"]', ov).disabled = i === list.length - 1; };
+    const made = [], turn = () => new Promise((ok) => { const im = new Image(); im.onload = () => { const cv = document.createElement("canvas"); cv.width = im.naturalHeight; cv.height = im.naturalWidth;
+      const cx = cv.getContext("2d"); cx.translate(cv.width / 2, cv.height / 2); cx.rotate(Math.PI / 2); cx.drawImage(im, -im.naturalWidth / 2, -im.naturalHeight / 2); cv.toBlob((b) => { const u = URL.createObjectURL(b); made.push(u); ok(u); }, "image/jpeg", 0.9); }; im.src = list[i]; });
+    const key = (e) => { if (e.key === "Escape") close(); }, close = () => { ov.remove(); removeEventListener("keydown", key); made.forEach((u) => URL.revokeObjectURL(u)); };
+    ov.onclick = async (e) => { const a = (e.target.closest("button") || {}).dataset; if (!a) return;
+      if (a.a === "x") return close(); if (a.a === "p" && i > 0) i--; if (a.a === "n" && i < list.length - 1) i++;
+      if (a.a === "i") z = Math.min(4, z + 0.5); if (a.a === "o") z = Math.max(1, z - 0.5); if (a.a === "r") list[i] = await turn(); lay(); };
+    addEventListener("keydown", key); document.body.appendChild(ov); lay();
+  }
+
+  // «أوراقي» للطالب و«تصحيح الأوراق» للأستاذ
+  const arD = (x) => ar(x).replace(".", "٫");
+  const PST = { draft: "لم تُرسل بعد", sent: "عند الأستاذ", back: "أعادها الأستاذ", marked: "صُحّحت" };
+  const pstH = (s) => `<span class="pst st-${esc(s)}">${PST[s] || ""}</span>`;
+  const pdt = (x) => { if (!x) return ""; const d = new Date(String(x).replace(" ", "T") + "Z"); return isNaN(d) ? "" : d.toLocaleString("ar-IQ", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }); };
+  const pagesN = (n) => (n === 1 ? "صفحة واحدة" : n === 2 ? "صفحتان" : ar(n) + " صفحات");
+  const markOf = (p) => (p.status === "marked" && p.mark != null ? arD(p.mark) + " من " + ar(p.max) : "");
+  // صور الورقة للعرض فقط (الأستاذ، والطالب بعد الإرسال): تُكبَّر بالنقر، وملف PDF يُفتح في نافذة
+  function paperPhotos(box, id, pages) {
+    const urls = {};
+    box.innerHTML = `<div class="pth" id="mph">${pages.map((p, i) => `<figure class="pt" data-n="${p.n}">${p.t === "pdf" ? `<button type="button" class="ppdf" data-pdf="${p.n}">PDF</button>` : `<img alt="الصفحة ${ar(i + 1)}">`}<figcaption>${ar(i + 1)}</figcaption></figure>`).join("")}</div>`;
+    pages.forEach((p) => A.paperFile(id, p.n).then((b) => { urls[p.n] = URL.createObjectURL(b); const im = box.querySelector(`.pt[data-n="${p.n}"] img`); if (im) im.src = urls[p.n]; }).catch(() => {}));
+    box.onclick = (e) => { const t = e.target.closest(".pt"); if (!t) return; const n = +t.dataset.n;
+      if (e.target.closest("[data-pdf]")) { if (urls[n]) window.open(urls[n], "_blank"); return; }
+      const im = pages.filter((p) => p.t !== "pdf" && urls[p.n]); if (urls[n]) paperView(im.map((p) => urls[p.n]), im.findIndex((p) => p.n === n)); };
+    const prev = view._cleanup; view._cleanup = () => { if (prev) prev(); Object.values(urls).forEach((u) => URL.revokeObjectURL(u)); };
+  }
+  const paperLi = (p, href, who) => `<a class="act pli" href="${href}"><span><b>${who ? esc(p.name || "طالب") + (p.section ? ` <span class="small mute">· ${esc(p.section)}</span>` : "") : esc(p.title)}</b>
+    <span>${who ? esc(p.title) + (p.school ? " · " + esc(p.school) : "") + " · " : ""}${pagesN(p.pages)} · ${esc(pdt(p.sent_at || p.created_at))}</span></span>
+    <span class="pli2">${pstH(p.status)}${markOf(p) ? `<b>${markOf(p)}</b>` : ""}</span></a>`;
+  // تنبيه الطالب في الرئيسية: ورقة صُحّحت أو أُعيدت ولم يفتحها بعد
+  const paperAlert = (list) => { const p = (list || []).find((x) => !x.seen && ["marked", "back"].includes(x.status)); if (!p) return "";
+    return `<a class="task pnew" href="#/papers/${p.id}">${IC.exam}<div><small>${p.status === "marked" ? "صحّح الأستاذ ورقتك" : "أعاد الأستاذ ورقتك لتصوّرها ثانية"}</small><b>${esc(p.title)}${p.status === "marked" ? " · " + markOf(p) : ""}</b></div><span class="go">افتح</span></a>`; };
+
+  async function pagePapers(id) {
+    if (!A.papersMine) return go("#/exams");
+    if (!id) {
+      const l = await A.papersMine();
+      view.innerHTML = `<p><a href="#/exams">→ الامتحانات</a></p><h1>أوراقي</h1><p class="mute">امتحاناتك التي يصحّحها الأستاذ: درجتك وملاحظته والأجوبة النموذجية.</p>${paperResume()}
+        ${l.filter((p) => p.status !== "draft").map((p) => paperLi(p, "#/papers/" + p.id)).join("") || `<p class="mute">لم ترسل ورقة بعد. اختر «الأستاذ يصحّح ورقتي» حين تبدأ امتحاناً.</p>`}`;
+      return;
+    }
+    const P = await A.paperGet(+id); if (P.status === "draft") return go(curPaper() ? "#/paper" : "#/papers");
+    const items = await paperItems(P.exam.items); figWarm(items.map((o) => o.q || o.w));
+    const mk = P.status === "marked" && Array.isArray(P.marks) ? P.marks : null;
+    view.innerHTML = `<p><a href="#/papers">→ أوراقي</a></p><div class="exhead"><b>${esc(P.title)}</b>${pstH(P.status)}</div>
+      ${P.status === "marked" ? `<div class="card res pres"><p class="mute">درجتك في هذه الورقة</p><div class="big">${markOf(P)}</div>${P.note ? `<div class="why"><b>ملاحظة الأستاذ</b><p>${esc(P.note)}</p></div>` : ""}</div>`
+        : P.status === "back" ? `<div class="why"><b>أعاد الأستاذ ورقتك</b><p>${esc(P.note)}</p></div><h2>صوّر ورقتك ثانية وأرسلها</h2><div class="card" id="pup"></div>`
+        : `<div class="why"><b>ورقتك عند الأستاذ</b><p>أُرسلت ${esc(pdt(P.sent_at))}. حين يصحّحها تجد درجتك هنا ويظهر لك تنبيه في الصفحة الرئيسية.</p></div>`}
+      ${P.status !== "back" ? `<h2>صور ورقتك</h2><div id="pph"></div>` : ""}
+      <h2>الأسئلة والأجوبة النموذجية</h2>
+      ${items.map((o, i) => itemCard(o, i, (mk ? `<p class="pgot${mk[i] ? "" : " z"}">${arD(mk[i])} من ${ar(o.pts)}</p>` : "") + itemA(o))).join("")}`;
+    if (P.status === "back") attachUI($("#pup"), P.id, P.pages, null, () => {
+      view.innerHTML = `<div class="card res psent"><p class="mute">${esc(P.title)}</p><div class="big">✓</div><h2>وصلت ورقتك إلى الأستاذ</h2><p>حين يصحّحها تجد درجتك وملاحظته في «أوراقي».</p>
+        <div class="row"><a class="btn" href="#/papers">أوراقي</a><a class="btn ghost" href="#/exams">الامتحانات</a></div></div>`; window.scrollTo(0, 0); });
+    else paperPhotos($("#pph"), P.id, P.pages);
+  }
+
+  async function pageMarking(id) {
+    const u = A.user(); if (u.kind !== "teacher" || !A.paperList) return go("#/home");
+    if (!id) {
+      let tab = "sent";
+      view.innerHTML = `<p><a href="#/teacher">→ لوحة الأستاذ</a></p><h1>تصحيح الأوراق</h1>
+        <div class="seg" id="mtabs">${[["sent", "تنتظر التصحيح"], ["marked", "صُحّحت"], ["back", "أُعيدت للتصوير"]].map(([v, t]) => `<a href="#/marking" data-v="${v}">${t}</a>`).join("")}</div><div id="mlist"><p class="mute">لحظة…</p></div>`;
+      const draw = async () => { view.querySelectorAll("#mtabs a").forEach((a) => a.classList.toggle("on", a.dataset.v === tab));
+        try { const r = await A.paperList(tab); if (!$("#mlist")) return;
+          $("#mlist").innerHTML = r.items.map((p) => paperLi(p, "#/marking/" + p.id, true)).join("") || `<p class="mute">لا توجد أوراق ${tab === "sent" ? "تنتظر التصحيح الآن" : "هنا بعد"}.</p>`; }
+        catch (e) { if ($("#mlist")) $("#mlist").innerHTML = `<p class="err">${esc(e.message)}</p>`; } };
+      $("#mtabs").onclick = (e) => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); tab = a.dataset.v; draw(); };
+      await draw(); return;
+    }
+    const P = await A.paperGet(+id), items = await paperItems(P.exam.items), s = P.student || {}; figWarm(items.map((o) => o.q || o.w));
+    const can = ["sent", "marked"].includes(P.status), mk = Array.isArray(P.marks) ? P.marks : [];
+    const pmk = (o, i) => `<div class="pmk" data-i="${i}"><span class="small">درجة س${ar(i + 1)}</span><div class="pq2">${[["0", "صفر"], [".5", "النصف"], ["1", "كاملة"]].map(([v, t]) => `<button type="button" data-s="${v}">${t}</button>`).join("")}</div>
+      <input type="number" inputmode="decimal" min="0" max="${o.pts}" step="0.5" value="${mk[i] != null ? mk[i] : ""}" aria-label="درجة السؤال ${ar(i + 1)}"${can ? "" : " disabled"}><span class="small mute">من ${ar(o.pts)}</span></div>`;
+    view.innerHTML = `<p><a href="#/marking">→ الأوراق</a></p><div class="exhead"><b>${esc(s.name || "طالب")}</b>${pstH(P.status)}</div>
+      <p class="mute">${esc(P.title)}${s.school ? " · " + esc(s.school) : ""}${s.section ? " · الشعبة " + esc(s.section) : ""} · أُرسلت ${esc(pdt(P.sent_at))}${P.secs != null ? " · حلّها في " + ar(Math.max(1, Math.round(P.secs / 60))) + " دقيقة" : ""}</p>
+      <div class="mgrid"><div class="mside"><h2>ورقة الطالب</h2><div id="pph"></div></div>
+      <div class="mmain"><h2>الأسئلة والأجوبة النموذجية</h2>${items.map((o, i) => itemCard(o, i, itemA(o) + pmk(o, i))).join("")}
+      <div class="card" id="mact"><p class="ptot" id="ptot"></p><label>ملاحظة للطالب (اختيارية)<textarea id="pnote2" rows="3" maxlength="1000"${can ? "" : " disabled"}>${esc(P.status === "marked" ? P.note || "" : "")}</textarea></label>
+        <p class="small err" id="pmst" role="status"></p>
+        ${can ? `<button class="btn gold block" id="pmark" type="button">${P.status === "marked" ? "احفظ التعديل" : "احفظ الدرجة وأرسلها للطالب"}</button>` : ""}
+        ${P.status === "sent" ? `<p class="pctr"><button class="lnk" id="pback" type="button">الصورة غير واضحة: أعدها للطالب ليصوّرها ثانية</button></p>
+          <div class="pbk" hidden><label>السبب (يراه الطالب)<textarea id="pbr" rows="2" maxlength="300" placeholder="مثل: الصفحة الثانية غير واضحة"></textarea></label><button class="btn" id="pbgo" type="button">أعدها للطالب</button></div>` : ""}
+        ${P.status === "back" ? `<div class="why"><b>أُعيدت للطالب</b><p>${esc(P.note)}</p></div>` : ""}</div></div></div>`;
+    paperPhotos($("#pph"), P.id, P.pages);
+    const ins = [...view.querySelectorAll(".pmk input")], msg = (t) => ($("#pmst").textContent = t || "");
+    const tot = () => { const v = ins.map((x) => (x.value === "" ? 0 : +x.value || 0)); $("#ptot").innerHTML = `المجموع: <b>${arD(v.reduce((a, b) => a + b, 0))} من ${ar(P.max)}</b>`; };
+    view.querySelectorAll(".pmk").forEach((g) => { const i = +g.dataset.i, inp = $("input", g), on = () => g.querySelectorAll(".pq2 button").forEach((b) => b.classList.toggle("on", inp.value !== "" && +inp.value === items[i].pts * +b.dataset.s));
+      g.querySelectorAll(".pq2 button").forEach((b) => (b.onclick = () => { if (!can) return; inp.value = String(items[i].pts * +b.dataset.s); on(); tot(); msg(""); }));
+      inp.oninput = () => { on(); tot(); }; on(); });
+    tot();
+    const done = (html) => { $("#mact").innerHTML = `<div class="pmdone">${html}<div class="row">${P.next ? `<a class="btn" href="#/marking/${P.next}">الورقة التالية</a>` : ""}<a class="btn ghost" href="#/marking">كل الأوراق</a></div></div>`;
+      view.querySelectorAll(".pmk input, .pmk button").forEach((x) => (x.disabled = true)); $("#mact").scrollIntoView({ block: "center" }); };
+    if ($("#pmark")) $("#pmark").onclick = async (e) => {
+      const marks = []; for (let i = 0; i < ins.length; i++) { const t = ins[i].value.trim(), v = +t, pts = items[i].pts;
+        if (t === "" || isNaN(v)) { msg("ضع درجة لكل سؤال (ينقص س" + ar(i + 1) + ")"); ins[i].focus(); return; }
+        if (v < 0 || v > pts) { msg("درجة س" + ar(i + 1) + " بين صفر و" + ar(pts)); ins[i].focus(); return; } marks.push(Math.round(v * 2) / 2); }
+      const b = e.currentTarget; busy(b, true); msg("");
+      try { const r = await A.paperMark(P.id, marks, $("#pnote2").value); done(`<h2>حُفظت الدرجة: ${arD(r.mark)} من ${ar(r.max)}</h2><p class="mute">تظهر للطالب في «أوراقي» مع ملاحظتك.</p>`); }
+      catch (x) { busy(b, false); msg(x.message); } };
+    if ($("#pback")) $("#pback").onclick = () => { $(".pbk").hidden = false; $("#pbr").focus(); };
+    if ($("#pbgo")) $("#pbgo").onclick = async (e) => { const t = $("#pbr").value.trim(); if (!t) { msg("اكتب السبب للطالب، مثل: الصورة غير واضحة"); return; }
+      const b = e.currentTarget; busy(b, true); try { await A.paperBack(P.id, t); done(`<h2>أُعيدت الورقة إلى الطالب</h2><p class="mute">يرى السبب ويصوّرها ثانية، فتعود إلى قائمة «تنتظر التصحيح».</p>`); } catch (x) { busy(b, false); msg(x.message); } };
   }
 
   /* ------------------------- حسابي ------------------------- */
@@ -870,7 +1166,7 @@
         <p class="small mute">لنعرف أين وصلت المنصة فقط. لا يراها غير الأستاذ.</p><button class="btn" id="psv">حفظ</button></form>` : ""}
       ${u.kind === "public" && !u.phone && A.claim ? `<h2>احفظ حسابك</h2><form class="card" id="clm"><p class="small mute">دخلت بالاسم فقط، فحسابك محفوظ في هذا الهاتف. أضف رقم هاتفك وكلمة مرور لتدخل من أي جهاز ولا يضيع تقدمك. (اختياري)</p>
         <label>رقم الهاتف<input id="cph" class="ltr" inputmode="tel" placeholder="07XXXXXXXXX"></label><label>كلمة المرور<input id="cpw" class="ltr" type="password" autocomplete="new-password" minlength="6"></label><button class="btn" id="csv2">حفظ الحساب</button></form>` : ""}
-      ${u.kind !== "teacher" ? GROW.inviteHtml() : ""}
+      ${u.kind !== "teacher" && u.kind !== "guest" ? GROW.inviteHtml() : ""}
       ${u.kind === "public" && open.length < 9 ? `<h2>الاشتراك</h2><a class="act" href="#/activate">${IC.card}<span><b>تفعيل كارت</b><span>الفصول المفتوحة: ${ar(open.length)} من ٩</span></span></a>` : ""}
       ${u.kind === "teacher" ? `<h2>للأستاذ</h2><a class="act" href="#/teacher">${IC.chart}<span><b>لوحة الأستاذ</b><span>الطلاب ودرجاتهم، وطباعة الكارتات</span></span></a><a class="act" href="#/today">${IC.target}<span><b>أسئلة اليوم</b><span>اختبار شفوي للشعبة</span></span></a>` : ""}
       <h2>الإعدادات</h2><div class="card">
@@ -933,7 +1229,7 @@
           { const pp = prog(); pp.days[day()] = (pp.days[day()] || 0) + 1; if (!ok) pp.wrong["m" + q._k] = q._c; else delete pp.wrong["m" + q._k]; saveP(pp); }
           view.querySelectorAll(".opts button").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("ok"); });
           if (!ok) b.classList.add("no");
-          $("#after").innerHTML = `${whyH(ok, q.why)}<p></p><button class="btn block" id="nx">${i + 1 < n ? "السؤال التالي" : "النتيجة"}</button>${A.mode === "classroom" ? "" : `<button class="btn ghost block gch" id="gch" type="button">⚔️ تحدَّ صديقك بهذا السؤال</button>`}`;
+          $("#after").innerHTML = `${whyH(ok, q.why)}<p></p><button class="btn block" id="nx">${i + 1 < n ? "السؤال التالي" : "النتيجة"}</button>${noShare() ? "" : `<button class="btn ghost block gch" id="gch" type="button">⚔️ تحدَّ صديقك بهذا السؤال</button>`}`;
           $("#nx").onclick = next; if ($("#gch")) $("#gch").onclick = () => GROW.challenge(q, q._c, ok);
         }));
       } else {
@@ -957,7 +1253,7 @@
       const pct = Math.round((100 * score) / total);
       view.innerHTML = `<div class="card res"><p class="mute">${title}${multi ? "" : " · الفصل " + ar(ch)}</p><div class="big">${ar(pct)}٪</div>
         <p>${ar(score)} من ${ar(total)}</p><p>${pct >= 90 ? "ممتاز! أنت جاهز لهذا الفصل." : pct >= 60 ? "جيد. راجع الأسئلة التي أخطأت فيها في الشرح." : "راجع شرح الفصل ثم أعد المحاولة."}</p>
-        ${A.mode === "classroom" ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
+        ${noShare() ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
         <div class="row"><a class="btn" href="#" id="again">محاولة جديدة</a><a class="btn ghost" href="${backH}">رجوع</a></div><p class="small mute" id="sv">${A.mode === "classroom" || multi ? "" : "جارٍ حفظ الدرجة…"}</p></div>`;
       if ($("#gshare")) $("#gshare").onclick = () => GROW.shareCard({ title: title + (multi ? "" : " · " + chN(ch)), pct, line: pct >= 90 ? "ممتاز! جاهز لهذا الفصل" : pct >= 60 ? "جيد جداً، وأكمل التدريب" : "بداية قوية، والمرة القادمة أعلى", streak: streak(prog()) });
       if (A.mode !== "classroom" && !multi) try { await A.saveAttempt({ chapter: ch, kind, score, total, detail }); $("#sv").textContent = "حُفظت الدرجة ✓"; }
@@ -1046,7 +1342,7 @@
         view.innerHTML = `<div class="card res"><p class="mute">${title}</p><div class="big">${ar(pct)}٪</div><p><b>${lvl}</b> · ${ar(tot.ok)} صح من ${ar(tot.n)}</p>
           <div class="pl">${rows.map((x) => `<div class="hb"><span>${kind === "basics" ? esc(BASICS_GROUPS[x.g]) : chN(x.g)}</span><i style="width:${Math.max(4, x.pct)}%"></i><b>${ar(x.pct)}٪</b></div>`).join("")}</div>
           <ul class="adv">${advice}</ul>
-          ${A.mode === "classroom" ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
+          ${noShare() ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
           <div class="row">${go1}<a class="btn ghost" href="#/home">الرئيسية</a></div></div>`;
         if ($("#gshare")) $("#gshare").onclick = () => GROW.shareCard({ title: "اختبار تحديد المستوى", pct, line: lvl, streak: streak(prog()) });
       }
@@ -1083,6 +1379,7 @@
     const table = (list) => list.length ? `<div class="tw"><table><tr><th>الطالب</th><th>المدرسة</th><th>المحافظة</th><th>دعاه</th><th>الهاتف</th><th>اختبارات</th><th>المعدل</th><th>سجّل</th><th>آخر نشاط</th></tr>${list.map(tr).join("")}</table></div>` : `<p class="mute">لا يوجد طلاب بعد.</p>`;
     view.innerHTML = `<h1>لوحة الأستاذ</h1>
       <div class="stats"><div><b>${ar(rows.length)}</b>طالباً مسجّلاً</div><div><b>${ar(active)}</b>نشطون هذا الأسبوع</div><div><b>${ar(rows.filter((r) => r.invited).length)}</b>طالباً دعوا أصدقاءهم</div></div>
+      <div id="tpw"></div><div id="gvw"></div>
       <div id="spread"></div>
       <h2>كل الطلاب</h2><div class="row"><input id="tq" type="search" placeholder="ابحث باسم الطالب أو المدرسة أو المحافظة"><button class="btn ghost" id="csv" type="button" style="flex:0 0 auto">تنزيل Excel (CSV)</button></div><p class="small mute" id="tcnt"></p><div id="tall"></div>
       <h2>طباعة كارتات اشتراك</h2>
@@ -1102,6 +1399,17 @@
     const drawAll = () => { const q = $("#tq").value.trim(); const l = rows.filter((r) => !q || [r.name, r.school, r.gov, r.area, r.phone, r.ref_name].some((x) => (x || "").includes(q)));
       $("#tcnt").textContent = ar(l.length) + " من " + ar(rows.length) + " طالباً"; $("#tall").innerHTML = table(l.slice(0, 500)); };
     $("#tq").oninput = drawAll; drawAll();
+    if (A.guestVisits) A.guestVisits().then((v) => { if (!$("#gvw")) return; const c = { g_teacher: 0, g_parent: 0, g_student: 0 }, wk = new Date(Date.now() + 3 * 36e5 - 7 * 864e5).toISOString().slice(0, 10), cw = { ...c };
+      (v || []).forEach((x) => { if (x.src in c) { c[x.src] += x.n; if (x.day > wk) cw[x.src] += x.n; } });
+      $("#gvw").innerHTML = `<h2>زوار بلا تسجيل</h2><div class="card" id="guests"><div class="stats">${[["g_teacher", "مدرّس"], ["g_parent", "وليّ أمر"], ["g_student", "طالب"]].map(([k, t]) => `<div><b>${ar(c[k])}</b>${t}<br><span class="small mute">هذا الأسبوع ${ar(cw[k])}</span></div>`).join("")}</div>
+        <p class="small mute">آخر ١٤ يوماً، مرة لكل جهاز في اليوم، بلا أسماء.</p></div>`; }).catch(() => {});
+    if (A.paperList) Promise.all([A.paperList("sent"), A.papersFrom ? A.papersFrom() : "school"]).then(([r, from]) => {
+      if (!$("#tpw")) return;
+      $("#tpw").innerHTML = `<h2>أوراق الامتحانات</h2><div class="card" id="tpapers"><p><b>${ar(r.waiting)} ورقة تنتظر التصحيح</b></p><a class="btn${r.waiting ? " gold" : " ghost"}" href="#/marking">${r.waiting ? "صحّح الأوراق" : "الأوراق المصحّحة"}</a>
+        <label>من يرسل ورقة امتحانه إليك لتصحّحها؟<select id="pfrom">${[["school", "طلاب الأمراء فقط"], ["all", "كل الطلاب"], ["off", "لا أحد (أوقف الإرسال)"]].map(([v, t]) => `<option value="${v}"${v === from ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+        <p class="small mute">تُحذف صور الأوراق من الخادم بعد ستين يوماً من تصحيحها، وتبقى الدرجة والملاحظة.</p></div>`;
+      $("#pfrom").onchange = async (ev) => { try { await A.papersPut(ev.target.value); toast("حُفظ ✓"); } catch (x) { toast(x.message); } };
+    }).catch(() => {});
     $("#csv").onclick = () => { const H = ["الاسم", "المدرسة", "المحافظة", "القضاء أو الناحية", "دعاه", "دعا", "الهاتف", "اختبارات", "المعدل", "سجّل", "آخر نشاط"];
       const L = rows.map((r) => [r.name, r.school, r.gov, r.area, r.ref_name, r.invited, r.phone || r.student_no, r.attempts, r.avg_pct, r.created_at, r.last_at].map((x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"').join(","));
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + [H.join(","), ...L].join("\r\n")], { type: "text/csv" })); a.download = "طلاب-كنز-الفيزياء.csv"; a.click(); };
@@ -1168,8 +1476,10 @@
   /* ------------------------- أسئلة اليوم (اختبار شفوي في الصف) ------------------------- */
   // الأستاذ يختار الفصل والمواضيع والشعبة، ثم يختار طالباً فتظهر له أسئلة عشوائية مختلفة يجيب عنها شفوياً، والأستاذ يضع صح أو خطأ
   const RK = "plat-roster", TK = "plat-today";
-  const loadJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
-  const saveJ = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  // الزائر: ما يخصه (plat-…:guest) في ذاكرة الجلسة فقط، فيزول بإغلاق المنصة ولا يبقى في الجهاز
+  const KS = (k) => (/:guest$/.test(k) ? sessionStorage : localStorage);
+  const loadJ = (k, d) => { try { return JSON.parse(KS(k).getItem(k)) || d; } catch (e) { return d; } };
+  const saveJ = (k, v) => KS(k).setItem(k, JSON.stringify(v));
   // المصدر: تعديل الأستاذ على هذا الجهاز، ثم قاعدة البيانات المحمية (للأستاذ فقط)، ثم ملف roster.js في نسخة الصف
   let SRV = null;
   const roster = () => loadJ(RK, null) || SRV || window.ROSTER || { sections: [] };
@@ -1366,7 +1676,7 @@
     const parts = h.slice(2).split("?")[0].split("/");
     const u = A.user();
     header();
-    const pub = ["login", "school", "public", "setup", ""];
+    const pub = ["login", "school", "public", "setup", "guest", ""];
     if (parts[0] === "c") { nav(u ? "train" : null); return pageChallenge(parts[1] || ""); }
     if (!u && !pub.includes(parts[0])) { if (parts[0] === "activate") sessionStorage.setItem("afterLogin", h); return go("#/login"); }
     if (u && pub.includes(parts[0])) return go(SOLO ? SOLOHOME : "#/home");
@@ -1382,8 +1692,9 @@
         case "school": return pageSchool();
         case "public": return pagePublic();
         case "setup": return pageSetup();
+        case "guest": return pageGuest();
         case "home": { const pp = prog(), uu = A.user();
-          if (A.mode !== "classroom" && uu.kind !== "teacher" && !pp.place && pp.placeSkip !== day()) return go("#/placement");
+          if (A.mode !== "classroom" && uu.kind !== "teacher" && uu.kind !== "guest" && !pp.place && pp.placeSkip !== day()) return go("#/placement");
           return await pageHome(); }
         case "path": return await pagePath();
         case "ch": return await pageChapter(+parts[1]);
@@ -1399,6 +1710,9 @@
         case "quiz": return await pageQuiz(P1, parts[2]);
         case "placement": return await pagePlacement();
         case "exam": return await pageExamSetup(parts[1]);
+        case "paper": return await pagePaper();
+        case "papers": return await pagePapers(parts[1]);
+        case "marking": return await pageMarking(parts[1]);
         case "activate": return await pageActivate();
         case "teacher": return await pageTeacher();
         case "today": return await pageToday(parts[1], parts[2]);
