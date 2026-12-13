@@ -1,6 +1,7 @@
 // واجهة «منصة الفيزياء» (أ. عبد الحسن الدهر): صفحات بسيطة تتبدل بعنوان # في الرابط
 (function () {
   const A = window.API, C = window.PLATFORM_CONFIG || {};
+  const KV = window.KV || "", VQ = window.VQ || ((u) => u); // رقم نسخة الملفات وإلحاقه بالروابط (api.js)
   const $ = (s, r = document) => r.querySelector(s);
   const view = $("#view");
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -34,7 +35,7 @@
   const figW = (svg) => Math.round((+figAttr(svg, "data-w") || 260) * FIGZ) + "px"; // لا نكبّر الرسم فوق ١٫٧ من مقاسه في الملزمة
   function figLoad(k) {
     const c = FIGC[k] || (FIGC[k] = {});
-    return c.p || (c.p = (window.FIGS && window.FIGS[k] ? Promise.resolve(window.FIGS[k]) : fetch("content/figs/" + k + ".svg").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }))
+    return c.p || (c.p = (window.FIGS && window.FIGS[k] ? Promise.resolve(window.FIGS[k]) : fetch(VQ("content/figs/" + k + ".svg")).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }))
       .then((t) => { if (!/^<svg[\s>]/.test(t) || /<script|<foreignObject|\son\w+\s*=/i.test(t)) throw new Error("svg"); c.svg = t; }).catch(() => { c.err = true; })
       .then(() => { c.done = true; document.querySelectorAll('figure.qfig[data-fig="' + k + '"]').forEach(figFill); }));
   }
@@ -53,6 +54,7 @@
     if (keys.length) Promise.resolve().then(() => document.querySelectorAll("figure.qfig[data-fig]:not(.err)").forEach((el) => { if (!el.querySelector("svg")) figFill(el); }));
     return h;
   }
+  GROW.figSvg = (k) => (FIGK.test(k) ? figLoad(k).then(() => (FIGC[k] && !FIGC[k].err && FIGC[k].svg) || "") : Promise.resolve("")); // لبطاقة التحدي (grow.js)
   const figWarm = (qs) => qs.forEach((q) => [].concat((q && q.fig) || [], (q && q.afig) || []).forEach((k) => { if (FIGK.test(k)) figLoad(k); })); // جلب رسوم الجولة مسبقاً
   // الرسم مكبّراً: يظهر كاملاً بأكبر مقاس تسعه الشاشة. الرسم العريض على هاتف قائم يُدار ليأخذ طول الهاتف (يدير الطالب هاتفه)
   function figZoom(svg) {
@@ -176,7 +178,7 @@
       catch (e) { err("لم نتمكن من فتح الكاميرا. اسمح للمتصفح باستعمالها، أو ادخل برقم الطالب."); return; }
       const v = $("#vid"); v.srcObject = stream; await v.play(); $("#camGo").hidden = true; $("#camMsg").textContent = "جارٍ البحث عن الرمز…";
       const det = "BarcodeDetector" in window ? new window.BarcodeDetector({ formats: ["qr_code"] }) : null;
-      if (!det) await loadLib("lib/jsqr.js", "jsQR");
+      if (!det) await loadLib(VQ("lib/jsqr.js"), "jsQR");
       const cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true });
       timer = setInterval(async () => {
         if (!v.videoWidth) return;
@@ -860,7 +862,7 @@
       <div class="opts"><button id="pyes">نعم، أدرسها الآن في المدرسة</button><button id="pno">لا، لم أبدأ بعد</button></div></div>
       <p class="center small"><a href="#" id="pskip">تخطَّ الآن وابدأ لاحقاً</a></p>`;
     $("#pskip").onclick = (e) => { e.preventDefault(); const pp = prog(); pp.placeSkip = day(); saveP(pp); go("#/home"); };
-    $("#pno").onclick = async () => { await loadJs("basics.js"); run("basics", [], window.BASICS.map((q) => ({ q: q.q, o: q.o, a: 0, why: q.why, _g: q.g, svg: q.svg }))); };
+    $("#pno").onclick = async () => { await loadJs(VQ("basics.js")); run("basics", [], window.BASICS.map((q) => ({ q: q.q, o: q.o, a: 0, why: q.why, _g: q.g, svg: q.svg }))); };
     const u = A.user(), preset = schoolPreset(u);
     async function startChs(chs, btn) {
       busy(btn, true); chs = chs.slice().sort((a, b) => a - b);
@@ -1024,7 +1026,7 @@
 
   const loadLib = (src, name) => window[name] ? Promise.resolve() : new Promise((r, j) => { const s = document.createElement("script"); s.src = src; s.onload = r; s.onerror = () => j(new Error("تعذّر تحميل المكتبة")); document.head.appendChild(s); });
   async function printCards(codes, plan, chap) {
-    await loadLib("lib/qrcode.js", "qrcode");
+    await loadLib(VQ("lib/qrcode.js"), "qrcode");
     const base = location.href.split("#")[0];
     const qrImg = (text) => { const q = window.qrcode(0, "M"); q.addData(text); q.make(); return q.createDataURL(4, 2); };
     const fmt = (c) => c.replace(/(.{4})(?=.)/g, "$1 ");
@@ -1178,9 +1180,16 @@
 
   /* ------------------------- التوجيه ------------------------- */
   /* ------------------------- «تحدَّ صديقك»: سؤال واحد يفتحه أي أحد ------------------------- */
-  function pageChallenge(data) {
-    const c = GROW.decode(data), u = A.user();
-    if (!c) { view.innerHTML = `<div class="card"><p>الرابط غير مكتمل. اطلب من صديقك أن يرسله مرة أخرى.</p><a class="btn" href="#/home">كنز الفيزياء</a></div>`; return; }
+  async function pageChallenge(data) {
+    let c = GROW.decode(data); const u = A.user();
+    const bad = (msg) => { view.innerHTML = `<div class="card"><p>${msg}</p><a class="btn" href="#/home">ادخل كنز الفيزياء</a></div>`; };
+    if (!c) return bad("الرابط غير مكتمل. اطلب من صديقك أن يرسله مرة أخرى.");
+    if (c.short) { // رابط قصير: السؤال يُقرأ من محتوى الفصل ببصمة نصه (فإن عُدّل السؤال بعد إرسال الرابط لم يُعثر عليه)
+      view.innerHTML = `<div class="card center"><p class="mute">لحظة…</p></div>`;
+      let q = null; try { q = ((await A.content(c.ch)).mcq || []).find((x) => GROW.qhash(x.q) === c.h); } catch (e) {}
+      if (!q) return bad("هذا السؤال تغيّر بعد إرسال التحدي. ادخل المنصة وجرّب أسئلة الفصل، ثم تحدَّ صديقك بسؤال جديد.");
+      c = { q: q.q, o: q.o, a: q.a, why: q.why || "", n: c.n, r: c.r, ch: c.ch, fig: q.fig || [], _c: c.ch };
+    }
     const order = shuffle(c.o.map((t, k) => ({ t, k })));
     view.innerHTML = `<div class="chl"><div class="lgos"><img class="lgo" src="dahr-256.png" alt="الدهر"><img class="lgo" src="umaraa-256.png" alt="مدارس الأمراء"></div>
       <h1>${c.n ? esc(c.n) + " يتحداك! ⚔️" : "تحدٍّ في الفيزياء ⚔️"}</h1><p class="mute">${c.ch ? "سؤال من " + chN(c.ch) + " · " : ""}السادس العلمي</p></div>
@@ -1192,18 +1201,37 @@
       $("#after").innerHTML = `${c.why ? `<div class="why"><b>${ok ? "✓ صحيح" : "✗ الجواب الصحيح مظلل بالأخضر"}</b><br>${esc(c.why)}</div>` : ""}<p class="vs">${vs}</p>
         ${u ? `<button class="btn block" id="back1" type="button">⚔️ تحدَّ صديقاً آخر بالسؤال نفسه</button><a class="btn ghost block" href="#/home" style="margin-top:8px">إلى المنصة</a>`
             : `<a class="btn gold block" href="#/login">ادخل المنصة مجاناً وتدرّب على مئات الأسئلة</a><p class="small mute center">شرح تفاعلي، مختبرات، واختبارات لكل فصول السادس العلمي · أ. عبد الحسن الدهر</p>`}`;
-      if ($("#back1")) $("#back1").onclick = () => GROW.challenge({ q: c.q, o: c.o, a: c.a, why: c.why, fig: c.fig }, c.ch, ok);
+      if ($("#back1")) $("#back1").onclick = () => GROW.challenge({ q: c.q, o: c.o, a: c.a, why: c.why, fig: c.fig, _c: c._c }, c.ch, ok);
     }));
   }
 
+  /* ------------------------- التحديث التلقائي ------------------------- */
+  // كل نشر يكتب بصمة جديدة في index.html وver.json (tools/stamp.js). الصفحة تسأل الخادم عن بصمته، فإن اختلفت عن بصمتها
+  // (ملفات قديمة حفظها المتصفح، أو صفحة تُركت مفتوحة) تُعاد الصفحة وحدها، مرة واحدة لكل نسخة، وفي لحظة لا يضيع فيها شيء:
+  // عند فتح المنصة قبل أن يلمسها الطالب، أو عند أول انتقال بين الصفحات. فلا تُقطع جولة أسئلة ولا امتحان.
+  let updV = "", updAt = 0, touched = false;
+  ["pointerdown", "keydown"].forEach((ev) => addEventListener(ev, () => { touched = true; }, { capture: true, passive: true }));
+  async function updCheck() { // يسأل عن بصمة الخادم (مرة كل خمس دقائق على الأكثر)
+    const now = Date.now(); if (!KV || !/^https?:$/.test(location.protocol) || now - updAt < 5 * 60e3) return; updAt = now;
+    try { const r = await fetch("ver.json?t=" + now, { cache: "no-store" }); if (!r.ok) return; const v = String((await r.json()).v || ""); if (/^[\w.-]{1,40}$/.test(v) && v !== KV) updV = v; } catch (e) {}
+  }
+  function updApply() { // يعيد تحميل الصفحة إن وُجدت نسخة أحدث لم نحاول الانتقال إليها بعد (المحاولة مرة واحدة حتى لا تدور الصفحة)
+    try { if (!updV || sessionStorage.getItem("kanz-upd") === updV) return false; sessionStorage.setItem("kanz-upd", updV); } catch (e) { return false; }
+    location.reload(); return true;
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") updCheck(); });
+
   // دخول مباشر من نظام الأمراء: ?sso=<تصريح موقَّع>. يُحذف التصريح من العنوان فوراً
   let ssoT = (location.search.match(/[?&]sso=([^&#]+)/) || [])[1] || "";
+  const viaSso = !!ssoT; // الدخول بالتصريح جارٍ: لا تُعاد الصفحة قبل أن يكتمل (التصريح يُستعمل مرة واحدة)
   if (ssoT) history.replaceState(null, "", location.pathname + location.search.replace(/([?&])sso=[^&#]*&?/, "$1").replace(/[?&]$/, "") + location.hash);
   async function route(force) {
     if (ssoT && A.sso) { const t = decodeURIComponent(ssoT); ssoT = "";
       view.innerHTML = `<div class="card center"><p>جارٍ الدخول بحسابك في مدارس الأمراء…</p></div>`;
       try { if (A.user()) await A.signOut(); await A.sso(t); sessionStorage.removeItem("afterLogin"); if (!/^#\/(c|home|quiz|ch|topic|practice|prob|lab|path|train|exams|me)\b/.test(location.hash)) location.hash = "#/home"; }
       catch (e) { view.innerHTML = `<div class="card"><p class="err">${esc(e.message)}</p><a class="btn" href="#/login">الدخول برقم الهاتف</a></div>`; return; } }
+    if (!force && updApply()) return; // نسخة أحدث على الخادم: هذه لحظة انتقال، فتُعاد الصفحة بها
+    updCheck();
     if (view._cleanup) { view._cleanup(); view._cleanup = null; }
     document.querySelectorAll(".figbox").forEach((x) => x.click()); // الرسم المكبّر لا يبقى فوق صفحة أخرى
     const h = location.hash || "#/";
@@ -1253,5 +1281,6 @@
     }
   }
   addEventListener("hashchange", () => route());
+  updCheck().then(() => { if (!touched && !viaSso) updApply(); }); // عند الفتح: إن كانت الصفحة قديمة ولم يلمسها الطالب بعد أُعيدت فوراً
   route();
 })();

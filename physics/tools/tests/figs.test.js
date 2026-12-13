@@ -78,7 +78,7 @@ test('أرقام التعداد في نص السؤال ليست ملتصقة ب�
 
 /* ------------------------------ الواجهة ------------------------------ */
 // نحصر ملف المحتوى في سؤال الرسم نفسه (كما هو في ملفات المنصة) ليظهر أولاً، والباقي يعمل بكود المنصة الحقيقي
-const only = (pg, file, pickFn) => { const d = J(file); return pg.route('**/' + file, (r) => r.fulfill({ contentType: 'application/json; charset=utf-8', body: JSON.stringify(pickFn(d)) })); };
+const only = (pg, file, pickFn) => { const d = J(file); return pg.route('**/' + file + '*', (r) => r.fulfill({ contentType: 'application/json; charset=utf-8', body: JSON.stringify(pickFn(d)) })); };
 const box = async (loc) => { const b = await loc.boundingBox(); assert.ok(b, 'العنصر غير ظاهر'); return b; };
 // الرسم ظاهر بحجم مقروء، داخل بطاقة السؤال، بين نص السؤال وما بعده
 async function figShown(pg, key, { after, before, cap } = {}) {
@@ -155,8 +155,9 @@ uitest('أسئلة اليوم (الأستاذ): الرسم مع السؤال، �
 
 uitest('التحدي: رابط سؤال فيه رسم يحمل الرسم، فيراه الصديق بلا تسجيل', async (env) => {
   const pg = await env.page(); await only(pg, 'content/ch1.json', (d) => ({ ...d, mcq: d.mcq.filter((q) => (q.fig || []).includes('1-37')) }));
-  await pg.go('#/quiz/1/mcq'); await pg.locator('.opts button').first().click(); await pg.click('#gch'); await pg.waitForSelector('.gsheet #gcw');
-  const wa = await pg.getAttribute('.gsheet #gcw', 'href'), url = decodeURIComponent(wa.split('text=')[1]).split('\n').pop(), hash = url.slice(url.indexOf('#'));
+  await pg.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => { window.__copied = String(t); return Promise.resolve(); } } }));
+  await pg.go('#/quiz/1/mcq'); await pg.locator('.opts button').first().click(); await pg.click('#gch'); await pg.waitForSelector('.gsheet .gprev img');
+  await pg.click('.gsheet #gcp'); const url = await pg.evaluate(() => window.__copied), hash = url.slice(url.indexOf('#'));
   assert.match(hash, /^#\/c\//, 'رابط التحدي: ' + url);
   const guest = await env.page({ user: null }); await guest.go(hash); await guest.waitForSelector('.opts button');
   await figShown(guest, '1-37', { after: '.card .q', before: '.card .opts', cap: 'الشكل (37)' });
@@ -204,7 +205,7 @@ uitest('الوضع الليلي: الرسم على ورقة بيضاء حتى ت
 
 uitest('تعذّر تحميل الرسم: تظهر ملاحظة واضحة، وزر إعادة المحاولة يجلبه', async (env) => {
   const pg = await env.page(); await only(pg, 'content/ch1.json', (d) => ({ ...d, mcq: d.mcq.filter((q) => (q.fig || []).includes('1-37')) }));
-  let n = 0; await pg.route('**/content/figs/1-37.svg', (r) => (n++ ? r.continue() : r.abort()));
+  let n = 0; await pg.route('**/content/figs/1-37.svg*', (r) => (n++ ? r.continue() : r.abort()));
   await pg.go('#/quiz/1/mcq'); const fig = pg.locator('figure.qfig[data-fig="1-37"]');
   await fig.locator('button').waitFor({ state: 'visible' }); assert.ok((await fig.innerText()).includes('تعذّر تحميل الرسم'));
   await fig.locator('button').click(); await figShown(pg, '1-37', { cap: 'الشكل (37)' });
