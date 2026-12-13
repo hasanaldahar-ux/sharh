@@ -79,7 +79,7 @@
   /* ---------- بطاقة النتيجة ---------- */
   async function drawCard(o, withName) {
     await loadQR();
-    try { await Promise.all(['700 80px "El Messiri"', '800 60px "Cairo"', '600 40px "Cairo"'].map((f) => document.fonts.load(f, "منصة الفيزياء ٠١٢"))); } catch (e) {}
+    try { await Promise.all(['700 80px "El Messiri"', '800 60px "Cairo"', '600 40px "Cairo"'].map((f) => document.fonts.load(f, "كنز الفيزياء ٠١٢"))); } catch (e) {}
     const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d");
     g.direction = "rtl"; g.textAlign = "center";
     const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#2E1065"); bg.addColorStop(0.7, "#5B21B6"); bg.addColorStop(1, "#7C3AED");
@@ -90,7 +90,7 @@
     const [d, u] = await Promise.all([img("dahr-256.png"), img("umaraa-256.png")]);
     const logo = (im, cx) => { g.save(); g.beginPath(); g.arc(cx, 150, 78, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill(); g.lineWidth = 6; g.strokeStyle = "#F5A623"; g.stroke(); g.clip(); if (im) g.drawImage(im, cx - 70, 80, 140, 140); g.restore(); };
     logo(d, W / 2 + 95); logo(u, W / 2 - 95);
-    g.fillStyle = "#fff"; g.font = '700 70px "El Messiri", "Cairo", sans-serif'; g.fillText("منصة الفيزياء", W / 2, 320);
+    g.fillStyle = "#fff"; g.font = '700 70px "El Messiri", "Cairo", sans-serif'; g.fillText("كنز الفيزياء", W / 2, 320);
     g.fillStyle = "#FCD34D"; g.font = '600 34px "Cairo", sans-serif'; g.fillText("أ. عبد الحسن الدهر · السادس العلمي", W / 2, 372);
     // اللوحة البيضاء
     const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
@@ -124,13 +124,13 @@
     const redraw = async () => { cv = await drawCard(o, !!(ov.querySelector("#gname") || {}).checked); const p = ov.querySelector(".gprev"); p.innerHTML = ""; const im = new Image(); im.src = cv.toDataURL("image/png"); im.alt = "بطاقة النتيجة"; p.appendChild(im); };
     await redraw(); const nm = ov.querySelector("#gname"); if (nm) nm.onchange = redraw;
     const blob = () => new Promise((r) => cv.toBlob(r, "image/png"));
-    const text = `حصلت على ${ar(Math.round(o.pct))}٪ في ${o.title} على منصة الفيزياء 💪 تقدر تجيب أعلى؟`;
+    const text = `حصلت على ${ar(Math.round(o.pct))}٪ في ${o.title} على كنز الفيزياء 💪 تقدر تجيب أعلى؟`;
     ov.querySelector("#gsh").onclick = async () => {
-      const b = await blob(), f = new File([b], "نتيجتي-منصة-الفيزياء.png", { type: "image/png" });
+      const b = await blob(), f = new File([b], "نتيجتي-كنز-الفيزياء.png", { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: text + "\n" + link("card") }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
       await shareText(text, link("card"));
     };
-    ov.querySelector("#gdl").onclick = async () => { const b = await blob(), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "نتيجتي-منصة-الفيزياء.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+    ov.querySelector("#gdl").onclick = async () => { const b = await blob(), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "نتيجتي-كنز-الفيزياء.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
   }
 
   /* ---------- «تحدَّ صديقك» ---------- */
@@ -166,7 +166,7 @@
     s.onclick = () => shareText(text, link("invite")); (root || document).querySelector("#ginvw").href = waLink(text, link("invite"));
   }
 
-  const INVITE_TXT = "أدرس الفيزياء على منصة الأستاذ عبد الحسن الدهر: شرح تفاعلي ومختبرات واختبارات، مجاناً. ادخل من رابطي 👇";
+  const INVITE_TXT = "أدرس الفيزياء على «كنز الفيزياء» منصة الأستاذ عبد الحسن الدهر: شرح تفاعلي ومختبرات واختبارات، مجاناً. ادخل من رابطي 👇";
   function shareInvite() {
     const ov = sheet(`<h2>ادعُ أصدقاءك</h2><p class="small mute">رابطك الخاص: كل صديق يدخل منه يُحسب لك، وأكثر الطلاب دعوةً يظهرون عند الأستاذ.</p>
       <div class="ginv ltr">${esc(link("invite"))}</div>
