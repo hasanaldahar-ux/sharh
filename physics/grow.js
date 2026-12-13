@@ -68,7 +68,7 @@
   const waLink = (text, url) => "https://wa.me/?text=" + encodeURIComponent(text + "\n" + url);
 
   /* ---------- رمز QR ---------- */
-  const loadQR = () => window.qrcode ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "lib/qrcode.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  const loadQR = () => window.qrcode ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = window.VQ ? window.VQ("lib/qrcode.js") : "lib/qrcode.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   function drawQR(ctx, text, x, y, size) { // مربع أبيض بهامش هادئ حول الرمز ليُقرأ بسهولة، ووحدات بأبعاد صحيحة لتبقى الحواف حادة
     const q = window.qrcode(0, "M"); q.addData(text); q.make(); const n = q.getModuleCount(), m = Math.max(1, Math.floor((size - 16) / n)), o = Math.floor((size - m * n) / 2);
     ctx.fillStyle = "#fff"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, size, size, 12); else ctx.rect(x, y, size, size); ctx.fill(); ctx.fillStyle = "#2E1065";

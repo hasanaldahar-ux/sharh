@@ -4,6 +4,10 @@
 //  - demo: كل شيء في ذاكرة الهاتف، لتجربة المنصة قبل ربط الخادم
 (function () {
   const C = window.PLATFORM_CONFIG || {};
+  // رقم نسخة الملفات (يكتبه tools/stamp.js في index.html). VQ يُلحقه بكل ما يُحمَّل لاحقاً (محتوى، رسوم، مكتبات)،
+  // فيتغير الرابط مع كل نشر ولا يبقى المتصفح على ملف قديم حفظه. بلا رقم (نسخة الصف) تبقى الروابط كما هي.
+  const KV = (window.KV = document.documentElement.getAttribute("data-v") || "");
+  const VQ = (window.VQ = (u) => (KV ? u + (u.indexOf("?") < 0 ? "?" : "&") + "v=" + KV : u));
   const LIVE = !!(C.supabaseUrl && C.supabaseAnonKey);
   let PHP = false; try { PHP = C.backend === "php" && ((C.phpHosts || []).includes(location.hostname) || localStorage.getItem("fahm-php") === "1"); } catch (e) {}
   const ALL = [1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -37,7 +41,7 @@
       if (!sess) throw new Error("سجّل الدخول أولاً");
       return http("/functions/v1/chapter-content", { method: "POST", body: JSON.stringify({ ch: +ch, kind }) });
     }
-    const r = await fetch(PATH[kind](ch));
+    const r = await fetch(VQ(PATH[kind](ch)));
     if (!r.ok) { if (kind === "problems" && r.status === 404) return { ch, items: [] }; throw new Error("تعذّر تحميل أسئلة الفصل"); }
     return r.json();
   }
@@ -253,7 +257,7 @@
   };
 
   window.API = C.classroom ? classroom : PHP ? php : LIVE ? live : demo;
-  window.API.index = async () => (window.CONTENT ? window.CONTENT.index : (await fetch("content/index.json")).json());
+  window.API.index = async () => (window.CONTENT ? window.CONTENT.index : (await fetch(VQ("content/index.json"))).json());
   // بنك «أسئلة اليوم» (أسئلة الملزمة مصنفة بالمواضيع)
   window.API.bank = (ch) => getC("bank", ch);
   window.API.problems = (ch) => getC("problems", ch);
