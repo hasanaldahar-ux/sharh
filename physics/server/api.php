@@ -374,7 +374,7 @@ try {
 
     case 'attempt': {
       $u = me(); $ch = (int) ($in['chapter'] ?? 0); $kind = $s('kind', 10);
-      if (!in_array($ch, ALL_CH, true) || !in_array($kind, ['mcq', 'theory', 'prob'], true)) fail('بيانات غير صالحة');
+      if (!in_array($ch, ALL_CH, true) || !in_array($kind, ['mcq', 'theory', 'prob', 'exam'], true)) fail('بيانات غير صالحة');
       $total = max(1, min(500, (int) ($in['total'] ?? 0))); $score = max(0, min($total, (int) ($in['score'] ?? 0)));
       $detail = json_encode($in['detail'] ?? null, JSON_UNESCAPED_UNICODE); if (strlen($detail) > 20000) $detail = null;
       q('INSERT INTO attempts (user_id, chapter, kind, score, total, detail) VALUES (?, ?, ?, ?, ?, ?)', [$u['id'], $ch, $kind, $score, $total, $detail]);

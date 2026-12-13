@@ -217,7 +217,7 @@
     }
     n.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.k === cur));
   }
-  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", me: "me", activate: "me", teacher: "me", today: "home" };
+  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", placement: "home", me: "me", activate: "me", teacher: "me", today: "home" };
 
   // التقدم محفوظ في الجهاز لكل حساب: أيام النشاط، مستوى كل سؤال، صندوق البطاقات، الأخطاء، آخر موضوع
   const day = (d) => (d || new Date()).toISOString().slice(0, 10);
@@ -548,9 +548,130 @@
     const [idx, open, atts] = await Promise.all([index(), A.chapters(), A.myAttempts()]);
     const best = {}; atts.forEach((a) => { const q = Math.round((100 * a.score) / a.total); best[a.chapter] = Math.max(best[a.chapter] || 0, q); });
     view.innerHTML = `<h1>الامتحانات</h1><div class="seg"><a href="#/train">تدرّب</a><a href="#/exams" class="on">الامتحانات</a></div>
-      <a class="act" href="#/quiz/all/mcq">${IC.exam}<span><b>الامتحان الشامل</b><span>عشرون سؤالاً من كل الفصول المفتوحة في عشرين دقيقة</span></span></a>
-      <h2>امتحان كل فصل</h2><div class="grid">${idx.map((c) => { const lock = !open.includes(c.ch);
+      ${["daily", "monthly", "mid"].map((t) => `<a class="act exa" href="#/exam/${t}">${t === "daily" ? IC.bolt : t === "monthly" ? IC.exam : IC.star}<span><b>${EXT[t].name}</b><span>${EXT[t].sub} · شرح أو مسائل أو شامل</span></span></a>`).join("")}
+      <h2>اختبارات سريعة (اختيار من متعدد)</h2>
+      <a class="act" href="#/quiz/all/mcq">${IC.exam}<span><b>الاختبار الشامل السريع</b><span>عشرون سؤالاً من كل الفصول المفتوحة في عشرين دقيقة</span></span></a>
+      <h2>اختبار كل فصل</h2><div class="grid">${idx.map((c) => { const lock = !open.includes(c.ch);
         return `<a class="ch${lock ? " lock" : ""}" href="${lock ? "#/activate" : "#/quiz/" + c.ch + "/mcq"}"><span class="n">${chN(c.ch)}</span><b>${esc(c.title)}</b><div class="bar"><i style="width:${best[c.ch] || 0}%"></i></div><span class="small mute">${lock ? "يُفتح بالكارت" : best[c.ch] != null ? "أفضل درجة " + ar(best[c.ch]) + "٪" : ar(Math.min(10, c.mcq)) + " أسئلة · بلا وقت"}</span></a>`; }).join("")}</div>`;
+  }
+
+  /* ===================== الامتحانات: يومي، شهري، نصف السنة ===================== */
+  // الطالب يختار المحتوى (مواضيع / فصل / فصول) والنوع (شرح فقط، مسائل فقط، شامل).
+  // ورقة بوقت محدد، ثم تصحيح: المسائل آلياً بمعطيات تتغير لكل طالب، والشرح بمقارنة جوابه بالجواب النموذجي.
+  const EXT = {
+    daily: { name: "الامتحان اليومي", sub: "مواضيع تختارها أنت · ٢٠ دقيقة", min: 20, th: { th: 5, pr: 0 }, pr: { th: 0, pr: 3 }, mix: { th: 3, pr: 2 } },
+    monthly: { name: "الامتحان الشهري", sub: "فصل كامل أو مواضيع منه · ساعة", min: 60, th: { th: 10, pr: 0 }, pr: { th: 0, pr: 4 }, mix: { th: 5, pr: 2 } },
+    mid: { name: "امتحان نصف السنة", sub: "الفصول التي تختارها · ساعتان", min: 120, th: { th: 12, pr: 0 }, pr: { th: 0, pr: 5 }, mix: { th: 7, pr: 3 } },
+  };
+  const MODES = [["mix", "شامل"], ["th", "شرح فقط"], ["pr", "مسائل فقط"]];
+  const TH_PTS = 10, PR_PTS = 20; // درجة سؤال الشرح ودرجة المسألة
+  async function pageExamSetup(type) {
+    const X = EXT[type]; if (!X) return go("#/exams");
+    const [idx, open] = await Promise.all([index(), A.chapters()]); const chs = idx.filter((c) => open.includes(c.ch));
+    const multi = type === "mid";
+    view.innerHTML = `<p><a href="#/exams">→ الامتحانات</a></p><h1>${X.name}</h1><p class="mute">${X.sub}</p>
+      <div class="card"><h3 style="margin-top:0">${multi ? "١. الفصول الداخلة في الامتحان" : "١. الفصل"}</h3>
+        ${multi ? `<div class="chk">${chs.map((c) => `<label><input type="checkbox" name="ec" value="${c.ch}"> ${chN(c.ch)}: ${esc(c.title)}</label>`).join("")}</div>`
+          : `<select id="ech"><option value="">اختر الفصل</option>${chs.map((c) => `<option value="${c.ch}">${chN(c.ch)}: ${esc(c.title)}</option>`).join("")}</select>`}
+        <div id="etw" hidden><h3>٢. ${type === "monthly" ? "المحتوى" : "المواضيع"}</h3>
+          ${type === "monthly" ? `<div class="seg" id="escope"><a href="#" data-v="all" class="on">الفصل كاملاً</a><a href="#" data-v="some">مواضيع أختارها</a></div>` : ""}
+          <div class="chk" id="etp"></div></div>
+        <h3>${multi ? "٢" : "٣"}. نوع الأسئلة</h3><div class="seg" id="emode">${MODES.map(([v, t], i) => `<a href="#" data-v="${v}"${i ? "" : ' class="on"'}>${t}</a>`).join("")}</div>
+        <p class="small mute" id="ehint"></p><button class="btn block" id="ego">ابدأ الامتحان</button></div>`;
+    let mode = "mix", scope = "all";
+    const seg = (id, f) => view.querySelectorAll(`#${id} a`).forEach((a) => (a.onclick = (e) => { e.preventDefault(); view.querySelectorAll(`#${id} a`).forEach((x) => x.classList.toggle("on", x === a)); f(a.dataset.v); }));
+    const hint = () => { const n = X[mode]; $("#ehint").textContent = [n.th ? ar(n.th) + " أسئلة شرح" : "", n.pr ? ar(n.pr) + " مسائل" : ""].filter(Boolean).join(" و") + " · الوقت " + (X.min >= 60 ? ar(X.min / 60) + (X.min === 60 ? " ساعة" : " ساعة") : ar(X.min) + " دقيقة"); };
+    seg("emode", (v) => { mode = v; hint(); }); hint();
+    if ($("#escope")) seg("escope", (v) => { scope = v; $("#etp").hidden = v === "all"; });
+    if ($("#ech")) $("#ech").onchange = async () => {
+      const ch = +$("#ech").value; $("#etw").hidden = !ch; if (!ch) return;
+      const b = await bankOf(ch); $("#etp").innerHTML = b.topics.filter((t) => t.n).map((t) => `<label><input type="checkbox" name="et" value="${esc(t.num)}"${type === "daily" ? "" : " checked"}> ${esc(t.title)}</label>`).join("");
+      $("#etp").hidden = type === "monthly" && scope === "all";
+    };
+    $("#ego").onclick = async (e) => {
+      const b = e.target; let sel;
+      if (multi) { const cs = [...view.querySelectorAll("[name=ec]:checked")].map((x) => +x.value); if (!cs.length) return toast("اختر فصلاً واحداً على الأقل"); sel = cs.map((ch) => ({ ch, topics: null })); }
+      else { const ch = +($("#ech").value || 0); if (!ch) return toast("اختر الفصل");
+        const tps = type === "monthly" && scope === "all" ? null : [...view.querySelectorAll("[name=et]:checked")].map((x) => x.value);
+        if (tps && !tps.length) return toast("اختر موضوعاً واحداً على الأقل"); sel = [{ ch, topics: tps }]; }
+      busy(b, true);
+      try { const paper = await buildPaper(type, mode, sel); if (!paper.items.length) { busy(b, false); return toast("لا توجد أسئلة كافية لهذا الاختيار بعد، جرّب نوعاً آخر"); } examPaper(paper); }
+      catch (x) { busy(b, false); toast(x.message); }
+    };
+  }
+  // نوزّع الأسئلة على الفصول بالتساوي، ونفضّل أسئلة الوزاري في الشهري ونصف السنة
+  async function buildPaper(type, mode, sel) {
+    const X = EXT[type], need = X[mode], th = {}, pr = {};
+    for (const s of sel) {
+      const bk = await bankOf(s.ch), pb = await probsOf(s.ch), inT = (t) => !s.topics || s.topics.includes(t);
+      let tq = shuffle(qPool(bk).filter((q) => inT(q.t) && q.a)); if (type !== "daily") tq.sort((a, b) => (b.src ? 1 : 0) - (a.src ? 1 : 0));
+      th[s.ch] = tq.map((q) => ({ k: "th", ch: s.ch, q }));
+      let pq = pb.items.filter((it) => inT(it.t)); if (pq.length < need.pr && s.topics) pq = pq.concat(pb.items.filter((it) => !inT(it.t))); // مسائل قليلة: نكمل من الفصل
+      pr[s.ch] = shuffle(pq).map((it) => { const env = penv(it); let ans; try { ans = pev(it.ans, env); } catch (e) { ans = NaN; } return { k: "pr", ch: s.ch, it, env, ans }; });
+    }
+    const take = (pool, n) => { const out = [], cs = sel.map((s) => s.ch); let i = 0, guard = 0; while (out.length < n && guard++ < 500) { const l = pool[cs[i++ % cs.length]]; if (l.length) out.push(l.shift()); else if (cs.every((c) => !pool[c].length)) break; } return out; };
+    const items = take(th, need.th).concat(take(pr, need.pr));
+    const title = X.name + " · " + (sel.length === 1 ? chN(sel[0].ch) : "الفصول " + sel.map((s) => ORD[s.ch]).join("، "));
+    return { type, mode, title, sel, items, min: X.min, short: need.th + need.pr > items.length };
+  }
+  function examPaper(P) {
+    const t0 = Date.now(), lim = P.min * 60; let tick = null, done = false;
+    const clock = () => { const left = Math.max(0, lim - Math.floor((Date.now() - t0) / 1000)); return ar(Math.floor(left / 60)) + ":" + ar(String(left % 60).padStart(2, "0")); };
+    const total = P.items.reduce((s, x) => s + (x.k === "th" ? TH_PTS : PR_PTS), 0);
+    view.innerHTML = `<div class="exhead"><b>${esc(P.title)}</b><span class="timer" id="clk" dir="ltr">${clock()}</span></div>
+      <p class="small mute">${ar(P.items.length)} أسئلة · الدرجة من ${ar(total)}${P.short ? " · الأسئلة المتوفرة أقل من المطلوب لهذا الاختيار" : ""}. اكتب أجوبتك ثم اضغط «سلّم الامتحان».</p>
+      ${P.items.map((x, i) => `<div class="tq exq" id="q${i}"><div class="exn"><span class="tag">${x.k === "th" ? "س" + ar(i + 1) + " · " + esc(x.q.tag) : "س" + ar(i + 1) + " · مسألة"}</span><span class="small mute">${chN(x.ch)} · ${ar(x.k === "th" ? TH_PTS : PR_PTS)} درجة${x.k === "th" && x.q.src ? " · وزاري " + esc(x.q.src) : ""}</span></div>
+        ${x.k === "th" ? `<div class="q">${esc(x.q.q)}</div><textarea class="mine" rows="3" data-i="${i}" placeholder="اكتب جوابك هنا"></textarea>`
+          : `<div class="pq">${ptpl(x.it.q, x.env)}</div><div class="pin"><label class="pl">${ptpl("$" + x.it.ask + " =$", x.env)}</label><input class="ltr" data-i="${i}" inputmode="decimal" placeholder="الناتج"><span class="px" dir="ltr"><b>×10</b><input class="ltr pexp" data-e="${i}" inputmode="numeric" placeholder="أس"></span>${x.it.unit ? `<span class="pu">${ptpl("$" + x.it.unit + "$", x.env)}</span>` : ""}</div>`}</div>`).join("")}
+      <button class="btn gold block" id="sub">سلّم الامتحان</button>`;
+    tick = setInterval(() => { const el = $("#clk"); if (!el) return clearInterval(tick); el.textContent = clock(); if (Date.now() - t0 >= lim * 1000) { clearInterval(tick); toast("انتهى الوقت، سُلّم الامتحان"); submit(); } }, 1000);
+    view._cleanup = () => clearInterval(tick);
+    const leave = (e) => { e.preventDefault(); e.returnValue = ""; }; addEventListener("beforeunload", leave);
+    $("#sub").onclick = () => { const empty = P.items.filter((x, i) => !String((view.querySelector(`[data-i="${i}"]`) || {}).value || "").trim()).length;
+      if (empty && !confirm("بقي " + empty + " من الأسئلة بلا جواب. هل تسلّم الامتحان؟")) return; submit(); };
+    function submit() {
+      if (done) return; done = true; clearInterval(tick); removeEventListener("beforeunload", leave);
+      P.items.forEach((x, i) => { const v = (view.querySelector(`[data-i="${i}"]`) || {}).value || "";
+        if (x.k === "th") x.mine = v.trim();
+        else { let n = pnum(v); const e = A.latin(String((view.querySelector(`[data-e="${i}"]`) || {}).value || "")).replace(/\s+/g, "").replace(/−/g, "-"); if (e && /^[+-]?\d+$/.test(e)) n *= Math.pow(10, +e);
+          x.mine = v.trim() ? v.trim() + (e ? " ×10^" + e : "") : ""; x.score = !isNaN(n) && pOK(n, x.ans) ? PR_PTS : 0; } });
+      P.secs = Math.round((Date.now() - t0) / 1000); examMark(P);
+    }
+  }
+  function examMark(P) {
+    const total = P.items.reduce((s, x) => s + (x.k === "th" ? TH_PTS : PR_PTS), 0);
+    window.scrollTo(0, 0);
+    view.innerHTML = `<div class="exhead"><b>تصحيح · ${esc(P.title)}</b><span class="timer" id="sc"></span></div>
+      <p class="small mute">المسائل صُحّحت آلياً. في أسئلة الشرح قارن جوابك بالجواب النموذجي وقيّمه بصدق، ثم تظهر درجتك.</p>
+      ${P.items.map((x, i) => `<div class="tq exq"><div class="exn"><span class="tag">س${ar(i + 1)}</span><span class="small mute">${ar(x.k === "th" ? TH_PTS : PR_PTS)} درجة</span></div>
+        ${x.k === "th" ? `<div class="q">${esc(x.q.q)}</div><div class="exmine"><small>جوابك</small>${x.mine ? esc(x.mine) : '<span class="mute">لم تكتب جواباً</span>'}</div>
+            <div class="ans">${x.q.a}</div><div class="self" data-i="${i}"><button data-s="1">✓ جوابي صحيح</button><button data-s="0.5">◐ نصفه</button><button data-s="0">✗ خطأ</button></div>`
+          : `<div class="pq">${ptpl(x.it.q, x.env)}</div><div class="exmine ${x.score ? "ok" : "no"}"><small>جوابك</small><span dir="ltr">${x.mine ? esc(x.mine) : "—"}</span> ${x.score ? "✓ صحيح" : "✗ الجواب الصحيح: <b dir=\"ltr\">" + fmtN(x.ans) + " " + esc(x.it.unit || "") + "</b>"}</div>
+            <div class="why"><b>الحل</b><div class="ps">${ptpl(x.it.sol, x.env)}</div></div>`}</div>`).join("")}
+      <div id="exres"></div>`;
+    const draw = async () => {
+      const left = P.items.filter((x) => x.k === "th" && x.score == null).length, got = P.items.reduce((s, x) => s + (x.score || 0), 0);
+      $("#sc").textContent = ar(got) + " / " + ar(total);
+      if (left) { $("#exres").innerHTML = `<p class="center mute">بقي تقييم ${ar(left)} من أسئلة الشرح.</p>`; return; }
+      if (P.saved) return; P.saved = true;
+      const pct = Math.round((100 * got) / total);
+      $("#exres").innerHTML = `<div class="card res"><p class="mute">${esc(P.title)}</p><div class="big">${ar(pct)}٪</div><p>${ar(got)} من ${ar(total)} · ${ar(Math.round(P.secs / 60))} دقيقة</p>
+        <p>${pct >= 90 ? "ممتاز! مستوى امتحان وزاري." : pct >= 60 ? "جيد. راجع الأسئلة التي أخطأت فيها." : "راجع الشرح ثم أعد الامتحان."}</p>
+        ${A.mode === "classroom" ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
+        <div class="row"><a class="btn" href="#/exam/${P.type}">امتحان جديد</a><a class="btn ghost" href="#/exams">الامتحانات</a></div><p class="small mute" id="sv"></p></div>`;
+      if ($("#gshare")) $("#gshare").onclick = () => GROW.shareCard({ title: P.title, pct, line: ar(got) + " من " + ar(total), streak: streak(prog()) });
+      P.items.forEach((x) => { if (x.k === "th") rate(x.q, x.ch, x.score === TH_PTS ? 2 : x.score ? 1 : 0); else savePr(x.it.id, x.score ? 3 : 0); });
+      if (A.mode !== "classroom") { // درجة لكل فصل، ليرى الأستاذ أين يضعف الطالب
+        const per = {}; P.items.forEach((x) => { const r = per[x.ch] = per[x.ch] || { s: 0, t: 0 }; r.s += x.score || 0; r.t += x.k === "th" ? TH_PTS : PR_PTS; });
+        try { for (const ch in per) await A.saveAttempt({ chapter: +ch, kind: "exam", score: per[ch].s, total: per[ch].t, detail: { type: P.type, mode: P.mode } }); $("#sv").textContent = "حُفظت الدرجة ✓"; }
+        catch (e) { $("#sv").textContent = "لم تُحفظ الدرجة: " + e.message; }
+      }
+    };
+    view.querySelectorAll(".self").forEach((g) => g.querySelectorAll("button").forEach((b) => (b.onclick = () => {
+      const x = P.items[+g.dataset.i]; if (P.saved) return; x.score = Math.round(TH_PTS * +b.dataset.s);
+      g.querySelectorAll("button").forEach((y) => y.classList.toggle("on", y === b)); draw();
+    })));
+    draw();
   }
 
   /* ------------------------- حسابي ------------------------- */
@@ -1072,6 +1193,7 @@
         case "me": return await pageMe();
         case "quiz": return await pageQuiz(P1, parts[2]);
         case "placement": return await pagePlacement();
+        case "exam": return await pageExamSetup(parts[1]);
         case "activate": return await pageActivate();
         case "teacher": return await pageTeacher();
         case "today": return await pageToday(parts[1], parts[2]);

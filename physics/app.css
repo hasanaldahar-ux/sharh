@@ -482,3 +482,12 @@ button.task{width:100%;font:inherit;text-align:start;cursor:pointer}
 .res .pl{text-align:start;margin:14px 0 6px}.res .adv{text-align:start;margin:8px 0 12px;padding-inline-start:20px;line-height:1.9}
 .chk{display:flex;flex-direction:column;gap:8px}.chk label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--pn);cursor:pointer;font-weight:600}
 .chk input{width:20px;height:20px;accent-color:var(--pu2);flex:0 0 auto}
+/* الامتحانات */
+.act.exa{border:1.5px solid color-mix(in srgb,var(--pu2) 35%,var(--line))}
+.exhead{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,#2E1065,#5B21B6);color:#fff;padding:12px 16px;border-radius:14px;margin:6px 0 10px;box-shadow:0 4px 0 #F5A623}
+.exhead .timer{background:#fff;color:#2E1065;border-radius:10px;padding:2px 10px;font-weight:800;font-variant-numeric:tabular-nums}
+.exq .exn{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.exq .pq{font-weight:600;line-height:2}
+.exmine{background:var(--pn2);border-radius:10px;padding:8px 12px;margin:8px 0;white-space:pre-wrap}.exmine small{display:block;color:var(--mute);font-weight:700}
+.exmine.ok{background:var(--okb)}.exmine.no{background:var(--nob)}
+.self button.on{outline:3px solid var(--pu2);outline-offset:1px}
