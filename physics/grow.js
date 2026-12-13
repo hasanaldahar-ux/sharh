@@ -167,6 +167,9 @@
     return link("challenge", "#/c/" + p);
   }
 
+  // خيارات هي تسميات أشكال فقط ((a)…(d) أو «الشكل a»…): تُعرض صفاً واحداً بترتيبها، على البطاقة وفي صفحات الأسئلة (app.js)
+  const rowOpts = (opts) => Array.isArray(opts) && opts.length > 1 && opts.every((o) => /^(?:الشكل\s*)?\(?[a-f]\)?$/i.test(String(o).trim()));
+
   /* ---------- بطاقة التحدي: السؤال وخياراته على ورقة بهوية الملزمة ---------- */
   const ORD = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع"];
   // يقسم النص أسطراً لا تتجاوز العرض
@@ -187,7 +190,7 @@
     // الورقة: ترويسة (الشعاران واسم المنصة) ثم شريط العنوان ثم السؤال. تحتها مربع التحدي ورمز QR. الكل داخل المنطقة الآمنة للستوري
     const PX = 60, PW = W - 2 * PX, PAD = 40, IW = PW - 2 * PAD, R = W - PX - PAD, HEAD = 150, BAND = 84, TOP = 262, BOT = 1670, BLOCK = 196, GAP = 24, MAXP = BOT - TOP - BLOCK - GAP;
     const opts = q.o.slice(0, 6).map((o) => String(o));
-    const row = opts.every((o) => /^(?:الشكل\s*)?\(?[a-f]\)?$/i.test(o.trim())); // الخيارات تسميات أشكال: تُرسم صفاً واحداً بلا حرف بجانبها
+    const row = rowOpts(opts); // الخيارات تسميات أشكال: تُرسم صفاً واحداً بلا حرف بجانبها
     const plan = (s, figMax) => { // مقاسات تتبع المعامل s: يصغر الخط حتى تسع الورقةُ السؤالَ وخياراته
       const qf = Math.round(46 * s), of = Math.max(24, Math.round(38 * s)), qlh = Math.round(qf * 1.55), olh = Math.round(of * 1.5), pad = Math.round(34 * s), gap = Math.round(20 * s), opv = Math.round(13 * s), og = Math.round(12 * s), tag = Math.round(30 * s), th = tag + 22;
       g.font = `800 ${qf}px ${F}`; const ql = wrapText(g, q.q, IW - 30);
@@ -337,5 +340,5 @@
     const r = root || document, s = r.querySelector("#ginvs"); if (!s) return;
     s.onclick = shareInvite; r.querySelector("#ginvl").onclick = () => shareText(INVITE_TXT, link("invite"));
   }
-  window.GROW = { GOVS, areasOf, signupExtra, shareCard, challenge, challengeCard, decode, qhash, inviteHtml, bindInvite, shareInvite, link, firstName };
+  window.GROW = { GOVS, areasOf, signupExtra, shareCard, challenge, challengeCard, decode, qhash, rowOpts, inviteHtml, bindInvite, shareInvite, link, firstName };
 })();
