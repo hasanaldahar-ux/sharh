@@ -275,6 +275,7 @@
   const chN = (n) => "الفصل " + (ORD[+n] || ar(n));
   const fixT = (t) => String(t || "").replace(/^الفصل ([٠-٩0-9]+):/, (m, d) => chN(+API.latin(d)) + ":");
   const IC = {
+    inst: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="c1"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 38h6"/></g><g class="c2"><path d="M24 12v15M18 21l6 6 6-6"/></g></svg>',
     calc: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="c1"><rect x="10" y="5" width="28" height="38" rx="5"/><path d="M16 13h16"/></g><g class="c2"><path d="M17 23h4M19 21v4M27 23h4M17 33l4 4M21 33l-4 4M27 33h4M27 37h4"/></g></svg>',
     lock: '<svg class="ic lk" viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" aria-label="مقفل"><g class="c1"><rect x="11" y="21" width="26" height="20" rx="4"/><path d="M17 21v-5a7 7 0 0 1 14 0v5"/></g></svg>',
     sun: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><g class="c2"><circle cx="24" cy="24" r="9"/><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.5 10.5l3.5 3.5M34 34l3.5 3.5M10.5 37.5l3.5-3.5M34 14l3.5-3.5"/></g></svg>',
@@ -457,6 +458,37 @@
   }
 
   /* ------------------------- يومي ------------------------- */
+  /* ---------- «كنز الفيزياء» بشكل تطبيق: أيقونة على شاشة الهاتف ---------- */
+  // أندرويد والحاسوب: نافذة التثبيت من المتصفح (beforeinstallprompt). آيفون: خطوات «مشاركة ← إضافة إلى الشاشة الرئيسية» في Safari.
+  // لا يظهر الزر داخل التطبيق المثبّت ولا في نسخة الصف. «لاحقاً» يخفيه من الرئيسية أسبوعين ويبقى في «حسابي».
+  let bip = null;
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); bip = e; });
+  addEventListener("appinstalled", () => { bip = null; document.querySelectorAll("#instb, #instm").forEach((x) => x.remove()); });
+  const standalone = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } };
+  const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const canInstall = () => A.mode !== "classroom" && !SOLO && !standalone();
+  const instHome = () => (canInstall() && !(+localStorage.getItem("plat-inst-later") > Date.now())
+    ? `<div class="task inst" id="instb" role="button" tabindex="0">${IC.inst}<div><small>تفتحها بنقرة من شاشة هاتفك، كأي تطبيق</small><b>ثبّت «كنز الفيزياء» على هاتفك</b></div><span class="ist"><span class="go">ثبّت</span><button type="button" class="ilater">لاحقاً</button></span></div>` : "");
+  function instSheet() {
+    const ios = isIOS(), ov = document.createElement("div"); ov.className = "isheet"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "تثبيت التطبيق");
+    ov.innerHTML = `<div class="ibox"><img src="icon-192.png" alt="" class="iic"><h2>ثبّت «كنز الفيزياء»</h2>
+      ${ios ? `<ol><li>افتح المنصة في متصفح <b>Safari</b> (إن فتحتها من تطبيق آخر فاختر «فتح في Safari»).</li><li>اضغط زر <b>مشاركة</b> <span class="ishr" aria-hidden="true">⬆︎</span> (مربع يخرج منه سهم) أسفل الشاشة.</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b>، ثم اضغط <b>«إضافة»</b>.</li></ol>`
+        : `<ol><li>افتح قائمة المتصفح <b>⋮</b> (أعلى الشاشة).</li><li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>«تثبيت»</b>.</li></ol>`}
+      <p class="small mute">بعدها تجد أيقونة «كنز الفيزياء» على شاشة هاتفك، فتفتح المنصة بنقرة وبلا شريط المتصفح.</p><button type="button" class="btn block iclose">فهمت</button></div>`;
+    const close = () => ov.remove(); ov.onclick = (e) => { if (e.target === ov || e.target.closest(".iclose")) close(); };
+    document.body.appendChild(ov);
+  }
+  async function install() {
+    if (!bip) return instSheet();
+    const e = bip; bip = null;
+    try { await e.prompt(); const c = await e.userChoice; if (c && c.outcome === "accepted") document.querySelectorAll("#instb").forEach((x) => x.remove()); } catch (x) { instSheet(); }
+  }
+  function bindInst() {
+    const b = $("#instb"); if (b) { b.onclick = (e) => { if (e.target.closest(".ilater")) { localStorage.setItem("plat-inst-later", String(Date.now() + 14 * 864e5)); b.remove(); return; } install(); };
+      b.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); install(); } }; }
+    const m = $("#instm"); if (m) m.onclick = install;
+  }
+
   async function pageHome() {
     const u = A.user(), cls = A.mode === "classroom";
     const [idx, open] = await Promise.all([index(), A.chapters()]);
@@ -477,7 +509,7 @@
     view.innerHTML = `<div class="hello"><div><small>${cls ? "نسخة الصف" : hour < 12 ? "صباح الخير" : "مساء الخير"}</small><b>${cls ? "فيزياء السادس العلمي" : u.kind === "teacher" ? "أهلاً أستاذ" : esc(u.name.split(" ").slice(0, 2).join(" "))}</b></div>
         ${cls ? "" : `<span class="pill" title="أيام متتالية">${IC.fire}${ar(st)} ${st === 1 ? "يوم" : "يوماً"}</span>`}</div>
       <a class="hero2" href="${esc(last.href)}"><small>${p.last ? "أكمل من حيث توقفت" : "ابدأ من هنا"}</small><b>${esc(fixT(last.title))}</b><div class="bar"><i style="width:${lastPct}%"></i></div><span class="go">${ar(lastPct)}٪ من الفصل · متابعة ←</span></a>
-      ${paperAlert(pm)}${cls ? "" : paperResume()}
+      ${paperAlert(pm)}${cls ? "" : paperResume()}${instHome()}
       ${pw ? `<a class="task pnew" href="#/marking">${IC.exam}<div><small>أوراق امتحانات تنتظر تصحيحك</small><b>${ar(pw)} ورقة</b></div><span class="go">صحّح</span></a>` : ""}
       ${u.kind !== "teacher" && u.ref ? `<button class="task invite" id="hinv" type="button">${IC.star}<div><small>ادعُ أصدقاءك إلى المنصة</small><b>انشر دعوتك ستوري أو أرسل رابطك</b></div><span class="go">شارك</span></button>` : ""}
       ${cls ? "" : `<div class="duo"><div class="box">${ringSvg(today, p.goal)}<div><small>هدف اليوم</small><b>${ar(Math.min(today, p.goal))} من ${ar(p.goal)}</b></div></div>
@@ -498,6 +530,7 @@
         ${cls || u.kind === "teacher" ? "" : `<a class="tile" href="#/me">${IC.user}<b>حسابي</b><small>تقدّمي والأوسمة</small></a>`}
       </div>`;
     if ($("#hinv")) $("#hinv").onclick = () => GROW.shareInvite();
+    bindInst();
   }
 
   /* ------------------------- المسار ------------------------- */
@@ -1166,6 +1199,7 @@
         <p class="small mute">لنعرف أين وصلت المنصة فقط. لا يراها غير الأستاذ.</p><button class="btn" id="psv">حفظ</button></form>` : ""}
       ${u.kind === "public" && !u.phone && A.claim ? `<h2>احفظ حسابك</h2><form class="card" id="clm"><p class="small mute">دخلت بالاسم فقط، فحسابك محفوظ في هذا الهاتف. أضف رقم هاتفك وكلمة مرور لتدخل من أي جهاز ولا يضيع تقدمك. (اختياري)</p>
         <label>رقم الهاتف<input id="cph" class="ltr" inputmode="tel" placeholder="07XXXXXXXXX"></label><label>كلمة المرور<input id="cpw" class="ltr" type="password" autocomplete="new-password" minlength="6"></label><button class="btn" id="csv2">حفظ الحساب</button></form>` : ""}
+      ${canInstall() ? `<h2>التطبيق</h2><button type="button" class="act" id="instm">${IC.inst}<span><b>ثبّت «كنز الفيزياء» على هاتفك</b><span>أيقونة على شاشة الهاتف تفتح المنصة بنقرة</span></span></button>` : ""}
       ${u.kind !== "teacher" && u.kind !== "guest" ? GROW.inviteHtml() : ""}
       ${u.kind === "public" && open.length < 9 ? `<h2>الاشتراك</h2><a class="act" href="#/activate">${IC.card}<span><b>تفعيل كارت</b><span>الفصول المفتوحة: ${ar(open.length)} من ٩</span></span></a>` : ""}
       ${u.kind === "teacher" ? `<h2>للأستاذ</h2><a class="act" href="#/teacher">${IC.chart}<span><b>لوحة الأستاذ</b><span>الطلاب ودرجاتهم، وطباعة الكارتات</span></span></a><a class="act" href="#/today">${IC.target}<span><b>أسئلة اليوم</b><span>اختبار شفوي للشعبة</span></span></a>` : ""}
@@ -1175,6 +1209,7 @@
         ${cls ? "" : `<label class="switch"><span>هدف اليوم (عدد الأسئلة)</span><select id="goal" style="width:auto">${[5, 10, 15, 20, 30].map((n) => `<option ${n === p.goal ? "selected" : ""} value="${n}">${ar(n)}</option>`).join("")}</select></label>`}
       </div>
       ${cls ? "" : `<button class="btn ghost block" id="out2">تسجيل الخروج</button>`}`;
+    bindInst();
     $("#thm").onchange = (e) => { localStorage.setItem("plat-theme", e.target.checked ? "dark" : "light"); applyTheme(); };
     $("#bigf").onchange = (e) => { localStorage.setItem("plat-big", e.target.checked ? "1" : "0"); applyTheme(); };
     if ($("#goal")) $("#goal").onchange = (e) => { const q = prog(); q.goal = +e.target.value; saveP(q); toast("حُفظ هدف اليوم"); };

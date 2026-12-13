@@ -762,3 +762,15 @@ body.solo.mz .why>b.wno{color:#BE185D}
 .gtypes button.act{width:100%;text-align:start;font:inherit;cursor:pointer}
 .glink a{color:var(--mute);font-size:14px}
 .gtypes .act{margin:0}
+/* تثبيت التطبيق: بطاقة في الرئيسية بحد ذهبي، ونافذة الخطوات */
+.task.inst{border-color:#F5A623;cursor:pointer}
+.task.inst .ist{margin-inline-start:auto;display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}
+.task.inst .ilater{background:none;border:0;padding:4px 6px;min-height:0;color:var(--mute);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+.isheet{position:fixed;inset:0;z-index:300;background:rgb(18 10 38/.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.isheet .ibox{background:#FFFFFF;color:#1E1533;border-radius:18px 18px 12px 12px;border-top:4px solid #F5A623;max-width:460px;width:100%;padding:18px 18px calc(14px + env(safe-area-inset-bottom));box-shadow:var(--sh2)}
+.isheet .iic{width:64px;height:64px;border-radius:16px;display:block;margin:0 auto 6px}
+.isheet h2{text-align:center;margin:4px 0 10px;color:#2E1065}
+.isheet ol{margin:0 0 10px;padding-inline-start:22px;line-height:1.9}
+.isheet .ishr{display:inline-block;border:1.5px solid #2E1065;border-radius:5px;padding:0 5px;font-size:13px;line-height:1.4}
+@media (min-width:700px){.isheet{align-items:center}}
+.isheet h2{border:0;padding:0}.isheet h2::before,.isheet h2::after{display:none}
