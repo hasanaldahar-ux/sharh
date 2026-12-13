@@ -298,8 +298,23 @@
   const LVN = ["جديد", "بدأت", "جيد", "متقن", "ممتاز"];
   const lvDots = (lv) => `<span class="lvl" aria-label="${LVN[lv]}">${[1, 2, 3, 4].map((i) => `<i class="${i <= lv ? "on" : ""}"></i>`).join("")}</span>`;
   function ringSvg(v, max) { const c = 2 * Math.PI * 22, f = Math.min(1, max ? v / max : 0) * c; return `<svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle class="bg" cx="27" cy="27" r="22"/><circle class="fg" cx="27" cy="27" r="22" stroke-dasharray="${f.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 27 27)"/></svg>`; }
-  const bookUrl = (ch, part) => (C.bookBase || "../app/") + "part" + part + "/index.html#" + (ch === 1 ? "N1Logo.dc.html" : "N" + ch + "P03.dc.html");
-  const hwUrl = (ch) => (A.mode === "classroom" ? null : "../w" + ch + "/1/");
+  // الملزمة صفحة كبيرة يحتفظ بها المتصفح، وقد يعيد فتح نسخته المحفوظة ساعاتٍ بعد تغيّرها على الخادم (ولا زر تحديث داخل التطبيق المثبَّت).
+  // نسأل الخادم عن بصمة نسختها الحالية (طلب HEAD صغير، مرة كل خمس دقائق) ونضعها في رابط «الشرح» (?b=…): إذا تغيّرت الملزمة تغيّر الرابط
+  // ففُتحت الجديدة. إن لم يعلن الخادم بصمة أو تعذّر سؤاله بقي الرابط كما هو. فحوصها: tools/tests/bookfresh.test.js
+  const bookVer = {};
+  const bookPage = (part) => (C.bookBase || "../app/") + "part" + part + "/index.html";
+  function bookStamp(part) {
+    const k = bookVer[part], now = Date.now(); if (k && now - k.at < 5 * 60e3) return k.p;
+    const o = (bookVer[part] = { at: now, v: k ? k.v : "" }), off = A.mode === "classroom" || !/^https?:$/.test(location.protocol);
+    o.p = (off ? Promise.resolve("") : fetch(bookPage(part), { method: "HEAD", cache: "no-store" }).then((r) => (r.ok ? ((r.headers.get("etag") || r.headers.get("last-modified") || "").match(/[A-Za-z0-9]/g) || []).join("").slice(-16) : ""), () => "")).then((v) => (o.v = v || o.v));
+    return o.p;
+  }
+  const bookUrl = (ch, part) => bookPage(part) + ((bookVer[part] || {}).v ? "?b=" + bookVer[part].v : "") + "#" + (ch === 1 ? "N1Logo.dc.html" : "N" + ch + "P03.dc.html");
+  const bookA = (ch, part) => `<a data-book="${part}" href="${bookUrl(ch, part)}">${IC.book}الشرح</a>`;
+  const bookFresh = (part) => bookStamp(part).then((v) => { if (v) view.querySelectorAll('a[data-book="' + part + '"]').forEach((a) => a.setAttribute("href", a.getAttribute("href").replace(/index\.html(\?b=[^#]*)?#/, "index.html?b=" + v + "#"))); });
+  // شرح الواجبات: صفحات خارج المنصة. hwBase عنوانها العام (موقع المدرسة يخدم مجلد المنصة وحده، فالرابط النسبي ../wN لا يعمل فيه)، وتُفتح في نافذة فوق المنصة
+  const hwUrl = (ch) => (A.mode === "classroom" ? null : (C.hwBase || "../") + "w" + ch + "/1/");
+  const hwA = (hw) => `<a href="${hw}"${/^https?:/.test(hw) ? ' target="_blank" rel="noopener"' : ""}>${IC.pen}الواجبات</a>`;
   function setLast(o) { const p = prog(); p.last = o; saveP(p); }
   async function chapterPct(p, ch) { try { const b = await bankOf(ch); const ts = b.topics.map((t) => topicLv(p, b, t.num)).filter((x) => x.n); return ts.length ? Math.round(ts.reduce((s, x) => s + x.pct, 0) / ts.length) : 0; } catch (e) { return 0; } }
 
@@ -449,8 +464,9 @@
     const hw = hwUrl(ch);
     view.innerHTML = `<p><a href="#/path">→ المسار</a></p><p class="mute small" style="margin:0">${chN(ch)} من تسعة فصول</p><h1>${esc(c.title)}</h1>
       <div class="row0"><div class="bar" style="flex:1"><i style="width:${pct}%"></i></div><b class="small" style="color:var(--pu2)">${ar(pct)}٪</b></div>
-      <div class="acts"><a href="${bookUrl(ch, c.part)}">${IC.book}الشرح</a><a href="#/lab/${ch}">${IC.flask}المحاكاة</a>${c.mcq ? `<a href="#/quiz/${ch}/mcq">${IC.qmark}اختبار</a>` : `<a href="#/practice/${ch}/all">${IC.qmark}أسئلة</a>`}${hw ? `<a href="${hw}">${IC.pen}الواجبات</a>` : `<a href="#/practice/${ch}/all">${IC.pen}تدريب</a>`}</div>
+      <div class="acts">${bookA(ch, c.part)}<a href="#/lab/${ch}">${IC.flask}المحاكاة</a>${c.mcq ? `<a href="#/quiz/${ch}/mcq">${IC.qmark}اختبار</a>` : `<a href="#/practice/${ch}/all">${IC.qmark}أسئلة</a>`}${hw ? hwA(hw) : `<a href="#/practice/${ch}/all">${IC.pen}تدريب</a>`}</div>
       <h2>المواضيع</h2><div class="path">${ts.map((t, i) => `<a class="pn l${t.lv}${i === cur ? " cur" : ""}" href="#/topic/${ch}/${encodeURIComponent(t.num)}"><span class="dot"><bdi dir="ltr">${ar(t.num)}</bdi></span><span class="tx"><b>${esc(t.title)}</b><small>${LVN[t.lv]} ${lvDots(t.lv)} · ${ar(t.n)} سؤالاً</small></span></a>`).join("")}</div>`;
+    bookFresh(c.part);
   }
 
   async function pageTopic(ch, t) {
@@ -463,12 +479,12 @@
     const hw = hwUrl(ch);
     view.innerHTML = `<p><a href="#/ch/${ch}">→ ${esc(c.title)}</a></p><p class="mute small" style="margin:0">الموضوع <bdi dir="ltr">${ar(t)}</bdi></p><h1>${esc(tp.title)}</h1>
       <p>الإتقان: <b>${LVN[x.lv]}</b> ${lvDots(x.lv)}</p>
-      <div class="acts"><a href="${bookUrl(ch, c.part)}">${IC.book}الشرح</a><a href="#/lab/${ch}">${IC.flask}المحاكاة</a><a href="#/practice/${ch}/${encodeURIComponent(t)}">${IC.qmark}الأسئلة</a>${hw ? `<a href="${hw}">${IC.pen}الواجبات</a>` : ""}</div>
+      <div class="acts">${bookA(ch, c.part)}<a href="#/lab/${ch}">${IC.flask}المحاكاة</a><a href="#/practice/${ch}/${encodeURIComponent(t)}">${IC.qmark}الأسئلة</a>${hw ? hwA(hw) : ""}</div>
       ${(() => { const L = ((TL[ch] || []).find((x) => x[0] === t) || [])[2]; return L ? `<h2>محاكاة هذا الموضوع</h2><div class="tiles">${L.map(labBtn).join("")}</div>` : ""; })()}
       <div class="card"><b>في هذا الموضوع ${ar(qs.length)} سؤالاً من الملزمة</b><div class="chips" style="margin-top:8px">${Object.entries(tags).map(([k, n]) => `<span class="pill" style="color:var(--pu2)">${esc(k)} · ${ar(n)}</span>`).join("")}</div>
       <p class="small mute">كل سؤال تجيب عنه صحيحاً يرفع إتقانك، والسؤال الذي تخطئ فيه يذهب إلى دفتر أخطائك ويعود إليك لاحقاً.</p>
       <a class="btn block" href="#/practice/${ch}/${encodeURIComponent(t)}">ابدأ أسئلة الموضوع</a>${np ? `<a class="btn ghost block" style="margin-top:10px" href="#/prob/${ch}/${encodeURIComponent(t)}">${np === 1 ? "مسألة واحدة" : np === 2 ? "مسألتان" : ar(np) + " مسائل"} بتصحيح فوري</a>` : ""}</div>`;
-    bindLabs();
+    bindLabs(); bookFresh(c.part);
   }
 
   /* ------------------------- التدريب بأسئلة الملزمة ------------------------- */
