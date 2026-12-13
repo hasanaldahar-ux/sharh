@@ -257,6 +257,26 @@ try {
       out(new_session((int) db()->lastInsertId()));
     }
 
+    case 'quick': { // دخول سريع لمن يصله الرابط: الاسم والمحافظة والمدرسة فقط. الجلسة تبقى في جهازه، ويستطيع لاحقاً حفظ حسابه برقم هاتف
+      $name = preg_replace('/\s+/u', ' ', $s('name', 80));
+      if (mb_strlen($name) < 3) fail('اكتب اسمك');
+      $gov = $s('gov', 30); if (!in_array($gov, GOVS, true)) fail('اختر محافظتك');
+      $school = $s('school', 80); if (mb_strlen($school) < 3) fail('اكتب اسم مدرستك');
+      throttle('quick:' . ip(), 120, 3600, 'محاولات كثيرة من هذه الشبكة، انتظر قليلاً'); hit('quick:' . ip());
+      $rid = ref_id($s('ref', 12)); if ($rid && !row('SELECT 1 FROM users WHERE id = ?', [$rid])) $rid = null;
+      $src = $s('src', 12); if (!in_array($src, SRCS, true)) $src = $rid ? 'invite' : 'direct';
+      q("INSERT INTO users (kind, role, name, school, gov, ref_by, src) VALUES ('public', 'student', ?, ?, ?, ?, ?)", [$name, $school, $gov, $rid, $src]);
+      out(new_session((int) db()->lastInsertId()));
+    }
+    case 'claim': { // حفظ الحساب السريع برقم هاتف وكلمة مرور، ليدخل به من أي جهاز ولا يضيع تقدمه
+      $u = me(); if ($u['kind'] !== 'public' || $u['phone']) fail('حسابك محفوظ برقم هاتف من قبل');
+      $ph = norm_phone($s('phone')); $pw = (string) ($in['password'] ?? '');
+      if (strlen($pw) < 6) fail('كلمة المرور قصيرة، اكتب ٦ أحرف أو أرقام على الأقل');
+      if (row('SELECT 1 FROM users WHERE phone = ?', [$ph])) fail('هذا الرقم مسجل بحساب آخر. سجّل الخروج ثم اختر «عندي حساب»');
+      q('UPDATE users SET phone = ?, pass = ? WHERE id = ?', [$ph, password_hash($pw, PASSWORD_DEFAULT), $u['id']]);
+      out(public_user(row('SELECT * FROM users WHERE id = ?', [$u['id']])));
+    }
+
     case 'signin': {
       $ph = norm_phone($s('phone')); $pw = (string) ($in['password'] ?? '');
       throttle('in:' . $ph, 8, 900, 'محاولات خاطئة كثيرة، انتظر ربع ساعة');

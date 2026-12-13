@@ -133,14 +133,21 @@
   /* ---------- رابط الدعوة في «حسابي» ---------- */
   function inviteHtml() {
     if (!myRef()) return "";
-    return `<h2>ادعُ أصدقاءك</h2><div class="card"><p>هذا رابطك الخاص. كل صديق يسجّل منه يُحسب لك.</p>
+    return `<h2>ادعُ أصدقاءك</h2><div class="card"><p>هذا رابطك الخاص. كل صديق يدخل منه يُحسب لك.</p>
       <div class="ginv ltr" id="ginv">${esc(link("invite"))}</div><div class="row" style="margin-top:10px"><button class="btn" id="ginvs" type="button">مشاركة الرابط</button><a class="btn ghost" target="_blank" rel="noopener" id="ginvw">واتساب</a></div></div>`;
   }
   function bindInvite(root) {
     const s = (root || document).querySelector("#ginvs"); if (!s) return;
-    const text = "أدرس الفيزياء على منصة الأستاذ عبد الحسن الدهر: شرح تفاعلي ومختبرات واختبارات. سجّل من رابطي 👇";
+    const text = INVITE_TXT;
     s.onclick = () => shareText(text, link("invite")); (root || document).querySelector("#ginvw").href = waLink(text, link("invite"));
   }
 
-  window.GROW = { GOVS, signupExtra, shareCard, challenge, decode, inviteHtml, bindInvite, link, firstName };
+  const INVITE_TXT = "أدرس الفيزياء على منصة الأستاذ عبد الحسن الدهر: شرح تفاعلي ومختبرات واختبارات، مجاناً. ادخل من رابطي 👇";
+  function shareInvite() {
+    const ov = sheet(`<h2>ادعُ أصدقاءك</h2><p class="small mute">رابطك الخاص: كل صديق يدخل منه يُحسب لك، وأكثر الطلاب دعوةً يظهرون عند الأستاذ.</p>
+      <div class="ginv ltr">${esc(link("invite"))}</div>
+      <div class="row"><a class="btn" target="_blank" rel="noopener" href="${esc(waLink(INVITE_TXT, link("invite")))}">واتساب</a><button class="btn ghost" id="gis" type="button">مشاركة أو نسخ</button></div>`);
+    ov.querySelector("#gis").onclick = () => shareText(INVITE_TXT, link("invite"));
+  }
+  window.GROW = { GOVS, signupExtra, shareCard, challenge, decode, inviteHtml, bindInvite, shareInvite, link, firstName };
 })();
