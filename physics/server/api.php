@@ -16,6 +16,12 @@ header('X-Content-Type-Options: nosniff');
 const ALL_CH = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 const CARD_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const SESSION_DAYS = 180;
+// امتحان يصحّحه الأستاذ: حدود ورقة الطالب المصوَّرة
+const PAPER_PAGES = 12;        // أقصى عدد ملفات الورقة (صور صفحاتها، أو ملف PDF)
+const PAPER_IMG = 1_500_000;   // أقصى حجم لصورة الصفحة بالبايت (التطبيق يصغّر الصورة قبل رفعها)
+const PAPER_PDF = 10_000_000;  // أقصى حجم لملف PDF (يُرفع أجزاءً)
+const PAPER_DAY = 6;           // أوراق الطالب في اليوم الواحد
+const PAPER_OPEN = 5;          // أوراقه التي لم تُصحَّح بعد
 
 function out($data, int $code = 200): never { http_response_code($code); echo json_encode($data, JSON_UNESCAPED_UNICODE); exit; }
 function fail(string $msg, int $code = 400): never { out(['error' => $msg], $code); }
@@ -90,7 +96,7 @@ function db(): PDO {
 // الترحيل إلى البنية ٢: دور لكل حساب (owner/teacher/student)، مواد السادس العلمي، والفترة المجانية. يُنفَّذ مرة واحدة ولا يحذف شيئاً.
 const SUBJECTS = ['الفيزياء', 'الكيمياء', 'الأحياء', 'الرياضيات', 'اللغة العربية', 'اللغة الإنكليزية', 'التربية الإسلامية'];
 function migrate(PDO $db): void {
-  migrate3($db);
+  migrate3($db); migrate4($db);
   $done = fn() => (int) $db->query("SELECT v FROM settings WHERE k = 'schema'")->fetchColumn() >= 2;
   if ($done()) return;
   $db->exec('BEGIN IMMEDIATE'); // طلب واحد فقط يرحّل؛ والبقية تنتظر ثم تجد الترحيل منجزاً
@@ -117,6 +123,19 @@ function migrate3(PDO $db): void {
   foreach (['school' => 'TEXT', 'gov' => 'TEXT', 'area' => 'TEXT', 'ref_by' => 'INTEGER', 'src' => 'TEXT'] as $c => $t) if (!in_array($c, $cols, true)) $db->exec("ALTER TABLE users ADD COLUMN $c $t");
   $db->exec('CREATE INDEX IF NOT EXISTS users_ref ON users(ref_by)');
   $db->exec("INSERT INTO settings (k, v) VALUES ('schema3', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
+  $db->exec('COMMIT');
+}
+// البنية ٤ (امتحان يصحّحه الأستاذ): أوراق الطلاب المصوَّرة. الصور نفسها ملفات في مجلد البيانات papers/<رقم الورقة>/<رقم الملف>.jpg
+// exam: مراجع أسئلة الورقة ودرجاتها (exam_clean)، pages: [{n, t, b}] رقم الملف ونوعه وحجمه، seq: آخر رقم ملف (لا يُعاد استعماله)
+function migrate4(PDO $db): void {
+  if ((string) $db->query("SELECT v FROM settings WHERE k = 'schema4'")->fetchColumn() === '1') return;
+  $db->exec('BEGIN IMMEDIATE');
+  $db->exec("CREATE TABLE IF NOT EXISTS papers (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','sent','back','marked')), title TEXT NOT NULL, exam TEXT NOT NULL, pages TEXT NOT NULL DEFAULT '[]', seq INTEGER NOT NULL DEFAULT 0,
+    bytes INTEGER NOT NULL DEFAULT 0, max INTEGER NOT NULL, mark REAL, marks TEXT, note TEXT, secs INTEGER, created_at TEXT NOT NULL DEFAULT (datetime('now')), sent_at TEXT, back_at TEXT, marked_at TEXT, seen_at TEXT)");
+  $db->exec('CREATE INDEX IF NOT EXISTS papers_status ON papers(status, sent_at)'); $db->exec('CREATE INDEX IF NOT EXISTS papers_user ON papers(user_id, id)');
+  if (!in_array('paper_id', array_column($db->query('PRAGMA table_info(attempts)')->fetchAll(), 'name'), true)) $db->exec('ALTER TABLE attempts ADD COLUMN paper_id INTEGER');
+  $db->exec("INSERT INTO settings (k, v) VALUES ('schema4', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
   $db->exec('COMMIT');
 }
 const GOVS = ['بغداد', 'البصرة', 'نينوى', 'أربيل', 'النجف', 'كربلاء', 'بابل', 'ذي قار', 'ميسان', 'واسط', 'الديوانية', 'المثنى', 'الأنبار', 'صلاح الدين', 'ديالى', 'كركوك', 'السليمانية', 'دهوك', 'حلبجة', 'خارج العراق'];
@@ -204,6 +223,61 @@ function my_chapters(array $u): array {
   $ch = free_chapters(); foreach ($s as $x) if ($x['chapter']) $ch[] = (int) $x['chapter'];
   $ch = array_values(array_unique(array_filter($ch, fn($c) => in_array($c, ALL_CH, true)))); sort($ch); return $ch;
 }
+/* ------------------------------ امتحان يصحّحه الأستاذ ------------------------------ */
+// من يرسل ورقته؟ إعداد يغيّره الأستاذ من لوحته: school طلاب مدارس الأمراء فقط (الأصل)، all كل الطلاب، off لا أحد
+function papers_from(): string { $v = setting('papers', 'school'); return in_array($v, ['school', 'all', 'off'], true) ? $v : 'school'; }
+function paper_can(array $u): bool { if (role($u) !== 'student') return false; $f = papers_from(); return $f === 'all' || ($f === 'school' && $u['kind'] === 'school'); }
+function paper_dir(int $id): string { return data_dir() . '/papers/' . $id; }
+function paper_rm(int $id): void { $d = paper_dir($id); foreach (glob("$d/*") ?: [] as $f) @unlink($f); @rmdir($d); }
+// الورقة لصاحبها وللأستاذ فقط. لغيرهما «غير موجودة»، فلا يُعرف حتى وجودها. $own: لصاحبها وحده (رفع الصور والإرسال)
+function paper(int $id, array $u, bool $own = false): array {
+  $p = $id > 0 ? row('SELECT * FROM papers WHERE id = ?', [$id]) : null;
+  if (!$p || ((int) $p['user_id'] !== (int) $u['id'] && ($own || role($u) !== 'owner'))) fail('الورقة غير موجودة', 404);
+  return $p;
+}
+function paper_pages(array $p): array { $x = json_decode($p['pages'] ?: '[]', true); return is_array($x) ? array_values($x) : []; }
+function pages_out(array $pages): array { return array_map(fn($x) => ['n' => (int) $x['n'], 't' => (string) $x['t']], $pages); }
+function pages_save(int $id, array $pages, ?int $seq = null): void {
+  q('UPDATE papers SET pages = ?, bytes = ?' . ($seq === null ? '' : ', seq = ' . $seq) . ' WHERE id = ?', [json_encode(array_values($pages)), array_sum(array_column($pages, 'b')), $id]);
+}
+// ورقة الامتحان كما يرسلها التطبيق: مراجع إلى أسئلة المنصة (النوع والفصل والمعرّف) ودرجة كل سؤال. لا يُخزَّن غير هذه الحقول،
+// فلا يصل إلى شاشة الأستاذ نص HTML كتبه طالب: التطبيق يعيد رسم السؤال من محتوى المنصة بمعرّفه، و txt نص احتياطي يُعرض مهرَّباً.
+// k: th سؤال شرح من بنك الملزمة، wz مسألة وزارية محلولة، pr مسألة بمعطيات متغيرة (r رقم صف المعطيات، v فهرس قيمة كل متغير)
+function exam_clean($e): array {
+  $bad = fn() => fail('ورقة الامتحان غير صالحة');
+  if (!is_array($e)) $bad();
+  $type = $e['type'] ?? ''; $mode = $e['mode'] ?? ''; $items = $e['items'] ?? null;
+  if (!in_array($type, ['daily', 'monthly', 'mid'], true) || !in_array($mode, ['mix', 'th', 'pr'], true)) $bad();
+  if (!is_array($items) || !array_is_list($items) || count($items) < 1 || count($items) > 40) $bad();
+  $out = [];
+  foreach ($items as $x) {
+    if (!is_array($x)) $bad();
+    $k = $x['k'] ?? ''; $ch = $x['ch'] ?? 0; $id = $x['id'] ?? ''; $pts = $x['pts'] ?? 0;
+    if (!in_array($k, ['th', 'wz', 'pr'], true) || !is_int($ch) || !in_array($ch, ALL_CH, true) || !is_string($id) || !preg_match('/^[A-Za-z0-9_-]{1,24}$/', $id) || !is_int($pts) || $pts < 1 || $pts > 100) $bad();
+    $it = ['k' => $k, 'ch' => $ch, 'id' => $id, 'pts' => $pts, 'txt' => is_string($x['txt'] ?? null) ? mb_substr($x['txt'], 0, 600) : ''];
+    if ($k === 'pr') {
+      $r = $x['r'] ?? null; $v = $x['v'] ?? []; $vv = [];
+      if (($r !== null && (!is_int($r) || $r < 0 || $r > 500)) || !is_array($v) || count($v) > 12) $bad();
+      foreach ($v as $name => $i) { if (!is_string($name) || !preg_match('/^[A-Za-z]\w{0,11}$/', $name) || !is_int($i) || $i < 0 || $i > 500) $bad(); $vv[$name] = $i; }
+      $it['r'] = $r; $it['v'] = (object) $vv;
+    }
+    $out[] = $it;
+  }
+  return ['type' => $type, 'mode' => $mode, 'title' => mb_substr(trim(is_string($e['title'] ?? null) ? $e['title'] : ''), 0, 120) ?: 'امتحان', 'min' => max(1, min(600, (int) ($e['min'] ?? 0))), 'items' => $out];
+}
+// تنظيف يجري مع فتح ورقة جديدة ومع فتح الأستاذ قائمته: المسودة المتروكة ثلاثة أيام تُحذف، والورقة المعادة التي لم يرسلها الطالب ثانية خلال ١٤ يوماً تُحذف،
+// وصور الورقة المصحَّحة تُحذف بعد ٦٠ يوماً (أو papers_keep_days في ملف الإعداد) وتبقى درجتها وملاحظة الأستاذ
+function paper_sweep(): void {
+  foreach (rows("SELECT id FROM papers WHERE (status = 'draft' AND created_at < datetime('now','-3 days')) OR (status = 'back' AND back_at < datetime('now','-14 days'))") as $p) { paper_rm((int) $p['id']); q('DELETE FROM papers WHERE id = ?', [$p['id']]); }
+  $keep = max(1, (int) (cfg()['papers_keep_days'] ?? 60));
+  foreach (rows("SELECT id FROM papers WHERE status = 'marked' AND bytes > 0 AND marked_at < datetime('now', ?)", ["-$keep days"]) as $p) { paper_rm((int) $p['id']); q("UPDATE papers SET pages = '[]', bytes = 0 WHERE id = ?", [$p['id']]); }
+}
+function paper_row(array $p): array {
+  $note = in_array($p['status'], ['marked', 'back'], true);
+  return ['id' => (int) $p['id'], 'status' => $p['status'], 'title' => $p['title'], 'max' => (int) $p['max'], 'mark' => $p['mark'] === null ? null : (float) $p['mark'], 'note' => $note ? (string) $p['note'] : '',
+    'pages' => count(paper_pages($p)), 'created_at' => $p['created_at'], 'sent_at' => $p['sent_at'], 'marked_at' => $p['marked_at'], 'seen' => !($note && $p['seen_at'] === null)];
+}
+
 // نهاية السنة الدراسية: آخر أيلول القادم
 function year_end(): string { $y = (int) date('Y') + ((int) date('n') >= 10 ? 1 : 0); return "$y-09-30 23:59:59"; }
 
@@ -401,6 +475,145 @@ try {
       header('Content-Type: application/json; charset=utf-8'); readfile($f); exit;
     }
 
+    /* ---------------------- امتحان يصحّحه الأستاذ: الطالب ---------------------- */
+    case 'paper_can': { $u = me(); out(paper_can($u) ? ['can' => true, 'pages' => PAPER_PAGES] : ['can' => false]); }
+
+    case 'paper_new': { // مسودة ورقة: تُفتح حين ينتهي الطالب من الحل ويبدأ تصوير ورقته
+      $u = me(); if (!paper_can($u)) fail('إرسال الأوراق إلى الأستاذ غير متاح لحسابك', 403);
+      $exam = exam_clean($in['exam'] ?? null); paper_sweep();
+      throttle('paper:' . $u['id'], 30, 86400, 'محاولات كثيرة اليوم، حاول غداً');
+      if ((int) row("SELECT count(*) n FROM papers WHERE user_id = ? AND status <> 'marked'", [$u['id']])['n'] >= PAPER_OPEN) fail('عندك خمس أوراق لم تُصحَّح بعد. انتظر تصحيحها ثم أرسل غيرها', 429);
+      if ((int) row("SELECT count(*) n FROM papers WHERE user_id = ? AND created_at >= datetime(date('now','+3 hours'),'-3 hours')", [$u['id']])['n'] >= PAPER_DAY) fail('أرسلت ست أوراق اليوم، وهو الحد اليومي. أكمل غداً', 429);
+      hit('paper:' . $u['id']);
+      q('INSERT INTO papers (user_id, title, exam, max) VALUES (?, ?, ?, ?)', [$u['id'], $exam['title'], json_encode($exam, JSON_UNESCAPED_UNICODE), array_sum(array_column($exam['items'], 'pts'))]);
+      out(['id' => (int) db()->lastInsertId()]);
+    }
+
+    case 'paper_page': { // صفحة من الورقة: صورة JPEG كاملة في طلب واحد، أو ملف PDF أجزاءً متتالية (n رقم الملف و at حجمه الحالي للأجزاء التالية)
+      $u = me(); $id = (int) ($in['id'] ?? 0); $type = $s('type', 5);
+      $bin = base64_decode((string) ($in['data'] ?? ''), true);
+      db()->exec('BEGIN IMMEDIATE'); // رفعان متزامنان لا يكتبان القائمة معاً
+      $p = paper($id, $u, true);
+      if (!in_array($p['status'], ['draft', 'back'], true)) fail('أُرسلت هذه الورقة إلى الأستاذ، فلا تتغير صورها');
+      if (!in_array($type, ['jpg', 'pdf'], true)) fail('أرسل صور الورقة أو ملف PDF فقط');
+      if ($bin === false || $bin === '') fail('الملف لم يصل كاملاً، أعد المحاولة');
+      $pages = paper_pages($p); $dir = paper_dir($id); $n = (int) ($in['n'] ?? 0);
+      if ($type === 'pdf' && $n > 0) { // جزء تالٍ
+        $k = array_search($n, array_column($pages, 'n'), true); $f = "$dir/$n.pdf"; clearstatcache(true, $f);
+        if ($k === false || $pages[$k]['t'] !== 'pdf' || !is_file($f) || filesize($f) !== (int) ($in['at'] ?? -1)) fail('ترتيب أجزاء الملف غير صحيح، احذفه وارفعه من جديد');
+        if (filesize($f) + strlen($bin) > PAPER_PDF) fail('ملف PDF كبير جداً (أكثر من ١٠ ميغا). صوّر الصفحات بدلاً منه');
+        if (strlen($bin) > 3_000_000) fail('جزء الملف كبير جداً');
+        if (@file_put_contents($f, $bin, FILE_APPEND) === false) fail('تعذّر حفظ الملف على الخادم، حاول مرة أخرى', 500);
+        $pages[$k]['b'] += strlen($bin); pages_save($id, $pages);
+      } else {
+        if (count($pages) >= PAPER_PAGES) fail('الورقة لا تزيد على ١٢ صورة');
+        if ($type === 'jpg') {
+          if (strlen($bin) > PAPER_IMG) fail('الصورة كبيرة جداً، أعد التقاطها');
+          $inf = @getimagesizefromstring($bin);
+          if (!$inf || $inf[2] !== IMAGETYPE_JPEG || $inf[0] < 8 || $inf[1] < 8 || $inf[0] > 8000 || $inf[1] > 8000) fail('الملف ليس صورة صالحة. التقط صورة الورقة بالكاميرا');
+        } else { if (!str_starts_with($bin, '%PDF-')) fail('الملف ليس PDF صالحاً'); if (strlen($bin) > 3_000_000) fail('جزء الملف كبير جداً'); }
+        $cap = max(50, (int) (cfg()['papers_max_mb'] ?? 5000)) * 1_000_000;
+        if ((int) row('SELECT coalesce(sum(bytes), 0) n FROM papers')['n'] + strlen($bin) > $cap) fail('امتلأت مساحة أوراق الامتحانات على الخادم. أخبر الأستاذ', 507);
+        if (!is_dir($dir)) @mkdir($dir, 0700, true);
+        $n = (int) $p['seq'] + 1;
+        if (@file_put_contents("$dir/$n.$type", $bin) === false) fail('تعذّر حفظ الملف على الخادم، حاول مرة أخرى', 500);
+        $pages[] = ['n' => $n, 't' => $type, 'b' => strlen($bin)]; pages_save($id, $pages, $n);
+      }
+      db()->exec('COMMIT'); clearstatcache(true, "$dir/$n.$type");
+      out(['n' => $n, 'size' => filesize("$dir/$n.$type"), 'pages' => pages_out($pages)]);
+    }
+
+    case 'paper_page_del': {
+      $u = me(); $id = (int) ($in['id'] ?? 0); $n = (int) ($in['n'] ?? 0);
+      db()->exec('BEGIN IMMEDIATE'); $p = paper($id, $u, true);
+      if (!in_array($p['status'], ['draft', 'back'], true)) fail('أُرسلت هذه الورقة إلى الأستاذ، فلا تتغير صورها');
+      $pages = paper_pages($p); $k = array_search($n, array_column($pages, 'n'), true); if ($k === false) fail('الصورة غير موجودة', 404);
+      @unlink(paper_dir($id) . "/$n." . $pages[$k]['t']); array_splice($pages, $k, 1); pages_save($id, $pages); db()->exec('COMMIT');
+      out(['pages' => pages_out($pages)]);
+    }
+
+    case 'paper_done': { // إرسال الورقة إلى الأستاذ (أو إعادة إرسالها بعد أن أعادها)
+      $u = me(); $p = paper((int) ($in['id'] ?? 0), $u, true);
+      if (!in_array($p['status'], ['draft', 'back'], true)) fail('أُرسلت هذه الورقة من قبل');
+      if (!paper_pages($p)) fail('أضف صورة واحدة على الأقل من ورقتك');
+      $secs = isset($in['secs']) && $p['status'] === 'draft' ? max(0, min(86400, (int) $in['secs'])) : $p['secs'];
+      q("UPDATE papers SET status = 'sent', sent_at = datetime('now'), secs = ?, seen_at = NULL WHERE id = ?", [$secs, $p['id']]);
+      out(['ok' => true]);
+    }
+
+    case 'paper_mine': out(array_map('paper_row', rows('SELECT * FROM papers WHERE user_id = ? ORDER BY id DESC LIMIT 40', [me()['id']])));
+
+    case 'paper_get': { // الورقة كاملة: لصاحبها وللأستاذ. فتح الطالب ورقته المصحَّحة أو المعادة يطفئ تنبيهها
+      $u = me(); $p = paper((int) ($in['id'] ?? 0), $u); $mine = (int) $p['user_id'] === (int) $u['id'];
+      if ($mine && in_array($p['status'], ['marked', 'back'], true) && $p['seen_at'] === null) q("UPDATE papers SET seen_at = datetime('now') WHERE id = ?", [$p['id']]);
+      $r = paper_row($p); $r['pages'] = pages_out(paper_pages($p)); $r['exam'] = json_decode($p['exam']); $r['marks'] = $p['marks'] ? json_decode($p['marks']) : null;
+      $r['secs'] = $p['secs'] === null ? null : (int) $p['secs']; $r['back_at'] = $p['back_at'];
+      $r['student'] = row('SELECT name, school, section, kind FROM users WHERE id = ?', [$p['user_id']]);
+      if (!$mine) { $nx = row("SELECT id FROM papers WHERE status = 'sent' AND id <> ? ORDER BY sent_at, id LIMIT 1", [$p['id']]); $r['next'] = $nx ? (int) $nx['id'] : null; }
+      out($r);
+    }
+
+    case 'paper_file': { // صورة من الورقة (أو ملفها): لصاحبها وللأستاذ فقط، وتُقرأ من مجلد البيانات
+      $u = me(); $p = paper((int) ($in['id'] ?? 0), $u); $n = (int) ($in['n'] ?? 0);
+      $pages = paper_pages($p); $k = array_search($n, array_column($pages, 'n'), true);
+      $f = $k === false ? '' : paper_dir((int) $p['id']) . "/$n." . ($pages[$k]['t'] === 'pdf' ? 'pdf' : 'jpg');
+      if (!$f || !is_file($f)) fail('الملف غير موجود', 404);
+      header('Content-Type: ' . ($pages[$k]['t'] === 'pdf' ? 'application/pdf' : 'image/jpeg')); header('Content-Length: ' . filesize($f)); readfile($f); exit;
+    }
+
+    case 'paper_del': { // الطالب يحذف مسودته أو ورقته المعادة، والأستاذ يحذف أي ورقة (مع صورها)
+      $u = me(); $p = paper((int) ($in['id'] ?? 0), $u);
+      if (role($u) !== 'owner' && !in_array($p['status'], ['draft', 'back'], true)) fail('الورقة عند الأستاذ الآن، فلا تُحذف');
+      paper_rm((int) $p['id']); q('DELETE FROM attempts WHERE paper_id = ?', [$p['id']]); q('DELETE FROM papers WHERE id = ?', [$p['id']]);
+      if (role($u) === 'owner') audit($u, 'paper_del', $p['title']);
+      out(['ok' => true]);
+    }
+
+    /* ---------------------- امتحان يصحّحه الأستاذ: الأستاذ ---------------------- */
+    case 'paper_list': { // أوراق الطلاب: sent تنتظر التصحيح (الأقدم أولاً)، marked صُحّحت، back أُعيدت لإعادة التصوير
+      owner(); paper_sweep();
+      $st = $s('status', 10); if (!in_array($st, ['sent', 'marked', 'back'], true)) $st = 'sent';
+      $r = rows("SELECT p.*, u.name, u.school, u.section, u.kind FROM papers p JOIN users u ON u.id = p.user_id WHERE p.status = ? ORDER BY "
+        . ($st === 'sent' ? 'p.sent_at, p.id' : ($st === 'marked' ? 'p.marked_at DESC, p.id DESC' : 'p.back_at DESC, p.id DESC')) . ' LIMIT 300', [$st]);
+      $items = array_map(fn($p) => paper_row($p) + ['name' => $p['name'], 'school' => $p['school'], 'section' => $p['section'], 'kind' => $p['kind']], $r);
+      out(['waiting' => (int) row("SELECT count(*) n FROM papers WHERE status = 'sent'")['n'], 'items' => $items]);
+    }
+
+    case 'paper_mark': { // درجة لكل سؤال (بأنصاف الدرجات) وملاحظة للطالب. تُسجَّل محاولة لكل فصل، فتدخل معدل الطالب في لوحة الأستاذ
+      $me = owner(); $p = paper((int) ($in['id'] ?? 0), $me);
+      if (!in_array($p['status'], ['sent', 'marked'], true)) fail('هذه الورقة ليست عند الأستاذ الآن');
+      $exam = json_decode($p['exam'], true); $items = $exam['items']; $marks = $in['marks'] ?? null;
+      if (!is_array($marks) || !array_is_list($marks) || count($marks) !== count($items)) fail('ضع درجة لكل سؤال');
+      $clean = []; $per = [];
+      foreach ($items as $i => $it) {
+        $m = $marks[$i]; if (!is_int($m) && !is_float($m)) fail('اكتب درجة السؤال ' . ($i + 1) . ' رقماً');
+        if ($m < 0 || $m > $it['pts']) fail('درجة السؤال ' . ($i + 1) . ' بين صفر و' . $it['pts']);
+        $m = round($m * 2) / 2; $clean[] = $m; $c = $it['ch']; $per[$c] = [($per[$c][0] ?? 0) + $m, ($per[$c][1] ?? 0) + $it['pts']];
+      }
+      $sum = array_sum($clean); $note = mb_substr(trim((string) ($in['note'] ?? '')), 0, 1000);
+      db()->beginTransaction();
+      q("UPDATE papers SET status = 'marked', mark = ?, marks = ?, note = ?, marked_at = datetime('now'), seen_at = NULL WHERE id = ?", [$sum, json_encode($clean), $note, $p['id']]);
+      q('DELETE FROM attempts WHERE paper_id = ?', [$p['id']]);
+      foreach ($per as $c => [$got, $tot]) q('INSERT INTO attempts (user_id, chapter, kind, score, total, detail, paper_id) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        [$p['user_id'], $c, 'exam', (int) round($got), $tot, json_encode(['type' => $exam['type'], 'mode' => $exam['mode'], 'by' => 'teacher']), $p['id']]);
+      db()->commit(); audit($me, 'paper_mark', $p['title'] . ': ' . $sum . '/' . $p['max']);
+      out(['ok' => true, 'mark' => $sum, 'max' => (int) $p['max']]);
+    }
+
+    case 'paper_back': { // الصورة غير واضحة أو ناقصة: تعود الورقة إلى الطالب مع السبب ليعيد تصويرها
+      $me = owner(); $p = paper((int) ($in['id'] ?? 0), $me); $note = $s('note', 300);
+      if ($p['status'] !== 'sent') fail('لا تُعاد إلا ورقة تنتظر التصحيح');
+      if ($note === '') fail('اكتب السبب للطالب، مثل: الصورة غير واضحة');
+      q("UPDATE papers SET status = 'back', note = ?, back_at = datetime('now'), seen_at = NULL WHERE id = ?", [$note, $p['id']]);
+      audit($me, 'paper_back', $p['title']); out(['ok' => true]);
+    }
+
+    case 'papers_put': { // من يرسل ورقته ليصحّحها الأستاذ
+      $me = owner(); $v = $s('from', 10); if (!in_array($v, ['school', 'all', 'off'], true)) fail('اختيار غير صالح');
+      q("INSERT INTO settings (k, v) VALUES ('papers', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", [$v]);
+      audit($me, 'papers_from', $v); out(['papers' => $v]);
+    }
+
     /* ---------------------- الأستاذ ---------------------- */
     case 'overview': {
       owner();
@@ -461,7 +674,7 @@ try {
       out($r);
     }
     /* ---------------------- المواد والمحتوى (البنية ٢) ---------------------- */
-    case 'settings': out(['free_all' => free_all()]);
+    case 'settings': out(['free_all' => free_all(), 'papers' => papers_from()]);
 
     case 'subjects': { // المواد مع مدرّسيها وعدد ما رُفع في كل قسم
       $r = [];
