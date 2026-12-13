@@ -458,7 +458,19 @@ body.solo.mz input,body.solo.mz select,body.solo.mz textarea{background:#fff;col
 .gbox{background:var(--pn);color:var(--ink);width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgb(0 0 0/.3);animation:gup .24s cubic-bezier(.23,1,.32,1)}
 .gbox h2{margin:0 0 4px}.gbox .row{margin-top:12px}.gbox .gx{margin-top:10px}
 .gprev{display:flex;justify-content:center;align-items:center;min-height:200px;margin:10px 0;background:var(--pn2);border-radius:14px;padding:8px}
-.gprev img{width:min(300px,70vw);border-radius:12px;box-shadow:0 8px 24px rgb(46 16 101/.3)}
+.gprev img{width:min(200px,48vw);border-radius:12px;box-shadow:0 8px 24px rgb(46 16 101/.3)}
+.gst{margin:12px 0 6px;font-weight:700}
+.gapps{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.gapps button{background:none;border:0;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit;font-size:11.5px;font-weight:600;color:var(--ink);cursor:pointer;border-radius:12px;min-width:0;-webkit-tap-highlight-color:transparent}
+.gapps button.on{background:var(--pn2)}
+.gapps span{white-space:nowrap}
+.gapp{width:min(46px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;transition:transform .15s}
+.gapps button:active .gapp{transform:scale(.9)}
+.gapp svg{width:58%;height:58%}
+.gapp.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.gapp.tt{background:#111}.gapp.sc{background:#FFFC00}.gapp.fb{background:#1877F2}.gapp.wa{background:#25D366}.gapp.tg{background:#2AABEE}
+.gtip{background:var(--pn2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px;line-height:1.8}
+.gtip .btn{margin-top:8px}
 .gq{margin:10px 0;background:var(--pn2)}
 .ginv{background:var(--pn2);border:1.5px dashed var(--line);border-radius:10px;padding:10px;font-size:14px;word-break:break-all;user-select:all}
 .chl{text-align:center}.chl .lgos{display:flex;justify-content:center;gap:12px;margin:6px 0}
