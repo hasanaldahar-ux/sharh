@@ -109,10 +109,12 @@ function migrate(PDO $db): void {
 // البنية ٣ (انتشار المنصة): مدرسة الطالب ومحافظته ومن دعاه ومن أين جاء، وعدّاد زيارات بلا أسماء
 function migrate3(PDO $db): void {
   $db->exec('CREATE TABLE IF NOT EXISTS visits (day TEXT NOT NULL, src TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, src))');
+  if ((string) $db->query("SELECT v FROM settings WHERE k = 'schema3'")->fetchColumn() === '1'
+      && !in_array('area', array_column($db->query('PRAGMA table_info(users)')->fetchAll(), 'name'), true)) $db->exec('ALTER TABLE users ADD COLUMN area TEXT'); // القضاء أو المنطقة (أُضيف بعد البنية ٣)
   if ((string) $db->query("SELECT v FROM settings WHERE k = 'schema3'")->fetchColumn() === '1') return;
   $db->exec('BEGIN IMMEDIATE');
   $cols = array_column($db->query('PRAGMA table_info(users)')->fetchAll(), 'name');
-  foreach (['school' => 'TEXT', 'gov' => 'TEXT', 'ref_by' => 'INTEGER', 'src' => 'TEXT'] as $c => $t) if (!in_array($c, $cols, true)) $db->exec("ALTER TABLE users ADD COLUMN $c $t");
+  foreach (['school' => 'TEXT', 'gov' => 'TEXT', 'area' => 'TEXT', 'ref_by' => 'INTEGER', 'src' => 'TEXT'] as $c => $t) if (!in_array($c, $cols, true)) $db->exec("ALTER TABLE users ADD COLUMN $c $t");
   $db->exec('CREATE INDEX IF NOT EXISTS users_ref ON users(ref_by)');
   $db->exec("INSERT INTO settings (k, v) VALUES ('schema3', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
   $db->exec('COMMIT');
@@ -147,7 +149,7 @@ function hit(string $k): void { q('INSERT INTO throttle (k, at) VALUES (?, ?)', 
 function role(array $u): string { return $u['role'] ?? ($u['kind'] === 'teacher' ? 'owner' : 'student'); }
 function public_user(array $u): array {
   $r = ['id' => (string) $u['id'], 'kind' => $u['kind'], 'role' => role($u), 'name' => $u['name'], 'phone' => $u['phone'], 'student_no' => $u['student_no'], 'section' => $u['section'],
-    'school' => $u['school'] ?? null, 'gov' => $u['gov'] ?? null, 'ref' => ref_code((int) $u['id'])];
+    'school' => $u['school'] ?? null, 'gov' => $u['gov'] ?? null, 'area' => $u['area'] ?? null, 'ref' => ref_code((int) $u['id'])];
   if ($r['role'] !== 'student') $r['subjects'] = my_subjects($u);
   return $r;
 }
@@ -257,6 +259,31 @@ try {
       out(new_session((int) db()->lastInsertId()));
     }
 
+    case 'quick': { // دخول سريع لمن يصله الرابط: الاسم والمحافظة والمدرسة فقط. الجلسة تبقى في جهازه، ويستطيع لاحقاً حفظ حسابه برقم هاتف
+      $name = preg_replace('/\s+/u', ' ', $s('name', 80));
+      if (count(explode(' ', $name)) < 3) fail('اكتب اسمك الثلاثي');
+      $area = $s('area', 40) ?: null;
+      $gov = $s('gov', 30); if (!in_array($gov, GOVS, true)) fail('اختر محافظتك');
+      $school = $s('school', 80); if (mb_strlen($school) < 3) fail('اكتب اسم مدرستك');
+      throttle('quick:' . ip(), 120, 3600, 'محاولات كثيرة من هذه الشبكة، انتظر قليلاً'); hit('quick:' . ip());
+      $rid = ref_id($s('ref', 12)); if ($rid && !row('SELECT 1 FROM users WHERE id = ?', [$rid])) $rid = null;
+      $src = $s('src', 12); if (!in_array($src, SRCS, true)) $src = $rid ? 'invite' : 'direct';
+      q("INSERT INTO users (kind, role, name, school, gov, area, ref_by, src) VALUES ('public', 'student', ?, ?, ?, ?, ?, ?)", [$name, $school, $gov, $area, $rid, $src]);
+      out(new_session((int) db()->lastInsertId()));
+    }
+    case 'schools': { // أسماء المدارس التي كتبها الطلاب في محافظة (لاقتراحها على من بعدهم). أسماء مدارس فقط، بلا طلاب
+      $gov = $s('gov', 30); if (!in_array($gov, GOVS, true)) out([]);
+      out(array_column(rows("SELECT school, count(*) n FROM users WHERE gov = ? AND school IS NOT NULL AND school <> '' GROUP BY school ORDER BY n DESC LIMIT 300", [$gov]), 'school'));
+    }
+    case 'claim': { // حفظ الحساب السريع برقم هاتف وكلمة مرور، ليدخل به من أي جهاز ولا يضيع تقدمه
+      $u = me(); if ($u['kind'] !== 'public' || $u['phone']) fail('حسابك محفوظ برقم هاتف من قبل');
+      $ph = norm_phone($s('phone')); $pw = (string) ($in['password'] ?? '');
+      if (strlen($pw) < 6) fail('كلمة المرور قصيرة، اكتب ٦ أحرف أو أرقام على الأقل');
+      if (row('SELECT 1 FROM users WHERE phone = ?', [$ph])) fail('هذا الرقم مسجل بحساب آخر. سجّل الخروج ثم اختر «عندي حساب»');
+      q('UPDATE users SET phone = ?, pass = ? WHERE id = ?', [$ph, password_hash($pw, PASSWORD_DEFAULT), $u['id']]);
+      out(public_user(row('SELECT * FROM users WHERE id = ?', [$u['id']])));
+    }
+
     case 'signin': {
       $ph = norm_phone($s('phone')); $pw = (string) ($in['password'] ?? '');
       throttle('in:' . $ph, 8, 900, 'محاولات خاطئة كثيرة، انتظر ربع ساعة');
@@ -316,7 +343,7 @@ try {
 
     case 'profile_put': { // الطالب يضيف مدرسته ومحافظته (أو يغيّرهما) من «حسابي»
       $u = me(); $gov = $s('gov', 30); if ($gov !== '' && !in_array($gov, GOVS, true)) fail('اختر المحافظة من القائمة');
-      q('UPDATE users SET school = ?, gov = ? WHERE id = ?', [$s('school', 80) ?: null, $gov ?: null, $u['id']]);
+      q('UPDATE users SET school = ?, gov = ?, area = ? WHERE id = ?', [$s('school', 80) ?: null, $gov ?: null, $s('area', 40) ?: null, $u['id']]);
       out(public_user(row('SELECT * FROM users WHERE id = ?', [$u['id']])));
     }
     case 'visit': { // فتح المنصة: عدّاد يومي لكل مصدر، بلا اسم ولا عنوان. مرة واحدة لكل جهاز في اليوم
@@ -377,7 +404,7 @@ try {
     /* ---------------------- الأستاذ ---------------------- */
     case 'overview': {
       owner();
-      $r = rows("SELECT u.id, u.kind, u.name, u.phone, u.student_no, u.section, u.school, u.gov, u.src, u.created_at, u.last_at,
+      $r = rows("SELECT u.id, u.kind, u.name, u.phone, u.student_no, u.section, u.school, u.gov, u.area, u.src, u.created_at, u.last_at,
           (SELECT name FROM users x WHERE x.id = u.ref_by) ref_name, (SELECT count(*) FROM users x WHERE x.ref_by = u.id) invited, count(a.id) attempts,
           round(avg(100.0 * a.score / a.total)) avg_pct, max(a.created_at) last_try, group_concat(DISTINCT a.chapter) chs,
           sum(a.created_at > datetime('now','-7 days')) week_n, round(avg(CASE WHEN a.created_at > datetime('now','-7 days') THEN 100.0 * a.score / a.total END)) week_pct
@@ -610,6 +637,7 @@ try {
         'free_all' => free_all(),
         // الانتشار: المحافظات والمدارس ومن دعا أكثر، وزيارات آخر ١٤ يوماً حسب المصدر (الزيارات بلا أسماء)
         'by_gov' => rows("SELECT coalesce(gov, '') gov, count(*) n, sum(created_at > datetime('now','-7 days')) week FROM users WHERE $st GROUP BY gov ORDER BY n DESC"),
+        'by_area' => rows("SELECT gov, area, count(*) n FROM users WHERE $st AND area IS NOT NULL AND area <> '' GROUP BY gov, area ORDER BY n DESC LIMIT 50"),
         'by_school' => rows("SELECT school, gov, count(*) n FROM users WHERE $st AND school IS NOT NULL AND school <> '' GROUP BY school, gov ORDER BY n DESC LIMIT 50"),
         'by_src' => rows("SELECT coalesce(src, 'direct') src, count(*) n FROM users WHERE $st GROUP BY 1 ORDER BY n DESC"),
         'inviters' => rows("SELECT r.name, r.school, r.gov, count(*) n FROM users u JOIN users r ON r.id = u.ref_by WHERE u.$st GROUP BY r.id ORDER BY n DESC LIMIT 20"),

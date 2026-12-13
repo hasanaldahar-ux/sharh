@@ -475,3 +475,7 @@ body.solo.mz input,body.solo.mz select,body.solo.mz textarea{background:#fff;col
 .vbars small{font-size:11px;color:var(--mute);margin-top:2px}
 .lg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle}
 @keyframes gfade{from{opacity:0}}@keyframes gup{from{transform:translateY(40px);opacity:.4}}
+.card.quick{border:2px solid #E3B341;box-shadow:0 10px 30px -12px rgb(46 16 101/.35)}
+.quick .qh{display:flex;flex-direction:column;align-items:center;margin:0 0 6px}.quick .qh b{font-size:19px}
+button.task{width:100%;font:inherit;text-align:start;cursor:pointer}
+.task.invite{background:linear-gradient(135deg,#FFF7E6,#FDEBC8);border-color:#F5A623}
