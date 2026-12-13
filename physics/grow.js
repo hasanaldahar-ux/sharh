@@ -8,7 +8,7 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ar = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
   const GOVS = ["بغداد", "البصرة", "نينوى", "أربيل", "النجف", "كربلاء", "بابل", "ذي قار", "ميسان", "واسط", "الديوانية", "المثنى", "الأنبار", "صلاح الدين", "ديالى", "كركوك", "السليمانية", "دهوك", "حلبجة", "خارج العراق"];
-  const SRCS = ["card", "challenge", "invite", "qr"];
+  const SRCS = ["card", "challenge", "invite", "qr", "umaraa"];
   const base = () => C.siteUrl || location.origin + location.pathname;
   const ls = { get: (k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
@@ -16,7 +16,7 @@
   (function capture() {
     const q = new URLSearchParams(location.search + "&" + (location.hash.split("?")[1] || ""));
     const ref = (q.get("ref") || "").toLowerCase().replace(/[^0-9a-z]/g, "").slice(0, 12);
-    let src = q.get("src") || ""; if (!SRCS.includes(src)) src = ref ? "invite" : /^#\/c\//.test(location.hash) ? "challenge" : "";
+    let src = q.get("src") || ""; if (/[?&]sso=/.test(location.search)) src = "umaraa"; else if (!SRCS.includes(src)) src = ref ? "invite" : /^#\/c\//.test(location.hash) ? "challenge" : "";
     if (ref && !ls.get("phys-ref")) ls.set("phys-ref", ref);
     if (src && !ls.get("phys-src")) ls.set("phys-src", src);
     // عدّاد زيارات يومي بلا أسماء (مرة لكل فتح للمتصفح)
@@ -24,7 +24,7 @@
   })();
   const signupExtra = () => ({ ref: ls.get("phys-ref"), src: ls.get("phys-src") });
 
-  const myRef = () => { const u = A.user && A.user(); return (u && u.kind === "public" && u.ref) || ""; };
+  const myRef = () => { const u = A.user && A.user(); return (u && u.kind !== "teacher" && u.ref) || ""; };
   const link = (src, hash) => { const r = myRef(), q = []; if (r) q.push("ref=" + r); if (src) q.push("src=" + src); return base() + (q.length ? "?" + q.join("&") : "") + (hash || ""); };
   const firstName = () => { const u = A.user && A.user(); return u && u.kind !== "teacher" && u.name ? String(u.name).trim().split(/\s+/)[0] : ""; };
 
