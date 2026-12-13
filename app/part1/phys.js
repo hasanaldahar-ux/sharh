@@ -192,6 +192,8 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   const ISCALE = 0.08; // µA per % intensity when every electron is collected
   const bidi = html => html.replace(/<b>([^<]*)<\/b>/g, (m0, t) => /[\u0600-\u06FF]/.test(t) ? m0 : '<b dir="ltr" style="unicode-bidi:isolate">' + t + '</b>')
     .replace(/\(([^()\u0600-\u06FF<>"]*[A-Za-z0-9][^()\u0600-\u06FF<>"]*)\)/g, (m0, t) => '<span dir="ltr" style="unicode-bidi:isolate">(' + t + ')</span>'); // Latin formulas in brackets keep their order inside Arabic text
+  // direct touch: finger drags move a side slider smoothly (keeps the fraction that the slider step would swallow)
+  const dragSl = (sl, lo, hi) => { let acc = null, last = null; return dv => { const cur = sl.get(); if (acc == null || cur !== last) acc = cur; acc = Math.max(lo, Math.min(hi, acc + dv)); sl.set(acc); last = sl.get(); }; };
   const capHt = api => { const e = api.view.querySelector('.ph-cap'); return e && e.style.display !== 'none' ? e.offsetHeight + 16 : 10; };
   // area hidden by the teacher's sign on the lab wall (top-left of the view), in canvas units
   function wallOf(api, w) {
@@ -230,6 +232,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       win: pre.win === 'glass' ? 'glass' : 'quartz', graph: ({ IV: 'iv', KEf: 'kf', II: 'ii' })[pre.graph] || pre.graph || 'iv', big: !!pre.big, ans: false, kase: null, asm: 0, kt: 0 };
     if (S.step < 3) { S.on = false; S.V = 0; }
     const ph = [], el = [], flashes = []; let acc = 0, Ishow = 0, pins = [], ramps = [], auto = 0, ready = false;
+    const TZ = H.touch(api);
     const E = () => HC / S.nm, KEm = () => Math.max(0, E() - S.w), f14 = () => 3000 / S.nm;
     const passes = () => S.win === 'quartz' || S.nm >= 380;
     const emits = () => S.on && S.I > 0 && passes() && E() > S.w;
@@ -264,6 +267,13 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const bBig = ui.button(rg, '', '', () => { S.big = !S.big; sync(); });
     grp.gr.push(selG.el, G.parentElement, rg);
     const M = ui.meters([['A', 'الأميتر (µA)'], ['V', 'الفولطميتر (V)'], ['E', 'طاقة الفوتون hf (eV)'], ['K', 'KEmax (eV)'], ['S', 'جهد القطع Vs (V)'], ['F', 'تردد العتبة f₀ (×10¹⁴ Hz)'], ['L', 'طول موجة العتبة λ₀ (nm)', 1]]);
+    ui.note('👆 يمكنك في خطوة «③ العمل» لمس الأجزاء مباشرة على الرسم: <b>المصدر الضوئي</b> (لمسة: تشغيل/إطفاء، سحب: الشدة)، <b>مصدر الفولطية</b> (لمسة: عكس القطبية، سحب: تغيير الجهد)، <b>النافذة</b> و<b>اللوح الباعث</b> (لمسة: تبديل).');
+    // direct touch on the drawing (same state changes as the side controls)
+    const dragI = dragSl(sI, 0, 100), dragV = dragSl(sV, -7, 7);
+    function toggleLamp() { ramps = []; S.kt = -1e9; S.on = !S.on; if (!S.kase || S.kase === 'dark' || S.kase === 'light') S.kase = S.on ? 'light' : 'dark'; S.ans = false; bAns.classList.remove('on'); el.length = 0; ph.length = 0; sync(); }
+    function reversePolarity() { if (Math.abs(S.V) < 0.025) return; sV.set(-S.V); el.length = 0; }
+    function swapWindow() { selW.set(S.win === 'glass' ? 'quartz' : 'glass'); el.length = 0; }
+    function nextMetal() { const i = METALS.findIndex(m => m[0] === S.metal); selM.set(METALS[(i + 1) % METALS.length][0]); el.length = 0; }
     function pin(lab, col) { pins.push({ c: curve.slice(), col: col || H.wlColor(S.nm), lab }); if (pins.length > 3) pins.shift(); }
     function sync() {
       if (!ready) return;
@@ -488,7 +498,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         const target = S.step >= 3 ? current() : 0; Ishow += (target - Ishow) * Math.min(1, dt * 4);
       },
       draw(g, w, h) {
-        layout(w, h); g.clearRect(0, 0, w, h);
+        layout(w, h); g.clearRect(0, 0, w, h); TZ.begin();
         const e = E();
         M.A.textContent = Ishow.toFixed(2); M.V.textContent = (S.V > 0 ? '+' : '') + S.V.toFixed(2); M.E.textContent = e.toFixed(2);
         M.K.textContent = Math.max(0, e - S.w).toFixed(2); M.S.textContent = e > S.w ? (e - S.w).toFixed(2) : '—'; M.F.textContent = (S.w / HEV).toFixed(2); M.L.textContent = (HC / S.w).toFixed(1);
@@ -523,6 +533,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         H.dial(g, pV[0], pV[1], rV, S.V, { type: 'V', max: 8, center: true, unit: 'V', label: tools ? 'فولطميتر (V)' : '' });
         H.dial(g, pA[0], pA[1], rA, Ishow, { type: 'A', max: 8, unit: 'µA', label: tools ? 'أميتر (A)' : '' });
         drawSource(g, pS[0], pS[1], pos, S.asm >= 0.3);
+        if (S.step === 3) TZ.zone(g, 'src', pS[0] - 46, pS[1] - 32, 92, 60, { tap: reversePolarity, drag(dx, dy) { dragV((dx - dy) * 0.04); } });
         if (tools) H.text(g, 'مصدر فولطية مستمرة', pS[0], pS[1] + 40, { s: 12, c: '#fde68a' }), H.text(g, 'يمكن تغيير جهده', pS[0], pS[1] + 56, { s: 12, c: '#fde68a' });
         if (S.step >= 3) {
           H.text(g, `${(S.V > 0 ? '+' : '') + S.V.toFixed(2)} V`, cx - rV - 44, yv - 14, { s: 14, c: '#fde68a', dir: 'ltr' }); H.text(g, 'فولطميتر', cx + rV + 40, yv - 14, { s: 11, c: '#cbd5ff' });
@@ -536,12 +547,15 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
           g.fillStyle = gw; g.fill(); g.strokeStyle = 'rgba(190,205,255,.75)'; g.lineWidth = 1.6; g.stroke();
           g.translate(we[0], we[1]); g.rotate(Math.atan2(uy, ux)); g.beginPath(); g.ellipse(0, 0, ww * 0.16, ww / 2, 0, 0, 7);
           g.fillStyle = gl ? 'rgba(134,239,172,.35)' : 'rgba(165,243,252,.35)'; g.fill(); g.strokeStyle = gl ? 'rgba(134,239,172,.95)' : 'rgba(165,243,252,.9)'; g.lineWidth = gl ? 3 : 1.6; g.stroke(); g.restore();
-          H.text(g, gl ? 'نافذة زجاج اعتيادي' : 'نافذة كوارتز', we[0] + ww * 0.75, we[1] - 14, { s: 12, c: gl ? '#86efac' : '#a5f3fc', a: 'left' }); }
+          H.text(g, gl ? 'نافذة زجاج اعتيادي' : 'نافذة كوارتز', we[0] + ww * 0.75, we[1] - 14, { s: 12, c: gl ? '#86efac' : '#a5f3fc', a: 'left' });
+          if (S.step === 3) TZ.zone(g, 'win', we[0] - 23, we[1] - 23, 46, 46, { tap: swapWindow, round: true, icon: false }); }
         { g.save(); g.translate(lx, ly); g.rotate(Math.atan2(-uy, -ux));
           g.fillStyle = '#2b3359'; H.rr(g, -14, -20, 46, 40, 9); g.fill(); g.strokeStyle = '#4b5694'; g.lineWidth = 1.5; g.stroke();
           g.beginPath(); g.arc(-12, 0, 15, 0, 7); g.fillStyle = lit ? col : '#333'; g.shadowColor = col; g.shadowBlur = lit ? 10 + S.I * 0.3 : 0; g.fill(); g.restore();
           H.text(g, tools || lit ? 'مصدر ضوئي' : 'المصدر الضوئي مطفأ', lx + 30, ly - 28, { s: 12, c: tools ? '#fde68a' : '#cbd5ff', a: 'left' });
-          if (lit) H.text(g, `λ = ${S.nm} nm`, lx + 98, ly - 28, { s: 12, c: '#fde68a', a: 'left', dir: 'ltr' }); }
+          if (lit) H.text(g, `λ = ${S.nm} nm`, lx + 98, ly - 28, { s: 12, c: '#fde68a', a: 'left', dir: 'ltr' });
+          // lamp: tap = on/off ; drag towards the tube = stronger light (the same intensity slider)
+          if (S.step === 3) TZ.zone(g, 'lamp', lx - 36, ly - 24, 56, 56, { tap: toggleLamp, drag(dx, dy) { dragI(-(dx * ux + dy * uy) * 0.6); }, round: true }); }
 
         // ---- glass tube (evacuated cylinder)
         g.save();
@@ -575,6 +589,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         H.text(g, 'اللوح الباعث E', xE + 10, ty, { s: 13, c: '#e0e7ff' }); H.text(g, '(المهبط)', xE + 10, ty + 16, { s: 11, c: '#a5b4fc' });
         g.strokeStyle = 'rgba(165,180,252,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(xC - 6, ty + 24); g.lineTo(xC, cy - ry); g.moveTo(xE + 10, ty + 24); g.lineTo(xE, cy - ry); g.stroke();
         badge(xC - 62, ty + 6, pos); badge(xE + 66, ty + 6, !pos);
+        if (S.step === 3) TZ.zone(g, 'emit', xE - 23, cy - ry, 46, 2 * ry, { tap: nextMetal, round: true, icon: false });
         if (S.step === 3 && S.V < -0.02) H.text(g, 'القطبية معكوسة: الباعث موجب والجامع سالب', cx, cy + R + 36, { s: 12, c: '#fca5a5' });
 
         // ---- photons travelling from the lamp to the emitter face
@@ -604,6 +619,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const S = { I: pre.I ?? 40, nm: pre.nm ?? 400, metal: m0[0], w: m0[2], ans: false };
     const E = () => HC / S.nm, KEm = () => Math.max(0, E() - S.w), f14 = () => 3000 / S.nm;
     const ph = [], el = [], fl = []; let acc = 0, nP = 0, nE = 0;
+    const TZ = H.touch(api);
     const sL = ui.slider('الطول الموجي للضوء الساقط', 120, 800, 1, S.nm, v => `${v} nm  (f = ${(3000 / v).toFixed(2)}×10¹⁴ Hz)`, v => { S.nm = v; });
     const sI = ui.slider('شدة الضوء (عدد الفوتونات)', 2, 100, 1, S.I, v => v + ' %', v => { S.I = v; });
     const selM = ui.select('المعدن', MOPT, S.metal, k => { S.metal = k; S.w = metalOf(k)[2]; });
@@ -617,7 +633,9 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const bAns = ui.button(null, '📜 الجواب الوزاري', 'gold wide', () => { S.ans = !S.ans; bAns.classList.toggle('on', S.ans); });
     const M = ui.meters([['E', 'طاقة الفوتون hf (eV)'], ['w', 'دالة الشغل w (eV)'], ['K', 'KEmax = hf − w (eV)'], ['v', 'vmax (m/s)'], ['f', 'التردد f (×10¹⁴ Hz)'], ['f0', 'تردد العتبة f₀ (×10¹⁴ Hz)']]);
     const G = ui.graph();
-    ui.note('كل إلكترون يمتص <b>فوتوناً واحداً</b>. زيادة <b>الشدة</b> تزيد عدد الإلكترونات المتحررة لا طاقتها، وزيادة <b>التردد</b> تزيد طاقتها الحركية العظمى.');
+    ui.note('كل إلكترون يمتص <b>فوتوناً واحداً</b>. زيادة <b>الشدة</b> تزيد عدد الإلكترونات المتحررة لا طاقتها، وزيادة <b>التردد</b> تزيد طاقتها الحركية العظمى. 👆 يمكنك لمس <b>سطح المعدن</b> على الرسم لتبديل المعدن، وسحب <b>المصدر الضوئي</b> نحو السطح لزيادة الشدة.');
+    const dragI = dragSl(sI, 2, 100);
+    function nextMetal() { const i = METALS.findIndex(m => m[0] === S.metal); selM.set(METALS[(i + 1) % METALS.length][0]); }
     return {
       step(dt) {
         acc += dt * S.I * 0.14; while (acc > 1) { acc--; ph.push({ t: 0, u: 0.08 + Math.random() * 0.84 }); nP++; }
@@ -626,7 +644,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         for (let i = fl.length - 1; i >= 0; i--) { fl[i].t += dt; if (fl[i].t > .6) fl.splice(i, 1); }
       },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); TZ.begin();
         const WL = wallOf(api, w), avH = h - capHt(api), e = E(), ke = KEm(), col = lightCol(S.nm), ok = e > S.w;
         const wide = w > 900, bw = wide ? 250 : 0; // energy diagram width (right)
         const sx0 = 30, sx1 = w - bw - 40, sy = Math.round(avH * 0.66), sh = Math.min(96, avH - sy - 34);
@@ -637,8 +655,10 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         H.text(g, `سطح المعدن (${metalOf(S.metal)[1]})`, sx0 + 14, sy + sh - 16, { s: 14, c: '#e9e5ff', a: 'left' });
         const eDot = (x, y, r, c) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = c || '#e0e7ff'; g.fill(); g.strokeStyle = '#1e1b4b'; g.lineWidth = 1.6; g.stroke(); g.beginPath(); g.moveTo(x - r * .5, y); g.lineTo(x + r * .5, y); g.stroke(); };
         for (let i = 0; i < 14; i++) eDot(sx0 + (sx1 - sx0) * (i + 0.5) / 14, sy + sh * (i % 2 ? 0.62 : 0.34), 9);
+        TZ.zone(g, 'metal', sx0, sy, sx1 - sx0, Math.max(44, sh), { tap: nextMetal });
         // light source + label (as in figs 3 and 7)
         g.save(); g.translate(src[0], src[1]); g.rotate(0.62); g.fillStyle = '#2b3359'; H.rr(g, -30, -18, 44, 36, 8); g.fill(); g.beginPath(); g.arc(14, 0, 14, 0, 7); g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 14; g.fill(); g.restore();
+        TZ.zone(g, 'lamp', src[0] - 28, src[1] - 26, 56, 56, { drag(dx, dy) { dragI((dx + dy) * 0.5); }, round: true });
         H.text(g, 'الفوتون الساقط', src[0] + 70, src[1] - 22, { s: 14, c: '#fde68a', a: 'left' }); H.text(g, `E = hf = ${e.toFixed(2)} eV`, src[0] + 70, src[1], { s: 14, c: '#fde68a', a: 'left', dir: 'ltr' });
         const land = u => [sx0 + (sx1 - sx0) * (0.22 + 0.7 * u), sy];
         for (const p of ph) { const [tx, ty] = land(p.u), x = src[0] + (tx - src[0]) * p.t, y = src[1] + (ty - src[1]) * p.t; g.save(); g.translate(x, y); g.rotate(Math.atan2(ty - src[1], tx - src[0])); photonPath(g, col, S.nm, 18); g.restore(); }
@@ -680,7 +700,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   PHYS.register('photo', {
     title: 'محاكي الظاهرة الكهروضوئية', sub: 'نشاط الخلية الكهروضوئية خطوة خطوة: الأدوات، ربط الدائرة، العمل، الاستنتاج',
     modes: [['cell', 'نشاط الخلية الكهروضوئية'], ['surface', 'تفسير أينشتاين: فوتون وإلكترون']],
-    create(api, ui, mode, pre) { pre = pre || {}; return (mode === 'surface' ? surface : cell)(api, ui, pre); },
+    create(api, ui, mode, pre) { pre = pre || {}; H.touch(api); return (mode === 'surface' ? surface : cell)(api, ui, pre); },
   });
 })();
 // Semiconductor crystal: covalent bonds break thermally (rate ∝ exp(-Eg/2kT)) creating an electron–hole pair.
@@ -702,7 +722,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     modes: [['pure', 'سليكون نقي'], ['n', 'نوع n (أنتيمون Sb)'], ['p', 'نوع p (بورون B)']],
     create(api, ui, mode, pre) {
       pre = pre || {};
-      const NX = 9, NY = 5;
+      const NX = 9, NY = 5, T = H.touch(api); let lastV = 6;
       const S = { T: pre.T ?? (mode === 'pure' ? 300 : 150), V: pre.V ?? 0 };
       const atoms = []; for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) atoms.push({ i, j, kind: 'Si', ion: false });
       const A = (i, j) => atoms[j * NX + i];
@@ -719,8 +739,9 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       ui.note(mode === 'pure' ? 'بلورة <b>سليكون نقية</b>: كل ذرة تشارك جيرانها الأربعة بأواصر تساهمية، في كل آصرة إلكترونان.'
         : mode === 'n' ? 'ذرات <b>أنتيمون Sb</b> خماسية التكافؤ: أربعة إلكترونات تكوّن الأواصر، و<b>الخامس</b> مرتبط بضعف فيتحرر بطاقة صغيرة جداً.'
         : 'ذرات <b>بورون B</b> ثلاثية التكافؤ: تنقصها آصرة واحدة فتتكوّن <b>فجوة</b> تقبل إلكتروناً من الجوار.');
+      ui.note('يمكنك <b>لمس موضع البطارية</b> أسفل البلورة على الرسم لوصلها أو فصلها.');
       const sT = ui.slider('درجة الحرارة', 0, 600, 5, S.T, v => v + ' K', v => S.T = v);
-      ui.slider('فرق جهد البطارية', 0, 12, 0.5, S.V, v => v + ' V', v => S.V = v);
+      const sVb = ui.slider('فرق جهد البطارية', 0, 12, 0.5, S.V, v => v + ' V', v => S.V = v);
       const r = ui.row();
       ui.button(r, '❄ صفر مطلق', '', () => { sT.set(0); });
       ui.button(r, '🔥 تسخين قوي', 'warn', () => { sT.set(550); });
@@ -792,7 +813,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
           tAcc += dt; if (tAcc > 0.5) { Ishow = Ishow * .6 + (cnt / tAcc) * .4; cnt = 0; tAcc = 0; hist.push(Ishow); if (hist.length > 120) hist.shift(); }
         },
         draw(g, w, h) {
-          layout(w, h); g.clearRect(0, 0, w, h);
+          layout(w, h); g.clearRect(0, 0, w, h); T.begin();
           const { a } = geo;
           const xl = geo.ox - a * .6, xr = geo.ox + a * (NX - 1) + a * .6, yt = geo.oy - a * .5, yb = geo.oy + a * (NY - 1) + a * .5;
           if (S.V > 0) {
@@ -807,6 +828,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
             g.strokeStyle = '#fde68a'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(cx - 7, yc - 18); g.lineTo(cx - 7, yc + 18); g.stroke(); g.lineWidth = 5.5; g.beginPath(); g.moveTo(cx + 7, yc - 10); g.lineTo(cx + 7, yc + 10); g.stroke(); g.restore();
             H.text(g, '+', cx - 22, yc - 20, { s: 18, c: '#f87171' }); H.text(g, '−', cx + 22, yc - 20, { s: 18, c: '#60a5fa' }); H.text(g, S.V + ' V', cx, yc + 30, { s: 12, c: '#fde68a', dir: 'ltr' });
             H.dial(g, ax, yc, 30, Ishow, { type: 'A', max: Ishow <= 2 ? 2 : Ishow <= 10 ? 10 : 50, label: 'أميتر (قراءة نسبية)' }); }
+          T.zone(g, 'bat', (xl + xr) / 2 - 30, yb + 86 - 26, 60, 52, { icon: S.V > 0 ? false : undefined, tap() { if (S.V > 0) { lastV = S.V; sVb.set(0); } else sVb.set(lastV || 6); } });
           H.text(g, `T = ${S.T} K`, (xl + xr) / 2 + 90, yt - 16, { s: 14, c: S.T > 350 ? '#fb923c' : '#93c5fd', dir: 'ltr' });
           for (const b of bonds) {
             const [x1, y1] = P(b.a), [x2, y2] = P(b.b), hz = y1 === y2, off = a * 0.07;
@@ -909,9 +931,9 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   function ivLab(api, ui, pre) {
     const S = { step: clamp(Math.round(+pre.step || 1), 1, 4), rev: !!pre.rev, U: pre.U != null ? clamp(+pre.U, 0, 6) : 0, closed: !!pre.closed, sweep: 0, sw: 0 };
     if (S.step >= 3 && pre.closed == null) S.closed = true;
-    let tStep = S.step === 2 ? 0 : 99, tA = 0, ph = 0, pts = [];
+    let tStep = S.step === 2 ? 0 : 99, tA = 0, ph = 0, pts = []; const T = H.touch(api);
     const TXT = ['', 'الأدوات', 'ربط الدائرة', 'العمل', 'الاستنتاج'];
-    ui.note('تجربة <b>خواص الثنائي pn</b> (العلاقة بين الفولطية المسلطة والتيار، الشكلان 27 و28). اتبع الخطوات بالترتيب:');
+    ui.note('تجربة <b>خواص الثنائي pn</b> (العلاقة بين الفولطية المسلطة والتيار، الشكلان 27 و28). اتبع الخطوات بالترتيب. يمكنك <b>لمس المفتاح</b> على الرسم لغلقه أو فتحه و<b>لمس البطارية</b> لعكس قطبيتها:');
     const r0 = ui.row(), bs = [];
     ['① الأدوات', '② ربط الدائرة', '③ العمل', '④ الاستنتاج'].forEach((t, i) => bs.push(ui.button(r0, t, '', () => go(i + 1))));
     const sU = ui.slider('فولطية المصدر (فولطية الانحياز)', 0, 6, 0.05, S.U, v => v.toFixed(2) + ' V', v => { S.U = v; });
@@ -950,7 +972,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         if (S.closed && S.step === 3) { const p = [o.Vd, o.I * 1000]; const l = pts[pts.length - 1]; if (!l || Math.abs(l[0] - p[0]) > 0.004 || Math.abs(l[1] - p[1]) > 0.15) { pts.push(p); if (pts.length > 900) pts.shift(); } }
       },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); const o = st(), fwd = !S.rev;
+        g.clearRect(0, 0, w, h); T.begin(); const o = st(), fwd = !S.rev;
         const capH = 118, top = 92, availH = Math.max(300, h - top - capH);
         H.text(g, TXT[S.step] ? '①②③④'[S.step - 1] + ' ' + TXT[S.step] : '', w / 2, 44, { s: 22, c: '#fde68a' });
         if (S.step === 1) { // ---- tools laid out ----
@@ -990,6 +1012,8 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         g.globalAlpha = rv(5); const kx = xr - 78; g.fillStyle = '#fde68a'; g.beginPath(); g.arc(kx - 18, yb, 4, 0, 7); g.arc(kx + 18, yb, 4, 0, 7); g.fill();
         wire(g, S.closed ? [[kx - 18, yb], [kx + 18, yb]] : [[kx - 18, yb], [kx + 12, yb - 20]], '#fde68a', 3.2); H.text(g, 'مفتاح', kx, yb + 20, { s: 11, c: '#fde68a' });
         g.globalAlpha = 1;
+        T.zone(g, 'bat', xm - 28, yb - 24, 56, 48, { icon: false, tap() { bR.click(); } });
+        T.zone(g, 'sw', kx - 26, yb - 34, 52, 48, { icon: false, tap() { bK.click(); } });
         if (S.step > 2) {
           H.text(g, fwd ? 'انحياز أمامي (27-a)' : 'انحياز عكسي (27-b)', xm, ym - 6, { s: 15, c: fwd ? '#86efac' : '#fca5a5' });
           if (S.closed && fwd && o.I > 5e-5) { H.arrow(g, xm - 48, ym + 22, xm + 48, ym + 22, '#f87171', 2.4, 9); H.text(g, 'IF', xm, ym + 38, { s: 14, c: '#fca5a5', dir: 'ltr' }); flow(g, loop, ph, [[xm, yb, 14], [xr, ym, 44], [xl, ym, 30], [xm, yt, 18], [kx, yb, 22]]); }
@@ -1038,18 +1062,18 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       }
       const NOM = NI * NJ;
       let Eb = new Float64Array(NB), Vx = new Float64Array(NB + 1), wDep = 0, barrier = 0, tA = 0, ph = 0;
-      let sV = null;
+      let sV = null, bJ = null, bRv = null; const T = H.touch(api);
       if (mode === 'form') {
-        ui.note('قبل الوصل: البلورة <b>p</b> فيها فجوات (+) وأيونات سالبة ثابتة، والبلورة <b>n</b> فيها إلكترونات (−) وأيونات موجبة ثابتة. كل منهما متعادلة كهربائياً.');
+        ui.note('قبل الوصل: البلورة <b>p</b> فيها فجوات (+) وأيونات سالبة ثابتة، والبلورة <b>n</b> فيها إلكترونات (−) وأيونات موجبة ثابتة. كل منهما متعادلة كهربائياً. يمكنك <b>لمس الفراغ بين البلورتين</b> على الرسم (أو سحب إحداهما نحو الأخرى) لجمعهما.');
         const r = ui.row();
-        const bJ = ui.button(r, '🔗 اجمع البلورتين', 'go', () => { S.joined = true; bJ.disabled = true; bJ.textContent = '✔ تم الوصل'; });
+        bJ = ui.button(r, '🔗 اجمع البلورتين', 'go', () => { S.joined = true; bJ.disabled = true; bJ.textContent = '✔ تم الوصل'; });
         if (S.joined) { bJ.disabled = true; bJ.textContent = '✔ تم الوصل'; }
         ui.button(r, '⏩ سرّع', '', () => { for (let k = 0; k < 400; k++) stepPhys(0.02); });
       } else {
-        ui.note('دائرة الشكلين <b>(20)</b> و<b>(23)</b>: الثنائي pn مربوط مع المقاومة R والبطارية. الأميتر يقيس تيار الدائرة والفولطميتر يقيس الفولطية بين طرفي الثنائي.');
+        ui.note('دائرة الشكلين <b>(20)</b> و<b>(23)</b>: الثنائي pn مربوط مع المقاومة R والبطارية. الأميتر يقيس تيار الدائرة والفولطميتر يقيس الفولطية بين طرفي الثنائي. يمكنك <b>لمس البطارية</b> على الرسم لعكس قطبيتها.');
         const r = ui.row();
         const bF = ui.button(r, '➕ انحياز أمامي', '', () => sV.set(Math.max(1.6, Math.abs(S.Vb)) > 6 ? 6 : Math.max(1.6, Math.abs(S.Vb))));
-        const bRv = ui.button(r, '🔄 اعكس البطارية', '', () => sV.set(S.Vb > 0 ? -4 : 1.6));
+        bRv = ui.button(r, '🔄 اعكس البطارية', '', () => sV.set(S.Vb > 0 ? -4 : 1.6));
         sV = ui.slider('فولطية البطارية (فولطية الانحياز)', -6, 6, 0.05, S.Vb, v => v === 0 ? '0 V' : (v > 0 ? 'أمامي ' : 'عكسي ') + Math.abs(v).toFixed(2) + ' V', v => { S.Vb = v; op = solve(v); S.V = clamp(op.Vd, -6, 0.8); bF.classList.toggle('on', v > 0); bRv.classList.toggle('warn', v < 0); });
       }
       const M = ui.meters(mode === 'bias' ? [['I', 'تيار الدائرة'], ['V', 'فولطية الثنائي (V)'], ['W', 'عرض منطقة الاستنزاف'], ['B', 'حاجز الجهد (V)']] : [['W', 'عرض منطقة الاستنزاف'], ['B', 'حاجز الجهد (V)'], ['n', 'إلكترونات عبرت إلى p'], ['p', 'فجوات عبرت إلى n']]);
@@ -1123,7 +1147,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
           for (let i = fx.length - 1; i >= 0; i--) { fx[i].t += dt; if (fx[i].t > .6) fx.splice(i, 1); }
         },
         draw(g, w, h) {
-          g.clearRect(0, 0, w, h);
+          g.clearRect(0, 0, w, h); T.begin();
           const bias = mode === 'bias';
           const bw = bias ? Math.min(w * 0.6, 720) : Math.min(w * 0.82, 980), y0 = bias ? 136 : 166;
           const bh = bias ? clamp(h - y0 - 235 - 130, 120, 250) : Math.min(h * 0.40, 300), x0 = (w - bw) / 2;
@@ -1147,6 +1171,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
             else { g.beginPath(); g.arc(x + 9, y - 9, 5.5, 0, 7); g.fillStyle = '#38bdf8'; g.fill(); H.text(g, '−', x + 9, y - 9.5, { s: 10, c: '#012' }); }
           }
           for (const f of fx) { g.beginPath(); g.arc(Xs(f.x), Y(f.y), 3 + f.t * 22, 0, 7); g.strokeStyle = f.c; g.globalAlpha = Math.max(0, 1 - f.t / .6); g.lineWidth = 2; g.stroke(); g.globalAlpha = 1; }
+          if (!bias && !S.joined) T.zone(g, 'join', X(.5) - gap - 14, y0, 2 * gap + 28, bh, { tap() { bJ.click(); }, drag() { if (!S.joined) bJ.click(); } });
           if (!bias) { // legend
             const ly = y0 + bh + 40; g.beginPath(); g.arc(X(.08), ly, 6, 0, 7); g.strokeStyle = '#f87171'; g.lineWidth = 2.2; g.stroke(); H.text(g, 'فجوة', X(.08) + 12, ly, { s: 12, c: '#fca5a5', a: 'left' });
             g.beginPath(); g.arc(X(.26), ly, 5.5, 0, 7); g.fillStyle = '#38bdf8'; g.fill(); H.text(g, 'إلكترون حر', X(.26) + 12, ly, { s: 12, c: '#7dd3fc', a: 'left' });
@@ -1161,6 +1186,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
             wire(g, [[cx + 8, yb], [xr, yb], [xr, ymid], [X(1) + 10, ymid]]);
             H.text(g, 'R', xl - 22, (yR1 + yR2) / 2, { s: 17, c: '#fde68a', dir: 'ltr' });
             battery(g, cx, yb, fwd, 'فولطية الانحياز  ' + Math.abs(S.Vb).toFixed(2) + ' V');
+            T.zone(g, 'bat', cx - 28, yb - 24, 56, 48, { icon: false, tap() { bRv.click(); } });
             // voltmeter in parallel with the diode
             wire(g, [[X(0) - 40, ymid], [X(0) - 40, yv], [cx - 40, yv]], '#93c5fd', 1.8); wire(g, [[cx + 40, yv], [X(1) + 40, yv], [X(1) + 40, ymid]], '#93c5fd', 1.8);
             g.fillStyle = '#93c5fd'; g.beginPath(); g.arc(X(0) - 40, ymid, 3.5, 0, 7); g.arc(X(1) + 40, ymid, 3.5, 0, 7); g.fill();
@@ -1272,6 +1298,9 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
 
   // ================= shared helpers of the rebuilt modes (chapter 1 team rebuild)
   const NUM = ['①', '②', '③', '④', '⑤', '⑥'];
+  // direct touch on the drawing: a drag is accumulated in slider units and pushed through the SAME side slider (value + label + callback stay in sync)
+  function dragSl(sl, min, max, step) { let acc = null; return { move(dv) { if (acc == null || Math.abs(acc - sl.get()) > step * 1.01) acc = sl.get(); acc = Math.max(min, Math.min(max, acc + dv)); const v = +(Math.round(acc / step) * step).toFixed(4); if (Math.abs(v - sl.get()) > 1e-9) sl.set(v); }, end() { acc = null; } }; }
+  const TIP = '👆 <b>باللمس على الرسم مباشرة:</b> ';
   function stepBar(ui, labels, get, set) {
     const bs = []; let r;
     labels.forEach((t, i) => { if (i % 2 === 0) r = ui.row(); bs.push(ui.button(r, NUM[i] + ' ' + t, (i === labels.length - 1 && labels.length % 2) ? 'wide' : '', () => set(i))); });
@@ -1306,6 +1335,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   // ================= factors of capacitance + Faraday activity + dielectric with battery connected / disconnected + breakdown
   // presets: act:'k' (fig 10, Faraday) | 'A' (fig 11) | 'd' (fig 12) | 'free' (default) | 'break' ; step ; V ; k or mat ; A ; d ; ins ; conn ; focus:'A'|'d'|'k' ; q (answer key)
   function geom(api, ui, pre) {
+    const TZ = H.touch(api);
     const act = ['k', 'A', 'd', 'break'].includes(pre.act) ? pre.act : 'free', isAct = act === 'k' || act === 'A' || act === 'd', A0 = 400, D0 = act === 'break' ? 1 : 4;
     const mats = MATS.slice(); let mk = pre.mat || (pre.k ? (mats.find(m => m[2] === pre.k) || 0)[0] : null) || (act === 'k' ? 'glass' : act === 'break' ? 'paper' : pre.focus === 'k' ? 'glass' : 'mica');
     if (pre.k && !mats.find(m => m[2] === pre.k)) { mats.push(['kx', 'لوح عازل (k = ' + pre.k + ')', pre.k, 20e6, 'np']); mk = 'kx'; }
@@ -1344,6 +1374,11 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     if (act === 'k' || act === 'free' || act === 'break') ui.select('اللوح العازل', mats.filter(m => m[0] !== 'air').map(m => [m[0], m[1]]), S.mat, k => { S.mat = k; });
     const M = ui.meters([['C', 'السعة C'], ['Q', 'الشحنة Q'], ['V', 'فرق الجهد ΔV'], ['E', 'المجال E'], ['U', 'الطاقة المختزنة PE', 1]]);
     const gv = act === 'A' ? 'A' : act === 'd' ? 'd' : pre.focus === 'A' ? 'A' : pre.focus === 'd' ? 'd' : null, G = gv ? ui.graph() : null;
+    const dgA = sA && dragSl(sA, 100, A0, 10), dgD = sD && dragSl(sD, 1, 8, 0.5); let axis = null, axm = [0, 0];
+    const dragEnd = () => { axis = null; axm = [0, 0]; if (dgA) dgA.end(); if (dgD) dgD.end(); };
+    { const tips = []; if (sA || sD) tips.push('اسحب الصفيحة اليمنى ' + (sA && sD ? '(للأعلى والأسفل لتغيير المساحة المتقابلة، ويميناً ويساراً لتغيير البعد)' : sA ? 'للأعلى والأسفل لتغيير المساحة المتقابلة' : 'يميناً ويساراً لتغيير البعد'));
+      if (bIns) tips.push('المس اللوح العازل لإدخاله أو إخراجه'); if (isAct || act === 'free') tips.push('المس البطارية لفصلها وربط الفولطميتر' + (act === 'free' ? ' (والعكس)' : ''));
+      ui.note(TIP + tips.join('، ') + '.'); }
     sync = () => {
       if (bConn) { bConn.classList.toggle('on', S.conn); bIso.classList.toggle('on', !S.conn); }
       if (bIns) bIns.textContent = S.ins ? '⬅ أخرج اللوح العازل' : '➡ أدخل اللوح العازل بين الصفيحتين';
@@ -1395,7 +1430,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         if (E > strength * 1.0001) { S.broke = 1.6; S.dead = true; S.Q = 0; }
       },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); TZ.begin();
         const m = mat(), k = m[2], f = insF(), c = C(), V = S.Q / c, E = V / (S.dd * 1e-3), U = 0.5 * S.Q * V, R = S.ref || { C: c, Q: S.Q || 1e-30, V: V || 1, E: E || 1, U: U || 1 };
         M.C.textContent = fmtC(c); M.Q.textContent = fmtQ(S.Q); M.V.textContent = (V >= 100 ? V.toFixed(0) : V.toFixed(1)) + ' V'; M.E.textContent = fmtE(E); M.U.textContent = fmtJ(U);
         capL(api, capText());
@@ -1419,12 +1454,17 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
           const sx = u < 0.5 ? px + (ax - px) * (u * 2) : ax, sy = u < 0.5 ? py + (ay - py) * Math.sin(u * Math.PI) : ay + (yL - 3 - ay) * (u - 0.5) * 2;
           g.fillStyle = 'rgba(246,173,60,.82)'; H.rr(g, sx - sw2 / 2, sy, sw2, hp + 6, 4); g.fill(); g.strokeStyle = '#fed7aa'; g.lineWidth = 1.2; g.stroke();
           H.text(g, 'K', sx, sy + hp / 2, { s: 20, c: '#7c2d12', dir: 'ltr' });
+          if (bIns) { const zw = Math.max(sw2, 44); TZ.zone(g, 'slab', sx - zw / 2, sy, zw, hp + 6, { tap() { bIns.click(); } }); }
           if (u < 0.05) H.text(g, 'اللوح العازل (k = ' + k + ')', px + 42, py + hp + 22, { s: 12, c: '#fed7aa' });
           if (f > 0.9 && S.Q > 1e-15) { for (let i = 0; i < 5; i++) { const y = Math.max(oTop, sy) + 14 + i * (hp - 28) / 4; H.text(g, '−', sx - sw2 / 2 + 7, y, { s: 15, c: '#1e3a8a', w: 900 }); H.text(g, '+', sx + sw2 / 2 - 7, y, { s: 13, c: '#991b1b', w: 900 }); }
             if (sw2 > 60) { H.arrow(g, sx + sw2 / 2 - 18, sy + hp * 0.3, sx - sw2 / 2 + 18, sy + hp * 0.3, '#b91c1c', 2.6, 9); H.text(g, 'Ed', sx, sy + hp * 0.3 - 12, { s: 12, c: '#7f1d1d', dir: 'ltr' }); } }
         }
         // plates on insulating stands (left = positive, right = negative; the right plate is the one that moves)
         plateV(g, xL, yL, hp, '#f5a623', baseY); plateV(g, xR, yR, hp, '#7c3aed', baseY);
+        // touch: the movable (right) plate is dragged sideways-shift (up/down -> A) or towards/away from the other plate (left/right -> d)
+        if ((sA || sD) && !S.dead) TZ.zone(g, 'plateR', xR - 8, yR, 44, hp, { drag(dx, dy) {
+          if (!axis) { axm[0] += Math.abs(dx); axm[1] += Math.abs(dy); if (axm[0] + axm[1] > 5) axis = !sD ? 'A' : !sA ? 'd' : axm[0] > axm[1] ? 'd' : 'A'; }
+          if (axis === 'A') { dgA.move(A0 * dy / hp); S.a = S.A; } else if (axis === 'd') { dgD.move(dx * 2 / 21); S.dd = S.d; } }, tap: dragEnd, drop: dragEnd });
         const nq = S.Q > 1e-15 ? cl(Math.round(3 * Math.sqrt(S.Q / (R.Q || 1))), 1, 9) : 0;
         for (let i = 0; i < nq; i++) { const y = oTop + (i + 0.5) * (oBot - oTop) / nq; H.text(g, '+', xL - 15, y, { s: 15, c: '#fca5a5', w: 900 }); H.text(g, '−', xR + 15, y, { s: 17, c: '#bfdbfe', w: 900 }); }
         if (nq) { H.text(g, '+Q', xL - 14, yL - 14, { s: 14, c: '#fca5a5', dir: 'ltr' }); H.text(g, '−Q', xR + 14, yR - 14, { s: 14, c: '#c4b5fd', dir: 'ltr' }); }
@@ -1444,6 +1484,10 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         batBox(g, cx + dv * Math.min(300, w * 0.32), yDev + dv * 10, S.V0, dv < 0.5 ? 1 : 0.55);
         if (dv < 0.5) H.text(g, act === 'break' ? 'مصدر فرق جهد مستمر' : 'بطارية', cx, yDev + 36, { s: 12.5, c: '#fde68a' }); else H.text(g, 'البطارية (مفصولة)', cx + Math.min(300, w * 0.32), yDev + 46, { s: 11.5, c: 'rgba(253,230,138,.7)' });
         if (dv > 0.5) { while (V > vmax * 1.02) vmax = nice(vmax * 1.5); g.globalAlpha = (dv - 0.5) * 2; H.dial(g, cx, yDev, 50, V, { type: 'V', max: vmax, unit: 'V', label: 'فولطميتر: ' + V.toFixed(1) + ' V' }); H.text(g, '+', cx - 62, yDev - 16, { s: 15, c: '#fca5a5' }); H.text(g, '−', cx + 62, yDev - 17, { s: 17, c: '#bfdbfe' }); g.globalAlpha = 1; }
+        // touch: the battery is replaced by the voltmeter (and back in the free experiment)
+        if (act === 'free' || (isAct && S.step === 1)) { const bxp = cx + dv * Math.min(300, w * 0.32), byp = yDev + dv * 10;
+          if (dv < 0.5) TZ.zone(g, 'dev', bxp - 62, byp - 22, 124, 44, { tap() { if (isAct) setStep(2); else bIso.click(); } });
+          else if (act === 'free') { TZ.zone(g, 'dev', cx - 52, yDev - 52, 104, 104, { round: true, icon: false, tap() { bConn.click(); } }); TZ.zone(g, 'bat', bxp - 62, byp - 22, 124, 44, { icon: false, tap() { bConn.click(); } }); } }
         // ratios to the state before the change (the classic exam table)
         if (S.ref && S.Q > 1e-15 && !S.dead && S.step >= 2 && act !== 'break') { const bx = Math.max(8, cx - Math.min(w / 2 - 8, 392)), by = 138, rows = [['C', c / R.C], ['Q', S.Q / R.Q], ['ΔV', V / R.V], ['E', E / R.E], ['PE', U / R.U]];
           g.fillStyle = 'rgba(15,10,45,.72)'; H.rr(g, bx, by, 150, 126, 10); g.fill(); g.strokeStyle = 'rgba(196,181,253,.4)'; g.lineWidth = 1; g.stroke(); H.text(g, 'مقارنة بما قبل التغيير', bx + 75, by + 14, { s: 11.5, c: '#c4b5fd' });
@@ -1459,6 +1503,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   // ================= activity: charging and discharging a capacitor (figs 27, 28, 29, 30) drawn like the book circuit
   // presets: sw:'charge'|'dis' (opens the assembled circuit ready for that position) ; step ; V ; C (µF) ; R (kΩ) ; cmp:true (compare with a resistor-only circuit) ; q
   function charge(api, ui, pre) {
+    const TZ = H.touch(api);
     const dis0 = pre.sw === 'dis' || pre.sw === 'discharge';
     const S = { V: pre.V ?? 12, C: pre.C ?? 1000, R: Math.min(5, pre.R ?? 1), step: pre.step ?? (pre.sw || pre.cmp ? 1 : 0), k: 0, Q: 0, I: 0, t: 0, ts: 0, ph: 0, asm: 0, ans: false, cmp: !!pre.cmp, hist: [], done: { c: false, d: false } };
     if (S.C > 3000) S.C = 3000; if (dis0) S.Q = S.C * 1e-6 * S.V;
@@ -1475,6 +1520,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     ui.slider('فولطية البطارية ΔVbattery', 3, 24, 1, S.V, v => v + ' V', v => S.V = v);
     ui.slider('المقاومة R', 0.5, 5, 0.5, S.R, v => v + ' kΩ', v => S.R = v);
     ui.slider('سعة المتسعة C', 200, 3000, 100, S.C, v => v + ' µF', v => S.C = v);
+    ui.note(TIP + 'المس المفتاح المزدوج (K) لنقله إلى الموقع (1) للشحن أو الموقع (2) للتفريغ.');
     syncSteps(); if (S.step > 1) { const st = S.step; S.step = 1; S.asm = 9; setStep(st); } else if (S.step === 1) S.asm = 9;
     const ANS = {
       charge: '<b>نستنتج:</b> المخطط البياني، الشكل (28)، يبين العلاقة بين تيار شحن المتسعة والزمن المستغرق لشحنها؛ وقد وجد عملياً أن تيار الشحن (I) <b>يبدأ بمقدار كبير لحظة إغلاق دائرة الشحن</b> ومقداره يساوي <b>I = ΔVbattery/R</b> ، و<b>يتناقص مقداره إلى الصفر بسرعة</b> عند اكتمال شحنها. فبعد اكتمال الشحن يتساوى جهد كل صفيحة مع جهد قطب البطارية المتصل بها، فلا يتوافر فرق جهد على طرفي المقاومة، لذا فإن وجود المتسعة في دائرة التيار المستمر <b>يعد مفتاحاً مفتوحاً</b> بعد أن تنشحن.',
@@ -1488,7 +1534,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         if (S.k) { S.hist.push([S.t - S.ts, Math.abs(S.I) * 1e3]); if (S.hist.length > 900) S.hist.shift(); }
       },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); TZ.begin();
         const C = S.C * 1e-6, Vc = S.Q / C, ImA = S.I * 1e3, Imax = S.V / S.R, lev = Math.min(1, Math.abs(ImA) / Imax), ch = S.k === 1, ds = S.k === 2;
         M.I.textContent = Math.abs(ImA).toFixed(2) + ' mA'; M.V.textContent = Vc.toFixed(2) + ' V'; M.Q.textContent = (S.Q * 1e3).toFixed(2) + ' mC'; M.M.textContent = Imax.toFixed(1) + ' mA';
         const key = pre.q || (S.cmp && S.step < 3 ? 'cmp' : S.step === 3 || (S.step === 4 && ds) || (S.step === 1 && dis0) ? 'dis' : 'charge');
@@ -1535,6 +1581,8 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         const tip = ch ? c1 : ds ? c2 : [xK + 60, yM]; wire(g, [[xK, yM], tip], S.k ? '#4ade80' : '#e2e8f0', 3.4);
         H.text(g, 'K', xK - 4, yM - 18, { s: 15, c: '#fde68a', dir: 'ltr' }); H.text(g, '2', c2[0] + 16, c2[1], { s: 14, c: ds ? '#4ade80' : '#e2e8f0', dir: 'ltr' }); H.text(g, '1', c1[0] + 16, c1[1], { s: 14, c: ch ? '#4ade80' : '#e2e8f0', dir: 'ltr' }); H.text(g, 'مفتاح مزدوج', xr + 44, yM, { s: 11.5, c: '#cbd5e1' });
         g.globalAlpha = 1;
+        // touch: tap the contact (1) or (2) to throw the two-way switch there; tapping the position it is already in throws it to the other one
+        if (show(2.9)) { const zx = xK - 14, zw = xr + 5 - zx; TZ.zone(g, 'K', zx, yM - 60, zw, 124, { tap() { setStep(ch ? 3 : 2); } }); TZ.zone(g, 'k2', zx, yM - 60, zw, 58, { hint: false, tap() { setStep(ds ? 2 : 3); } }); TZ.zone(g, 'k1', zx, yM + 2, zw, 62, { hint: false, tap() { setStep(ch ? 3 : 2); } }); }
         // moving charges along the conventional current direction + arrows
         if (ch) { flowDots(g, pCh1, S.ph, 9, lev * 1.5); flowDots(g, pCh2, S.ph, 8, lev * 1.5); if (lev > 0.05) { H.arrow(g, xG - 70, yM - 16, xG - 46, yM - 16, '#fbbf24', 2.4, 8); H.arrow(g, xr + 0, yM + 70, xr, yM + 92, '#fbbf24', 2.4, 8); H.text(g, 'تيار الشحن', (xR + xB) / 2, yB - 18, { s: 12, c: '#fbbf24' }); } }
         if (ds) { flowDots(g, pDs, S.ph < 0 ? -S.ph : S.ph, 16, lev * 1.5, '#f9a8d4'); if (lev > 0.05) { H.arrow(g, xG - 46, yM - 16, xG - 70, yM - 16, '#f472b6', 2.4, 8); H.arrow(g, (xl + xr) / 2 - 14, yT - 12, (xl + xr) / 2 + 14, yT - 12, '#f472b6', 2.4, 8); H.text(g, 'تيار التفريغ', (xl + xr) / 2, yT + 16, { s: 12, c: '#f9a8d4' }); } }
@@ -1552,6 +1600,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   // ================= a charged capacitor in a DC circuit acts as an open switch (figs 31-a, 31-b, 40)
   // presets: kind:'s' (fig 40: battery, C, R, switch in series) | 'a' (fig 31-a: C parallel to the lamp) | 'b' (fig 31-b: C in series) ; V ; C (µF) ; R (Ω) ; r (Ω)
   function rc(api, ui, pre) {
+    const TZ = H.touch(api);
     const S = { kind: pre.kind || 's', V: pre.V ?? (pre.kind === 'a' || pre.kind === 'b' ? 6 : 12), C: pre.C ?? (pre.kind === 'a' || pre.kind === 'b' ? 5 : 100), R: pre.R ?? 20, r: pre.r ?? 10, on: false, Vc: 0, I: 0, t: 0, ph: 0, ans: false, hist: [] };
     const bs = {}; const r1 = ui.row();
     [['a', '(31-a) المتسعة توازي المصباح'], ['b', '(31-b) المتسعة على التوالي']].forEach(([k, t]) => { bs[k] = ui.button(r1, t, '', () => { S.kind = k; reset(); }); });
@@ -1564,6 +1613,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const M = ui.meters([['I', 'تيار البطارية I'], ['V', 'فرق جهد المتسعة ΔVC'], ['Q', 'الشحنة Q = C ΔVC'], ['U', 'الطاقة PE = ½ C (ΔVC)²']]);
     const G = ui.graph();
     ui.note('العرض <b>مبطّأ</b> كثيراً لتتمكن من متابعة المؤشرين؛ عملياً يكتمل الشحن في أجزاء من الثانية.');
+    ui.note(TIP + 'المس المفتاح لإغلاقه أو فتحه.');
     const fin = () => S.kind === 'a' ? S.V * S.r / (S.R + S.r) : S.V, I0 = () => S.kind === 'b' ? S.V / (S.R + S.r) : S.V / S.R;
     const ANS = {
       s: '<b>الحل:</b> (a) أعظم تيار شحن لحظة إغلاق المفتاح: <b>I = ΔVbattery/R = 12/20 = 0.6 A</b>. (b) بعد اكتمال الشحن يصبح فرق جهد المتسعة مساوياً لفرق جهد البطارية (I = 0): <b>ΔVC = 12 V</b>. (c) الشحنة: Q = C ΔV = 100 × 12 = <b>1200 μC</b>. (d) الطاقة: PE = ½ C (ΔV)² = ½ × 100×10⁻⁶ × (12)² = <b>72×10⁻⁴ J</b>.',
@@ -1574,7 +1624,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         S.I = !S.on ? 0 : a ? (S.V - S.Vc) / S.R : S.kind === 'b' ? (S.V - S.Vc) / (S.R + S.r) : (S.V - S.Vc) / S.R; S.ph += S.I / I0() * dt * 0.5;
         if (S.on) { S.hist.push([S.hist.length ? S.hist[S.hist.length - 1][0] + dt : 0, S.I, S.Vc]); if (S.hist.length > 700) S.hist.shift(); } },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); TZ.begin();
         const a = S.kind === 'a', b = S.kind === 'b', s = S.kind === 's', lampI = a ? S.Vc / S.r : S.I, done = S.on && Math.abs(fin() - S.Vc) < 0.01 * S.V;
         M.I.textContent = S.I.toFixed(3) + ' A'; M.V.textContent = S.Vc.toFixed(2) + ' V'; M.Q.textContent = (S.C * S.Vc).toFixed(1) + ' µC'; M.U.textContent = (0.5 * S.C * S.Vc * S.Vc).toFixed(1) + ' µJ';
         capL(api, S.ans ? ANS[S.kind] : !S.on ? 'المتسعة <b>غير مشحونة</b> والمفتاح مفتوح. أغلق المفتاح وراقب الأميتر (تيار البطارية) والفولطميتر (فرق جهد المتسعة)' + (s ? '.' : ' والمصباح.')
@@ -1590,7 +1640,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
           H.battery(g, xl, yBat, false, '#fde68a'); H.text(g, '+', xl + 26, yBat - 14, { s: 15, c: '#fca5a5' }); H.text(g, 'ΔV = ' + S.V + ' V', xl - 20, yBat, { s: 13, c: '#fde68a', dir: 'ltr', a: 'right' });
           H.capSym(g, xr, yC, false, '#c4b5fd'); H.text(g, 'C = ' + S.C + ' μF', xr - 24, yC, { s: 13, c: '#e9d5ff', dir: 'ltr', a: 'right' });
           H.resistor(g, xr, yR - 30, xr, yR + 30, '#f472b6'); H.text(g, 'R = ' + S.R + ' Ω', xr - 20, yR, { s: 13, c: '#fbcfe8', dir: 'ltr', a: 'right' });
-          node(g, xS - 26, yB, '#e2e8f0'); node(g, xS + 26, yB, '#e2e8f0'); wire(g, [[xS - 26, yB], S.on ? [xS + 26, yB] : [xS + 18, yB - 26]], S.on ? '#4ade80' : '#e2e8f0', 3.4); H.text(g, 'مفتاح كهربائي', xS, yB + 22, { s: 12, c: '#cbd5e1' });
+          node(g, xS - 26, yB, '#e2e8f0'); node(g, xS + 26, yB, '#e2e8f0'); wire(g, [[xS - 26, yB], S.on ? [xS + 26, yB] : [xS + 18, yB - 26]], S.on ? '#4ade80' : '#e2e8f0', 3.4); H.text(g, 'مفتاح كهربائي', xS, yB + 22, { s: 12, c: '#cbd5e1' }); TZ.zone(g, 'K', xS - 34, yB - 40, 68, 48, { icon: false, tap() { bK.click(); } });
           H.dial(g, xA, yT, 34, S.I, { type: 'A', max: 0.8, unit: 'A', digits: 1 });
           H.dial(g, xr + 78, yC, 34, S.Vc, { type: 'V', max: nice(S.V), unit: 'V' }); wire(g, [[xr + 14, yC - 5], [xr + 30, yC - 30], [xr + 60, yC - 28]], '#64748b', 1.4); wire(g, [[xr + 14, yC + 5], [xr + 30, yC + 30], [xr + 60, yC + 28]], '#64748b', 1.4);
           if (S.Vc > 0.3) { H.text(g, '+ +', xr, yC - 18, { s: 12, c: '#fca5a5' }); H.text(g, '− −', xr, yC + 17, { s: 13, c: '#93c5fd' }); }
@@ -1605,7 +1655,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
           g.fillStyle = '#1d4ed8'; H.rr(g, xRs - 34, yT - 9, 68, 18, 5); g.fill(); g.strokeStyle = '#93c5fd'; g.lineWidth = 1.2; g.stroke(); H.text(g, 'R = ' + S.R + ' Ω', xRs, yT + 28, { s: 13, c: '#bfdbfe', dir: 'ltr' });
           H.dial(g, xA, yT, 34, S.I, { type: 'A', max: 0.4, unit: 'A', digits: 1 });
           H.battery(g, xBt, yB, true, '#fde68a'); H.text(g, '+', xBt - 16, yB - 22, { s: 15, c: '#fca5a5' }); H.text(g, '−', xBt + 16, yB - 23, { s: 17, c: '#93c5fd' }); H.text(g, 'ΔV = ' + S.V + ' V', xBt, yB + 30, { s: 13, c: '#fde68a', dir: 'ltr' });
-          node(g, xS - 26, yB, '#e2e8f0'); node(g, xS + 26, yB, '#e2e8f0'); wire(g, [[xS + 26, yB], S.on ? [xS - 26, yB] : [xS - 18, yB - 26]], S.on ? '#4ade80' : '#e2e8f0', 3.4); H.text(g, 'مفتاح', xS, yB + 22, { s: 12, c: '#cbd5e1' });
+          node(g, xS - 26, yB, '#e2e8f0'); node(g, xS + 26, yB, '#e2e8f0'); wire(g, [[xS + 26, yB], S.on ? [xS - 26, yB] : [xS - 18, yB - 26]], S.on ? '#4ade80' : '#e2e8f0', 3.4); H.text(g, 'مفتاح', xS, yB + 22, { s: 12, c: '#cbd5e1' }); TZ.zone(g, 'K', xS - 34, yB - 40, 68, 48, { icon: false, tap() { bK.click(); } });
           const yV = yT + (a ? 104 : 92), xV = xCp; H.dial(g, xV, yV, 34, S.Vc, { type: 'V', max: nice(S.V), unit: 'V' });
           if (a) { wire(g, [[xV - 28, yV - 20], [xLm - 40, yT]], '#64748b', 1.4); wire(g, [[xV + 28, yV - 20], [xLm + 40, yT]], '#64748b', 1.4); }
           else { wire(g, [[xV - 30, yV - 14], [xCp - 26, yT + 20], [xCp - 8, yT + 12]], '#64748b', 1.4); wire(g, [[xV + 30, yV - 14], [xCp + 26, yT + 20], [xCp + 8, yT + 12]], '#64748b', 1.4); }
@@ -1628,6 +1678,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     function p() { if (s[i] === 's' || s[i] === 'p') { const t = s[i]; i += 2; const ch = []; while (s[i] !== ')') { ch.push(p()); if (s[i] === ',') i++; } i++; return { t, ch }; } let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; const c = parseFloat(s.slice(i, j)); i = j; n++; return { t: 'c', c, i: n }; }
     return p(); }
   function combo(api, ui, pre) {
+    const TZ = H.touch(api);
     const SETS = {
       f37: { V: 12, list: [['(a)', 's(p(2,4),3)'], ['(b)', 'p(2,1)'], ['(c)', 's(12,6)'], ['(d)', 'p(4,s(2,2))']] },
       three: { V: 12, same: true, list: [['(a) الثلاث توالٍ', 's(6,6,6)'], ['(b) اثنتان توالٍ ∥ الثالثة', 'p(s(6,6),6)'], ['(c) اثنتان توازٍ ثم توالٍ', 's(p(6,6),6)'], ['(d) الثلاث توازٍ', 'p(6,6,6)']] },
@@ -1646,6 +1697,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     if (simple) for (let i = 0; i < 4; i++) sl.push(ui.slider('C' + SUBD[i + 1], 1, 20, 1, S.c[i], v => v + ' µF', v => { S.c[i] = v; }));
     const M = ui.meters([['C', 'السعة المكافئة Ceq'], ['Q', 'الشحنة الكلية Qtotal'], ['V', 'فرق الجهد الكلي'], ['U', 'الطاقة الكلية PE']]);
     const tbl = ui.note(''); let tblS = '';
+    if (pre.k) ui.note(TIP + 'المس المتسعة التي يوضع فيها العازل لإدخاله أو إخراجه.');
     function sync() { Object.keys(bs).forEach(k => bs[k].classList.toggle('on', simple ? k === S.type : +k === S.pick));
       if (bK) bK.textContent = S.kin ? '⬅ أخرج العازل' : '➡ أدخل العازل (' + pre.k.map((k, i) => k > 1 ? 'k = ' + k + ' في C' + SUBD[i + 1] : '').filter(Boolean).join(' ، ') + ')';
       if (bInd) { bInd.classList.toggle('on', S.ind); bInd.style.display = S.type === 'series' ? '' : 'none'; }
@@ -1680,7 +1732,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     return {
       step(dt) { S.t += dt; S.q += (1 - S.q) * Math.min(1, dt * 4); if (S.q > 0.96) S.q = 1; },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); TZ.begin();
         const str = netStr(), root = solve(parseNet(str), S.kin), fixedQ = set && set.list[S.pick][2] != null ? set.list[S.pick][2] : null, noBat = fixedQ != null || (pre.iso && true);
         let V = S.V;
         if (fixedQ != null) V = fixedQ / root.C; else if (pre.iso) { const r0 = solve(parseNet(str), false); V = r0.C * S.V / root.C; }
@@ -1708,6 +1760,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
             wire(g, [[x, ya], [xm - 6, ya]], WC); wire(g, [[xm + 6, ya], [x + ww, ya]], WC);
             if (hot) { g.fillStyle = 'rgba(246,173,60,.9)'; g.fillRect(xm - 3.5, ya - 15, 7, 30); }
             H.capSym(g, xm, ya, true, hot ? '#fdba74' : '#c4b5fd');
+            if (bK && kf(nd.i) > 1) TZ.zone(g, 'c' + nd.i, xm - 22, ya - 18, 44, 40, { icon: false, tap() { bK.click(); } });
             H.text(g, 'C' + SUBD[nd.i] + ' = ' + f1(nd.C) + ' μF', xm, ya - 26, { s: 12.5, c: '#fde68a', dir: 'ltr' });
             if (nd.Q > 1e-9) { g.globalAlpha = on; H.text(g, '+', xm - 17, ya - 9, { s: 13, c: '#fca5a5', w: 900 }); H.text(g, '−', xm + 17, ya - 10, { s: 15, c: '#93c5fd', w: 900 });
               H.text(g, 'Q = ' + f1(nd.Q * on) + ' μC', xm, ya + 32, { s: 11.5, c: '#fca5a5', dir: 'ltr' }); H.text(g, 'ΔV = ' + f1(nd.V * on) + ' V', xm, ya + 47, { s: 11.5, c: '#93c5fd', dir: 'ltr' }); g.globalAlpha = 1; }
@@ -1739,14 +1792,16 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   // ================= energy stored in the electric field of a capacitor: PE = ½ Q ΔV (area under the ΔV–Q line), P = PE / t
   // presets: C (µF) ; V (V) ; q:'where'|'dv'|'dep'
   function energy(api, ui, pre) {
+    const TZ = H.touch(api);
     const S = { C: pre.C ?? 20, Vt: pre.V ?? 0, Q: 0, t: 0, ans: false, flash: 0, Pk: 0, tms: 10, Ul: 0 };
     const r = ui.row();
     ui.button(r, '⚡ اشحن تدريجياً', 'go', () => { sV.set(500); });
-    ui.button(r, '💡 فرّغها في المصباح', 'warn', () => { const U = 0.5 * S.Q * S.Q / (S.C * 1e-6); if (U > 1e-9) { S.Ul = U; S.Pk = U / (S.tms * 1e-3); S.flash = 1; } S.Q = 0; sV.set(0); });
+    const bDis = ui.button(r, '💡 فرّغها في المصباح', 'warn', () => { const U = 0.5 * S.Q * S.Q / (S.C * 1e-6); if (U > 1e-9) { S.Ul = U; S.Pk = U / (S.tms * 1e-3); S.flash = 1; } S.Q = 0; sV.set(0); });
     const bAns = ui.button(null, '📜 الجواب الوزاري', 'gold wide', () => { S.ans = !S.ans; bAns.classList.toggle('on', S.ans); });
     const sV = ui.slider('فرق جهد مصدر الشحن ΔV', 0, 500, 10, S.Vt, v => v + ' V', v => { S.Vt = v; });
     ui.slider('سعة المتسعة C', 5, 60, 5, S.C, v => v + ' µF', v => { S.C = v; });
     ui.slider('زمن التفريغ t', 1, 100, 1, S.tms, v => v + ' ms', v => { S.tms = v; });
+    ui.note(TIP + 'المس مصباح التفريغ لتفريغ المتسعة فيه.');
     const M = ui.meters([['Q', 'الشحنة Q'], ['V', 'فرق الجهد ΔV'], ['U', 'الطاقة PE = ½ Q ΔV', 1], ['P', 'القدرة عند التفريغ P = PE / t', 1]]);
     const G = ui.graph();
     const ANS = {
@@ -1756,7 +1811,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     return {
       step(dt) { S.t += dt; const C = S.C * 1e-6; S.Q += (C * S.Vt - S.Q) * Math.min(1, dt * 1.5); if (S.flash > 0) S.flash = Math.max(0, S.flash - dt * 1.4); },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); TZ.begin();
         const C = S.C * 1e-6, V = S.Q / C, U = 0.5 * S.Q * V, fr = Math.min(1, V / 500);
         M.Q.textContent = (S.Q * 1e3).toFixed(2) + ' mC'; M.V.textContent = V.toFixed(0) + ' V'; M.U.textContent = U.toFixed(3) + ' J'; M.P.textContent = S.Pk ? (S.Pk >= 1000 ? (S.Pk / 1000).toFixed(2) + ' kW' : S.Pk.toFixed(1) + ' W') : '—';
         capL(api, S.ans ? ANS[pre.q] || ANS.dv : S.flash > 0.02 ? `تفرغت المتسعة في المصباح: الطاقة المختزنة <b>${S.Ul.toFixed(3)} J</b> تحررت خلال <b>${S.tms} ms</b> فقط، فالقدرة <b>P = PE/t = ${S.Pk >= 1000 ? (S.Pk / 1000).toFixed(2) + ' kW' : S.Pk.toFixed(1) + ' W'}</b>: مقدرة المتسعة على تفريغ طاقتها بسرعة كبيرة هي أساس تطبيقاتها.`
@@ -1775,7 +1830,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         // voltmeter under the capacitor, flash lamp on the right
         const yV = cy + hp / 2 + 82; g.strokeStyle = '#f87171'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(xL - 6, cy + 40); g.bezierCurveTo(xL - 90, cy + 50, cx - 150, yV, cx - 52, yV); g.stroke(); g.strokeStyle = '#93c5fd'; g.beginPath(); g.moveTo(xR + 6, cy + 40); g.bezierCurveTo(xR + 90, cy + 50, cx + 150, yV, cx + 52, yV); g.stroke();
         H.dial(g, cx, yV, 50, V, { type: 'V', max: 500, unit: 'V', label: 'فولطميتر: ' + V.toFixed(0) + ' V', ticks: 5 });
-        const lx = Math.min(w - 90, xR + 230), ly = cy - 20; H.lamp(g, lx, ly, 26, S.flash); H.text(g, 'مصباح التفريغ', lx, ly + 48, { s: 12.5, c: '#cbd5e1' });
+        const lx = Math.min(w - 90, xR + 230), ly = cy - 20; H.lamp(g, lx, ly, 26, S.flash); H.text(g, 'مصباح التفريغ', lx, ly + 48, { s: 12.5, c: '#cbd5e1' }); TZ.zone(g, 'lamp', lx - 30, ly - 30, 60, 60, { round: true, tap() { bDis.click(); } });
         wire(g, [[xR + 6, cy - 40], [lx - 60, cy - 40], [lx - 60, ly], [lx - 26, ly]], S.flash > 0.02 ? '#fde047' : '#475569', 2); wire(g, [[lx + 26, ly], [lx + 50, ly], [lx + 50, cy - hp / 2 - 34], [xL - 40, cy - hp / 2 - 34], [xL - 40, cy - 40], [xL - 6, cy - 40]], S.flash > 0.02 ? '#fde047' : '#475569', 2);
         // ΔV–Q graph with the shaded triangle = stored energy
         const Qm = S.C * 1e-6 * 500 * 1e3, P = H.plot(G, { x0: 0, x1: Qm * 1.05, y0: 0, y1: 540, xl: 'Q (mC)', yl: 'ΔV (V)', xt: [] });
@@ -1789,10 +1844,12 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   // ================= variable capacitor with rotating plates (figs 25 and 38)
   // presets: th (overlap angle 0..180) ; q:'par'|'why'|'s7'
   function rot(api, ui, pre) {
+    const TZ = H.touch(api);
     const S = { th: pre.th ?? 180, a: pre.th ?? 180, ans: false, t: 0 };
     const r = ui.row(); ui.button(r, '(a) أكبر مساحة متقابلة Cmax', '', () => sl.set(180)); ui.button(r, '(b) أصغر مساحة متقابلة Cmin', '', () => sl.set(8));
     const bAns = ui.button(null, '📜 الجواب الوزاري', 'gold wide', () => { S.ans = !S.ans; bAns.classList.toggle('on', S.ans); });
     const sl = ui.slider('تدوير مجموعة الصفائح المتحركة', 0, 180, 2, S.th, v => v + '°', v => { S.th = v; });
+    const dg = dragSl(sl, 0, 180, 2); ui.note(TIP + 'دوّر الصفائح الدوّارة بإصبعك حول المحور (المنظر الأمامي) أو اسحبها يميناً ويساراً (المنظر الجانبي).');
     const M = ui.meters([['A', 'المساحة المتقابلة (نسبة إلى أكبر قيمة)', 1], ['C', 'السعة C', 1]]); const G = ui.graph();
     const Cmin = 20, Cmax = 500, Cof = a => Cmin + (Cmax - Cmin) * a / 180;
     const ANS = { par: '<b>الجواب:</b> لأن مجموعتي صفائحها (الثابتة والدوارة) تربطان بين قطبي بطارية عند شحنها، فتكون إحدى المجموعتين <b>بجهد موجب</b> والأخرى <b>بجهد سالب</b> (وهذه ميزة ربط التوازي).',
@@ -1801,7 +1858,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     return {
       step(dt) { S.t += dt; S.a += (S.th - S.a) * Math.min(1, dt * 5); },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); const a = S.a, C = Cof(a);
+        g.clearRect(0, 0, w, h); TZ.begin(); const a = S.a, C = Cof(a);
         M.A.textContent = Math.round(a / 180 * 100) + ' %'; M.C.textContent = C.toFixed(0) + ' pF';
         capL(api, S.ans ? ANS[pre.q] || ANS.why : a > 170 ? 'الصفائح الدوارة <b>متداخلة تماماً</b> مع الثابتة: المساحة المتقابلة أكبر ما يمكن فالسعة <b>Cmax</b>، الشكل (a). دوّر المحور ولاحظ السعة.' : a < 12 ? 'الصفائح الدوارة <b>خارج</b> الثابتة تقريباً: المساحة المتقابلة صغيرة جداً فالسعة <b>Cmin</b>، الشكل (b).' : 'بالتدوير تتغير <b>المساحة السطحية المتقابلة</b> للصفائح فتتغير السعة (C ∝ A)، والعازل بين كل صفيحتين هو الهواء. كل صفيحتين متجاورتين متسعة، وجميعها <b>متوازية الربط</b>.');
         ttl(g, 'المتسعة متغيرة السعة ذات الصفائح الدوّارة', w);
@@ -1813,6 +1870,8 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         if (a > 1) { g.fillStyle = 'rgba(74,222,128,.45)'; g.beginPath(); g.moveTo(fx, fy); g.arc(fx, fy, R * 0.93, 0, rad(a)); g.closePath(); g.fill(); H.text(g, 'المساحة المتقابلة', fx + Math.cos(rad(a) / 2) * R * 0.55, fy + Math.sin(rad(a) / 2) * R * 0.55, { s: 11, c: '#052e16' }); }
         g.fillStyle = '#e2e8f0'; g.beginPath(); g.arc(fx, fy, 7, 0, 7); g.fill(); H.text(g, 'محور الدوران', fx, fy - R - 8 < 64 ? fy - 18 : fy - 18, { s: 11.5, c: '#e2e8f0' });
         H.text(g, 'صفائح ثابتة', fx - R - 10, fy + R * 0.5, { s: 12, c: '#fcd34d', a: 'right' }); H.text(g, 'صفائح دوّارة', fx - R - 10, fy - R * 0.5, { s: 12, c: '#c4b5fd', a: 'right' }); 
+        // touch: turn the rotating set about the shaft with the finger (angle swept by the finger = angle turned)
+        TZ.zone(g, 'disc', fx - R, fy - R, 2 * R, 2 * R, { round: true, drag(dx, dy, px, py) { const ax = px - dx - fx, ay = py - dy - fy, bx = px - fx, by = py - fy; if (Math.hypot(ax, ay) > 10 && Math.hypot(bx, by) > 10) dg.move(Math.atan2(ax * by - ay * bx, ax * bx + ay * by) * 180 / Math.PI); }, tap: dg.end, drop: dg.end });
         // side view: interleaved plates = capacitors in parallel
         const sx = w * 0.7, sy = fy - R * 0.1, n = 4, pw = Math.min(120, w * 0.14), ov = pw * a / 180, dy = 20;
         H.text(g, 'منظر جانبي: متسعات متوازية الربط', sx, 112, { s: 13, c: '#e9d5ff' });
@@ -1821,6 +1880,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         for (let i = 0; i < n; i++) { const y1 = sy - dy * n + i * dy * 2 + 4, y2 = y1 + dy; g.fillStyle = '#f5a623'; g.fillRect(xs, y1, pw, 6); g.fillStyle = '#a78bfa'; g.fillRect(rx, y2, pw, 6);
           if (ov > 4) { g.fillStyle = 'rgba(74,222,128,.3)'; g.fillRect(rx, y1 + 6, ov, dy - 6); if (i < n - 1) g.fillRect(rx, y2 + 6, ov, dy - 6); } }
         H.text(g, '+', xs - 22, sy, { s: 18, c: '#fca5a5', w: 900 }); H.text(g, '−', rx + pw + 22, sy, { s: 20, c: '#93c5fd', w: 900 }); H.text(g, 'الهواء عازل بين كل صفيحتين', sx, sy + dy * n + 22, { s: 12, c: '#cbd5e1' }); H.text(g, 'ثابتة', xs - 8, sy - dy * n - 16, { s: 11.5, c: '#fcd34d' }); H.text(g, 'دوّارة', rx + pw + 6, sy - dy * n - 16, { s: 11.5, c: '#c4b5fd' });
+        TZ.zone(g, 'rotor', rx, sy - dy * n - 4, pw + 8, dy * 2 * n + 8, { icon: false, drag(dx) { dg.move(-dx * 180 / pw); }, tap: dg.end, drop: dg.end });
         H.arrow(g, rx + pw + 40, sy + 30, rx + pw + 40 + (S.th < S.a ? 26 : -26), sy + 30, '#facc15', 2, 7);
         g.fillStyle = 'rgba(46,16,101,.85)'; H.rr(g, w / 2 - 110, fy + R + 26, 220, 34, 12); g.fill(); H.text(g, 'C = ' + C.toFixed(0) + ' pF' + (a > 170 ? '  (Cmax)' : a < 12 ? '  (Cmin)' : ''), w / 2, fy + R + 43, { s: 16, c: '#4ade80', dir: 'ltr' });
         const P = H.plot(G, { x0: 0, x1: 180, y0: 0, y1: Cmax * 1.1, xl: 'زاوية التداخل (°)', yl: 'C (pF)', xt: [0, 90, 180] }); P.g.strokeStyle = '#facc15'; P.g.lineWidth = 2; P.g.beginPath(); P.g.moveTo(P.X(0), P.Y(Cmin)); P.g.lineTo(P.X(180), P.Y(Cmax)); P.g.stroke(); P.g.fillStyle = '#4ade80'; P.g.beginPath(); P.g.arc(P.X(a), P.Y(C), 5, 0, 7); P.g.fill();
@@ -1831,12 +1891,14 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   // ================= practical applications shown as phenomena: camera flash, condenser microphone, keyboard key
   // presets: kind:'flash'|'mic'|'key'
   function apps(api, ui, pre) {
+    const TZ = H.touch(api);
     const S = { kind: ['flash', 'mic', 'key'].includes(pre.kind) ? pre.kind : 'flash', t: 0, ans: false, Vc: 0, st: 0, flash: 0, snd: true, f: 2, press: false, p: 0, hist: [] };
     const bs = {}; const r = ui.row();
     [['flash', '📷 المصباح الومضي'], ['mic', '🎤 اللاقطة الصوتية'], ['key', '⌨ مفتاح لوحة المفاتيح']].forEach(([k, t], i) => { bs[k] = ui.button(i < 2 ? r : null, t, i < 2 ? '' : 'wide', () => { S.kind = k; S.hist = []; sync(); }); });
     const bA = ui.button(null, '', 'go wide', () => { if (S.kind === 'flash') { if (S.st === 0) S.st = 1; else if (S.st === 2) { S.st = 0; S.flash = 1; S.Vc = 0; } } else if (S.kind === 'mic') S.snd = !S.snd; else S.press = !S.press; sync(); });
     const bAns = ui.button(null, '📜 الجواب الوزاري', 'gold wide', () => { S.ans = !S.ans; bAns.classList.toggle('on', S.ans); });
     const sF = ui.slider('تردد الصوت (للاقطة الصوتية)', 1, 5, 0.5, S.f, v => v + ' ×', v => { S.f = v; });
+    ui.note(TIP + 'المس مفتاح دائرة المصباح الومضي، أو مصدر الموجات الصوتية، أو مفتاح لوحة المفاتيح (A).');
     const M = ui.meters([['d', 'البعد بين الصفيحتين d'], ['C', 'السعة C'], ['V', 'فرق الجهد ΔV'], ['Q', 'الشحنة Q = C ΔV']]); const G = ui.graph();
     function sync() { Object.keys(bs).forEach(k => bs[k].classList.toggle('on', k === S.kind)); sF.el.style.display = S.kind === 'mic' ? '' : 'none';
       bA.textContent = S.kind === 'flash' ? (S.st === 0 ? '① اشحن المتسعة من بطارية الكاميرا' : S.st === 1 ? '… جارٍ الشحن' : '② التقط الصورة (تفريغ في المصباح)') : S.kind === 'mic' ? (S.snd ? '🔇 أوقف الموجات الصوتية' : '🔊 شغّل الموجات الصوتية') : (S.press ? '⬆ ارفع الإصبع عن المفتاح' : '⬇ اضغط على المفتاح'); }
@@ -1849,7 +1911,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       step(dt) { S.t += dt; if (S.kind === 'flash') { if (S.st === 1) { S.Vc += (300 - S.Vc) * Math.min(1, dt * 1.3); if (S.Vc > 297) { S.Vc = 300; S.st = 2; sync(); } } S.flash = Math.max(0, S.flash - dt * 1.8); }
         S.p += ((S.press ? 1 : 0) - S.p) * Math.min(1, dt * 9); },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); const cx = w / 2;
+        g.clearRect(0, 0, w, h); TZ.begin(); const cx = w / 2;
         let d, C, V, Q;
         if (S.kind === 'flash') {
           C = 200; V = S.Vc; Q = C * V; d = null; const U = 0.5 * C * 1e-6 * V * V;
@@ -1859,7 +1921,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
           const W = Math.min(w - 160, 560), xl = cx - W / 2, xr = cx + W / 2, yT = 128, yB = Math.min(h - 150, 400), xC = cx, ym = (yT + yB) / 2, chg = S.st === 1, fl = S.flash > 0.05;
           wire(g, [[xl, ym - 6], [xl, yT], [xC - 60, yT]], chg ? '#fbbf24' : '#64748b'); wire(g, [[xC + 60, yT], [xr, yT], [xr, ym - 30]], fl ? '#fde047' : '#64748b'); wire(g, [[xr, ym + 30], [xr, yB], [xl, yB], [xl, ym + 6]], '#64748b');
           wire(g, [[xC, yT], [xC, ym - 6]], '#cbd5e1'); wire(g, [[xC, ym + 6], [xC, yB]], '#cbd5e1'); node(g, xC, yB, '#e2e8f0'); node(g, xC - 60, yT, '#e2e8f0'); node(g, xC + 60, yT, '#e2e8f0'); node(g, xC, yT, '#e2e8f0');
-          wire(g, [[xC, yT], chg ? [xC - 60, yT] : fl ? [xC + 60, yT] : [xC + (S.st === 2 ? 10 : -10), yT - 36]], '#4ade80', 3.4);
+          wire(g, [[xC, yT], chg ? [xC - 60, yT] : fl ? [xC + 60, yT] : [xC + (S.st === 2 ? 10 : -10), yT - 36]], '#4ade80', 3.4); TZ.zone(g, 'sw', xC - 34, yT - 46, 68, 52, { tap() { bA.click(); } });
           H.battery(g, xl, ym, false, '#fde68a'); H.text(g, 'بطارية الكاميرا', xl, ym + 34, { s: 12, c: '#cbd5e1' }); H.text(g, '+', xl + 24, ym - 14, { s: 15, c: '#fca5a5' });
           H.capSym(g, xC, ym, false, '#c4b5fd'); H.text(g, 'متسعة', xC - 30, ym, { s: 12.5, c: '#e9d5ff', a: 'right' });
           if (V > 20) { g.globalAlpha = V / 300; H.text(g, '+ + +', xC, ym - 18, { s: 12, c: '#fca5a5' }); H.text(g, '− − −', xC, ym + 17, { s: 13, c: '#93c5fd' }); g.globalAlpha = 1; }
@@ -1879,7 +1941,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
           ttl(g, 'المتسعة في اللاقطة الصوتية (microphone)', w);
           const cy = Math.min(h * 0.4, 270), hp = 200, xF = cx + 70, xM = xF - 60 - (d - d0) * 2.2;
           for (let i = 0; i < 5; i++) { const ph = ((S.t * S.f * 0.64 + i / 5) % 1), x = cx - 330 + ph * (xM - (cx - 330)) ; if (S.snd) { g.strokeStyle = `rgba(125,211,252,${0.75 * (1 - ph * 0.5)})`; g.lineWidth = 3; g.beginPath(); g.arc(cx - 350, cy, x - (cx - 350), -0.42, 0.42); g.stroke(); } }
-          H.text(g, 'موجات صوتية', cx - 290, cy + hp / 2 + 10, { s: 12.5, c: '#7dd3fc' });
+          H.text(g, 'موجات صوتية', cx - 290, cy + hp / 2 + 10, { s: 12.5, c: '#7dd3fc' }); TZ.zone(g, 'snd', Math.max(6, cx - 350), cy - 45, 90, 90, { round: true, tap() { bA.click(); } });
           g.strokeStyle = '#f5a623'; g.lineWidth = 6; g.beginPath(); g.moveTo(xF - 60, cy - hp / 2); g.quadraticCurveTo(xF - 60 - (d - d0) * 4.4, cy, xF - 60, cy + hp / 2); g.stroke(); H.text(g, 'صفيحة مرنة حرة الحركة', xF - 72, cy - hp / 2 - 16, { s: 12.5, c: '#fcd34d', a: 'right' });
           g.fillStyle = '#7c3aed'; g.fillRect(xF, cy - hp / 2, 12, hp); g.strokeStyle = '#ddd6fe'; g.lineWidth = 1; g.strokeRect(xF, cy - hp / 2, 12, hp); H.text(g, 'صفيحة صلبة ثابتة', xF + 2, cy - hp / 2 - 16, { s: 12.5, c: '#c4b5fd', a: 'left' });
           H.arrow(g, (xM + xF) / 2, cy + hp / 2 + 14, xM + 3, cy + hp / 2 + 14, '#e9d5ff', 1.2, 6); H.arrow(g, (xM + xF) / 2, cy + hp / 2 + 14, xF - 2, cy + hp / 2 + 14, '#e9d5ff', 1.2, 6); H.text(g, 'd', (xM + xF) / 2, cy + hp / 2 + 28, { s: 13, c: '#e9d5ff', dir: 'ltr' });
@@ -1892,7 +1954,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
           g.fillStyle = '#334155'; H.rr(g, cx - 260, yBase + 8, 520, 26, 6); g.fill(); H.text(g, 'قاعدة المفتاح', cx - 200, yBase + 21, { s: 12, c: '#cbd5e1' });
           g.fillStyle = '#7c3aed'; g.fillRect(cx - kw / 2, yBase, kw, 8); H.text(g, 'صفيحة ثابتة', cx + kw / 2 + 44, yBase + 2, { s: 12, c: '#c4b5fd', a: 'left' });
           g.fillStyle = '#f5a623'; g.fillRect(cx - kw / 2, yMov - 8, kw, 8); H.text(g, 'صفيحة متحركة', cx + kw / 2 + 44, yMov - 6, { s: 12, c: '#fcd34d', a: 'left' });
-          g.fillStyle = '#e2e8f0'; g.fillRect(cx - 14, yMov - 52, 28, 44); g.fillStyle = S.p > 0.5 ? '#4ade80' : '#f8fafc'; H.rr(g, cx - 62, yMov - 108, 124, 58, 12); g.fill(); g.strokeStyle = '#475569'; g.lineWidth = 2; g.stroke(); H.text(g, 'A', cx, yMov - 78, { s: 30, c: '#1e1b4b', dir: 'ltr' });
+          g.fillStyle = '#e2e8f0'; g.fillRect(cx - 14, yMov - 52, 28, 44); g.fillStyle = S.p > 0.5 ? '#4ade80' : '#f8fafc'; H.rr(g, cx - 62, yMov - 108, 124, 58, 12); g.fill(); g.strokeStyle = '#475569'; g.lineWidth = 2; g.stroke(); H.text(g, 'A', cx, yMov - 78, { s: 30, c: '#1e1b4b', dir: 'ltr' }); TZ.zone(g, 'key', cx - 62, yMov - 108, 124, 58, { tap() { bA.click(); } });
           g.strokeStyle = '#94a3b8'; g.lineWidth = 2; [-1, 1].forEach(sg => { g.beginPath(); const x = cx + sg * (kw / 2 + 24); for (let i = 0; i <= 8; i++) { const y = yMov - 4 + (yBase - yMov + 4) * i / 8; g.lineTo(x + (i % 2 ? 9 : -9), y); } g.stroke(); });
           const nl = Math.round(3 + 6 * S.p); for (let i = 0; i < nl; i++) { const x = cx - kw / 2 + (i + 0.5) * kw / nl; H.arrow(g, x, yMov + 2, x, yBase - 2, '#fde68a', 1.3, 6); }
           H.arrow(g, cx - kw / 2 - 60, (yMov + yBase) / 2, cx - kw / 2 - 60, yMov, '#e9d5ff', 1.2, 6); H.arrow(g, cx - kw / 2 - 60, (yMov + yBase) / 2, cx - kw / 2 - 60, yBase, '#e9d5ff', 1.2, 6); H.text(g, 'd', cx - kw / 2 - 74, (yMov + yBase) / 2, { s: 14, c: '#e9d5ff', dir: 'ltr' });
@@ -1905,6 +1967,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
 
 
   function sphere(api, ui, pre) {
+    const TZ = H.touch(api);
     const K = 9e9, EBD = 3e6;
     const S = { r: pre.r ?? 10, Q: 0, add: false, spark: 0, t: 0, hist: [], n: 0, ans: false, bolt: null, pulse: 0, rod: 0 };
     const air = Array.from({ length: 70 }, () => ({ a: Math.random() * 6.283, d: 1.15 + Math.random() * 1.6, s: Math.random() * 6.283 }));
@@ -1912,7 +1975,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const bAdd = ui.button(r1, '➕ أضف شحنة باستمرار', 'go', () => { S.add = !S.add; sync(); });
     ui.button(r1, '+ دفعة شحنة', '', () => { S.Q += 0.25e-6; S.pulse = 0.5; });
     const r2 = ui.row();
-    ui.button(r2, '⏚ فرّغ الكرة', '', () => { S.Q = 0; S.add = false; S.hist = []; S.n = 0; sync(); });
+    const bDis = ui.button(r2, '⏚ فرّغ الكرة', '', () => { S.Q = 0; S.add = false; S.hist = []; S.n = 0; sync(); });
     const bAns = ui.button(r2, '📜 الجواب الوزاري', '', () => { S.ans = !S.ans; bAns.classList.toggle('on', S.ans); });
     bAns.style.cssText += ';background:linear-gradient(#ffd27a,#f5a623);color:#2e1065;font-weight:800';
     function sync() { bAdd.textContent = S.add ? '⏸ أوقف الإضافة' : '➕ أضف شحنة باستمرار'; }
@@ -1920,6 +1983,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const M = ui.meters([['Q', 'الشحنة Q'], ['V', 'الجهد V = kQ/r'], ['E', 'المجال عند السطح E = kQ/r²'], ['M', 'أقصى شحنة قبل التفريغ'], ['N', 'عدد مرات التفريغ', 1]]);
     const G = ui.graph();
     ui.note('الخط الأحمر في الرسم = حد انهيار الهواء (3 MV/m). كلما صغر نصف القطر r حصلت الشرارة بشحنة أقل.');
+    ui.note(TIP + 'المس ساق مصدر الشحنة لتلامس الكرة وتشحنها (ومرة أخرى لإبعادها)، والمس الكرة نفسها لتفريغها.');
     const Qmax = () => EBD * Math.pow(S.r / 100, 2) / K;
     function bolt(cx, cy, R) {
       const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.6, pts = [[cx + R * Math.cos(a), cy + R * Math.sin(a)]];
@@ -1938,7 +2002,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         S.hist.push([S.t, K * S.Q / Math.pow(S.r / 100, 2) / 1e6]); while (S.hist.length && S.hist[0][0] < S.t - 15) S.hist.shift();
       },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); TZ.begin();
         const cx = w * 0.46, cy = h * 0.46, R = 24 + S.r * 3.2, V = K * S.Q / (S.r / 100), E = K * S.Q / Math.pow(S.r / 100, 2), q = Math.min(1.05, E / EBD);
         // flash
         if (S.spark > 0.6) { g.fillStyle = 'rgba(191,219,254,' + ((S.spark - 0.6) * 0.9) + ')'; g.fillRect(0, 0, w, h); }
@@ -1962,12 +2026,14 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         g.save(); g.lineCap = 'round'; g.strokeStyle = '#a16207'; g.lineWidth = 9; g.beginPath(); g.moveTo(24, cy - 70); g.lineTo(rx, cy - 8); g.stroke();
         g.strokeStyle = '#cbd5e1'; g.lineWidth = 4; g.beginPath(); g.moveTo(rx, cy - 8); g.lineTo(rx + 26 * S.rod + 4, cy - 4); g.stroke(); g.restore();
         H.text(g, 'مصدر الشحنة', 70, cy - 92, { s: 12, c: '#fbbf24' });
+        { const zx = Math.max(8, rx - 112); TZ.zone(g, 'rod', zx, cy - 52, rx + 20 - zx, 58, { tap() { bAdd.click(); } }); }
         if (S.rod > 0.6 && !S.spark) for (let k = 0; k < 3; k++) { const f = ((S.t * 1.6 + k / 3) % 1), x = 24 + (rx + 26 - 24) * f, y = cy - 70 + 66 * f; H.text(g, '+', x, y, { s: 14, c: '#f87171', w: 900 }); }
         // sphere
         const gr = g.createRadialGradient(cx - R / 3, cy - R / 3, R / 8, cx, cy, R); gr.addColorStop(0, '#f8fafc'); gr.addColorStop(0.55, '#cbd5e1'); gr.addColorStop(1, '#475569');
         g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
         const n = Math.round(Math.min(32, q * 32));
         for (let i = 0; i < n; i++) { const a = i / n * 6.283; H.text(g, '+', cx + (R - 9) * Math.cos(a), cy + (R - 9) * Math.sin(a), { s: 13, c: '#dc2626', w: 900 }); }
+        TZ.zone(g, 'sph', cx - R, cy - R, 2 * R, 2 * R, { round: true, tap() { bDis.click(); } });
         if (n > 4) { g.fillStyle = 'rgba(15,23,42,.75)'; H.rr(g, cx - 120, 64, 240, 26, 13); g.fill(); H.text(g, 'الشحنة تتوزع على السطح الخارجي للكرة', cx, 77, { s: 12, c: '#fca5a5' }); }
         // spark
         if (S.spark > 0) { if (!S.bolt) S.bolt = bolt(cx, cy, R); const al = Math.min(1, S.spark / 0.5);
@@ -2004,6 +2070,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   // ---------------- fig (2): two isolated conductors carrying +Q and −Q, separated by an insulator = a capacitor
   // steps: ① charge from a source (Q = CΔV) ② disconnect: charge stays stored ③ connect a lamp: stored energy is released
   function pair(api, ui, pre) {
+    const TZ = H.touch(api);
     const K = 9e9, A = 0.06, KM = { air: 1, glass: 5.6, mica: 6 };
     const S = { D: pre.D ?? 40, V0: pre.V ?? 12000, Q: pre.Q ?? 0, sw: pre.sw || 'open', med: pre.med || 'air', t: 0, flow: 0, lamp: 0, hist: [], ans: false, e: [] };
     const r1 = ui.row(); const bs = {};
@@ -2015,11 +2082,12 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     function setSw(k) { S.sw = k; Object.keys(bs).forEach(x => bs[x].classList.toggle('on', x === k)); }
     setSw(S.sw);
     ui.slider('فرق جهد المصدر', 2000, 20000, 500, S.V0, v => (v / 1000).toFixed(1) + ' kV', v => S.V0 = v);
-    ui.slider('البعد بين مركزي الموصلين', 16, 80, 1, S.D, v => v + ' cm', v => S.D = v);
-    ui.select('المادة العازلة بينهما', [['air', 'هواء (k ≈ 1)'], ['glass', 'زجاج (k = 5.6)'], ['mica', 'مايكا (k = 6)']], S.med, v => S.med = v);
+    const sD = ui.slider('البعد بين مركزي الموصلين', 16, 80, 1, S.D, v => v + ' cm', v => S.D = v), dgD = dragSl(sD, 16, 80, 1), MED = ['air', 'glass', 'mica'];
+    const selM = ui.select('المادة العازلة بينهما', [['air', 'هواء (k ≈ 1)'], ['glass', 'زجاج (k = 5.6)'], ['mica', 'مايكا (k = 6)']], S.med, v => S.med = v);
     const M = ui.meters([['Q', 'شحنة كل موصل ±Q'], ['V', 'فرق الجهد ΔV'], ['C', 'السعة C = Q/ΔV'], ['U', 'الطاقة PE = ½QΔV']]);
     const G = ui.graph();
     ui.note('الرسم: <b>Q مقابل ΔV</b> خط مستقيم يمر بنقطة الأصل، ميله هو السعة C. قرّب الموصلين أو ضع عازلاً فيزداد الميل.');
+    ui.note(TIP + 'اسحب أحد الموصلين لتقريبهما أو إبعادهما، والمس العنصر أسفل الدائرة (مصدر ← مفتوحة ← مصباح)، والمس اسم العازل لتبديله.');
     const C = () => KM[S.med] / (2 * K * (1 / A - 1 / (S.D / 100)));
     return {
       step(dt) {
@@ -2032,12 +2100,13 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         if (S.Q > 1e-12 || S.hist.length) { const last = S.hist[S.hist.length - 1]; if (!last || Math.abs(last[0] - V) > 60 || Math.abs(last[1] - S.Q) > 1e-10) S.hist.push([V, S.Q]); if (S.hist.length > 400) S.hist.shift(); }
       },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); TZ.begin();
         const c = C(), V = S.Q / c, U = 0.5 * S.Q * V, qn = Math.min(1, S.Q / 120e-9);
         const cy = h * 0.40, R = 50, sep = 150 + S.D * 4.2, xp = w / 2 - sep / 2, xn = w / 2 + sep / 2, by = Math.min(h - 70, cy + R + 175);
         // dielectric
         if (S.med !== 'air') { g.fillStyle = S.med === 'glass' ? 'rgba(125,211,252,.16)' : 'rgba(253,230,138,.14)'; H.rr(g, xp + R + 8, cy - 85, sep - 2 * R - 16, 170, 12); g.fill(); g.strokeStyle = 'rgba(255,255,255,.25)'; g.stroke(); }
         H.text(g, S.med === 'air' ? 'عازل (هواء)' : S.med === 'glass' ? 'عازل (زجاج)' : 'عازل (مايكا)', w / 2, cy - 100, { s: 14, c: '#e9d5ff' });
+        TZ.zone(g, 'med', w / 2 - 58, cy - 122, 116, 44, { icon: false, tap() { selM.set(MED[(MED.indexOf(S.med) + 1) % 3]); } });
         // energy glow between the conductors
         if (U > 1e-9) { const a = Math.min(0.45, U / 4e-4 * 0.45 + 0.05), gr = g.createRadialGradient(w / 2, cy, 5, w / 2, cy, sep / 2); gr.addColorStop(0, `rgba(250,204,21,${a})`); gr.addColorStop(1, 'rgba(250,204,21,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(w / 2, cy, sep / 2 - R, 80, 0, 0, 7); g.fill(); }
         // field lines from + to −
@@ -2073,6 +2142,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
           g.strokeStyle = L > 0.02 ? '#f59e0b' : '#94a3b8'; g.beginPath(); g.moveTo(mid - 16, by); g.lineTo(mid - 7, by - 20); g.lineTo(mid + 7, by - 20); g.lineTo(mid + 16, by); g.stroke();
           H.text(g, L > 0.05 ? 'المصباح يتوهج: الطاقة المختزنة تتحرر' : 'مصباح', mid, by + 38, { s: 13, c: '#fde68a' });
         }
+        TZ.zone(g, 'el', mid - 48, by - 42, 96, 58, { icon: false, tap() { setSw(S.sw === 'conn' ? 'open' : S.sw === 'open' && S.Q > 1e-11 ? 'lamp' : 'conn'); } });
         // electrons moving in the wires
         const path = [[xp - R, cy], [wl, cy], [wl, by], [mid, by], [wr, by], [wr, cy], [xn + R, cy]], segL = []; let tot = 0;
         for (let i = 1; i < path.length; i++) { const l = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); segL.push(l); tot += l; }
@@ -2085,6 +2155,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         for (let i = 0; i < n; i++) { const a = (i / Math.max(1, n - 1) - 0.5) * 2.4; H.text(g, '+', xp + (R - 11) * Math.cos(a), cy + (R - 11) * Math.sin(a), { s: 16, c: '#b91c1c', w: 900 }); }
         for (let i = 0; i < n; i++) { const a = Math.PI + (i / Math.max(1, n - 1) - 0.5) * 2.4; H.text(g, '−', xn + (R - 11) * Math.cos(a), cy + (R - 11) * Math.sin(a), { s: 18, c: '#e0e7ff', w: 900 }); }
         H.text(g, '+Q', xp, cy - R - 16, { s: 17, c: '#fca5a5', dir: 'ltr' }); H.text(g, '−Q', xn, cy - R - 16, { s: 17, c: '#c4b5fd', dir: 'ltr' });
+        TZ.zone(g, 'sp', xp - R, cy - R, 2 * R, 2 * R, { round: true, drag(dx) { dgD.move(-dx / 2.1); }, tap: dgD.end, drop: dgD.end }); TZ.zone(g, 'sn', xn - R, cy - R, 2 * R, 2 * R, { round: true, drag(dx) { dgD.move(dx / 2.1); }, tap: dgD.end, drop: dgD.end });
         // graph Q vs ΔV
         const qTop = Math.max(c * 20000 * 1.1, S.Q * 1.25);
         const P = H.plot(G, { x0: 0, x1: 20, y0: 0, y1: qTop * 1e9, xl: 'ΔV (kV)', yl: 'Q (nC)', xt: [0, 5, 10, 15, 20] });
@@ -2102,6 +2173,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
 
   // ---------------- fig (3): the three geometric shapes of capacitors + a draggable test charge that measures E
   function types(api, ui, pre) {
+    H.touch(api); // clears the touch zones of a previous mode (this mode keeps its own pointer handlers for the test charge)
     const S = { kind: pre.kind || 'plates', q: 0, qT: pre.q ?? 0.8, t: 0, pr: null, ans: false, W: 800, H: 600 };
     const r = ui.row(); const bs = {};
     [['plates', '(a) صفيحتان متوازيتان'], ['cyl', '(b) أسطوانتان متمركزتان'], ['sph', '(c) كرتان متمركزتان']].forEach(([k, t]) => { bs[k] = ui.button(r, t, '', () => { S.kind = k; S.pr = null; sync(); }); });
@@ -2179,6 +2251,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   }
   // ---------------- page 2 (fig 4): parallel-plate capacitor charged by a battery; charges on facing surfaces; uniform field; Q ∝ ΔV
   function plate(api, ui, pre) {
+    const TZ = H.touch(api);
     const A = 0.02, S = { V0: pre.V ?? 60, d: pre.d ?? 4, Q: 0, on: pre.on ?? false, edge: pre.edge ?? false, cmp: false, focus: pre.focus || 'charge', ans: false, t: 0, e: [], hist: [] };
     const r1 = ui.row();
     const bK = ui.button(r1, '', 'go', () => { S.on = !S.on; sync(); });
@@ -2190,7 +2263,8 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     function sync() { bK.textContent = S.on ? '⏸ افتح المفتاح K' : '① أغلق المفتاح K (اشحن)'; bE.classList.toggle('on', S.edge); bC.classList.toggle('on', S.cmp); }
     sync();
     ui.slider('فرق جهد البطارية ΔV', 0, 120, 5, S.V0, v => v + ' V', v => S.V0 = v);
-    ui.slider('البعد بين الصفيحتين d', 1, 30, 1, S.d, v => v + ' mm', v => S.d = v);
+    const sD = ui.slider('البعد بين الصفيحتين d', 1, 30, 1, S.d, v => v + ' mm', v => S.d = v), dgD = dragSl(sD, 1, 30, 1);
+    ui.note(TIP + 'المس المفتاح (K) لإغلاقه أو فتحه، واسحب إحدى الصفيحتين لتغيير البعد d.');
     const M = ui.meters([['P', 'شحنة الصفيحة الموجبة'], ['N', 'شحنة الصفيحة السالبة'], ['Z', 'صافي الشحنة على الصفيحتين', 1], ['V', 'فرق الجهد ΔV'], ['E', 'المجال E = ΔV/d'], ['C', 'السعة C = Q/ΔV', 1]]);
     const G = ui.graph();
     const Cf = () => EPS * A / (S.d / 1000);
@@ -2204,7 +2278,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         if (S.Q > 0 && (!last || Math.abs(last[0] - V) > 1)) { S.hist.push([V, S.Q]); if (S.hist.length > 300) S.hist.shift(); }
       },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); TZ.begin();
         const c = Cf(), V = S.Q / c, E = V / (S.d / 1000), q = S.Q > 1e-13 ? Math.min(1, Math.sqrt(E / 30e3)) : 0;
         const cx = w / 2, cy = h * 0.40, hp = Math.min(250, h * 0.42), sk = 22, gap = 120 + S.d * 8, x1 = cx - gap / 2, x2 = cx + gap / 2, by = Math.min(h - 80, cy + hp / 2 + 120);
         // field lines (uniform in the middle, bulging at the edges)
@@ -2219,6 +2293,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         // plates (perspective like fig 4)
         const plt = (x, col, edgeCol) => { g.fillStyle = col; g.beginPath(); g.moveTo(x - 12, cy - hp / 2 + sk); g.lineTo(x + 12, cy - hp / 2 - sk); g.lineTo(x + 12, cy + hp / 2 - sk); g.lineTo(x - 12, cy + hp / 2 + sk); g.closePath(); g.fill(); g.strokeStyle = edgeCol; g.lineWidth = 1.5; g.stroke(); };
         plt(x1, '#f5a623', '#8a5200'); plt(x2, '#7c3aed', '#2e1065');
+        TZ.zone(g, 'p1', x1 - 22, cy - hp / 2, 44, hp, { icon: false, drag(dx) { dgD.move(-dx / 4); }, tap: dgD.end, drop: dgD.end }); TZ.zone(g, 'p2', x2 - 22, cy - hp / 2, 44, hp, { drag(dx) { dgD.move(dx / 4); }, tap: dgD.end, drop: dgD.end });
         // charges on the FACING surfaces + attraction ticks
         const nc = Math.round(q * 9);
         for (let i = 0; i < nc; i++) { const y = cy - hp / 2 + 22 + i * (hp - 44) / Math.max(1, nc - 1); H.text(g, '+', x1 + 20, y, { s: 16, c: '#fecaca', w: 900 }); H.text(g, '−', x2 - 20, y, { s: 18, c: '#e0e7ff', w: 900 }); }
@@ -2237,7 +2312,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         // switch
         g.fillStyle = '#cbd5e1'; g.beginPath(); g.arc(wl, by - 40, 4, 0, 7); g.arc(wl, by, 4, 0, 7); g.fill();
         g.strokeStyle = S.on ? '#4ade80' : '#cbd5e1'; g.lineWidth = 3; g.beginPath(); g.moveTo(wl, by); g.lineTo(S.on ? wl : wl - 26, by - 38); g.stroke();
-        H.text(g, 'K', wl - 26, by - 20, { s: 14, c: '#e2e8f0', dir: 'ltr' });
+        H.text(g, 'K', wl - 26, by - 20, { s: 14, c: '#e2e8f0', dir: 'ltr' }); TZ.zone(g, 'K', wl - 42, by - 46, 54, 52, { icon: false, tap() { bK.click(); } });
         // battery
         g.strokeStyle = '#fde68a'; g.lineWidth = 4; g.beginPath(); g.moveTo(cx - 10, by - 22); g.lineTo(cx - 10, by + 22); g.stroke(); g.lineWidth = 8; g.beginPath(); g.moveTo(cx + 10, by - 12); g.lineTo(cx + 10, by + 12); g.stroke();
         H.text(g, '+', cx - 24, by - 26, { s: 16, c: '#f87171' }); H.text(g, '−', cx + 24, by - 26, { s: 18, c: '#93c5fd' });
@@ -2271,6 +2346,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   }
   // ---------------- page 3-4 (figs 6, 7, 8-a, 8-b, 8-c, 9): polar and non-polar dielectrics at molecular level
   function diel(api, ui, pre) {
+    const TZ = H.touch(api);
     const S = { kind: pre.kind || 'polar', inF: pre.inF ?? false, s: pre.inF ? 1 : 0, surf: pre.surf ?? false, sv: 0, ans: false, t: 0 };
     const cols = 6, rows = 7, mol = [];
     for (let i = 0; i < cols * rows; i++) mol.push({ th: Math.random() * 6.283, ph: Math.random() * 6.283, w: 0.6 + Math.random() });
@@ -2283,12 +2359,13 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const bAns = ui.button(null, '📜 الجواب الوزاري', 'gold wide', () => { S.ans = !S.ans; bAns.classList.toggle('on', S.ans); });
     function sync() { bk.polar.classList.toggle('on', S.kind === 'polar'); bk.np.classList.toggle('on', S.kind === 'np'); bIn.textContent = S.inF ? '⬅ أخرجه من المجال' : '➡ أدخله بين صفيحتي متسعة مشحونة'; bSf.classList.toggle('on', S.surf); }
     sync();
+    ui.note(TIP + 'المس اللوح العازل لإدخاله بين صفيحتي المتسعة المشحونة أو إخراجه.');
     const M = ui.meters([['K', 'ثابت العزل k'], ['E', 'مجال الصفيحتين E'], ['D', 'مجال العازل Ed (معاكس)'], ['F', 'المجال المحصل Ek = E − Ed = E/k']]);
     const E0 = 60e3;
     return {
       step(dt) { S.t += dt; S.s += ((S.inF ? 1 : 0) - S.s) * Math.min(1, dt * 1.8); S.sv += ((S.surf ? 1 : 0) - S.sv) * Math.min(1, dt * 3); },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); TZ.begin();
         const k = S.kind === 'polar' ? 80 : 5.6, s = S.s, cx = w / 2, cy = h * 0.45, sw = Math.min(300, w * 0.3), sh = Math.min(330, h * 0.6);
         const gap = sw + 120, x1 = cx - gap / 2 - (1 - s) * w * 0.35, x2 = cx + gap / 2 + (1 - s) * w * 0.35;
         // plates slide in from the sides
@@ -2305,6 +2382,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         g.fillStyle = S.kind === 'polar' ? 'rgba(125,211,252,.16)' : 'rgba(226,232,240,.14)'; H.rr(g, cx - sw / 2, cy - sh / 2, sw, sh, 14); g.fill();
         g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.5; g.stroke();
         H.text(g, S.kind === 'polar' ? 'عازل قطبي (ماء نقي)' : 'عازل غير قطبي (زجاج)', cx, cy + sh / 2 + 22, { s: 14, c: '#e0f2fe' });
+        TZ.zone(g, 'slab', cx - sw / 2, cy - sh / 2, sw, sh, { tap() { bIn.click(); } });
         // molecules
         const dx = sw / cols, dy = sh / rows;
         mol.forEach((m, i) => {
@@ -2373,6 +2451,12 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   }
   function capHeight(api) { const c = api.view.querySelector('.ph-cap'); return c && c.style.display !== 'none' ? c.offsetHeight + 16 : 0; }
   let ASM = null, CAPLOCK = null, CAPGEN = 0;
+  // direct touch on the parts of the experiment (PHYS.H.touch): zones are registered while drawing, never while the circuit is being assembled (step ②)
+  let TT = null;
+  const tz = (g, id, x, y, w, h, o) => { if (TT && !ASM) TT.zone(g, id, x, y, w, h, o); };
+  const held = id => !!(TT && TT.act && TT.act.id === id);
+  const swZone = (g, id, x0, y, x1, fn, o) => tz(g, id, Math.min(x0, x1) - 8, y - 36, Math.abs(x1 - x0) + 16, 46, Object.assign({ tap: fn }, o || {})); // knife switch drawn by swDraw
+  const TH = t => '<br>👆 <b>' + t + '</b>';
   const SIGN = { w: 464, h: 140 }; // the teacher's name sign covers the top-left corner of the lab view: nothing is drawn there
   function capper(api) { let last = null, gen = -1; return s => { if (CAPLOCK != null) s = CAPLOCK; if (s !== last || gen !== CAPGEN) { last = s; gen = CAPGEN; api.cap(s); } }; }
 
@@ -2665,8 +2749,10 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     create(api, ui, mode, pre) {
       pre = pre || {}; ASM = null; CAPLOCK = null; CAPGEN++; hideAns(api);
       const f = { faraday, rod, eddy, gen, motor, trans, mutual, self, act1, lenz, iron, flux, loop, pull, induc }[mode] || faraday;
+      TT = H.touch ? H.touch(api) : null;
       const inst = f(api, ui, pre), mk = ui.row(), panel = mk.parentNode; panel.removeChild(mk);
       goldBtn(api, panel, ansText(pre, mode));
+      if (TT) { const T = TT, d0 = inst.draw; inst.draw = function (g, w, h) { T.begin(); return d0.call(inst, g, w, h); }; }
       return inst;
     },
   });
@@ -2684,7 +2770,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const Rt = () => 10 + 0.04 * S.N;
     const roll = Roll(6);
     S.p = S.mo === 'in' ? P0 : S.mo === 'out' ? P1 : PS; if (S.both) S.p = -0.07;
-    ui.select('القطب المواجه للملف', [['N', 'القطب الشمالي N'], ['S', 'القطب الجنوبي S']], S.pole, v => { S.pole = v; });
+    const selPole = ui.select('القطب المواجه للملف', [['N', 'القطب الشمالي N'], ['S', 'القطب الجنوبي S']], S.pole, v => { S.pole = v; });
     ui.slider('سرعة المغناطيس v', 0, 3, 0.1, S.sp, v => (v * 10).toFixed(0) + ' cm/s', v => { S.sp = v; });
     ui.slider('عدد لفات الملف N', 50, 500, 10, S.N, v => v + ' لفة', v => { S.N = v; });
     const r = ui.row(); const bs = {};
@@ -2695,11 +2781,14 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     setMo(S.mo);
     const M = ui.meters([['phi', 'الفيض لكل لفة Φ'], ['lam', 'الفيض الكلي NΦ'], ['emf', 'ε المحتثة'], ['I', 'التيار المحتث I'], ['R', 'مقاومة الدائرة'], ['v', 'سرعة الحركة النسبية']]);
     const G = ui.graph();
-    ui.note('<b>السؤال الوزاري:</b> ما العامل الأساسي لتوليد التيار المحتث؟ ← <b>تغير الفيض المغناطيسي لوحدة الزمن</b> ΔΦ/Δt. جرّب: سرعة أكبر أو لفات أكثر ← ε أكبر، المغناطيس ساكن ← لا تيار، عكس القطب أو عكس الحركة ← ينعكس اتجاه التيار. <b>قانون لنز:</b> القطب المتولد في وجه الملف يعاكس الحركة دائماً (تنافر عند التقريب، تجاذب عند الإبعاد).');
+    ui.note('<b>السؤال الوزاري:</b> ما العامل الأساسي لتوليد التيار المحتث؟ ← <b>تغير الفيض المغناطيسي لوحدة الزمن</b> ΔΦ/Δt. جرّب: سرعة أكبر أو لفات أكثر ← ε أكبر، المغناطيس ساكن ← لا تيار، عكس القطب أو عكس الحركة ← ينعكس اتجاه التيار. <b>قانون لنز:</b> القطب المتولد في وجه الملف يعاكس الحركة دائماً (تنافر عند التقريب، تجاذب عند الإبعاد).' + (S.both ? '' : TH('يمكنك سحب المغناطيس بإصبعك مباشرة على الرسم، ولمسه لقلب قطبيه.')));
     function step(dt) {
       S.t += dt; let v = 0; if (S.both) S.sh = (S.sh + dt * 45) % 150;
       if (S.mo === 'in') { if (S.p < P1) { v = S.sp * 0.1; S.p = Math.min(P1, S.p + v * dt); } else { S.hold += dt; if (S.hold > 1.8) { S.p = P0; S.hold = 0; } } }
       else if (S.mo === 'out') { if (S.p > P0) { v = -S.sp * 0.1; S.p = Math.max(P0, S.p + v * dt); } else { S.hold += dt; if (S.hold > 1.8) { S.p = P1; S.hold = 0; } } }
+      // magnet moved by the finger: its speed is the measured hand speed (limited to the slider's maximum 30 cm/s)
+      if (S.mo === 'still' && !S.both) { let vr = 0; if (S.dq && dt > 0) { const p0 = S.p; S.p = clamp(S.p + S.dq, P0, P1); vr = clamp((S.p - p0) / dt, -0.3, 0.3); } S.vh = (S.vh || 0) + (vr - (S.vh || 0)) * Math.min(1, dt * 16); if (Math.abs(S.vh) > 0.004) v = S.vh; } else S.vh = 0;
+      S.dq = 0;
       const h = 2e-4; S.dl = S.N * (phiAvg(S.p + h) - phiAvg(S.p - h)) / (2 * h);
       S.v = v; S.emf = -S.dl * v; S.I = S.emf / Rt(); S.lam = S.N * phiAvg(S.p);
       S.Ish += (S.I - S.Ish) * Math.min(1, dt * 14);
@@ -2719,6 +2808,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       if (S.pole === 'N') glowField(g, mx0, cy, mx1, cy, mh, 0.9, S.t); else glowField(g, mx1, cy, mx0, cy, mh, 0.9, S.t);
       if (Inorm > 0.06) { if (dldI > 0) glowField(g, X(LC), cy, X(0), cy, ry * 0.8, Inorm * 0.8, S.t, { col: '110,231,183', noInner: true, n: 3 }); else glowField(g, X(0), cy, X(LC), cy, ry * 0.8, Inorm * 0.8, S.t, { col: '110,231,183', noInner: true, n: 3 }); }
       magnet(g, mxL, mxR, cy, mh, (S.pole === 'N') !== mir ? 'S' : 'N', k);
+      if (!S.both) { const zh = Math.max(mh, 22); tz(g, 'mag', mxL, cy - zh, mxR - mxL, 2 * zh, { drag(dx) { if (S.mo !== 'still') setMo('still'); S.dq = (S.dq || 0) + sx * dx / ppm; }, tap() { selPole.set(S.pole === 'N' ? 'S' : 'N'); } }); }
       solenoidFront(g, cL, cR, cy, ry, nTv, { core: false, on: Inorm });
       // induced current arrows on the front arcs (B_ind points toward the magnet when the flux grows)
       const dld = -S.emf, upA = (dld > 0) !== mir; // dλ/dt
@@ -2778,12 +2868,17 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       sb.a = ui.button(rs, '(a) فصل الشحنات', '', () => setSub('a')); sb.b = ui.button(rs, '(b) ينشأ مجال كهربائي', '', () => setSub('b')); sb.c = ui.button(null, '(c) اتزان القوتين FE = FB', 'wide', () => setSub('c')); setSub(S.sub); }
     const M = ui.meters([['e', 'ε = vBℓ'], ['I', 'التيار المحتث I = ε/R'], ['F', 'القوة المغناطيسية F = BIL'], ['P', 'القدرة المتبددة I²R'], ['v', 'السرعة v'], ['x', 'قوة السحب / τ']]);
     const G = ui.graph();
-    ui.note('<b>تذكّر:</b> ε<sub>motional</sub> = B L v (v ⊥ B). القوة المغناطيسية على الساق F = B I L = B²L²v/R <b>تعاكس اتجاه السرعة دائماً</b> (لنز)، لذا يلزم بذل شغل بقوة ساحبة F<sub>pull</sub> = F<sub>B</sub> للمحافظة على سرعة ثابتة، وهذا الشغل يتحول إلى طاقة كهربائية P = F v = I²R. إذا تُركت الساق حرة تتباطأ وتقف.');
+    ui.note('<b>تذكّر:</b> ε<sub>motional</sub> = B L v (v ⊥ B). القوة المغناطيسية على الساق F = B I L = B²L²v/R <b>تعاكس اتجاه السرعة دائماً</b> (لنز)، لذا يلزم بذل شغل بقوة ساحبة F<sub>pull</sub> = F<sub>B</sub> للمحافظة على سرعة ثابتة، وهذا الشغل يتحول إلى طاقة كهربائية P = F v = I²R. إذا تُركت الساق حرة تتباطأ وتقف.' + TH('يمكنك سحب الساق بإصبعك مباشرة على الرسم: سرعتها هي سرعة يدك.'));
     const ma = () => S.B * S.B * S.L * S.L / (S.m * S.R);
     function step(dt) {
       S.t += dt;
+      if (held('rod')) { // the finger holds the rod: it follows the finger and the speed slider shows the hand speed
+        const dd = S.hx || 0; S.hx = 0;
+        if (S.hm && dt > 0) { const xo = S.x; S.x = clamp(S.x + dd, 0.12, 1); const vr = (S.x - xo) / dt / 0.1; S.hv = (S.hv || 0) + (vr - (S.hv || 0)) * Math.min(1, dt * 14);
+          const va = Math.min(10, Math.round(Math.abs(S.hv) * 10) / 10); if (va >= 0.1) S.dir = S.hv > 0 ? 1 : -1; if (S.free) S.v = va; else if (va !== S.v0) sv.set(va); }
+      } else { S.hx = 0; S.hm = false; S.hv = 0;
       if (S.free) S.v *= Math.exp(-ma() * dt);
-      S.x += S.dir * S.v * dt * 0.1; if (S.x > 1) S.x = 0.12; if (S.x < 0.12) S.x = 1;
+      S.x += S.dir * S.v * dt * 0.1; if (S.x > 1) S.x = 0.12; if (S.x < 0.12) S.x = 1; }
       const I = (S.bare || S.par ? 0 : 1) * S.B * S.L * S.v / S.R; S.ph += I * dt * 60;
       roll.push(S.t, [S.v, I]);
     }
@@ -2811,6 +2906,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       if (I > 1e-4) { const loop = up ? [[xRod, yB], [xRod, yT], [xr, yT], [xr, yB], [xRod, yB]] : [[xRod, yT], [xRod, yB], [xr, yB], [xr, yT], [xRod, yT]]; dotsOnPath(g, loop, Math.abs(S.ph), '#4ade80', 18); }
       // rod
       g.fillStyle = '#f59e0b'; g.fillRect(xRod - 5, yT - 12, 10, gap + 24);
+      rodZone(g, xRod, yT, gap, xb - xr - 50);
       H.text(g, 'a', xRod - 16, yT - 14, { s: fs(k, 16), c: '#fff', dir: 'ltr' }); H.text(g, 'b', xRod - 16, yB + 16, { s: fs(k, 16), c: '#fff', dir: 'ltr' });
       if (S.v > 0.05) { const nq = clamp(Math.round(e * 2) + 1, 1, 4); for (let i = 0; i < nq; i++) { H.text(g, '+', xRod + 16, (up ? yT : yB) + (up ? 1 : -1) * (8 + i * 12), { s: fs(k, 15), c: '#f87171' }); H.text(g, '−', xRod + 16, (up ? yB : yT) + (up ? -1 : 1) * (8 + i * 12), { s: fs(k, 15), c: '#60a5fa' }); } }
       // arrows: v, F_B, F_pull
@@ -2835,12 +2931,14 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       else if (S.free) cap(`الساق <b>حرة</b>: التيار المحتث يولد قوة <bdi dir="ltr">F = B²L²v/R</bdi> <b>تعاكس الحركة</b> (لنز)، فتتباطأ الساق أسياً <bdi dir="ltr">v = v₀e<sup>−t/τ</sup></bdi> حيث <bdi dir="ltr">τ = mR/(B²L²) = ${(1 / ma()).toFixed(2)} s</bdi> (الكتلة 0.2 kg). زد B أو L أو قلل R ← توقف أسرع.`);
       else cap(`الشحنات الموجبة في الساق تتأثر بقوة <b>qvB</b> فتتجمع في الطرف ${up ? 'العلوي' : 'السفلي'} فتنشأ <b><bdi dir="ltr">ε = vBℓ = ${e.toFixed(2)} V</bdi></b> وينساب تيار محتث <b>${up ? 'معاكس لدوران' : 'مع دوران'} عقارب الساعة</b> <b><bdi dir="ltr">I = ${I.toFixed(3)} A</bdi></b>. القوة <bdi dir="ltr">F<sub>B</sub> = BIL = ${F.toFixed(2)} N</bdi> تعاكس v، فتبذل القوة الساحبة شغلاً يتحول إلى طاقة كهربائية <bdi dir="ltr">${Pw.toFixed(2)} W</bdi>.`);
     }
+    function rodZone(g, xRod, yT, gap, len) { tz(g, 'rod', xRod - 22, yT - 12, 44, gap + 24, { drag(dx) { S.hx = (S.hx || 0) + dx / len; S.hm = true; } }); }
     function rodBody(g, xRod, yT, gap) { const gr = g.createLinearGradient(xRod - 8, 0, xRod + 8, 0); gr.addColorStop(0, '#a78bfa'); gr.addColorStop(0.5, '#ede9fe'); gr.addColorStop(1, '#7c3aed'); g.fillStyle = gr; H.rr(g, xRod - 8, yT - 12, 16, gap + 24, 5); g.fill(); }
     function setM(e, I) { M.e.textContent = fmt(e, 'V'); M.I.textContent = fmt(I, 'A'); M.F.textContent = '0 N'; M.P.textContent = '0 W'; M.v.textContent = S.v.toFixed(2) + ' m/s'; M.x.textContent = '—'; drawRoll(G, roll, S.t, [{ i: 1, c: '#e2e8f0', lab: 'v (m/s)' }, { i: 2, c: '#4ade80', lab: 'I (A)' }], { yl: 'v , I', pos: 1, min: 0.5 }); }
     // fig 12: a bare rod moving in the field (no circuit): charge separation -> E inside the rod -> FE balances FB1
     function drawBare(g, w, hu, k, xa, xb, cy, gap, yT, yB, e, up) {
       const xRod = xa + 60 + S.x * (xb - xa - 120), sg = up ? 1 : -1, q = S.sub, rw = 15, mov = S.v > 0.05;
       { const gr = g.createLinearGradient(xRod - rw, 0, xRod + rw, 0); gr.addColorStop(0, '#a78bfa'); gr.addColorStop(0.5, '#ede9fe'); gr.addColorStop(1, '#7c3aed'); g.fillStyle = gr; H.rr(g, xRod - rw, yT - 12, 2 * rw, gap + 24, 6); g.fill(); g.strokeStyle = '#4c1d95'; g.lineWidth = 1.5; g.stroke(); }
+      rodZone(g, xRod, yT, gap, xb - xa - 120);
       if (mov) {
         // separated charges at the two ends
         for (const dx of [-1, 1]) { H.text(g, '+', xRod + dx * 6.5, (up ? yT : yB) + sg * 1, { s: fs(k, 16), c: '#dc2626', w: 900 }); H.text(g, '−', xRod + dx * 6.5, (up ? yB : yT) - sg * 1, { s: fs(k, 16), c: '#1d4ed8', w: 900 }); }
@@ -2870,7 +2968,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       H.text(g, 'B⃗', xb + 4, cy - gap * 0.9, { s: fs(k, 16), c: '#93c5fd', dir: 'ltr' }); H.text(g, 'اتجاه كثافة الفيض المغناطيسي (في مستوى الدائرة)', w * 0.5, Math.max(80, cy - gap * 0.9), { s: fs(k, 13), c: '#93c5fd' });
       const xr = xa + 60, xRod = xr + 60 + S.x * (xb - xr - 140);
       g.strokeStyle = '#b45309'; g.lineWidth = 6; g.lineJoin = 'round'; g.beginPath(); g.moveTo(xb - 40, yT); g.lineTo(xr, yT); g.lineTo(xr, yB); g.lineTo(xb - 40, yB); g.stroke();
-      rodBody(g, xRod, yT, gap);
+      rodBody(g, xRod, yT, gap); rodZone(g, xRod, yT, gap, xb - xr - 140);
       if (S.v > 0.05) { H.arrow(g, xRod + 12, cy, xRod + 12 + S.dir * (30 + S.v * 8) * k, cy, '#10b981', 4, 11); H.text(g, 'v⃗', xRod + S.dir * ((46 + S.v * 8) * k + 12), cy - 16, { s: fs(k, 16), c: '#34d399', dir: 'ltr' }); }
       H.text(g, 'I = 0   (θ = 0° ، sin 0° = 0)', w * 0.5, Math.min(hu - 14, yB + 44 * k), { s: fs(k, 15), c: '#fde68a', dir: 'ltr' });
       setM(0, 0);
@@ -2892,12 +2990,12 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const bR = ui.button(null, '', 'go wide', release);
     ui.button(null, '↶ أزح الصفيحتين بإزاحة متساوية', 'wide', displace);
     ui.slider('كثافة فيض المغناطيس B', 0, 1.5, 0.05, S.B, v => v.toFixed(2) + ' T', v => { S.B = v; });
-    ui.slider('زاوية الإزاحة الابتدائية', 10, 60, 1, S.A0, v => v + '°', v => { S.A0 = v; if (S.wait) S.th = [v * Math.PI / 180, v * Math.PI / 180]; });
+    const sA0 = ui.slider('زاوية الإزاحة الابتدائية', 10, 60, 1, S.A0, v => v + '°', v => { S.A0 = v; if (S.wait) S.th = [v * Math.PI / 180, v * Math.PI / 180]; });
     function sync() { bR.textContent = S.wait ? '▶ اترك الصفيحتين في آن واحد' : '↻ أعد التجربة (أزح واترك)'; }
     displace(); if (P(pre, 'go', 0)) S.wait = false; sync();
     const M = ui.meters([['a', 'سعة اهتزاز الكاملة'], ['b', 'سعة اهتزاز المقطعة'], ['P', 'قدرة التيارات الدوامة (الكاملة)'], ['Q', 'قدرة التيارات الدوامة (المقطعة)']]);
     const G = ui.graph();
-    ui.note('<b>نشاط (2):</b> بندولان متماثلان من الألمنيوم يهتزان بين قطبي مغناطيس قوي: الصفيحة <b>الكاملة</b> تتوقف سريعاً، والصفيحة <b>المقطعة</b> كأسنان المشط تستمر بالاهتزاز بتباطؤ قليل.');
+    ui.note('<b>نشاط (2):</b> بندولان متماثلان من الألمنيوم يهتزان بين قطبي مغناطيس قوي: الصفيحة <b>الكاملة</b> تتوقف سريعاً، والصفيحة <b>المقطعة</b> كأسنان المشط تستمر بالاهتزاز بتباطؤ قليل.' + TH('يمكنك سحب إحدى الصفيحتين جانباً بإصبعك ثم تركها (أو لمسها لتركها).'));
     function step(dt) {
       S.t += dt; if (S.wait) return;
       const n = 8, h = dt / n;
@@ -2914,6 +3012,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       g.save(); g.translate(x, y); g.rotate(-th); g.fillStyle = '#9ca3af'; g.fillRect(-pl / 2, -pl / 2, pl, pl);
       if (comb) { g.fillStyle = '#160b36'; for (let j = 1; j < 6; j++) g.fillRect(-pl / 2 + j * pl / 6 - 2, -pl * 0.28, 4, pl * 0.78 + 1); }
       g.strokeStyle = '#e5e7eb'; g.lineWidth = 1.5; g.strokeRect(-pl / 2, -pl / 2, pl, pl); g.restore();
+      { const zs = Math.max(pl, 48); tz(g, 'plate' + i, x - zs / 2, y - zs / 2, zs, zs, { drag(dx, dy, qx, qy) { if (!S.wait) displace(); const a = Math.atan2(qx - px, Math.max(1, qy - py)) * 180 / Math.PI; const v = clamp(Math.round(a), 10, 60); if (v !== S.A0) sA0.set(v); }, drop() { release(); }, tap() { release(); } }); }
       // front pole N (translucent), B into the page
       g.fillStyle = 'rgba(220,38,38,.26)'; H.rr(g, px - ps / 2, by - ps * 0.6, ps, ps * 1.2, 6); g.fill(); g.strokeStyle = '#f87171'; g.lineWidth = 2; g.setLineDash([5, 4]); g.stroke(); g.setLineDash([]);
       g.save(); g.globalAlpha = 0.3 + 0.4 * S.B / 1.5; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) H.text(g, '×', px - ps / 3 + a * ps / 3, by - ps * 0.4 + b * ps * 0.4, { s: fs(k, 13), c: '#fecaca', dir: 'ltr' }); g.restore();
@@ -2957,11 +3056,14 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   function pull(api, ui, pre) {
     const cap = capper(api);
     const S = { v: clamp(+P(pre, 'v', 1), 0, 2), B: clamp(+P(pre, 'B', 1), 0, 1.5), t: 0, x: 0 };
-    ui.slider('سرعة سحب الصفيحة v', 0, 2, 0.1, S.v, v => v.toFixed(1) + ' m/s', v => { S.v = v; });
+    const sVp = ui.slider('سرعة سحب الصفيحة v', 0, 2, 0.1, S.v, v => v.toFixed(1) + ' m/s', v => { S.v = v; });
     ui.slider('كثافة الفيض B (نحو الأسفل)', 0, 1.5, 0.05, S.B, v => v.toFixed(2) + ' T', v => { S.B = v; });
     const M = ui.meters([['i', 'التيارات الدوامة (نسبي)'], ['f', 'القوة المعرقلة FB (نسبي)'], ['p', 'القدرة الحرارية (نسبي)', 1]]);
-    ui.note('<b>لنز:</b> الجزء <b>الداخل</b> في المجال يتزايد الفيض خلاله ← دوامة <b>عكس</b> عقارب الساعة (B<sub>ind</sub> نحو الأعلى). الجزء <b>الخارج</b> يتناقص الفيض خلاله ← دوامة <b>مع</b> عقارب الساعة (B<sub>ind</sub> نحو الأسفل). وفي الحالتين F<sub>B</sub> معاكسة للقوة الساحبة.');
-    function step(dt) { S.t += dt; S.x = (S.x + S.v * dt * 46) % 46; }
+    ui.note('<b>لنز:</b> الجزء <b>الداخل</b> في المجال يتزايد الفيض خلاله ← دوامة <b>عكس</b> عقارب الساعة (B<sub>ind</sub> نحو الأعلى). الجزء <b>الخارج</b> يتناقص الفيض خلاله ← دوامة <b>مع</b> عقارب الساعة (B<sub>ind</sub> نحو الأسفل). وفي الحالتين F<sub>B</sub> معاكسة للقوة الساحبة.' + TH('يمكنك سحب طرف الصفيحة الأيمن بإصبعك نحو اليمين: سرعة السحب هي سرعة يدك.'));
+    function step(dt) { S.t += dt;
+      if (held('sheet')) { const dd = Math.max(0, S.hx || 0); S.hx = 0; // pulled by the finger (to the right only, like the pulling force of the figure)
+        if (S.hm && dt > 0) { S.x = (S.x + dd) % 46; S.hv = (S.hv || 0) + (dd / dt / 150 - (S.hv || 0)) * Math.min(1, dt * 14); const va = clamp(Math.round(S.hv * 10) / 10, 0, 2); if (va !== S.v) sVp.set(va); } }
+      else { S.hx = 0; S.hm = false; S.hv = 0; S.x = (S.x + S.v * dt * 46) % 46; } }
     function ell(g, x, y, a, b, ccw, lvl) { // elliptical eddy loop seen in perspective from above-front: ccw (seen from above) = rightwards on the near arc
       g.save(); g.globalAlpha = clamp(0.25 + lvl, 0, 1); g.strokeStyle = '#a78bfa'; g.lineWidth = 2.6;
       for (const f of [1, 0.55]) { g.beginPath(); g.ellipse(x, y, a * f, b * f, 0, 0, 7); g.stroke(); const d = ccw ? 1 : -1; H.arrow(g, x - d * 8, y + b * f, x + d * 8, y + b * f, '#c4b5fd', 2.6, 9); H.arrow(g, x + d * 8, y - b * f, x - d * 8, y - b * f, '#c4b5fd', 2.6, 9); }
@@ -2990,6 +3092,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         if (lvl > 0.02) { H.arrow(g, xl, cy, xl - fl, cy, '#3b82f6', 4, 11); H.text(g, 'F⃗B', xl - fl / 2, cy - 18, { s: fs(k, 15), c: '#60a5fa', dir: 'ltr' }); H.text(g, 'القوة المعرقلة', xl - fl / 2, cy + 20, { s: fs(k, 12), c: '#60a5fa' }); }
         H.arrow(g, cx + pw * 0.9, cy + ph + 34 * k, cx + pw * 0.9 + (20 + 30 * S.v) * k, cy + ph + 34 * k, '#10b981', 3, 9); H.text(g, 'v⃗', cx + pw * 0.9 + (20 + 30 * S.v) * k + 14, cy + ph + 34 * k, { s: fs(k, 14), c: '#34d399', dir: 'ltr' }); }
       H.text(g, 'صفيحة من النحاس', cx - hw * 0.62, cy + ph + 18 * k, { s: fs(k, 13), c: '#fbbf24' });
+      { const zx = cx + pw / 2 + 12, zh = Math.max(ph, 24); tz(g, 'sheet', zx, cy - zh, cx + hw + sk * 0.4 - zx, 2 * zh, { drag(dx) { S.hx = (S.hx || 0) + dx; S.hm = true; } }); }
       M.i.textContent = (S.B * S.v).toFixed(2); M.f.textContent = (S.B * S.B * S.v).toFixed(2); M.p.textContent = (S.B * S.B * S.v * S.v).toFixed(2);
       cap(S.v < 0.02 ? 'الصفيحة <b>ساكنة</b> داخل المجال المنتظم ← الفيض الذي يخترقها ثابت ← <b>لا تيارات دوامة</b>. حرّك منزلق السرعة.' : S.B < 0.02 ? 'لا يوجد مجال مغناطيسي ← لا تيارات دوامة ولا قوة معرقلة.'
         : 'سحب الصفيحة نحو اليمين: في الجزء <b>الداخل</b> يتزايد الفيض ← تيارات دوامة <b>عكس عقارب الساعة</b> (B<sub>ind</sub> نحو الأعلى)، وفي الجزء <b>الخارج</b> يتناقص ← <b>مع عقارب الساعة</b> (B<sub>ind</sub> نحو الأسفل). وتظهر في الحالتين قوة <b>F<sub>B</sub> نحو اليسار معاكسة للقوة الساحبة</b> (معرقلة للحركة).');
@@ -3007,7 +3110,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const r = ui.row(); [[0, 'θ = 0° (أعظم)'], [60, 'θ = 60° (النصف)'], [90, 'θ = 90° (صفر)'], [180, 'θ = 180°']].forEach(([a, t]) => ui.button(r, t, '', () => { S.th = a; sl.forEach(x => x()); }));
     const sl = []; { const inp = r.parentNode.querySelector('input[type=range]'); sl.push(() => { inp.value = S.th; inp.dispatchEvent(new Event('input')); }); }
     const M = ui.meters([['c', 'cos θ'], ['p', 'الفيض ΦB = B A cosθ'], ['a', 'زاوية مستوي الحلقة مع المجال'], ['m', 'الفيض الأعظم B A']]);
-    ui.note('<b>تذكّر:</b> Φ<sub>B</sub> = B A cosθ حيث θ الزاوية بين B⃗ ومتجه المساحة A⃗ (العمودي على مستوي الحلقة). أعظم مقدار عند θ = 0° (مستوي الحلقة عمودي على الفيض)، ونصفه عند θ = 60°، وصفر عند θ = 90° (مستوي الحلقة موازٍ للفيض).');
+    ui.note('<b>تذكّر:</b> Φ<sub>B</sub> = B A cosθ حيث θ الزاوية بين B⃗ ومتجه المساحة A⃗ (العمودي على مستوي الحلقة). أعظم مقدار عند θ = 0° (مستوي الحلقة عمودي على الفيض)، ونصفه عند θ = 60°، وصفر عند θ = 90° (مستوي الحلقة موازٍ للفيض).' + TH('يمكنك تدوير الحلقة بسحبها بإصبعك مباشرة على الرسم.'));
     function step(dt) { S.t += dt; }
     function draw(g, w, h) {
       g.clearRect(0, 0, w, h);
@@ -3023,6 +3126,9 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       H.text(g, 'B⃗', x1 - 8, cy - (nL / 2) * sp - 12, { s: fs(k, 17), c: '#7dd3fc', dir: 'ltr' });
       // loop
       g.save(); g.translate(cx, cy); g.rotate(Math.atan2(ay, ax) + Math.PI / 2); g.fillStyle = 'rgba(251,113,133,.16)'; g.strokeStyle = '#fb7185'; g.lineWidth = 5; g.beginPath(); g.ellipse(0, 0, R, Math.max(5, R * 0.13), 0, 0, 7); g.fill(); g.stroke(); g.restore();
+      tz(g, 'ring', cx - R, cy - R, 2 * R, 2 * R, { round: true, drag(dx, dy, qx, qy) { if (Math.hypot(qx - cx, qy - cy) < 14) return;
+        let dd = (Math.atan2(qy - cy, qx - cx) - Math.atan2(qy - dy - cy, qx - dx - cx)) * 180 / Math.PI; if (dd > 180) dd -= 360; if (dd < -180) dd += 360;
+        if (S.ha == null || Math.abs(S.ha - S.th) > 1) S.ha = S.th; S.ha = clamp(S.ha + dd, 0, 180); const v = Math.round(S.ha); if (v !== S.th) { S.th = v; sl.forEach(x => x()); } } });
       // A vector (dotted) and angle arc
       const AL = Math.max(70, R * 0.85); g.save(); g.setLineDash([4, 5]); H.arrow(g, cx, cy, cx + ax * AL, cy + ay * AL, '#fde68a', 3, 11); g.restore(); H.text(g, 'A⃗', cx + ax * (AL + 16), cy + ay * (AL + 16), { s: fs(k, 17), c: '#fde68a', dir: 'ltr' });
       g.strokeStyle = '#e2e8f0'; g.lineWidth = 1.5; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + AL, cy); g.stroke(); g.setLineDash([]);
@@ -3045,13 +3151,13 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     else { ui.slider('سرعة الحلقة v', 0, 2, 0.1, S.v, v => v.toFixed(1) + ' (نسبي)', v => { S.v = v; }); ui.button(null, '↺ أعد الحلقة إلى خارج المجال', 'wide', () => { S.x = 0; }); }
     const M = ui.meters(cs === 'squeeze' ? [['a', 'المساحة A'], ['p', 'الفيض ΦB = B A'], ['e', 'εind = −ΔΦ/Δt'], ['i', 'التيار المحتث I']] : [['p', 'الفيض خلال الحلقة (نسبي)'], ['i', 'التيار المحتث (نسبي)']]);
     const G = ui.graph();
-    ui.note(cs === 'squeeze' ? '<b>تغيير المساحة:</b> شد الحلقة من جانبيها المتقابلين يقلل مساحتها ← يتناقص الفيض ← ε<sub>ind</sub> = −B ΔA/Δt. المجال <b>داخل</b> في الصفحة ويتناقص فيضه ← B<sub>ind</sub> داخل أيضاً ← التيار <b>مع</b> عقارب الساعة (لنز).' : '<b>تحريك الحلقة:</b> يتولد تيار محتث فقط <b>في أثناء دخول</b> الحلقة المجال (الفيض يتزايد) و<b>في أثناء خروجها</b> منه (الفيض يتناقص) وباتجاهين متعاكسين، ولا يتولد وهي خارج المجال أو كلها داخله.');
+    ui.note((cs === 'squeeze' ? '<b>تغيير المساحة:</b> شد الحلقة من جانبيها المتقابلين يقلل مساحتها ← يتناقص الفيض ← ε<sub>ind</sub> = −B ΔA/Δt. المجال <b>داخل</b> في الصفحة ويتناقص فيضه ← B<sub>ind</sub> داخل أيضاً ← التيار <b>مع</b> عقارب الساعة (لنز).' : '<b>تحريك الحلقة:</b> يتولد تيار محتث فقط <b>في أثناء دخول</b> الحلقة المجال (الفيض يتزايد) و<b>في أثناء خروجها</b> منه (الفيض يتناقص) وباتجاهين متعاكسين، ولا يتولد وهي خارج المجال أو كلها داخله.') + TH(cs === 'squeeze' ? 'يمكنك شدّ الحلقة بسحب أحد جانبيها بإصبعك مباشرة على الرسم.' : 'يمكنك سحب الحلقة بإصبعك عبر منطقة المجال.'));
     const area = () => S.A1 + (S.A2 - S.A1) * S.q;
     function step(dt) {
       S.t += dt;
-      if (cs === 'squeeze') { const q0 = S.q, T = 1.6; if (S.mo) { S.q = clamp(S.q + S.mo * dt / T, 0, 1); if (S.q === 0 || S.q === 1) S.mo = 0; }
+      if (cs === 'squeeze') { const q0 = S.q, T = 1.6; if (S.hq) { S.q = clamp(S.q + S.hq, 0, 1); S.hq = 0; S.mo = 0; } if (S.mo) { S.q = clamp(S.q + S.mo * dt / T, 0, 1); if (S.q === 0 || S.q === 1) S.mo = 0; }
         const dA = (S.A2 - S.A1) * (S.q - q0) * 1e-4, e = dt > 0 ? -S.B * dA / (dt * S.dt / T) : 0; S.I = e / S.R; } // the 1.6 s animation stands for the problem's Δt
-      else { const x0 = S.x; S.x += S.v * dt * 0.16; if (S.x > 1.25) S.x = 0; S.I = dt > 0 ? -(ovl(S.x) - ovl(x0)) / dt * 4 : 0; }
+      else { const x0 = S.x; if (held('loop')) S.x = clamp(S.x + (S.hx || 0), 0, 1.25); else { S.x += S.v * dt * 0.16; if (S.x > 1.25) S.x = 0; } S.hx = 0; S.I = dt > 0 ? -(ovl(S.x) - ovl(x0)) / dt * 4 : 0; }
       S.Ish += (S.I - S.Ish) * Math.min(1, dt * 12); roll.push(S.t, [S.Ish]);
     }
     // pass: loop side s, field region from 0.35..0.75 of the track, loop left edge at x*track
@@ -3070,6 +3176,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         g.fillStyle = 'rgba(255,247,230,.92)'; g.strokeStyle = '#b45309'; g.lineWidth = 6; g.beginPath(); g.ellipse(cx, cy, a, Math.max(4, b), 0, 0, 7); g.fill(); g.stroke();
         H.text(g, S.q < 0.5 ? 'A₁' : 'A₂', cx, cy, { s: fs(k, 18), c: '#7c2d12', dir: 'ltr' });
         const fl = (30 + 30 * (S.mo > 0 ? 1 : 0.3)) * k; H.arrow(g, cx + a + 6, cy, cx + a + 6 + fl, cy, '#f43f5e', 4, 11); H.arrow(g, cx - a - 6, cy, cx - a - 6 - fl, cy, '#f43f5e', 4, 11); H.text(g, 'F', cx + a + fl + 20, cy - 4, { s: fs(k, 16), c: '#fb7185', dir: 'ltr' }); H.text(g, 'F', cx - a - fl - 20, cy - 4, { s: fs(k, 16), c: '#fb7185', dir: 'ltr' });
+        { const zw = fl + 46, pullQ = s => dx => { S.hq = (S.hq || 0) + s * dx / (R0 * 0.9); }; tz(g, 'sqR', cx + a - 12, cy - 28, zw, 56, { drag: pullQ(1) }); tz(g, 'sqL', cx - a + 12 - zw, cy - 28, zw, 56, { drag: pullQ(-1) }); }
         if (on) { const cw = S.Ish > 0; curArrows(g, cx, cy, a, Math.max(4, b), cw, 1); bind(g, cx + a * 0.5, cy - Math.max(4, b) - 30 * k, 12, !cw, k); H.text(g, cw ? 'I مع عقارب الساعة' : 'I عكس عقارب الساعة', cx, cy + Math.max(4, b) + 30 * k, { s: fs(k, 14), c: '#f472b6' }); }
         const A = area() * 1e-4; M.a.textContent = area().toFixed(0) + ' cm²'; M.p.textContent = fmt(S.B * A, 'Wb'); M.e.textContent = fmt(S.I * S.R, 'V'); M.i.textContent = fmt(S.I, 'A');
         const eT = -S.B * (S.A2 - S.A1) * 1e-4 / S.dt;
@@ -3082,6 +3189,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         H.text(g, 'B⃗ خارج من الصفحة ⊙', (fx0 + fx1) / 2, cy - hh - 16, { s: fs(k, 13), c: '#c4b5fd' });
         const lx = x0 + (S.x - 0.02) * TW, o = ovl(S.x);
         g.strokeStyle = '#b45309'; g.lineWidth = 6; H.rr(g, lx, cy - sd / 2, sd, sd, 8); g.stroke();
+        tz(g, 'loop', lx, cy - sd / 2, sd, sd, { drag(dx) { S.hx = (S.hx || 0) + dx / TW; } });
         if (S.v > 0.02) { H.arrow(g, lx + sd + 6, cy, lx + sd + 6 + 34 * k, cy, '#10b981', 3, 9); H.text(g, 'v⃗', lx + sd + 46 * k, cy - 14, { s: fs(k, 14), c: '#34d399', dir: 'ltr' }); }
         const lab = o <= 0 ? (S.x < 0.5 ? 'خارج المجال' : 'خرجت من المجال') : o >= 1 ? 'كلها داخله' : S.x < 0.5 ? 'في أثناء الدخول: الفيض يتزايد' : 'في أثناء الخروج: الفيض يتناقص';
         H.text(g, lab, lx + sd / 2, cy + sd / 2 + fs(k, 22), { s: fs(k, 13), c: o > 0 && o < 1 ? '#fda4af' : '#e2e8f0' });
@@ -3111,7 +3219,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     sync();
     const M = ui.meters(neon ? [['i', 'تيار الملف I'], ['v', 'الفولطية على مصباح النيون'], ['e', 'εind على طرفي الملف'], ['u', 'الطاقة المختزنة ½LI²']] : [['i1', 'تيار فرع الملف'], ['i2', 'تيار فرع المقاومة R'], ['b1', 'توهج مصباح الملف'], ['b2', 'توهج مصباح المقاومة']]);
     const G = ui.graph();
-    ui.note(neon ? '<b>نشاط (3):</b> مصباح النيون يحتاج <b>80 V</b> ليتوهج والبطارية <b>9 V</b> فقط. عند الإغلاق لا يتوهج، وعند <b>الفتح</b> يتوهج بضوء ساطع لبرهة لأن التلاشي السريع للتيار يولد ε<sub>ind</sub> كبيرة على طرفي الملف.' : '<b>تأثير المحاثة:</b> المصباحان متماثلان ومقاومة الملف تساوي R، لكن مصباح فرع الملف <b>يتأخر</b> في التوهج لأن الملف يولد ε<sub>ind</sub> تعاكس نمو التيار (الحث الذاتي).');
+    ui.note((neon ? '<b>نشاط (3):</b> مصباح النيون يحتاج <b>80 V</b> ليتوهج والبطارية <b>9 V</b> فقط. عند الإغلاق لا يتوهج، وعند <b>الفتح</b> يتوهج بضوء ساطع لبرهة لأن التلاشي السريع للتيار يولد ε<sub>ind</sub> كبيرة على طرفي الملف.' : '<b>تأثير المحاثة:</b> المصباحان متماثلان ومقاومة الملف تساوي R، لكن مصباح فرع الملف <b>يتأخر</b> في التوهج لأن الملف يولد ε<sub>ind</sub> تعاكس نمو التيار (الحث الذاتي).') + TH('يمكنك لمس المفتاح مباشرة على الرسم لإغلاقه أو فتحه.'));
     function step(dt) {
       S.t += dt; S.since += dt; const n = 30, h = dt / n * (neon ? 1 : 0.14), Rt = S.R * 2; // lamp ≈ R ; the two-lamp experiment runs in slow motion so the delay is clearly seen
       for (let j = 0; j < n; j++) {
@@ -3135,7 +3243,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       // battery (vertical, + on top) and switch
       g.save(); g.strokeStyle = '#fde68a'; g.lineCap = 'butt'; for (const [dy, l, lw] of [[-18, 20, 2.4], [-8, 11, 5], [6, 20, 2.4], [16, 11, 5]]) { g.lineWidth = lw; g.beginPath(); g.moveTo(xL - l, yC + dy); g.lineTo(xL + l, yC + dy); g.stroke(); } g.restore();
       H.text(g, '+', xL - 34, yC - 20, { s: 17, c: '#f87171', dir: 'ltr' }); H.text(g, '−', xL - 34, yC + 18, { s: 17, c: '#60a5fa', dir: 'ltr' }); H.text(g, neon ? 'بطارية (9V)' : 'بطارية', xL + 30, yC, { s: fs(k, 13), c: '#fde68a', a: 'left' });
-      swDraw(g, sx0, yT, sx1, S.closed); H.text(g, 'مفتاح', (sx0 + sx1) / 2, yT + 22, { s: fs(k, 13), c: '#e2e8f0' });
+      swDraw(g, sx0, yT, sx1, S.closed); H.text(g, 'مفتاح', (sx0 + sx1) / 2, yT + 22, { s: fs(k, 13), c: '#e2e8f0' }); swZone(g, 'sw', sx0, yT, sx1, toggle);
       // coil with soft-iron core (vertical)
       const iN = clamp(S.i1 / (S.V / (neon ? S.R : 2 * S.R)), 0, 1);
       g.save(); g.strokeStyle = '#94a3b8'; g.lineWidth = 3; g.beginPath(); g.moveTo(xM + 17, cy0 + 2); g.lineTo(xM + 17, cy0 + cl - 2); g.moveTo(xM + 24, cy0 + 2); g.lineTo(xM + 24, cy0 + cl - 2); g.stroke(); g.restore();
@@ -3194,13 +3302,15 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     sync(); roll.win = 2 / S.f;
     const M = ui.meters([['em', 'εmax = NBAω'], ['e', 'ε الآنية'], ['eff', 'القيمة المؤثرة / المعدل'], ['phi', 'الفيض Φ = BA cosθ'], ['th', 'الزاوية θ'], ['w', 'السرعة الزاوية ω']]);
     const G = ui.graph();
-    ui.note('<b>تذكّر:</b> ε = NBAω sin(ωt). تكون ε <b>عظمى</b> عندما يكون مستوي الملف <b>موازياً</b> للمجال (الفيض صفر لكن معدل تغيره أعظم)، وتكون <b>صفراً</b> عندما يكون مستوي الملف <b>عمودياً</b> على المجال (الفيض أعظم). المبادل في مولد التيار المستمر يعكس ربط طرفي الملف كل نصف دورة فيصبح التيار باتجاه واحد (متغير المقدار).');
-    function step(dt) { S.ts += dt * sl(); const w = 2 * Math.PI * S.f, th = w * S.ts, A = S.A * 1e-4, e = S.N * S.B * A * w * Math.sin(th); roll.push(S.ts, [S.dc ? Math.abs(e) : e, S.N * S.B * A * Math.cos(th)]); }
+    ui.note('<b>تذكّر:</b> ε = NBAω sin(ωt). تكون ε <b>عظمى</b> عندما يكون مستوي الملف <b>موازياً</b> للمجال (الفيض صفر لكن معدل تغيره أعظم)، وتكون <b>صفراً</b> عندما يكون مستوي الملف <b>عمودياً</b> على المجال (الفيض أعظم). المبادل في مولد التيار المستمر يعكس ربط طرفي الملف كل نصف دورة فيصبح التيار باتجاه واحد (متغير المقدار).' + TH('يمكنك سحب الملف بإصبعك لإيقافه وتدويره إلى أي زاوية، ولمس حلقتي الزلق (أو المبادل) للتبديل بينهما.'));
+    function step(dt) { if (!held('coil')) S.ts += dt * sl(); const w = 2 * Math.PI * S.f, th = w * S.ts, A = S.A * 1e-4, e = S.N * S.B * A * w * Math.sin(th); roll.push(S.ts, [S.dc ? Math.abs(e) : e, S.N * S.B * A * Math.cos(th)]); }
     function draw(g, w, h) {
       g.clearRect(0, 0, w, h);
       const hu = h - capHeight(api), k = K(w, hu);
       const om = 2 * Math.PI * S.f, th = om * S.ts, A = S.A * 1e-4, em = S.N * S.B * A * om, e = em * Math.sin(th), out = S.dc ? Math.abs(e) : e, phi = S.B * A * Math.cos(th);
       const Mc = machine(g, w, hu, k, th, { dc: S.dc, sideDir: Math.sin(th) * clamp(em / 5, 0.3, 1) }), cx = Mc.cx, rr = Mc.rr, yR = Mc.yR, yR2 = Mc.yR2;
+      tz(g, 'coil', cx - Mc.a, Mc.cy - Mc.hc / 2, 2 * Mc.a, Mc.hc, { drag(dx) { const dd = dx / Mc.a / om; if (dd < 0) roll.clear(); S.ts = Math.max(0, S.ts + dd); } });
+      tz(g, 'rings', cx - rr - 2, (yR + yR2) / 2 - 23, 2 * rr + 4, 46, { tap() { bD.click(); }, icon: false });
       const gr = clamp(32 * k, 24, 38), lr = 14 * k + 5, br = (out / Math.max(em, 1e-9)) ** 2 * clamp(em / 15, 0.15, 1.2), vm = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(q => q >= em) || 2000;
       let lx, ly, x1, x2;
       if (!S.dc) { // fig 37-a: two slip rings, two brushes at the left, lamp at the lower left
@@ -3251,7 +3361,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     sync();
     const M = ui.meters([['I', 'التيار I = (V−εb)/R'], ['eb', 'ε المضادة = kω'], ['rpm', 'سرعة الدوران'], ['tq', 'عزم المحرك τ = kI'], ['pi', 'القدرة المجهزة VI'], ['pm', 'القدرة الميكانيكية εb·I']]);
     const G = ui.graph();
-    ui.note('<b>السؤال الوزاري:</b> متى يكون تيار المحرك أعظم؟ ← <b>لحظة بدء التشغيل</b> لأن النواة ساكنة فتكون القوة الدافعة المضادة صفراً: I = V/R. ومع ازدياد سرعة الدوران تزداد ε<sub>back</sub> فيقل التيار. زيادة الحمل تبطئ المحرك ← تقل ε<sub>back</sub> ← يزداد التيار. (k = 0.05 V·s/rad ، R = 1 Ω)');
+    ui.note('<b>السؤال الوزاري:</b> متى يكون تيار المحرك أعظم؟ ← <b>لحظة بدء التشغيل</b> لأن النواة ساكنة فتكون القوة الدافعة المضادة صفراً: I = V/R. ومع ازدياد سرعة الدوران تزداد ε<sub>back</sub> فيقل التيار. زيادة الحمل تبطئ المحرك ← تقل ε<sub>back</sub> ← يزداد التيار. (k = 0.05 V·s/rad ، R = 1 Ω)' + TH('يمكنك لمس المفتاح مباشرة على الرسم لتشغيل المحرك أو فصله.'));
     function step(dt) {
       S.t += dt; const n = 10, h = dt / n;
       for (let i = 0; i < n; i++) {
@@ -3274,7 +3384,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       line(g, [[cx - rr - 15, ry], [lx, ry], [lx, ly], [xBat - 8, ly]], '#f87171', 2); line(g, [[cx + rr + 15, ry], [vx, ry], [vx, ly], [xAm + gr, ly]], '#f87171', 2);
       line(g, [[xBat + 6, ly], [xSw0, ly]], '#f87171', 2); line(g, [[xSw1, ly], [xAm - gr, ly]], '#f87171', 2);
       battery(g, xBat, ly, k, ''); H.text(g, '−', xBat + 18, ly - 16 * k - 6, { s: 14, c: '#93c5fd' });
-      swDraw(g, xSw0, ly, xSw1, S.on); H.text(g, 'مفتاح', (xSw0 + xSw1) / 2, ly - fs(k, 20), { s: fs(k, 11.5), c: '#e2e8f0' });
+      swDraw(g, xSw0, ly, xSw1, S.on); H.text(g, 'مفتاح', (xSw0 + xSw1) / 2, ly - fs(k, 20), { s: fs(k, 11.5), c: '#e2e8f0' }); swZone(g, 'sw', xSw0, ly, xSw1, () => bOn.click());
       galv(g, xAm, ly, gr, I, { type: 'A', max: 24, unit: 'A', label: 'أميتر' });
       H.text(g, 'بطارية (مصدر تيار مستمر)', xBat - 10 * k, ly + 22 * k + fs(k, 16), { s: fs(k, 12.5), c: '#fde68a' }); H.text(g, S.V.toFixed(1) + ' V', xBat, ly + 22 * k + fs(k, 34), { s: fs(k, 12.5), c: '#fde68a', dir: 'ltr' });
       H.text(g, 'فرشتان من الكاربون', lx - fs(k, 66), ry, { s: fs(k, 13), c: '#e2e8f0' }); H.text(g, 'المبادل', vx + fs(k, 34), ry, { s: fs(k, 13.5), c: '#fbbf24' });
@@ -3313,13 +3423,13 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     ui.slider('فولطية الابتدائي Vp', 0, 240, 1, S.Vp, v => v + ' V', v => { S.Vp = v; });
     ui.slider('مقاومة الحمل في الثانوي', 5, 500, 5, S.RL, v => v + ' Ω', v => { S.RL = v; });
     let bS = null;
-    ui.select('نوع مصدر الابتدائي', [['ac', 'متناوب 50 Hz (AC)'], ['dc', 'مستمر (DC) بطارية']], S.dc ? 'dc' : 'ac', v => { S.dc = v === 'dc'; S.closed = true; S.tsw = 0; roll.clear(); sync(); });
+    const selSrc = ui.select('نوع مصدر الابتدائي', [['ac', 'متناوب 50 Hz (AC)'], ['dc', 'مستمر (DC) بطارية']], S.dc ? 'dc' : 'ac', v => { S.dc = v === 'dc'; S.closed = true; S.tsw = 0; roll.clear(); sync(); });
     bS = ui.button(null, '', 'wide', () => { S.closed = !S.closed; S.tsw = 0; sync(); });
     function sync() { if (!bS) return; bS.textContent = S.closed ? 'افتح مفتاح الابتدائي' : 'أغلق مفتاح الابتدائي'; bS.style.display = S.dc ? '' : 'none'; }
     sync();
     const M = ui.meters([['vs', 'فولطية الثانوي Vs'], ['r', 'نسبة التحويل Ns/Np'], ['ip', 'تيار الابتدائي Ip'], ['is', 'تيار الثانوي Is'], ['p', 'القدرة (Pp = Ps مثالياً)'], ['ty', 'نوع المحولة']]);
     const G = ui.graph();
-    ui.note('<b>تذكّر:</b> Vs/Vp = Ns/Np و Is/Ip = Np/Ns (للمحولة المثالية Pp = Ps). الرافعة (Ns &gt; Np) ترفع الفولطية وتخفض التيار، والخافضة بالعكس. <b>علل:</b> لا تعمل المحولة بالتيار المستمر؟ ← لأن التيار المستمر الثابت يولد فيضاً <b>ثابتاً</b> في القلب فلا يتولد في الثانوي ε محتثة (إلا لحظتي الإغلاق والفتح). وقلبها من صفائح معزولة لتقليل التيارات الدوامة.');
+    ui.note('<b>تذكّر:</b> Vs/Vp = Ns/Np و Is/Ip = Np/Ns (للمحولة المثالية Pp = Ps). الرافعة (Ns &gt; Np) ترفع الفولطية وتخفض التيار، والخافضة بالعكس. <b>علل:</b> لا تعمل المحولة بالتيار المستمر؟ ← لأن التيار المستمر الثابت يولد فيضاً <b>ثابتاً</b> في القلب فلا يتولد في الثانوي ε محتثة (إلا لحظتي الإغلاق والفتح). وقلبها من صفائح معزولة لتقليل التيارات الدوامة.' + TH('يمكنك لمس المصدر على الرسم لتبديله (متناوب ⇄ بطارية)، ولمس مفتاح البطارية لإغلاقه أو فتحه.'));
     function vsDC() { const r = S.Ns / S.Np; return S.closed ? S.Vp * r * Math.exp(-S.tsw / TAU) : -S.Vp * r * 2.5 * Math.exp(-S.tsw / TAU2) * (S.tsw < 30 ? 1 : 0); }
     function step(dt) {
       S.t += dt; S.ph += dt * 2 * Math.PI * 0.8; S.tsw += dt;
@@ -3352,6 +3462,8 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       line(g, [[xP - rcP, p0 + 6], [sx, p0 + 6], [sx, cy - 30]], '#a5b4fc', 2); line(g, [[xP - rcP, p1 - 6], [sx, p1 - 6], [sx, cy + 30]], '#a5b4fc', 2);
       if (!S.dc) { g.beginPath(); g.arc(sx, cy, 24, 0, 7); g.fillStyle = '#0b1023'; g.fill(); g.strokeStyle = '#fde68a'; g.lineWidth = 2; g.stroke(); g.beginPath(); for (let i = 0; i <= 20; i++) { const xx = sx - 13 + i * 1.3, yy = cy - 7 * Math.sin(i / 20 * 2 * Math.PI); i ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); line(g, [[sx, cy - 30], [sx, cy - 24]], '#a5b4fc', 2); line(g, [[sx, cy + 24], [sx, cy + 30]], '#a5b4fc', 2); }
       else { battery(g, sx, cy - 14, k, '', true); line(g, [[sx, cy - 30], [sx, cy - 21]], '#a5b4fc', 2); line(g, [[sx, cy - 9], [sx, cy + 6]], '#a5b4fc', 2); g.fillStyle = '#e2e8f0'; g.beginPath(); g.arc(sx, cy + 6, 3.5, 0, 7); g.arc(sx, cy + 30, 3.5, 0, 7); g.fill(); g.strokeStyle = '#e2e8f0'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(sx, cy + 30); g.lineTo(S.closed ? sx : sx + 16, S.closed ? cy + 6 : cy + 12); g.stroke(); H.text(g, 'مفتاح', sx - 30, cy + 18, { s: fs(k, 11), c: '#e2e8f0' }); }
+      if (!S.dc) tz(g, 'src', sx - 27, cy - 27, 54, 54, { round: true, tap() { selSrc.set('dc'); } });
+      else { tz(g, 'src', sx - 26, cy - 48, 52, 44, { tap() { selSrc.set('ac'); }, icon: false }); tz(g, 'sw', sx - 22, cy, 50, 44, { tap() { bS.click(); } }); }
       H.text(g, S.dc ? 'بطارية (مصدر مستمر)' : 'مصدر متناوب', (sx + xP - rcP) / 2, p1 + 12 + fs(k, 18), { s: fs(k, 12), c: '#fde68a' }); H.text(g, S.dc ? 'Vp = ' + S.Vp + ' V (DC)' : 'Vp = ' + S.Vp + ' V ~', (sx + xP - rcP) / 2, p1 + 12, { s: fs(k, 13), c: '#fde68a', dir: 'ltr' });
       // secondary load lamp
       const lx = Math.min(w - 40, cx + cw / 2 + 90 * k + 20);
@@ -3392,14 +3504,14 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const bSw = ui.button(row, '', '', () => { S.ac = false; S.closed = !S.closed; S.auto = -1; sync(); });
     const bAC = ui.button(row, '', '', () => { S.ac = !S.ac; S.closed = S.ac; S.auto = -1; sync(); });
     const bC = ui.button(null, '', 'gold wide', () => { S.core = !S.core; sync(); });
-    ui.slider(S.bar ? 'فولطية مجهز القدرة (غيّرها لتغيير تيار الملف 1)' : 'فولطية مصدر الابتدائي', 1, 12, 0.5, S.V, v => v.toFixed(1) + ' V', v => { S.V = v; });
+    const sVm = ui.slider(S.bar ? 'فولطية مجهز القدرة (غيّرها لتغيير تيار الملف 1)' : 'فولطية مصدر الابتدائي', 1, 12, 0.5, S.V, v => v.toFixed(1) + ' V', v => { S.V = v; });
     function sync() {
       if (S.bar) { bSw.textContent = S.ac ? 'مجهز قدرة مستمر' : S.closed ? '⏻ أطفئ مجهز القدرة' : '⏻ شغّل مجهز القدرة'; bSw.className = 'ph-btn ' + (!S.ac && S.closed ? 'on' : ''); bAC.textContent = S.ac ? '∿ المجهز متناوب (AC)' : '∿ استعمل مجهزاً متناوباً'; bAC.className = 'ph-btn ' + (S.ac ? 'on' : ''); bC.textContent = S.core ? 'القلب من الحديد المطاوع (اسحب القلب)' : 'بلا قلب حديد (أعد قلب الحديد المطاوع)'; return; }
       bSw.textContent = S.ac ? 'مصدر مستمر + مفتاح' : S.closed ? '⏏ افتح المفتاح' : '⏎ أغلق المفتاح'; bSw.className = 'ph-btn ' + (!S.ac && S.closed ? 'on' : ''); bAC.textContent = S.ac ? '∿ المصدر متناوب (AC)' : '∿ استعمل مصدراً متناوباً'; bAC.className = 'ph-btn ' + (S.ac ? 'on' : ''); bC.textContent = S.core ? 'الحلقة من الحديد المطاوع (استبدلها بحلقة غير مغناطيسية)' : 'حلقة غير مغناطيسية (أعد حلقة الحديد)'; }
     sync();
     const M = ui.meters(S.bar ? [['i1', 'تيار الملف (1) I1'], ['d', 'المعدل ΔI1/Δt'], ['e2', 'ε2 = −M ΔI1/Δt'], ['i2', 'تيار الملف (2) المحتث'], ['M', 'معامل الحث المتبادل M', 1]] : [['i1', 'تيار الابتدائي I1'], ['d', 'المعدل ΔI1/Δt'], ['e2', 'ε2 = −M ΔI1/Δt'], ['i2', 'تيار الثانوي I2'], ['M', 'معامل الحث المتبادل M', 1]]);
     const G1 = ui.graph(), G2 = ui.graph();
-    ui.note(S.bar ? '<b>الحث المتبادل – الشكل (49):</b> ملفان متجاوران على قلب من الحديد المطاوع. إذا <b>تغير التيار</b> المنساب في الملف (1) تغير الفيض المغناطيسي الذي يخترق الملف (2) فتتولد فيه قوة دافعة كهربائية محتثة <bdi dir="ltr">ε<sub>2</sub> = −M ΔI<sub>1</sub>/Δt</bdi> وينحرف مؤشر الكلفانوميتر. إذا ثبت التيار عاد المؤشر إلى الصفر. قلب الحديد يزيد الاقتران فيزداد M.' : '<b>تجربة فراداي (نشاط وزاري):</b> لحظة <b>إغلاق</b> المفتاح ينحرف مؤشر الكلفانوميتر إلى جهة، ثم <b>يعود إلى الصفر</b> رغم بقاء المفتاح مغلقاً (لثبوت التيار ← ثبوت الفيض)، ولحظة <b>فتح</b> المفتاح ينحرف إلى الجهة المعاكسة. مع المصدر المتناوب يتذبذب المؤشر باستمرار. القلب الحديدي يزيد الاقتران فيزداد M.');
+    ui.note((S.bar ? '<b>الحث المتبادل – الشكل (49):</b> ملفان متجاوران على قلب من الحديد المطاوع. إذا <b>تغير التيار</b> المنساب في الملف (1) تغير الفيض المغناطيسي الذي يخترق الملف (2) فتتولد فيه قوة دافعة كهربائية محتثة <bdi dir="ltr">ε<sub>2</sub> = −M ΔI<sub>1</sub>/Δt</bdi> وينحرف مؤشر الكلفانوميتر. إذا ثبت التيار عاد المؤشر إلى الصفر. قلب الحديد يزيد الاقتران فيزداد M.' : '<b>تجربة فراداي (نشاط وزاري):</b> لحظة <b>إغلاق</b> المفتاح ينحرف مؤشر الكلفانوميتر إلى جهة، ثم <b>يعود إلى الصفر</b> رغم بقاء المفتاح مغلقاً (لثبوت التيار ← ثبوت الفيض)، ولحظة <b>فتح</b> المفتاح ينحرف إلى الجهة المعاكسة. مع المصدر المتناوب يتذبذب المؤشر باستمرار. القلب الحديدي يزيد الاقتران فيزداد M.') + TH(S.bar ? 'يمكنك لمس مجهز القدرة على الرسم لتشغيله أو إطفائه، وسحبه نحو الأعلى أو الأسفل لتغيير فولطيته، ولمس قلب الحديد لسحبه أو إعادته.' : P(pre, 'act', 0) ? 'يمكنك لمس المفتاح مباشرة على الرسم لإغلاقه أو فتحه.' : 'يمكنك لمس المفتاح أو المصدر أو الحلقة مباشرة على الرسم.'));
     function step(dt) {
       S.t += dt;
       if (S.auto > 0) { S.auto -= dt; if (S.auto <= 0) { S.closed = !S.closed; S.auto = -1; sync(); } }
@@ -3440,6 +3552,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       else { g.strokeStyle = '#fde68a'; g.lineWidth = 3; g.beginPath(); g.moveTo(sx + 7, yT - 15); g.lineTo(sx + 7, yT + 15); g.stroke(); g.lineWidth = 5; g.beginPath(); g.moveTo(sx - 6, yT - 8); g.lineTo(sx - 6, yT + 8); g.stroke();
         H.text(g, '+', sx + 22, yT + 15, { s: 14, c: '#f87171' }); H.text(g, '−', sx - 22, yT + 15, { s: 14, c: '#93c5fd' }); }
       g.restore(); H.arrow(g, sx - 22, yT + 20, sx + 24, yT - 22, '#c4b5fd', 2.2, 9);
+      tz(g, 'src', sx - 27, yT - 27, 54, 54, { round: true, tap() { bSw.click(); }, drag(dx, dy) { if (S.hV == null || Math.abs(S.hV - S.V) > 0.5) S.hV = S.V; S.hV = clamp(S.hV - dy * 0.04, 1, 12); const v = Math.round(S.hV * 2) / 2; if (v !== S.V) sVm.set(v); } });
       H.text(g, 'مجهز قدرة', sx, yT - fs(k, 34), { s: fs(k, 14), c: '#fde68a' });
       H.text(g, S.ac ? `AC ${S.V.toFixed(1)} V` : (S.closed ? S.V.toFixed(1) : '0') + ' V', sx, yT + fs(k, 34), { s: fs(k, 12.5), c: '#fde68a', dir: 'ltr' });
       if (Math.abs(S.i1) > 0.02) { const ya = cy - ry - 14, yb2 = cy - ry - 14 - 40 * k; H.arrow(g, xl - 14, sg > 0 ? ya : yb2, xl - 14, sg > 0 ? yb2 : ya, '#fbbf24', 3, 9); H.text(g, 'I', xl - 34, (ya + yb2) / 2, { s: fs(k, 16), c: '#fbbf24', dir: 'ltr' }); H.text(g, '1', xl - 27, (ya + yb2) / 2 + 7, { s: fs(k, 10), c: '#fbbf24', dir: 'ltr' }); }
@@ -3451,6 +3564,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       H.text(g, 'ملف (2)', gx, cy - ry - fs(k, 16), { s: fs(k, 14), c: '#fdba74' });
       const lx = (a1 + b0) / 2, ly = cy - ry - fs(k, 30); H.text(g, S.core ? 'قلب من الحديد المطاوع' : 'بلا قلب حديد (اقتران ضعيف)', lx, ly, { s: fs(k, 13), c: '#fde68a' });
       g.strokeStyle = 'rgba(253,230,138,.7)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(lx, ly + 10); g.lineTo(lx, cy - bh - 2); g.stroke();
+      if (bC.style.display !== 'none') { const zh = Math.max(bh, 22); tz(g, 'core', a1 + ry * 0.3 + 4, cy - zh, b0 - a1 - ry * 0.6 - 8, 2 * zh, { tap() { bC.click(); }, icon: false }); }
       H.text(g, `ε₂ = −M ΔI₁/Δt = ${e2.toFixed(2)} V`, Math.min(w - 150, xb1 - 30), Math.max(SIGN.h + 12, yT - fs(k, 10)), { s: fs(k, 14), c: '#fde68a', dir: 'ltr' });
       M.i1.textContent = fmt(S.i1, 'A'); M.d.textContent = fmt(S.di, 'A/s'); M.e2.textContent = fmt(e2, 'V'); M.i2.textContent = fmt(S.i2, 'A'); M.M.textContent = Mm().toFixed(2) + ' H  (L1 = ' + L1().toFixed(1) + ' H)';
       drawRoll(G1, r1, S.t, [{ i: 1, c: '#f59e0b', lab: 'I1 الملف (1) (A)' }], { yl: 'I1 (A)', min: 0.5 });
@@ -3495,10 +3609,13 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       const [pxT, pyT] = pt(aP0 + 0.05, R + rw * 1.25), [pxB, pyB] = pt(aP1 - 0.05, R + rw * 1.25);
       const xl = Math.max(30, cx - R - rw - 150 * k), yT = Math.max(56, cy - R - rw - 40 * k), yB = cy + R + rw + 44 * k;
       line(g, [[pxT, pyT], [pxT, yT], [xl + (pxT - xl) * 0.62, yT]], '#a5b4fc', 2);
+      if (bC.style.display !== 'none') { const zr = Math.max(24, (R - rw) * 0.62); tz(g, 'ring', cx - zr, cy - zr, 2 * zr, 2 * zr, { round: true, tap() { bC.click(); } }); }
       if (S.ac) { line(g, [[xl + (pxT - xl) * 0.3, yT], [xl, yT], [xl, cy - 22]], '#a5b4fc', 2); line(g, [[xl + (pxT - xl) * 0.3, yT], [xl + (pxT - xl) * 0.62, yT]], '#a5b4fc', 2); g.beginPath(); g.arc(xl, cy, 20, 0, 7); g.fillStyle = '#0b1023'; g.fill(); g.strokeStyle = '#fde68a'; g.lineWidth = 2; g.stroke(); H.text(g, '~', xl, cy, { s: 20, c: '#fde68a', dir: 'ltr' }); line(g, [[xl, cy + 20], [xl, yB], [pxB, yB], [pxB, pyB]], '#a5b4fc', 2); }
       else { swDraw(g, xl + (pxT - xl) * 0.3, yT, xl + (pxT - xl) * 0.62, S.closed); line(g, [[xl + (pxT - xl) * 0.3, yT], [xl, yT], [xl, cy - 10]], '#a5b4fc', 2); battery(g, xl, cy, k, '', true); line(g, [[xl, cy + 6], [xl, yB], [pxB, yB], [pxB, pyB]], '#a5b4fc', 2);
         H.text(g, S.closed ? 'المفتاح مغلق' : 'المفتاح مفتوح', xl + (pxT - xl) * 0.46, yT - fs(k, 26), { s: fs(k, 12), c: '#e2e8f0' }); }
       H.text(g, S.ac ? `AC ${S.V} V` : `${S.V} V`, xl - fs(k, 30), cy + fs(k, 22), { s: fs(k, 12), c: '#fde68a', dir: 'ltr' });
+      if (!S.ac) swZone(g, 'sw', xl + (pxT - xl) * 0.3, yT, xl + (pxT - xl) * 0.62, () => bSw.click());
+      if (bAC.style.display !== 'none') tz(g, 'src', xl - 25, cy - 27, 50, 54, { tap() { bAC.click(); }, icon: false });
       // secondary circuit (right): galvanometer
       const [sxT, syT] = pt(aS0 - 0.05, R + rw * 1.25), [sxB, syB] = pt(aS1 + 0.05, R + rw * 1.25);
       const gr = clamp(38 * k, 26, 44), xr = Math.min(w - gr - 12, cx + R + rw + 140 * k);
@@ -3547,7 +3664,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const bBd = ui.button(null, '', 'wide', () => { S.Bdir *= -1; S.phi = flux(); syncBtns(); });
     const M = ui.meters([['phi', 'الفيض Φ (نسبي)'], ['d', 'ΔΦ/Δt'], ['I', 'التيار المحتث (نسبي)'], ['a', 'تعجيل الساق a (m/s²)']]);
     const G = ui.graph();
-    ui.note('<b>قانون لنز:</b> التيار المحتث يكون باتجاه يولّد مجالاً مغناطيسياً محتثاً <b>يعاكس التغير في الفيض</b> الذي ولّده: الفيض يتزايد ← B<sub>ind</sub> معاكس لـ B ← تنافر. الفيض يتناقص ← B<sub>ind</sub> باتجاه B ← تجاذب. الحلقة غير المقفلة: تتولد ε<sub>ind</sub> فقط ولا ينساب تيار فلا قوة.');
+    ui.note('<b>قانون لنز:</b> التيار المحتث يكون باتجاه يولّد مجالاً مغناطيسياً محتثاً <b>يعاكس التغير في الفيض</b> الذي ولّده: الفيض يتزايد ← B<sub>ind</sub> معاكس لـ B ← تنافر. الفيض يتناقص ← B<sub>ind</sub> باتجاه B ← تجاذب. الحلقة غير المقفلة: تتولد ε<sub>ind</sub> فقط ولا ينساب تيار فلا قوة.' + TH('يمكنك سحب الساق المغناطيسية بإصبعك نحو الحلقة أو بعيداً عنها، ولمسها لإسقاطها في حالتي السقوط، ولمس مفتاح الملف مباشرة على الرسم.'));
     function vert() { return ['nIn', 'nOut', 'sIn', 'sOut', 'fall', 'open'].indexOf(S.cs) >= 0; }
     function setMo(m) { S.mo = m; syncBtns(); }
     function drop() { S.zb = 2.4; S.v = 0; S.run = true; roll.clear(); S.phi = flux(); }
@@ -3639,6 +3756,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         g.fillStyle = botN ? '#dc2626' : '#2563eb'; g.fillRect(cx - mw / 2, yb - Lr * u / 2, mw, Lr * u / 2); g.fillStyle = botN ? '#2563eb' : '#dc2626'; g.fillRect(cx - mw / 2, yt, mw, Lr * u / 2);
         g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1; g.strokeRect(cx - mw / 2, yt, mw, Lr * u);
         H.text(g, botN ? 'N' : 'S', cx, yb - 0.25 * u, { s: fs(k, 17), c: '#fff', dir: 'ltr' }); H.text(g, botN ? 'S' : 'N', cx, yt + 0.25 * u, { s: fs(k, 17), c: '#fff', dir: 'ltr' });
+        { const zw = Math.max(mw, 46); tz(g, 'mag', cx - zw / 2, yt, zw, Lr * u, c === 'fall' || c === 'open' ? { tap() { drop(); } } : { drag(dx, dy) { if (S.mo !== 'still') setMo('still'); S.zb = clamp(S.zb - dy / u, 0.7, 2.7); } }); }
         if (Math.abs(S.v) > 0.05) H.arrow(g, cx + mw / 2 + 14, (yt + yb) / 2 - 14 * Math.sign(-S.v), cx + mw / 2 + 14, (yt + yb) / 2 + 14 * Math.sign(-S.v), '#e2e8f0', 2, 8), H.text(g, 'v', cx + mw / 2 + 26, (yt + yb) / 2, { s: fs(k, 13), c: '#e2e8f0', dir: 'ltr' });
       }
       // external field lines through the ring
@@ -3694,7 +3812,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       { const ex = x0 + Lc * 0.2, ey = cy - ryr - fs(k, 40); g.save(); g.strokeStyle = '#e2e8f0'; g.lineWidth = 2; g.beginPath(); g.ellipse(ex, ey, 15, 8, 0, 0, 7); g.stroke(); g.fillStyle = '#60a5fa'; g.beginPath(); g.arc(ex, ey, 5, 0, 7); g.fill(); g.restore(); H.arrow(g, ex + 22, ey, ex + 62, ey, '#e2e8f0', 2, 8); H.text(g, 'جهة النظر', ex + 30, ey - fs(k, 16), { s: fs(k, 12.5), c: '#e2e8f0' }); }
       // battery + switch under the coil
       const xa = x0 + pitch / 2, xb = x1 - pitch / 2, yb = cy + rc + 66 * k, xBat = xa + (xb - xa) * 0.3, xs0 = xa + (xb - xa) * 0.55, xs1 = xa + (xb - xa) * 0.8;
-      line(g, [[xa, cy + rc], [xa, yb], [xBat - 8, yb]], '#a5b4fc', 2); battery(g, xBat, yb, k, ''); line(g, [[xBat + 6, yb], [xs0, yb]], '#a5b4fc', 2); swDraw(g, xs0, yb, xs1, S.sw); line(g, [[xs1, yb], [xb, yb], [xb, cy + rc]], '#a5b4fc', 2);
+      line(g, [[xa, cy + rc], [xa, yb], [xBat - 8, yb]], '#a5b4fc', 2); battery(g, xBat, yb, k, ''); line(g, [[xBat + 6, yb], [xs0, yb]], '#a5b4fc', 2); swDraw(g, xs0, yb, xs1, S.sw); swZone(g, 'sw', xs0, yb, xs1, () => bSw.click()); line(g, [[xs1, yb], [xb, yb], [xb, cy + rc]], '#a5b4fc', 2);
       H.text(g, 'بطارية', xBat, yb + 22 * k + fs(k, 14), { s: fs(k, 12.5), c: '#fde68a' }); H.text(g, S.sw ? 'المفتاح مغلق' : 'المفتاح مفتوح', (xs0 + xs1) / 2, yb + fs(k, 22), { s: fs(k, 12.5), c: '#e2e8f0' });
       // induced current in the ring: seen from the eye the coil current is counter-clockwise; the induced one opposes it while the flux grows
       let ftype = 'لا توجد قوة', fcol = '#94a3b8', facePole = '—';
@@ -3785,7 +3903,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const sSp = ui.slider('سرعة الحركة', 0.1, 1, 0.05, S.sp, v => (v * 40).toFixed(0) + ' cm/s', v => { S.sp = v; });
     const M = ui.meters([['phi', 'الفيض الذي يخترق الثانوي (نسبي)'], ['d', 'ΔΦ/Δt'], ['i', 'التيار المحتث (μA)']]);
     const G = ui.graph();
-    ui.note('<b>نستنتج:</b> تستحث ε<sub>ind</sub> وينساب تيار محتث في دائرة مقفلة <b>فقط عند تغير الفيض</b> المغناطيسي الذي يخترقها لوحدة الزمن، وتكون القطبية باتجاه معين عند <b>تزايد</b> الفيض وباتجاه معاكس عند <b>تناقصه</b>.');
+    ui.note('<b>نستنتج:</b> تستحث ε<sub>ind</sub> وينساب تيار محتث في دائرة مقفلة <b>فقط عند تغير الفيض</b> المغناطيسي الذي يخترقها لوحدة الزمن، وتكون القطبية باتجاه معين عند <b>تزايد</b> الفيض وباتجاه معاكس عند <b>تناقصه</b>.' + TH('يمكنك سحب الساق المغناطيسية أو الملف الابتدائي بإصبعك مباشرة على الرسم، ولمس المفتاح لإغلاقه أو فتحه.'));
     function setMo(m) { S.mo = m; for (const k in bm) bm[k].classList.toggle('on', k === m); }
     function syncSw() { bSw.textContent = S.closed ? '⏏ افتح المفتاح' : '⏎ أغلق المفتاح'; bSw.classList.toggle('on', S.closed); }
     function setCase(c) {
@@ -3823,11 +3941,12 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       const xsS = []; for (let i = 0; i < nS; i++) xsS.push(xs0 + (i + 0.5) * Ls / nS);
       const range = Math.min(w * 0.2, 280 * k), xf = xs0 - 14 - (1 - S.x) * range; // right face of the moving source
       const gr = clamp(52 * k, 34, 56), by = Math.min(hu - gr - 16, cy + ry + 110 * k);
+      const moveZ = (x0z, x1z, hz) => tz(g, 'mover', x0z, cy - Math.max(hz, 23), x1z - x0z, 2 * Math.max(hz, 23), { icon: false, drag(dx) { if (S.mo !== 'still') setMo('still'); S.x = clamp(S.x + dx / range, 0, 1); } });
       const fieldA = clamp(0.15 + 0.85 * (S.cs === 3 ? S.I1 : (S.cs === 2 ? 1 : 1) * gx(S.x) * 1.4), 0, 1);
       // secondary coil back halves
       solenoidBack(g, xs0, xs1, cy, ry, 16, { pal: 'copper', core: false });
       if (S.cs === 1) {
-        const ml = 120 * k; glowField(g, xf - ml, cy, xf, cy, 22 * k + 4, 0.95, S.t); magnet(g, xf - ml, xf, cy, 22 * k + 4, 'S', k);
+        const ml = 120 * k; glowField(g, xf - ml, cy, xf, cy, 22 * k + 4, 0.95, S.t); magnet(g, xf - ml, xf, cy, 22 * k + 4, 'S', k); moveZ(xf - ml, xf, 22 * k + 4);
         H.text(g, 'ساق مغناطيسية', xf - ml / 2, cy - 22 * k - 70, { s: fs(k, 12), c: '#fca5a5', a: 'right' });
       } else {
         // primary (electromagnet): smaller coil; in part 3 it sits inside the secondary
@@ -3835,14 +3954,14 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         for (let i = 0; i < nP; i++) xsP.push(xp0 + (i + 0.5) * Lp / nP);
         solenoidBack(g, xp0, xp1, cy, rp, 14, { pal: 'gold' });
         glowField(g, xp0, cy, xp1, cy, rp, S.cs === 3 ? S.I1 : 0.95, S.t, { n: 4 });
-        solenoidFront(g, xp0, xp1, cy, rp, 14, { pal: 'gold', on: S.I1 });
+        solenoidFront(g, xp0, xp1, cy, rp, 14, { pal: 'gold', on: S.I1 }); if (S.cs === 2) moveZ(xp0, xp1, rp);
         if (S.I1 > 0.02) {
           H.text(g, 'N', xp1 + 8, cy - rp - 10, { s: fs(k, 15), c: '#f87171', dir: 'ltr' }); H.text(g, 'S', xp0 - 8, cy - rp - 10, { s: fs(k, 15), c: '#60a5fa', dir: 'ltr' }); }
         H.text(g, S.cs === 3 ? 'الملف الابتدائي (داخل الثانوي)' : 'الملف الابتدائي (مغناطيس كهربائي)', xp0 + 14, cy + rp + 16, { s: fs(k, 12), c: '#fbbf24', a: 'left' });
         // its battery (moves with it in part 2; fixed with a switch in part 3)
         const bx = S.cs === 3 ? xp0 + 30 * k : (xp0 + xp1) / 2, bby = cy - (by - cy) * 0.85;
         line(g, [[xsP[0], cy - rp], [xsP[0], bby], [bx - 12, bby]], '#a5b4fc', 2);
-        if (S.cs === 3) { const s0 = bx + 14, s1 = Math.min(xsP[nP - 1] - 10, bx + 70 * k); battery(g, bx, bby, k, '', false); swDraw(g, s0, bby, s1, S.closed); line(g, [[s1, bby], [xsP[nP - 1], bby], [xsP[nP - 1], cy - rp]], '#a5b4fc', 2);
+        if (S.cs === 3) { const s0 = bx + 14, s1 = Math.min(xsP[nP - 1] - 10, bx + 70 * k); battery(g, bx, bby, k, '', false); swDraw(g, s0, bby, s1, S.closed); swZone(g, 'sw', s0, bby, s1, () => bSw.click(), { icon: false }); line(g, [[s1, bby], [xsP[nP - 1], bby], [xsP[nP - 1], cy - rp]], '#a5b4fc', 2);
           H.text(g, S.closed ? 'المفتاح مغلق' : 'المفتاح مفتوح', (s0 + s1) / 2, bby - 16, { s: fs(k, 12), c: '#e2e8f0', a: 'right' }); H.text(g, 'بطارية', bx, bby - 30, { s: fs(k, 12), c: '#fde68a', a: 'right' }); }
         else { battery(g, bx, bby, k, '', false); line(g, [[bx + 8, bby], [xsP[nP - 1], bby], [xsP[nP - 1], cy - rp]], '#a5b4fc', 2); H.text(g, 'بطارية', bx, bby - 30, { s: fs(k, 12), c: '#fde68a', a: 'right' }); }
       }
@@ -3882,13 +4001,14 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     ui.slider('سرعة إدخال الساق', 0.15, 1.2, 0.05, S.sp, v => (v * 40).toFixed(0) + ' cm/s', v => { S.sp = v; });
     const M = ui.meters([['I', 'تيار الدائرة I'], ['L', 'معامل الحث الذاتي للملف L'], ['e', 'ε المحتثة في الملف'], ['b', 'توهج المصباح (نسبة للأصلي)']]);
     const G = ui.graph();
-    ui.note('<b>الجواب (b) يقل:</b> إدخال ساق الحديد المطاوع يزيد النفوذية فيزداد الفيض الذي يخترق الملف، فتتولد في الملف <b>في أثناء دخول الساق</b> قوة دافعة كهربائية محتثة <b>تعاكس الفولطية الموضوعة</b> (قانون لنز) فيقل التيار ويقل توهج المصباح. وبعد توقف الساق يعود التوهج كما كان.');
+    ui.note('<b>الجواب (b) يقل:</b> إدخال ساق الحديد المطاوع يزيد النفوذية فيزداد الفيض الذي يخترق الملف، فتتولد في الملف <b>في أثناء دخول الساق</b> قوة دافعة كهربائية محتثة <b>تعاكس الفولطية الموضوعة</b> (قانون لنز) فيقل التيار ويقل توهج المصباح. وبعد توقف الساق يعود التوهج كما كان.' + TH('يمكنك سحب ساق الحديد بإصبعك إلى داخل الملف أو خارجه، ولمس المفتاح مباشرة على الرسم.'));
     function setMo(m) { S.mo = m; bm.in.classList.toggle('on', m === 'in'); bm.out.classList.toggle('on', m === 'out'); }
     function syncSw() { bSw.textContent = S.closed ? '⏏ افتح المفتاح' : '⏎ أغلق المفتاح'; bSw.classList.toggle('on', S.closed); }
     syncSw(); if (P(pre, 'motion', '') === 'in') setMo('in');
     const Lf = f => L0 * (1 + (MU - 1) * f);
     function step(dt) {
       S.t += dt; const n = 20, h = dt / n, f0 = S.f;
+      if (S.hf) { S.f = clamp(S.f + S.hf, 0, 1); S.hf = 0; } // rod moved by the finger since the last step
       for (let i = 0; i < n; i++) {
         if (S.mo === 'in') { S.f = Math.min(1, S.f + S.sp * 0.55 * h); if (S.f >= 1) setMo('still'); }
         else if (S.mo === 'out') { S.f = Math.max(0, S.f - S.sp * 0.55 * h); if (S.f <= 0) setMo('still'); }
@@ -3914,6 +4034,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       solenoidFront(g, x0, x1, cy, ry, nT, { core: false, pal: 'gold', on: clamp(In, 0, 1) });
       g.save(); g.beginPath(); g.rect(x1 + ry * 0.3, cy - rr - 2, w, 2 * rr + 4); g.clip(); g.fillStyle = rg; g.fillRect(rx0, cy - rr, rl, 2 * rr); g.restore();
       g.fillStyle = '#4b5563'; g.beginPath(); g.ellipse(rx1, cy, rr * 0.28, rr, 0, 0, 7); g.fill();
+      { const zh = Math.max(rr, 23), zx0 = Math.min(Math.max(rx0, x1 + ry * 0.3), rx1 - 44); tz(g, 'rod', zx0, cy - zh, rx1 + rr * 0.28 + 8 - zx0, 2 * zh, { drag(dx) { if (S.mo !== 'still') setMo('still'); S.hf = (S.hf || 0) - dx / (Lc + 40 * k); } }); }
       H.text(g, 'ساق من الحديد المطاوع', Math.min(w - 90, Math.max(x1 + 70, (Math.max(rx0, x1) + rx1) / 2)), cy - rr - fs(k, 16), { s: fs(k, 12.5), c: '#d1d5db' });
       if (S.mo !== 'still') H.arrow(g, rx1 + 16, cy, rx1 + 16 + (S.mo === 'in' ? -40 : 40) * k, cy, '#e2e8f0', 3, 10);
       H.text(g, 'ملف محلزن مجوف', cx - 20, cy - ry - fs(k, 18), { s: fs(k, 13), c: '#fbbf24' }); H.text(g, 'L', cx + fs(k, 62), cy - ry - fs(k, 18), { s: fs(k, 16), c: '#fbbf24', dir: 'ltr' });
@@ -3924,7 +4045,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       lamp(g, xLamp, yW, lr, clamp(Math.pow(S.I / S.base, 2), 0, 1.6), '255,214,102'); H.text(g, 'مصباح', xLamp, yW + lr + fs(k, 14), { s: fs(k, 13), c: '#fde68a' });
       g.save(); g.strokeStyle = '#e2e8f0'; g.lineWidth = 2; g.lineJoin = 'round'; zig(g, xl, yR0, yR1, 5, 9); g.restore(); H.text(g, 'R', xl + 26, (yR0 + yR1) / 2, { s: fs(k, 15), c: '#e2e8f0', dir: 'ltr' });
       line(g, [[xl, yR1], [xl, yB], [xBat - 8, yB]], '#a5b4fc', 2); battery(g, xBat, yB, k, ''); H.text(g, 'بطارية', xBat, yB + 22 * k + fs(k, 14), { s: fs(k, 13), c: '#fde68a' }); H.text(g, V + ' V', xBat, yB - 22 * k - fs(k, 12), { s: fs(k, 12), c: '#fde68a', dir: 'ltr' });
-      line(g, [[xBat + 6, yB], [xSw0, yB]], '#a5b4fc', 2); swDraw(g, xSw0, yB, xSw1, S.closed); H.text(g, 'مفتاح', (xSw0 + xSw1) / 2, yB + fs(k, 22), { s: fs(k, 13), c: '#e2e8f0' });
+      line(g, [[xBat + 6, yB], [xSw0, yB]], '#a5b4fc', 2); swDraw(g, xSw0, yB, xSw1, S.closed); swZone(g, 'sw', xSw0, yB, xSw1, () => bSw.click()); H.text(g, 'مفتاح', (xSw0 + xSw1) / 2, yB + fs(k, 22), { s: fs(k, 13), c: '#e2e8f0' });
       line(g, [[xSw1, yB], [xr, yB], [xr, yW], [xb, yW], [xb, cy + ry]], '#a5b4fc', 2);
       // current dots
       if (S.I > 0.02) dotsOnPath(g, [[xSw1, yB], [xr, yB], [xr, yW], [xb, yW]], S.t * 60 * S.I, 'rgba(250,204,21,.9)', 8);
@@ -3959,7 +4080,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     sync();
     const M = ui.meters([['i', 'التيار I'], ['im', 'التيار النهائي V/R'], ['tau', 'ثابت الزمن τ = L/R'], ['e', 'ε محتثة ذاتية = −L ΔI/Δt'], ['vn', 'فولطية مصباح النيون'], ['u', 'الطاقة المختزنة ½LI²']]);
     const G1 = ui.graph(), G2 = ui.graph();
-    ui.note(S.plain ? '<b>الحث الذاتي:</b> تغير التيار المنساب في الملف يغير الفيض خلاله فتتولد فيه ε<sub>ind</sub> = −L ΔI/Δt تقاوم التغير (لنز): <b>نمو التيار بطيء</b> لحظة الإغلاق و<b>تلاشيه سريع</b> لحظة الفتح. تيار ثابت ← ε<sub>ind</sub> = 0.' : '<b>نشاط وزاري:</b> مصباح نيون يحتاج نحو <b>80 V</b> ليتوهج، مربوط على التوازي مع ملف وبطارية <b>9 V</b>. لحظة الإغلاق لا يتوهج (9 V لا تكفي)، ولحظة <b>الفتح</b> يتوهج بضوء ساطع لبرهة: لأن التيار يتلاشى بسرعة كبيرة فتتولد في الملف ε<sub>ind</sub> = −L ΔI/Δt كبيرة جداً تعاكس التلاشي. <b>نمو التيار بطيء</b> (τ = L/R) و<b>تلاشيه سريع</b>. الطاقة ½LI² المختزنة في المجال المغناطيسي هي التي تشعل المصباح.');
+    ui.note((S.plain ? '<b>الحث الذاتي:</b> تغير التيار المنساب في الملف يغير الفيض خلاله فتتولد فيه ε<sub>ind</sub> = −L ΔI/Δt تقاوم التغير (لنز): <b>نمو التيار بطيء</b> لحظة الإغلاق و<b>تلاشيه سريع</b> لحظة الفتح. تيار ثابت ← ε<sub>ind</sub> = 0.' : '<b>نشاط وزاري:</b> مصباح نيون يحتاج نحو <b>80 V</b> ليتوهج، مربوط على التوازي مع ملف وبطارية <b>9 V</b>. لحظة الإغلاق لا يتوهج (9 V لا تكفي)، ولحظة <b>الفتح</b> يتوهج بضوء ساطع لبرهة: لأن التيار يتلاشى بسرعة كبيرة فتتولد في الملف ε<sub>ind</sub> = −L ΔI/Δt كبيرة جداً تعاكس التلاشي. <b>نمو التيار بطيء</b> (τ = L/R) و<b>تلاشيه سريع</b>. الطاقة ½LI² المختزنة في المجال المغناطيسي هي التي تشعل المصباح.') + TH('يمكنك لمس المفتاح مباشرة على الرسم لإغلاقه أو فتحه.'));
     function step(dt) {
       S.t += dt;
       if (S.auto > 0) { S.auto -= dt; if (S.auto <= 0) toggle(); }
@@ -4003,7 +4124,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       // battery + switch + ammeter on bottom
       const gR = clamp(30 * k, 24, 36), ax = xR - 70 * k - 30;
       line(g, [[xL, yB], [cx - 110 * k - 20, yB]], '#a5b4fc', 2); battery(g, cx - 110 * k - 6, yB, k, S.V.toFixed(1) + ' V');
-      line(g, [[cx - 110 * k + 8, yB], [cx - 20, yB]], '#a5b4fc', 2); swDraw(g, cx - 20, yB, cx + 30, S.closed); H.text(g, 'مفتاح', cx + 5, yB + 22, { s: fs(k, 12), c: '#e2e8f0' });
+      line(g, [[cx - 110 * k + 8, yB], [cx - 20, yB]], '#a5b4fc', 2); swDraw(g, cx - 20, yB, cx + 30, S.closed); swZone(g, 'sw', cx - 20, yB, cx + 30, toggle); H.text(g, 'مفتاح', cx + 5, yB + 22, { s: fs(k, 12), c: '#e2e8f0' });
       line(g, [[cx + 30, yB], [ax - gR, yB]], '#a5b4fc', 2); line(g, [[ax + gR, yB], [xR, yB]], '#a5b4fc', 2);
       { const im = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50].find(q => q >= S.V / S.R) || 100; galv(g, ax, yB, gR, S.i, { type: 'A', max: im, unit: 'A', label: 'أميتر' }); }
       // emf indicator next to coil
@@ -4171,6 +4292,9 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   function drawDots(g, pts, us, a) { if (a < 0.02) return; g.fillStyle = `rgba(56,189,248,${clamp(0.35 + a, 0, 1)})`; for (const u of us) { const p = pathPos(pts, u); g.beginPath(); g.arc(p[0], p[1], 3, 0, 7); g.fill(); } }
   function moveDots(us, v) { for (let k = 0; k < us.length; k++) us[k] = (((us[k] + v) % 1) + 1) % 1; }
   const mkDots = n => Array.from({ length: n }, (_, i) => i / n);
+  // touch helpers: zone centred on a point (at least 44 px), and a drag accumulator that moves a slider by whole steps
+  const zoneC = (T, g, id, cx, cy, w, h, o) => { w = Math.max(44, w); h = Math.max(44, h); T.zone(g, id, cx - w / 2, cy - h / 2, w, h, o); };
+  function stepDrag(step, perPx, get, set, min, max) { let acc = 0; return d => { acc += d * perPx; const n = Math.trunc(acc / step); if (n) { acc -= n * step; set(clamp(get() + n * step, min, max)); } }; }
 
   // series circuit: comps drawn on the top side, AC source at the bottom, ammeter on the right side, optional lamp on the left side.
   function loop(g, bx, by, bw, bh, comps, o) {
@@ -4191,7 +4315,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     if (o.I != null) { const dr = clamp(bh * 0.115, 20, 34); meterA(g, R, my, dr, o.I, o.Imax || 1); if (o.amm) H.text(g, o.amm, R - dr - 8, my - 10, { s: 12, c: '#4ade80', a: 'right', dir: 'ltr' }); H.text(g, 'أميتر', R - dr - 8, my + 8, { s: 11, c: '#fecaca', a: 'right' }); }
     else { elMeter(g, R, my, mr, 'A', '#4ade80'); if (o.amm) H.text(g, o.amm, R - mr - 6, my, { s: 12, c: '#4ade80', a: 'right', dir: 'ltr' }); }
     if (o.lamp != null) { elLamp(g, L, my, mr + 3, o.lamp); H.text(g, 'مصباح', L + mr + 8, my, { s: 11, c: '#fde68a', a: 'left' }); }
-    return [[L, T], [R, T], [R, B], [L, B]];
+    const P4 = [[L, T], [R, T], [R, B], [L, B]]; P4.lamp = [L, my, mr + 3]; P4.src = [mx, B, sr]; return P4;
   }
   // phasor diagram. list: {a (rad, ccw), len (0..1), c, lab, o:[ox,oy] optional start (normalized), dash}
   function phasors(g, cx, cy, R, list, o) {
@@ -4264,6 +4388,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       const bAns = ui.button(null, '📜 الجواب الوزاري', 'gold', () => { A.on = !A.on; bAns.classList.toggle('on', A.on); });
       const show = () => { bAns.style.display = A.html ? '' : 'none'; };
       const api2 = Object.assign(Object.create(api), {
+        T: H.touch(api), // direct touch on the parts drawn on the canvas
         cap(html) { api.cap(A.on && A.html ? '<b>📜 الجواب الوزاري:</b> ' + A.html : html); },
         setAns(h) { if (!pre.ans) A.html = h; show(); }, ansOff() { A.on = false; bAns.classList.remove('on'); },
       });
@@ -4277,31 +4402,33 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const S = { el: ['R', 'L', 'C'].includes(pre.el) ? pre.el : 'R', f: pre.f ?? 50, Vm: pre.Vm ?? 100, R: pre.R ?? 100, L: pre.L ?? 300, C: pre.C ?? 30, th: 0, lamp: !!pre.lamp, spin: pre.spin !== false };
     const us = mkDots(22); let sR, sL, sC;
     const vis = () => { if (!sR) return; sR.el.style.display = S.el === 'R' ? '' : 'none'; sL.el.style.display = S.el === 'L' ? '' : 'none'; sC.el.style.display = S.el === 'C' ? '' : 'none'; };
-    ui.select('الحمل في الدائرة', [['R', 'مقاومة صرف R'], ['L', 'محث صرف L'], ['C', 'متسعة ذات سعة صرف C']], S.el, k => { S.el = k; vis(); });
+    const selEl = ui.select('الحمل في الدائرة', [['R', 'مقاومة صرف R'], ['L', 'محث صرف L'], ['C', 'متسعة ذات سعة صرف C']], S.el, k => { S.el = k; vis(); });
     sR = ui.slider('المقاومة R', 10, 500, 5, S.R, v => v + ' Ω', v => S.R = v);
     sL = ui.slider('معامل الحث الذاتي L', 10, 1000, 10, S.L, v => v + ' mH', v => S.L = v);
     sC = ui.slider('سعة المتسعة C', 1, 200, 1, S.C, v => v + ' µF', v => S.C = v);
     vis();
     logSl(ui, 'تردد المصدر f', 1, 2000, S.f, v => v + ' Hz', v => S.f = v);
     ui.slider('الفولطية العظمى للمصدر Vm', 10, 325, 5, S.Vm, v => v + ' V', v => S.Vm = v);
-    const rS = ui.row(), bSp = ui.button(rS, '', '', () => { S.spin = !S.spin; syS(); }), bLp = ui.button(rS, '', '', () => { S.lamp = !S.lamp; syS(); });
+    const togLamp = () => { S.lamp = !S.lamp; syS(); }, rS = ui.row(), bSp = ui.button(rS, '', '', () => { S.spin = !S.spin; syS(); }), bLp = ui.button(rS, '', '', togLamp);
     const syS = () => { bSp.textContent = S.spin ? '⏸ ثبّت المتجهين (t = 0)' : '▶ دوّر المتجهين'; bSp.classList.toggle('on', !S.spin); bLp.textContent = S.lamp ? '💡 ارفع المصباح' : '💡 أضف مصباحاً'; bLp.classList.toggle('on', S.lamp); }; syS();
     const M = ui.meters([['X', 'المعاكسة (R أو XL أو XC)'], ['Im', 'التيار الأعظم Im'], ['Ie', 'قراءة الأميتر Ieff'], ['Ve', 'قراءة الفولطميتر Veff'], ['ph', 'فرق الطور Φ'], ['P', 'القدرة المتوسطة Pav']]);
     const G = ui.graph();
-    ui.note('<b>سؤال وزاري:</b> لماذا يقل توهج المصباح المربوط مع محث عند زيادة التردد ويزداد مع المتسعة؟ لأن XL = 2πfL تزداد مع التردد بينما XC = 1/(2πfC) تقل. وفي التيار المستمر (f = 0): XL = 0 و XC = ∞ فالمتسعة <b>تمنع</b> مرور التيار المستمر.');
+    ui.note('<b>سؤال وزاري:</b> لماذا يقل توهج المصباح المربوط مع محث عند زيادة التردد ويزداد مع المتسعة؟ لأن XL = 2πfL تزداد مع التردد بينما XC = 1/(2πfC) تقل. وفي التيار المستمر (f = 0): XL = 0 و XC = ∞ فالمتسعة <b>تمنع</b> مرور التيار المستمر. <b>باللمس:</b> المس العنصر في الدائرة لتبديله (R ← L ← C)، والمس موضع المصباح لإضافته أو رفعه.');
     const calc = () => { const w = TAU * S.f, X = S.el === 'R' ? S.R : S.el === 'L' ? w * S.L * 1e-3 : 1 / (w * S.C * 1e-6), ph = S.el === 'R' ? 0 : S.el === 'L' ? PI / 2 : -PI / 2; return { w, X, Im: S.Vm / X, ph }; };
     return {
       step(dt) { S.th += TAU * FD * dt; const c = calc(); moveDots(us, -Math.sin(S.th) * clamp(c.Im / (S.Vm / 60), 0.15, 1.6) * dt * 0.12); },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); const c = calc(), Lo = layout(api, w, h), Ie = c.Im / Math.SQRT2;
+        g.clearRect(0, 0, w, h); const T = api.T; T.begin(); const c = calc(), Lo = layout(api, w, h), Ie = c.Im / Math.SQRT2;
         const nm = { R: 'R', L: 'L', C: 'C' }[S.el];
         box(g, ...Lo.A, S.spin ? 'المخطط الطوري (يدور)' : 'المخطط الاتجاهي عند t = 0'); box(g, ...Lo.B, 'الدائرة');
         const [ax, ay, aw, ah] = Lo.A, PP = phPlace(api, w, Lo.A), R0 = PP.R0;
         { const a0 = S.spin ? S.th : pre.ref === 'V' ? -c.ph : 0; phasors(g, PP.cx, PP.cy, R0, [{ a: a0 + c.ph, len: 1, c: '#facc15', lab: 'Vm' }, { a: a0, len: 0.7, c: '#f472b6', lab: 'Im' }], { proj: S.spin, rot: S.spin }); if (!S.spin && S.el !== 'R') H.text(g, 'Φ = 90°', PP.cx + R0 * 0.42, PP.cy + (S.el === 'L' || pre.ref === 'V' ? -1 : 1) * R0 * 0.3, { s: 12, c: '#e2e8f0', dir: 'ltr' }); }
         const [bx, by, bw, bh] = Lo.B, X = c.X;
-        const pts = loop(g, bx, by, bw, bh, [{ k: S.el, lab: nm + (S.el === 'R' ? ' = ' + S.R + ' Ω' : S.el === 'L' ? ' = ' + S.L + ' mH' : ' = ' + S.C + ' µF'), sub: S.el === 'R' ? '' : (S.el === 'L' ? 'XL = ' : 'XC = ') + si(X, 'Ω'), q: S.el === 'C' ? Math.sin(S.th + c.ph) : 0, glow: S.el === 'R' ? Math.pow(Math.sin(S.th), 2) * clamp(c.Im / 2, 0.2, 1) : 0 }],
+        const cmp = { k: S.el }, pts = loop(g, bx, by, bw, bh, [Object.assign(cmp, { lab: nm + (S.el === 'R' ? ' = ' + S.R + ' Ω' : S.el === 'L' ? ' = ' + S.L + ' mH' : ' = ' + S.C + ' µF'), sub: S.el === 'R' ? '' : (S.el === 'L' ? 'XL = ' : 'XC = ') + si(X, 'Ω'), q: S.el === 'C' ? Math.sin(S.th + c.ph) : 0, glow: S.el === 'R' ? Math.pow(Math.sin(S.th), 2) * clamp(c.Im / 2, 0.2, 1) : 0 })],
           { src: 'f = ' + S.f + ' Hz', amm: si(Ie, 'A'), I: Ie, Imax: autoMax(S, 'Imx', Ie, 1e-5), lamp: S.lamp ? clamp(Ie / (S.Vm / Math.SQRT2 / 60), 0, 1) : null });
         drawDots(g, pts, us, Math.abs(Math.sin(S.th)));
+        zoneC(T, g, 'el', cmp.cx, pts[0][1], 92, 78, { icon: false, tap() { selEl.set({ R: 'L', L: 'C', C: 'R' }[S.el]); } }); // tap the load: R -> L -> C
+        zoneC(T, g, 'lamp', pts.lamp[0], pts.lamp[1], 44, 44, { round: true, icon: false, tap: togLamp }); // tap the lamp (or its empty place) to remove / add it
         const [sx, sy, sw, sh] = Lo.S, cyc = 2.5;
         scope(g, sx, sy, sw, sh, [
           { f: u => Math.sin(S.th - (1 - u) * cyc * TAU + c.ph), c: '#facc15', lab: 'v = Vm sin(ωt + Φ)   Vm = ' + S.Vm + ' V' },
@@ -4347,7 +4474,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       return {
         step(dt) { S.th += TAU * FD * dt; const c = rlcCalc(S); moveDots(us, -Math.sin(S.th) * clamp(c.Im / 2, 0.15, 1.6) * dt * 0.12); },
         draw(g, w, h) {
-          g.clearRect(0, 0, w, h); const c = rlcCalc(S), Lo = layout(api, w, h), Im = c.Im, Ie = Im / Math.SQRT2;
+          g.clearRect(0, 0, w, h); api.T.begin(); const c = rlcCalc(S), Lo = layout(api, w, h), Im = c.Im, Ie = Im / Math.SQRT2;
           const VR = Im * S.R, VL = Im * c.XL, VC = Im * c.XC, vmax = Math.max(VR, VL, VC, S.Vm);
           const zv = S.view === 'Z', zmax = Math.max(S.R, c.XL, c.XC, c.Z);
           box(g, ...Lo.A, zv ? 'المخطط الطوري للممانعة' : 'متجهات الطور للفولطيات'); box(g, ...Lo.B, 'الدائرة · الشكل (27)');
@@ -4408,7 +4535,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const fHz = w => si(w / TAU, 'Hz');
     ui.slider('المقاومة R', 1, Math.max(200, S.R, ...(pre.pins || []).map(p => p.R || 0)), 1, S.R, v => v + ' Ω', v => S.R = v);
     ui.slider('معامل الحث الذاتي L', 5, 500, 1, S.L, v => v + ' mH', v => S.L = v);
-    ui.slider('سعة المتسعة C (مفتاح التنغيم)', 1, 100, 0.5, S.C, v => v + ' µF', v => S.C = v);
+    const sC = ui.slider('سعة المتسعة C (مفتاح التنغيم)', 1, 100, 0.5, S.C, v => v + ' µF', v => S.C = v);
     const wsl = logSl(ui, 'التردد الزاوي ω', WLO, WHI, S.w, v => v + ' rad/s (' + fHz(v) + ')', v => { S.w = v; if (S.sweep < 0) S.pts.push(v); });
     const r = ui.row();
     ui.button(r, '🔍 امسح الترددات', 'gold', () => { S.sweep = 0; S.pts = []; });
@@ -4419,7 +4546,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const bPl = ui.button(null, '', '', () => { S.plot = S.plot === 'P' ? 'I' : 'P'; S.pts = []; S.sweep = -1; syP(); }); const syP = () => { bPl.textContent = S.plot === 'P' ? '📈 اعرض منحني التيار (الشكل 38)' : '📈 اعرض منحني القدرة المتوسطة (الشكل 39)'; }; syP();
     const M = ui.meters([['w0', 'ωr = 1/√(LC)'], ['f0', 'fr = ωr / 2π'], ['dw', 'نطاق التردد Δω = R/L'], ['Q', 'عامل النوعية Qf'], ['I', 'قراءة الأميتر Ieff'], ['Z', 'الممانعة Z'], ['XL', 'XL = ωL'], ['XC', 'XC = 1/ωC']]);
     const G = ui.graph();
-    ui.note(`المذبذب فولطيته المؤثرة ثابتة ${F(VT + ' V')}، والمحور الأفقي هو <b>التردد الزاوي</b> ${F('ω = 2πf')} كما في الشكلين (38) و (39). <b>جرّب:</b> امسح الترددات وراقب نقاط المنحني، ثم <b>ثبّت المنحني</b> وغيّر R: المقاومة الصغيرة تجعل المنحني <b>حاداً</b> ومقداره كبيراً (Δω صغير و Qf عالٍ)، والمقاومة الكبيرة تجعله <b>واسعاً</b> ومقداره صغيراً. غيّر C لتنغيم المستقبل على محطة أخرى.`);
+    ui.note(`المذبذب فولطيته المؤثرة ثابتة ${F(VT + ' V')}، والمحور الأفقي هو <b>التردد الزاوي</b> ${F('ω = 2πf')} كما في الشكلين (38) و (39). <b>جرّب:</b> امسح الترددات وراقب نقاط المنحني، ثم <b>ثبّت المنحني</b> وغيّر R: المقاومة الصغيرة تجعل المنحني <b>حاداً</b> ومقداره كبيراً (Δω صغير و Qf عالٍ)، والمقاومة الكبيرة تجعله <b>واسعاً</b> ومقداره صغيراً. غيّر C لتنغيم المستقبل على محطة أخرى. <b>باللمس:</b> اسحب <b>مؤشر التنغيم الأحمر</b> على تدريج المستقبل (يغيّر C)، واسحب <b>النقطة البيضاء</b> على المنحني لتغيير تردد المذبذب.`);
     const COL = ['#fb923c', '#34d399', '#60a5fa', '#c084fc'], SUB = ['₁', '₂', '₃', '₄'];
     return {
       step(dt) {
@@ -4432,7 +4559,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         if (S.pts.length > 400) S.pts.shift();
       },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); const T = api.T; T.begin();
         const top = 46, yb = bottomY(api, h), w0 = W0(S), f0 = w0 / TAU, dw = S.R / (S.L * 1e-3), Qf = w0 / dw, isP = S.plot === 'P';
         const narrow = w < 640, H1 = (yb - top) * 0.74;
         // the plot starts below the teacher's name sign (top-left of the view)
@@ -4440,6 +4567,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         box(g, 8, top, w - 16, H1, narrow ? '' : isP ? 'القدرة المتوسطة Pav مقابل التردد الزاوي ω (الشكل 39)' : 'تيار دائرة R–L–C المتوالية مقابل التردد الزاوي ω (الشكل 38)');
         const lo = isP ? 0 : WLO, hi = isP ? WP : WHI;
         const lx = v => px + (isP ? (v - lo) / (hi - lo) : Math.log(v / lo) / Math.log(hi / lo)) * pw, inR = v => v >= lo - 1e-9 && v <= hi + 1e-9;
+        const xw = X => { const u = clamp((X - px) / pw, 0, 1); return isP ? lo + (hi - lo) * u : lo * Math.pow(hi / lo, u); }; // canvas x -> ω (inverse of lx)
         const all = [S].concat(S.pins); let ymax = 0; all.forEach(p => ymax = Math.max(ymax, pk(p)));
         const yst = niceUp(ymax * 1.08 / 5.5), ytop = Math.ceil(ymax * 1.08 / yst) * yst;
         const ly = v => py + ph - clamp(v / ytop, 0, 1.02) * ph;
@@ -4491,6 +4619,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         if (inR(S.w)) {
           g.strokeStyle = 'rgba(244,114,182,.55)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(lx(S.w), ly(Yc)); g.lineTo(lx(S.w), py + ph); g.stroke();
           g.fillStyle = '#fff'; g.beginPath(); g.arc(lx(S.w), ly(Yc), 6, 0, 7); g.fill(); g.strokeStyle = '#f472b6'; g.lineWidth = 2; g.stroke();
+          if (S.sweep < 0) zoneC(T, g, 'op', lx(S.w), ly(Yc), 44, 44, { round: true, drag(dx, dy, X) { wsl.set(clamp(+xw(X).toPrecision(3), WLO, WHI)); } }); // oscillator frequency
         }
         // radio strip
         const ry = top + H1 + 8, rh = yb - ry; box(g, 8, ry, w - 16, rh, 'المستقبل الراديوي (الدائرة المهتزة)');
@@ -4504,7 +4633,8 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
           const bh = Math.max(2, (rh - 78) * Ist[i] / Imx), bx = x - 14, by = ry + rh - 8 - bh;
           if (rh > 84) { g.fillStyle = col; g.globalAlpha = .85; g.fillRect(bx, by, 28, bh); g.globalAlpha = 1; }
         });
-        if (inR(w0)) { g.strokeStyle = '#ef4444'; g.lineWidth = 3; g.beginPath(); g.moveTo(lx(w0), dy - 18); g.lineTo(lx(w0), dy + 4); g.stroke(); }
+        if (inR(w0)) { g.strokeStyle = '#ef4444'; g.lineWidth = 3; g.beginPath(); g.moveTo(lx(w0), dy - 18); g.lineTo(lx(w0), dy + 4); g.stroke();
+          T.zone(g, 'tune', lx(w0) - 22, dy - 32, 44, 44, { icon: false, drag(dx, dy2, X) { const wt = Math.max(1, xw(X)); sC.set(clamp(Math.round(2e9 / (S.L * wt * wt)) / 2, 1, 100)); } }); } // tuning: C = 1/(L ω²)
         const order = Ist.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
         const clear = order[0][0] > 3 * order[1][0] && order[0][0] > 0.3 * Imx;
         if (rh > 70) H.text(g, 'شدة الإشارة المستقبلة', px + 6, ry + rh - 14, { s: 11, c: '#94a3b8', a: 'left' });
@@ -4548,7 +4678,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     return {
       step(dt) { S.th += TAU * FD * dt; },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); const c = calc(), Lo = layout(api, w, h, 0.5), Im = c.Im, Ie = Im / Math.SQRT2, VT = S.Vm / Math.SQRT2;
+        g.clearRect(0, 0, w, h); api.T.begin(); const c = calc(), Lo = layout(api, w, h, 0.5), Im = c.Im, Ie = Im / Math.SQRT2, VT = S.Vm / Math.SQRT2;
         const pf = Math.abs(Math.cos(c.ph)) < 1e-9 ? 0 : Math.cos(c.ph), Pr = Ie * VT * pf, Pa = Ie * VT, pmax = S.Vm * Im;
         const p = S.Vm * Math.sin(S.th + c.ph) * Im * Math.sin(S.th);
         // power triangle
@@ -4598,8 +4728,9 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const charge = () => { S.q = S.C * 1e-6 * V0; S.i = 0; S.heat = 0; S.hist = []; S.t = 0; };
     charge();
     const r = ui.row();
-    ui.button(r, '⚡ اشحن المتسعة (10 V)', 'gold', () => { charge(); S.sw = false; sync(); });
-    const bSw = ui.button(r, '', '', () => { S.sw = !S.sw; sync(); });
+    const doCharge = () => { charge(); S.sw = false; sync(); }, togSw = () => { S.sw = !S.sw; sync(); };
+    ui.button(r, '⚡ اشحن المتسعة (10 V)', 'gold', doCharge);
+    const bSw = ui.button(r, '', '', togSw);
     const sync = () => { bSw.textContent = S.sw ? '⏹ افتح المفتاح' : '🔀 أغلق المفتاح'; bSw.className = 'ph-btn ' + (S.sw ? 'on' : 'go'); };
     sync();
     ui.slider('معامل الحث الذاتي L', 10, 1000, 10, S.L, v => v + ' mH', v => S.L = v);
@@ -4607,7 +4738,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     ui.slider('مقاومة الدائرة R (الإخماد)', 0, 60, 0.5, S.R, v => v + ' Ω', v => S.R = v);
     const M = ui.meters([['f', 'التردد الطبيعي fr'], ['T', 'الزمن الدوري T'], ['q', 'الشحنة q'], ['i', 'التيار I'], ['UE', 'الطاقة الكهربائية ½q²/C'], ['UB', 'الطاقة المغناطيسية ½LI²']]);
     const G = ui.graph();
-    ui.note('<b>سؤال وزاري:</b> الطاقة الكهربائية والطاقة المغناطيسية تتغير كل منهما بين الصفر والقيمة العظمى، ومجموعهما ثابت (عند إهمال المقاومة). التردد الطبيعي fr = 1/(2π√LC) — ولهذا نغيّر سعة المتسعة لتنغيم المذياع. المقاومة تحول الطاقة إلى حرارة فـ<b>تخمد</b> الاهتزازات.');
+    ui.note('<b>سؤال وزاري:</b> الطاقة الكهربائية والطاقة المغناطيسية تتغير كل منهما بين الصفر والقيمة العظمى، ومجموعهما ثابت (عند إهمال المقاومة). التردد الطبيعي fr = 1/(2π√LC) — ولهذا نغيّر سعة المتسعة لتنغيم المذياع. المقاومة تحول الطاقة إلى حرارة فـ<b>تخمد</b> الاهتزازات. <b>باللمس:</b> المس <b>المفتاح</b> على الرسم لغلقه أو فتحه، والمس <b>المتسعة</b> لشحنها.');
     return {
       step(dt) {
         const T = T0(); const dtp = dt * T / 3.2, n = 60, hh = dtp / n, L = S.L * 1e-3, C = S.C * 1e-6;
@@ -4617,7 +4748,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         while (S.hist.length && S.hist[0][0] < S.t - 2.6 * T) S.hist.shift();
       },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); const TZ = api.T; TZ.begin();
         const L = S.L * 1e-3, C = S.C * 1e-6, T = T0(), U0 = 0.5 * C * V0 * V0, UE = 0.5 * S.q * S.q / C, UB = 0.5 * L * S.i * S.i;
         const qm = C * V0, im = qm / Math.sqrt(L * C), qn = S.q / qm, inn = S.i / im;
         const Lo = layout(api, w, h, 0.6);
@@ -4629,11 +4760,13 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         // switch
         const sx0 = (xl + xr) / 2 - 18; g.fillStyle = '#facc15'; g.beginPath(); g.arc(sx0, ybb, 4, 0, 7); g.arc(sx0 + 36, ybb, 4, 0, 7); g.fill();
         g.strokeStyle = '#facc15'; g.lineWidth = 3; g.beginPath(); g.moveTo(sx0, ybb); S.sw ? g.lineTo(sx0 + 36, ybb) : g.lineTo(sx0 + 30, ybb - 20); g.stroke();
+        TZ.zone(g, 'sw', sx0 - 6, ybb - 28, 48, 44, { tap: togSw });
         // capacitor plates + E field
         const Ef = Math.abs(qn); g.strokeStyle = '#86efac'; g.lineWidth = 4; g.beginPath(); g.moveTo(xl - pl, ym - pg); g.lineTo(xl + pl, ym - pg); g.moveTo(xl - pl, ym + pg); g.lineTo(xl + pl, ym + pg); g.stroke();
         const nl = Math.round(Ef * 6); for (let k = 0; k < nl; k++) { const x = xl - pl + (k + .5) * 2 * pl / nl; g.globalAlpha = .5 + .5 * Ef; qn > 0 ? H.arrow(g, x, ym - pg + 3, x, ym + pg - 3, '#fde68a', 1.2, 4) : H.arrow(g, x, ym + pg - 3, x, ym - pg + 3, '#fde68a', 1.2, 4); g.globalAlpha = 1; }
         const nq = Math.round(Ef * 5); for (let k = 0; k < nq; k++) { const x = xl - pl + (k + .5) * 2 * pl / nq; H.text(g, qn > 0 ? '+' : '−', x, ym - pg - 9, { s: 13, c: qn > 0 ? '#f87171' : '#60a5fa' }); H.text(g, qn > 0 ? '−' : '+', x, ym + pg + 10, { s: 13, c: qn > 0 ? '#60a5fa' : '#f87171' }); }
         H.text(g, 'C', xl + pl + 14, ym, { s: 14, c: '#86efac', dir: 'ltr' });
+        zoneC(TZ, g, 'cap', xl, ym, 2 * pl + 4, 2 * pg + 34, { icon: false, tap: doCharge });
         // coil (vertical) + B field loops
         const nt = 6, rr = cl / (2 * nt); g.strokeStyle = '#93c5fd'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(xr, ym - cl / 2);
         for (let k = 0; k < nt; k++) g.arc(xr, ym - cl / 2 + rr + 2 * rr * k, rr, -PI / 2, PI / 2, true); g.stroke();
@@ -4692,14 +4825,14 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   function emwave(api, ui, pre) {
     const S = { f: pre.f ?? 100, th: 0, rx: 'par', hist: [] };
     logSl(ui, 'تردد المذبذب f', 0.5, 5000, S.f, v => v + ' MHz', v => S.f = v);
-    ui.select('هوائي الاستقبال', [['par', 'موازٍ لهوائي الإرسال (عمودي)'], ['perp', 'عمودي على هوائي الإرسال (أفقي)']], S.rx, k => S.rx = k);
+    const selRx = ui.select('هوائي الاستقبال', [['par', 'موازٍ لهوائي الإرسال (عمودي)'], ['perp', 'عمودي على هوائي الإرسال (أفقي)']], S.rx, k => S.rx = k);
     const M = ui.meters([['f', 'التردد f'], ['l', 'الطول الموجي λ = c/f'], ['T', 'الزمن الدوري T'], ['c', 'سرعة الموجة'], ['a', 'طول هوائي ثنائي القطب λ/2'], ['b', 'النطاق']]);
     const G = ui.graph();
-    ui.note('الشحنات المتذبذبة (المعجَّلة) في الهوائي تولد مجالاً كهربائياً E ومجالاً مغناطيسياً B متغيرين، <b>متعامدين</b> فيما بينهما وعلى اتجاه الانتشار، و<b>بطور واحد</b>، وتنتشر الموجة بسرعة الضوء c = 3×10⁸ m/s مهما كان ترددها. هوائي الاستقبال يلتقط الإشارة عندما يكون <b>موازياً</b> للمجال الكهربائي.');
+    ui.note('الشحنات المتذبذبة (المعجَّلة) في الهوائي تولد مجالاً كهربائياً E ومجالاً مغناطيسياً B متغيرين، <b>متعامدين</b> فيما بينهما وعلى اتجاه الانتشار، و<b>بطور واحد</b>، وتنتشر الموجة بسرعة الضوء c = 3×10⁸ m/s مهما كان ترددها. هوائي الاستقبال يلتقط الإشارة عندما يكون <b>موازياً</b> للمجال الكهربائي. <b>باللمس:</b> المس <b>هوائي الاستقبال</b> على الرسم لتدويره.');
     return {
       step(dt) { S.th += TAU * FD * dt; },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); const T = api.T; T.begin();
         const lam = CL / (S.f * 1e6), top = 46, yb = bottomY(api, h);
         const x0 = Math.max(60, w * 0.1), x1 = w - 50, span = x1 - x0, ay = top + (yb - top) * 0.5;
         const screenM = niceUp(2.5 * lam), ppm = span / screenM, lpx = lam * ppm; // pixels per metre, wavelength in px
@@ -4732,6 +4865,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         // receiving antenna at the far end
         const xr = x1 - 30, er = E(xr - x0), sig = S.rx === 'par' ? er : 0, rl = 36;
         g.strokeStyle = '#a3e635'; g.lineWidth = 4; g.beginPath(); if (S.rx === 'par') { g.moveTo(xr, ay - rl - 8); g.lineTo(xr, ay - 8); } else { g.moveTo(xr - rl * 0.8, ay - 30 + rl * 0.6); g.lineTo(xr + rl * 0.8, ay - 30 - rl * 0.6); } g.stroke();
+        zoneC(T, g, 'rx', xr, ay - 8 - rl / 2, 60, rl + 12, { tap() { selRx.set(S.rx === 'par' ? 'perp' : 'par'); } });
         g.fillStyle = '#06091a'; H.rr(g, xr - 34, ay - rl - 56, 64, 26, 6); g.fill(); g.strokeStyle = '#a3e635'; g.lineWidth = 1; g.stroke();
         g.fillStyle = '#a3e635'; g.fillRect(xr - 2, ay - rl - 43, 30 * sig, 10); H.text(g, 'الاستقبال', xr - 2, ay - rl - 66, { s: 11, c: '#a3e635' });
         S.hist.push([S.th, er, sig]); if (S.hist.length > 240) S.hist.shift();
@@ -4773,7 +4907,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     return {
       step(dt) { S.t += dt * 1e-3; }, // slow motion: 1 ms of signal per second
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); api.T.begin();
         const top = 46, yb = bottomY(api, h), win = 5e-3 * clamp(w / 900, 0.45, 1), t1 = S.t, n = S.noise;
         const tr = 4, gap = 6, th = (yb - top - gap * (tr - 1)) / tr, x = 8, ww = w - 16;
         const tt = u => t1 - (1 - u) * win, au = t => Math.sin(TAU * S.fm * t);
@@ -4878,7 +5012,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     comp(al(0.28), () => { if (o.mix != null) { g.save(); g.globalAlpha *= 1 - o.mix; g.translate(-o.mix * 60, 0); drawSrc(g, 'dc', cx, B, sr); g.restore(); g.save(); g.globalAlpha *= o.mix; g.translate((1 - o.mix) * 60, 0); drawSrc(g, 'ac', cx, B, sr); g.restore(); } else drawSrc(g, o.src || 'ac', cx, B, sr); if (o.srcLab) H.text(g, o.srcLab, cx, B + sr + 15, { s: 12.5, c: '#f5d0fe' }); if (o.srcLab2) H.text(g, o.srcLab2, cx, B + sr + 33, { s: 13, c: '#f0abfc', dir: 'ltr' }); });
     if (o.sw) comp(al(0.38), () => { drawSwitch(g, L, s1, s2, o.open == null ? 1 : o.open); H.text(g, 'مفتاح كهربائي', L + 16, (s1 + s2) / 2 + 6, { s: 12, c: '#e2e8f0', a: 'left' }); });
     if (o.vm) comp(al(0.9), () => { meterV(g, cx, M, dr, o.V || 0, o.Vmax || 15, 'فولطميتر'); if (o.vTxt) H.text(g, o.vTxt, cx + dr + 8, M - 12, { s: 13, c: '#93c5fd', a: 'left', dir: 'ltr' }); });
-    return { pts: [[L, T], [R, T], [R, B], [L, B]], L, R, T, B, M, cx, dr };
+    return { pts: [[L, T], [R, T], [R, B], [L, B]], L, R, T, B, M, cx, dr, sr, s1, s2 };
   }
   // graph drawn like the book's graphs (figs 14, 16, 22, 24): blue axes, red relation, yellow measured points
   function bookGraph(g, x, y, w, h, o) {
@@ -4971,17 +5105,18 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const S = { step: clamp(Math.round(pre.step || 1), 1, 4), prog: 0, closed: !!pre.closed, open: pre.closed ? 0 : 1, u: clamp(pre.u || 0, 0, 1), Id: 0, Vd: 0, pts: [], th: 0, auto: false, moved: false, us: mkDots(22), geo: null };
     const chips = stepChips(ui, ['① الأدوات', '② ربط الدائرة', '③ العمل', '④ الاستنتاج'], n => setStep(n));
     const rw = ui.row();
-    const bSw = ui.button(rw, '', '', () => { S.closed = !S.closed; if (!S.closed) S.auto = false; else rec(); sync(); });
+    const togSw = () => { S.closed = !S.closed; if (!S.closed) S.auto = false; else rec(); sync(); };
+    const bSw = ui.button(rw, '', '', togSw);
     const bAuto = ui.button(rw, A.auto, '', () => { if (!S.closed) { S.closed = true; } if (S.u > 0.98) sl.set(0); S.auto = !S.auto; sync(); });
     const sl = ui.slider(A.sl, 0, 100, 0.1, S.u * 100, x => A.slFmt ? A.slFmt(x / 100, A.val(x / 100)) : A.fmt(A.val(x / 100)), x => { const u = x / 100; if (Math.abs(u - S.u) > 1e-6) S.moved = true; S.u = u; rec(); });
     const M = ui.meters([['A', 'قراءة الأميتر I'], ['V', 'قراءة الفولطميتر V'], ['X', A.xn], ['q', A.qn]]);
-    ui.note('الثابت في هذا النشاط: <b>' + A.fixed + '</b> وقراءة الفولطميتر <b>' + V0 + ' V</b>. كل قراءة للأميتر تعطي نقطة على المخطط: ' + F('X = V / I') + '.' + (A.core ? ' يمكنك أيضاً <b>سحب قلب الحديد بالإصبع</b> إلى داخل الملف.' : A.diel ? ' يمكنك أيضاً <b>سحب اللوح العازل بالإصبع</b> إلى ما بين الصفيحتين.' : ''));
+    ui.note('الثابت في هذا النشاط: <b>' + A.fixed + '</b> وقراءة الفولطميتر <b>' + V0 + ' V</b>. كل قراءة للأميتر تعطي نقطة على المخطط: ' + F('X = V / I') + '.' + ' <b>باللمس:</b> المس <b>المفتاح</b> على الرسم لغلقه أو فتحه' + (A.core ? '، و<b>اسحب قلب الحديد بالإصبع</b> إلى داخل الملف.' : A.diel ? '، و<b>اسحب اللوح العازل بالإصبع</b> إلى ما بين الصفيحتين.' : '، واسحب بالإصبع يميناً ويساراً فوق <b>المذبذب</b> لتغيير تردده.'));
     api.setAns('<b>أدوات النشاط:</b> ' + A.toolsTxt + ' <b>خطوات النشاط:</b> ' + [A.wire.replace(/<\/?b>/g, '')].concat(A.work).map((t, i) => (i + 1) + ') ' + t).join(' ') + ' ' + A.ask + ' ' + A.obs + ' <b>نستنتج من النشاط:</b> ' + A.concl);
     function rec() { if (!S.closed) return; const v = A.val(S.u), l = S.pts[S.pts.length - 1]; if (!S.pts.some(q => Math.abs(q[0] - v) < A.xmax * 0.012)) S.pts.push([v, A.X(v)]); if (S.pts.length > 120) S.pts.shift(); }
     function sync() { bSw.textContent = S.closed ? '⏹ افتح المفتاح' : '🔌 أغلق المفتاح'; bSw.className = 'ph-btn ' + (S.closed ? 'on' : 'go'); bAuto.classList.toggle('on', S.auto); const show = S.step >= 3; rw.style.display = show ? '' : 'none'; sl.el.style.display = show ? '' : 'none'; }
     function setStep(n) { S.step = n; chips.set(n); api.ansOff(); if (n === 2) S.prog = 0; if (n < 3) { S.auto = false; } if (n === 4 && !S.closed) { S.closed = true; rec(); } sync(); }
     setStep(S.step); if (S.step > 2) S.prog = 1;
-    if (A.core || A.diel) dragger(api, (x, y) => S.step >= 3 && inBox(S.geo, x, y), (dx, dy) => { const d = A.core ? -dx : dy; sl.set(clamp(S.u + d / S.geo.span, 0, 1) * 100); });
+    const moveU = du => sl.set(clamp(S.u + du, 0, 1) * 100), oscDrag = stepDrag(0.002, 1 / 260, () => S.u, u => sl.set(u * 100), 0, 1);
     return {
       step(dt) {
         S.th += TAU * FD * dt; if (S.step === 2) S.prog = Math.min(1, S.prog + dt / 4.5);
@@ -4992,7 +5127,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         if (on) moveDots(S.us, -Math.sin(S.th) * clamp(I / A.Imax, 0.08, 1) * dt * 0.16);
       },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); const yb = bottomY(api, h), top = 46, v = A.val(S.u), X = A.X(v), on = S.closed && S.step >= 3;
+        g.clearRect(0, 0, w, h); const T = api.T; T.begin(); const yb = bottomY(api, h), top = 46, v = A.val(S.u), X = A.X(v), on = S.closed && S.step >= 3;
         H.text(g, A.title, w - 14, 24, { s: w < 700 ? 12 : 16, c: '#fde68a', a: 'right' });
         if (S.step === 1) { drawTools(g, w, top, yb, A.tools); api.cap('<b>① أدوات النشاط:</b> ' + A.toolsTxt + ' — اضغط <b>② ربط الدائرة</b>.'); }
         else {
@@ -5001,6 +5136,11 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
           const top0 = A.top(S), C = bookCircuit(g, 8, top + 14, cw - 8, chh - 14, { top: top0, vm: 1, sw: 1, src: A.src, srcLab: A.srcLab, srcLab2: S.step >= 3 ? (A.src === 'osc' ? 'f = ' + Math.round(v) + ' Hz' : 'f = 50 Hz') : '', prog: S.step === 2 ? S.prog : 1, open: S.step >= 3 ? S.open : 1, topRoom: A.topRoom,
             I: S.Id, Imax: A.Imax, V: S.Vd, Vmax: 15, aTxt: S.step >= 3 ? si(S.Id, 'A') : '', vTxt: S.step >= 3 ? S.Vd.toFixed(1) + ' V' : '' });
           S.geo = top0[0].geo || null;
+          if (S.step >= 3) {
+            T.zone(g, 'sw', C.L - 20, C.s1 - 6, 46, Math.max(44, C.s2 - C.s1 + 12), { icon: false, tap: togSw });
+            if (S.geo) T.zone(g, 'part', S.geo.x, S.geo.y, S.geo.w, S.geo.h, { hint: S.u < 0.02 || S.u > 0.98, drag(dx, dy) { moveU((A.core ? -dx : dy) / S.geo.span); } });
+            else if (A.src === 'osc') zoneC(T, g, 'osc', C.cx, C.B, 2 * C.sr + 16, 2 * C.sr + 12, { round: true, icon: false, drag(dx) { oscDrag(dx); } });
+          }
           if (on && S.open < 0.1) drawDots(g, C.pts, S.us, 0.3 + 0.7 * Math.abs(Math.sin(S.th)));
           const gx = wide ? cw + 6 : 8, gy = wide ? top : top + chh + 6, gw = wide ? w - cw - 14 : w - 16, gh = wide ? yb - top : yb - gy;
           bookGraph(g, gx, gy, gw, gh, { title: 'المخطط البياني · الشكل ' + A.gfig, xl: A.xl, yl: A.yl, xmax: A.xmax, ymax: A.ymax, pts: S.step >= 3 ? S.pts : [], fn: A.X, full: S.step === 4, rel: A.rel, relAt: A.relAt, note: A.note, cur: on ? [v, X] : null,
@@ -5008,8 +5148,8 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
           if (S.step === 2) api.cap('<b>② ربط الدائرة:</b> ' + A.wire + (S.prog >= 1 ? ' — اكتمل الربط، اضغط <b>③ العمل</b>.' : ''));
           else if (S.step === 3) {
             const two = A.work.length > 1, live = ` القراءات الآن: ${F(A.qn.split(' ').pop() + ' = ' + A.fmt(v))} ، ${F((A.el === 'L' ? 'XL' : 'XC') + ' = ' + si(X, 'Ω'))} ، ${F('I = ' + si(V0 / X, 'A'))} ، ${F('V = ' + V0 + ' V')}.`;
-            api.cap(!S.closed ? '<b>③ العمل:</b> ' + A.work[0] + ' — اضغط <b>«أغلق المفتاح»</b>.'
-              : !S.moved ? '<b>③ العمل:</b> ' + (two ? 'أُغلقت الدائرة، قراءة الأميتر ' + F('<b>' + si(V0 / X, 'A') + '</b>') + '. ' + A.work[1] : A.work[0]) + ' ' + A.ask + (A.core ? ' (اسحب قلب الحديد أو حرّك المنزلقة)' : A.diel ? ' (اسحب اللوح العازل أو حرّك المنزلقة)' : ' (حرّك منزلقة التردد)')
+            api.cap(!S.closed ? '<b>③ العمل:</b> ' + A.work[0] + ' — المس المفتاح على الرسم أو اضغط <b>«أغلق المفتاح»</b>.'
+              : !S.moved ? '<b>③ العمل:</b> ' + (two ? 'أُغلقت الدائرة، قراءة الأميتر ' + F('<b>' + si(V0 / X, 'A') + '</b>') + '. ' + A.work[1] : A.work[0]) + ' ' + A.ask + (A.core ? ' (اسحب قلب الحديد أو حرّك المنزلقة)' : A.diel ? ' (اسحب اللوح العازل أو حرّك المنزلقة)' : ' (حرّك منزلقة التردد أو اسحب فوق المذبذب)')
                 : '<b>③ العمل:</b> ' + A.obs + live);
           } else api.cap('<b>④ نستنتج من النشاط:</b> ' + A.concl);
         }
@@ -5024,29 +5164,33 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const S = { w: pre.w ?? (opt ? 500 : 300), has: opt === 'add' ? !!pre.has : true, d: opt === 'diel' && pre.d ? 1 : 0, dT: opt === 'diel' && pre.d ? 1 : 0, th: 0, Id: 0, us: mkDots(22), geo: null };
     const calc = (w, d, has) => { const X = el === 'L' ? (has ? w * Lh : 0) : 1 / (w * C0 * (1 + (K - 1) * d)), Z = Math.hypot(Rl, X), I = V / Z; return { X, Z, I, b: Math.pow(I * Rl / V, 2), pf: Rl / Z }; };
     let sl, bT;
-    if (opt === 'add') { bT = ui.button(null, '', '', () => { S.has = !S.has; sy(); }); }
-    else if (opt === 'diel') { bT = ui.button(null, '', '', () => { S.dT = S.dT > 0.5 ? 0 : 1; sy(); }); }
+    const togT = () => { if (opt === 'add') S.has = !S.has; else S.dT = S.dT > 0.5 ? 0 : 1; sy(); };
+    if (opt === 'add') { bT = ui.button(null, '', '', togT); }
+    else if (opt === 'diel') { bT = ui.button(null, '', '', togT); }
     else { const r = ui.row(); ui.button(r, '🔽 تردد زاوي واطئ', '', () => sl.set(100)); ui.button(r, '🔼 تردد زاوي عالٍ', '', () => sl.set(3000)); }
     function sy() { if (opt === 'add') { bT.textContent = S.has ? '➖ ارفع الملف من الدائرة' : '➕ اربط ملفاً مهمل المقاومة على التوالي'; bT.className = 'ph-btn ' + (S.has ? 'on' : 'go'); } else if (opt === 'diel') { bT.textContent = S.dT > 0.5 ? '⬆ اسحب المادة العازلة' : '⬇ ضع مادة عازلة بين لوحي المتسعة'; bT.className = 'ph-btn ' + (S.dT > 0.5 ? 'on' : 'go'); } }
     sy();
     sl = ui.slider('التردد الزاوي للمصدر ω', 100, 3000, 50, S.w, v => v + ' rad/s', v => S.w = v);
     const M = ui.meters([['X', el === 'L' ? 'رادة الحث XL = ωL' : 'رادة السعة XC = 1/(ωC)'], ['Z', 'ممانعة الدائرة Z'], ['I', 'قراءة الأميتر I'], ['b', 'توهج المصباح'], ['pf', 'عامل القدرة pf = R/Z'], ['c', el === 'L' ? 'معامل الحث الذاتي L' : 'سعة المتسعة C']]);
-    ui.note('فولطية المصدر المؤثرة ثابتة <b>' + V + ' V</b> ومقاومة المصباح <b>' + Rl + ' Ω</b>. توهج المصباح يتناسب مع القدرة المستهلكة فيه ' + F('I²R') + '.');
+    ui.note('فولطية المصدر المؤثرة ثابتة <b>' + V + ' V</b> ومقاومة المصباح <b>' + Rl + ' Ω</b>. توهج المصباح يتناسب مع القدرة المستهلكة فيه ' + F('I²R') + '.' + (opt === 'add' ? ' <b>باللمس:</b> المس <b>الملف</b> على الرسم لرفعه، والمس موضعه الفارغ لربطه.' : opt === 'diel' ? ' <b>باللمس:</b> اسحب <b>اللوح العازل</b> بالإصبع أو المسه.' : ' <b>باللمس:</b> اسحب بالإصبع يميناً ويساراً فوق <b>المصدر</b> لتغيير تردده.'));
     api.setAns(opt === 'add' ? '<b>تقل شدة توهج المصباح</b>؛ لأن ممانعة الدائرة تزداد نتيجة لظهور رادة الحث (XL) فضلاً عن مقاومة المصباح، فيقل التيار المنساب في الدائرة بثبوت فولطية المصدر.'
       : opt === 'diel' ? 'وضع المادة العازلة يزيد سعة المتسعة فتقل رادة السعة (XC ∝ 1/C) فتقل ممانعة الدائرة ويزداد التيار، <b>فيزداد توهج المصباح</b>. <b>ويزداد عامل القدرة</b> لأن pf = R/Z والممانعة (Z) تقل.'
         : el === 'L' ? 'عند الترددات الزاوية <b>الواطئة</b> تقل رادة الحث (XL = ωL) فيزداد التيار في الدائرة (I ∝ 1/XL بثبوت الفولطية) لذا يكون المصباح <b>أكثر توهجاً</b>. وعند الترددات الزاوية <b>العالية</b> تزداد رادة الحث فيقل التيار لذا يكون المصباح <b>أقل توهجاً</b>.'
           : 'عند الترددات الزاوية <b>العالية</b> تقل رادة السعة (XC = 1/(ωC)) فيزداد التيار في الدائرة (I ∝ 1/XC بثبوت الفولطية) لذا يكون المصباح <b>أكثر توهجاً</b>. وعند الترددات الزاوية <b>الواطئة</b> تزداد رادة السعة فيقل التيار لذا يكون المصباح <b>أقل توهجاً</b>.');
-    if (opt === 'diel') dragger(api, (x, y) => inBox(S.geo, x, y), (dx, dy) => { S.d = clamp(S.d + dy / S.geo.span, 0, 1); S.dT = S.d; sy(); });
+    const wDrag = stepDrag(50, 2900 / 260, () => S.w, v => sl.set(v), 100, 3000);
     return {
       step(dt) { S.th += TAU * FD * dt; if (Math.abs(S.d - S.dT) > 1e-3) S.d = clamp(S.d + Math.sign(S.dT - S.d) * dt / 1.2, Math.min(S.d, S.dT), Math.max(S.d, S.dT)); const c = calc(S.w, S.d, S.has); S.Id = ease(S.Id, c.I, dt, 6); moveDots(S.us, -Math.sin(S.th) * clamp(c.I / 0.5, 0.08, 1) * dt * 0.16); },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); const yb = bottomY(api, h), top = 46, c = calc(S.w, S.d, S.has), wide = w >= 700, cw = wide ? w * 0.6 : w - 16, chh = wide ? yb - top : (yb - top) * 0.6;
+        g.clearRect(0, 0, w, h); const T = api.T; T.begin(); const yb = bottomY(api, h), top = 46, c = calc(S.w, S.d, S.has), wide = w >= 700, cw = wide ? w * 0.6 : w - 16, chh = wide ? yb - top : (yb - top) * 0.6;
         H.text(g, el === 'L' ? 'مصباح كهربائي على التوالي مع محث صرف ومصدر للتيار المتناوب' : 'مصباح كهربائي على التوالي مع متسعة ذات سعة صرف ومصدر للتيار المتناوب', w - 14, 24, { s: w < 700 ? 12.5 : 16, c: '#fde68a', a: 'right' });
         box(g, 8, top, cw - 8, chh, 'الدائرة');
         const bN = Math.pow(S.Id * Rl / V, 2), tops = [{ k: 'lamp', lab: 'مصباح', b: clamp(bN * 1.05, 0, 1) }];
         if (el === 'L') { if (S.has) tops.push({ k: 'coil', lab: 'محث صرف', sym: 'L' }); } else tops.push(opt === 'diel' ? { k: 'capv', lab: 'متسعة', labUp: 112, sym: 'C', symDn: 44, d: S.d, hint: S.d < 0.02 } : { k: 'cap', lab: 'متسعة ذات سعة صرف', labUp: 36, sym: 'C', symDn: 36 });
         const C = bookCircuit(g, 8, top + 14, cw - 8, chh - 14, { top: tops, src: 'osc', srcLab: 'مصدر للتيار المتناوب', srcLab2: 'ω = ' + S.w + ' rad/s', I: S.Id, Imax: 0.5, aTxt: si(S.Id, 'A'), topRoom: opt === 'diel' ? 150 : 0 });
         S.geo = tops[1] && tops[1].geo || null; drawDots(g, C.pts, S.us, 0.3 + 0.7 * Math.abs(Math.sin(S.th)));
+        if (opt === 'add') zoneC(T, g, 'coil', S.has ? tops[1].x : C.L + (C.R - C.L) * 0.72, C.T + 4, 104, 44, { icon: false, tap: togT }); // tap the coil / its empty place
+        else if (opt === 'diel') { if (S.geo) T.zone(g, 'slab', S.geo.x, S.geo.y, S.geo.w, S.geo.h, { hint: S.d < 0.02 || S.d > 0.98, tap: togT, drag(dx, dy) { S.d = clamp(S.d + dy / S.geo.span, 0, 1); S.dT = S.d; sy(); } }); }
+        else zoneC(T, g, 'src', C.cx, C.B, 2 * C.sr + 16, 2 * C.sr + 12, { round: true, icon: false, drag(dx) { wDrag(dx); } });
         const gx = wide ? cw + 6 : 8, gy = wide ? top : top + chh + 6, gw = wide ? w - cw - 14 : w - 16, gh = wide ? yb - top : yb - gy;
         bookGraph(g, gx, gy, gw, gh, { title: 'تيار الدائرة مقابل التردد الزاوي', xl: 'ω (rad/s)', yl: 'I (A)', xmax: 3000, ymax: 0.52, fn: x => x < 60 ? NaN : calc(x, S.d, S.has).I, full: 1, cur: [S.w, c.I], note: 'بثبوت مقدار فولطية المصدر' });
         M.X.textContent = el === 'L' && !S.has ? '—' : si(c.X, 'Ω'); M.Z.textContent = si(c.Z, 'Ω'); M.I.textContent = si(c.I, 'A'); M.b.textContent = Math.round(c.b * 100) + ' %'; M.pf.textContent = c.pf.toFixed(2); M.c.textContent = el === 'L' ? (S.has ? '0.2 H' : '—') : (C0 * (1 + (K - 1) * S.d) * 1e6).toFixed(0) + ' µF';
@@ -5067,7 +5211,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     function set(k) { S.src = k; bs.dc.classList.toggle('on', k === 'dc'); bs.ac.classList.toggle('on', k === 'ac'); fs.el.style.display = k === 'ac' ? '' : 'none'; api.ansOff(); }
     const fs = logSl(ui, 'تردد المصدر المتناوب f', 5, 500, S.f, v => v + ' Hz', v => S.f = v);
     const M = ui.meters([['I', 'قراءة الأميتر I'], ['V', 'قراءة الفولطميتر V'], ['R', 'مقاومة الملف R'], ['X', 'رادة الحث XL = 2πfL'], ['Z', 'الممانعة Z'], ['ph', 'زاوية فرق الطور Φ'], ['pf', 'عامل القدرة cosΦ'], ['P', 'القدرة الحقيقية']]);
-    ui.note('الملف هنا <b>غير مهمل المقاومة</b>: ' + F('R = ' + S.R + ' Ω') + ' و ' + F('L = ' + S.L + ' mH') + '. البطارية والمصدر المتناوب لهما الفولطية نفسها <b>' + S.V + ' V</b>.');
+    ui.note('الملف هنا <b>غير مهمل المقاومة</b>: ' + F('R = ' + S.R + ' Ω') + ' و ' + F('L = ' + S.L + ' mH') + '. البطارية والمصدر المتناوب لهما الفولطية نفسها <b>' + S.V + ' V</b>. <b>باللمس:</b> المس <b>المصدر</b> على الرسم لاستبدال البطارية بالمصدر المتناوب وبالعكس.');
     set(S.src);
     api.setAns('من دائرة التيار المستمر: ' + F('R = Vdc/Idc = 20/5 = 4 Ω') + '. من دائرة التيار المتناوب: ' + F('Z = Veff/Ieff = 20/4 = 5 Ω') + '. ' + F('Z² = R² + XL²') + ' ⇐ ' + F('XL = 3 Ω') + ' ، ' + F('XL = 2πfL') + ' ⇐ ' + F('L = 0.015 H') + '. ' + F('tanΦ = XL/R = 3/4') + ' ⇐ ' + F('Φ = 37°') + ' ، ' + F('pf = cosΦ = R/Z = 0.8') + ' ، ' + F('Preal = Ieff² R = 64 W') + ' ، ' + F('Papp = Ieff Veff = 80 VA') + '.');
     const calc = k => { const XL = k === 'ac' ? TAU * S.f * S.L * 1e-3 : 0, Z = Math.hypot(S.R, XL); return { XL, Z, I: S.V / Z, ph: Math.atan2(XL, S.R) }; };
@@ -5075,11 +5219,12 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       step(dt) { S.th += TAU * FD * dt; S.mix = ease(S.mix, S.src === 'ac' ? 1 : 0, dt, 5); const c = calc(S.src), sw = S.mix > 0.05 && S.mix < 0.95; S.Id = ease(S.Id, sw ? 0 : c.I, dt, 6); S.Vd = ease(S.Vd, sw ? 0 : S.V, dt, 6); S.seen[S.src] = c.I;
         moveDots(S.us, (S.src === 'dc' ? 1 : -Math.sin(S.th) * 1.4) * clamp(c.I / (S.V / S.R), 0.08, 1) * dt * 0.12); },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); const yb = bottomY(api, h), top = 46, c = calc(S.src), wide = w >= 700, cw = wide ? w * 0.58 : w - 16, chh = wide ? yb - top : (yb - top) * 0.58, Imax = +(S.V / S.R * 1.2).toPrecision(2);
+        g.clearRect(0, 0, w, h); const T = api.T; T.begin(); const yb = bottomY(api, h), top = 46, c = calc(S.src), wide = w >= 700, cw = wide ? w * 0.58 : w - 16, chh = wide ? yb - top : (yb - top) * 0.58, Imax = +(S.V / S.R * 1.2).toPrecision(2);
         H.text(g, 'ملف بين قطبي بطارية، ثم بين قطبي مصدر للفولطية المتناوبة بالفولطية نفسها', w - 14, 24, { s: w < 700 ? 12.5 : 16, c: '#fde68a', a: 'right' });
         box(g, 8, top, cw - 8, chh, 'الدائرة');
         const C = bookCircuit(g, 8, top + 14, cw - 8, chh - 14, { top: [{ k: 'coil', len: 120, lab: 'ملف', sym: 'L , R' }], vm: 1, mix: S.mix, srcLab: S.src === 'dc' ? 'بطارية' : 'مصدر للفولطية المتناوبة', srcLab2: S.src === 'dc' ? S.V + ' V  (f = 0)' : S.V + ' V ,  f = ' + S.f + ' Hz', I: S.Id, Imax, V: S.Vd, Vmax: +(S.V * 1.25).toPrecision(2), aTxt: si(S.Id, 'A'), vTxt: S.Vd.toFixed(1) + ' V' });
         drawDots(g, C.pts, S.us, S.src === 'dc' ? 1 : 0.3 + 0.7 * Math.abs(Math.sin(S.th)));
+        zoneC(T, g, 'src', C.cx, C.B, 2 * C.sr + 30, 2 * C.sr + 12, { icon: false, tap() { set(S.src === 'dc' ? 'ac' : 'dc'); } });
         // right: impedance diagram + the two ammeter readings
         const gx = wide ? cw + 6 : 8, gy = wide ? top : top + chh + 6, gw = wide ? w - cw - 14 : w - 16, gh = wide ? yb - top : yb - gy, h1 = gh * 0.56;
         box(g, gx, gy, gw, h1 - 4, 'المخطط الطوري للممانعة');
@@ -5111,8 +5256,9 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const fs = logSl(ui, 'تردد المذبذب f', Math.min(1, lo), Math.max(1e6, hi), S.f || lo, v => si(v, 'Hz'), v => { if (!init) S.f = v; mark(); });
     init = false; mark();
     function setF(f) { if (f === 0) { S.f = 0; mark(); } else fs.set(f); }
+    const nextF = () => setF(S.f === 0 ? lo : S.f === hi ? 0 : S.f === lo ? hi : S.f < Math.sqrt(lo * hi) ? hi : 0);
     const M = ui.meters(els.map(k => ['X' + k, k === 'R' ? 'المقاومة R' : k === 'L' ? 'رادة الحث XL' : 'رادة السعة XC']).concat(els.map(k => ['I' + k, 'التيار في دائرة ' + k])));
-    ui.note('فرق الجهد بين طرفي المذبذب ثابت <b>' + S.V + ' V</b>. ' + (els.includes('L') ? F('XL = 2πfL') + ' تتناسب طردياً مع التردد. ' : '') + (els.includes('C') ? F('XC = 1/(2πfC)') + ' تتناسب عكسياً مع التردد.' : ''));
+    ui.note('فرق الجهد بين طرفي المذبذب ثابت <b>' + S.V + ' V</b>. ' + (els.includes('L') ? F('XL = 2πfL') + ' تتناسب طردياً مع التردد. ' : '') + (els.includes('C') ? F('XC = 1/(2πfC)') + ' تتناسب عكسياً مع التردد.' : '') + ' <b>باللمس:</b> المس <b>المصدر</b> على الرسم للتنقل: تيار مستمر ← تردد واطئ ← تردد عالٍ.');
     const X = (k, f) => k === 'R' ? S.R : k === 'L' ? TAU * f * S.L * 1e-3 : f > 0 ? 1 / (TAU * f * S.C * 1e-6) : Infinity;
     const Imx = k => niceUp(k === 'R' ? S.V / S.R * 1.3 : S.V / X(k, k === 'L' ? lo : hi));
     const name = k => k === 'R' ? 'مقاومة صرف' : k === 'L' ? 'محث صرف' : 'متسعة ذات سعة صرف';
@@ -5124,7 +5270,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     return {
       step(dt) { S.th += TAU * FD * dt; els.forEach(k => { const I = S.V / X(k, S.f); S.d[k] = ease(S.d[k] || 0, Math.min(I, Imx(k) * 1.04), dt, 5); }); moveDots(S.us, (S.f === 0 ? 1 : -Math.sin(S.th) * 1.4) * dt * 0.12); },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); const yb = bottomY(api, h), n = els.length, stack = w < 700 && n > 1, top = !stack && n > 1 && yb > 520 ? 132 : 46, cols = stack ? 1 : n, cwd = (w - 16 - (cols - 1) * 8) / cols, chh = stack ? (yb - top - (n - 1) * 6) / n : yb - top;
+        g.clearRect(0, 0, w, h); const TZ = api.T; TZ.begin(); const yb = bottomY(api, h), n = els.length, stack = w < 700 && n > 1, top = !stack && n > 1 && yb > 520 ? 132 : 46, cols = stack ? 1 : n, cwd = (w - 16 - (cols - 1) * 8) / cols, chh = stack ? (yb - top - (n - 1) * 6) / n : yb - top;
         H.text(g, n === 1 ? name(els[0]) + ' بين طرفي مذبذب كهربائي: تيار مستمر، تردد واطئ، تردد عالٍ' : 'مقاومة ومحث ومتسعة، كلٌّ بين طرفي مذبذب فولطيته ثابتة: تيار مستمر، تردد واطئ، تردد عالٍ', w - 14, 24, { s: w < 700 ? 12 : 15.5, c: '#fde68a', a: 'right' });
         els.forEach((k, i) => {
           const bx = stack ? 8 : w - 8 - (i + 1) * cwd - i * 8, by = stack ? top + i * (chh + 6) : top, x = X(k, S.f), I = S.V / x, b = beh(k), cxm = bx + cwd / 2;
@@ -5135,6 +5281,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
           drawEl(g, e, cx, T); H.text(g, k, cx, T + (k === 'C' ? 34 : 20), { s: 13, c: '#e2e8f0', dir: 'ltr', w: 800 });
           drawSrc(g, S.f === 0 ? 'dc' : 'osc', cx, B, sr); H.text(g, S.f === 0 ? 'f = 0 (مستمر)' : 'f = ' + si(S.f, 'Hz'), cx, B + 30, { s: 12, c: '#f5d0fe', dir: 'ltr' });
           meterA(g, L, T, dr, S.d[k] || 0, Imx(k));
+          zoneC(TZ, g, 'src' + k, cx, B, 2 * sr + 30, 44, { icon: false, tap: nextF });
           if (I > Imx(k) * 1e-3) drawDots(g, [[L, T], [R, T], [R, B], [L, B]], S.us, S.f === 0 ? 0.9 : 0.3 + 0.7 * Math.abs(Math.sin(S.th)));
           if (info) { const y0 = B + 54; H.text(g, (k === 'R' ? 'Z = R = ' : k === 'L' ? 'Z = XL = ' : 'Z = XC = ') + si(x, 'Ω'), cxm, y0, { s: 15, c: '#bfdbfe', dir: 'ltr' }); H.text(g, 'I = V / Z = ' + (isFinite(I) ? si(I, 'A') : 'كبير جداً'), cxm, y0 + 24, { s: 15, c: '#4ade80', dir: isFinite(I) ? 'ltr' : 'rtl' });
             const tw = Math.min(cwd - 16, 330); g.fillStyle = 'rgba(8,12,32,.7)'; H.rr(g, cxm - tw / 2, y0 + 40, tw, 26, 8); g.fill(); g.strokeStyle = b[1]; g.lineWidth = 1.2; g.stroke(); H.text(g, b[0], cxm, y0 + 54, { s: cwd < 300 ? 10.5 : 12.5, c: b[1] }); }
@@ -5184,7 +5331,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     return {
       step(dt) { if (S.spin) S.th += TAU * 0.22 * dt; },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); const Lo = layout(api, w, h, 0.6), ph = S.phi * PI / 180, th = S.th % TAU;
+        g.clearRect(0, 0, w, h); api.T.begin(); const Lo = layout(api, w, h, 0.6), ph = S.phi * PI / 180, th = S.th % TAU;
         box(g, ...Lo.B, 'مخطط متجه الطور (المتجه الدوّار) · الشكل (4)'); box(g, ...Lo.A, 'المقدار الآني');
         const [ax, ay, aw, ah] = Lo.B, R0 = Math.max(30, Math.min(aw, ah) * 0.36), cx = ax + aw / 2, cy = ay + ah / 2 + 8;
         phasors(g, cx, cy, R0, [{ a: th + ph, len: 1, c: '#f87171', lab: 'Vm' }, { a: th, len: 0.72, c: '#60a5fa', lab: 'Im' }], { proj: 1, rot: 1 });
@@ -5212,24 +5359,26 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     ui.slider('المقدار الأعظم للتيار المتناوب Im', 0.5, 5, 0.1, S.Im, v => v.toFixed(1) + ' A', v => S.Im = v);
     sD = ui.slider('التيار المستمر Idc', 0, 5, 0.01, S.Idc, v => v.toFixed(2) + ' A', v => S.Idc = v);
     const r = ui.row(); ui.button(r, 'Idc = Im', '', () => sD.set(S.Im)); ui.button(r, 'Idc = 0.707 Im', 'go', () => sD.set(+(S.Im * Math.SQRT1_2).toFixed(2)));
-    const bM = ui.button(null, '', '', () => { S.meter = S.meter === 'ac' ? 'dc' : 'ac'; sy(); }); const sy = () => { bM.textContent = S.meter === 'ac' ? '🔁 ضع أميتر تيار مستمر (dc) في الدائرة المتناوبة' : '🔁 أعد أميتر التيار المتناوب'; bM.classList.toggle('on', S.meter === 'dc'); }; sy();
+    const togM = () => { S.meter = S.meter === 'ac' ? 'dc' : 'ac'; sy(); };
+    const bM = ui.button(null, '', '', togM); const sy = () => { bM.textContent = S.meter === 'ac' ? '🔁 ضع أميتر تيار مستمر (dc) في الدائرة المتناوبة' : '🔁 أعد أميتر التيار المتناوب'; bM.classList.toggle('on', S.meter === 'dc'); }; sy();
     ui.slider('المقاومة R', 5, 50, 1, S.R, v => v + ' Ω', v => S.R = v);
     const M = ui.meters([['Ie', 'المقدار المؤثر Ieff = 0.707 Im'], ['Pa', 'القدرة المتوسطة للمتناوب'], ['Pd', 'قدرة التيار المستمر I²R'], ['c', 'المقارنة']]);
-    ui.note('<b>المقدار المؤثر</b> للتيار المتناوب هو مقدار التيار المستمر الذي يولد <b>التأثير الحراري نفسه</b> في المقاومة نفسها والفترة الزمنية نفسها: ' + F('Ieff = Im/√2 = 0.707 Im') + '.');
+    ui.note('<b>المقدار المؤثر</b> للتيار المتناوب هو مقدار التيار المستمر الذي يولد <b>التأثير الحراري نفسه</b> في المقاومة نفسها والفترة الزمنية نفسها: ' + F('Ieff = Im/√2 = 0.707 Im') + '. <b>باللمس:</b> المس <b>أميتر الدائرة المتناوبة</b> على الرسم لتبديله بأميتر تيار مستمر وبالعكس.');
     function circ(g, bx, by, bw, bh, kind, I, Imax, glow, title, dcMeter) {
       box(g, bx, by, bw, bh, title); const dr = clamp(Math.min(bw * 0.1, bh * 0.17), 20, 40), L = bx + Math.max(dr + 16, bw * 0.2), R = bx + bw * 0.8, T = Math.max(by + dr + 44, Math.min(134 + dr, by + bh * 0.45)), B = by + bh - 44, cx = (L + R) / 2;
       wire(g, [[cx + 16, B], [R, B], [R, T], [cx + 40, T]], '#cbd5e1'); wire(g, [[cx - 40, T], [L + dr, T]], '#cbd5e1'); wire(g, [[L, T + dr], [L, B], [cx - 16, B]], '#cbd5e1');
       elR(g, cx, T, 80, glow); H.text(g, 'R', cx, T + 24, { s: 13, c: '#fca5a5', dir: 'ltr' }); drawSrc(g, kind, cx, B, 16); H.text(g, kind === 'dc' ? 'مصدر تيار مستمر' : 'مصدر للفولطية المتناوبة', cx, B + 30, { s: 12, c: '#f5d0fe' });
       if (dcMeter) { H.dial(g, L, T, dr, I, { type: 'A', max: Imax, center: true, unit: 'dc', ticks: 4 }); H.text(g, 'أميتر تيار مستمر', L, T - dr - 12, { s: 11.5, c: '#fecaca' }); } else { meterA(g, L, T, dr, I, Imax); H.text(g, kind === 'dc' ? 'أميتر' : 'أميتر تيار متناوب', L, T - dr - 12, { s: 11.5, c: '#fecaca' }); }
-      return { L, R, T, B, cx };
+      return { L, R, T, B, cx, dr };
     }
     return {
       step(dt) { S.th += TAU * FD * dt; },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); const Lo = layout(api, w, h, 0.56), Ie = S.Im * Math.SQRT1_2, Pa = 0.5 * S.Im * S.Im * S.R, Pd = S.Idc * S.Idc * S.R, Pm = Math.max(Pa, Pd, 1e-9), i = S.Im * Math.sin(S.th), same = Math.abs(S.Idc - Ie) < 0.012 * Math.max(1, S.Im);
+        g.clearRect(0, 0, w, h); const TZ = api.T; TZ.begin(); const Lo = layout(api, w, h, 0.56), Ie = S.Im * Math.SQRT1_2, Pa = 0.5 * S.Im * S.Im * S.R, Pd = S.Idc * S.Idc * S.R, Pm = Math.max(Pa, Pd, 1e-9), i = S.Im * Math.sin(S.th), same = Math.abs(S.Idc - Ie) < 0.012 * Math.max(1, S.Im);
         const [ax, ay, aw, ah] = Lo.A, [bx, by, bw, bh] = Lo.B;
         const c1 = circ(g, bx, by, bw, bh, 'ac', S.meter === 'dc' ? 0.012 * S.Im * Math.sin(S.th * 9) : Ie, 6, Math.pow(Math.sin(S.th), 2) * clamp(S.Im / 4, .25, 1), 'دائرة التيار المتناوب', S.meter === 'dc');
         const c2 = circ(g, ax, ay, aw, ah, 'dc', S.Idc, 6, clamp(S.Idc * S.Idc / 16, 0, 1), 'دائرة التيار المستمر', false);
+        zoneC(TZ, g, 'amm', c1.L, c1.T, 2 * c1.dr, 2 * c1.dr, { round: true, tap: togM });
         [[c1, Pa, bx + bw, '#facc15'], [c2, Pd, ax + aw, '#fb7185']].forEach(([c, P, xr, col]) => { const x = xr - 34, y0 = c.T - 10, hh = c.B - c.T + 10; g.fillStyle = 'rgba(148,163,184,.16)'; H.rr(g, x, y0, 18, hh, 6); g.fill(); const bh2 = hh * P / (Pm * 1.1); g.fillStyle = col; H.rr(g, x, y0 + hh - bh2, 18, Math.max(3, bh2), 6); g.fill(); H.text(g, si(P, 'W'), x + 9, y0 - 10, { s: 11.5, c: col, dir: 'ltr' }); H.text(g, 'حرارة', x + 9, y0 + hh + 11, { s: 10.5, c: '#94a3b8' }); });
         const [sx, sy2, sw, sh] = Lo.S, cyc = 2, T = u => S.th - (1 - u) * cyc * TAU, n2 = 1 / Math.max(S.Im * S.Im, S.Idc * S.Idc);
         scope(g, sx, sy2, sw, sh, [
@@ -5263,7 +5412,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     return {
       step(dt) { S.th += TAU * FD * dt; moveDots(S.us, -Math.sin(S.th) * dt * 0.14); },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); const c = calc(), Lo = layout(api, w, h), imax = Math.max(c.IR, c.IL, c.IC, c.IT), n = x => 0.95 * x / imax, a0 = S.spin ? S.th : 0, eq = Math.abs(c.IC - c.IL) < 0.01 * imax;
+        g.clearRect(0, 0, w, h); api.T.begin(); const c = calc(), Lo = layout(api, w, h), imax = Math.max(c.IR, c.IL, c.IC, c.IT), n = x => 0.95 * x / imax, a0 = S.spin ? S.th : 0, eq = Math.abs(c.IC - c.IL) < 0.01 * imax;
         box(g, ...Lo.A, 'متجهات الطور للتيارات'); box(g, ...Lo.B, 'الدائرة · الشكل (40)');
         const PP = phPlace(api, w, Lo.A), R0 = PP.R0, pcx = PP.cx, pcy = PP.cy;
         const list = [{ a: a0, len: 1.08, c: '#f87171', lab: 'V', w: 1.8, noproj: 1 }, { a: a0, len: n(c.IR), c: '#4ade80', lab: eq && !S.spin ? '' : 'IR' }, { a: a0 + PI / 2, len: n(c.IC), c: '#86efac', lab: 'IC' }, { a: a0 - PI / 2, len: n(c.IL), c: '#93c5fd', lab: 'IL' }];
@@ -5367,6 +5516,8 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     sl.setV = v => { exact = v; sl.set(Math.log10(v)); };
     return sl;
   }
+  // direct touch: finger drags move a side slider smoothly (keeps the fraction that the slider step would swallow)
+  const dragSl = (sl, lo, hi) => { let acc = null, last = null; return dv => { const cur = sl.get(); if (acc == null || cur !== last) acc = cur; acc = clamp(acc + dv, lo, hi); sl.set(acc); last = sl.get(); }; };
   const fmtV = v => (v >= 100 ? Math.round(v) : +v.toPrecision(3)) + ' V';
 
   // ============================== 1. BLACK BODY ==============================
@@ -5546,21 +5697,23 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       I = buildPattern(fn, T.TM, NB, S.part === 'ball' ? 0 : 0.35); C = cdf(I);
       dots = []; hist = new Float64Array(HB); fl = []; nHit = 0;
     }
-    let sV = null, sv = null;
+    let sV = null, sv = null; const TZ = H.touch(api);
     const syncCtl = () => { if (!sV || !sv) return; sV.el.style.display = S.part === 'ball' ? 'none' : ''; sv.el.style.display = S.part === 'ball' ? '' : 'none'; };
     ui.select('الجسيم', [['e', 'إلكترون'], ['p', 'بروتون'], ['ball', 'كرة كتلتها 0.221 kg']], S.part, k => { S.part = k; syncCtl(); });
     sV = logSlider(ui, 'فرق جهد التعجيل ΔV', 1, 10000, S.V, fmtV, v => { S.V = v; });
     sv = ui.slider('انطلاق الكرة v', 0.5, 30, 0.5, S.v, v => v + ' m/s', v => { S.v = v; });
-    ui.select('الهدف', [['double', 'شقان متقاربان (d = 0.5 nm)'], ['crystal', 'غشاء بلوري رقيق (d = 0.215 nm)']], S.tgt, k => { S.tgt = k; });
+    const selT = ui.select('الهدف', [['double', 'شقان متقاربان (d = 0.5 nm)'], ['crystal', 'غشاء بلوري رقيق (d = 0.215 nm)']], S.tgt, k => { S.tgt = k; });
     ui.slider('معدل إطلاق الجسيمات', 1, 200, 1, S.rate, v => v + ' /s', v => { S.rate = v; });
     const rr = ui.row();
-    ui.button(rr, '⏩ أطلق 2000 جسيم', 'go', () => { for (let i = 0; i < 2000; i++) hit(); });
+    const fire = () => { for (let i = 0; i < 2000; i++) hit(); };
+    ui.button(rr, '⏩ أطلق 2000 جسيم', 'go', fire);
     ui.button(rr, '🧹 امسح الشاشة', '', () => { key = ''; });
     syncCtl();
+    const dragV = dragSl(sV, 0, 4), dragv = dragSl(sv, 0.5, 30);
     ansBtn(ui, () => S.part === 'ball' ? 'لا يمكن ملاحظة الطبيعة الموجية للأجسام الاعتيادية المتحركة؛ لأنه بالإضافة إلى صغر قيمة ثابت بلانك فإن كتلتها (زخمها) كبيرة نسبياً، فيكون طول موجة دي برولي المرافقة لها صغيراً جداً (<b>λ = h/(m v)</b> علاقة عكسية) فتكون خواصها الموجية مهملة.' : 'نعم يمكن ملاحظة الخصائص الموجية للجسيمات الذرية والنووية؛ بسبب كتلتها الصغيرة نسبياً وزخمها الصغير، فيمكن قياس طول موجة دي برولي المرافقة لها (<b>λ = h/(m v)</b>)، كما في <b>حيود الإلكترونات</b>، الشكلان (12) و(13). والسلوكان الجسيمي والموجي لا يلاحظان في الوقت نفسه.');
     const Mt = ui.meters([['m', 'الكتلة m (kg)'], ['v', 'الانطلاق v (m/s)'], ['p', 'الزخم p = mv (kg·m/s)'], ['K', 'الطاقة الحركية (eV)'], ['L', 'طول موجة دي برولي λ = h/mv', 1], ['R', 'λ / d'], ['N', 'عدد الجسيمات']]);
     const G = ui.graph();
-    noteB(ui, '<b>وزاري:</b> لكل جسيم متحرك موجة مرافقة طولها <b>λ = h / mv</b>. للإلكترون المعجَّل بفرق جهد ΔV: <b>KE = eΔV</b> ثم <b>v = √(2KE/m)</b>. تظهر الصفة الموجية (الأهداب) فقط عندما يكون λ قريباً من أبعاد الحاجز (المسافات بين الذرات نحو <b>10⁻¹⁰ m</b>)؛ أما الكرة فطول موجتها نحو <b>10⁻³³ m</b> فلا يمكن ملاحظة صفتها الموجية.');
+    noteB(ui, '<b>وزاري:</b> لكل جسيم متحرك موجة مرافقة طولها <b>λ = h / mv</b>. للإلكترون المعجَّل بفرق جهد ΔV: <b>KE = eΔV</b> ثم <b>v = √(2KE/m)</b>. تظهر الصفة الموجية (الأهداب) فقط عندما يكون λ قريباً من أبعاد الحاجز (المسافات بين الذرات نحو <b>10⁻¹⁰ m</b>)؛ أما الكرة فطول موجتها نحو <b>10⁻³³ m</b> فلا يمكن ملاحظة صفتها الموجية. 👆 يمكنك لمس <b>المدفع</b> على الرسم لإطلاق الجسيمات وسحبه لتغيير فرق الجهد (أو الانطلاق)، ولمس <b>الحاجز</b> لتبديل الهدف.');
     function hit() {
       const T = TGT[S.tgt], th = -T.TM + pick(C) / NB * 2 * T.TM;
       dots.push({ th, r: Math.random(), ph: Math.random() * 2 * Math.PI }); if (dots.length > 6000) dots.shift();
@@ -5582,13 +5735,15 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         for (let i = fl.length - 1; i >= 0; i--) { const f = fl[i]; f.t += dt; if (f.th == null && f.t > 0.55) f.th = hit(); if (f.t > 1.1) fl.splice(i, 1); }
       },
       draw(g, w, hh) {
-        g.clearRect(0, 0, w, hh); rebuild();
+        g.clearRect(0, 0, w, hh); rebuild(); TZ.begin();
         const T = TGT[S.tgt], P = phys(), wide = w > 700, G2 = screenGeo(w, hh, capH(api), T.TM, wide), { sx, sy, R, gun } = G2;
         const ball = S.part === 'ball';
         // gun
         g.fillStyle = '#2b3359'; H.rr(g, gun - 16, sy - 16, 40, 32, 6); g.fill(); g.fillStyle = '#ef4444'; g.fillRect(gun + 22, sy - 5, 8, 10);
         H.text(g, ball ? 'قاذف' : 'مدفع', gun + 4, sy + 30, { s: 12, c: '#cbd5ff' });
         if (!ball && wide) H.text(g, `ΔV = ${fmtV(S.V)}`, gun + 4, sy - 28, { s: 12, c: '#fde68a', dir: 'ltr' });
+        // gun: tap = fire, drag = accelerating voltage (ball: launch speed)
+        TZ.zone(g, 'gun', gun - 18, sy - 20, 50, 40, { tap: fire, drag(dx, dy) { if (S.part === 'ball') dragv((dx - dy) * 0.1); else dragV((dx - dy) * 0.012); }, icon: wide });
         // incident wave fronts (spacing ∝ λ, scaled)
         const lpx = clamp(P.lam / T.d * 40, 0, 46);
         if (lpx > 2.5) { g.save(); g.strokeStyle = 'rgba(167,139,250,.35)'; g.lineWidth = 1.2; const off = (performance.now() / 1000 * 30) % lpx; for (let x = gun + 34 + off; x < sx - 6; x += lpx) { g.beginPath(); g.moveTo(x, sy - 24); g.lineTo(x, sy + 24); g.stroke(); } g.restore(); }
@@ -5596,6 +5751,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         g.fillStyle = '#94a3b8';
         if (S.tgt === 'double' || ball) { const gp = 9; g.fillRect(sx - 3, G2.top, 6, sy - gp - 3 - G2.top); g.fillRect(sx - 3, sy - gp + 3, 6, 2 * gp - 6); g.fillRect(sx - 3, sy + gp + 3, 6, G2.bot - sy - gp - 3); }
         else { g.fillStyle = 'rgba(148,163,184,.25)'; g.fillRect(sx - 6, sy - 40, 12, 80); g.fillStyle = '#cbd5e1'; for (let j = -4; j <= 4; j++) for (let k = 0; k < 2; k++) { g.beginPath(); g.arc(sx - 3 + k * 6, sy + j * 9, 2.4, 0, 7); g.fill(); } }
+        if (!ball) TZ.zone(g, 'target', sx - 22, sy - 44, 44, 88, { tap() { selT.set(S.tgt === 'double' ? 'crystal' : 'double'); }, icon: false });
         if (S.tgt === 'crystal' && !ball) H.text(g, T.name, sx, sy + 62, { s: 12, c: '#cbd5ff' }); else H.text(g, ball ? 'شقان متباعدان 10 cm' : T.name, sx + 12, G2.top + 10, { s: 12, c: '#cbd5ff', a: 'left' });
         // diverging wavefronts after slit
         if (lpx > 2.5) { g.save(); g.strokeStyle = 'rgba(167,139,250,.18)'; const off = (performance.now() / 1000 * 30) % lpx; for (let r = off + 6; r < R - 4; r += lpx) { g.beginPath(); g.arc(sx, sy, r, -T.TM, T.TM); g.stroke(); } g.restore(); }
@@ -5644,23 +5800,26 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const S = { dx: clamp(num(pre.dx, 0.5), 0.03, 2), V: clamp(num(pre.V, 100), 10, 5000), rate: 50 };
     const TM = 80 * Math.PI / 180, NB = 400, HB = 120;
     let I, C, key = '', dots = [], hist = new Float64Array(HB), fl = [], acc = 0, nHit = 0;
+    const TZ = H.touch(api);
     const phys = () => { const KE = qe * S.V, v = Math.sqrt(2 * KE / me), p = me * v, lam = h / p, dx = S.dx * 1e-9, s1 = lam / dx; return { KE, v, p, lam, dx, s1, th1: s1 < 1 ? Math.asin(s1) : null, dp: h / dx }; };
     function rebuild() { const k = S.dx + '|' + S.V; if (k === key) return; key = k; const P = phys(); I = buildPattern(th => sinc2(Math.PI * P.dx * Math.sin(th) / P.lam), TM, NB, 0.3); C = cdf(I); dots = []; hist = new Float64Array(HB); fl = []; nHit = 0; }
-    ui.slider('عرض الشق Δx (اللادقة في الموضع)', 0.03, 2, 0.01, S.dx, v => v.toFixed(2) + ' nm', v => { S.dx = v; });
-    logSlider(ui, 'فرق جهد تعجيل الإلكترونات', 10, 5000, S.V, fmtV, v => { S.V = v; });
+    const sDx = ui.slider('عرض الشق Δx (اللادقة في الموضع)', 0.03, 2, 0.01, S.dx, v => v.toFixed(2) + ' nm', v => { S.dx = v; });
+    const sVg = logSlider(ui, 'فرق جهد تعجيل الإلكترونات', 10, 5000, S.V, fmtV, v => { S.V = v; });
+    const dragDx = dragSl(sDx, 0.03, 2), dragV = dragSl(sVg, 1, Math.log10(5000));
     ui.slider('معدل الإطلاق', 1, 200, 1, S.rate, v => v + ' /s', v => { S.rate = v; });
     const rr = ui.row();
-    ui.button(rr, '⏩ أطلق 2000', 'go', () => { for (let i = 0; i < 2000; i++) hit(); });
+    const fire = () => { for (let i = 0; i < 2000; i++) hit(); };
+    ui.button(rr, '⏩ أطلق 2000', 'go', fire);
     ui.button(rr, '🧹 امسح', '', () => { key = ''; });
     ansBtn(ui, () => 'مبدأ اللادقة لهايزنبرك (1927): من المستحيل أن نقيس آنياً (في الوقت نفسه) الموضع بالضبط وكذلك الزخم الخطي بالضبط لجسيم: <b>Δx Δp ≥ h/(4π)</b>. والعلاقة بين Δx و Δp عكسية: كلما صغرت Δx كبرت Δp والعكس صحيح؛ وأقل لادقة عندما <b>Δx Δp = h/(4π)</b>.');
     const Mt = ui.meters([['x', 'Δx (m)'], ['L', 'λ (m)'], ['p', 'الزخم p (kg·m/s)'], ['t', 'θ₁ أول انعدام'], ['d', 'Δp ≈ p sinθ₁ = h/Δx (kg·m/s)', 1], ['r', 'Δx·Δp ÷ (h/4π)', 1]]);
     const G = ui.graph();
-    noteB(ui, '<b>مبدأ اللادقة لهايزنبرك:</b> لا يمكن تحديد موضع الجسيم وزخمه في آن واحد بدقة تامة: <b>Δx·Δp ≥ h/4π</b>. هنا الشق يحدد الموضع العمودي بلادقة Δx، فيكتسب الإلكترون زخماً عمودياً غير معلوم ضمن الانعراج. <b>تضييق الشق</b> (Δx أصغر) يجعل النمط <b>أعرض</b> (Δp أكبر). إذا كانت <b>Δx = 0</b> فإن <b>Δp → ∞</b>.');
+    noteB(ui, '<b>مبدأ اللادقة لهايزنبرك:</b> لا يمكن تحديد موضع الجسيم وزخمه في آن واحد بدقة تامة: <b>Δx·Δp ≥ h/4π</b>. هنا الشق يحدد الموضع العمودي بلادقة Δx، فيكتسب الإلكترون زخماً عمودياً غير معلوم ضمن الانعراج. <b>تضييق الشق</b> (Δx أصغر) يجعل النمط <b>أعرض</b> (Δp أكبر). إذا كانت <b>Δx = 0</b> فإن <b>Δp → ∞</b>. 👆 يمكنك سحب <b>حافتي الشق</b> مباشرة على الرسم لتضييقه أو توسيعه، ولمس <b>المدفع الإلكتروني</b> للإطلاق وسحبه لتغيير فرق الجهد.');
     function hit() { const th = -TM + pick(C) / NB * 2 * TM; dots.push({ th, r: Math.random() }); if (dots.length > 6000) dots.shift(); hist[clamp(Math.floor((th + TM) / (2 * TM) * HB), 0, HB - 1)]++; nHit++; return th; }
     return {
       step(dt) { rebuild(); acc += dt * S.rate; while (acc > 1) { acc--; fl.push({ t: 0, y0: (Math.random() - .5), th: null }); } for (let i = fl.length - 1; i >= 0; i--) { const f = fl[i]; f.t += dt; if (f.th == null && f.t > 0.55) f.th = hit(); if (f.t > 1.1) fl.splice(i, 1); } },
       draw(g, w, hh) {
-        g.clearRect(0, 0, w, hh); rebuild();
+        g.clearRect(0, 0, w, hh); rebuild(); TZ.begin();
         const P = phys(), wide = w > 700, G2 = screenGeo(w, hh, capH(api), TM, wide), { sx, sy, R, gun } = G2;
         const gp = clamp(S.dx / 2 * 50, 1.5, 50);
         // beam
@@ -5670,6 +5829,10 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         g.fillStyle = '#94a3b8'; g.fillRect(sx - 3, G2.top, 6, sy - gp - G2.top); g.fillRect(sx - 3, sy + gp, 6, G2.bot - sy - gp);
         H.arrow(g, sx - 16, sy - gp - 14, sx - 16, sy - gp, '#fde68a', 1.5, 5); H.arrow(g, sx - 16, sy + gp + 14, sx - 16, sy + gp, '#fde68a', 1.5, 5);
         H.text(g, 'Δx', sx - 30, sy, { s: 14, c: '#fde68a', dir: 'ltr' });
+        // the two jaws of the slit: drag vertically (they move symmetrically, gp = 25 px per nm of Δx)
+        TZ.zone(g, 'jawU', sx - 22, sy - gp - 46, 44, 44, { drag(dx, dy) { dragDx(-dy / 25); }, icon: false });
+        TZ.zone(g, 'jawD', sx - 22, sy + gp + 2, 44, 44, { drag(dx, dy) { dragDx(dy / 25); } });
+        TZ.zone(g, 'gun', gun - 18, sy - 20, 50, 40, { tap: fire, drag(dx, dy) { dragV((dx - dy) * 0.012); }, icon: wide });
         // cone of first minimum
         const th1 = P.th1 == null ? Math.PI / 2 : P.th1;
         g.save(); g.fillStyle = 'rgba(250,204,21,.08)'; g.beginPath(); g.moveTo(sx, sy); g.arc(sx, sy, R, -Math.min(th1, TM), Math.min(th1, TM)); g.closePath(); g.fill(); g.restore();
@@ -5969,7 +6132,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   PHYS.register('quantum', {
     title: 'محاكي الفيزياء الحديثة', sub: 'الجسم الأسود، موجات دي برولي، الرزمة الموجية، مبدأ اللادقة، النسبية الخاصة، وتكافؤ الكتلة والطاقة',
     modes: [['blackbody', 'إشعاع الجسم الأسود'], ['debroglie', 'موجات دي برولي'], ['packet', 'الرزمة الموجية'], ['uncert', 'مبدأ اللادقة'], ['microscope', 'مجهر هايزنبرك'], ['rel', 'النسبية الخاصة'], ['emc2', 'E = mc²']],
-    create(api, ui, mode, pre) { pre = pre || {}; ANS = null; return (MODES[mode] || blackbody)(api, ui, pre); },
+    create(api, ui, mode, pre) { H.touch(api); pre = pre || {}; ANS = null; return (MODES[mode] || blackbody)(api, ui, pre); },
   });
 })();
 // Chapter 7 – solid-state electronics. Every mode is driven by a real device model:
@@ -6012,14 +6175,14 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       const avail = Math.max(60, h - ch - top);
       if (!(rows && w < 640)) {
         const s = Math.max(0.2, Math.min(w / VW, avail / VH)); o.s = s;
-        g.save(); g.translate((w - VW * s) / 2, top + Math.max(0, (avail - VH * s) / 2) * 0.5); g.scale(s, s); scene(); g.restore(); return;
+        g.save(); g.translate((w - VW * s) / 2, top + Math.max(0, (avail - VH * s) / 2) * 0.5); g.scale(s, s); o.rg = 0; o.q = null; scene(); g.restore(); return;
       }
       const rw = rows.map(r => r.reduce((a, q) => a + q[2] - q[0], 0)), rh = rows.map(r => Math.max.apply(null, r.map(q => q[3] - q[1])));
       const sumH = rh.reduce((a, b) => a + b, 0), s = Math.max(0.2, Math.min(w / Math.max.apply(null, rw), avail / sumH)); o.s = s;
-      let y = top + Math.max(0, avail - s * sumH) / 2 * 0.5;
+      let y = top + Math.max(0, avail - s * sumH) / 2 * 0.5, nr = 0;
       rows.forEach((r, i) => {
         let x = (w - rw[i] * s) / 2;
-        r.forEach(q => { g.save(); g.beginPath(); g.rect(x, y, (q[2] - q[0]) * s, (q[3] - q[1]) * s); g.clip(); g.translate(x - q[0] * s, y - q[1] * s); g.scale(s, s); scene(); g.restore(); x += (q[2] - q[0]) * s; });
+        r.forEach(q => { g.save(); g.beginPath(); g.rect(x, y, (q[2] - q[0]) * s, (q[3] - q[1]) * s); g.clip(); g.translate(x - q[0] * s, y - q[1] * s); g.scale(s, s); o.rg = ++nr; o.q = q; scene(); g.restore(); x += (q[2] - q[0]) * s; });
         y += rh[i] * s;
       });
     };
@@ -6028,6 +6191,8 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     return o;
   }
 
+  // direct-touch zone in virtual units; on phones the scene is drawn once per region, so the id gets the region number
+  function Z(T, V, g, id, x, y, w, h, o) { const q = V.q; if (q) { const cx = V.mir ? 1000 - (x + w / 2) : x + w / 2, cy = y + h / 2; if (cx < q[0] || cx > q[2] || cy < q[1] || cy > q[3]) return; } T.zone(g, id + (V.rg || ''), x, y, w, h, o); }
   // ---------- schematic primitives (virtual units) ----------
   function wire(g, pts, c, lw) { g.save(); g.strokeStyle = c || '#a5b4fc'; g.lineWidth = lw || 3; g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); g.restore(); }
   function dot(g, x, y, c, r) { g.beginPath(); g.arc(x, y, r || 4, 0, 7); g.fillStyle = c || '#a5b4fc'; g.fill(); }
@@ -6119,6 +6284,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   // =====================================================================================
   function bands(api, ui, pre) {
     const V = view(api, 1000, 450, [[[30, 0, 690, 450]], [[690, 150, 990, 400]]]);
+    const T = H.touch(api);
     const S = { mat: pick(pre.mat, ['cond', 'semi', 'ins', 'n', 'p'], 'semi'), T: clamp(num(pre.T, 300), 0, 1000), ph: num(pre.ph, 0), bat: pre.bat !== false };
     const MAT = {
       cond: { n: 'موصل (نحاس Cu)', Eg: () => 0, col: 'rgba(245,158,11,.30)' },
@@ -6164,7 +6330,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       cb.splice(cb.indexOf(e), 1); const k = holes[Math.floor(Math.random() * holes.length)], p = sitePos(k, G); sites[k].busy = true;
       jumps.push({ up: false, k, x0: e.x, y0: e.y, x1: p[0], y1: p[1], t: 0 });
     }
-    ui.note('حرّك <b>درجة الحرارة</b> وبدّل <b>المادة</b>: لاحظ كيف يقفز الإلكترون من <b>حزمة التكافؤ</b> عبر <b>ثغرة الطاقة المحظورة</b> إلى <b>حزمة التوصيل</b> تاركاً <b>فجوة</b>. أسقط ضوءاً بطاقات مختلفة وقارن hf مع Eg.');
+    ui.note('حرّك <b>درجة الحرارة</b> وبدّل <b>المادة</b>: لاحظ كيف يقفز الإلكترون من <b>حزمة التكافؤ</b> عبر <b>ثغرة الطاقة المحظورة</b> إلى <b>حزمة التوصيل</b> تاركاً <b>فجوة</b>. أسقط ضوءاً بطاقات مختلفة وقارن hf مع Eg. يمكنك <b>لمس البطارية</b> على الرسم لوصلها أو فصلها.');
     ui.select('المادة', [['cond', 'موصل (نحاس)'], ['semi', 'شبه موصل نقي (سليكون)'], ['ins', 'عازل (ماس)'], ['n', 'شبه موصل نوع N (مانح)'], ['p', 'شبه موصل نوع P (قابل)']], S.mat, k => { S.mat = k; reset(); });
     ui.slider('درجة الحرارة T', 0, 1000, 5, S.T, v => v + ' K', v => S.T = v);
     ui.select('ضوء ساقط (طاقة الفوتون)', [['0', 'بلا ضوء'], ['1.8', '1.8 eV أحمر'], ['3.1', '3.1 eV بنفسجي'], ['6.2', '6.2 eV فوق بنفسجي']], String(S.ph), k => S.ph = +k);
@@ -6237,7 +6403,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         for (let i = fx.length - 1; i >= 0; i--) { fx[i].t += dt; if (fx[i].t > 0.6) fx.splice(i, 1); }
       },
       draw(g, w, h) {
-        const G = geo(), eg = Eg(), t = V.t; V.render(g, w, h, () => {
+        const G = geo(), eg = Eg(), t = V.t; T.begin(); V.render(g, w, h, () => {
         // energy axis
         H.arrow(g, 62, G.vbB + 6, 62, G.cbT - 18, '#94a3b8', 2.5, 10); t(g, 'الطاقة E', 62, G.vbB + 22, { s: 13, c: '#cbd5e1' });
         // bands
@@ -6286,6 +6452,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         t(g, 'عينة: الطول 1 cm ، المقطع 1 mm²', (sx0 + sx1) / 2, sy - 18, { s: 12, c: '#aab6e8' });
         wire(g, [[sx0, sy + 25], [sx0 - 20, sy + 25], [sx0 - 20, 330], [770, 330]]); wire(g, [[790, 330], [870, 330]]); wire(g, [[910, 330], [sx1 + 20, 330], [sx1 + 20, sy + 25], [sx1, sy + 25]]);
         if (S.bat) battery(g, V, 770, 330, 790, 330, true, '6 V'); else { wire(g, [[770, 330], [790, 330]], '#334155'); t(g, 'مفصولة', 780, 364, { s: 12, c: '#94a3b8' }); }
+        Z(T, V, g, 'bat', 754, 304, 52, 48, { tap() { bB.click(); }, icon: false });
         { const ar = autoR(I); meter(g, V, 890, 330, ar.u, null, null, I / ar.k, ar.max); }
         t(g, si(I, 'A'), 890, 388, { s: 15, c: I > 1e-9 ? '#4ade80' : '#94a3b8', dir: 'ltr' });
         if (I > 1e-12) { const sp = clamp(Math.log10(I / 1e-12) * 6, 0, 80); flow(g, [[770, 330], [sx0 - 20, 330], [sx0 - 20, sy + 25], [sx0, sy + 25]], tAll * sp, '#38bdf8', 30), flow(g, [[sx1, sy + 25], [sx1 + 20, sy + 25], [sx1 + 20, 330], [910, 330]], tAll * sp, '#38bdf8', 30); }
@@ -6435,6 +6602,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   // =====================================================================================
   function led(api, ui, pre) {
     const V = view(api, 1000, 450, [[[150, 10, 790, 440]], [[780, 300, 1000, 450]]]);
+    const T = H.touch(api);
     const COL = { red: { n: 'أحمر (GaAsP)', Eg: 1.91 }, yellow: { n: 'أصفر (GaAsP:N)', Eg: 2.10 }, green: { n: 'أخضر (GaP:N)', Eg: 2.25 }, blue: { n: 'أزرق (InGaN)', Eg: 2.76 } };
     const S = { V: clamp(num(pre.V, 3.5), -3, 6), color: pick(pre.color, ['red', 'yellow', 'green', 'blue'], 'red'), R: clamp(num(pre.R, 150), 47, 1000) };
     const NID = 2, RS = 4, ETA = 0.25;
@@ -6443,8 +6611,8 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     function op(c, Vs) { if (Vs <= 0) return { I: 0, Vd: Vs }; const I = bisect(I => Vs - I * (S.R + RS) - vd(I, c), 0, Vs / S.R); return { I, Vd: vd(I, c) }; }
     let st = op(S.color, S.V), el = [], ho = [], ph = [], fx = [], acc = 0, tA = 0;
     const bg = []; for (let i = 0; i < 26; i++) bg.push({ x: rnd(0.04, 0.46), y: rnd(0.08, 0.92), q: 1 }, { x: rnd(0.54, 0.96), y: rnd(0.08, 0.92), q: -1 });
-    ui.note('الثنائي الباعث للضوء يُربط <b>بانحياز أمامي</b>: الإلكترونات من n والفجوات من p تلتقي عند الملتقى و<b>تتحد</b>؛ فيسقط الإلكترون من حزمة التوصيل إلى حزمة التكافؤ ويحرر فوتوناً طاقته <b>hf ≈ Eg</b>.');
-    ui.select('لون الثنائي (مادته)', [['red', 'أحمر – GaAsP'], ['yellow', 'أصفر – GaAsP:N'], ['green', 'أخضر – GaP'], ['blue', 'أزرق – InGaN']], S.color, k => { S.color = k; });
+    ui.note('الثنائي الباعث للضوء يُربط <b>بانحياز أمامي</b>: الإلكترونات من n والفجوات من p تلتقي عند الملتقى و<b>تتحد</b>؛ فيسقط الإلكترون من حزمة التوصيل إلى حزمة التكافؤ ويحرر فوتوناً طاقته <b>hf ≈ Eg</b>. يمكنك <b>لمس البطارية</b> على الرسم لعكس قطبيتها، و<b>لمس الثنائي</b> لتبديل لونه (مادته).');
+    const selC = ui.select('لون الثنائي (مادته)', [['red', 'أحمر – GaAsP'], ['yellow', 'أصفر – GaAsP:N'], ['green', 'أخضر – GaP'], ['blue', 'أزرق – InGaN']], S.color, k => { S.color = k; });
     const sV = ui.slider('فولطية البطارية (+ على p)', -3, 6, 0.05, S.V, v => (v > 0 ? '+' : '') + v.toFixed(2) + ' V', v => { S.V = v; });
     ui.slider('المقاومة المحددة للتيار R', 47, 1000, 1, S.R, v => v + ' Ω', v => { S.R = v; });
     const M = ui.meters([['I', 'التيار الأمامي (mA)'], ['Vd', 'فولطية الثنائي (V)'], ['E', 'طاقة الفوتون hf (eV)'], ['L', 'الطول الموجي λ (nm)'], ['N', 'فوتونات / ثانية'], ['P', 'القدرة الضوئية (mW)']]);
@@ -6471,7 +6639,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         for (const b of bg) { b.x += rnd(-1, 1) * 0.02 * dt; b.y += rnd(-1, 1) * 0.04 * dt; b.y = clamp(b.y, 0.06, 0.94); b.x = b.q > 0 ? clamp(b.x, 0.03, 0.44) : clamp(b.x, 0.56, 0.97); }
       },
       draw(g, w, h) {
-        const t = V.t, c = COL[S.color], col = H.wlColor(1240 / c.Eg), I = st.I * 1000; V.render(g, w, h, () => {
+        const t = V.t, c = COL[S.color], col = H.wlColor(1240 / c.Eg), I = st.I * 1000; T.begin(); V.render(g, w, h, () => {
         // device drawn like fig (32): p on top, n below, battery on the right with its + pole toward p, light leaves to the left
         const xa = 400, xb = 560, ya = 112, yb2 = 332, AX = u => ya + u * (yb2 - ya), TY = u => xa + u * (xb - xa), yj = AX(0.5);
         const gl = clamp(I / 20, 0, 1.3);
@@ -6489,7 +6657,9 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         // circuit: + pole → R → p (top) ; n (bottom) → mA → − pole
         const fwd = S.V >= 0, xc = 480, xB = 720, sp = clamp(I * 6, 4, 120);
         wire(g, [[xc, ya], [xc, 62], [570, 62]]); resistor(g, 570, 62, 650, 62); wire(g, [[650, 62], [xB, 62], [xB, 205]]); t(g, 'مقاومة R = ' + S.R + ' Ω', 610, 38, { s: 13, c: '#fbbf24' });
-        battery(g, V, xB, 205, xB, 235, fwd, Math.abs(S.V).toFixed(2) + ' V'); wire(g, [[xB, 235], [xB, 402], [xc, 402], [xc, yb2]]);
+        battery(g, V, xB, 205, xB, 235, fwd, Math.abs(S.V).toFixed(2) + ' V');
+        Z(T, V, g, 'bat', xB - 26, 196, 52, 48, { tap() { sV.set(S.V > 0 ? -Math.min(3, S.V) : S.V < 0 ? Math.max(3.5, -S.V) : 3.5); }, icon: false });
+        Z(T, V, g, 'led', xa, ya, xb - xa, yb2 - ya, { tap() { const ks = Object.keys(COL); selC.set(ks[(ks.indexOf(S.color) + 1) % ks.length]); } }); wire(g, [[xB, 235], [xB, 402], [xc, 402], [xc, yb2]]);
         meter(g, V, 610, 402, 'mA', I.toFixed(1), null, I, I > 50 ? 100 : 50);
         if (I > 0.05) { flow(g, [[xB, 205], [xB, 62], [xc, 62], [xc, ya]], tA * sp, '#38bdf8'); flow(g, [[xc, yb2], [xc, 402], [xB, 402], [xB, 235]], tA * sp, '#38bdf8'); t(g, 'تيار الإلكترونات ↑', xc - 14, 372, { s: 13, c: '#7dd3fc', a: 'right' }); t(g, 'تيار الفجوات ↓', xc - 14, 86, { s: 13, c: '#fca5a5', a: 'right' }); }
         t(g, fwd ? 'انحياز أمامي' : 'انحياز عكسي', xB + 90, 300, { s: 14, c: fwd ? '#86efac' : '#fca5a5' });
@@ -6518,6 +6688,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   // =====================================================================================
   function solar(api, ui, pre) {
     const V = view(api, 1000, 450, [[[60, 0, 660, 440]], [[600, 140, 980, 440]]]);
+    const T = H.touch(api); let lastL = 70;
     const S = { light: clamp(num(pre.light, 70), 0, 100), R: clamp(num(pre.R, 15), 1, 500), arr: pick(pre.arr, ['1', 's2', 's3', 'p2'], '1') };
     const ISC = 0.035, I0 = 1e-9, NF = 1.2;
     const conf = () => ({ ns: S.arr === 's2' ? 2 : S.arr === 's3' ? 3 : 1, np: S.arr === 'p2' ? 2 : 1 });
@@ -6525,8 +6696,8 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const Voc = L => { const c = conf(); return L <= 0 ? 0 : c.ns * NF * VT * Math.log(ISC * L / 100 / I0 + 1); };
     function op() { const vo = Voc(S.light); if (vo <= 0) return { V: 0, I: 0 }; const v = bisect(x => Iarr(x, S.light) - x / S.R, 0, vo); return { V: v, I: v / S.R }; }
     let st = op(), ph = [], pr = [], fx = [], acc = 0, tA = 0, pe = 0;
-    ui.note('الخلية الشمسية ملتقى pn بطبقة n رقيقة يدخلها الضوء. الفوتون الذي طاقته ≥ 1.1 eV (للسليكون) <b>يولد زوج إلكترون–فجوة</b>، و<b>مجال منطقة الاستنزاف</b> يدفع الإلكترون إلى n والفجوة إلى p، فتنشأ <b>قوة دافعة كهربائية</b> (~0.5 V) ويمر تيار في الحمل.');
-    ui.slider('شدة الضوء الساقط', 0, 100, 1, S.light, v => v + ' %  (' + (v * 10) + ' W/m²)', v => { S.light = v; });
+    ui.note('الخلية الشمسية ملتقى pn بطبقة n رقيقة يدخلها الضوء. الفوتون الذي طاقته ≥ 1.1 eV (للسليكون) <b>يولد زوج إلكترون–فجوة</b>، و<b>مجال منطقة الاستنزاف</b> يدفع الإلكترون إلى n والفجوة إلى p، فتنشأ <b>قوة دافعة كهربائية</b> (~0.5 V) ويمر تيار في الحمل. يمكنك <b>لمس الشمس</b> على الرسم لحجب الضوء أو إعادته، و<b>سحبها</b> إلى الأعلى أو الأسفل لتغيير شدة الضوء.');
+    const sLt = ui.slider('شدة الضوء الساقط', 0, 100, 1, S.light, v => v + ' %  (' + (v * 10) + ' W/m²)', v => { S.light = v; });
     ui.slider('مقاومة الحمل R', 1, 500, 1, S.R, v => v + ' Ω', v => { S.R = v; });
     ui.select('ربط الخلايا', [['1', 'خلية واحدة'], ['s2', 'خليتان على التوالي'], ['s3', 'ثلاث خلايا على التوالي'], ['p2', 'خليتان على التوازي']], S.arr, k => { S.arr = k; });
     const M = ui.meters([['Voc', 'فولطية الدائرة المفتوحة (V)'], ['Isc', 'تيار القصر (mA)'], ['V', 'فولطية الحمل (V)'], ['I', 'تيار الحمل (mA)'], ['P', 'القدرة المجهزة (mW)'], ['eta', 'الكفاءة %']]);
@@ -6556,11 +6727,12 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         pe += dt * clamp(st.I * 1000 * 2.5, 0, 140);
       },
       draw(g, w, h) {
-        const t = V.t, L = S.light, c = conf(); V.render(g, w, h, () => {
+        const t = V.t, L = S.light, c = conf(); T.begin(); V.render(g, w, h, () => {
         // sun
         const sx = 430, sy = 46; g.save(); g.shadowColor = '#fde047'; g.shadowBlur = 10 + L * 0.4; g.beginPath(); g.arc(sx, sy, 28, 0, 7); g.fillStyle = L > 0 ? '#facc15' : '#3f3f46'; g.fill(); g.restore();
         if (L > 0) { g.strokeStyle = 'rgba(250,204,21,.7)'; g.lineWidth = 2; for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; g.beginPath(); g.moveTo(sx + 34 * Math.cos(a), sy + 34 * Math.sin(a)); g.lineTo(sx + (40 + L * 0.12) * Math.cos(a), sy + (40 + L * 0.12) * Math.sin(a)); g.stroke(); } }
         t(g, 'ضوء ' + L + ' %', sx + 110, sy, { s: 13, c: '#fde68a' });
+        Z(T, V, g, 'sun', sx - 30, sy - 30, 60, 60, { round: true, tap() { if (S.light > 0) { lastL = S.light; sLt.set(0); } else sLt.set(lastL || 70); }, drag(dx, dy) { sLt.set(Math.round(clamp(S.light + (dx - dy) * 0.5, 0, 100))); } });
         // cell layers
         g.fillStyle = 'rgba(96,165,250,.25)'; g.fillRect(240, 180, 380, 30); g.fillStyle = 'rgba(250,204,21,.15)'; g.fillRect(240, 210, 380, 26); g.fillStyle = 'rgba(244,114,182,.2)'; g.fillRect(240, 236, 380, 96);
         g.strokeStyle = '#64748b'; g.lineWidth = 2; g.strokeRect(240, 180, 380, 152);
@@ -6604,6 +6776,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   // =====================================================================================
   function photodiode(api, ui, pre) {
     const V = view(api, 1000, 450, [[[220, 0, 800, 440]]]);
+    const T = H.touch(api); let lastL = 50, lastV = 5;
     const S = { light: clamp(num(pre.light, 50), 0, 100), V: clamp(num(pre.V, 5), -2, 10), graph: 'il' };
     const I0 = 2e-9, RL = 1000, RLEAK = 2e9, IPH = 50e-6;
     const Iph = L => IPH * L / 100;
@@ -6612,9 +6785,9 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       return bisect(f, -0.05, 0.05, 90);
     }
     let I = cur(S.V, S.light), ph = [], pr = [], fx = [], acc = 0, tA = 0, pe = 0, thT = 0;
-    ui.note('الثنائي المتحسس للضوء يُربط <b>بانحياز عكسي</b>: في الظلام يمر تيار عكسي صغير جداً (يُهمل). الضوء الساقط على الملتقى <b>يولد حاملات جديدة</b> يجرفها المجال، فيزداد التيار <b>طردياً مع شدة الضوء</b>.');
-    ui.slider('شدة الضوء الساقط', 0, 100, 1, S.light, v => v + ' %', v => { S.light = v; });
-    ui.slider('فولطية الانحياز العكسي', -2, 10, 0.05, S.V, v => v < 0 ? 'أمامي ' + (-v).toFixed(2) + ' V' : v.toFixed(2) + ' V', v => { S.V = v; });
+    ui.note('الثنائي المتحسس للضوء يُربط <b>بانحياز عكسي</b>: في الظلام يمر تيار عكسي صغير جداً (يُهمل). الضوء الساقط على الملتقى <b>يولد حاملات جديدة</b> يجرفها المجال، فيزداد التيار <b>طردياً مع شدة الضوء</b>. يمكنك <b>لمس المصباح</b> على الرسم لإطفائه أو إضاءته و<b>سحبه</b> لتغيير شدة الضوء، و<b>لمس البطارية</b> لعكس قطبيتها.');
+    const sLt = ui.slider('شدة الضوء الساقط', 0, 100, 1, S.light, v => v + ' %', v => { S.light = v; });
+    const sVb = ui.slider('فولطية الانحياز العكسي', -2, 10, 0.05, S.V, v => v < 0 ? 'أمامي ' + (-v).toFixed(2) + ' V' : v.toFixed(2) + ' V', v => { S.V = v; });
     ui.select('المخطط', [['il', 'التيار – شدة الضوء'], ['iv', 'التيار – الفولطية العكسية']], S.graph, k => { S.graph = k; });
     const M = ui.meters([['I', 'التيار العكسي (µA)'], ['Iph', 'التيار الضوئي (µA)'], ['Id', 'تيار الظلام (nA)'], ['W', 'عرض منطقة الاستنزاف'], ['ratio', 'نسبة تيار الضوء إلى الكلي', true]]);
     const G0 = ui.graph();
@@ -6639,11 +6812,12 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         pe += dt * clamp(Math.abs(I) * 1e6 * 2, 0, 140) * Math.sign(I);
       },
       draw(g, w, h) {
-        const t = V.t, L = S.light, half = wdep() * 400; V.render(g, w, h, () => { g.save(); g.translate(1000, 0); g.scale(-1, 1); V.mir = true;
+        const t = V.t, L = S.light, half = wdep() * 400; T.begin(); V.render(g, w, h, () => { g.save(); g.translate(1000, 0); g.scale(-1, 1); V.mir = true;
         // lamp
         g.save(); g.shadowColor = '#fde047'; g.shadowBlur = L * 0.4; g.beginPath(); g.arc(500, 14, 18, 0, 7); g.fillStyle = L > 0 ? '#fde047' : '#3f3f46'; g.fill(); g.restore();
         if (L > 0) { g.globalAlpha = 0.05 + L / 100 * 0.18; g.fillStyle = '#fde047'; g.beginPath(); g.moveTo(480, 26); g.lineTo(440, 160); g.lineTo(560, 160); g.lineTo(520, 26); g.fill(); g.globalAlpha = 1; }
         t(g, 'ضوء ' + L + ' %', 570, 16, { s: 13, c: '#fde68a', a: 'left' });
+        Z(T, V, g, 'lamp', 474, -12, 52, 52, { round: true, icon: false, tap() { if (S.light > 0) { lastL = S.light; sLt.set(0); } else sLt.set(lastL || 50); }, drag(dx, dy) { sLt.set(Math.round(clamp(S.light - (dx + dy) * 0.5, 0, 100))); } });
         g.fillStyle = 'rgba(244,114,182,.16)'; g.fillRect(300, 160, 200, 100); g.fillStyle = 'rgba(96,165,250,.16)'; g.fillRect(500, 160, 200, 100);
         g.fillStyle = 'rgba(250,204,21,.15)'; g.fillRect(500 - half, 160, 2 * half, 100); g.save(); g.setLineDash([5, 4]); g.strokeStyle = 'rgba(250,204,21,.6)'; g.strokeRect(500 - half, 160, 2 * half, 100); g.restore();
         g.strokeStyle = '#64748b'; g.lineWidth = 2; g.strokeRect(300, 160, 400, 100);
@@ -6655,7 +6829,8 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         // circuit: battery + on n (reverse)
         const rev = S.V >= 0;
         wire(g, [[300, 210], [230, 210], [230, 380], [400, 380]]); wire(g, [[420, 380], [560, 380]]); wire(g, [[640, 380], [770, 380], [770, 210], [700, 210]]);
-        battery(g, V, 400, 380, 420, 380, !rev, Math.abs(S.V).toFixed(2) + ' V'); resistor(g, 560, 380, 640, 380); t(g, '1 kΩ', 600, 410, { s: 12, c: '#fbbf24', dir: 'ltr' });
+        battery(g, V, 400, 380, 420, 380, !rev, Math.abs(S.V).toFixed(2) + ' V'); Z(T, V, g, 'bat', 384, 356, 52, 48, { icon: false, tap() { if (S.V >= 0) { if (S.V > 0) lastV = S.V; sVb.set(-Math.min(2, lastV)); } else sVb.set(lastV); } });
+        resistor(g, 560, 380, 640, 380); t(g, '1 kΩ', 600, 410, { s: 12, c: '#fbbf24', dir: 'ltr' });
         meter(g, V, 770, 300, 'µA', null, null, I * 1e6, 60); t(g, (I * 1e6).toFixed(2) + ' µA', 770 + 72, 300, { s: 14, c: '#4ade80', dir: 'ltr' });
         t(g, rev ? 'انحياز عكسي' : 'انحياز أمامي', 320, 425, { s: 14, c: rev ? '#86efac' : '#fca5a5' });
         if (Math.abs(I) > 2e-7) flow(g, [[420, 380], [770, 380], [770, 210], [700, 210]], pe, '#38bdf8'), flow(g, [[300, 210], [230, 210], [230, 380], [400, 380]], pe, '#38bdf8');
@@ -6682,13 +6857,14 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   // =====================================================================================
   function zener(api, ui, pre) {
     const V = view(api, 1000, 450, [[[0, 60, 620, 440]], [[630, 40, 990, 380]]]);
+    const T = H.touch(api);
     const S = { Vin: clamp(num(pre.Vin, 12), 0, 20), Vz: num(pre.Vz, 6.2), rip: clamp(num(pre.rip, 1), 0, 3), RL: clamp(num(pre.RL, 1000), 100, 5000), load: pre.load !== false };
     const RS = 220, RZ = 5, KNEE = 0.08, PZMAX = 0.5;
     const Iz = v => v >= 0 ? KNEE / RZ * Math.log1p(Math.exp(clamp((v - S.Vz) / KNEE, -60, 60))) + 1e-9 * v : -1e-12 * (Math.exp(clamp(-v / (2 * VT), -80, 30)) - 1);
     const solve = vin => { const RL = S.load ? S.RL : 1e12; const vo = bisect(v => (vin - v) / RS - Iz(v) - v / RL, -1.5, Math.max(0.1, vin + 1)); return { vo, is: (vin - vo) / RS, iz: Iz(vo), il: vo / RL }; };
     let tA = 0, phS = 0, phZ = 0, phL = 0, fx = [], fxT = 0, hist = [];
     const vinAt = tt => S.Vin + S.rip * Math.sin(2 * Math.PI * tt / 1.6);
-    ui.note('ثنائي زينر يُربط <b>بانحياز عكسي</b> ويعمل في منطقة <b>الانهيار</b>: عندما تتجاوز الفولطية Vz يمر فيه تيار كبير يمتص الزيادة، فتبقى فولطية الحمل <b>ثابتة تقريباً</b> مهما تغيّرت فولطية الدخول.');
+    ui.note('ثنائي زينر يُربط <b>بانحياز عكسي</b> ويعمل في منطقة <b>الانهيار</b>: عندما تتجاوز الفولطية Vz يمر فيه تيار كبير يمتص الزيادة، فتبقى فولطية الحمل <b>ثابتة تقريباً</b> مهما تغيّرت فولطية الدخول. يمكنك <b>لمس مقاومة الحمل RL</b> على الرسم لفصلها أو وصلها.');
     ui.slider('فولطية الدخول Vin', 0, 20, 0.1, S.Vin, v => v.toFixed(1) + ' V', v => { S.Vin = v; });
     ui.slider('تموج فولطية الدخول (±)', 0, 3, 0.1, S.rip, v => '±' + v.toFixed(1) + ' V', v => { S.rip = v; });
     ui.select('فولطية زينر Vz', [['3.3', '3.3 V'], ['5.1', '5.1 V'], ['6.2', '6.2 V'], ['9.1', '9.1 V']], String(S.Vz), k => { S.Vz = +k; });
@@ -6712,7 +6888,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         hist.push([tA, vinAt(tA), o.vo]); while (hist.length && hist[0][0] < tA - 4.8) hist.shift();
       },
       draw(g, w, h) {
-        const t = V.t, vin = vinAt(tA), o = solve(vin); V.render(g, w, h, () => {
+        const t = V.t, vin = vinAt(tA), o = solve(vin); T.begin(); V.render(g, w, h, () => {
         // DC source with ripple (battery + ~)
         wire(g, [[80, 100], [80, 210]]); battery(g, V, 80, 210, 80, 250, true); wire(g, [[80, 250], [80, 380]]);
         t(g, 'Vin', 40, 230, { s: 15, c: '#fde68a', dir: 'ltr' }); t(g, vin.toFixed(2) + ' V', 40, 258, { s: 13, c: '#fde68a', dir: 'ltr' });
@@ -6722,6 +6898,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         t(g, 'زينر', 352, 226, { s: 13, c: '#86efac', a: 'right' }); t(g, 'Vz = ' + S.Vz + ' V', 352, 252, { s: 12, c: '#86efac', a: 'right', dir: 'ltr' });
         if (S.load) { resistor(g, 500, 100, 500, 380); junction(g, 500, 100); junction(g, 500, 380); t(g, 'RL', 534, 240, { s: 14, c: '#fbbf24', dir: 'ltr' }); }
         else { wire(g, [[500, 100], [500, 160]]); wire(g, [[500, 330], [500, 380]]); g.strokeStyle = '#94a3b8'; g.lineWidth = 3; g.beginPath(); g.moveTo(500, 160); g.lineTo(530, 190); g.stroke(); t(g, 'حمل مفصول', 534, 250, { s: 12, c: '#94a3b8' }); }
+        Z(T, V, g, 'load', 476, 150, 48, 170, { icon: false, tap() { bL.click(); } });
         for (const f of fx) { g.beginPath(); g.arc(f.x, f.y, 3 + f.t * 26, 0, 7); g.strokeStyle = '#f97316'; g.globalAlpha = 1 - f.t / 0.5; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1; }
         // electron flows (opposite conventional): conventional Vin+ → Rs → node → zener/RL → ground → Vin−
         if (o.is > 1e-5) flow(g, [[80, 210], [80, 100], [380, 100]], phS);
@@ -6758,6 +6935,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   // =====================================================================================
   function trans(api, ui, pre) {
     const V = view(api, 1000, 500, [[[440, 0, 960, 130]], [[180, 136, 820, 500]], [[10, 250, 190, 370], [810, 240, 1000, 440]]]);
+    const T = H.touch(api);
     const S = { type: pick(pre.type, ['npn', 'pnp'], 'npn'), cfg: pick(pre.cfg, ['CB', 'CE'], 'CE'), IB: clamp(num(pre.IB, 20), 0, 100), Vin: clamp(num(pre.Vin, 5), 0, 40), beta: clamp(num(pre.beta, 100), 20, 300) };
     const VCC = 12, RC = 2000, PER = 2.4;
     let tA = 0, car = [], acc = 0, wav = null;
@@ -6782,7 +6960,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       const rin = S.cfg === 'CE' ? (o0.IB > 0 ? VT / o0.IB : Infinity) : (o0.IE > 0 ? VT / o0.IE : Infinity);
       wav = { vin, vout, vpp, AV, Ai, o0, rin, clip: (icM >= (VCC - 0.2) / RC * 0.999 && S.Vin > 0) || icm < o0.IC * 0.05 && S.Vin > 0 };
     }
-    ui.note('الباعث يُحيَّز <b>أمامياً</b> فيُرسل الحاملات، والجامع يُحيَّز <b>عكسياً</b> فيجذبها خلال القاعدة <b>الرقيقة قليلة التطعيم</b>؛ لذلك يتحد جزء صغير جداً منها في القاعدة: <b>I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub></b>.');
+    ui.note('الباعث يُحيَّز <b>أمامياً</b> فيُرسل الحاملات، والجامع يُحيَّز <b>عكسياً</b> فيجذبها خلال القاعدة <b>الرقيقة قليلة التطعيم</b>؛ لذلك يتحد جزء صغير جداً منها في القاعدة: <b>I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub></b>. يمكنك <b>لمس رمز الترانزستور</b> على الرسم للتبديل بين npn و pnp.');
     const rr = ui.row();
     const bT = {}; ['npn', 'pnp'].forEach(k => bT[k] = ui.button(rr, k, '', () => { S.type = k; syncT(); }));
     const rr2 = ui.row(); const bC = {}; [['CE', 'باعث مشترك'], ['CB', 'قاعدة مشتركة']].forEach(([k, l]) => bC[k] = ui.button(rr2, l, '', () => { S.cfg = k; syncT(); }));
@@ -6818,7 +6996,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         }
       },
       draw(g, w, h) {
-        const t = V.t, npn = S.type === 'npn', vi = S.Vin * 1e-3 * Math.sin(2 * Math.PI * tA / PER), o = op(vi), CE = S.cfg === 'CE'; V.render(g, w, h, () => {
+        const t = V.t, npn = S.type === 'npn', vi = S.Vin * 1e-3 * Math.sin(2 * Math.PI * tA / PER), o = op(vi), CE = S.cfg === 'CE'; T.begin(); V.render(g, w, h, () => {
         // ---- inside the transistor (carriers), top right, clear of the teacher's sign ----
         const cE = npn ? 'rgba(96,165,250,.30)' : 'rgba(244,114,182,.30)', cB = npn ? 'rgba(244,114,182,.30)' : 'rgba(96,165,250,.30)';
         const L1 = npn ? 'n' : 'p', L2 = npn ? 'p' : 'n';
@@ -6846,6 +7024,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
           wire(g, [[x1, y1], [x2, y2]], '#1e1b4b', 3.5); const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, ux = (x2 - x1) / Math.hypot(x2 - x1, y2 - y1), uy = (y2 - y1) / Math.hypot(x2 - x1, y2 - y1);
           if (npn) H.arrow(g, mx - ux * 10, my - uy * 10, mx + ux * 10, my + uy * 10, '#1e1b4b', 3, 13); else H.arrow(g, mx + ux * 10, my + uy * 10, mx - ux * 10, my - uy * 10, '#1e1b4b', 3, 13); };
         g.beginPath(); g.arc(cx, cy, 42, 0, 7); g.fillStyle = '#fef3c7'; g.fill(); g.strokeStyle = '#a5b4fc'; g.lineWidth = 3; g.stroke();
+        Z(T, V, g, 'tr', cx - 42, cy - 42, 84, 84, { round: true, icon: false, tap() { bT[npn ? 'pnp' : 'npn'].click(); } });
         if (CE) {
           wire(g, [[440, yT], [482, yT]], '#1e1b4b', 3.5); wire(g, [[482, 180], [482, 232]], '#1e1b4b', 6); wire(g, [[482, 192], [536, yT], [560, yT]], '#1e1b4b', 3.5); emit(482, 218, 520, 242);
           wire(g, [[520, 246], [520, yB]]); wire(g, [[538, yT], [560, yT]]); wire(g, [[440, yT], [460, yT]]);
@@ -6896,7 +7075,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   PHYS.register('elec', {
     title: 'مختبر إلكترونيات الحالة الصلبة', sub: 'حزم الطاقة، المقومات، الثنائيات الخاصة، والترانزستور',
     modes: [['bands', 'حزم الطاقة'], ['rect', 'الثنائي المعدل للتيار'], ['led', 'الثنائي الباعث للضوء'], ['solar', 'الخلية الشمسية'], ['photodiode', 'الثنائي المتحسس للضوء'], ['zener', 'ثنائي زينر'], ['trans', 'الترانزستور']],
-    create(api, ui, mode, pre) { return (MAKERS[mode] || bands)(api, ui, pre || {}); },
+    create(api, ui, mode, pre) { H.touch(api); return (MAKERS[mode] || bands)(api, ui, pre || {}); },
   });
 })();
 // Atomic spectra & lasers (chapter 8). Real models:
@@ -7141,7 +7320,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const S = { kind: ['cont', 'emis', 'abs'].includes(pre.kind) ? pre.kind : 'cont', el: LINES[pre.el] ? pre.el : 'H', T: pre.T || 0, cmp: !!pre.cmp };
     if (!S.T) S.T = S.kind === 'abs' ? 5800 : 3000;
     const view = l => S.kind === 'emis' ? emisB(S.el, l) : S.kind === 'abs' ? contB(l, S.T) * absT(S.el, l) : contB(l, S.T);
-    const ps = []; let acc = 0, tt = 0;
+    const ps = []; let acc = 0, tt = 0; const TZ = H.touch(api);
     const sample = () => { for (let k = 0; k < 30; k++) { const l = 385 + Math.random() * 360; if (Math.random() < (S.kind === 'emis' ? emisB(S.el, l, 3) : contB(l, S.T))) return l; } return 600; };
     const ANS = {
       cont: '<b>الطيف المستمر:</b> طيف يتكون من مدى واسع من الأطوال الموجية (الترددات) الواقعة ضمن المدى المرئي المتصلة مع بعضها.<br>نحصل عليه من الأجسام الصلبة المتوهجة والسائلة المتوهجة أو الغازات المتوهجة عند ضغط عالٍ جداً، مثل الطيف المنبعث من خويط التنكستن لمصباح متوهج إلى درجة البياض، الشكل (12).',
@@ -7152,13 +7331,14 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const ansKey = () => S.kind === 'abs' && S.el === 'Sun' ? 'sun' : S.kind;
     let A = null, sT = null;
     const upd = () => { if (A) A.set(ANS[ansKey()]); if (sT) sT.el.style.display = S.kind === 'emis' ? 'none' : ''; ps.length = 0; };
-    ui.select('نوع الطيف', [['cont', 'مستمر — الشكل (12)'], ['emis', 'خطي براق — الشكل (13)'], ['abs', 'امتصاص — الشكل (15)']], S.kind, k => { S.kind = k; if (sT) sT.set(k === 'abs' ? 5800 : 3000); upd(); });
+    const selK = ui.select('نوع الطيف', [['cont', 'مستمر — الشكل (12)'], ['emis', 'خطي براق — الشكل (13)'], ['abs', 'امتصاص — الشكل (15)']], S.kind, k => { S.kind = k; if (sT) sT.set(k === 'abs' ? 5800 : 3000); upd(); });
     ui.select('الغاز أو البخار', Object.keys(LINES).map(k => [k, ELN[k] + (k === 'Sun' ? '' : ' (' + k + ')')]), S.el, k => { S.el = k; upd(); });
     sT = ui.slider('درجة حرارة المصدر المتوهج T', 1000, 7000, 50, S.T, v => v + ' K', v => { S.T = v; });
     const r = ui.row();
     const bC = ui.button(r, '🌈 قارن الأطياف (14)', S.cmp ? 'on' : '', () => { S.cmp = !S.cmp; bC.classList.toggle('on', S.cmp); });
     A = ansBtn(ui, api, ANS[ansKey()], r); upd();
     const G = ui.graph();
+    ui.note('يمكنك <b>لمس المصدر</b> على الرسم للتبديل بين المصدر المتوهج وبخار الغاز المتوهج، و<b>لمس الموضع بين المصدر والشق</b> لإدخال البخار غير المتوهج أو رفعه.');
     const M = ui.meters([['K', 'نوع الطيف', 1], ['N', 'خطوط مرئية'], ['S', 'أقوى خط (nm)']]);
     function caption() {
       if (S.kind === 'cont') return `<b>مصدر متوهج</b> (جسم صلب مثل خويط التنكستن، ${S.T} K) يمر ضوؤه خلال الشق ثم الموشور فيظهر <b>طيف مستمر</b>: ألوان متصلة مع بعضها بلا فواصل.${S.T < 1800 ? ' عند هذه الدرجة الواطئة يبدو الجسم أحمر خافتاً.' : ''}`;
@@ -7177,6 +7357,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       },
       draw(g, w, h) {
         g.clearRect(0, 0, w, h);
+        TZ.begin();
         const ch = capH(api), top = WMH + 8, bot = h - ch - 8, cmpH = S.cmp ? Math.min(150, (bot - top) * 0.42) : 0;
         const ay = top + (bot - cmpH - top) * 0.5, u = Math.min(1, (bot - cmpH - top) / 250);
         const xs = w * 0.07, xv = w * 0.165, xsl = w * (S.kind === 'abs' ? 0.255 : 0.2), xpr = xsl + w * 0.095, rx0 = xpr + w * 0.1, rx1 = w - 24, rh = Math.min(130, 110 * u + 20), ry = ay - rh / 2;
@@ -7196,6 +7377,9 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
           g.closePath(); g.fillStyle = 'rgba(190,235,245,.5)'; g.fill(); g.strokeStyle = '#67E8F9'; g.lineWidth = 1.5; g.stroke(); g.restore();
           mtext(g, S.el === 'Sun' ? 'غازات حول الشمس\nوفي جو الأرض' : 'بخار لغاز غير\nمتوهج ونفاذ', xv, ay - 60 * u - 16, { s: 12.5, c: '#A5F3FC' });
         }
+        { const rs = Math.max(24, 36 * u);
+          if (S.kind !== 'abs') TZ.zone(g, 'src', xs - rs, ay - rs, 2 * rs, 2 * rs, { round: true, icon: false, tap() { selK.set(S.kind === 'cont' ? 'emis' : 'cont'); } });
+          if (S.kind !== 'emis') TZ.zone(g, 'gas', xv - 24, ay - rs, 48, 2 * rs, { icon: S.kind === 'abs' ? false : undefined, tap() { selK.set(S.kind === 'abs' ? 'cont' : 'abs'); } }); }
         // ----- slit + prism
         slitPlate(g, xsl, ay, 46 * u + 8); H.text(g, 'شق', xsl, ay + 46 * u + 24, { s: 13, c: '#F5F3FF' });
         g.save(); g.beginPath(); g.moveTo(xpr - 18, ay - 44 * u - 6); g.lineTo(xpr + 22, ay - 30 * u - 4); g.lineTo(xpr + 22, ay + 44 * u + 6); g.lineTo(xpr - 18, ay + 30 * u + 4); g.closePath(); g.fillStyle = 'rgba(160,215,245,.6)'; g.fill(); g.strokeStyle = '#38BDF8'; g.lineWidth = 1.5; g.stroke(); g.restore();
@@ -7238,7 +7422,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const S = { step: clamp(pre.step | 0, 0, 3), src: ASRC[pre.src] ? pre.src : 'H', on: !!pre.on, ang: pre.ang ?? 12, tS: 0, seen: {} };
     const BEST = 30, clar = () => clamp(1 - Math.abs(S.ang - BEST) / 28, 0, 1), sg = () => Math.max(1.6, NPP * (1.4 + Math.abs(S.ang - BEST) * 0.45)); let NPP = 2;
     const view = l => !S.on ? 0 : S.src === 'lamp' ? contB(l, 3000) : emisB(S.src, l, sg()) * (0.45 + 0.55 * clar());
-    const ps = []; let acc = 0, tt = 0;
+    const ps = []; let acc = 0, tt = 0, aAcc = 0; const TZ = H.touch(api);
     const sample = () => { for (let k = 0; k < 30; k++) { const l = 385 + Math.random() * 360; if (Math.random() < (S.src === 'lamp' ? contB(l, 3000) : emisB(S.src, l, 3))) return l; } return 600; };
     const CONC = '<b>نستنتج من النشاط:</b> أن الطيف الناتج من تحليل الإشعاعات المنبعثة من الغازات <b>يختلف باختلاف نوع الغاز</b>. وهناك صنفان من الأطياف: <b>أطياف الانبعاث</b> (Emission spectra) و<b>أطياف الامتصاص</b> (Absorption spectra).';
     const SB = stepBar(ui, ['① الأدوات', '② ربط الدائرة', '③ العمل', '④ الاستنتاج'], i => go(i));
@@ -7247,10 +7431,10 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const bK = ui.button(r, '', '', () => { if (S.step < 2 || S.step === 3) go(2); S.on = !S.on; ps.length = 0; syncB(); });
     function syncB() { bK.textContent = S.on ? '⏻ افتح المفتاح' : '🔌 أغلق المفتاح'; bK.className = 'ph-btn ' + (S.on ? 'warn' : 'go'); }
     const A = ansBtn(ui, api, '<b>أدوات النشاط:</b> موشور زجاجي، حاجز ذو شق للحصول على حزمة متوازية تسقط على الموشور، شاشة بيضاء، أنابيب تفريغ تحتوي غازاً (مثل النيون، الهيدروجين، بخار الزئبق)، مصباح كهربائي خويطي، مصدر للتيار الكهربائي.<br><b>خطوات النشاط:</b> (1) نربط الأنبوب الذي يحتوي الهيدروجين بالدائرة الكهربائية المناسبة لكي يتوهج غاز الهيدروجين، الشكل (10). (2) نضع الموشور الزجاجي في مسار الحزمة المنبعثة من الأنبوب، ثم نغير موقع وزاوية سقوط الحزمة حتى نحصل على أوضح طيف ممكن على الشاشة. (3) نلاحظ شكل ولون الطيف الظاهر على الشاشة. (4) نكرر الخطوات باستعمال أنابيب الغازات الأخرى والمصباح الكهربائي الخويطي، ونلاحظ شكل ولون الأطياف المختلفة.<br>' + CONC, r);
-    ui.select('المصدر الضوئي (الخطوة 4: كرر مع غيره)', Object.keys(ASRC).map(k => [k, ASRC[k]]), S.src, k => { if (k !== S.src && S.step !== 2) go(2); S.src = k; ps.length = 0; });
-    ui.slider('زاوية سقوط الحزمة على الموشور', 0, 60, 1, S.ang, v => v + '°', v => { if (v !== S.ang && S.step !== 2) go(2); S.ang = v; });
+    const selS = ui.select('المصدر الضوئي (الخطوة 4: كرر مع غيره)', Object.keys(ASRC).map(k => [k, ASRC[k]]), S.src, k => { if (k !== S.src && S.step !== 2) go(2); S.src = k; ps.length = 0; });
+    const sAng = ui.slider('زاوية سقوط الحزمة على الموشور', 0, 60, 1, S.ang, v => v + '°', v => { if (v !== S.ang && S.step !== 2) go(2); S.ang = v; });
     const M = ui.meters([['K', 'نوع الطيف على الشاشة', 1], ['N', 'عدد الخطوط'], ['C', 'وضوح الطيف']]);
-    ui.note('اضغط الخطوات بالترتيب: <b>①</b> الأدوات، <b>②</b> ربط الدائرة كما في الشكل (10)، <b>③</b> أغلق المفتاح ثم غيّر زاوية سقوط الحزمة حتى يظهر أوضح طيف، وبدّل المصدر (هيدروجين، نيون، زئبق، مصباح خويطي)، <b>④</b> الاستنتاج.');
+    ui.note('اضغط الخطوات بالترتيب: <b>①</b> الأدوات، <b>②</b> ربط الدائرة كما في الشكل (10)، <b>③</b> أغلق المفتاح ثم غيّر زاوية سقوط الحزمة حتى يظهر أوضح طيف، وبدّل المصدر (هيدروجين، نيون، زئبق، مصباح خويطي)، <b>④</b> الاستنتاج. يمكنك على الرسم مباشرة: <b>لمس المفتاح</b> لغلقه أو فتحه، و<b>لمس الأنبوبة</b> لتبديل المصدر، و<b>سحب الموشور</b> لتدويره.');
     SB.set(S.step); syncB(); if (S.step === 3) { S.on = true; syncB(); }
     function caption() {
       if (S.step === 0) return '<b>① أدوات النشاط:</b> موشور زجاجي، حاجز ذو شق للحصول على حزمة متوازية تسقط على الموشور، شاشة بيضاء، أنابيب تفريغ تحتوي غازاً (النيون، الهيدروجين، بخار الزئبق)، مصباح كهربائي خويطي، مصدر للتيار الكهربائي.';
@@ -7278,6 +7462,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       },
       draw(g, w, h) {
         g.clearRect(0, 0, w, h);
+        TZ.begin();
         const ch = capH(api), top = WMH + 6, bot = h - ch - 8, cy = (top + bot) / 2, u = clamp((bot - top) / 330, .6, 1.25);
         if (S.step === 0) { // ① the tools, laid out and named
           const cols = 3, gx = 14, cw = (w - 40 - gx * 2) / cols, chh = (bot - top - gx) / 2, x0 = 20;
@@ -7325,6 +7510,10 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
           for (let l = 390; l <= 740; l += 10) { const b = view(l); if (b < .05) continue; g.save(); g.globalAlpha = .5 * b; g.strokeStyle = H.wlColor(l); g.lineWidth = 1.6; g.beginPath(); g.moveTo(xp + 10, cy + 2); g.lineTo(SX(l), cy + shear(SX(l))); g.stroke(); g.restore(); }
           for (const p of ps) { let x, y; if (p.s < 0.6) { const q = p.s / 0.6; x = lerp(xs + 10, xp, q); y = cy + p.dy * 20 * (1 - q); } else { const q = (p.s - 0.6) / 0.4; x = lerp(xp + 10, SX(p.l), q); y = lerp(cy, cy + shear(SX(p.l)), q); } dot(g, x, y, 2.5, H.wlColor(p.l), 6); }
         }
+        // direct touch: switch, source tube, prism
+        TZ.zone(g, 'sw', lx - 30, cy - 60, 48, 46, { icon: false, tap() { bK.click(); } });
+        TZ.zone(g, 'src', xs - 24, cy - hh - 4, 48, 2 * hh + 8, { tap() { const ks = Object.keys(ASRC); selS.set(ks[(ks.indexOf(S.src) + 1) % ks.length]); } });
+        TZ.zone(g, 'prism', xp - 46 * u, cy - 46 * u, 92 * u, 92 * u, { round: true, drag(mx, my, px, py) { const rx = px - xp, ry = py - cy, r2 = rx * rx + ry * ry; aAcc += r2 > 100 ? (rx * my - ry * mx) / r2 * 180 / Math.PI / 0.8 : mx * 0.4; const st = Math.trunc(aAcc); if (st) { aAcc -= st; sAng.set(clamp(S.ang + st, 0, 60)); } } });
         // ④ conclusion: the spectra met so far, one under another
         if (S.step === 3) {
           const bx = Math.max(WMW + 16, w * 0.42), bw = w - bx - 20, n = 4, sh2 = 16, y0 = 14;
@@ -7363,7 +7552,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const SB = stepBar(ui, ['① أجزاء الأنبوبة', '② تسخين الفتيل', '③ الجهد العالي', '④ الاستنتاج'], i => go(i));
     let A = null;
     function go(i) { S.step = i; S.tS = 0; SB.set(i); if (i < 2) { el.length = 0; xr.length = 0; } if (A) A.show(i === 3); }
-    const work = () => { if (S.step < 2) go(2); };
+    const work = () => { if (S.step < 2) go(2); }; const TZ = H.touch(api);
     const sV = ui.slider('فرق الجهد بين القطبين V', 5, 120, 0.5, S.V, v => v.toFixed(1) + ' kV', v => { if (v !== S.V) work(); S.V = v; });
     ui.slider('تيار الأنبوبة I (يزداد بتسخين الفتيل)', 1, 50, 1, S.I, v => v + ' mA', v => { if (v !== S.I) work(); S.I = v; });
     let first = true; ui.select('مادة الهدف (الأنود)', Object.keys(TGT).map(k => [k, TGT[k].n]), S.tg, k => { if (!first) work(); first = false; S.tg = k; });
@@ -7371,6 +7560,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     ui.button(rb, '🎯 أظهر Kα و Kβ', '', () => { work(); sV.set(Math.min(120, Math.ceil(T().K * 1.6))); });
     A = ansBtn(ui, api, ANS, rb); SB.set(S.step);
     const G = ui.graph();
+    ui.note('يمكنك على الرسم مباشرة: <b>لمس بطارية تسخين الفتيل</b> لتسخينه أو إطفائه، و<b>لمس مصدر الفولطية العالية</b> لتسليط الجهد أو قطعه.');
     const M = ui.meters([['L', 'λmin (nm)'], ['F', 'fmax (Hz)'], ['K', 'KEmax = eV (J)'], ['v', 'vmax (m/s)'], ['C', 'الأشعة المميزة (nm)', 1]]);
     function caption() {
       const t = T();
@@ -7402,6 +7592,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       },
       draw(g, w, h) {
         g.clearRect(0, 0, w, h);
+        TZ.begin();
         const ch = capH(api), top = WMH + 4, bot = h - ch - 8, AH = bot - top, u = clamp((AH - 50) / 400, .6, 1.45);
         const split = Math.max(WMW + 20, w * 0.5), tx = Math.max(225, split * 0.5), cy = top + 34 + 170 * u;
         const bw = 78 * u, bh = 112 * u, nw = 42 * u, yT = cy - bh - 58 * u, yB = cy + bh + 58 * u; // bulb half sizes, neck half width, tube ends
@@ -7440,6 +7631,8 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         // filament heating battery between the two legs
         g.strokeStyle = '#C4B5FD'; g.lineWidth = 2; g.beginPath(); g.moveTo(tx + fw, yB + 16); g.lineTo(tx + 5, yB + 16); g.moveTo(tx - 5, yB + 16); g.lineTo(tx - fw, yB + 16); g.stroke();
         H.battery(g, tx, yB + 16, true, hot() ? '#FDBA74' : '#9CA3AF'); H.text(g, 'بطارية تسخين الفتيل', tx + fw + 12, yB + 17, { s: 11, c: '#FDBA74', a: 'left' });
+        TZ.zone(g, 'hv', lx - 16, by - 24, 52, 48, { icon: false, tap() { go(S.step < 2 ? 2 : 1); } });
+        TZ.zone(g, 'fil', tx - 26, yB + 16 - 22, 52, 46, { icon: false, tap() { go(S.step < 1 ? 1 : 0); } });
         // ---------------- labels with leader lines, as the figure
         const rxl = tx + bw * 1.25 + 26 * u;
         lead(g, 'هدف فلزي\n(أنود)', rxl, ayb - 44 * u, p2[0] - 4, p2[1] + 3);
@@ -7488,13 +7681,13 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const dl = (th = S.th) => LC * (1 - Math.cos(th * Math.PI / 180));
     const E2 = () => HC / (lam() + dl());
     const phi = () => { const t = S.th * Math.PI / 360; if (S.th <= 0.01) return 90; return Math.atan(1 / ((1 + S.E / MEC2) * Math.tan(t))) * 180 / Math.PI; };
-    let ph = 'in', t = 0;
-    ui.slider('زاوية الاستطارة θ', 0, 180, 1, S.th, v => v + '°', v => { S.th = v; });
+    let ph = 'in', t = 0; const TZ = H.touch(api);
+    const sTh = ui.slider('زاوية الاستطارة θ', 0, 180, 1, S.th, v => v + '°', v => { S.th = v; });
     logSlider(ui, 'طاقة الفوتون الساقط E', 5, 1000, S.E, v => v.toFixed(v < 100 ? 1 : 0) + ' keV', v => { S.E = v; });
     ansBtn(ui, api, CANS);
     const G = ui.graph();
     const M = ui.meters([['L', 'λ الساقط (pm)'], ['L2', "λ' المستطار (pm)"], ['D', 'Δλ (pm)'], ['E2', "E' (keV)"], ['K', 'KE الإلكترون (keV)'], ['P', 'زاوية ارتداد الإلكترون φ']]);
-    ui.note('<b>للتذكير:</b> في تأثير كومبتن يتصادم فوتون الأشعة السينية مع إلكترون حر في هدف الكرافيت، فيفقد جزءاً من طاقته (يقل تردده ويزداد طوله الموجي) ويكتسب الإلكترون طاقة حركية. <b>Δλ = (h/mc)(1 − cosθ)</b> لا يعتمد على طاقة الفوتون ولا على مادة الهدف، وأعظمه عند θ = 180° ويساوي 2h/mc = 4.85 pm. الظاهرة تثبت <b>الطبيعة الجسيمية</b> للضوء (حفظ الطاقة والزخم).');
+    ui.note('<b>للتذكير:</b> في تأثير كومبتن يتصادم فوتون الأشعة السينية مع إلكترون حر في هدف الكرافيت، فيفقد جزءاً من طاقته (يقل تردده ويزداد طوله الموجي) ويكتسب الإلكترون طاقة حركية. <b>Δλ = (h/mc)(1 − cosθ)</b> لا يعتمد على طاقة الفوتون ولا على مادة الهدف، وأعظمه عند θ = 180° ويساوي 2h/mc = 4.85 pm. الظاهرة تثبت <b>الطبيعة الجسيمية</b> للضوء (حفظ الطاقة والزخم). يمكنك <b>سحب الكاشف</b> على الرسم حول الهدف لتغيير زاوية الاستطارة.');
     function caption() {
       if (S.th === 0) return 'عند θ = 0 لا يحدث تصادم فعلي: الفوتون يستمر بالطول الموجي نفسه (Δλ = 0).';
       const pc = dl() / lam() * 100;
@@ -7504,6 +7697,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       step(dt) { t += dt; if (ph === 'in' && t > 1.2) { ph = 'out'; t = 0; } else if (ph === 'out' && t > 2.2) { ph = 'pause'; t = 0; } else if (ph === 'pause' && t > 0.5) { ph = 'in'; t = 0; } },
       draw(g, w, h) {
         g.clearRect(0, 0, w, h);
+        TZ.begin();
         const ch = capH(api), small = w < 640, cx = w * (small ? 0.5 : 0.42), cy = 100 + (h - ch - 110) * 0.5, L = Math.min(cx - 20, (h - ch - 110) * 0.45, 330);
         const th = S.th * Math.PI / 180, fi = phi() * Math.PI / 180;
         // graphite block
@@ -7518,6 +7712,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         const dx = cx + (L + 8) * Math.cos(th), dy = cy - (L + 8) * Math.sin(th);
         g.save(); g.translate(dx, dy); g.rotate(-th); g.fillStyle = '#334155'; g.fillRect(-4, -16, 24, 32); g.strokeStyle = '#94a3b8'; g.strokeRect(-4, -16, 24, 32); g.restore();
         H.text(g, 'كاشف', dx + 10 * Math.cos(th), dy - 10 * Math.sin(th) - 26, { s: 11, c: '#cbd5ff' });
+        TZ.zone(g, 'det', dx + 8 * Math.cos(th) - 26, dy - 8 * Math.sin(th) - 26, 52, 52, { round: true, drag(mx, my, px, py) { let a = Math.atan2(cy - py, px - cx) * 180 / Math.PI; if (a < 0) a = px >= cx ? 0 : 180; sTh.set(Math.round(a)); } });
         // photon visuals
         const l0 = lam(), l1 = l0 + dl(), base = 9, lp0 = base, lp1 = base * l1 / l0, col0 = '#c4b5fd', col1 = l1 / l0 > 1.15 ? '#fb923c' : '#e9d5ff';
         if (ph === 'in') { const k = t / 1.2, x = lerp(cx - L, cx, k); wave(g, x, cy, 0, lp0, col0, 34, 7); dot(g, cx, cy, 6, '#38bdf8', 10); H.text(g, `λ = ${l0.toFixed(2)} pm`, x, cy - 22, { s: 12, c: col0, dir: 'ltr' }); }
@@ -7593,7 +7788,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const sp = [], ax = []; let accS = 0;
     const LANS = '<b>المكونات الرئيسة التي يشترط وجودها في أجهزة الليزر، الشكل (35):</b> (1) الوسط الفعال. (2) المرنان. (3) تقنية الضخ.<br><b>الوسط الفعال:</b> ذرات أو جزيئات أو أيونات المادة بحالتها الغازية أو السائلة أو الصلبة التي يمكن أن يحصل فيها التوزيع المعكوس عندما يجهز بالشدة الكافية لتهيجه.<br><b>المرنان:</b> تجويف ذو تصميم مناسب يتكون من مرآتين متقابلتين يوضع الوسط الفعال بينهما، إحداهما عاكسة كلياً تقريباً والثانية عاكسة جزئياً. الشعاع الساقط على إحداهما ينعكس موازياً للمحور الأساس ثم يسقط على الأخرى وينعكس وهكذا، وفي كل انعكاس يحصل انبعاث محفز فيزداد عدد الفوتونات بعدد هائل فيحصل التضخيم. والمرآة ذات الانعكاس الجزئي تسمح بنفوذ جزء من الضوء خارج المرنان وتعكس الباقي لإدامة التضخيم، الشكل (36).<br><b>تقنية الضخ:</b> التقنية التي يمكن بوساطتها تجهيز الطاقة لذرات الوسط الفعال لنقلها من مستوى الاستقرار إلى مستوى التهيج؛ والغرض منها الحصول على الطاقة الضاخة لإثارة الذرات المستقرة لكي تتحقق حالة التوزيع المعكوس المناسب الذي يضمن توليد الليزر. وأنواعها: الضخ الضوئي (كليزر الياقوت)، والضخ الكهربائي (في الليزرات الغازية وليزر شبه الموصل)، والضخ الكيميائي.';
     const SB = stepBar(ui, ['① المكونات', '② الضخ', '③ المرنان والتضخيم', '④ الاستنتاج'], i => go(i));
-    let A = null, sP = null;
+    let A = null, sP = null; const TZ = H.touch(api);
     function go(i) { S.step = i; SB.set(i); if (i === 0) sP.set(0); else if (S.pump < 5) sP.set(80); S.mir = i !== 1; syncM(); reset(); if (A) A.show(i === 3); }
     ui.select('نوع الليزر', Object.keys(LT).map(k => [k, LT[k].n]), S.type, k => { S.type = k; reset(); if (sD) sD.el.style.display = k === 'dye' ? '' : 'none'; });
     sP = ui.slider('شدة الضخ', 0, 100, 1, S.pump, v => v + ' %', v => { S.pump = v; });
@@ -7607,7 +7802,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     syncM(); SB.set(S.step); if (S.step >= 0) go(S.step);
     const G = ui.graph();
     const M = ui.meters([['U', 'الذرات في المستوى شبه المستقر %'], ['L', 'الذرات في المستوى الأسفل %'], ['D', 'التوزيع المعكوس ΔN %'], ['O', 'قدرة الخرج (نسبية)'], ['T', 'عتبة الضخ %'], ['W', 'λ الليزر (nm)']]);
-    ui.note('<b>للتذكير:</b> شروط توليد الليزر: (1) <b>توزيع معكوس</b> (عدد الذرات في المستوى شبه المستقر أكبر منه في المستوى الأسفل) بوجود <b>مستوى شبه مستقر</b> عمره أطول نسبياً، (2) <b>ضخ</b> كافٍ، (3) <b>مرنان</b> (مرآتان متوازيتان إحداهما عاكسة كلياً والأخرى جزئياً) يعيد الفوتونات فيتضاعف الانبعاث المحفز. المنظومة رباعية المستوى تحتاج ضخاً أقل لأن مستواها الأسفل شبه فارغ. الفوتون المحفَّز مماثل للفوتون المحفِّز في الطور والتردد والاتجاه ⇒ ضوء متشاكه أحادي اللون.');
+    ui.note('<b>للتذكير:</b> شروط توليد الليزر: (1) <b>توزيع معكوس</b> (عدد الذرات في المستوى شبه المستقر أكبر منه في المستوى الأسفل) بوجود <b>مستوى شبه مستقر</b> عمره أطول نسبياً، (2) <b>ضخ</b> كافٍ، (3) <b>مرنان</b> (مرآتان متوازيتان إحداهما عاكسة كلياً والأخرى جزئياً) يعيد الفوتونات فيتضاعف الانبعاث المحفز. المنظومة رباعية المستوى تحتاج ضخاً أقل لأن مستواها الأسفل شبه فارغ. الفوتون المحفَّز مماثل للفوتون المحفِّز في الطور والتردد والاتجاه ⇒ ضوء متشاكه أحادي اللون. يمكنك على الرسم مباشرة: <b>لمس موضع المرآتين</b> لتركيبهما أو إزالتهما، و<b>لمس أسهم الضخ</b> لتشغيل الضخ أو إيقافه.');
     function caption() {
       const thp = thresholdPump(), d = up() - lowL();
       if (S.step === 0) return '<b>① مكونات جهاز الليزر (الشكل 35):</b> <b>الوسط الفعال</b> بين مرآتين متقابلتين: <b>مرآة عاكسة كلياً</b> و<b>مرآة عاكسة جزئياً</b> (المرنان: ميكانيكية التغذية الراجعة)، و<b>تقنية الضخ</b> (ميكانيكية التهيج) التي تجهز الوسط الفعال بالطاقة. انتقل إلى ② لتشغيل الضخ.';
@@ -7631,6 +7826,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       },
       draw(g, w, h) {
         g.clearRect(0, 0, w, h);
+        TZ.begin();
         const ch = capH(api), small = w < 640, p = P0(), col = H.wlColor(nmL());
         const cw = small ? w * 0.7 : Math.min(w * 0.55, 620), chh = small ? 74 : h < 700 ? 84 : 110, cx0 = small ? 26 : 56, cy = WMH + 62 + chh / 2, cx1 = cx0 + cw;
         // pump source
@@ -7663,6 +7859,9 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         if (S.mir) { g.fillStyle = '#e2e8f0'; g.fillRect(cx0 - 6, cy - chh / 2 - 6, 8, chh + 12); g.fillStyle = 'rgba(226,232,240,.55)'; g.fillRect(cx1 - 2, cy - chh / 2 - 6, 8, chh + 12);
           H.text(g, 'مرآة عاكسة كلياً', cx0 + 34, cy + chh / 2 + 20, { s: 12.5, c: '#F5F3FF' }); H.text(g, 'مرآة عاكسة جزئياً', cx1 - 34, cy + chh / 2 + 20, { s: 12.5, c: '#F5F3FF' }); }
         else H.text(g, 'لا توجد مرآتان (لا مرنان)', (cx0 + cx1) / 2, cy + chh / 2 + 18, { s: 12, c: '#fca5a5' });
+        TZ.zone(g, 'm1', cx0 - 26, cy - chh / 2 - 6, 48, chh + 12, { icon: false, tap() { bM.click(); } });
+        TZ.zone(g, 'm2', cx1 - 22, cy - chh / 2 - 6, 48, chh + 12, { icon: false, tap() { bM.click(); } });
+        TZ.zone(g, 'pump', cx0 + cw * 0.14, cy - chh / 2 - 58, cw * 0.72, 50, { tap() { sP.set(S.pump > 0 ? 0 : 80); } });
         // output beam
         const out = q / tauC() * (S.mir ? 1 : 0), ob = clamp(Math.sqrt(out / 3), 0, 1);
         if (ob > 0.03) { const bx1 = small ? w - 4 : Math.min(w - 4, cx1 + 260); g.save(); g.globalAlpha = 0.25 + 0.75 * ob; g.strokeStyle = col; g.shadowColor = col; g.shadowBlur = 18; g.lineWidth = 2 + 5 * ob; g.beginPath(); g.moveTo(cx1 + 6, cy); g.lineTo(bx1, cy); g.stroke(); g.restore();
@@ -7941,14 +8140,15 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   function props(api, ui, pre) {
     const S = { d: clamp(pre.d ?? 2, 1, 10) }; let tt = 0; const rays = []; for (let i = 0; i < 22; i++) rays.push({ a: Math.random() * 6.283, k: Math.random(), l: 420 + Math.random() * 260 });
     const wv = [0, 1, 2, 3].map(i => ({ l: [470, 540, 590, 650][i], k: [13, 19, 16, 24][i], p: [0.4, 2.1, 4.0, 5.3][i] }));
-    ui.slider('البعد عن المصدر', 1, 10, 0.5, S.d, v => v.toFixed(1) + ' m', v => { S.d = v; });
+    const TZ = H.touch(api), sDd = ui.slider('البعد عن المصدر', 1, 10, 0.5, S.d, v => v.toFixed(1) + ' m', v => { S.d = v; });
     ansBtn(ui, api, '<b>خصائص شعاع الليزر:</b><br>(1) <b>أحادي الطول الموجي (أحادي اللون):</b> له طول موجي واحد، فيتميز بالنقاء الطيفي بدرجة تفوق أي مصدر آخر، بينما الضوء الاعتيادي يحوي مدى واسعاً من الأطوال الموجية، الشكل (22).<br>(2) <b>التشاكه:</b> موجات حزمة الليزر كلها في الطور نفسه والاتجاه والطاقة، فيمكن أن تتداخل تداخلاً بناءً، الشكل (23).<br>(3) <b>الاتجاهية:</b> تبقى موجات حزمة الليزر متوازية لمسافات بعيدة بانفراجية قليلة فتحتفظ بشدتها نسبياً، بينما ينتشر الضوء الاعتيادي عشوائياً بالاتجاهات كافة، الشكل (25).<br>(4) <b>السطوع:</b> طاقة موجات الليزر تتركز في مساحة صغيرة لقلة انفراجيتها فيكون ذا شدة سطوع عالية جداً، قد يكون أسطع من أشعة الشمس بمليون مرة.');
     const M = ui.meters([['L', 'شدة ضوء المصباح عند هذا البعد'], ['Z', 'شدة حزمة الليزر عند هذا البعد']]);
-    ui.note('غيّر <b>البعد عن المصدر</b>: ضوء المصباح ينتشر بالاتجاهات كافة فتقل شدته سريعاً (مع مربع البعد)، وحزمة الليزر تبقى متوازية بانفراجية قليلة فتحتفظ بشدتها نسبياً.');
+    ui.note('غيّر <b>البعد عن المصدر</b>: ضوء المصباح ينتشر بالاتجاهات كافة فتقل شدته سريعاً (مع مربع البعد)، وحزمة الليزر تبقى متوازية بانفراجية قليلة فتحتفظ بشدتها نسبياً. يمكنك <b>سحب الحاجز</b> على الرسم لتقريبه من المصدر أو إبعاده.');
     return {
       step(dt) { tt += dt; for (const r of rays) { r.k += dt * 0.5; if (r.k > 1) { r.k = 0; r.a = Math.random() * 6.283; r.l = 420 + Math.random() * 260; } } },
       draw(g, w, h) {
         g.clearRect(0, 0, w, h);
+        TZ.begin();
         const ch = capH(api), top = WMH + 6, bot = h - ch - 8, AH = bot - top, gap = 12, pw = (w - 24 - 2 * gap) / 3, rowH = (AH - 44) / 2, red = H.wlColor(640);
         const T = ['أحادي الطول الموجي — شكل (22)', 'التشاكه — شكل (23)', 'الاتجاهية — شكل (25)'];
         for (let i = 0; i < 3; i++) { const x = 12 + i * (pw + gap); panelBox(g, x, top, pw, AH); H.text(g, T[i], x + pw / 2, top + 14, { s: 13, c: '#FDE68A' }); g.strokeStyle = 'rgba(196,181,253,.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + 10, top + 28 + rowH); g.lineTo(x + pw - 10, top + 28 + rowH); g.stroke(); }
@@ -7971,6 +8171,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         g.save(); g.strokeStyle = red; g.shadowColor = red; g.shadowBlur = 12; g.lineWidth = 4; g.beginPath(); g.moveTo(lx + 22, yB); g.lineTo(x + pw - 10, yB); g.stroke(); g.restore(); H.text(g, 'اتجاهي', x + pw - 40, yB - 18, { s: 12.5, c: '#F5F3FF' });
         const IL = 1 / (S.d * S.d), IZ = 1 / Math.pow(1 + 0.004 * S.d, 2);
         [yA, yB].forEach((yy, i) => { g.fillStyle = '#E2E8F0'; g.fillRect(dx, yy - rowH * 0.36, 4, rowH * 0.72); g.save(); const c = i ? red : '#FDE68A'; g.fillStyle = c; g.globalAlpha = i ? 1 : clamp(IL * 1.2, .06, 1); g.shadowColor = c; g.shadowBlur = 10; if (i) g.fillRect(dx - 2, yy - 4, 8, 8); else g.fillRect(dx - 2, yy - rowH * 0.36, 8, rowH * 0.72); g.restore(); });
+        [yA, yB].forEach((yy, i) => TZ.zone(g, 'scr' + i, dx - 22, yy - rowH * 0.36, 48, rowH * 0.72, { icon: i ? undefined : false, drag(mx, my, px) { sDd.set(clamp(Math.round((1 + (px - lx - 30) * 9 / (pw - 110)) * 2) / 2, 1, 10)); } }));
         H.text(g, 'حاجز على بعد ' + S.d.toFixed(1) + ' m', x + pw / 2, bot - 12, { s: 12, c: '#C4B5FD' });
         M.L.textContent = (IL * 100).toFixed(1) + ' %'; M.Z.textContent = (IZ * 100).toFixed(1) + ' %';
         api.cap(`<b>الليزر</b> أحادي الطول الموجي ومتشاكه واتجاهي وذو سطوع عالٍ؛ أما <b>الضوء الاعتيادي</b> فيحوي مدى واسعاً من الأطوال الموجية، وموجاته غير متشاكهة، وينتشر عشوائياً بالاتجاهات كافة. على بعد <b>${S.d.toFixed(1)} m</b>: شدة ضوء المصباح ${(IL * 100).toFixed(1)}% من شدته على بعد متر واحد، وحزمة الليزر تحتفظ بشدتها تقريباً.`);
@@ -7982,7 +8183,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     title: 'محاكي الأطياف الذرية والليزر', sub: 'أنموذج بور، أنواع الأطياف، الأشعة السينية، تأثير كومبتن، آلية عمل الليزر ومكوناته',
     modes: [['bohr', 'أنموذج بور'], ['act', 'نشاط أنواع الأطياف'], ['spectra', 'أنواع الأطياف'], ['xray', 'الأشعة السينية'], ['compton', 'تأثير كومبتن'], ['props', 'خصائص الليزر'], ['trans', 'الامتصاص والانبعاث'], ['boltz', 'توزيع بولتزمان'], ['laser', 'جهاز الليزر'], ['levels', 'منظومات المستويات']],
     create(api, ui, mode, pre) {
-      pre = pre || {}; api.view.querySelectorAll('.at-ans').forEach(e => e.remove());
+      pre = pre || {}; api.view.querySelectorAll('.at-ans').forEach(e => e.remove()); H.touch(api);
       if (mode === 'act') return act(api, ui, pre);
       if (mode === 'spectra') return spectra(api, ui, pre);
       if (mode === 'xray') return xray(api, ui, pre);
@@ -8152,7 +8353,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     title: 'محاكي الفيزياء النووية', sub: 'تركيب النواة، طاقة الربط، الانحلال الإشعاعي، التفاعلات النووية، الانشطار والاندماج، الوقاية من الإشعاع',
     modes: [['nucleus', 'تركيب النواة'], ['isotopes', 'النظائر'], ['massdef', 'النقص الكتلي'], ['binding', 'منحني طاقة الربط'], ['decayfig', 'انحلال α β γ'], ['rays', 'الانحراف في المجال'], ['penet', 'قدرة الاختراق'], ['reaction', 'التفاعل النووي'], ['fisfig', 'الانشطار'], ['chain', 'التفاعل المتسلسل'], ['fission', 'المفاعل النووي'], ['fusfig', 'الاندماج'], ['protect', 'الوقاية من الإشعاع']],
     create(api, ui, mode, pre) {
-      pre = pre || {};
+      pre = pre || {}; if (PHYS.H.touch) PHYS.H.touch(api);
       if (PHYS._nucB && PHYS._nucB[mode]) return PHYS._nucB[mode](api, ui, pre);
       if (mode === 'binding') return withAns(api, ui, 'binding', a => mBinding(a, ui, pre));
       if (mode === 'decay') return mDecay(api, ui, pre);
@@ -8694,6 +8895,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   function mFission(api, ui, pre) {
     const S = { e: clamp(+def(pre.enrich, 3), 0, 100), rods: clamp(+def(pre.rods, 0.45), 0, 1), mod: def(pre.mod, 'water'), src: true, auto: false, t: 0, W: 1, state: 'run', energy: 0 };
     if (!MODS[S.mod]) S.mod = 'water';
+    const TZ = H.touch(api); let rodAcc = 0;
     const neut = [], frag = [], hist = []; let cells = [], geo = null, srcAcc = 0, born = [], died = [], kmeas = 1, P = 0, Psm = 0, lastFis = 0;
     const sE = ui.slider('نسبة التخصيب (U-235)', 0, 100, 0.1, S.e, v => v.toFixed(1) + ' %', v => { S.e = v; cells = []; });
     const sR = ui.slider('إدخال قضبان السيطرة (الكادميوم/البورون)', 0, 1, 0.01, S.rods, v => Math.round(v * 100) + ' %', v => { S.rods = v; });
@@ -8709,7 +8911,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const M = ui.meters([['k', 'معامل التضاعف k (نظري)'], ['km', 'k المقاس'], ['n', 'عدد النيوترونات (نسبي)'], ['P', 'القدرة (% من الاسمية)'], ['eta', 'η (نيوترونات/امتصاص في الوقود)'], ['f', 'f الاستفادة الحرارية'], ['p', 'p احتمال الإفلات من الأسر'], ['E', 'الطاقة المتحررة (MeV)']]);
     cairo([M.E]);
     const G = ui.graph();
-    ui.note('<span dir="ltr">¹n + ²³⁵U → ²³⁶U* → ¹⁴¹Ba + ⁹²Kr + 3 ¹n + 200 MeV</span><br><b>k = η ε p f · P</b>: إذا k &lt; 1 يخمد التفاعل، k = 1 تفاعل متسلسل <b>مسيطر عليه</b> (حرج)، k &gt; 1 ينمو أسياً: <b>غير مسيطر عليه</b> (أساس القنبلة الانشطارية).<br><b>المهدئ</b> يبطئ النيوترونات السريعة إلى حرارية (0.025 eV) لأن U-235 ينشطر بها بسهولة. <b>قضبان السيطرة</b> تمتص النيوترونات.');
+    ui.note('<span dir="ltr">¹n + ²³⁵U → ²³⁶U* → ¹⁴¹Ba + ⁹²Kr + 3 ¹n + 200 MeV</span><br><b>k = η ε p f · P</b>: إذا k &lt; 1 يخمد التفاعل، k = 1 تفاعل متسلسل <b>مسيطر عليه</b> (حرج)، k &gt; 1 ينمو أسياً: <b>غير مسيطر عليه</b> (أساس القنبلة الانشطارية).<br><b>المهدئ</b> يبطئ النيوترونات السريعة إلى حرارية (0.025 eV) لأن U-235 ينشطر بها بسهولة. <b>قضبان السيطرة</b> تمتص النيوترونات.<br>يمكنك <b>سحب قضبان السيطرة</b> على الرسم إلى الأسفل أو الأعلى لإدخالها في القلب أو إخراجها.');
     function layout(w, h) {
       const bot = botPad(w), wide = w >= 640;
       const core = wide ? [16, 84, w * 0.62, h - bot - 120] : [8, 84, w - 16, (h - bot - 84) * 0.7];
@@ -8785,7 +8987,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         hist.push([S.t, Math.log10(Math.max(0.01, Psm))]); while (hist.length && hist[0][0] < S.t - 60) hist.shift();
       },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); layout(w, h);
+        g.clearRect(0, 0, w, h); layout(w, h); TZ.begin();
         const F = factors(S.e / 100, S.rods, S.mod), [cx0, cy0, cw, ch] = geo.core, wide = geo.wide;
         if (wide) H.text(g, `قلب المفاعل — ${MODS[S.mod][0]} — تخصيب ${S.e.toFixed(1)}%`, w * 0.36, 24, { s: 15, c: '#e8ecff' });
         // vessel
@@ -8804,6 +9006,8 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         // rods
         const L = rodLen(); for (const rx of geo.rodX) { g.fillStyle = '#111827'; g.fillRect(rx - 5, cy0 - 26, 10, 26 + L); g.strokeStyle = '#94a3b8'; g.lineWidth = 1; g.strokeRect(rx - 5, cy0 - 26, 10, 26 + L); }
         H.text(g, 'قضبان السيطرة', geo.rodX[0] + 8, cy0 - 30, { s: 11, a: 'left', c: '#cbd5ff' });
+        { const dr = (mx, my) => { rodAcc += my / ch; const st = Math.round(rodAcc * 100) / 100; if (st) { rodAcc -= st; sR.set(clamp(S.rods + st, 0, 1)); } }, nr = geo.rodX.length;
+          geo.rodX.forEach((rx, i) => { TZ.zone(g, 'rodb' + i, rx - 22, cy0 + 4, 44, L + 12, { hint: false, drag: dr }); TZ.zone(g, 'rod' + i, rx - 22, cy0 - 36, 44, 40, { drag: dr, icon: i === nr - 1 ? undefined : false }); }); }
         // neutrons
         for (const n of neut) { g.beginPath(); g.arc(n.x, n.y, n.fast ? 3.2 : 2.6, 0, 7); g.fillStyle = n.fast ? '#f87171' : '#60a5fa'; g.fill(); }
         // legend
@@ -9249,7 +9453,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   NB.rays = function (api, ui, pre) {
     api._c = null;
     const S = { field: ['Bin', 'Bout', 'E', 'E2', 'none'].includes(pre.field) ? pre.field : 'Bin', B: clamp(+K.def(pre.B, 0.7), 0.1, 1), on: { a: true, b: true, g: true }, t: 0, ans: false, key: '', paths: null };
-    ui.select('المجال', [['Bin', 'مغناطيسي نحو داخل الورقة (×) — كالشكل'], ['Bout', 'مغناطيسي نحو خارج الورقة (•)'], ['E', 'كهربائي: اللوح الموجب يساراً'], ['E2', 'كهربائي: اللوح الموجب يميناً'], ['none', 'بدون مجال']], S.field, k => { S.field = k; });
+    const TZ = H.touch(api), selF = ui.select('المجال', [['Bin', 'مغناطيسي نحو داخل الورقة (×) — كالشكل'], ['Bout', 'مغناطيسي نحو خارج الورقة (•)'], ['E', 'كهربائي: اللوح الموجب يساراً'], ['E2', 'كهربائي: اللوح الموجب يميناً'], ['none', 'بدون مجال']], S.field, k => { S.field = k; });
     ui.slider('شدة المجال (نسبية)', 0.1, 1, 0.05, S.B, v => v.toFixed(2), v => { S.B = v; });
     const r = ui.row(), r2 = ui.row(); const bs = {};
     [['a', 'جسيمات الفا α', r], ['b', 'جسيمات بيتا β⁻', r], ['g', 'أشعة كاما γ', r2]].forEach(([k, t, row]) => { bs[k] = ui.button(row, t, 'on', () => { S.on[k] = !S.on[k]; bs[k].classList.toggle('on', S.on[k]); }); });
@@ -9257,7 +9461,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     ansBtn(ui, S);
     const M = ui.meters([['a', 'الفا α (شحنة +2e ، كتلة 4u)', 1], ['b', 'بيتا β⁻ (شحنة −e ، كتلة صغيرة جداً)', 1], ['g', 'كاما γ (فوتون متعادل)', 1]]);
     Object.values(M).forEach(b => { b.style.fontFamily = 'Cairo,system-ui,sans-serif'; b.style.fontSize = '14px'; });
-    ui.note('القوة المغناطيسية <b>F = q v × B</b> عمودية على السرعة فتجعل المسار قوساً دائرياً نصف قطره <b>r = m v / (q B)</b>: جسيمة الفا ثقيلة فانحرافها <b>قليل</b>، والإلكترون خفيف فانحرافه <b>كبير</b> وبالاتجاه المعاكس، وكاما متعادلة فلا تنحرف.<br>وفي المجال الكهربائي تنجذب الفا نحو اللوح السالب وبيتا السالبة نحو اللوح الموجب.');
+    ui.note('القوة المغناطيسية <b>F = q v × B</b> عمودية على السرعة فتجعل المسار قوساً دائرياً نصف قطره <b>r = m v / (q B)</b>: جسيمة الفا ثقيلة فانحرافها <b>قليل</b>، والإلكترون خفيف فانحرافه <b>كبير</b> وبالاتجاه المعاكس، وكاما متعادلة فلا تنحرف.<br>وفي المجال الكهربائي تنجذب الفا نحو اللوح السالب وبيتا السالبة نحو اللوح الموجب.<br>يمكنك <b>لمس منطقة المجال</b> (أو أحد اللوحين) على الرسم لعكس اتجاه المجال.');
     const CX = 540, CY = 262, RF = 112, Y0 = 408;
     function trace(kind) { // kind: +1 alpha, -1 beta, 0 gamma
       let x = CX, y = Y0, vx = 0, vy = -1; const pts = [[x, y]], f = S.field; let hit = null;
@@ -9278,7 +9482,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       step(dt) { S.t += dt; },
       draw(g, w, h) {
         const key = S.field + S.B; if (key !== S.key) { S.key = key; S.paths = { a: trace(1), b: trace(-1), g: trace(0) }; }
-        const f = S.field, isB = f === 'Bin' || f === 'Bout', isE = f === 'E' || f === 'E2';
+        const f = S.field, isB = f === 'Bin' || f === 'Bout', isE = f === 'E' || f === 'E2'; TZ.begin();
         stage(g, w, h, () => {
           title(g, 'انحراف الفا وبيتا وكاما في المجال', isB ? 'مجال مغناطيسي عمودي على الورقة ' + (f === 'Bin' ? 'نحو الداخل (×)' : 'نحو الخارج (•)') : isE ? 'مجال كهربائي منتظم بين لوحين مشحونين' : 'بدون مجال: لا انحراف');
           // screen
@@ -9290,6 +9494,9 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
           if (isE) { const lp = f === 'E'; [[CX - RF, lp], [CX + RF, !lp]].forEach(([x, pos]) => { g.fillStyle = pos ? '#ef4444' : '#3b82f6'; H.rr(g, x - 6, CY - 100, 12, 200, 4); g.fill(); for (let k = -3; k <= 3; k++) H.text(g, pos ? '+' : '−', x + (x < CX ? -18 : 18), CY + k * 28, { s: 15, c: pos ? '#fca5a5' : '#93c5fd', dir: 'ltr' }); });
             for (let k = -2; k <= 2; k++) { const y = CY + k * 40; lp ? H.arrow(g, CX - RF + 14, y, CX + RF - 14, y, 'rgba(196,181,253,.35)', 1.4, 7) : H.arrow(g, CX + RF - 14, y, CX - RF + 14, y, 'rgba(196,181,253,.35)', 1.4, 7); }
             H.text(g, 'E', CX + 60, CY - 116, { s: 16, c: '#c4b5fd', dir: 'ltr' }); }
+          { const flip = () => selF.set(f === 'Bin' ? 'Bout' : f === 'Bout' ? 'Bin' : f === 'E' ? 'E2' : 'E');
+            if (isB) TZ.zone(g, 'fld', CX - RF, CY - RF, 2 * RF, 2 * RF, { round: true, tap: flip });
+            if (isE) { TZ.zone(g, 'pl0', CX - RF - 28, CY - 104, 44, 208, { icon: false, tap: flip }); TZ.zone(g, 'pl1', CX + RF - 16, CY - 104, 44, 208, { icon: false, tap: flip }); } }
           // lead block with the source
           g.save(); g.fillStyle = '#0b1020'; g.strokeStyle = '#94a3b8'; g.lineWidth = 2; H.rr(g, CX - 46, Y0, 92, 66, 4); g.fill(); g.stroke(); g.fillStyle = '#3b1a7a'; g.fillRect(CX - 6, Y0 - 1, 12, 44); g.restore();
           dot(g, CX, Y0 + 36, 6, '#ef4444', '#fecaca'); H.text(g, 'رصاص', CX + 78, Y0 + 44, { s: 14, c: '#e2e8f0' }); H.text(g, 'مصدر مشع', CX - 92, Y0 + 44, { s: 12.5, c: '#fca5a5' });
@@ -9322,6 +9529,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   // =====================================================================  PENETRATION  (paper / aluminium / lead + counter)
   NB.penet = function (api, ui, pre) {
     api._c = null;
+    const TZ = H.touch(api);
     const S = { src: ['all', 'a', 'b', 'g'].includes(pre.src) ? pre.src : 'all', pos: clamp(Math.round(+K.def(pre.pos, 0)), 0, 3), t: 0, ans: false, rate: 0 };
     ui.select('المصدر المشع يبعث', [['all', 'الفا + بيتا + كاما'], ['a', 'جسيمات الفا α فقط'], ['b', 'جسيمات بيتا β⁻ فقط'], ['g', 'أشعة كاما γ فقط']], S.src, k => { S.src = k; });
     const PN = ['① أمام المصدر مباشرة', '② خلف الورقة', '③ خلف الألمنيوم', '④ خلف الرصاص'], bs = [];
@@ -9330,13 +9538,13 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     ansBtn(ui, S);
     const M = ui.meters([['r', 'قراءة العداد (عدة/ثانية)', 1], ['a', 'الفا α'], ['b', 'بيتا β⁻'], ['g', 'كاما γ', 1]]);
     [M.a, M.b, M.g].forEach(b => { b.style.fontFamily = 'Cairo,system-ui,sans-serif'; b.style.fontSize = '14px'; });
-    ui.note('ضع <b>عداد كايكر</b> في المواضع الأربعة بالتتابع وراقب المؤشر: الورقة توقف <b>الفا</b>، والألمنيوم يوقف <b>بيتا</b>، والرصاص السميك <b>يضعف كاما</b> كثيراً ولا يحجبها تماماً. (معدلات العد توضيحية)');
+    ui.note('ضع <b>عداد كايكر</b> في المواضع الأربعة بالتتابع وراقب المؤشر: الورقة توقف <b>الفا</b>، والألمنيوم يوقف <b>بيتا</b>، والرصاص السميك <b>يضعف كاما</b> كثيراً ولا يحجبها تماماً. (معدلات العد توضيحية) يمكنك <b>سحب أنبوبة كايكر</b> على الرسم إلى خلف أي حاجز، أو لمس الموضع المطلوب مباشرة.');
     const XB = [285, 455, 625], WB = [7, 20, 50], XP = [200, 370, 545, 740], YA = 200, YB = 250, YG = 300;
     const R0 = { a: 400, b: 350, g: 200 }, TR = { a: [1, 0, 0, 0], b: [1, 0.97, 0, 0], g: [1, 0.99, 0.92, 0.12] };
     return {
       step(dt) { S.t += dt; const on = k => S.src === 'all' || S.src === k; let tg = 0; for (const k in R0) if (on(k)) tg += R0[k] * TR[k][S.pos]; tg *= 1 + 0.03 * Math.sin(S.t * 9) * Math.sin(S.t * 2.3); S.rate += (tg - S.rate) * Math.min(1, dt * 5); },
       draw(g, w, h) {
-        const on = k => S.src === 'all' || S.src === k;
+        const on = k => S.src === 'all' || S.src === k; TZ.begin();
         stage(g, w, h, () => {
           title(g, 'قدرة الفا وبيتا وكاما على الاختراق', 'حواجز: ورقة ثم ألمنيوم ثم رصاص ، وعداد يقيس ما ينفذ');
           // source container
@@ -9358,6 +9566,8 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
           line(g, [[x, 324], [x, 352]], '#94a3b8', 3); line(g, [[x, 380], [x, 384]], '#94a3b8', 3);
           H.dial(g, x, 424, 46, S.rate, { type: ' ', max: 1000, unit: 'عدة / ثانية' });
           H.text(g, 'عداد كايكر', x + (x > 600 ? -88 : 88), 424, { s: 13, c: '#fde68a' });
+          XP.forEach((xp, i) => { if (i !== S.pos) TZ.zone(g, 'pos' + i, xp - 22, 172, 44, 156, { hint: false, tap() { bs[i].click(); } }); });
+          TZ.zone(g, 'tube', x - 24, 172, 48, 156, { drag(mx, my, qx) { let b = 0; XP.forEach((xp, i) => { if (Math.abs(xp - qx) < Math.abs(XP[b] - qx)) b = i; }); if (b !== S.pos) bs[b].click(); } });
         });
         M.r.textContent = Math.round(S.rate).toString();
         const st = (k) => !on(k) ? 'غير مبعوثة' : TR[k][S.pos] === 0 ? 'أُوقفت ✗' : TR[k][S.pos] < 0.5 ? 'ضعيفة جداً' : 'تصل العداد ✓';
@@ -9372,18 +9582,18 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   NB.protect = function (api, ui, pre) {
     api._c = null;
     const S = { d: clamp(+K.def(pre.d, 3), 1, 6), sh: K.def(pre.shield, true) ? true : false, cm: clamp(+K.def(pre.cm, 4), 0.5, 8), min: clamp(+K.def(pre.min, 20), 1, 60), t: 0, ans: false, rate: 0 };
-    ui.slider('b) المسافة عن المصدر', 1, 6, 0.5, S.d, v => v.toFixed(1) + ' m', v => { S.d = v; });
+    const TZ = H.touch(api), sDist = ui.slider('b) المسافة عن المصدر', 1, 6, 0.5, S.d, v => v.toFixed(1) + ' m', v => { S.d = v; });
     const bSh = ui.button(null, '', 'wide', () => { S.sh = !S.sh; lab(); }); const lab = () => { bSh.textContent = S.sh ? '🛡 c) حاجز الرصاص: موجود' : '🛡 c) حاجز الرصاص: مرفوع'; bSh.classList.toggle('on', S.sh); }; lab();
     ui.slider('سمك حاجز الرصاص', 0.5, 8, 0.5, S.cm, v => v.toFixed(1) + ' cm', v => { S.cm = v; });
-    ui.slider('a) زمن التعرض', 1, 60, 1, S.min, v => v + ' min', v => { S.min = v; });
+    const sMin = ui.slider('a) زمن التعرض', 1, 60, 1, S.min, v => v + ' min', v => { S.min = v; });
     ansBtn(ui, S);
     const M = ui.meters([['r', 'معدل الجرعة عند الشخص (µSv/h)', 1], ['t', 'زمن التعرض (min)'], ['D', 'الجرعة الكلية (µSv)']]);
-    ui.note('مصدر كاما نقطي: شدة الأشعة تتناسب عكسياً مع <b>مربع المسافة</b> (عند ضعف المسافة تصبح الربع)، والرصاص ينصّف الشدة كل <b>1.2 cm</b> تقريباً، والجرعة الكلية = المعدل × <b>الزمن</b>. (القيم توضيحية)');
+    ui.note('مصدر كاما نقطي: شدة الأشعة تتناسب عكسياً مع <b>مربع المسافة</b> (عند ضعف المسافة تصبح الربع)، والرصاص ينصّف الشدة كل <b>1.2 cm</b> تقريباً، والجرعة الكلية = المعدل × <b>الزمن</b>. (القيم توضيحية) يمكنك على الرسم مباشرة: <b>سحب الشخص</b> لتقريبه أو إبعاده، و<b>لمس حاجز الرصاص</b> لرفعه أو وضعه، و<b>تدوير عقرب الساعة</b> لتغيير زمن التعرض.');
     const X = d => 70 + 110 * d, R1 = 100;
     return {
       step(dt) { S.t += dt; const tg = R1 / (S.d * S.d) * (S.sh ? Math.pow(0.5, S.cm / 1.2) : 1); S.rate += (tg - S.rate) * Math.min(1, dt * 5); },
       draw(g, w, h) {
-        const px = X(S.d), tr = S.sh ? Math.pow(0.5, S.cm / 1.2) : 1, bx = px - 62, bw = 8 + S.cm * 3.2;
+        const px = X(S.d), tr = S.sh ? Math.pow(0.5, S.cm / 1.2) : 1, bx = px - 62, bw = 8 + S.cm * 3.2; TZ.begin();
         stage(g, w, h, () => {
           title(g, 'الوقاية من الإشعاع النووي الخارجي', 'الزمن ، المسافة ، الحاجز الواقي');
           // rays fading with distance
@@ -9403,6 +9613,9 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
           H.dial(g, px, 206, 42, S.rate, { type: ' ', max: 100, unit: 'µSv/h', label: S.sh && tr < 0.2 ? 'شخص محمي' : 'مقياس الجرعة' });
           // clock
           const cx = 360, cy = 108, a = -Math.PI / 2 + S.min / 60 * 2 * Math.PI; dot(g, cx, cy, 30, 'rgba(255,255,255,.08)', '#c4b5fd'); g.save(); g.fillStyle = 'rgba(251,113,133,.45)'; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, 26, -Math.PI / 2, a); g.closePath(); g.fill(); g.restore(); line(g, [[cx, cy], [cx + Math.cos(a) * 24, cy + Math.sin(a) * 24]], '#fff', 3); H.text(g, 'الزمن: ' + S.min + ' دقيقة', cx, cy + 46, { s: 12.5, c: '#e9d5ff' });
+          TZ.zone(g, 'man', px - 30, 278, 60, 138, { drag(mx, my, qx) { sDist.set(clamp(Math.round((qx - 70) / 110 * 2) / 2, 1, 6)); } });
+          TZ.zone(g, 'shield', bx - Math.max(bw, 40) / 2, 165, Math.max(bw, 40), 215, { icon: false, tap() { bSh.click(); } });
+          TZ.zone(g, 'clock', cx - 30, cy - 30, 60, 60, { round: true, icon: false, drag(mx, my, qx, qy) { let a2 = Math.atan2(qy - cy, qx - cx) + Math.PI / 2; if (a2 < 0) a2 += 2 * Math.PI; sMin.set(clamp(Math.round(a2 / (2 * Math.PI) * 60), 1, 60)); } });
         });
         const D = S.rate * S.min / 60; M.r.textContent = S.rate.toFixed(S.rate < 10 ? 2 : 1); M.t.textContent = String(S.min); M.D.textContent = D.toFixed(D < 10 ? 2 : 1);
         setCap(api, S.ans ? '<b>الجواب:</b> يجب تجنب التعرض للإشعاعات النووية أساساً، وعند التعرض لها اضطرارياً يجب إبقاء التعرض إلى أقل ما يمكن من خلال: <b>a)</b> تقليل <b>زمن التعرض</b> للإشعاع النووي إلى أقل ما يمكن. <b>b)</b> <b>الابتعاد</b> عن مصدر الإشعاع النووي أكثر ما يمكن. <b>c)</b> استعمال <b>الحواجز الواقية</b> والملائمة (درع shield) بين الإنسان ومصدر الإشعاع (استعمال مادة الرصاص مثلاً).'
@@ -9424,20 +9637,21 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     };
     const S = { k: RX[pre.rx] ? pre.rx : 'ruth', f: 0, t: 0, ans: false, n: 0 };
     ui.select('التفاعل', Object.keys(RX).map(k => [k, RX[k].t]), S.k, k => { S.k = k; S.f = 0; });
-    ui.button(null, '▶ اقذف النواة الهدف', 'go wide', () => { S.f = 0; });
+    const TZ = H.touch(api), bGo = ui.button(null, '▶ اقذف النواة الهدف', 'go wide', () => { S.f = 0; });
     ansBtn(ui, S);
     const M = ui.meters([['A', 'مجموع الأعداد الكتلية (قبل = بعد)', 1], ['Z', 'مجموع الأعداد الذرية (قبل = بعد)', 1], ['Q', 'طاقة التفاعل Q (MeV)'], ['ty', 'نوع التفاعل']]);
     M.ty.style.fontFamily = 'Cairo,system-ui,sans-serif'; M.ty.style.fontSize = '15px';
-    ui.note('<b>a + X → Y + b</b> ، <b>Q = [(Ma + MX) − (MY + Mb)] c²</b>.<br>المعادلة النووية يجب أن تكون <b>موزونة</b>: مجموع الأعداد الذرية ومجموع الأعداد الكتلية متساويان في طرفيها.<br>Q &gt; 0 تفاعل محرر للطاقة ، Q &lt; 0 تفاعل ماص للطاقة.');
+    ui.note('<b>a + X → Y + b</b> ، <b>Q = [(Ma + MX) − (MY + Mb)] c²</b>.<br>المعادلة النووية يجب أن تكون <b>موزونة</b>: مجموع الأعداد الذرية ومجموع الأعداد الكتلية متساويان في طرفيها.<br>Q &gt; 0 تفاعل محرر للطاقة ، Q &lt; 0 تفاعل ماص للطاقة.<br>بعد انتهاء التفاعل يمكنك <b>لمس موضع انطلاق المقذوف</b> (الدائرة المتقطعة يسار الرسم) لقذفه من جديد.');
     return {
       step(dt) { S.t += dt; S.f = Math.min(1, S.f + dt / 4.5); },
       draw(g, w, h) {
-        const R = RX[S.k], f = S.f, it = q => ({ Z: q.Z, A: q.A, s: q.s, c: '#fff' });
+        const R = RX[S.k], f = S.f, it = q => ({ Z: q.Z, A: q.A, s: q.s, c: '#fff' }); TZ.begin();
         stage(g, w, h, () => {
           title(g, 'التفاعل النووي المحتث', 'جسيم ساقط (a) يقذف نواة هدفاً ساكنة (X) فتنتج نواة (Y) وجسيم (b)');
           // arena
           const tx = 430, ty = 205, Ra = rOf(R.a.A, 9, 40), RXr = rOf(R.X.A, 9, 56), RY = rOf(R.Y.A, 9, 56), Rb = rOf(R.b.A, 9, 40);
           const u1 = ease(f / 0.38), u2 = ease((f - 0.5) / 0.5);
+          if (f >= 1) TZ.zone(g, 'fire', 60, ty - 30, 60, 60, { round: true, tap() { bGo.click(); } });
           if (f < 0.42) { const ax = lerp(90, tx - RXr - Ra + 6, u1); part(g, ax, ty, R.a, Ra, { t: S.t }); if (u1 < 0.9) H.arrow(g, ax + Ra + 8, ty, ax + Ra + 52, ty, '#fda4af', 3, 10); part(g, tx, ty, R.X, RXr, { t: S.t, jit: 0.3 });
             H.text(g, 'الجسيم الساقط (المقذوف)', Math.max(100, ax), ty - Ra - 18, { s: 12.5, c: '#fda4af' }); H.text(g, 'النواة الهدف (ساكنة)', tx, ty + RXr + 20, { s: 12.5, c: '#d8ccff' }); }
           else if (f < 0.5) { part(g, tx, ty, { Z: R.a.Z + R.X.Z, A: R.a.A + R.X.A }, RXr + 4, { t: S.t, jit: 3, glow: '#fde047' }); H.text(g, 'نواة مركبة متهيجة', tx, ty + RXr + 24, { s: 12.5, c: '#fde68a' }); }
@@ -9464,20 +9678,21 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   NB.fisfig = function (api, ui, pre) {
     api._c = null;
     const S = { f: 0, t: 0, ans: false, n: 0, counted: false };
-    ui.button(null, '▶ أطلق نيوتروناً بطيئاً', 'go wide', () => { S.f = 0; S.counted = false; });
+    const TZ = H.touch(api), bGo = ui.button(null, '▶ أطلق نيوتروناً بطيئاً', 'go wide', () => { S.f = 0; S.counted = false; });
     ansBtn(ui, S);
     const M = ui.meters([['A', 'حفظ العدد الكتلي: 1 + 235 = 141 + 92 + 3', 1], ['Z', 'حفظ العدد الذري: 92 = 56 + 36', 1], ['n', 'عدد الانشطارات'], ['E', 'الطاقة المتحررة (MeV)']]);
     [M.A, M.Z].forEach(b => { b.textContent = '✓'; });
-    ui.note('<b>¹₀n + ²³⁵₉₂U → ²³⁶₉₂U* → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3 ¹₀n</b><br>النيوترون البطيء (الحراري) طاقته نحو <b>0.025 eV</b>. انشطار نواة واحدة يحرر نحو <b>200 MeV</b> = 3.2×10⁻¹¹ J.');
+    ui.note('<b>¹₀n + ²³⁵₉₂U → ²³⁶₉₂U* → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3 ¹₀n</b><br>النيوترون البطيء (الحراري) طاقته نحو <b>0.025 eV</b>. انشطار نواة واحدة يحرر نحو <b>200 MeV</b> = 3.2×10⁻¹¹ J.<br>يمكنك <b>لمس النيوترون</b> على الرسم لإطلاقه من جديد.');
     const U5 = { Z: 92, A: 235, c: '#fff' }, Ba = { Z: 56, A: 141 }, Kr = { Z: 36, A: 92 };
     return {
       step(dt) { S.t += dt; S.f = Math.min(1, S.f + dt / 6); if (S.f > 0.52 && !S.counted) { S.counted = true; S.n++; } },
       draw(g, w, h) {
-        const f = S.f;
+        const f = S.f; TZ.begin();
         stage(g, w, h, () => {
           title(g, 'الانشطار النووي', 'نيوترون بطيء يقسم نواة ثقيلة إلى نواتين متوسطتين');
           const ux = 250, uy = 245, u1 = ease(f / 0.25), u2 = ease((f - 0.25) / 0.25), u3 = ease((f - 0.5) / 0.45);
           H.text(g, 'نيوترون بطيء', 86, 205, { s: 14, c: '#86efac' });
+          if (f >= 0.5) TZ.zone(g, 'fire', 28, uy - 24, 90, 48, { tap() { bGo.click(); } });
           if (f < 0.25) { const nx = lerp(50, ux - 78, u1); ball(g, nx, uy, 9, 'n'); H.arrow(g, nx + 14, uy, nx + 50, uy, '#86efac', 3, 9); part(g, ux, uy, U5, 68, { t: S.t, jit: 0.4 }); symC(g, ux, 350, U5, 26); }
           else if (f < 0.5) { const s = u2 * 22; g.save(); g.globalAlpha = 0.95; part(g, ux, uy - s, { Z: 56, A: 142 }, 54, { t: S.t, jit: 2 + u2 * 2, glow: '#fde047' }); part(g, ux, uy + s + 8, { Z: 36, A: 94 }, 46, { t: S.t, jit: 2 + u2 * 2 }); g.restore(); symC(g, ux, 360, { Z: 92, A: 236, c: '#fde68a', star: true }, 26); H.text(g, 'نواة مركبة متهيجة', ux, 392, { s: 12.5, c: '#fde68a' }); }
           else {
@@ -9502,11 +9717,11 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     api._c = null;
     const S = { m: ['fig', 'free', 'ctrl'].includes(pre.m) ? pre.m : 'fig', T: 0, t: 0, ans: false, tree: null, key: '' };
     ui.select('الحالة', [['fig', 'كما في الشكل (22): قضيب سيطرة واحد'], ['free', 'غير مسيطر عليه (بلا قضبان) — القنبلة'], ['ctrl', 'مسيطر عليه (المفاعل): نيوترون واحد لكل انشطار']], S.m, k => { S.m = k; S.T = 0; });
-    ui.button(null, '▶ أطلق النيوترون الأول', 'go wide', () => { S.T = 0; });
+    const TZ = H.touch(api), bGo = ui.button(null, '▶ أطلق النيوترون الأول', 'go wide', () => { S.T = 0; });
     ansBtn(ui, S);
     const M = ui.meters([['g', 'الجيل الحالي'], ['n', 'انشطارات هذا الجيل'], ['tot', 'مجموع الانشطارات'], ['E', 'الطاقة المتحررة (MeV)']]);
     const G = ui.graph();
-    ui.note('كل انشطار يطلق <b>3 نيوترونات</b>. إن شطر كلٌّ منها نواة جديدة تضاعف العدد <b>1 ← 3 ← 9 ← 27 …</b> (انفجار). <b>قضبان السيطرة</b> تمتص النيوترونات الزائدة فيبقى معدل الانشطار ثابتاً (المفاعل).');
+    ui.note('كل انشطار يطلق <b>3 نيوترونات</b>. إن شطر كلٌّ منها نواة جديدة تضاعف العدد <b>1 ← 3 ← 9 ← 27 …</b> (انفجار). <b>قضبان السيطرة</b> تمتص النيوترونات الزائدة فيبقى معدل الانشطار ثابتاً (المفاعل). يمكنك <b>لمس النيوترون الأول</b> على الرسم لإطلاقه.');
     const DT = 1.5;
     function build(m) {
       const N = [], rods = []; const nd = (g, x, y, r) => { const q = { g, x, y, r, kids: [], abs: [] }; N.push(q); return q; };
@@ -9518,7 +9733,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     return {
       step(dt) { S.t += dt; S.T += dt; },
       draw(g, w, h) {
-        if (S.key !== S.m) { S.key = S.m; S.tree = build(S.m); }
+        if (S.key !== S.m) { S.key = S.m; S.tree = build(S.m); } TZ.begin();
         const { N, rods, gens } = S.tree, T = S.T, fireT = q => 1 + q.g * DT, m = S.m;
         const gNow = clamp(Math.floor((T - 1) / DT), -1, gens - 1), cnt = []; for (let i = 0; i < gens; i++) cnt.push(N.filter(q => q.g === i).length);
         stage(g, w, h, () => {
@@ -9529,6 +9744,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
           if (m === 'ctrl') { H.text(g, 'قضبان السيطرة (كادميوم أو بورون) تمتص النيوترونات الزائدة', 520, 100, { s: 13.5, c: '#e9d5ff' }); }
           // first neutron
           const r0 = N[0], u0 = clamp(T / 1, 0, 1); dot(g, r0.x - 110, r0.y, 5, '#34d399', '#fff'); H.arrow(g, r0.x - 104, r0.y, lerp(r0.x - 100, r0.x - r0.r - 4, u0), r0.y, '#34d399', 2.5, 8); H.text(g, 'نيوترون', Math.max(60, r0.x - 96), r0.y - 28, { s: 13.5, c: '#86efac' });
+          TZ.zone(g, 'fire', r0.x - 136, r0.y - 24, 62, 48, { icon: false, tap() { bGo.click(); } });
           N.forEach(q => {
             const t0 = fireT(q), fired = T >= t0, u = clamp((T - t0 - 0.25) / (DT - 0.35), 0, 1);
             if (fired) {
@@ -9623,6 +9839,10 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   function tunit(T) { if (T >= 1) return [1, 's']; if (T >= 1e-3) return [1e3, 'ms']; if (T >= 1e-6) return [1e6, 'µs']; return [1e9, 'ns']; }
   const tfmt = t => { const [k, u] = tunit(Math.max(Math.abs(t), 1e-15)); return fx(t * k, 3) + ' ' + u; };
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  // direct touch on the parts of the experiment (PHYS.H.touch): zones are registered while drawing
+  let TT = null;
+  const tz = (g, id, x, y, w, h, o) => { if (TT) TT.zone(g, id, x, y, w, h, o); };
+  const TH = t => '<br>👆 <b>' + t + '</b>';
 
   // logarithmic slider built on ui.slider (0..1000)
   function logS(ui, label, lo, hi, val, fmt, on) {
@@ -9789,11 +10009,11 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const M = ui.meters(mode === 'E' ? [['F', 'القوة F = qE (N)'], ['a', 'التعجيل a = F/m (m/s²)'], ['v', 'السرعة الآنية |v| (×10⁵ m/s)'], ['K', 'الطاقة الحركية KE (eV)'], ['y', 'الانحراف / الإزاحة (cm)'], ['t', 'زمن البقاء في المجال']]
       : mode === 'B' ? [['F', 'FB = qvB sinθ (N)'], ['a', 'التعجيل المركزي (m/s²)'], ['r', 'نصف القطر r = mv⊥/qB'], ['T', 'الزمن الدوري T = 2πm/qB'], ['v', 'مقدار السرعة |v| (×10⁵ m/s)'], ['p', 'الخطوة / عدد الدورات']]
         : [['FE', 'FE = qE (N)'], ['FB', 'FB = qvB (N)'], ['F', 'محصلة قوة لورنز (N)'], ['v0', 'السرعة المنتقاة E/B (×10⁵)'], ['v', 'السرعة الآنية (×10⁵ m/s)'], ['y', 'الانحراف عند الشق (mm)']]);
-    ui.note(mode === 'E'
+    ui.note((mode === 'E'
       ? '<b>وزاري:</b> إذا تحرك جسيم موجب عمودياً على مجال كهربائي منتظم يتأثر بقوة <b>F = qE</b> بمستوٍ <b>موازٍ لخطوط المجال</b> فينحرف ويتخذ <b>مساراً مقوساً</b> نحو اللوح السالب. جرّب: اعكس الشحنة، ضاعف E وراقب الانحراف يتضاعف، ثم اختر الحركة الموازية فتتغير السرعة فقط دون انحراف.'
       : mode === 'B'
         ? '<b>وزاري:</b> القوة المغناطيسية <b>F = q(v×B)</b> ومقدارها <b>qvB sinθ</b> عمودية دائماً على السرعة فلا تبذل شغلاً: يتغير <b>اتجاه</b> السرعة لا <b>مقدارها</b> (لاحظ مخطط السرعة). المسار <b>دائري</b> عندما v ⟂ B، ومستقيم عندما v ∥ B (sin0 = 0). <b>كيف تميّز المجالين عملياً؟</b> إذا انحرف الجسيم موازياً لخطوط المجال فهو كهربائي، وإذا انحرف عمودياً عليها (مسار دائري) فهو مغناطيسي.'
-        : '<b>قوة لورنز:</b> F = qE + q(v×B). في منتقي السرعة يكون FB معاكساً لـ FE وعلى خط فعل مشترك؛ وعندما <b>FE = FB</b> أي <b>v = E/B</b> يسير الجسيم بخط مستقيم وينفذ من الشق. لاحظ أن هذا الشرط <b>لا يعتمد على الشحنة ولا الكتلة</b>: جرّب البروتون والإلكترون والألفا بالسرعة نفسها.');
+        : '<b>قوة لورنز:</b> F = qE + q(v×B). في منتقي السرعة يكون FB معاكساً لـ FE وعلى خط فعل مشترك؛ وعندما <b>FE = FB</b> أي <b>v = E/B</b> يسير الجسيم بخط مستقيم وينفذ من الشق. لاحظ أن هذا الشرط <b>لا يعتمد على الشحنة ولا الكتلة</b>: جرّب البروتون والإلكترون والألفا بالسرعة نفسها.') + TH(mode === 'B' ? 'يمكنك لمس مصدر الجسيمات على الرسم لإطلاق الشحنة.' : 'يمكنك لمس مصدر الجسيمات على الرسم لإطلاق الشحنة، ولمس أحد اللوحين لعكس قطبيتهما (عكس المجال E).'));
     function syncBtns() {
       bPos.className = 'ph-btn ' + (S.sg === '+' ? 'on' : ''); bNeg.className = 'ph-btn ' + (S.sg === '-' ? 'on' : '');
       if (bEf) bEf.textContent = '⇅ اعكس المجال E';
@@ -9839,6 +10059,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     }
     function gun(g, x, y, ang) {
       g.save(); g.translate(x, y); g.rotate(ang); g.fillStyle = '#334155'; g.strokeStyle = '#94a3b8'; g.lineWidth = 1.2; H.rr(g, -34, -9, 30, 18, 4); g.fill(); g.stroke(); g.fillRect(-6, -4, 8, 8); g.restore();
+      tz(g, 'gun', x - 42, y - 23, 48, 46, { tap() { launch(); }, icon: false });
     }
     function drawParticle(g) {
       const [x, y] = sp(P.x, P.y, P.z), R = PART[S.pk].r, c = S.sg === '+' ? COL.pos : COL.neg;
@@ -9951,6 +10172,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
           const nA = Math.max(3, Math.floor((xb - xa) / 34)), al = clamp(0.25 + Math.log10(S.E / 10) / 4 * 0.6, 0.2, 0.85);
           g.save(); g.globalAlpha = al; for (let i = 0; i < nA; i++) { const x = xa + (i + 0.5) * (xb - xa) / nA; S.eflip ? H.arrow(g, x, yb - 4, x, yt + 4, COL.FE, 1.4, 7) : H.arrow(g, x, yt + 4, x, yb - 4, COL.FE, 1.4, 7); } g.restore();
           plate(g, xa, yt - 10, xb, yt, sgnTop); plate(g, xa, yb, xb, yb + 10, -sgnTop);
+          tz(g, 'plT', xa, yt - 40, xb - xa, 44, { tap() { bEf.click(); } }); tz(g, 'plB', xa, yb - 4, xb - xa, 44, { tap() { bEf.click(); } });
           H.text(g, `E = ${fx(S.E / 1e3, 3)} kV/m`, xb + 8, (yt + yb) / 2, { s: 12, c: COL.FE, a: 'left', dir: 'ltr' });
           H.text(g, 'L = 10 cm', (xa + xb) / 2, yb + 22, { s: 11, c: '#94a3b8', dir: 'ltr' });
           gun(g, VW.X(-0.04), VW.Y(0), 0);
@@ -9960,6 +10182,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
           const nA = Math.max(3, Math.floor((yb - yt) / 30)), al = clamp(0.25 + Math.log10(S.E / 10) / 4 * 0.6, 0.2, 0.85);
           g.save(); g.globalAlpha = al; for (let i = 0; i < nA; i++) { const y = yt + (i + 0.5) * (yb - yt) / nA; if (Math.abs(y - cy) < 8) continue; S.eflip ? H.arrow(g, xb - 6, y, xa + 6, y, COL.FE, 1.4, 7) : H.arrow(g, xa + 6, y, xb - 6, y, COL.FE, 1.4, 7); } g.restore();
           plate(g, xa - 10, yt, xa, cy - hy, sgnL); plate(g, xa - 10, cy + hy, xa, yb, sgnL); plate(g, xb, yt, xb + 10, cy - hy, -sgnL); plate(g, xb, cy + hy, xb + 10, yb, -sgnL);
+          tz(g, 'plL', xa - 40, yt, 44, yb - yt, { tap() { bEf.click(); } }); tz(g, 'plR', xb - 4, yt, 44, yb - yt, { tap() { bEf.click(); } });
           H.text(g, `E = ${fx(S.E / 1e3, 3)} kV/m`, (xa + xb) / 2, yt - 12, { s: 12, c: COL.FE, dir: 'ltr' });
           H.text(g, 'd = 10 cm', (xa + xb) / 2, yb + 14, { s: 11, c: '#94a3b8', dir: 'ltr' });
           gun(g, VW.X(-0.04), VW.Y(0), 0);
@@ -9986,6 +10209,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
           crosses(g, xa, yt, xb, yb, into, 0.5);
           const nA = Math.max(3, Math.floor((xb - xa) / 46)); g.save(); g.globalAlpha = 0.5; for (let i = 0; i < nA; i++) { const x = xa + (i + 0.5) * (xb - xa) / nA + 15; S.eflip ? H.arrow(g, x, yb - 3, x, yt + 3, COL.FE, 1.3, 7) : H.arrow(g, x, yt + 3, x, yb - 3, COL.FE, 1.3, 7); } g.restore();
           plate(g, xa, yt - 10, xb, yt, sgnTop); plate(g, xa, yb, xb, yb + 10, -sgnTop);
+          tz(g, 'plT', xa, yt - 40, xb - xa, 44, { tap() { bEf.click(); } }); tz(g, 'plB', xa, yb - 4, xb - xa, 44, { tap() { bEf.click(); } });
           const xs = VW.X(gg.xs), ap = gg.ap * VW.sc, cy = VW.Y(0);
           g.fillStyle = '#475569'; g.fillRect(xs - 3, VW.Y(gg.box[3]), 6, cy - ap - VW.Y(gg.box[3])); g.fillRect(xs - 3, cy + ap, 6, VW.Y(gg.box[2]) - cy - ap);
           H.text(g, 'شق', xs, VW.Y(gg.box[3]) - 10, { s: 12, c: '#cbd5e1' });
@@ -10053,7 +10277,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     ui.select('المخطط', [['Fth', 'القوة – الزاوية θ'], ['FI', 'القوة – التيار I']], S.graph, k => { S.graph = k; });
     const GC = ui.graph();
     const M = ui.meters([['F', 'F = BIL sinθ (N)'], ['d', 'اتجاه القوة'], ['s', 'sinθ'], ['BIL', 'BIL (N)'], ['n', 'عدد الإلكترونات المارة في الثانية = I/e', 1]]);
-    ui.note('<b>القوة المغناطيسية في موصل يحمل تياراً:</b> F = BIL sinθ وهي مجموع القوى q(v×B) على الشحنات المتحركة داخله. تكون <b>أعظم</b> عندما يكون السلك عمودياً على المجال (θ = 90°) و<b>صفراً</b> عندما يكون موازياً له. اتجاهها بقاعدة الكف اليمنى: الأصابع من I نحو B فيشير الإبهام إلى F (عمودية على المستوي الذي يحويهما).');
+    ui.note('<b>القوة المغناطيسية في موصل يحمل تياراً:</b> F = BIL sinθ وهي مجموع القوى q(v×B) على الشحنات المتحركة داخله. تكون <b>أعظم</b> عندما يكون السلك عمودياً على المجال (θ = 90°) و<b>صفراً</b> عندما يكون موازياً له. اتجاهها بقاعدة الكف اليمنى: الأصابع من I نحو B فيشير الإبهام إلى F (عمودية على المستوي الذي يحويهما).' + TH('يمكنك لمس السلك على الرسم لعكس اتجاه التيار، وسحبه لتدويره وتغيير الزاوية θ (عندما يكون المجال في مستوى الصفحة).'));
     let geo;
     function drawGraph() {
       const thE = S.view === 'plane' ? S.th : 90, f = F();
@@ -10085,6 +10309,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
       const Lpx = S.L / 0.5 * (y1 - y0 - 30), on = S.I > 0 && S.B > 0, wx = cx + (on ? fx * fr * 55 : 0), wy1 = cy - Lpx / 2, wy2 = cy + Lpx / 2;
       g.save(); g.lineCap = 'round'; g.strokeStyle = '#d97706'; g.lineWidth = 10; g.beginPath(); g.moveTo(wx, wy1); g.lineTo(wx, wy2); g.stroke();
       g.strokeStyle = '#fbbf24'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(wx, wy1); g.lineTo(wx, wy2); g.stroke(); g.restore();
+      tz(g, 'wire', wx - 23, wy1, 46, wy2 - wy1, { tap() { bRev.click(); } });
       // leads
       g.strokeStyle = '#94a3b8'; g.lineWidth = 2; g.beginPath(); g.moveTo(wx, wy1); g.lineTo(cx, y0 - 2); g.moveTo(wx, wy2); g.lineTo(cx, y1 + 2); g.stroke();
       H.text(g, dI > 0 ? '−' : '+', cx + 16, y0 + 4, { s: 16, c: '#e2e8f0', dir: 'ltr' }); H.text(g, dI > 0 ? '+' : '−', cx + 16, y1 - 4, { s: 16, c: '#e2e8f0', dir: 'ltr' });
@@ -10129,6 +10354,9 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         const x1 = cx - ux * Lpx / 2, y1 = cy - uy * Lpx / 2, x2 = cx + ux * Lpx / 2, y2 = cy + uy * Lpx / 2;
         g.save(); g.strokeStyle = '#d97706'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
         g.strokeStyle = '#fbbf24'; g.lineWidth = 3; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.restore();
+        { const zr = Math.max(30, Lpx / 2); tz(g, 'wire', cx - zr, cy - zr, 2 * zr, 2 * zr, { round: true, tap() { bRev.click(); }, drag(dx, dy, qx, qy) { if (Math.hypot(qx - cx, qy - cy) < 12) return;
+          let dd = (Math.atan2(qy - cy, qx - cx) - Math.atan2(qy - dy - cy, qx - dx - cx)) * 180 / Math.PI; if (dd > 180) dd -= 360; if (dd < -180) dd += 360;
+          if (S.ha == null || Math.abs(S.ha - S.th) > 1) S.ha = S.th; S.ha = clamp(S.ha - dd, 0, 180); const v = Math.round(S.ha); if (v !== S.th) sTh.set(v); } }); }
         // angle arc
         g.strokeStyle = '#e2e8f0'; g.lineWidth = 1.2; g.beginPath(); g.arc(cx, cy, 30, -a, 0, false); g.stroke();
         g.setLineDash([3, 3]); g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + 45, cy); g.stroke(); g.setLineDash([]);
@@ -10184,7 +10412,9 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     create(api, ui, mode, pre) {
       pre = pre || {};
       const old = api.view.querySelector('.fl-ans'); if (old) old.remove();
+      TT = H.touch ? H.touch(api) : null;
       const inst = mode === 'wire' ? wireSim(api, ui, pre) : particleSim(api, ui, mode, pre);
+      if (TT) { const T = TT, d0 = inst.draw; inst.draw = function (g, w, h) { T.begin(); return d0.call(inst, g, w, h); }; }
       // gold «الجواب الوزاري» button: the book's own answer of the linked question (texts live in PHYS.ANS2, key = preset q)
       const A = window.PHYS.ANS2 || {}, html = A[pre.q] || A['def_field_' + mode];
       if (html) { const mk = ui.row(), panel = mk.parentNode; panel.removeChild(mk);
@@ -10292,6 +10522,32 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
   H.acSrc = function (g, cx, cy, r, c) { g.save(); g.fillStyle = '#1E0B45'; g.strokeStyle = c || '#F0ABFC'; g.lineWidth = 2.4; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); g.stroke(); g.beginPath(); for (let i = 0; i <= 20; i++) { const x = cx - r * .6 + r * 1.2 * i / 20, y = cy - Math.sin(i / 20 * 2 * Math.PI) * r * .38; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore(); };
   H.battery = function (g, cx, cy, horiz, c) { g.save(); g.strokeStyle = c || '#FCA5A5'; g.lineCap = 'butt'; if (horiz) { g.lineWidth = 2.2; g.beginPath(); g.moveTo(cx - 4, cy - 15); g.lineTo(cx - 4, cy + 15); g.stroke(); g.lineWidth = 5; g.beginPath(); g.moveTo(cx + 4, cy - 8); g.lineTo(cx + 4, cy + 8); g.stroke(); } else { g.lineWidth = 2.2; g.beginPath(); g.moveTo(cx - 15, cy - 4); g.lineTo(cx + 15, cy - 4); g.stroke(); g.lineWidth = 5; g.beginPath(); g.moveTo(cx - 8, cy + 4); g.lineTo(cx + 8, cy + 4); g.stroke(); } g.restore(); };
 })();
+/* PHYS_TOUCH: direct touch on parts of the experiment. In create(): const T = PHYS.H.touch(api);
+   every frame: T.begin(); ... T.zone(g,'sw', x,y,w,h, {tap(){...}, drag(dx,dy,x,y){...}, hint:true, round:true}); (coordinates in the CURRENT canvas transform, so call it where you draw the part)
+   tap = finger/mouse press+release without moving; drag = called while the finger moves (dx,dy and x,y in the same local coordinates). hint draws a soft pulsing ring + 👆 so the student knows it can be touched. */
+(function () {
+  if (!window.PHYS || PHYS.H.touch) return; const H = PHYS.H;
+  H.touch = function (api) {
+    const cv = api.canvas; if (cv.__touch) { cv.__touch.zones = []; return cv.__touch; }
+    const T = { zones: [], act: null, t0: performance.now() };
+    const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const find = (x, y) => { for (let i = T.zones.length - 1; i >= 0; i--) { const z = T.zones[i], p = z.inv.transformPoint(new DOMPoint(x * z.d, y * z.d)); if (p.x >= z.x - 6 && p.x <= z.x + z.w + 6 && p.y >= z.y - 6 && p.y <= z.y + z.h + 6) return [z, p]; } return null; };
+    T.begin = () => { T.zones = []; };
+    T.zone = (g, id, x, y, w, h, o) => {
+      o = o || {}; const m = g.getTransform(), d = cv.width / Math.max(1, cv.getBoundingClientRect().width);
+      T.zones.push({ id, x, y, w, h, o, inv: m.inverse(), d });
+      if (o.hint !== false && !(T.act && T.act.id === id)) { const k = (performance.now() - T.t0) / 1000, a = .35 + .3 * Math.sin(k * 3.2); g.save(); g.strokeStyle = 'rgba(253,224,71,' + a + ')'; g.lineWidth = 2; g.setLineDash([5, 4]);
+        if (o.round) { g.beginPath(); g.ellipse(x + w / 2, y + h / 2, w / 2 + 4, h / 2 + 4, 0, 0, 7); g.stroke(); } else { H.rr(g, x - 4, y - 4, w + 8, h + 8, 8); g.stroke(); }
+        g.setLineDash([]); if (o.icon !== false) { g.font = '15px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = .55 + a * .6; g.fillText(o.drag ? '✋' : '👆', x + w + 2, y + h + 4); } g.restore(); }
+    };
+    cv.addEventListener('pointerdown', e => { const [x, y] = pt(e), f = find(x, y); if (!f) return; const [z, p] = f; T.act = { id: z.id, z, lx: p.x, ly: p.y, moved: 0, pid: e.pointerId }; try { cv.setPointerCapture(e.pointerId); } catch (_) { } e.preventDefault(); e.stopImmediatePropagation(); }, true);
+    cv.addEventListener('pointermove', e => { const [x, y] = pt(e); if (!T.act) { const f = find(x, y); cv.style.cursor = f ? (f[0].o.drag ? 'grab' : 'pointer') : cv.style.cursor === 'pointer' || cv.style.cursor === 'grab' ? '' : cv.style.cursor; return; }
+      const z = T.zones.find(q => q.id === T.act.id) || T.act.z, p = z.inv.transformPoint(new DOMPoint(x * z.d, y * z.d)), dx = p.x - T.act.lx, dy = p.y - T.act.ly; T.act.moved += Math.abs(dx) + Math.abs(dy); T.act.lx = p.x; T.act.ly = p.y; if (z.o.drag) z.o.drag(dx, dy, p.x, p.y); e.preventDefault(); e.stopImmediatePropagation(); }, true);
+    const up = e => { if (!T.act) return; const a = T.act; T.act = null; const z = T.zones.find(q => q.id === a.id) || a.z; if (a.moved < 8 && z.o.tap) z.o.tap(); else if (z.o.drop) z.o.drop(); e.stopImmediatePropagation(); };
+    cv.addEventListener('pointerup', up, true); cv.addEventListener('pointercancel', up, true); cv.style.touchAction = 'none';
+    cv.__touch = T; return T;
+  };
+})();
 
 // Electromagnetic waves (chapter 4). One mode per topic of the chapter, each drawn like the book figure it belongs to.
 // Models: Id ∝ ΔE/Δt ; c = fλ ; v = c/√(εr μr) ; fr = 1/(2π√LC) ; ℓ = λ/2 (half-wave) , λ/4 (grounded) ;
@@ -10308,6 +10564,8 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
   const sup = n => String(n).split('').map(d => d === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
   const fmtHz = f => f >= 1e12 ? LT((f / 10 ** Math.floor(Math.log10(f))).toFixed(2) + '×10' + sup(Math.floor(Math.log10(f))) + ' Hz') : fmtF(f);
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  // direct touch: finger drags move a side slider smoothly (keeps the fraction that the slider step would swallow)
+  const dragSl = (sl, lo, hi) => { let acc = null, last = null; return dv => { const cur = sl.get(); if (acc == null || cur !== last) acc = cur; acc = clamp(acc + dv, lo, hi); sl.set(acc); last = sl.get(); }; };
   function ansBtn(ui, S, label, key) { key = key || 'ans'; const b = ui.button(null, label || '📜 الجواب الوزاري', 'gold wide', () => { const v = !S[key]; S.ans = false; S.ans2 = false; S[key] = v; S._ab.forEach(([bb, k]) => bb.classList.toggle('on', !!S[k])); }); (S._ab = S._ab || []).push([b, key]); return b; }
   // numbered step chips (2 per row); get/set the current index
   function chips(ui, list, get, set) { const bs = []; let r; list.forEach((t, i) => { if (i % 2 === 0) r = ui.row(); bs.push(ui.button(r, t, i === list.length - 1 && list.length % 2 ? 'wide' : '', () => { set(i); upd(); })); }); function upd() { bs.forEach((b, i) => b.classList.toggle('on', get() === i)); } upd(); return { upd, bs }; }
@@ -10335,12 +10593,15 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
     function sync() { bA.classList.toggle('on', !S.vac); bV.classList.toggle('on', S.vac); } sync();
     ansBtn(ui, S);
     const M = ui.meters([['S', 'الموجة الصوتية (ميكانيكية طولية)', 1], ['E', 'الضوء (موجة كهرومغناطيسية مستعرضة)', 1]]);
-    ui.note('الحجرة الزجاجية في الوسط يمكن سحب الهواء منها. <b>قارن</b> ما يحصل للموجتين عند تفريغها.');
+    ui.note('الحجرة الزجاجية في الوسط يمكن سحب الهواء منها. <b>قارن</b> ما يحصل للموجتين عند تفريغها. 👆 يمكنك لمس <b>الحجرة</b> مباشرة على الرسم لتفريغها أو إعادة الهواء إليها.');
+    const TZ = H.touch(api);
     return {
       step(dt) { S.t += dt; S.a += ((S.vac ? 0 : 1) - S.a) * Math.min(1, dt * 1.6); },
       draw(g, w, h) {
         g.clearRect(0, 0, w, h); g.translate(0, TP); const B = h - 104 - TP, y1 = 40 + (B - 40) * .25, y2 = 40 + (B - 40) * .75, xa = w * .36, xb = w * .68, x0 = 96, x1 = w - 96, lh = Math.min(70, (B - 40) * .19);
-        [y1, y2].forEach(y => { box(g, xa, y - lh - 14, xb - xa, lh * 2 + 28, `rgba(148,197,255,${.05 + .08 * S.a})`, '#93c5fd', 10, 2); T(g, S.a > .5 ? 'حجرة فيها هواء' : 'حجرة مفرغة (فراغ)', (xa + xb) / 2, y - lh - 26, { s: 13, c: '#bfdbfe' }); });
+        TZ.begin();
+        [y1, y2].forEach((y, i) => { TZ.zone(g, 'chamber' + i, xa, y - lh - 14, xb - xa, lh * 2 + 28, { tap() { S.vac = !S.vac; sync(); } });
+          box(g, xa, y - lh - 14, xb - xa, lh * 2 + 28, `rgba(148,197,255,${.05 + .08 * S.a})`, '#93c5fd', 10, 2); T(g, S.a > .5 ? 'حجرة فيها هواء' : 'حجرة مفرغة (فراغ)', (xa + xb) / 2, y - lh - 26, { s: 13, c: '#bfdbfe' }); });
         // lane 1: loudspeaker -> air particles (longitudinal) -> ear
         T(g, 'موجة ميكانيكية (صوت): جزيئات الوسط تهتز باتجاه الانتشار وتحتاج وسطاً مادياً', w / 2, y1 - lh - 50, { s: 14, c: YEL });
         const vib = Math.sin(S.t * 9) * 3; g.fillStyle = '#cbd5e1'; g.fillRect(x0 - 50, y1 - 16, 16, 32); g.beginPath(); g.moveTo(x0 - 34, y1 - 16); g.lineTo(x0 - 8 + vib, y1 - 38); g.lineTo(x0 - 8 + vib, y1 + 38); g.lineTo(x0 - 34, y1 + 16); g.closePath(); g.fill(); T(g, 'مصدر الصوت', x0 - 30, y1 + 56, { s: 12, c: DIM });
@@ -10404,20 +10665,23 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
   function disp(api, ui, pre) {
     const S = { src: pre.src || 'ac', f: pre.f ?? 1, t: 0, ph: 0, fl: 0, ans: false, hist: [] };
     const r = ui.row();
-    const bA = ui.button(r, 'مصدر متناوب AC', '', () => { S.src = 'ac'; S.t = 0; S.hist = []; sync(); }), bD = ui.button(r, 'مصدر مستمر DC (للمقارنة)', '', () => { S.src = 'dc'; S.t = 0; S.hist = []; sync(); });
+    const setSrc = k => { S.src = k; S.t = 0; S.hist = []; sync(); }, TZ = H.touch(api);
+    const bA = ui.button(r, 'مصدر متناوب AC', '', () => setSrc('ac')), bD = ui.button(r, 'مصدر مستمر DC (للمقارنة)', '', () => setSrc('dc'));
     function sync() { bA.classList.toggle('on', S.src === 'ac'); bD.classList.toggle('on', S.src === 'dc'); } sync();
     ansBtn(ui, S);
     ui.slider('تردد المصدر المتناوب', 0.4, 2, 0.1, S.f, v => LT('×' + v.toFixed(1)), v => S.f = v);
     const M = ui.meters([['E', 'المجال الكهربائي E'], ['D', 'معدل تغيره ΔE/Δt'], ['I', 'تيار الإزاحة Id'], ['B', 'المجال المغناطيسي B']]);
     const G = ui.graph();
+    ui.note('👆 يمكنك لمس <b>المصدر</b> مباشرة على الرسم لتبديله بين المتناوب AC والمستمر DC.');
     const val = () => S.src === 'ac' ? [Math.sin(S.ph), Math.cos(S.ph) * S.f / 2] : [1 - Math.exp(-S.t / 1.2), Math.exp(-S.t / 1.2)];
     return {
       step(dt) { S.t += dt; S.ph += dt * 1.6 * S.f; const [E, I] = val(); S.fl += I * dt * .35; S.hist.push([E, I]); if (S.hist.length > 260) S.hist.shift(); },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); g.translate(0, TP); const B = h - 104 - TP, [E, I] = val(), cx = w / 2, hp = Math.min(300, (B - 30) * .46), cy = 34 + hp * .72, gap = 250, xL = cx - gap / 2, xR = cx + gap / 2, yb = Math.min(B - 34, cy + hp * .5 + 120), wl = xL - 120, wr = xR + 120, aI = clamp(Math.abs(I) * (S.src === 'ac' ? 2 / S.f : 1), 0, 1);
+        g.clearRect(0, 0, w, h); TZ.begin(); g.translate(0, TP); const B = h - 104 - TP, [E, I] = val(), cx = w / 2, hp = Math.min(300, (B - 30) * .46), cy = 34 + hp * .72, gap = 250, xL = cx - gap / 2, xR = cx + gap / 2, yb = Math.min(B - 34, cy + hp * .5 + 120), wl = xL - 120, wr = xR + 120, aI = clamp(Math.abs(I) * (S.src === 'ac' ? 2 / S.f : 1), 0, 1);
         // circuit (yellow, as in the book) and the source at the bottom
         poly(g, [[xL - 9, cy + hp * .12], [wl, cy + hp * .12], [wl, yb], [cx - 24, yb]], '#eab308', 4); poly(g, [[xR + 9, cy + hp * .12], [wr, cy + hp * .12], [wr, yb], [cx + 24, yb]], '#eab308', 4);
         g.fillStyle = '#fff7ed'; g.strokeStyle = '#eab308'; g.lineWidth = 4; g.beginPath(); g.arc(cx, yb, 24, 0, 7); g.fill(); g.stroke(); T(g, S.src === 'ac' ? 'AC' : 'DC', cx, yb + 1, { s: 16, c: '#dc2626', dir: 'ltr', w: 900 });
+        TZ.zone(g, 'src', cx - 24, yb - 24, 48, 48, { tap() { setSrc(S.src === 'ac' ? 'dc' : 'ac'); }, round: true });
         // conduction current in the wires (same value as Id)
         const pth = [[xR + 9, cy + hp * .12], [wr, cy + hp * .12], [wr, yb], [cx + 24, yb], [cx - 24, yb], [wl, yb], [wl, cy + hp * .12], [xL - 9, cy + hp * .12]];
         if (aI > .04) { g.globalAlpha = aI; flow(g, pth, S.fl, 14, '#fef08a', 4); g.globalAlpha = 1; const d = I > 0 ? 1 : -1; H.arrow(g, wl - 16, cy + hp * .12 + (d > 0 ? 90 : 30), wl - 16, cy + hp * .12 + (d > 0 ? 30 : 90), '#fef08a', 2.4, 9); T(g, 'I', wl - 30, cy + hp * .12 + 60, { s: 15, c: '#fef08a', dir: 'ltr' }); }
@@ -10519,18 +10783,21 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
   function hertz(api, ui, pre) {
     const S = { step: pre.step ?? 0, on: pre.on ?? false, d: pre.d ?? 18, par: pre.par ?? true, t: 0, ans: false };
     const CH = chips(ui, ['① الأدوات', '② ربط الأجهزة', '③ العمل', '④ الاستنتاج'], () => S.step, i => { S.step = i; if (i === 3) { S.on = true; S.d = 30; S.par = true; sl.set(30); } if (i < 2) S.on = false; sync(); });
-    const bOn = ui.button(null, '', 'go wide', () => { S.on = !S.on; if (S.step < 2) { S.step = 2; CH.upd(); } sync(); });
+    const toggleOn = () => { S.on = !S.on; if (S.step < 2) { S.step = 2; CH.upd(); } sync(); }, TZ = H.touch(api);
+    const bOn = ui.button(null, '', 'go wide', toggleOn);
     const sl = ui.slider('قطر حلقة المستقبل', 10, 50, 1, S.d, v => v + ' cm', v => S.d = v);
     const r = ui.row();
     const bP = ui.button(r, 'خط الفتحة يوازي خط القطبين', '', () => { S.par = true; sync(); }), bN = ui.button(r, 'خط الفتحة عمودي عليه', '', () => { S.par = false; sync(); });
     ansBtn(ui, S);
     function sync() { bOn.textContent = S.on ? '⏸ أطفئ ملف الحث' : '▶ شغّل ملف الحث'; bP.classList.toggle('on', S.par); bN.classList.toggle('on', !S.par); } sync();
     const M = ui.meters([['T', 'شرارة المرسل'], ['R', 'شرارة المستقبل']]);
+    ui.note('👆 يمكنك لمس <b>ملف الحث</b> على الرسم لتشغيله أو إطفائه، وسحب <b>حلقة المستقبل</b> لتغيير قطرها، ولمسها لتدويرها.');
+    const dragD = dragSl(sl, 10, 50);
     const ok = () => S.on && S.par && Math.abs(S.d - 30) <= 2;
     return {
       step(dt) { S.t += dt; },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); g.translate(0, TP); const B = h - 104 - TP, cx = w / 2, Hh = B - 30;
+        g.clearRect(0, 0, w, h); TZ.begin(); g.translate(0, TP); const B = h - 104 - TP, cx = w / 2, Hh = B - 30;
         const coil = (x, y) => { box(g, x - 130, y - 30, 260, 60, '#f5e66b', '#c9a80c', 4, 2.5); T(g, 'ملف الحث', x, y - 10, { s: 16, c: '#2e1065' }); T(g, 'Induction coil', x, y + 13, { s: 13, c: '#2e1065', dir: 'ltr', w: 500 }); };
         const balls = (x, y, sp) => { box(g, x - 110, y - 26, 220, 52, '#1f2937', '#64748b', 4); poly(g, [[x - 34, y], [x - 24, y - 9], [x - 12, y + 9], [x, y - 9], [x + 12, y + 9], [x + 24, y - 9], [x + 34, y]], sp ? 'rgba(255,255,255,.25)' : '#e5e7eb', 2); dot(g, x - 56, y, 20, '#f08a3c'); dot(g, x + 56, y, 20, '#3ba4e8'); T(g, '+', x - 56, y, { s: 18, c: '#fff' }); T(g, '−', x + 56, y - 1, { s: 20, c: '#fff' }); if (sp) spark(g, x - 36, y, x + 36, y, S.t); };
         const ring = (x, y, R, rot, sp) => { g.save(); g.translate(x, y); g.rotate(rot); g.strokeStyle = '#c4b5fd'; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, R, -PI / 2 + .28, PI * 1.5 - .28); g.stroke(); const ex = Math.sin(.28) * R, ey = -Math.cos(.28) * R; dot(g, -ex, ey, 9, '#f08a3c'); dot(g, ex, ey, 9, '#3ba4e8'); if (sp) spark(g, -ex + 8, ey, ex - 8, ey, S.t); g.restore(); };
@@ -10544,12 +10811,14 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
         const yC = 34 + Hh * .15, yT = yC + Math.max(104, Hh * .2), yR = Math.min(B - 76, yT + Math.max(170, Hh * .4)), R = 26 + S.d * 1.15, spT = S.on && (S.t * 9 % 1 < .7), spR = ok() && spT;
         // input loop and induction coil (top), leads to the transmitter
         g.save(); g.strokeStyle = '#c4b5fd'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 44, yC - 30); g.bezierCurveTo(cx - 100, yC - 110, cx + 100, yC - 110, cx + 44, yC - 30); g.stroke(); g.restore(); dot(g, cx - 44, yC - 30, 5, '#c4b5fd'); H.arrow(g, cx + 40, yC - 82, cx + 28, yC - 92, '#c4b5fd', 2.5, 10); T(g, 'الدخل Input', cx, yC - 56, { s: 13, c: INK });
-        coil(cx, yC);
+        coil(cx, yC); TZ.zone(g, 'coil', cx - 130, yC - 30, 260, 60, { tap: toggleOn });
         g.save(); g.strokeStyle = '#c4b5fd'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 110, yC + 30); g.bezierCurveTo(cx - 190, yC + 60, cx - 170, yT, cx - 110, yT); g.moveTo(cx + 110, yC + 30); g.bezierCurveTo(cx + 190, yC + 60, cx + 170, yT, cx + 110, yT); g.stroke(); g.restore();
         if (S.on) arcs(g, cx, yT, 34, 5, PI * .12, PI * .88, 'rgba(253,230,138,.9)', S.t * .35, 0, yR - yT + 40);
         balls(cx, yT, spT); T(g, 'مرسل Transmitter', cx + 184, yT, { s: 14, c: INK });
         // receiver: no wires to the transmitter
-        ring(cx, yR, R, S.par ? 0 : PI / 2, spR); T(g, 'مستقبل Receiver', cx + R + 86, yR, { s: 14, c: INK });
+        ring(cx, yR, R, S.par ? 0 : PI / 2, spR);
+        // receiver ring: tap = turn it (gap line parallel / perpendicular), drag away from / towards its centre = diameter
+        TZ.zone(g, 'ring', cx - R - 12, yR - R - 12, 2 * R + 24, 2 * R + 24, { round: true, tap() { S.par = !S.par; sync(); }, drag(dx, dy, x, y) { dragD((Math.hypot(x - cx, y - yR) - Math.hypot(x - dx - cx, y - dy - yR)) / 1.15); } }); T(g, 'مستقبل Receiver', cx + R + 86, yR, { s: 14, c: INK });
         poly(g, [[cx - 56, yT + 40], [cx + 56, yT + 40]], 'rgba(253,230,138,.5)', 1.5, [5, 5]); T(g, 'خط القطبين', cx - 98, yT + 40, { s: 11.5, c: YEL });
         if (S.step >= 1) tag(g, 'لا توجد أسلاك توصيل بين المرسل والمستقبل', w * .2, (yT + yR) / 2, YEL);
         if (S.on) tag(g, spR ? 'شرارة في فجوة الحلقة ✓' : !S.par ? 'لا شرارة: الفتحة لا توازي خط القطبين' : 'لا شرارة: قطر الحلقة غير مناسب', w * .8, yR - R - 4 < yT + 60 ? yR + R + 10 : (yT + yR) / 2, spR ? GRN : RED);
@@ -10649,15 +10918,17 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
   function lc(api, ui, pre) {
     const S = { L: pre.L ?? 6.4, C: pre.C ?? 1.9, th: 0, ans: false, hist: [] }; let init = true;
     ui.slider('معامل الحث الذاتي للملف L', 0, 3, 0.01, Math.log10(S.L), v => { if (!init) S.L = +(10 ** v).toPrecision(3); return LT(S.L + ' µH'); }, () => { });
-    ui.slider('سعة المتسعة المتغيرة C', 0, 4, 0.01, Math.log10(S.C), v => { if (!init) S.C = +(10 ** v).toPrecision(3); return LT(S.C + ' pF'); }, () => { }); init = false;
+    const sC = ui.slider('سعة المتسعة المتغيرة C', 0, 4, 0.01, Math.log10(S.C), v => { if (!init) S.C = +(10 ** v).toPrecision(3); return LT(S.C + ' pF'); }, () => { }); init = false;
     ansBtn(ui, S);
     const M = ui.meters([['F', 'التردد الرنيني fr = 1/(2π√LC)', 1], ['W', 'الطول الموجي λ = c/fr'], ['Q', 'الطاقة الآن']]);
     const G = ui.graph();
+    ui.note('👆 يمكنك سحب <b>المتسعة المتغيرة</b> مباشرة على الرسم (يميناً أو يساراً) لتغيير سعتها (التوليف).');
+    const TZ = H.touch(api), dragC = dragSl(sC, 0, 4);
     const fr = () => 1 / (2 * 3.14 * Math.sqrt(S.L * 1e-6 * S.C * 1e-12)); // π = 3.14 as the book's worked examples
     return {
       step(dt) { const lf = Math.log10(fr()), vis = .22 + 1.5 * clamp((lf - 4.7) / (8.2 - 4.7), 0, 1); S.th += dt * TAU * vis; S.hist.push([Math.cos(S.th), -Math.sin(S.th)]); if (S.hist.length > 240) S.hist.shift(); },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); g.translate(0, TP); const B = h - 104 - TP, q = Math.cos(S.th), i = -Math.sin(S.th), xl = w * .26, xr = w * .70, yt = 60, yb = Math.min(B - 30, 60 + (B - 60) * .78), cy = (yt + yb) / 2, cl = Math.min(170, (yb - yt) * .6);
+        g.clearRect(0, 0, w, h); TZ.begin(); g.translate(0, TP); const B = h - 104 - TP, q = Math.cos(S.th), i = -Math.sin(S.th), xl = w * .26, xr = w * .70, yt = 60, yb = Math.min(B - 30, 60 + (B - 60) * .78), cy = (yt + yb) / 2, cl = Math.min(170, (yb - yt) * .6);
         poly(g, [[xl, cy - cl / 2], [xl, yt], [xr, yt], [xr, cy - 12]], '#c4b5fd', 3); poly(g, [[xr, cy + 12], [xr, yb], [xl, yb], [xl, cy + cl / 2]], '#c4b5fd', 3);
         // B field of the coil ∝ current
         if (Math.abs(i) > .05) { g.save(); g.strokeStyle = BLU; g.lineWidth = 2; g.globalAlpha = Math.abs(i); [1, 2].forEach(k => { g.beginPath(); g.ellipse(xl - 8, cy, 26 + k * 26, cl * (.42 + k * .14), 0, 0, 7); g.stroke(); const d = i > 0 ? 1 : -1, ex = xl - 8 - 26 - k * 26; g.fillStyle = BLU; g.beginPath(); g.moveTo(ex, cy - 9 * d); g.lineTo(ex - 6, cy + 5 * d); g.lineTo(ex + 6, cy + 5 * d); g.fill(); }); g.restore(); T(g, 'B', xl - 96, cy - cl * .62, { s: 16, c: BLU, dir: 'ltr' }); }
@@ -10665,6 +10936,7 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
         // variable capacitor on the right branch
         g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(xr - 46, cy - 12); g.lineTo(xr + 46, cy - 12); g.moveTo(xr - 46, cy + 12); g.lineTo(xr + 46, cy + 12); g.stroke(); H.arrow(g, xr - 42, cy + 44, xr + 40, cy - 46, INK, 2.2, 10); dot(g, xr - 42, cy + 44, 5, INK);
         T(g, 'متسعة متغيرة', xr + 10, yt - 22, { s: 16, c: INK }); T(g, 'C', xr + 80, cy, { s: 18, c: INK, dir: 'ltr' });
+        TZ.zone(g, 'cap', xr - 50, cy - 50, 100, 100, { drag(dx, dy) { dragC((dx - dy) * .012); } });
         const nq = Math.round(Math.abs(q) * 5); for (let k = 0; k < nq; k++) { const x = xr - 36 + (k + .5) * 72 / nq; T(g, q > 0 ? '+' : '−', x, cy - 26, { s: 15, c: q > 0 ? '#fca5a5' : '#93c5fd' }); T(g, q > 0 ? '−' : '+', x, cy + 27, { s: 15, c: q > 0 ? '#93c5fd' : '#fca5a5' }); }
         if (Math.abs(q) > .08) { g.globalAlpha = Math.abs(q); for (let k = -1; k <= 1; k++) H.arrow(g, xr + k * 24, cy + (q > 0 ? -8 : 8), xr + k * 24, cy + (q > 0 ? 8 : -8), RED, 2, 6); g.globalAlpha = 1; T(g, 'E', xr - 64, cy, { s: 16, c: RED, dir: 'ltr' }); }
         // current (conventional): leaves the + plate
@@ -10735,18 +11007,20 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
   function tx(api, ui, pre) {
     const S = { step: pre.step ?? 1, C: pre.C ?? 100, th: 0, t: 0, ans: false, ans2: false };
     chips(ui, ['الأجزاء (الشكل 15)', '① تغذية الدائرة المهتزة', '② تيار محتث في ملف الهوائي', '③ بث الموجات إلى الفضاء'], () => S.step, i => S.step = i);
-    ui.slider('سعة متسعة دائرة الاهتزاز C', 50, 500, 10, S.C, v => v + ' pF', v => S.C = v);
+    const sC = ui.slider('سعة متسعة دائرة الاهتزاز C', 50, 500, 10, S.C, v => v + ' pF', v => S.C = v), TZ = H.touch(api), dragC = dragSl(sC, 50, 500);
     ansBtn(ui, S, '📜 الجواب الوزاري: طريقة العمل'); ansBtn(ui, S, '📜 الجواب الوزاري: الأجزاء', 'ans2');
     const M = ui.meters([['A', 'تردد إشارة الدائرة المهتزة', 1], ['B', 'تردد التيار المحتث في ملف الهوائي', 1], ['C', 'تردد الموجات المبثوثة', 1]]);
     const G = ui.graph();
+    ui.note('👆 يمكنك سحب <b>المتسعة المتغيرة</b> لدائرة الاهتزاز مباشرة على الرسم لتغيير سعتها.');
     const fr = () => 1 / (TAU * Math.sqrt(100e-6 * S.C * 1e-12));
     return {
       step(dt) { S.t += dt; S.th += dt * TAU * (.35 + .9 * (fr() - 7e5) / 1.6e6); },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); g.translate(0, TP); const B = h - 104 - TP, u = Math.min(1, (w - 60) / 800), x1 = w * .5 - 330 * u, x2 = x1 + 330 * u, xa = x2 + 110 * u, yt = 40 + (B - 40) * .2, yb = Math.min(B - 46, yt + 290), cy = (yt + yb) / 2, cl = Math.min(150, (yb - yt) * .56), s = S.step, i = -Math.sin(S.th);
+        g.clearRect(0, 0, w, h); TZ.begin(); g.translate(0, TP); const B = h - 104 - TP, u = Math.min(1, (w - 60) / 800), x1 = w * .5 - 330 * u, x2 = x1 + 330 * u, xa = x2 + 110 * u, yt = 40 + (B - 40) * .2, yb = Math.min(B - 46, yt + 290), cy = (yt + yb) / 2, cl = Math.min(150, (yb - yt) * .56), s = S.step, i = -Math.sin(S.th);
         // oscillating circuit
         poly(g, [[x1, cy - 14], [x1, yt], [x2, yt], [x2, cy - cl / 2]], WIRE, 3); poly(g, [[x1, cy + 14], [x1, yb], [x2, yb], [x2, cy + cl / 2]], WIRE, 3);
         g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(x1 - 34, cy - 12); g.lineTo(x1 + 34, cy - 12); g.moveTo(x1 - 34, cy + 12); g.lineTo(x1 + 34, cy + 12); g.stroke(); H.arrow(g, x1 - 32, cy + 34, x1 + 30, cy - 36, INK, 2, 9); dot(g, x1 - 32, cy + 34, 4.5, INK);
+        TZ.zone(g, 'cap', x1 - 40, cy - 42, 80, 84, { drag(dx, dy) { dragC((dx - dy) * 2); } });
         H.coil(g, x2, cy - cl / 2, x2, cy + cl / 2, INK); T(g, 'دائرة مهتزة', (x1 + x2) / 2, yb - 26, { s: 16, c: INK }); T(g, 'متسعة متغيرة السعة', x1 + 6, cy + 74, { s: 12.5, c: DIM }); T(g, 'ملف', x2 - 44, cy, { s: 12.5, c: DIM });
         // aerial: Y, coil facing the circuit coil, variable capacitor, earth
         const yA = yt - 6, yc1 = cy - cl / 2, yc2 = cy + cl / 2, yv = Math.min(yb + 14, yc2 + 44), yg = yv + 44;
@@ -10771,24 +11045,26 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
     const LBL = { rx: ['الأجزاء (الشكل 16)', '① الهوائي يستقبل الموجة', '② إشارة في ملف الهوائي', '③ التوليف حتى الرنين'], E: ['الأجزاء (الشكل 17)', '① المجال Ey يهز الشحنات', '② حث متبادل إلى دائرة الرنين', '③ التوليف حتى الرنين'], B: ['الأجزاء (الشكل 18)', '① emf محتثة في الحلقة', '② وضع مستوى الحلقة', '③ التوليف حتى الرنين'] }[kind];
     chips(ui, LBL, () => S.step, i => S.step = i);
     ui.select('تردد المحطة (الموجة القادمة)', [['600', '600 kHz'], ['840', '840 kHz'], ['1200', '1200 kHz']], String(S.fs), v => S.fs = +v);
-    ui.slider('سعة المتسعة المتغيرة C', 200, 2500, 10, S.C, v => (v >= 1000 ? (v / 1000).toFixed(2) + ' nF' : v + ' pF'), v => S.C = v);
-    if (kind === 'B') ui.slider('الزاوية بين مستوى الحلقة والفيض المغناطيسي', 0, 90, 5, S.ang, v => v + '°', v => S.ang = v);
+    const sC = ui.slider('سعة المتسعة المتغيرة C', 200, 2500, 10, S.C, v => (v >= 1000 ? (v / 1000).toFixed(2) + ' nF' : v + ' pF'), v => S.C = v);
+    const sA = kind === 'B' ? ui.slider('الزاوية بين مستوى الحلقة والفيض المغناطيسي', 0, 90, 5, S.ang, v => v + '°', v => S.ang = v) : null;
+    const TZ = H.touch(api), dragC = dragSl(sC, 200, 2500), dragA = sA ? dragSl(sA, 0, 90) : null, capZone = (g, x, y) => TZ.zone(g, 'cap', x - 26, y - 26, 52, 52, { drag(dx, dy) { dragC((dx - dy) * 8); } });
     ansBtn(ui, S); if (kind === 'rx') ansBtn(ui, S, '📜 الجواب الوزاري: الأجزاء', 'ans2'); if (kind === 'B') ansBtn(ui, S, '📜 علل: اتجاه الراديو الصغير', 'ans2');
     const M = ui.meters([['S', 'تردد الموجة القادمة'], ['R', 'التردد الرنيني للدائرة'], ['A', 'الإشارة المستلمة', 1]]);
     const G = ui.graph();
+    ui.note(kind === 'B' ? '👆 يمكنك سحب <b>المتسعة المتغيرة</b> مباشرة على الرسم لتوليف الدائرة، وسحب <b>حلقة الهوائي</b> (أو مستواها في المنظر العلوي) لتدويرها بالنسبة للفيض المغناطيسي.' : '👆 يمكنك سحب <b>المتسعة المتغيرة</b> مباشرة على الرسم (يميناً أو يساراً) لتوليف الدائرة حتى الرنين.');
     const fr = c => 1 / (TAU * Math.sqrt(40e-6 * (c || S.C) * 1e-12)) / 1e3, rs = c => { const x = S.fs / fr(c); return 1 / Math.sqrt(1 + 900 * (x - 1 / x) ** 2); };
     const ori = () => kind === 'B' ? Math.sin(S.ang * PI / 180) : 1;
     return {
       step(dt) { S.t += dt; S.th += dt * TAU * (.5 + S.fs / 1500); },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); g.translate(0, TP); const B = h - 104 - TP, u = Math.min(1, (w - 40) / 820), s = S.step, sn = Math.sin(S.th), A1 = s >= 1 ? ori() : 0, A3 = s >= 3 ? rs() * ori() : 0, yt = 46 + (B - 46) * .26, yb = Math.min(B - 40, yt + 250), cy = (yt + yb) / 2, cl = Math.min(120, (yb - yt) * .5);
+        g.clearRect(0, 0, w, h); TZ.begin(); g.translate(0, TP); const B = h - 104 - TP, u = Math.min(1, (w - 40) / 820), s = S.step, sn = Math.sin(S.th), A1 = s >= 1 ? ori() : 0, A3 = s >= 3 ? rs() * ori() : 0, yt = 46 + (B - 46) * .26, yb = Math.min(B - 40, yt + 250), cy = (yt + yb) / 2, cl = Math.min(120, (yb - yt) * .5);
         const jig = Math.sin(S.th) * .035;
         if (kind === 'rx') {
           const xA = w / 2 - 330 * u, x1 = xA + 90 * u, x2 = x1 + 120 * u, x3 = x2 + 200 * u, x4 = x3 + 130 * u;
           if (s >= 1) { planeWave(g, 10, xA - 16, yt - 90, yt + 40, S.t); tag(g, 'موجة كهرومغناطيسية قادمة', Math.max(110, xA - 60), yt - 106, YEL); }
           antY(g, xA, yt - 62, INK); poly(g, [[xA, yt - 40], [xA, cy - cl / 2]], INK, 3); H.coil(g, xA, cy - cl / 2, xA, cy + cl / 2, INK); poly(g, [[xA, cy + cl / 2], [xA, yb + 8]], INK, 3); gnd(g, xA, yb + 8, INK); T(g, 'هوائي', xA - 62, cy, { s: 16, c: INK });
           poly(g, [[x1, cy - cl / 2], [x1, yt], [x3 - 60 * u, yt]], WIRE, 3); poly(g, [[x3 - 30 * u, yt], [x4, yt], [x4, cy - 22]], WIRE, 3); poly(g, [[x4, cy + 22], [x4, yb], [x1, yb], [x1, cy + cl / 2]], WIRE, 3);
-          H.coil(g, x1, cy - cl / 2, x1, cy + cl / 2, INK); poly(g, [[x2, yt], [x2, cy - 6]], WIRE, 3); poly(g, [[x2, cy + 6], [x2, yb]], WIRE, 3); vcap(g, x2, cy, false, INK);
+          H.coil(g, x1, cy - cl / 2, x1, cy + cl / 2, INK); poly(g, [[x2, yt], [x2, cy - 6]], WIRE, 3); poly(g, [[x2, cy + 6], [x2, yb]], WIRE, 3); vcap(g, x2, cy, false, INK); capZone(g, x2, cy);
           diode(g, x3 - 45 * u, yt, INK); T(g, 'دايود – معدل موجة', x3 - 45 * u, yt - 28, { s: 14, c: INK });
           poly(g, [[x3, yt], [x3, cy - 6]], WIRE, 3); poly(g, [[x3, cy + 6], [x3, yb]], WIRE, 3); H.capSym(g, x3, cy, false, INK);
           g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.arc(x4, cy - 22, 6, 0, 7); g.moveTo(x4 + 6, cy + 22); g.arc(x4, cy + 22, 6, 0, 7); g.stroke(); g.beginPath(); g.moveTo(x4 + 5, cy - 20); g.quadraticCurveTo(x4 + 34, cy, x4 + 5, cy + 20); g.stroke(); T(g, 'سماعة', x4 - 44, yb - 22, { s: 15, c: INK });
@@ -10803,7 +11079,7 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
           if (s >= 1) { const k = TAU / 110; fn(g, wx0, wx1, x => wy - 42 * Math.sin(k * (x - wx1) - S.th), '#f43f5e', 3); poly(g, [[wx0, wy], [wx1, wy]], 'rgba(232,236,255,.6)', 1.5); H.arrow(g, wx1 + 16, wy + 44 * sn, wx1 + 16, wy - 44 * sn, BLU, 3, 10); dot(g, wx1 + 16, wy + 44 * sn, 4.5, BLU); T(g, 'Ey', wx1 + 40, wy - 54, { s: 17, c: BLU, dir: 'ltr' }); T(g, 'Bz', wx0 - 4, wy + 14, { s: 16, c: INK, dir: 'ltr', a: 'left' }); H.arrow(g, wx0 + 60, wy + 70, wx0 + 130, wy + 70, YEL, 2, 9); T(g, 'اتجاه الانتشار', wx0 + 96, wy + 88, { s: 12, c: YEL }); }
           antTri(g, xa, yt - 44, WIRE); T(g, 'المستقبل الهوائي', xa + 92, yt - 58, { s: 15, c: INK }); poly(g, [[xa, yt - 44], [xa, yb - cl]], WIRE, 3); H.coil(g, xa, yb - cl, xa, yb, INK); poly(g, [[xa, yb], [xa, yb + 14]], WIRE, 3); g.strokeStyle = INK; g.lineWidth = 2.4; g.beginPath(); [[20, 0], [13, 7], [6, 14]].forEach(([q, d]) => { g.moveTo(xa - q, yb + 14 + d); g.lineTo(xa + q, yb + 14 + d); }); g.stroke();
           // resonance circuit: L and variable C in one branch, R across, out to the RF amplifier
-          H.coil(g, xL, yb - cl, xL, yb, INK); poly(g, [[xL, yb - cl], [xL, yc + 6]], WIRE, 3); vcap(g, xL, yc, false, INK); poly(g, [[xL, yc - 6], [xL, yr], [xe, yr]], WIRE, 3); poly(g, [[xL, yb], [xe, yb]], WIRE, 3);
+          H.coil(g, xL, yb - cl, xL, yb, INK); poly(g, [[xL, yb - cl], [xL, yc + 6]], WIRE, 3); vcap(g, xL, yc, false, INK); capZone(g, xL, yc); poly(g, [[xL, yc - 6], [xL, yr], [xe, yr]], WIRE, 3); poly(g, [[xL, yb], [xe, yb]], WIRE, 3);
           poly(g, [[xR, yr], [xR, cy - 40]], WIRE, 3); H.resistor(g, xR, cy - 40, xR, cy + 40, INK); poly(g, [[xR, cy + 40], [xR, yb]], WIRE, 3);
           dot(g, xe - 40, yr, 5, WIRE); H.arrow(g, xe - 30, yb, xe, yb, WIRE, 3, 11);
           T(g, 'C', xL + 36, yc - 4, { s: 17, c: INK, dir: 'ltr' }); T(g, 'L', xL + 28, yb - cl / 2, { s: 17, c: INK, dir: 'ltr' }); T(g, 'R', xR - 24, cy, { s: 17, c: INK, dir: 'ltr' });
@@ -10817,7 +11093,9 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
           if (s >= 1) { const wy = yl + 6, wx0 = 50, wx1 = xl - R - 70, k = TAU / 120; if (wx1 > wx0 + 80) { fn(g, wx0, wx1, x => wy - 38 * Math.sin(k * (x - wx1) - S.th), '#f43f5e', 3); g.save(); g.strokeStyle = BLU; g.lineWidth = 2.2; g.beginPath(); for (let x = wx0; x <= wx1; x += 2) { const q = 32 * Math.sin(k * (x - wx1) - S.th); x === wx0 ? g.moveTo(x - q * .7, wy + q * .45) : g.lineTo(x - q * .7, wy + q * .45); } g.stroke(); g.restore(); H.arrow(g, wx0 - 10, wy, wx1 + 26, wy, INK, 1.6, 9); T(g, 'Ey', wx0 + 30, wy - 52, { s: 16, c: '#fb7185', dir: 'ltr' }); T(g, 'Bz', wx0 + 96, wy + 44, { s: 16, c: BLU, dir: 'ltr' }); } }
           // loop aerial
           g.strokeStyle = PNK; g.lineWidth = 5; g.beginPath(); g.arc(xl, yl, R, 0, 7); g.stroke(); T(g, 'المستقبل', xl, yl - 10, { s: 14, c: INK }); T(g, 'الهوائي', xl, yl + 12, { s: 14, c: INK });
-          poly(g, [[x1, yl + R - 3], [x1, yT], [xc + 6, yT]], WIRE, 3); H.capSym(g, xc, yT, true, INK); H.arrow(g, xc - 16, yT + 18, xc + 16, yT - 20, INK, 1.8, 7); dot(g, xc - 16, yT + 18, 3.2, INK); poly(g, [[xc - 6, yT], [xo + 12, yT]], WIRE, 3); H.arrow(g, xo + 14, yT, xo, yT, WIRE, 3, 11); dot(g, xn, yT, 5, WIRE);
+          // loop aerial: drag sideways = turn its plane against the flux (same angle slider)
+          TZ.zone(g, 'loop', xl - R - 4, yl - R - 4, 2 * R + 8, 2 * R + 8, { round: true, drag(dx, dy) { dragA((dx - dy) * .5); } });
+          poly(g, [[x1, yl + R - 3], [x1, yT], [xc + 6, yT]], WIRE, 3); H.capSym(g, xc, yT, true, INK); H.arrow(g, xc - 16, yT + 18, xc + 16, yT - 20, INK, 1.8, 7); dot(g, xc - 16, yT + 18, 3.2, INK); capZone(g, xc, yT); poly(g, [[xc - 6, yT], [xo + 12, yT]], WIRE, 3); H.arrow(g, xo + 14, yT, xo, yT, WIRE, 3, 11); dot(g, xn, yT, 5, WIRE);
           poly(g, [[xn, yT], [xn, yT + 30]], WIRE, 3); H.resistor(g, xn, yT + 30, xn, yB - 30, INK); poly(g, [[xn, yB - 30], [xn, yB]], WIRE, 3);
           poly(g, [[x2, yl + R - 3], [x2, yT], [xLc, yT], [xLc, yT + 30]], WIRE, 3); H.coil(g, xLc, yT + 30, xLc, yB - 30, INK); poly(g, [[xLc, yB - 30], [xLc, yB], [xo + 12, yB]], WIRE, 3); H.arrow(g, xo + 14, yB, xo, yB, WIRE, 3, 11);
           T(g, 'C', xc, yT - 30, { s: 17, c: INK, dir: 'ltr' }); T(g, 'R', xn + 24, (yT + yB) / 2, { s: 17, c: INK, dir: 'ltr' }); T(g, 'L', xLc - 26, (yT + yB) / 2, { s: 17, c: INK, dir: 'ltr' }); T(g, 'دائرة رنين', (xn + xLc) / 2 + 20, yB - 22, { s: 14, c: INK });
@@ -10826,6 +11104,7 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
           const ix = Math.min(w - 100, xl + R + 130), iy = yl + 6, a = S.ang * PI / 180; box(g, ix - 84, iy - 70, 168, 150, 'rgba(10,14,35,.6)', '#3346a0', 10); T(g, 'منظر من الأعلى', ix, iy - 56, { s: 12, c: DIM });
           for (let k = -1; k <= 1; k++) H.arrow(g, ix - 66, iy + 8 + k * 26, ix + 66, iy + 8 + k * 26, 'rgba(96,165,250,.8)', 1.8, 8); T(g, 'B', ix + 70, iy - 30, { s: 14, c: BLU, dir: 'ltr' });
           g.save(); g.translate(ix, iy + 8); g.rotate(-a); g.strokeStyle = PNK; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(-44, 0); g.lineTo(44, 0); g.stroke(); g.restore(); T(g, 'مستوى الحلقة', ix, iy + 68, { s: 12, c: PNK });
+          TZ.zone(g, 'plane', ix - 50, iy - 42, 100, 100, { round: true, icon: false, drag(dx, dy, x, y) { let q = Math.abs(Math.atan2(-(y - iy - 8), x - ix)) * 180 / PI; if (q > 90) q = 180 - q; sA.set(q); } });
           if (A1 > .03) { g.globalAlpha = clamp(A1, 0, 1) * (.4 + .6 * Math.abs(sn)); for (let k = 0; k < 10; k++) { const q = (k / 10 + jig * 2 * A1) * TAU; dot(g, xl + R * Math.cos(q), yl + R * Math.sin(q), 4, GRN); } g.globalAlpha = 1; }
           if (s >= 1) tag(g, A1 > .9 ? 'emf محتثة عظمى' : A1 > .1 ? 'emf محتثة أضعف' : 'لا تتولد emf', xl, yl - R - 22, A1 > .9 ? GRN : A1 > .1 ? YEL : RED);
           if (A3 > .03) { g.globalAlpha = clamp(A3 * 1.2, 0, 1); flow(g, [[x1, yT], [xn, yT], [xn, yB], [xLc, yB], [xLc, yT], [x2, yT]], S.t * .2 + jig * 2 * A3, 12, YEL, 3 + 2 * A3); g.globalAlpha = 1; }
@@ -10986,28 +11265,31 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
   const RPARTS = [['osc', 'المذبذب', 'جهاز يولد إشارة كهربائية بتردد ثابت وذات قدرة واطئة.'], ['mod', 'المضمن (التضمين)', 'يعمل على تحميل الموجات السمعية على الموجات الراديوية.'], ['tx', 'المرسل', 'يعمل على تقليل زمن النبضة الواصلة إليه من المضمن فيرسلها بنبضة ذات قدرة عالية إلى الهوائي.'], ['sw', 'مفتاح الإرسال والاستقبال', 'مفتاح يعمل على فتح أو غلق دائرة الإرسال والاستقبال.'], ['ant', 'الهوائي', 'يقوم بإرسال الموجات الرادارية (الموجات الدقيقة أو الموجات الراديوية) بشكل حزم ضيقة موجهة إلى الهدف وتسلمها بعد انعكاسها عن الهدف.'], ['tim', 'المؤقت', 'يتحكم زمنياً بعمل الأجزاء الرئيسة للرادار.'], ['rx', 'المستقبل', 'يتسلم الموجات المنعكسة المتجمعة بوساطة الهوائي ويقوم بتكبيرها وعرضها على معالج الإشارة.'], ['dsp', 'معالج الإشارة', 'يعمل على انتقاء الإشارات المنعكسة عن الأهداف الصغيرة المتحركة، ويحجب الإشارات المنعكسة عن الأهداف الكبيرة والثابتة.'], ['scr', 'الشاشة', 'تعمل على إظهار الموجات المنعكسة عن الهدف على هيئة نقاط مضيئة.']];
   function radar(api, ui, pre) {
     const S = { R: pre.R ?? 150, sel: pre.part || '', big: pre.big ?? false, t: 0, ans: false };
-    ui.select('فائدة المكوّن', [['', 'اختر مكوّناً…']].concat(RPARTS.map(p => [p[0], p[1]])), S.sel, v => S.sel = v);
-    ui.slider('بعد الهدف (الطائرة)', 30, 300, 10, S.R, v => v + ' km', v => S.R = v);
+    const selP = ui.select('فائدة المكوّن', [['', 'اختر مكوّناً…']].concat(RPARTS.map(p => [p[0], p[1]])), S.sel, v => S.sel = v);
+    const sR = ui.slider('بعد الهدف (الطائرة)', 30, 300, 10, S.R, v => v + ' km', v => S.R = v), TZ = H.touch(api), dragR = dragSl(sR, 30, 300), pick = k => () => selP.set(S.sel === k ? '' : k);
     const bB = ui.button(null, 'أضف هدفاً كبيراً ثابتاً (جبل)', 'wide', () => { S.big = !S.big; bB.classList.toggle('on', S.big); }); bB.classList.toggle('on', S.big);
     ansBtn(ui, S);
     const M = ui.meters([['T', 'زمن الذهاب والإياب t'], ['R', 'بعد الهدف = c·t / 2'], ['D', 'ما يظهر على الشاشة', 1]]);
+    ui.note('👆 يمكنك سحب <b>الطائرة (الهدف)</b> مباشرة على الرسم لتغيير بعدها، ولمس أي <b>مكوّن</b> من مكونات الرادار لمعرفة فائدته.');
+
     return {
       step(dt) { S.t += dt; },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); g.translate(0, TP); const B = h - 104 - TP, ys = 30 + (B - 30) * .40, r1 = ys + (B - ys) * .30, r2 = ys + (B - ys) * .74, X = { osc: w * .09, mod: w * .24, tx: w * .24, sw: w * .43, tim: w * .43, rx: w * .66, dsp: w * .66, scr: w * .86 };
+        g.clearRect(0, 0, w, h); TZ.begin(); g.translate(0, TP); const B = h - 104 - TP, ys = 30 + (B - 30) * .40, r1 = ys + (B - ys) * .30, r2 = ys + (B - ys) * .74, X = { osc: w * .09, mod: w * .24, tx: w * .24, sw: w * .43, tim: w * .43, rx: w * .66, dsp: w * .66, scr: w * .86 };
         g.fillStyle = 'rgba(125,190,255,.13)'; g.fillRect(0, -TP, w, ys + TP); g.fillStyle = 'rgba(245,225,170,.10)'; g.fillRect(0, ys, w, B - ys + 4);
         const ax = X.sw, ay = ys - 44, px = ax + 80 + (w - ax - 150) * (S.R - 30) / 270, py = 56, d = Math.hypot(px - ax, py - ay), tr = .25 + .9 * (S.R / 300), T0 = 1.4, cyc = T0 + 2 * tr + 1.6, q = S.t % cyc, ang = Math.atan2(py - ay, px - ax);
         // wires (as in the book)
         const W1 = '#ea580c'; [[[X.osc, r2], [X.scr, r2]], [[X.mod, r2], [X.mod, r1]], [[X.tx, r1], [X.rx, r1]], [[X.sw, r1], [X.sw, ys - 12]], [[X.rx, r1], [X.rx, r2]]].forEach(p => poly(g, p, W1, 3));
-        const blk = (k, x, y, sz, col, lab, ly) => { const hl = S.sel === k; if (hl) { g.save(); g.shadowColor = '#fde047'; g.shadowBlur = 22; box(g, x - sz - 4, y - sz - 4, sz * 2 + 8, sz * 2 + 8, null, '#fde047', 6, 3); g.restore(); } box(g, x - sz, y - sz, sz * 2, sz * 2, col, '#1e1b4b', 4, 2); T(g, lab, x, y + ly, { s: 14, c: hl ? '#fde047' : INK }); };
+        const blk = (k, x, y, sz, col, lab, ly) => { const hl = S.sel === k; if (hl) { g.save(); g.shadowColor = '#fde047'; g.shadowBlur = 22; box(g, x - sz - 4, y - sz - 4, sz * 2 + 8, sz * 2 + 8, null, '#fde047', 6, 3); g.restore(); } box(g, x - sz, y - sz, sz * 2, sz * 2, col, '#1e1b4b', 4, 2); T(g, lab, x, y + ly, { s: 14, c: hl ? '#fde047' : INK }); const zs = Math.max(sz, 24); TZ.zone(g, 'p_' + k, x - zs, y - zs, zs * 2, zs * 2, { tap: pick(k), hint: false }); };
         blk('osc', X.osc, r2, 30, '#a5d86e', 'مذبذب', -44); blk('mod', X.mod, r2, 18, '#5ec4c4', 'التضمين', 34); blk('tx', X.tx, r1, 18, '#8fc79a', 'مرسل', -32); blk('sw', X.sw, r1, 18, '#e53e3e', 'مفتاح الارسال والاستقبال', 34); blk('rx', X.rx, r1, 18, '#d99a3a', 'مستقبل', -32); blk('dsp', X.dsp, r2, 18, '#f6a94a', 'معالج الأشارة', 34);
-        if (S.sel === 'tim') { g.save(); g.shadowColor = '#fde047'; g.shadowBlur = 22; g.strokeStyle = '#fde047'; g.lineWidth = 3; g.beginPath(); g.arc(X.tim, r2, 24, 0, 7); g.stroke(); g.restore(); } g.fillStyle = '#fff'; g.strokeStyle = '#1e1b4b'; g.lineWidth = 2; g.beginPath(); g.arc(X.tim, r2, 19, 0, 7); g.fill(); g.stroke(); poly(g, [[X.tim, r2], [X.tim + 12 * Math.cos(S.t * 2), r2 + 12 * Math.sin(S.t * 2)]], '#1e1b4b', 2); T(g, 'مؤقت', X.tim, r2 + 36, { s: 14, c: S.sel === 'tim' ? '#fde047' : INK });
+        if (S.sel === 'tim') { g.save(); g.shadowColor = '#fde047'; g.shadowBlur = 22; g.strokeStyle = '#fde047'; g.lineWidth = 3; g.beginPath(); g.arc(X.tim, r2, 24, 0, 7); g.stroke(); g.restore(); } g.fillStyle = '#fff'; g.strokeStyle = '#1e1b4b'; g.lineWidth = 2; g.beginPath(); g.arc(X.tim, r2, 19, 0, 7); g.fill(); g.stroke(); poly(g, [[X.tim, r2], [X.tim + 12 * Math.cos(S.t * 2), r2 + 12 * Math.sin(S.t * 2)]], '#1e1b4b', 2); T(g, 'مؤقت', X.tim, r2 + 36, { s: 14, c: S.sel === 'tim' ? '#fde047' : INK }); TZ.zone(g, 'p_tim', X.tim - 24, r2 - 24, 48, 48, { tap: pick('tim'), hint: false });
         // screen
         const sx = X.scr, sr = 26; blk('scr', sx, r2, 32, '#93c5fd', 'شاشة العرض', -46); dot(g, sx, r2, sr, '#0b1220'); g.save(); g.strokeStyle = 'rgba(74,222,128,.8)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(sx, r2); g.lineTo(sx + sr * Math.cos(S.t * 1.6), r2 + sr * Math.sin(S.t * 1.6)); g.stroke(); g.restore();
         const got = q > T0 + 2 * tr + 1; if (got || S.t > cyc) dot(g, sx + sr * .85 * (S.R / 300) * Math.cos(-.7), r2 + sr * .85 * (S.R / 300) * Math.sin(-.7), 3.5, '#86efac');
         // antenna (tilted dish on a base) and the aircraft
-        box(g, ax - 34, ys - 20, 68, 16, '#94a3b8', '#1e1b4b', 2); g.save(); g.translate(ax, ay); g.rotate(ang + PI / 2); if (S.sel === 'ant') { g.shadowColor = '#fde047'; g.shadowBlur = 20; } g.fillStyle = '#fff'; g.strokeStyle = '#dc2626'; g.lineWidth = 2.4; g.fillRect(-44, -7, 88, 14); g.strokeRect(-44, -7, 88, 14); for (let i = -36; i <= 36; i += 12) { g.beginPath(); g.moveTo(i - 5, -7); g.lineTo(i + 5, 7); g.stroke(); } g.restore(); T(g, 'هوائي', ax - 70, ay - 6, { s: 14, c: S.sel === 'ant' ? '#fde047' : INK });
+        box(g, ax - 34, ys - 20, 68, 16, '#94a3b8', '#1e1b4b', 2); g.save(); g.translate(ax, ay); g.rotate(ang + PI / 2); if (S.sel === 'ant') { g.shadowColor = '#fde047'; g.shadowBlur = 20; } g.fillStyle = '#fff'; g.strokeStyle = '#dc2626'; g.lineWidth = 2.4; g.fillRect(-44, -7, 88, 14); g.strokeRect(-44, -7, 88, 14); for (let i = -36; i <= 36; i += 12) { g.beginPath(); g.moveTo(i - 5, -7); g.lineTo(i + 5, 7); g.stroke(); } g.restore(); T(g, 'هوائي', ax - 70, ay - 6, { s: 14, c: S.sel === 'ant' ? '#fde047' : INK }); TZ.zone(g, 'p_ant', ax - 40, ay - 34, 80, 62, { tap: pick('ant'), hint: false });
         g.save(); g.translate(px, py); g.fillStyle = '#cbd5e1'; g.beginPath(); g.moveTo(-26, 4); g.lineTo(18, -2); g.lineTo(26, -10); g.lineTo(30, -10); g.lineTo(26, 4); g.lineTo(2, 8); g.lineTo(-8, 20); g.lineTo(-14, 20); g.lineTo(-10, 8); g.lineTo(-26, 8); g.closePath(); g.fill(); g.restore(); T(g, 'الهدف', px, py - 26, { s: 13, c: INK });
+        TZ.zone(g, 'plane', px - 34, py - 14, 68, 44, { drag(dx) { dragR(dx * 270 / (w - ax - 150)); } });
         if (S.big) { const mx = Math.min(w - 90, px + 40); g.fillStyle = '#6b7280'; g.beginPath(); g.moveTo(mx - 90, ys); g.lineTo(mx - 20, ys - 100); g.lineTo(mx + 10, ys - 70); g.lineTo(mx + 40, ys - 120); g.lineTo(mx + 100, ys); g.closePath(); g.fill(); T(g, 'هدف كبير ثابت', mx, ys - 20, { s: 12.5, c: '#fff' }); tag(g, 'المعالج يحجب إشارة الهدف الكبير الثابت', X.dsp + 30, r2 - 40, YEL); }
         // pulse travelling round the system
         const P1 = [[X.osc, r2], [X.mod, r2], [X.mod, r1], [X.sw, r1], [X.sw, ys - 12]], P2 = [[X.sw, ys - 12], [X.sw, r1], [X.rx, r1], [X.rx, r2], [X.scr - 34, r2]];
@@ -11074,14 +11356,17 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
     const r = ui.row(); ui.button(r, 'موجات راديوية', '', () => sl.set(6)); ui.button(r, 'ضوء مرئي', '', () => sl.set(14.74));
     ansBtn(ui, S);
     const M = ui.meters([['R', 'المنطقة من الطيف', 1], ['F', 'التردد f'], ['L', 'الطول الموجي λ = c/f']]);
+    ui.note('👆 يمكنك سحب <b>المؤشر الأبيض</b> مباشرة على شريط الطيف لتغيير التردد.');
+    const TZ = H.touch(api);
     return {
       step(dt) { S.t += dt; },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); g.translate(0, TP); const B = h - 104 - TP, x0 = 40, x1 = w - 40, yb = 70 + (B - 70) * .16, bh = 46, lf = Math.log10(S.f), X = v => x0 + (v - 3) / 18 * (x1 - x0), lam = C0 / S.f, reg = REG.find(q => lf < q[2]) || REG[6];
+        g.clearRect(0, 0, w, h); TZ.begin(); g.translate(0, TP); const B = h - 104 - TP, x0 = 40, x1 = w - 40, yb = 70 + (B - 70) * .16, bh = 46, lf = Math.log10(S.f), X = v => x0 + (v - 3) / 18 * (x1 - x0), lam = C0 / S.f, reg = REG.find(q => lf < q[2]) || REG[6];
         T(g, 'الطيف الكهرومغناطيسي: كلما اتجهنا يميناً ازداد التردد وقصر الطول الموجي', w / 2, yb - 38, { s: 14, c: YEL }); H.arrow(g, x0, yb - 14, x0 + 120, yb - 14, DIM, 1.6, 8); T(g, 'f يزداد', x0 + 160, yb - 14, { s: 12, c: DIM });
         REG.forEach(q => { const a = X(q[1]), b = X(q[2]); if (q[3] === '#fff') { const gr = g.createLinearGradient(a, 0, b, 0);['#ef4444', '#f59e0b', '#fde047', '#22c55e', '#3b82f6', '#8b5cf6'].forEach((c, i) => gr.addColorStop(i / 5, c)); g.fillStyle = gr; } else g.fillStyle = q[3]; g.globalAlpha = q === reg ? 1 : .45; g.fillRect(a, yb, b - a - 1, bh); g.globalAlpha = 1; if (b - a > 60) T(g, q[0], (a + b) / 2, yb + bh / 2, { s: 12.5, c: '#111827' }); });
         T(g, 'الضوء المرئي', X(14.75), yb + bh + 16, { s: 12, c: '#fff' });
         const px = X(lf); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(px, yb - 2); g.lineTo(px - 9, yb - 18); g.lineTo(px + 9, yb - 18); g.fill(); poly(g, [[px, yb], [px, yb + bh]], '#fff', 2);
+        { const o = { drag(dx, dy, x) { sl.set(clamp(3 + (x - x0) / (x1 - x0) * 18, 3, 21)); }, hint: false }; TZ.zone(g, 'bar', x0, yb - 20, x1 - x0, bh + 22, o); TZ.zone(g, 'mark', px - 22, yb - 20, 44, bh + 22, { drag: o.drag }); }
         for (let e = 3; e <= 21; e += 3) T(g, '10' + String(e).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('') + ' Hz', X(e), yb + bh + 36, { s: 11, c: DIM, dir: 'ltr' });
         // sample wave: wavelength shrinks as f grows
         const wy = yb + bh + 60 + (B - yb - bh - 60) * .28, lp = 420 * Math.pow(.72, lf - 3) + 7, col = reg[3] === '#fff' ? H.wlColor(lam * 1e9) : reg[3]; fn(g, x0, x1, x => wy - 40 * Math.sin(TAU * (x - x0) / lp - S.t * 5), col, 2.4);
@@ -11101,7 +11386,7 @@ html #ph-ov{background:rgba(46,16,101,.55);backdrop-filter:blur(3px)}
     title: 'محاكي الموجات الكهرومغناطيسية', sub: 'ماكسويل · التوليد والهوائي · الإرسال والتسلم · التضمين · الانتشار · التطبيقات',
     modes: [['types', 'ميكانيكية وكهرومغناطيسية'], ['spectrum', 'الطيف'], ['mutual', 'فكرة ماكسويل'], ['disp', 'تيار الإزاحة'], ['wave', 'خصائص الموجة'], ['diffract', 'الحيود'], ['hertz', 'تجربة هرتز'], ['charge', 'الشحنات المعجلة'], ['dipole', 'هوائي الإرسال'], ['lc', 'الدائرة المهتزة'], ['antenna', 'طول الهوائي'], ['tx', 'دائرة الإرسال'], ['rx', 'دائرة التسلم'], ['detE', 'الكشف بالمجال الكهربائي'], ['detB', 'الكشف بالمجال المغناطيسي'], ['chain', 'البث الإذاعي'], ['mod', 'التضمين'], ['prop', 'انتشار الموجات'], ['radar', 'الرادار'], ['sense', 'التحسس النائي']],
     create(api, ui, mode, pre) {
-      pre = pre || {};
+      pre = pre || {}; H.touch(api);
       const api0 = api, ui0 = ui; api = Object.assign({}, api0, { cap: h => api0.cap(fixLtr(h)) });
       ui = Object.assign({}, ui0, { meters: l => ui0.meters(l.map(x => [x[0], fixLtr(x[1]), x[2]])), note: h => ui0.note(fixLtr(h)) });
       const F = { types, spectrum, mutual, disp, wave, diffract, hertz, charge, dipole, lc, antenna, tx, chain, mod, prop, radar, sense };
