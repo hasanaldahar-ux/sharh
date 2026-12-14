@@ -105,6 +105,18 @@ S('الأوامر للأستاذ وحده، وأسئلة الواجب مراجع
   assert.strictEqual(srv.sql('SELECT count(*) n FROM attempts')[0].n, 1, 'الدرجة تبقى في سجل الطالب');
 });
 
+S('التحضير والامتحانات بأنواعها: الشهري ونصف السنة والوزاري التجريبي (بمسائل الوزاري المحلولة)، ومع التحضير موضوعه وملاحظة الأستاذ', async (srv) => {
+  const T = await srv.teacher(), A1 = await srv.umaraa(1, 'علي حسن', 'أ', BOYS);
+  const p = (await srv.api('task_put', TASK(['بنين|أ'], { kind: 'prep', topic: { ch: 2, t: '2-2', title: 'تأثير المجالين' }, note: 'اقرأ الموضوع قبل الحصة' }), T)).id;
+  for (const kind of ['monthly', 'mid']) await srv.api('task_put', TASK(['بنين|أ'], { kind, min: 60 }), T);
+  const WZ = [{ k: 'wz', ch: 2, id: 'w2-10-1', pts: 20, txt: 'ملف عدد لفاته' }, { k: 'th', ch: 2, id: '2-0', pts: 10, txt: 'سؤال وزاري' }];
+  await srv.api('task_put', TASK(['بنين|أ'], { kind: 'wz', min: 180, items: WZ }), T);
+  const L = (await srv.api('class_me', {}, A1)).tasks; assert.deepStrictEqual(L.map((x) => x.kind), ['wz', 'mid', 'monthly', 'prep']);
+  const P = L.find((x) => x.id === p); assert.deepStrictEqual(P.topic, { ch: 2, t: '2-2', title: 'تأثير المجالين' }); assert.strictEqual(P.note, 'اقرأ الموضوع قبل الحصة');
+  assert.strictEqual(L[0].min, 180);
+  await refuse(srv.api('task_put', TASK(['بنين|أ'], { kind: 'prep', topic: { ch: 2, t: '<b>' } }), T), 400);
+});
+
 /* ============================== الواجهة (الوضع التجريبي: الواجبات في ذاكرة المتصفح) ============================== */
 const { overflow, norm } = require('./helpers.js');
 const U = (name, fn) => uitest('صفّي: ' + name, fn);
@@ -114,10 +126,11 @@ const PLACED = JSON.stringify({ place: { kind: 'studied', upto: [1], pct: 80, da
 const cls = (pg) => pg.evaluate(() => JSON.parse(localStorage.getItem('plat-demo-class') || 'null'));
 const T0 = (o) => Object.assign({ users: USERS }, o);
 // الأستاذ يرسل واجباً يومياً من الفصل الأول إلى شعبة «الأمراء · أ» (طالبان)، ويعيد حالة الواجبات لتُنقل إلى صفحة الطالب
-async function sendTask(env, kind = 'hw') {
+async function sendTask(env, kind = 'hw', more) {
   const t = await env.page(T0({ user: 'teacher' })); await t.go('#/class/new'); await t.waitForSelector('#tkind');
-  await t.click(`#tkind a[data-v="${kind}"]`);
-  await t.check('#tsecs input[value="الأمراء|أ"]'); await t.selectOption('#tch', '1'); await t.waitForSelector('#ttp input', { state: 'attached' });
+  if (['monthly', 'mid', 'wz'].includes(kind)) { await t.click('#tkind a[data-v="exam"]'); await t.click(`#tex a[data-v="${kind}"]`); } else await t.click(`#tkind a[data-v="${kind}"]`);
+  await t.check('#tsecs input[value="الأمراء|أ"]'); await t.check('#tchs input[value="1"]'); await t.waitForSelector('#ttp input', { state: 'attached' });
+  if (more) await more(t);
   await t.click('#tpick'); await t.waitForSelector('#tprev .qc'); await t.click('#tsend'); await t.waitForSelector('#trows');
   return { t, st: await cls(t) };
 }
@@ -146,7 +159,7 @@ U('الأستاذ يرسل واجباً يومياً: يختار الشعبة و
 U('الطالب يجد الواجب في رئيسيته وخانته، يحلّه ويسلّمه، فتظهر درجته؛ وشعبة أخرى لا تراه', async (env) => {
   const { st } = await sendTask(env);
   const s = await student(env, st); await s.go('#/home'); await s.waitForSelector('a.task.tnew');
-  assert.match(norm(await s.textContent('a.task.tnew')), /واجب من الأستاذ/);
+  assert.match(norm(await s.textContent('a.task.tnew')), /واجب يومي من الأستاذ/);
   await s.click('a.task.tnew'); await s.waitForSelector('#tstart');
   assert.match(norm(await s.textContent('#view')), /آخر موعد/);
   await s.click('#tstart'); await s.waitForSelector('#sub');
@@ -204,4 +217,33 @@ U('الأسئلة اليومية اختيار من متعدد تُصحَّح ف�
   await s.evaluate(() => document.querySelectorAll('.exq .opts').forEach((o) => o.querySelector('button').click()));
   await s.click('#sub'); await s.waitForSelector('#sv.ok'); assert.strictEqual((await cls(s)).subs.length, 1);
   const e = (await sendTask(env, 'exam')).st.tasks[0]; assert.ok(e.min > 0);
+});
+
+U('اختيار الشعب: البنون مجموعة والبنات مجموعة، و«كل الشعب» تختار شعب المجموعة كلها', async (env) => {
+  const more = [{ id: 's3001', kind: 'school', name: 'علي كريم جاسم', student_no: '3001', section: 'أ', school: BOYS }, { id: 's3002', kind: 'school', name: 'حسن كريم جاسم', student_no: '3002', section: 'ب', school: BOYS }];
+  const t = await env.page({ users: USERS.concat(more), user: 'teacher' }); await t.go('#/class/new'); await t.waitForSelector('#tsecs .sgrp');
+  const G = await t.$$eval('#tsecs .sgrp', (l) => l.map((g) => g.textContent.replace(/\s+/g, ' ').trim()));
+  assert.ok(G.some((g) => /^البنون: كل الشعب شعبة أ .*شعبة ب/.test(g)), G.join(' | ')); assert.ok(G.some((g) => /^البنات: كل الشعب شعبة ب/.test(g)), G.join(' | '));
+  await t.check('#tsecs [data-g="بنين"]');
+  assert.deepStrictEqual(await t.$$eval('#tsecs input[value]:checked', (l) => l.map((x) => x.value)), ['بنين|أ', 'بنين|ب']);
+  assert.strictEqual(await overflow(t), null);
+});
+
+U('التحضير: الأستاذ يختار موضوعه ويكتب ملاحظة، والطالب يجد رابط شرح الموضوع قبل أسئلته', async (env) => {
+  const { st } = await sendTask(env, 'prep', async (t) => { await t.check('#ttp input >> nth=1'); await t.fill('#tnote', 'اقرأه قبل الحصة'); });
+  const T = st.tasks[0]; assert.strictEqual(T.kind, 'prep'); assert.strictEqual(T.topic.ch, 1); assert.ok(T.topic.t && T.topic.title); assert.strictEqual(T.note, 'اقرأه قبل الحصة');
+  assert.ok(T.items.every((x) => x.k === 'th'));
+  const s = await student(env, st); await s.go('#/home'); await s.waitForSelector('a.task.tnew'); assert.match(norm(await s.textContent('a.task.tnew')), /تحضير من الأستاذ/);
+  await s.go('#/class/t/' + T.id); await s.waitForSelector('#tstart');
+  assert.strictEqual(await s.getAttribute(`a[href^="#/topic/1/"]`, 'href'), '#/topic/1/' + encodeURIComponent(T.topic.t)); assert.match(norm(await s.textContent('.tnote')), /اقرأه قبل الحصة/);
+});
+
+U('الامتحان الوزاري التجريبي: أسئلة الوزاري ومسائله المحلولة بوقت، يكتب الطالب حله ثم يقارنه بالحل', async (env) => {
+  const { st } = await sendTask(env, 'wz', async (t) => { await t.check('#tchs input[value="2"]'); });
+  const T = st.tasks[0]; assert.strictEqual(T.kind, 'wz'); assert.strictEqual(T.min, 180);
+  assert.ok(T.items.some((x) => x.k === 'wz') && T.items.some((x) => x.k === 'th')); assert.deepStrictEqual([...new Set(T.items.map((x) => x.ch))].sort(), [1, 2]);
+  const s = await student(env, st); await s.go('#/class/t/' + T.id); await s.click('#tstart'); await s.waitForSelector('#clk');
+  await s.evaluate(() => document.querySelectorAll('.exq textarea').forEach((x) => (x.value = 'حلي'))); await s.click('#sub');
+  await s.waitForSelector('.self'); await s.$$eval('.self', (l) => l.forEach((g) => g.querySelector('button[data-s="0.5"]').click())); await s.waitForSelector('#sv.ok');
+  assert.ok((await s.$$('.wsol')).length >= 1, 'الحل الوزاري يظهر بعد التسليم'); assert.deepStrictEqual(s.errors, []);
 });

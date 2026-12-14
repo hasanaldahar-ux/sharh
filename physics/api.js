@@ -297,10 +297,10 @@
     async reachPut(o) { dcOwner(); if (!o.secs || !o.secs.length) throw new Error("اختر الشعبة"); if (!ALL.includes(o.ch)) throw new Error("الفصل غير صالح");
       const K = dcLoad(), chs = [...new Set((o.chs || []).concat(o.ch))].sort((a, b) => a - b); o.secs.forEach((x) => (K.reach[x] = { chs, ch: o.ch, t: o.t || "", title: o.title || "" })); dcSave(K); return { ok: true }; },
     async secFix(id, sec) { dcOwner(); const d = load(), u = d.users.find((x) => x.id === id && x.kind === "school"); if (!u) throw new Error("الطالب غير موجود"); u.sec_fix = sec || null; store(d); return { ok: true }; },
-    async taskPut(t) { dcOwner(); if (!["hw", "quiz", "exam"].includes(t.kind)) throw new Error("نوع الواجب غير صالح"); if (!t.secs || !t.secs.length) throw new Error("اختر الشعبة");
+    async taskPut(t) { dcOwner(); if (!["prep", "hw", "quiz", "exam", "monthly", "mid", "wz"].includes(t.kind)) throw new Error("نوع الواجب غير صالح"); if (!t.secs || !t.secs.length) throw new Error("اختر الشعبة");
       if (!t.items || !t.items.length) throw new Error("أسئلة الواجب غير صالحة"); if (!/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(t.due || "")) throw new Error("الموعد غير صالح");
-      const K = dcLoad(), id = ++K.seq; K.tasks.push({ id, kind: t.kind, title: t.title || "واجب", secs: [...new Set(t.secs)], items: t.items, min: Math.max(0, Math.min(180, t.min | 0)),
-        due_at: (t.due.replace("T", " ") + ":00").slice(0, 19), created_at: now3() }); dcSave(K); return { id }; },
+      const K = dcLoad(), id = ++K.seq; K.tasks.push({ id, kind: t.kind, title: t.title || "واجب", secs: [...new Set(t.secs)], items: t.items, min: Math.max(0, Math.min(240, t.min | 0)),
+        due_at: (t.due.replace("T", " ") + ":00").slice(0, 19), created_at: now3(), note: t.note || "", topic: t.topic || null }); dcSave(K); return { id }; },
     async taskDel(id) { dcOwner(); const K = dcLoad(); K.tasks = K.tasks.filter((t) => t.id !== +id); K.subs = K.subs.filter((x) => x.task !== +id); dcSave(K); return { ok: true }; },
     async taskList() { dcOwner(); const K = dcLoad(), by = dcBy();
       return K.tasks.slice().reverse().map((t) => { const S = K.subs.filter((x) => x.task === t.id);
@@ -388,7 +388,7 @@
   const dcSave = (K) => localStorage.setItem(DCK, JSON.stringify(K));
   const dcOwner = () => { const u = me(load()); if (!u || u.kind !== "teacher") throw new Error("للأستاذ فقط"); };
   const dcBy = () => { const by = {}; load().users.filter((u) => u.kind === "school").sort((a, b) => a.name.localeCompare(b.name, "ar")).forEach((u) => (by[secOf(u)] = by[secOf(u)] || []).push(u)); return by; };
-  const dcRow = (t) => ({ id: t.id, kind: t.kind, title: t.title, secs: t.secs, n: t.items.length, min: t.min, due_at: t.due_at, created_at: t.created_at });
+  const dcRow = (t) => ({ id: t.id, kind: t.kind, title: t.title, secs: t.secs, n: t.items.length, min: t.min, due_at: t.due_at, created_at: t.created_at, note: t.note || "", topic: t.topic || null });
   const dcSub = (x, ans) => (x ? Object.assign({ score: x.score, total: x.total, secs: x.secs, late: !!x.late, at: x.at }, ans ? { answers: x.answers || [] } : {}) : null);
   const DPK = "plat-demo-papers", dpNow = () => new Date().toISOString().slice(0, 19).replace("T", " ");
   const dpLoad = () => { let P = null; try { P = JSON.parse(localStorage.getItem(DPK) || "null"); } catch (e) {} return P || { seq: 0, from: "school", list: [] }; };

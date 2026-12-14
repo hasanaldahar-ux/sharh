@@ -144,8 +144,8 @@ function migrate5(PDO $db): void {
   if ((string) $db->query("SELECT v FROM settings WHERE k = 'schema5'")->fetchColumn() === '1') return;
   $db->exec('BEGIN IMMEDIATE');
   if (!in_array('sec_fix', array_column($db->query('PRAGMA table_info(users)')->fetchAll(), 'name'), true)) $db->exec('ALTER TABLE users ADD COLUMN sec_fix TEXT');
-  $db->exec("CREATE TABLE IF NOT EXISTS tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL CHECK (kind IN ('hw','quiz','exam')), title TEXT NOT NULL, secs TEXT NOT NULL,
-    items TEXT NOT NULL, min INTEGER NOT NULL DEFAULT 0, due_at TEXT NOT NULL, created_by INTEGER, created_at TEXT NOT NULL DEFAULT (datetime('now','+3 hours')))");
+  $db->exec("CREATE TABLE IF NOT EXISTS tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, title TEXT NOT NULL, secs TEXT NOT NULL,
+    items TEXT NOT NULL, min INTEGER NOT NULL DEFAULT 0, due_at TEXT NOT NULL, note TEXT, topic TEXT, created_by INTEGER, created_at TEXT NOT NULL DEFAULT (datetime('now','+3 hours')))");
   $db->exec("CREATE TABLE IF NOT EXISTS task_subs (task_id INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     score INTEGER NOT NULL, total INTEGER NOT NULL, secs INTEGER, answers TEXT, late INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL DEFAULT (datetime('now','+3 hours')), PRIMARY KEY (task_id, user_id))");
   $db->exec('CREATE TABLE IF NOT EXISTS sec_reach (sec TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL)');
@@ -325,9 +325,12 @@ function task_items($items): array {
   $res = []; foreach ($items as $x) { $k = ($x['k'] ?? '') . '|' . ($x['ch'] ?? '') . '|' . ($x['id'] ?? ''); $res[] = array_shift($byKey[$k]); }
   return $res;
 }
+// أنواع ما يرسله الأستاذ: prep تحضير (يقرأ الطالب شرح الموضوع ثم يجيب أسئلة قصيرة)، hw واجب يومي، quiz أسئلة يومية (اختيار من متعدد)،
+// وامتحان: exam يومي، monthly شهري، mid نصف السنة، wz وزاري تجريبي (أسئلة الوزاري ومسائله المحلولة)
+const TASK_KINDS = ['prep', 'hw', 'quiz', 'exam', 'monthly', 'mid', 'wz'];
 function task_row(array $t): array {
   return ['id' => (int) $t['id'], 'kind' => $t['kind'], 'title' => $t['title'], 'secs' => json_decode($t['secs'], true), 'n' => count(json_decode($t['items'], true)),
-    'min' => (int) $t['min'], 'due_at' => $t['due_at'], 'created_at' => $t['created_at']];
+    'min' => (int) $t['min'], 'due_at' => $t['due_at'], 'created_at' => $t['created_at'], 'note' => (string) ($t['note'] ?? ''), 'topic' => $t['topic'] ? json_decode($t['topic'], true) : null];
 }
 function sub_row(?array $s, bool $answers = false): ?array {
   if (!$s) return null;
@@ -741,16 +744,19 @@ try {
       if (!q("UPDATE users SET sec_fix = ? WHERE id = ? AND kind = 'school'", [$sec ?: null, $id])->rowCount()) fail('الطالب غير موجود', 404);
       audit($me, 'sec_fix', "$id $sec"); out(['ok' => true]);
     }
-    case 'task_put': { // الأستاذ يرسل واجباً: hw واجب يومي، quiz أسئلة يومية (اختيار من متعدد)، exam امتحان يومي بوقت
-      $me = owner(); $kind = $s('kind', 6); if (!in_array($kind, ['hw', 'quiz', 'exam'], true)) fail('نوع الواجب غير صالح');
+    case 'task_put': { // الأستاذ يرسل إلى الشعب: تحضير أو واجب أو أسئلة يومية أو امتحان (TASK_KINDS)
+      $me = owner(); $kind = $s('kind', 8); if (!in_array($kind, TASK_KINDS, true)) fail('نوع الواجب غير صالح');
+      $tp = $in['topic'] ?? null; $topic = null; // موضوع التحضير: {ch, t, title}
+      if ($tp !== null) { if (!is_array($tp) || !in_array($tp['ch'] ?? 0, ALL_CH, true) || !preg_match('/^[0-9A-Za-z-]{1,12}$/', (string) ($tp['t'] ?? ''))) fail('الموضوع غير صالح');
+        $topic = json_encode(['ch' => $tp['ch'], 't' => (string) $tp['t'], 'title' => mb_substr((string) ($tp['title'] ?? ''), 0, 160)], JSON_UNESCAPED_UNICODE); }
       $secs = $in['secs'] ?? null; if (!is_array($secs) || !$secs || count($secs) > 40) fail('اختر الشعبة');
       foreach ($secs as $x) if (!is_string($x) || !sec_ok($x)) fail('الشعبة غير صالحة');
       $items = task_items($in['items'] ?? null);
       $due = $s('due', 20); if (!preg_match('/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?$/', $due) || strtotime($due) === false) fail('الموعد غير صالح');
       $due = date('Y-m-d H:i:s', strtotime(str_replace('T', ' ', $due)));
       $title = $s('title', 120) ?: 'واجب';
-      q('INSERT INTO tasks (kind, title, secs, items, min, due_at, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)', [$kind, $title, json_encode(array_values(array_unique($secs)), JSON_UNESCAPED_UNICODE),
-        json_encode($items, JSON_UNESCAPED_UNICODE), max(0, min(180, (int) ($in['min'] ?? 0))), $due, $me['id']]);
+      q('INSERT INTO tasks (kind, title, secs, items, min, due_at, created_by, note, topic) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', [$kind, $title, json_encode(array_values(array_unique($secs)), JSON_UNESCAPED_UNICODE),
+        json_encode($items, JSON_UNESCAPED_UNICODE), max(0, min(240, (int) ($in['min'] ?? 0))), $due, $me['id'], $s('note', 400) ?: null, $topic]);
       $id = (int) db()->lastInsertId(); audit($me, 'task_put', "$id $title"); out(['id' => $id]);
     }
     case 'task_del': { $me = owner(); $id = (int) ($in['id'] ?? 0); q('DELETE FROM task_subs WHERE task_id = ?', [$id]); q('DELETE FROM tasks WHERE id = ?', [$id]); audit($me, 'task_del', (string) $id); out(['ok' => true]); }
