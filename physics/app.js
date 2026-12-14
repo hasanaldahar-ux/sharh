@@ -106,7 +106,7 @@
     const u = A.user();
     if (SOLO) { const br = $(".brand"); if (br) br.setAttribute("href", SOLOHOME); $("#who").innerHTML = '<button id="solox" class="btn ghost">🏠 الرئيسية</button>'; $("#solox").onclick = () => { if (window.opener && !window.opener.closed) { try { window.opener.focus(); } catch (_) {} window.close(); } else location.href = "../../" + encodeURI("منصة الفيزياء.html"); }; return; }
     $("#demo").hidden = true; // ملاحظة الوضع التجريبي تظهر في «حسابي» فقط
-    if (A.mode === "classroom") { $("#who").innerHTML = '<span class="small">نسخة الصف</span> <a id="upd" class="btn ghost" href="#/update">⟳ تحديث</a>'; return; }
+    if (A.mode === "classroom") { $("#who").innerHTML = '<span class="small">نسخة الصف</span>'; return; }
     $("#who").innerHTML = u ? esc(u.kind === "teacher" ? "الأستاذ" : u.kind === "guest" ? "زائر" : u.name.split(" ")[0]) + ' <button id="out">خروج</button>' : "";
     let gs = $("#gstrip");
     if (u && u.kind === "guest") {

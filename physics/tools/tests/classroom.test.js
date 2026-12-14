@@ -23,17 +23,19 @@ const built = () => { if (!OUT) { OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'k
 async function cls(env, reply) {
   const pg = await env.page({ user: null }); const out = built();
   await pg.context().route(RAW + '*', (r) => (reply ? r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify(reply) }) : r.abort()));
-  await pg.goto('file://' + out + '/index.html#/home'); await pg.waitForSelector('#upd'); return pg;
+  await pg.goto('file://' + out + '/index.html#/home'); await pg.waitForSelector('#who .small'); return pg;
 }
 const myV = () => fs.readFileSync(path.join(built(), 'classroom-ver.js'), 'utf8').match(/"([0-9a-f]+)"/)[1];
 
-uitest('نسخة الصف: زر «تحديث» في أعلى الشاشة يكشف النسخة الجديدة على الموقع', async (env) => {
-  const pg = await cls(env, { v: '0000000000', files: [] }); await pg.click('#upd'); await pg.waitForSelector('#updc b');
+const openUpd = (pg) => pg.evaluate(() => (location.hash = '#/update'));
+uitest('نسخة الصف: لا زر «تحديث» في أعلى الشاشة (التحديث صامت)، وصفحة الفحص تكشف النسخة الجديدة', async (env) => {
+  const pg = await cls(env, { v: '0000000000', files: [] }); assert.strictEqual(!!(await pg.$('#upd')), false, 'الزر محذوف');
+  assert.match(norm(await pg.textContent('#who')), /نسخة الصف/); await openUpd(pg); await pg.waitForSelector('#updc b');
   assert.match(norm(await pg.textContent('#updc')), /يوجد تحديث جديد/); assert.deepStrictEqual(pg.errors, []);
 });
 uitest('نسخة الصف: «لديك آخر نسخة» حين تطابق نسخة الموقع، و«لا يوجد اتصال» بلا إنترنت', async (env) => {
-  let pg = await cls(env, { v: myV(), files: [] }); await pg.click('#upd'); await pg.waitForSelector('#updc b'); assert.match(norm(await pg.textContent('#updc')), /لديك آخر نسخة/);
-  pg = await cls(env, null); await pg.click('#upd'); await pg.waitForSelector('#updc b'); assert.match(norm(await pg.textContent('#updc')), /لا يوجد اتصال بالإنترنت/);
+  let pg = await cls(env, { v: myV(), files: [] }); await openUpd(pg); await pg.waitForSelector('#updc b'); assert.match(norm(await pg.textContent('#updc')), /لديك آخر نسخة/);
+  pg = await cls(env, null); await openUpd(pg); await pg.waitForSelector('#updc b'); assert.match(norm(await pg.textContent('#updc')), /لا يوجد اتصال بالإنترنت/);
   await pg.goto('file://' + built() + '/index.html#/reach'); await pg.waitForSelector('.rchs a'); assert.deepStrictEqual(pg.errors, []);
 });
 
