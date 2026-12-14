@@ -1,3 +1,5 @@
+// داخل منصة «كنز الفيزياء» (/physics/app/sw.js) يعمل حافظ المنصة المشفّر نفسه (physics/sw.js)، وخارجها حافظ الملزمة العام أدناه
+if (/\/physics\/app\/sw\.js$/.test(self.location.pathname)) importScripts('../sw.js'); else {
 // offline cache for the interactive malzama (cache as you browse; refresh in background)
 const C = 'malzama-v7';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html', './manifest.webmanifest', './icon-192.png']))); });
@@ -21,3 +23,4 @@ self.addEventListener('fetch', e => {
     catch (err) { const hit = await c.match(r, { ignoreSearch: true }); if (hit) return hit; throw err; }
   }));
 });
+}

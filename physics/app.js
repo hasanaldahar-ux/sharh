@@ -2191,6 +2191,39 @@
     }));
   }
 
+  /* ------------------------- الحفظ في الهاتف ------------------------- */
+  // sw.js يحفظ ملفات المنصة والملزمة في ذاكرة التطبيق مشفّرة بمفتاح حساب الطالب، فتفتح فوراً وبلا إنترنت (الإنترنت الضعيف).
+  // هنا: تسجيل sw.js، وجلب المفتاح من الخادم مرة لكل حساب وحفظه مفتاحاً لا يُستخرج، ومسح المفتاح والملفات عند الخروج أو تغيّر الحساب.
+  // الزائر ونسخة الصف بلا حفظ. الفحوص: tools/tests/offline.test.js
+  const OFF = !!(A.ckey && "serviceWorker" in navigator && window.indexedDB && window.crypto && crypto.subtle && /^https?:$/.test(location.protocol));
+  const offDb = () => new Promise((ok, no) => { const r = indexedDB.open("kanz-off", 1); r.onupgradeneeded = () => r.result.createObjectStore("k"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const offTx = async (fn) => { const db = await offDb(); try { return await new Promise((ok, no) => { const t = db.transaction("k", "readwrite"), q = fn(t.objectStore("k")); t.oncomplete = () => ok(q && q.result); t.onerror = () => no(t.error); }); } finally { db.close(); } };
+  const offTell = () => { try { navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage({ t: "key" }); } catch (e) {} };
+  async function offClear() {
+    if (!OFF) return; offUid = null;
+    try { await offTx((s) => s.delete("key")); } catch (e) {} offTell();
+    try { await caches.delete("kanz-enc"); await caches.delete("malzama-v7"); } catch (e) {}
+  }
+  let offUid = null, offBusy = false;
+  async function offSync() {
+    if (!OFF || offBusy) return; const u = A.user(), id = u && u.kind !== "guest" ? String(u.id) : null;
+    if (id && id === offUid) return; offBusy = true;
+    try {
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
+      const cur = await offTx((s) => s.get("key")).catch(() => null);
+      if (!id) { if (cur) await offClear(); return; }
+      if (cur && cur.uid !== id) await offClear();
+      if (!cur || cur.uid !== id) {
+        const j = await A.ckey(); const raw = Uint8Array.from(atob(j.k), (ch) => ch.charCodeAt(0));
+        const key = await crypto.subtle.importKey("raw", raw, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+        await offTx((s) => s.put({ uid: id, key }, "key")); offTell();
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      }
+      offUid = id; window.__kanzOff = "ready";
+    } catch (e) {} finally { offBusy = false; }
+  }
+  if (OFF) { const so = A.signOut; A.signOut = async function (...a) { await offClear(); return so.apply(A, a); }; }
+
   /* ------------------------- التحديث التلقائي ------------------------- */
   // كل نشر يكتب بصمة جديدة في index.html وver.json (tools/stamp.js). الصفحة تسأل الخادم عن بصمته، فإن اختلفت عن بصمتها
   // (ملفات قديمة حفظها المتصفح، أو صفحة تُركت مفتوحة) تُعاد الصفحة وحدها، مرة واحدة لكل نسخة، وفي لحظة لا يضيع فيها شيء:
@@ -2217,7 +2250,7 @@
       try { if (A.user()) await A.signOut(); await A.sso(t); sessionStorage.removeItem("afterLogin"); if (!/^#\/(c|room|home|quiz|ch|topic|practice|prob|lab|path|train|exams|me)\b/.test(location.hash)) location.hash = "#/home"; }
       catch (e) { view.innerHTML = `<div class="card"><p class="err">${esc(e.message)}</p><a class="btn" href="#/login">الدخول برقم الهاتف</a></div>`; return; } }
     if (!force && updApply()) return; // نسخة أحدث على الخادم: هذه لحظة انتقال، فتُعاد الصفحة بها
-    updCheck();
+    updCheck(); offSync();
     if (view._cleanup) { view._cleanup(); view._cleanup = null; }
     document.querySelectorAll(".figbox").forEach((x) => x.click()); // الرسم المكبّر لا يبقى فوق صفحة أخرى
     const h = location.hash || "#/";

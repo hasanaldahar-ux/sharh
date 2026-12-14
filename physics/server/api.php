@@ -171,6 +171,12 @@ const SRCS = ['direct', 'card', 'challenge', 'room', 'invite', 'qr', 'umaraa', '
 // رمز الدعوة: رقم الحساب بصيغة قصيرة (لا يكشف شيئاً، ويُعرف به من دعا من)
 function ref_code(int $id): string { return 'f' . base_convert((string) ($id * 7 + 1000), 10, 36); }
 function ref_id(string $c): ?int { if (!preg_match('/^f([0-9a-z]{1,10})$/', strtolower($c), $m)) return null; $n = (int) base_convert($m[1], 36, 10) - 1000; return $n > 0 && $n % 7 === 0 ? intdiv($n, 7) : null; }
+function ckey_secret(): string {
+  $v = (string) (row("SELECT v FROM settings WHERE k = 'ckey_secret'")['v'] ?? '');
+  if ($v !== '') return $v;
+  q("INSERT INTO settings (k, v) VALUES ('ckey_secret', ?) ON CONFLICT(k) DO NOTHING", [bin2hex(random_bytes(32))]);
+  return (string) row("SELECT v FROM settings WHERE k = 'ckey_secret'")['v'];
+}
 function q(string $sql, array $p = []): PDOStatement { $s = db()->prepare($sql); $s->execute($p); return $s; }
 function row(string $sql, array $p = []) { return q($sql, $p)->fetch() ?: null; }
 function rows(string $sql, array $p = []): array { return q($sql, $p)->fetchAll(); }
@@ -592,6 +598,8 @@ try {
     }
     case 'signout': { $t = bearer(); if ($t) q('DELETE FROM sessions WHERE token = ?', [hash('sha256', $t)]); out(['ok' => true]); }
     case 'me': out(public_user(me()));
+    // مفتاح تشفير نسخة الهاتف (sw.js): ثابت لكل حساب، مشتق من سر في قاعدة البيانات. المتصفح يحفظه مفتاحاً لا يُستخرج
+    case 'ckey': { $u = me(); out(['k' => base64_encode(hash_hmac('sha256', 'ckey|' . $u['id'], ckey_secret(), true))]); }
     case 'chapters': out(my_chapters(me()));
 
     case 'redeem': {
