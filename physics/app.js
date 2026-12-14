@@ -310,7 +310,7 @@
     }
     n.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.k === cur));
   }
-  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", wz: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", paper: "train", papers: "train", marking: "me", placement: "home", me: "me", activate: "me", teacher: "me", today: "home", class: "home", reach: "home", update: "home", room: "train" };
+  const NAVOF = { home: "home", path: "path", hwpath: "path", ch: "path", topic: "path", practice: "train", wz: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", paper: "train", papers: "train", marking: "me", placement: "home", me: "me", activate: "me", teacher: "me", today: "home", class: "home", reach: "home", update: "home", room: "train" };
 
   // التقدم محفوظ في الجهاز لكل حساب: أيام النشاط، مستوى كل سؤال، صندوق البطاقات، الأخطاء، آخر موضوع
   const day = (d) => (d || new Date()).toISOString().slice(0, 10);
@@ -367,7 +367,7 @@
   // صفحة الملف لصفحة الفصل المطبوعة k = بداية الفصل + ١ (صفحة الشعار) + k
   const HWB = { 1: ["h1", 3], 2: ["h1", 59], 3: ["h1", 101], 4: ["h1", 155], 5: ["h2", 3], 6: ["h2", 25], 7: ["h2", 65], 8: ["h2", 79], 9: ["h2", 99] };
   const hwBook = (ch, k) => { const b = HWB[ch]; return A.mode === "classroom" || !b ? null : (C.bookBase || "app/") + "hw/?book=" + b[0] + "&p=" + (k ? b[1] + 1 + k : b[1]); };
-  const hwBookA = (ch) => { const u = hwBook(ch); return u ? `<a class="hwb" href="${u}">${IC.book}ملزمة الواجبات</a>` : ""; };
+  const hwBookA = (ch) => (hwBook(ch) ? `<a class="hwb" href="#/hwpath/${ch}">${IC.book}ملزمة الواجبات</a>` : ""); // مسار واجبات الفصل (#/hwpath/N)
   const hwA = (hw) => `<a href="${hw}"${/^https?:/.test(hw) ? ' target="_blank" rel="noopener"' : ""}>${IC.pen}الواجبات</a>`;
   function setLast(o) { const p = prog(); p.last = o; saveP(p); }
   async function chapterPct(p, ch) { try { const b = await bankOf(ch); const ts = b.topics.map((t) => topicLv(p, b, t.num)).filter((x) => x.n); return ts.length ? Math.round(ts.reduce((s, x) => s + x.pct, 0) / ts.length) : 0; } catch (e) { return 0; } }
@@ -554,9 +554,34 @@
     const [idx, open] = await Promise.all([index(), A.chapters()]); const p = prog();
     const pcts = await Promise.all(idx.map((c) => (open.includes(c.ch) ? chapterPct(p, c.ch) : 0)));
     const cur = idx.findIndex((c, i) => open.includes(c.ch) && pcts[i] < 75);
-    view.innerHTML = `<h1>المسار</h1>${A.mode === "classroom" ? "" : `<div class="hwbks">${[["h1", "الجزء الأول", "الفصول ١ إلى ٤"], ["h2", "الجزء الثاني", "الفصول ٥ إلى ٩"]].map(([b, t, sub]) => `<a class="hwbk" href="${C.bookBase || "app/"}hw/?book=${b}">${IC.book}<span><small>ملزمة الواجبات</small><b>${t}</b><small>${sub}</small></span></a>`).join("")}</div>`}<p class="mute">الفصول التسعة بالترتيب. افتح الفصل لترى مواضيعه.</p>
+    view.innerHTML = `<h1>المسار</h1>${A.mode === "classroom" ? "" : `<a class="hwpath" href="#/hwpath">${IC.pen}<span><b>مسار الواجبات</b><small>ملزمة الواجبات بالفصول والمواضيع: القوانين، المسائل المحلولة، حل الواجبات</small></span></a><div class="hwbks">${[["h1", "الجزء الأول", "الفصول ١ إلى ٤"], ["h2", "الجزء الثاني", "الفصول ٥ إلى ٩"]].map(([b, t, sub]) => `<a class="hwbk" href="${C.bookBase || "app/"}hw/?book=${b}">${IC.book}<span><small>ملزمة الواجبات</small><b>${t}</b><small>${sub}</small></span></a>`).join("")}</div>`}<p class="mute">الفصول التسعة بالترتيب. افتح الفصل لترى مواضيعه.</p>
       <div class="path">${idx.map((c, i) => { const lock = !open.includes(c.ch), lv = Math.min(4, Math.floor(pcts[i] / 25));
         return `<a class="pn l${lv}${i === cur ? " cur" : ""}" href="${lock ? "#/activate" : "#/ch/" + c.ch}"><span class="dot">${lock ? IC.lock : ar(c.ch)}</span><span class="tx"><b>${esc(c.title)}</b><small>${lock ? "يُفتح بالكارت" : ar(pcts[i]) + "٪ إتقان"}</small></span></a>`; }).join("")}</div>`;
+  }
+
+  /* ------------------------- مسار الواجبات ------------------------- */
+  // ملزمة الواجبات بالفصول (#/hwpath)، ثم مواضيع الفصل كما في فهرس الملزمة (#/hwpath/N) وصفحات كل موضوع بأنواعها.
+  // الخريطة content/hwmap.json (tools/build_hwmap.js): pages [الصفحة، الموضوع، النوع، العنوان]، tt [عنوان الموضوع، صفحته في PDF]
+  const HWK = [["law", "القوانين وطريقة الحل"], ["ex", "المسائل المحلولة"], ["hw", "حل الواجبات"]];
+  async function pageHwPath(ch) {
+    if (!hwBook(1)) return go("#/path");
+    const [idx, open, M] = await Promise.all([index(), A.chapters(), API.hwmap()]);
+    if (!ch) {
+      view.innerHTML = `<p><a href="#/path">→ المسار</a></p><h1>مسار الواجبات</h1><p class="mute">اختر الفصل، ثم الموضوع، ثم الصفحة: تُفتح في ملزمة الواجبات على رقمها، ومع كل صفحة شرحها الصوتي.</p>
+        <div class="path">${idx.map((c) => { const m = M[c.ch] || { pages: [], tt: [] }, lock = !open.includes(c.ch);
+          return `<a class="pn hwch" href="${lock ? "#/activate" : "#/hwpath/" + c.ch}"><span class="dot">${lock ? IC.lock : ar(c.ch)}</span><span class="tx"><b>${esc(c.title)}</b><small>${lock ? "يُفتح بالكارت" : ar((m.tt || []).length) + " مواضيع، " + ar(m.pages.length) + " صفحة"}</small></span></a>`; }).join("")}</div>
+        <div class="hwbks">${[["h1", "الجزء الأول", "الفصول ١ إلى ٤"], ["h2", "الجزء الثاني", "الفصول ٥ إلى ٩"]].map(([b, t, sub]) => `<a class="hwbk" href="${C.bookBase || "app/"}hw/?book=${b}">${IC.book}<span><small>الملزمة كاملة</small><b>${t}</b><small>${sub}</small></span></a>`).join("")}</div>`;
+      return;
+    }
+    const c = idx.find((x) => x.ch === ch), m = M[ch]; if (!c || !m) return go("#/hwpath");
+    if (!open.includes(ch)) return go("#/activate");
+    const ex = (k) => hwPage(ch, k);
+    view.innerHTML = `<p><a href="#/hwpath">→ مسار الواجبات</a></p><p class="mute small" style="margin:0">${chN(ch)} · ملزمة الواجبات</p><h1>${esc(c.title)}</h1>
+      <div class="acts"><a class="hwall" href="${hwBook(ch)}">${IC.book}الفصل في الملزمة</a><a href="#/ch/${ch}">${IC.qmark}مواضيع الشرح</a></div>
+      ${(m.tt || []).map(([t, pdf], i) => { const ps = m.pages.filter((p) => p[1] === i + 1);
+        return `<section class="card hwtp"><div class="hwh"><span class="dot">${ar(i + 1)}</span><div><small class="mute">الموضوع ${ORD[i + 1] || ar(i + 1)}</small><b>${esc(t)}</b></div></div>
+          <a class="btn block tpopen" href="${C.bookBase || "app/"}hw/?book=${HWB[ch][0]}&p=${pdf}">افتح الموضوع في الملزمة</a>
+          ${HWK.map(([k, kt]) => { const l = ps.filter((p) => p[2] === k); return l.length ? `<h3 class="hwk k-${k}">${kt}</h3><ul class="hwpgs">${l.map((p) => `<li><a class="hwpg" href="${hwBook(ch, p[0])}"><bdi class="pgn">ص ${ar(p[0])}</bdi><span>${esc(p[3])}</span></a>${ex(p[0]) ? `<a class="hwex" href="${ex(p[0])}" target="_blank" rel="noopener" title="شرح الصفحة الصوتي">الشرح</a>` : ""}</li>`).join("")}</ul>` : ""; }).join("")}</section>`; }).join("")}`;
   }
 
   async function pageChapter(ch) {
@@ -2220,6 +2245,7 @@
           if (A.mode !== "classroom" && uu.kind !== "teacher" && uu.kind !== "guest" && !pp.place && pp.placeSkip !== day()) return go("#/placement");
           return await pageHome(); }
         case "path": return await pagePath();
+        case "hwpath": return await pageHwPath(+parts[1] || 0);
         case "ch": return await pageChapter(+parts[1]);
         case "topic": return await pageTopic(+parts[1], P2);
         case "practice": return await pagePractice(P1, P2);

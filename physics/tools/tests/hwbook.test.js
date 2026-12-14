@@ -5,12 +5,12 @@ const { norm } = require('./helpers.js');
 const U = (name, fn) => uitest('ملزمة الواجبات: ' + name, fn);
 const hrefs = (pg, sel) => pg.$$eval(sel, (l) => l.map((a) => a.getAttribute('href')));
 
-U('في «المسار» بطاقتان للجزأين، وفي صفحة الفصل زر يفتح الملزمة على أول صفحة منه', async (env) => {
+U('في «المسار» بطاقتان للجزأين، وفي صفحة الفصل زر يفتح مسار واجبات الفصل', async (env) => {
   const pg = await env.page(); await pg.go('#/path'); await pg.waitForSelector('a.hwbk');
   assert.deepStrictEqual(await hrefs(pg, 'a.hwbk'), ['app/hw/?book=h1', 'app/hw/?book=h2']);
   assert.match(norm(await pg.textContent('#view')), /ملزمة الواجبات/);
-  await pg.go('#/ch/2'); await pg.waitForSelector('.acts a.hwb'); assert.strictEqual(await pg.getAttribute('.acts a.hwb', 'href'), 'app/hw/?book=h1&p=59');
-  await pg.go('#/ch/6'); await pg.waitForSelector('.acts a.hwb'); assert.strictEqual(await pg.getAttribute('.acts a.hwb', 'href'), 'app/hw/?book=h2&p=25');
+  await pg.go('#/ch/2'); await pg.waitForSelector('.acts a.hwb'); assert.strictEqual(await pg.getAttribute('.acts a.hwb', 'href'), '#/hwpath/2');
+  await pg.go('#/ch/6'); await pg.waitForSelector('.acts a.hwb'); assert.strictEqual(await pg.getAttribute('.acts a.hwb', 'href'), '#/hwpath/6');
   assert.match(norm(await pg.textContent('.acts a.hwb')), /ملزمة الواجبات/); assert.deepStrictEqual(pg.errors, []);
 });
 

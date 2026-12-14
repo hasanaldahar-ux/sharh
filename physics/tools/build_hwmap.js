@@ -3,7 +3,8 @@
 // هذا الملف يقرأ عنوان كل صفحة (h1) فيعرف موضوعها ونوعها، ويربط كل درس من دروس الملزمة (رقمه في بنك الأسئلة، مثل 5-2)
 // بمواضيع المسائل التي تخصه (TOPICS أدناه، مكتوبة باليد لأن عناوين الملزمتين مختلفة). المسائل الوزارية (content/wz) تُنسب
 // إلى الدرس بصفحتها pg. يكتب physics/content/hwmap.json:
-//   { "<الفصل>": { pages: [[الصفحة، رقم موضوع المسائل، النوع law|ex|hw، العنوان]...], topics: { "<الدرس>": [أرقام مواضيع المسائل] } } }
+//   { "<الفصل>": { pages: [[الصفحة، رقم موضوع المسائل، النوع law|ex|hw، العنوان]...], topics: { "<الدرس>": [أرقام مواضيع المسائل] },
+//                  tt: [[عنوان موضوع المسائل، صفحته في ملف PDF]...] } }   (tt من فهرس الملزمة نفسها في app/hw/index.html، لـ«مسار الواجبات»)
 //   النوع: law قوانين وطريقة الحل والتنبيهات، ex المسائل المحلولة (أمثلة الكتاب)، hw حل الواجبات (مسائل الكتاب)
 //   node physics/tools/build_hwmap.js        يكتب الملف   |   --check يتحقق فقط ويخرج بالرمز ١ إن كان قديماً
 const fs = require('fs'), path = require('path');
@@ -21,9 +22,16 @@ const TOPICS = {
   9: { '2-9': [1], '3-9': [2], '4-9': [3], '5-9': [3], '6-9': [3] },
 };
 const ORDN = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'];
+// فهرس ملزمتي الواجبات كما يعرضه تطبيق القلم (app/hw/index.html): مواضيع كل فصل بعناوينها وصفحاتها في ملف PDF
+function toc() {
+  const s = fs.readFileSync(path.join(ROOT, 'app', 'hw', 'index.html'), 'utf8'), out = {};
+  const re = /"id":"(h[12])".*?"toc":(\{"chapters":\[.*?\],"topics":\[.*?\]\})/g; let m;
+  while ((m = re.exec(s))) for (const t of JSON.parse(m[2]).topics) (out[t.ch] = out[t.ch] || []).push([t.title, t.page]);
+  return out;
+}
 const kindOf = (t) => (/واجب/.test(t) ? 'hw' : /محلول/.test(t) ? 'ex' : 'law');
 function build() {
-  const out = {};
+  const out = {}, T = toc();
   for (let ch = 1; ch <= 9; ch++) {
     const dir = path.join(ROOT, 'w' + ch); if (!fs.existsSync(dir)) continue;
     const pages = []; let cur = 0;
@@ -36,7 +44,8 @@ function build() {
     }
     const max = Math.max(...pages.map((x) => x[1]));
     for (const [k, l] of Object.entries(TOPICS[ch] || {})) for (const n of l) if (n > max) throw new Error('الفصل ' + ch + ': الدرس ' + k + ' يشير إلى موضوع مسائل غير موجود ' + n);
-    out[ch] = { pages, topics: TOPICS[ch] || {} };
+    const tt = T[ch] || []; if (tt.length !== max) throw new Error('الفصل ' + ch + ': مواضيع الفهرس ' + tt.length + ' ومواضيع الصفحات ' + max);
+    out[ch] = { pages, topics: TOPICS[ch] || {}, tt };
   }
   return JSON.stringify(out) + '\n';
 }
