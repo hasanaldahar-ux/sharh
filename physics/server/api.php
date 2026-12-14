@@ -96,7 +96,7 @@ function db(): PDO {
 // الترحيل إلى البنية ٢: دور لكل حساب (owner/teacher/student)، مواد السادس العلمي، والفترة المجانية. يُنفَّذ مرة واحدة ولا يحذف شيئاً.
 const SUBJECTS = ['الفيزياء', 'الكيمياء', 'الأحياء', 'الرياضيات', 'اللغة العربية', 'اللغة الإنكليزية', 'التربية الإسلامية'];
 function migrate(PDO $db): void {
-  migrate3($db); migrate4($db); migrate5($db);
+  migrate3($db); migrate4($db); migrate5($db); migrate6($db);
   $done = fn() => (int) $db->query("SELECT v FROM settings WHERE k = 'schema'")->fetchColumn() >= 2;
   if ($done()) return;
   $db->exec('BEGIN IMMEDIATE'); // طلب واحد فقط يرحّل؛ والبقية تنتظر ثم تجد الترحيل منجزاً
@@ -152,8 +152,22 @@ function migrate5(PDO $db): void {
   $db->exec("INSERT INTO settings (k, v) VALUES ('schema5', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
   $db->exec('COMMIT');
 }
+// البنية ٦ (المسابقة المباشرة): غرفة حتى عشرة طلاب يجيبون الأسئلة نفسها في الوقت نفسه، كلٌّ من جهازه.
+// الأوقات بالثواني (microtime). qs: [[الفصل, رقم السؤال في content/chN.json]]. الساعة: cur رقم السؤال الحالي، cur_at بدايته، all_at لحظة أجاب الجميع
+// من يدخل بعد بدء المسابقة (late) يلعب الأسئلة نفسها وحده بساعته الخاصة في room_players
+function migrate6(PDO $db): void {
+  if ((string) $db->query("SELECT v FROM settings WHERE k = 'schema6'")->fetchColumn() === '1') return;
+  $db->exec('BEGIN IMMEDIATE');
+  $db->exec("CREATE TABLE IF NOT EXISTS rooms (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, owner INTEGER NOT NULL, chs TEXT NOT NULL, n INTEGER NOT NULL, secs INTEGER NOT NULL,
+    qs TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'wait', cur INTEGER NOT NULL DEFAULT 0, cur_at REAL, all_at REAL, next TEXT, created REAL NOT NULL)");
+  $db->exec('CREATE INDEX IF NOT EXISTS rooms_code ON rooms(code, created)');
+  $db->exec("CREATE TABLE IF NOT EXISTS room_players (room INTEGER NOT NULL REFERENCES rooms(id) ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    score INTEGER NOT NULL DEFAULT 0, ans TEXT NOT NULL DEFAULT '{}', late INTEGER NOT NULL DEFAULT 0, cur INTEGER, cur_at REAL, all_at REAL, joined REAL NOT NULL, PRIMARY KEY (room, user_id))");
+  $db->exec("INSERT INTO settings (k, v) VALUES ('schema6', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
+  $db->exec('COMMIT');
+}
 const GOVS = ['بغداد', 'البصرة', 'نينوى', 'أربيل', 'النجف', 'كربلاء', 'بابل', 'ذي قار', 'ميسان', 'واسط', 'الديوانية', 'المثنى', 'الأنبار', 'صلاح الدين', 'ديالى', 'كركوك', 'السليمانية', 'دهوك', 'حلبجة', 'خارج العراق'];
-const SRCS = ['direct', 'card', 'challenge', 'invite', 'qr', 'umaraa', 'g_teacher', 'g_parent', 'g_student']; // g_*: زائر بلا حساب (مدرّس، ولي أمر، طالب)
+const SRCS = ['direct', 'card', 'challenge', 'room', 'invite', 'qr', 'umaraa', 'g_teacher', 'g_parent', 'g_student']; // g_*: زائر بلا حساب (مدرّس، ولي أمر، طالب)
 // رمز الدعوة: رقم الحساب بصيغة قصيرة (لا يكشف شيئاً، ويُعرف به من دعا من)
 function ref_code(int $id): string { return 'f' . base_convert((string) ($id * 7 + 1000), 10, 36); }
 function ref_id(string $c): ?int { if (!preg_match('/^f([0-9a-z]{1,10})$/', strtolower($c), $m)) return null; $n = (int) base_convert($m[1], 36, 10) - 1000; return $n > 0 && $n % 7 === 0 ? intdiv($n, 7) : null; }
@@ -343,6 +357,88 @@ function task_mine(int $id, array $u): array {
   if (!$t || !$sec || !in_array($sec, json_decode($t['secs'], true), true)) fail('الواجب غير موجود', 404);
   return $t;
 }
+
+/* ------------------------------ المسابقة المباشرة ------------------------------ */
+const ROOM_MAX = 10, ROOM_LATE_MAX = 30, ROOM_HOURS = 1, ROOM_COUNT = 3, ROOM_REVEAL = 4;
+function room_mcq(int $ch): array { // أسئلة الاختيار من محتوى الفصل (المرفوع إلى مجلد البيانات أولاً، وإلا ملف المستودع)
+  static $c = []; if (isset($c[$ch])) return $c[$ch];
+  $f = data_dir() . "/content/ch$ch/quiz.json"; if (!is_file($f)) $f = __DIR__ . "/../content/ch$ch.json";
+  $j = is_file($f) ? json_decode((string) file_get_contents($f), true) : null; return $c[$ch] = is_array($j['mcq'] ?? null) ? $j['mcq'] : [];
+}
+function room_get(string $code): array {
+  $r = row("SELECT * FROM rooms WHERE code = ? AND created > ? ORDER BY id DESC LIMIT 1", [preg_replace('/\D/', '', latin($code)), microtime(true) - ROOM_HOURS * 3600]);
+  if (!$r) fail('هذه الغرفة غير موجودة أو انتهت مدتها. اطلب من صديقك رابطاً جديداً', 404); return $r;
+}
+function room_new_code(): string {
+  for ($k = 0; $k < 50; $k++) { $c = (string) random_int(1000, 9999); if (!row('SELECT 1 FROM rooms WHERE code = ? AND created > ?', [$c, microtime(true) - 24 * 3600])) return $c; }
+  fail('تعذّر إنشاء الغرفة، حاول مرة أخرى', 503);
+}
+function room_make(array $u, array $chs, int $n, int $secs): array {
+  $pool = []; foreach ($chs as $c) foreach (room_mcq($c) as $k => $x) if (is_array($x['o'] ?? null) && count($x['o']) >= 2) $pool[] = [$c, $k];
+  if (count($pool) < 3) fail('لا توجد أسئلة كافية في الفصول المختارة');
+  shuffle($pool); $qs = array_slice($pool, 0, $n);
+  q('INSERT INTO rooms (code, owner, chs, n, secs, qs, created) VALUES (?, ?, ?, ?, ?, ?, ?)', [room_new_code(), $u['id'], json_encode($chs), count($qs), $secs, json_encode($qs), microtime(true)]);
+  return row('SELECT * FROM rooms WHERE id = ?', [(int) db()->lastInsertId()]);
+}
+// يقدّم ساعة اللعب: السؤال ينتهي بانتهاء وقته أو حين يجيب الجميع، ثم يظهر الجواب ROOM_REVEAL ثوانٍ، ثم السؤال التالي
+function room_tick(array &$t, int $n, int $secs, float $now): bool {
+  $ch = false;
+  while ($t['cur_at'] !== null && $t['cur'] < $n) {
+    $rs = min((float) $t['cur_at'] + $secs, $t['all_at'] !== null ? (float) $t['all_at'] : INF);
+    if ($now < $rs + ROOM_REVEAL) break;
+    $t['cur']++; $t['cur_at'] = $rs + ROOM_REVEAL; $t['all_at'] = null; $ch = true;
+  }
+  return $ch;
+}
+function room_phase(array $t, int $n, int $secs, float $now): array { // [المرحلة، الثواني الباقية]
+  if ($t['cur_at'] === null) return ['wait', 0];
+  if ($t['cur'] >= $n) return ['done', 0];
+  $at = (float) $t['cur_at']; if ($now < $at) return ['count', $at - $now];
+  $rs = min($at + $secs, $t['all_at'] !== null ? (float) $t['all_at'] : INF);
+  return $now < $rs ? ['q', $rs - $now] : ['r', $rs + ROOM_REVEAL - $now];
+}
+function room_players(int $rid): array {
+  return rows("SELECT p.*, u.name, u.school FROM room_players p JOIN users u ON u.id = p.user_id WHERE p.room = ? ORDER BY p.joined", [$rid]);
+}
+// ساعة اللاعب: ساعة الغرفة، أو ساعته الخاصة إن دخل بعد البدء. يحفظ ما تقدّم منها
+function room_clock(array &$r, ?array &$p, float $now): array {
+  if ($p && $p['late']) { $t = ['cur' => (int) $p['cur'], 'cur_at' => $p['cur_at'] === null ? null : (float) $p['cur_at'], 'all_at' => $p['all_at'] === null ? null : (float) $p['all_at']];
+    if (room_tick($t, (int) $r['n'], (int) $r['secs'], $now)) { q('UPDATE room_players SET cur = ?, cur_at = ?, all_at = ? WHERE room = ? AND user_id = ?', [$t['cur'], $t['cur_at'], $t['all_at'], $r['id'], $p['user_id']]); $p = array_merge($p, $t); }
+    return $t; }
+  $t = ['cur' => (int) $r['cur'], 'cur_at' => $r['cur_at'] === null ? null : (float) $r['cur_at'], 'all_at' => $r['all_at'] === null ? null : (float) $r['all_at']];
+  if (room_tick($t, (int) $r['n'], (int) $r['secs'], $now)) {
+    q('UPDATE rooms SET cur = ?, cur_at = ?, all_at = ? WHERE id = ? AND cur = ?', [$t['cur'], $t['cur_at'], $t['all_at'], $r['id'], $r['cur']]);
+    $r = array_merge($r, $t);
+  }
+  if ($t['cur'] >= (int) $r['n'] && $r['state'] !== 'done') { q("UPDATE rooms SET state = 'done' WHERE id = ?", [$r['id']]); $r['state'] = 'done'; }
+  return $t;
+}
+function room_view(array $r, array $u): array {
+  $now = microtime(true); $ps = room_players((int) $r['id']); $me = null;
+  foreach ($ps as $p) if ((int) $p['user_id'] === (int) $u['id']) $me = $p;
+  $own = row('SELECT name FROM users WHERE id = ?', [$r['owner']]);
+  $base = ['code' => $r['code'], 'owner' => (int) $r['owner'] === (int) $u['id'], 'owner_name' => first_word($own['name'] ?? ''), 'chs' => json_decode($r['chs'], true),
+    'n' => (int) $r['n'], 'secs' => (int) $r['secs'], 'state' => $r['state'], 'next' => $r['next']];
+  if (!$me) return $base + ['joined' => false, 'players' => count($ps), 'full' => $r['state'] === 'wait' && count($ps) >= ROOM_MAX];
+  $t = room_clock($r, $me, $now); [$ph, $left] = room_phase($t, (int) $r['n'], (int) $r['secs'], $now);
+  $qs = json_decode($r['qs'], true); $i = min($t['cur'], (int) $r['n'] - 1); $ans = json_decode($me['ans'], true) ?: [];
+  $out = $base + ['joined' => true, 'late' => (bool) $me['late'], 'phase' => $ph, 'left' => round($left, 2), 'i' => $t['cur']];
+  if ($ph === 'q' || $ph === 'r') {
+    [$c, $k] = $qs[$t['cur']]; $x = room_mcq((int) $c)[$k] ?? ['q' => '', 'o' => []];
+    $out['q'] = ['ch' => (int) $c, 'q' => $x['q'], 'o' => $x['o'], 'fig' => $x['fig'] ?? []];
+    if ($ph === 'r') { $out['q']['a'] = (int) $x['a']; $out['q']['why'] = $x['why'] ?? ''; }
+    $my = $ans[(string) $t['cur']] ?? null; if ($my) $out['my'] = $ph === 'r' ? $my : ['k' => $my['k']];
+  }
+  $out['players'] = array_map(function ($p) use ($u, $t, $ph) { $a = json_decode($p['ans'], true) ?: [];
+    $x = ['name' => first_word($p['name']), 'school' => $p['school'] ?: '', 'score' => (int) $p['score'], 'me' => (int) $p['user_id'] === (int) $u['id'], 'late' => (bool) $p['late'],
+      'ok' => count(array_filter($a, fn($v) => !empty($v['ok']))), 'did' => isset($a[(string) $t['cur']])];
+    if ($ph === 'r' && isset($a[(string) $t['cur']])) $x['pts'] = (int) $a[(string) $t['cur']]['pts'];
+    return $x; }, $ps);
+  // الترتيب: النقاط ثم الإجابات الصحيحة. من يلعب لاحقاً يظهر بعد أن ينهي
+  usort($out['players'], fn($a, $b) => [$b['score'], $b['ok']] <=> [$a['score'], $a['ok']]);
+  return $out;
+}
+function first_word(string $s): string { $w = preg_split('/\s+/u', trim($s)); return $w[0] ?? ''; }
 
 // نهاية السنة الدراسية: آخر أيلول القادم
 function year_end(): string { $y = (int) date('Y') + ((int) date('n') >= 10 ? 1 : 0); return "$y-09-30 23:59:59"; }
@@ -792,6 +888,74 @@ try {
     }
 
     /* ---------------------- الأستاذ ---------------------- */
+
+    /* ---------------------- المسابقة المباشرة ---------------------- */
+    case 'room_peek': { // قبل التسجيل: من يدعو، وعلى أي فصول (بلا أسماء الطلاب)
+      $r = room_get($s('code', 8)); $o = row('SELECT name FROM users WHERE id = ?', [$r['owner']]);
+      out(['owner' => first_word($o['name'] ?? ''), 'chs' => json_decode($r['chs'], true), 'n' => (int) $r['n'], 'state' => $r['state'], 'players' => (int) row('SELECT count(*) n FROM room_players WHERE room = ?', [$r['id']])['n']]);
+    }
+    case 'room_new': {
+      $u = me(); $chs = array_values(array_unique(array_map('intval', is_array($in['chs'] ?? null) ? $in['chs'] : [])));
+      $chs = array_values(array_filter($chs, fn($c) => in_array($c, my_chapters($u), true))); sort($chs);
+      if (!$chs) fail('اختر فصلاً واحداً على الأقل');
+      $n = in_array((int) ($in['n'] ?? 0), [5, 10], true) ? (int) $in['n'] : 5; $secs = in_array((int) ($in['secs'] ?? 0), [15, 20, 30], true) ? (int) $in['secs'] : 20;
+      throttle('room:' . $u['id'], 40, 3600, 'أنشأت غرفاً كثيرة، انتظر قليلاً'); hit('room:' . $u['id']);
+      $r = room_make($u, $chs, $n, $secs);
+      q('INSERT INTO room_players (room, user_id, joined) VALUES (?, ?, ?)', [$r['id'], $u['id'], microtime(true)]);
+      out(room_view($r, $u));
+    }
+    case 'room': { $u = me(); db()->exec('BEGIN IMMEDIATE'); $v = room_view(room_get($s('code', 8)), $u); db()->exec('COMMIT'); out($v); }
+    case 'room_join': {
+      $u = me(); db()->exec('BEGIN IMMEDIATE'); $r = room_get($s('code', 8));
+      if (!row('SELECT 1 FROM room_players WHERE room = ? AND user_id = ?', [$r['id'], $u['id']])) {
+        $cnt = (int) row('SELECT count(*) n FROM room_players WHERE room = ?', [$r['id']])['n'];
+        if ($r['state'] === 'wait') { if ($cnt >= ROOM_MAX) { db()->exec('ROLLBACK'); fail('الغرفة ممتلئة (عشرة طلاب). اطلب من صديقك غرفة جديدة'); }
+          q('INSERT INTO room_players (room, user_id, joined) VALUES (?, ?, ?)', [$r['id'], $u['id'], microtime(true)]); }
+        else { if ($cnt >= ROOM_LATE_MAX) { db()->exec('ROLLBACK'); fail('الغرفة ممتلئة'); }
+          $now = microtime(true); q('INSERT INTO room_players (room, user_id, joined, late, cur, cur_at) VALUES (?, ?, ?, 1, 0, ?)', [$r['id'], $u['id'], $now, $now + ROOM_COUNT]); }
+      }
+      $v = room_view($r, $u); db()->exec('COMMIT'); out($v);
+    }
+    case 'room_start': {
+      $u = me(); db()->exec('BEGIN IMMEDIATE'); $r = room_get($s('code', 8));
+      if ((int) $r['owner'] !== (int) $u['id']) { db()->exec('ROLLBACK'); fail('يبدأ المسابقة صاحب الغرفة', 403); }
+      if ($r['state'] === 'wait') {
+        if ((int) row('SELECT count(*) n FROM room_players WHERE room = ?', [$r['id']])['n'] < 2) { db()->exec('ROLLBACK'); fail('انتظر صديقاً واحداً على الأقل'); }
+        q("UPDATE rooms SET state = 'play', cur = 0, cur_at = ? WHERE id = ?", [microtime(true) + ROOM_COUNT, $r['id']]); $r = row('SELECT * FROM rooms WHERE id = ?', [$r['id']]);
+      }
+      $v = room_view($r, $u); db()->exec('COMMIT'); out($v);
+    }
+    case 'room_ans': {
+      $u = me(); db()->exec('BEGIN IMMEDIATE'); $r = room_get($s('code', 8)); $now = microtime(true);
+      $p = row('SELECT * FROM room_players WHERE room = ? AND user_id = ?', [$r['id'], $u['id']]); if (!$p) { db()->exec('ROLLBACK'); fail('ادخل الغرفة أولاً', 403); }
+      $t = room_clock($r, $p, $now); [$ph, $left] = room_phase($t, (int) $r['n'], (int) $r['secs'], $now);
+      $i = (int) ($in['i'] ?? -1); $ans = json_decode($p['ans'], true) ?: [];
+      if (isset($ans[(string) $i])) { db()->exec('ROLLBACK'); fail('أجبت عن هذا السؤال'); }
+      if ($ph !== 'q' || $i !== $t['cur']) { db()->exec('ROLLBACK'); fail('انتهى وقت هذا السؤال'); }
+      [$c, $k] = json_decode($r['qs'], true)[$i]; $x = room_mcq((int) $c)[$k] ?? null; $pick = (int) ($in['k'] ?? -1);
+      $ok = $x && $pick === (int) $x['a']; $el = $now - (float) $t['cur_at'];
+      $pts = $ok ? 500 + (int) round(500 * max(0, (int) $r['secs'] - $el) / (int) $r['secs']) : 0;
+      $ans[(string) $i] = ['k' => $pick, 'ok' => $ok, 'pts' => $pts, 'ms' => (int) round($el * 1000)];
+      q('UPDATE room_players SET ans = ?, score = score + ? WHERE room = ? AND user_id = ?', [json_encode($ans), $pts, $r['id'], $u['id']]);
+      if ($p['late']) q('UPDATE room_players SET all_at = ? WHERE room = ? AND user_id = ?', [$now, $r['id'], $u['id']]);
+      else { // أجاب كل من في الغرفة (عدا من يلعب لاحقاً)؟ ينتهي السؤال الآن
+        $live = rows('SELECT ans FROM room_players WHERE room = ? AND late = 0', [$r['id']]);
+        if (count(array_filter($live, fn($y) => isset((json_decode($y['ans'], true) ?: [])[(string) $i]))) === count($live)) q('UPDATE rooms SET all_at = ? WHERE id = ? AND cur = ?', [$now, $r['id'], $i]);
+      }
+      $v = room_view(row('SELECT * FROM rooms WHERE id = ?', [$r['id']]), $u); db()->exec('COMMIT'); out($v);
+    }
+    case 'room_again': { // «إعادة المسابقة»: غرفة جديدة بالإعدادات نفسها وأسئلة جديدة، ويُنقل إليها كل من لعب. مرة واحدة لكل غرفة
+      $u = me(); db()->exec('BEGIN IMMEDIATE'); $r = room_get($s('code', 8));
+      if (!row('SELECT 1 FROM room_players WHERE room = ? AND user_id = ?', [$r['id'], $u['id']])) { db()->exec('ROLLBACK'); fail('ادخل الغرفة أولاً', 403); }
+      if ($r['state'] === 'play') { $p = null; room_clock($r, $p, microtime(true)); $r = row('SELECT * FROM rooms WHERE id = ?', [$r['id']]); }
+      if ($r['state'] !== 'done') { db()->exec('ROLLBACK'); fail('تُعاد المسابقة بعد انتهائها'); }
+      if ($r['next']) { $nr = room_get($r['next']); if (!row('SELECT 1 FROM room_players WHERE room = ? AND user_id = ?', [$nr['id'], $u['id']])) q('INSERT INTO room_players (room, user_id, joined) VALUES (?, ?, ?)', [$nr['id'], $u['id'], microtime(true)]); db()->exec('COMMIT'); out(['code' => $nr['code']]); }
+      $nr = room_make($u, json_decode($r['chs'], true), (int) $r['n'], (int) $r['secs']); $now = microtime(true);
+      q('INSERT INTO room_players (room, user_id, joined) VALUES (?, ?, ?)', [$nr['id'], $u['id'], $now]);
+      foreach (rows('SELECT user_id FROM room_players WHERE room = ? AND user_id <> ? ORDER BY joined LIMIT ?', [$r['id'], $u['id'], ROOM_MAX - 1]) as $k => $p)
+        q('INSERT INTO room_players (room, user_id, joined) VALUES (?, ?, ?)', [$nr['id'], $p['user_id'], $now + 0.001 * ($k + 1)]);
+      q('UPDATE rooms SET next = ? WHERE id = ?', [$nr['code'], $r['id']]); db()->exec('COMMIT'); out(['code' => $nr['code']]);
+    }
     case 'overview': {
       owner();
       $r = rows("SELECT u.id, u.kind, u.name, u.phone, u.student_no, u.section, u.school, u.gov, u.area, u.src, u.created_at, u.last_at,
@@ -1034,6 +1198,9 @@ try {
         'visits' => rows("SELECT day, src, n FROM visits WHERE day > date('now','+3 hours','-14 days') ORDER BY day"),
         'visits_today' => $n("SELECT coalesce(sum(n), 0) n FROM visits WHERE day = date('now','+3 hours')"),
         'visits_week' => $n("SELECT coalesce(sum(n), 0) n FROM visits WHERE day > date('now','+3 hours','-7 days')"),
+        // المسابقات المباشرة: عددها وعدد من لعب فيها (الكل، وآخر سبعة أيام)
+        'rooms' => ['n' => $n('SELECT count(*) n FROM rooms'), 'week' => $n('SELECT count(*) n FROM rooms WHERE created > ?', [microtime(true) - 7 * 86400]),
+          'players' => $n('SELECT count(DISTINCT user_id) n FROM room_players')],
       ]);
     }
     case 'audit': { // سجل النشاط: آخر ٢٠٠ حدث

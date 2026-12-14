@@ -32,7 +32,7 @@
     "خارج العراق": "",
   };
   const areasOf = (g) => (AREAS[g] ? AREAS[g].split("، ") : []);
-  const SRCS = ["card", "challenge", "invite", "qr", "umaraa"];
+  const SRCS = ["card", "challenge", "room", "invite", "qr", "umaraa"];
   const base = () => C.siteUrl || location.origin + location.pathname;
   const ls = { get: (k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
@@ -329,6 +329,44 @@
     text: (named) => (named && firstName() ? firstName() + " يتحداك" : "أتحداك") + " في سؤال فيزياء 🔥 تكَدر تجاوبه؟",
     copyLabel: "نسخ رابط التحدي", linkWord: "رابط التحدي", copyToast: "نُسخ رابط التحدي. الصقه في أي محادثة أو في ملصق «رابط» على الستوري" });
 
+
+  /* ---------- المسابقة المباشرة: صورة دعوة الغرفة، وصورة النتيجة (ترتيب الطالب وحده، بلا أسماء غيره) ---------- */
+  const chsT = (chs) => ((chs || []).length >= 9 ? "كل الفصول" : (chs || []).map((c) => "الفصل " + ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع"][c]).join("، "));
+  async function roomCard(V, url, result) {
+    const { W, cv, g, fit, rr, logo, dahr, umaraa } = await cardBase();
+    logo(dahr, W / 2 + 102, 300, 84); logo(umaraa, W / 2 - 102, 300, 84);
+    g.fillStyle = "#fff"; g.font = '700 86px "El Messiri", "Cairo", sans-serif'; g.fillText("كنز الفيزياء", W / 2, 487);
+    g.fillStyle = "#FCD34D"; g.font = '600 37px "Cairo", sans-serif'; g.fillText("أ. عبد الحسن الدهر · السادس العلمي", W / 2, 545);
+    rr(80, 600, W - 160, 680, 40); g.fillStyle = "#fff"; g.fill();
+    g.fillStyle = "#2E1065"; fit("مسابقة فيزياء مباشرة ⚔️", '700 %px "El Messiri", "Cairo", sans-serif', 76, 860); g.fillText("مسابقة فيزياء مباشرة ⚔️", W / 2, 720);
+    g.fillStyle = "#5B4E7A"; fit(chsT(V.chs), '600 %px "Cairo", sans-serif', 40, 840); g.fillText(chsT(V.chs), W / 2, 790);
+    g.font = '600 36px "Cairo", sans-serif'; g.fillText(ar(V.n) + " أسئلة، " + ar(V.secs) + " ثانية لكل سؤال", W / 2, 848);
+    if (result) {
+      const P = V.players || [], k = P.findIndex((p) => p.me), me = P[k] || { score: 0, ok: 0 }, md = ["🥇", "🥈", "🥉"][k] || "🏅";
+      g.font = '120px "Cairo", sans-serif'; g.fillText(md, W / 2, 1000);
+      g.fillStyle = "#2E1065"; const rk = k === 0 ? "المركز الأول" : "المركز " + ar(k + 1); fit(rk + " من " + ar(P.length) + " طلاب", '800 %px "Cairo", sans-serif', 64, 840); g.fillText(rk + " من " + ar(P.length) + " طلاب", W / 2, 1100);
+      g.fillStyle = "#1E1533"; g.font = '700 42px "Cairo", sans-serif'; g.fillText(ar(me.score) + " نقطة، و" + ar(me.ok) + " من " + ar(V.n) + " إجابات صحيحة", W / 2, 1180);
+    } else {
+      g.fillStyle = "#5B4E7A"; g.font = '600 40px "Cairo", sans-serif'; g.fillText("رمز الغرفة", W / 2, 960);
+      rr(W / 2 - 230, 990, 460, 160, 30); g.fillStyle = "#F5A623"; g.fill();
+      g.fillStyle = "#2E1065"; g.font = '800 120px "Cairo", sans-serif'; g.direction = "ltr"; g.fillText(ar(V.code), W / 2, 1115); g.direction = "rtl";
+      g.fillStyle = "#1E1533"; g.font = '700 40px "Cairo", sans-serif'; g.fillText("حتى عشرة طلاب، والأسرع يفوز", W / 2, 1220);
+    }
+    const by = 1340; rr(80, by, W - 160, 200, 30); g.fillStyle = "rgba(255,255,255,.14)"; g.fill(); drawQR(g, url, 100, by + 15, 170);
+    const cta = result ? "تكَدر تغلبني؟ ادخل وتحداني" : "ادخل الغرفة الآن قبل أن تبدأ";
+    g.textAlign = "right"; g.fillStyle = "#fff"; fit(cta, '700 %px "Cairo", sans-serif', 45, 640); g.fillText(cta, W - 108, by + 73);
+    g.fillStyle = "#FCD34D"; g.font = '600 31px "Cairo", sans-serif'; g.fillText("امسح الرمز وادخل المنصة مجاناً", W - 108, by + 130);
+    g.direction = "ltr"; g.textAlign = "right"; g.fillStyle = "rgba(255,255,255,.8)"; g.font = '600 28px "Cairo", sans-serif'; g.fillText(SITE(), W - 108, by + 174);
+    return cv;
+  }
+  const ROOMS = { heading: "أرسلها لأصدقائك أو انشرها ستوري في:", copyLabel: "نسخ رابط الغرفة", linkWord: "رابط الغرفة", copyToast: "نُسخ رابط الغرفة. الصقه في أي محادثة أو في ملصق «رابط» على الستوري" };
+  const shareRoom = (V, url) => storySheet({ ...ROOMS, title: "ادعُ أصدقاءك إلى الغرفة", intro: "صورة فيها رمز الغرفة ورابطها: من يدخل منه يلعب معك الآن.", alt: "صورة دعوة الغرفة", fname: "kanz-physics-room.png",
+    draw: () => roomCard(V, url, false), url: () => url, text: () => "مسابقة فيزياء مباشرة ⚔️ ادخل غرفتي (" + V.code + ") وخلّي نشوف منو الأسرع 🔥" });
+  const shareRoomResult = (V, url) => { const P = V.players || [], k = P.findIndex((p) => p.me);
+    return storySheet({ ...ROOMS, title: "شارك نتيجتك", intro: "صورة بترتيبك ونقاطك فقط، بلا أسماء أصدقائك.", alt: "صورة نتيجة المسابقة", fname: "kanz-physics-room-result.png",
+      draw: () => roomCard(V, link("room"), true), url: () => link("room"), copyLabel: "نسخ رابطي", linkWord: "رابطك",
+      text: () => (k === 0 ? "فزت بالمركز الأول" : "حصلت على المركز " + ar(k + 1)) + " في مسابقة فيزياء مباشرة على كنز الفيزياء 💪 تكَدر تغلبني؟" }); };
+
   /* ---------- رابط الدعوة في «حسابي» ---------- */
   const INVITE_TXT = "أدرس الفيزياء على «كنز الفيزياء» منصة الأستاذ عبد الحسن الدهر: شرح تفاعلي ومختبرات واختبارات، مجاناً. ادخل من رابطي 👇";
   function inviteHtml() {
@@ -340,5 +378,5 @@
     const r = root || document, s = r.querySelector("#ginvs"); if (!s) return;
     s.onclick = shareInvite; r.querySelector("#ginvl").onclick = () => shareText(INVITE_TXT, link("invite"));
   }
-  window.GROW = { GOVS, areasOf, signupExtra, shareCard, challenge, challengeCard, decode, qhash, rowOpts, inviteHtml, bindInvite, shareInvite, link, firstName };
+  window.GROW = { shareRoom, shareRoomResult, roomCard, GOVS, areasOf, signupExtra, shareCard, challenge, challengeCard, decode, qhash, rowOpts, inviteHtml, bindInvite, shareInvite, link, firstName };
 })();

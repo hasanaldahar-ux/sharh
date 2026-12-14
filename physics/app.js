@@ -119,7 +119,8 @@
 
   /* ------------------------- الدخول ------------------------- */
   function pageLogin() {
-    view.innerHTML = `<div class="hero"><div class="lgos"><img class="lgo" src="dahr-256.png" alt="الدهر"><img class="lgo" src="umaraa-256.png" alt="مدارس الأمراء الأهلية"></div><h1>أهلاً بك في «كنز الفيزياء»</h1>
+    const rinv = A.room && ((sessionStorage.getItem("afterLogin") || "").match(/^#\/room\/(\d{4})/) || [])[1];
+    view.innerHTML = `${rinv ? `<div class="card rinv" id="rinv"><b>مسابقة فيزياء مباشرة ⚔️</b><span>اكتب اسمك ومدرستك لتدخل الغرفة</span></div>` : ""}<div class="hero"><div class="lgos"><img class="lgo" src="dahr-256.png" alt="الدهر"><img class="lgo" src="umaraa-256.png" alt="مدارس الأمراء الأهلية"></div><h1>أهلاً بك في «كنز الفيزياء»</h1>
       <p class="mute">الشرح التفاعلي، والمختبرات، والامتحانات، في مكان واحد</p></div>
       ${A.quick ? `<form id="qf" class="card quick"><p class="qh"><b>ادخل مجاناً في ثوانٍ</b><span class="small mute">كل فصول السادس العلمي مفتوحة لك</span></p>
         <div id="qerr" class="err" hidden></div>
@@ -131,9 +132,10 @@
         <p class="small mute center" style="margin:6px 0 0">المدرسة والمحافظة لمعرفة أين وصلت المنصة فقط، ولا يراها غير الأستاذ.</p></form>
         <p class="center"><a href="#/public">عندي حساب برقم الهاتف</a></p>`
       : `<div class="gate"><a href="#/public"><b>ادخل المنصة</b><span>سجّل برقم هاتفك، وكل الفصول مفتوحة لك مجاناً</span></a></div>`}
-      ${A.guest ? `<p class="center glink"><a href="#/guest">تصفّح كزائر (للمدرسين وأولياء الأمور)</a></p>` : ""}
+      ${A.guest && !rinv ? `<p class="center glink"><a href="#/guest">تصفّح كزائر (للمدرسين وأولياء الأمور)</a></p>` : ""}
       <p class="small center" id="setupL" hidden><a href="#/setup">إعداد حساب الأستاذ (أول مرة)</a></p>`;
     if (A.status) A.status().then((r) => { if (!r.ready && $("#setupL")) $("#setupL").hidden = false; }).catch(() => {});
+    if (rinv) A.room.peek(rinv).then((r) => { const b = $("#rinv b"); if (b) b.textContent = (r.owner || "صديقك") + " يدعوك لمسابقة فيزياء مباشرة ⚔️"; }).catch(() => {});
     if ($("#qg")) $("#qg").onchange = async () => {
       const g = $("#qg").value, ar2 = GROW.areasOf(g);
       $("#qa").innerHTML = `<option value="">اختر (أو اتركه)</option>${ar2.map((a) => `<option>${a}</option>`).join("")}<option>منطقة أخرى</option>`; $("#qaw").hidden = !ar2.length;
@@ -308,7 +310,7 @@
     }
     n.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.k === cur));
   }
-  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", wz: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", paper: "train", papers: "train", marking: "me", placement: "home", me: "me", activate: "me", teacher: "me", today: "home", class: "home", reach: "home", update: "home" };
+  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", wz: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", paper: "train", papers: "train", marking: "me", placement: "home", me: "me", activate: "me", teacher: "me", today: "home", class: "home", reach: "home", update: "home", room: "train" };
 
   // التقدم محفوظ في الجهاز لكل حساب: أيام النشاط، مستوى كل سؤال، صندوق البطاقات، الأخطاء، آخر موضوع
   const day = (d) => (d || new Date()).toISOString().slice(0, 10);
@@ -785,6 +787,7 @@
     const due = Object.values(p.box).filter((b) => b.due <= day() && open.includes(b.ch)).length, wrong = Object.entries(p.wrong).filter(([k, c]) => !k.startsWith("m") && open.includes(c)).length;
     view.innerHTML = `<h1>التدريب</h1><div class="seg"><a href="#/train" class="on">تدرّب</a><a href="#/exams">الامتحانات</a></div>
       <a class="act wzgo" href="#/wz">${IC.exam}<span><b>تدريب الوزاريات</b><span>كل ما ورد في الامتحانات الوزارية من الفصول التي تختارها: شرح أو مسائل أو شامل</span></span></a>
+      ${A.room ? `<a class="act rgo" href="#/room">${IC.bolt}<span><b>مسابقة مباشرة مع أصدقائك ⚔️</b><span>غرفة حتى عشرة طلاب، كلٌّ من جهازه، والأسرع يفوز. أرسل الرابط وابدأ</span></span></a>` : ""}
       <div class="tiles">
         <a class="tile" href="#/problems">${IC.calc}<b>مسائل بتصحيح فوري</b><small>أرقام مختلفة لكل طالب، مع تلميحات متدرجة</small></a>
         <a class="tile" href="#/quiz/mix/mcq">${IC.bolt}<b>اختبار سريع</b><small>عشرة أسئلة اختيار من كل الفصول المفتوحة</small></a>
@@ -1819,13 +1822,14 @@
       const L = rows.map((r) => [r.name, r.school, r.gov, r.area, r.ref_name, r.invited, r.phone || r.student_no, r.attempts, r.avg_pct, r.created_at, r.last_at].map((x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"').join(","));
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + [H.join(","), ...L].join("\r\n")], { type: "text/csv" })); a.download = "طلاب-كنز-الفيزياء.csv"; a.click(); };
     if (A.stats) A.stats().then((s) => {
-      const SRC = { umaraa: "طالب الأمراء من نظام المدرسة", direct: "دخل مباشرة", card: "من بطاقة نتيجة", challenge: "من رابط تحدٍّ", invite: "من رابط دعوة", qr: "من رمز QR في الملزمة" };
+      const SRC = { umaraa: "طالب الأمراء من نظام المدرسة", direct: "دخل مباشرة", card: "من بطاقة نتيجة", challenge: "من رابط تحدٍّ", room: "من رابط مسابقة مباشرة", invite: "من رابط دعوة", qr: "من رمز QR في الملزمة" };
       const bars = (list, lab, val) => { const mx = Math.max(1, ...list.map(val)); return list.map((x) => `<div class="hb"><span>${lab(x)}</span><i style="width:${(100 * val(x)) / mx}%"></i><b>${ar(val(x))}</b></div>`).join(""); };
       const vd = {}; s.visits.forEach((v) => (vd[v.day] = (vd[v.day] || 0) + v.n)); const sd = {}; s.signups.forEach((x) => (sd[x.day] = x.n));
       const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(Date.now() + 3 * 36e5 - i * 864e5).toISOString().slice(0, 10); days.push(d); }
       const mx = Math.max(1, ...days.map((d) => vd[d] || 0), ...days.map((d) => sd[d] || 0));
       $("#spread").innerHTML = `<h2>انتشار المنصة</h2>
         <div class="stats"><div><b>${ar(s.visits_today)}</b>فتحوا المنصة اليوم</div><div><b>${ar(s.visits_week)}</b>فتحوها هذا الأسبوع</div><div><b>${ar(s.new_week)}</b>سجّلوا هذا الأسبوع</div></div>
+        ${s.rooms ? `<div class="stats" id="rstats"><div><b>${ar(s.rooms.n)}</b>مسابقة مباشرة</div><div><b>${ar(s.rooms.week)}</b>مسابقة هذا الأسبوع</div><div><b>${ar(s.rooms.players)}</b>طالباً لعبوا فيها</div></div>` : ""}
         <div class="card"><h3 style="margin-top:0">آخر ١٤ يوماً</h3><div class="vbars">${days.map((d) => `<div title="${d}: فتح ${vd[d] || 0}، سجّل ${sd[d] || 0}"><i class="v" style="height:${(100 * (vd[d] || 0)) / mx}%"></i><i class="s" style="height:${(100 * (sd[d] || 0)) / mx}%"></i><small>${ar(+d.slice(8))}</small></div>`).join("")}</div>
           <p class="small mute"><span class="lg v"></span> فتحوا المنصة (بلا أسماء، مرة لكل جهاز في اليوم) · <span class="lg s"></span> سجّلوا حساباً</p></div>
         <div class="row" style="align-items:flex-start"><div class="card"><h3 style="margin-top:0">حسب المحافظة</h3>${s.by_gov.length ? bars(s.by_gov, (x) => esc(x.gov || "لم يحدّد"), (x) => x.n) : `<p class="mute">لا أحد بعد.</p>`}</div>
@@ -2021,6 +2025,112 @@
     $("#clr").onclick = () => { if (confirm("مسح نتائج هذه الشعبة لليوم؟")) { T.res = {}; T.used = []; saveJ(TK, T); go("#/today"); } };
   }
 
+  /* ------------------------- المسابقة المباشرة: غرفة حتى عشرة طلاب، كلٌّ من جهازه ------------------------- */
+  // الخادم يملك الساعة والأسئلة والجواب (server/api.php room_*): الصفحة تسأله كل ثانية تقريباً عن حال الغرفة وتعرضها.
+  // الدخول إلى الغرفة يحتاج حساباً (الاسم الثلاثي والمحافظة والمدرسة)، ومن يدخل من الرابط يُحسب لصاحبه (ref + src=room).
+  const roomLink = (code) => GROW.link("room", "#/room/" + code);
+  const roomChs = (chs) => (chs || []).length >= 9 ? "كل الفصول" : (chs || []).map((c) => chN(c)).join("، ");
+  async function pageRoomNew() {
+    if (!A.room) { view.innerHTML = `<div class="card"><p>المسابقة المباشرة تعمل على المنصة في الإنترنت فقط.</p><a class="btn" href="#/train">التدريب</a></div>`; return; }
+    const [idx, open] = await Promise.all([index(), A.chapters()]); const sel = new Set([open[0] || 1]); let n = 5, secs = 20;
+    view.innerHTML = `<p><a href="#/train">→ التدريب</a></p><h1>مسابقة مباشرة ⚔️</h1>
+      <p class="mute">أنشئ غرفة وأرسل رابطها لأصدقائك (حتى عشرة). تجيبون الأسئلة نفسها في الوقت نفسه، كلٌّ من مكانه، والأسرع يأخذ نقاطاً أكثر.</p>
+      <h2>الفصل</h2><div class="chips" id="rch">${idx.filter((c) => open.includes(c.ch) && c.mcq).map((c) => `<button type="button" data-c="${c.ch}">${chN(c.ch)}<small>${esc(c.title)}</small></button>`).join("")}</div>
+      <h2>عدد الأسئلة</h2><div class="chips" id="rn">${[5, 10].map((x) => `<button type="button" data-n="${x}">${ar(x)} أسئلة</button>`).join("")}</div>
+      <h2>وقت كل سؤال</h2><div class="chips" id="rs">${[15, 20, 30].map((x) => `<button type="button" data-s="${x}">${ar(x)} ثانية</button>`).join("")}</div>
+      <div id="rerr" class="err" hidden></div><button class="btn gold block" id="rnew" type="button" style="margin-top:14px">أنشئ الغرفة</button>`;
+    const paint = () => { view.querySelectorAll("#rch button").forEach((b) => b.classList.toggle("on", sel.has(+b.dataset.c)));
+      view.querySelectorAll("#rn button").forEach((b) => b.classList.toggle("on", +b.dataset.n === n)); view.querySelectorAll("#rs button").forEach((b) => b.classList.toggle("on", +b.dataset.s === secs)); };
+    $("#rch").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const c = +b.dataset.c; sel.has(c) ? sel.delete(c) : sel.add(c); paint(); };
+    $("#rn").onclick = (e) => { const b = e.target.closest("button"); if (b) { n = +b.dataset.n; paint(); } };
+    $("#rs").onclick = (e) => { const b = e.target.closest("button"); if (b) { secs = +b.dataset.s; paint(); } };
+    paint();
+    $("#rnew").onclick = async () => { const er = $("#rerr"); er.hidden = true; if (!sel.size) { er.textContent = "اختر فصلاً واحداً على الأقل"; er.hidden = false; return; }
+      busy($("#rnew"), true); try { const v = await A.room.create({ chs: [...sel], n, secs }); go("#/room/" + v.code); } catch (x) { er.textContent = x.message; er.hidden = false; } finally { busy($("#rnew"), false); } };
+  }
+  async function pageRoom(code) {
+    const u = A.user();
+    if (!A.room) return pageRoomNew();
+    if (!u || u.kind === "guest") { // المسابقة لمن له حساب: يملأ الدخول السريع ثم يعود إلى الغرفة نفسها
+      sessionStorage.setItem("afterLogin", "#/room/" + code); if (u) await A.signOut(); return go("#/login");
+    }
+    let V = null, key = "", stop = false, timer = 0, tick = 0, gotAt = 0, sending = false;
+    const pollMs = () => (V && (V.phase === "q" || V.phase === "count") ? 1000 : 1500);
+    const poll = async () => { if (stop) return; try { show(await A.room.get(code)); } catch (e) { if (e.status === 404) { stop = true; return fail(e.message); } } if (!stop) timer = setTimeout(poll, pollMs()); };
+    const fail = (m) => { view.innerHTML = `<div class="card"><p>${esc(m)}</p><a class="btn" href="#/room">أنشئ غرفة جديدة</a> <a class="btn ghost" href="#/home">المنصة</a></div>`; };
+    view._cleanup = () => { stop = true; clearTimeout(timer); clearInterval(tick); };
+    const left = () => Math.max(0, V.left - (Date.now() - gotAt) / 1000);
+    const board = (pts) => `<ol class="rboard">${V.players.map((p) => `<li class="${p.me ? "me" : ""}"><b>${esc(p.name)}</b><span class="small mute">${esc(p.school)}${p.late ? " · لعب لاحقاً" : ""}</span><span class="rsc">${pts && p.pts ? `<i>+${ar(p.pts)}</i> ` : ""}${ar(p.score)}</span></li>`).join("")}</ol>`;
+    function show(v) {
+      V = v; gotAt = Date.now();
+      if (!v.joined) return drawJoin();
+      if (v.next && v.phase === "done" && !show.moved) { show.moved = true; toast("بدأت مسابقة جديدة"); return go("#/room/" + v.next); }
+      const k = v.phase + ":" + v.i; if (k !== key) { key = k; draw(); } else live();
+    }
+    function drawJoin() {
+      if (key === "join") return; key = "join";
+      view.innerHTML = `<div class="chl"><div class="lgos"><img class="lgo" src="dahr-256.png" alt="الدهر"><img class="lgo" src="umaraa-256.png" alt="مدارس الأمراء"></div>
+        <h1>${esc(V.owner_name || "صديقك")} يدعوك لمسابقة فيزياء ⚔️</h1><p class="mute">${roomChs(V.chs)}، ${ar(V.n)} أسئلة، ${ar(V.secs)} ثانية لكل سؤال</p></div>
+        <div class="card center">${V.full ? `<p class="err">الغرفة ممتلئة (عشرة طلاب).</p><a class="btn" href="#/room">أنشئ غرفتك</a>`
+          : `<p>${V.state === "wait" ? "في الغرفة الآن " + ar(V.players) + (V.players === 1 ? " طالب" : " طلاب") : "بدأت المسابقة. ستجيب الأسئلة نفسها وحدك، وتدخل ترتيب الغرفة."}</p><button class="btn gold block" id="rjoin" type="button">ادخل المسابقة</button>`}</div>`;
+      const j = $("#rjoin"); if (j) j.onclick = async () => { busy(j, true); try { key = ""; show(await A.room.join(code)); } catch (x) { toast(x.message); busy(j, false); } };
+    }
+    const head = () => `<div class="rhead"><span>${roomChs(V.chs)}</span><span>غرفة <b class="ltr">${ar(V.code)}</b></span></div>`;
+    function draw() {
+      clearInterval(tick);
+      if (V.phase === "wait") {
+        window.__roomLink = roomLink(V.code);
+        view.innerHTML = `${head()}<div class="card center rwait"><p class="mute">رمز الغرفة</p><div class="rcode" id="rcode">${ar(V.code)}</div>
+          <p class="small mute">${roomChs(V.chs)}، ${ar(V.n)} أسئلة، ${ar(V.secs)} ثانية لكل سؤال</p>
+          <button class="btn gold block" id="rshare" type="button">أرسل رابط الغرفة لأصدقائك</button></div>
+          <h2>في الغرفة <span id="rcnt"></span></h2><ul class="rpl" id="rpl"></ul>
+          ${V.owner ? `<button class="btn block" id="rstart" type="button">ابدأ المسابقة</button><p class="small mute center" id="rhint"></p>` : `<p class="center mute">ينتظر الجميع أن يبدأ ${esc(V.owner_name)} المسابقة…</p>`}`;
+        $("#rshare").onclick = () => GROW.shareRoom(V, roomLink(V.code));
+        if ($("#rstart")) $("#rstart").onclick = async () => { const b = $("#rstart"); busy(b, true); try { key = ""; show(await A.room.start(code)); } catch (x) { toast(x.message); busy(b, false); } };
+        return live();
+      }
+      if (V.phase === "count") { view.innerHTML = `${head()}<div class="card center rcount"><p>تبدأ المسابقة بعد</p><div class="rcode" id="rleft"></div><p class="small mute">${ar(V.n)} أسئلة، ${ar(V.secs)} ثانية لكل سؤال</p></div>`;
+        tick = setInterval(live, 200); return live(); }
+      if (V.phase === "q" || V.phase === "r") {
+        const q = V.q, rev = V.phase === "r", my = V.my, order = q.o.map((t, k) => ({ t, k }));
+        view.innerHTML = `${head()}<div class="rq"><div class="prog"><span>السؤال ${ar(V.i + 1)} من ${ar(V.n)}</span><span class="timer" id="rleft"></span></div>
+          <div class="rbar"><i id="rbar"></i></div>
+          <div class="card qc"${tcS("اختر")}><div class="q">${tagH("اختر")}${esc(q.q)}</div>${figHtml(q, "fig")}${optsH(q, order)}<div id="rafter"></div></div></div><div id="rbd"></div>`;
+        const bs = view.querySelectorAll(".rq .opts button");
+        bs.forEach((b) => { const k = +b.dataset.k; if (my && my.k === k) b.classList.add("pick");
+          if (rev) { b.disabled = true; if (k === q.a) b.classList.add("ok"); else if (my && my.k === k) b.classList.add("no"); }
+          else if (my) b.disabled = true;
+          else b.onclick = async () => { if (sending) return; sending = true; bs.forEach((x) => (x.disabled = true)); b.classList.add("pick");
+            try { const v = await A.room.answer(code, V.i, k); key = ""; show(v); } catch (x) { toast(x.message); } finally { sending = false; } }; });
+        if (rev) { $("#rafter").innerHTML = `${my ? whyH(my.ok, q.why) : `<p class="vs">لم تُجب في الوقت ⏱</p>${whyH(false, q.why)}`}${my && my.ok ? `<p class="vs">+${ar(my.pts)} نقطة</p>` : ""}`;
+          $("#rbd").innerHTML = `<h2>الترتيب</h2>${board(true)}`; }
+        else $("#rbd").innerHTML = `<p class="small mute center" id="rdid"></p>`;
+        tick = setInterval(live, 200); return live();
+      }
+      if (V.phase === "done") {
+        const P = V.players, me = P.findIndex((p) => p.me), med = ["🥇", "🥈", "🥉"];
+        view.innerHTML = `${head()}<div class="rpod">${[1, 0, 2].filter((k) => P[k]).map((k) => `<div class="pod p${k + 1}"><span class="md">${med[k]}</span><b>${esc(P[k].name)}</b><span class="small">${ar(P[k].score)}</span><i></i></div>`).join("")}</div>
+          <p class="vs center">${me === 0 ? "أنت البطل! 🏆" : "ترتيبك " + ar(me + 1) + " من " + ar(P.length)}</p><p class="center mute">أجبت ${ar(P[me].ok)} من ${ar(V.n)} إجابة صحيحة، ومجموع نقاطك ${ar(P[me].score)}</p>
+          ${board(false)}
+          <button class="btn gold block" id="rshr" type="button">شارك النتيجة</button>
+          <button class="btn block" id="ragain" type="button" style="margin-top:8px">إعادة المسابقة</button>
+          <a class="btn ghost block" href="#/home" style="margin-top:8px">إلى المنصة</a>`;
+        $("#rshr").onclick = () => GROW.shareRoomResult(V, roomLink(V.code));
+        $("#ragain").onclick = async () => { const b = $("#ragain"); busy(b, true); try { const r = await A.room.again(code); show.moved = true; go("#/room/" + r.code); } catch (x) { toast(x.message); busy(b, false); } };
+      }
+    }
+    function live() { // ما يتغير بلا إعادة رسم: العداد، وقائمة الغرفة، ومن أجاب
+      if (!V) return;
+      const l = $("#rleft"); if (l) l.textContent = ar(Math.ceil(left()));
+      const bar = $("#rbar"); if (bar) bar.style.width = (V.phase === "q" ? (100 * left()) / V.secs : 0) + "%";
+      const pl = $("#rpl"); if (pl) { pl.innerHTML = V.players.map((p) => `<li class="${p.me ? "me" : ""}"><b>${esc(p.name)}</b><span class="small mute">${esc(p.school)}</span></li>`).join(""); $("#rcnt").textContent = "(" + ar(V.players.length) + " من ١٠)";
+        const h = $("#rhint"); if (h) h.textContent = V.players.length < 2 ? "تبدأ حين يدخل صديق واحد على الأقل" : ""; }
+      const d = $("#rdid"); if (d) { const n = V.players.filter((p) => p.did).length; d.textContent = "أجاب " + ar(n) + " من " + ar(V.players.filter((p) => !p.late).length || 1); }
+    }
+    view.innerHTML = `<div class="card center"><p class="mute">لحظة…</p></div>`;
+    poll();
+  }
+
   /* ------------------------- التوجيه ------------------------- */
   /* ------------------------- «تحدَّ صديقك»: سؤال واحد يفتحه أي أحد ------------------------- */
   async function pageChallenge(data) {
@@ -2071,7 +2181,7 @@
   async function route(force) {
     if (ssoT && A.sso) { const t = decodeURIComponent(ssoT); ssoT = "";
       view.innerHTML = `<div class="card center"><p>جارٍ الدخول بحسابك في مدارس الأمراء…</p></div>`;
-      try { if (A.user()) await A.signOut(); await A.sso(t); sessionStorage.removeItem("afterLogin"); if (!/^#\/(c|home|quiz|ch|topic|practice|prob|lab|path|train|exams|me)\b/.test(location.hash)) location.hash = "#/home"; }
+      try { if (A.user()) await A.signOut(); await A.sso(t); sessionStorage.removeItem("afterLogin"); if (!/^#\/(c|room|home|quiz|ch|topic|practice|prob|lab|path|train|exams|me)\b/.test(location.hash)) location.hash = "#/home"; }
       catch (e) { view.innerHTML = `<div class="card"><p class="err">${esc(e.message)}</p><a class="btn" href="#/login">الدخول برقم الهاتف</a></div>`; return; } }
     if (!force && updApply()) return; // نسخة أحدث على الخادم: هذه لحظة انتقال، فتُعاد الصفحة بها
     updCheck();
@@ -2083,7 +2193,7 @@
     header();
     const pub = ["login", "school", "public", "setup", "guest", ""];
     if (parts[0] === "c") { nav(u ? "train" : null); return pageChallenge(parts[1] || ""); }
-    if (!u && !pub.includes(parts[0])) { if (parts[0] === "activate") sessionStorage.setItem("afterLogin", h); return go("#/login"); }
+    if (!u && !pub.includes(parts[0])) { if (parts[0] === "activate" || (parts[0] === "room" && parts[1])) sessionStorage.setItem("afterLogin", h); return go("#/login"); }
     if (u && pub.includes(parts[0])) return go(SOLO ? SOLOHOME : "#/home");
     if (SOLO && u && !SOLOOK.includes(parts[0])) return go(SOLOHOME);
     if (u) await pullProg();
@@ -2124,6 +2234,7 @@
         case "class": return await pageClass(parts[1], P2);
         case "reach": return await pageReach(parts[1], P2);
         case "update": return await pageUpdate();
+        case "room": return parts[1] ? await pageRoom(parts[1]) : await pageRoomNew();
         default: return go("#/home");
       }
     } catch (e) {
