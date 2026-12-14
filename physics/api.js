@@ -181,6 +181,17 @@
       if (!r.ok) { let j = null; try { j = await r.json(); } catch (e) {} const er = new Error((j && j.error) || "تعذّر تحميل الملف"); er.status = r.status; throw er; }
       return r.blob();
     },
+    // صفّي (خانة طلاب الأمراء): الواجبات التي يرسلها الأستاذ إلى الشعب، و«أين وصلنا»، ولوحة كل شعبة (الأوامر class_*/task_*/sec_* في server/api.php)
+    classMe: () => php.call("class_me"),
+    classSecs: () => php.call("class_secs"),
+    reachPut: (o) => php.call("reach_put", o),
+    secFix: (id, sec) => php.call("sec_fix", { id, sec }),
+    taskPut: (t) => php.call("task_put", t),
+    taskDel: (id) => php.call("task_del", { id }),
+    taskList: () => php.call("task_list"),
+    taskGet: (id) => php.call("task_get", { id }),
+    taskSubmit: (o) => php.call("task_submit", o),
+    secView: (sec) => php.call("sec_view", { sec }),
     paperCan: () => php.call("paper_can").catch(() => ({ can: false })),
     paperNew: (exam) => php.call("paper_new", { exam }),
     async paperPage(id, blob, type) { // الصورة في طلب واحد، وملف PDF أجزاءً متتالية (كل جزء ١٫٤ ميغا). إن انقطع رفع الملف حُذف ما رُفع منه
@@ -217,7 +228,7 @@
   const wait = () => new Promise((r) => setTimeout(r, 250));
   const demo = {
     mode: "demo",
-    user() { const d = load(); const u = me(d); return u && { id: u.id, kind: u.kind, name: u.name, student_no: u.student_no, section: u.section, phone: u.phone, school: u.school, gov: u.gov, ref: "f" + String(u.id).slice(-4) }; },
+    user() { const d = load(); const u = me(d); return u && { id: u.id, kind: u.kind, name: u.name, student_no: u.student_no, section: u.section, phone: u.phone, school: u.school, gov: u.gov, sec_fix: u.sec_fix, ref: "f" + String(u.id).slice(-4) }; },
     async profilePut({ school, gov }) { const d = load(); const u = me(d); u.school = school; u.gov = gov; store(d); return this.user(); },
     visit: async (src) => { try { const V = JSON.parse(localStorage.getItem("plat-demo-visits") || "[]"), d = new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10), r = V.find((x) => x.day === d && x.src === src);
       if (r) r.n++; else V.push({ day: d, src, n: 1 }); localStorage.setItem("plat-demo-visits", JSON.stringify(V)); } catch (e) {} },
@@ -277,6 +288,41 @@
       store(d); return out;
     },
     content,
+    // صفّي في الوضع التجريبي: الواجبات وتسليماتها و«أين وصلنا» في ذاكرة المتصفح (plat-demo-class)، بقواعد الخادم نفسها
+    async classMe() { const u = me(load()), sec = secOf(u); if (!sec) return { sec: null }; const K = dcLoad();
+      return { sec, label: secLabel(sec), reach: K.reach[sec] || null, now: now3(), tasks: K.tasks.filter((t) => t.secs.includes(sec)).slice().reverse().map((t) => ({ ...dcRow(t), mine: dcSub(K.subs.find((x) => x.task === t.id && x.user === u.id)) })) }; },
+    async classSecs() { dcOwner(); const K = dcLoad(), by = dcBy(), d = load();
+      return Object.keys(by).sort().map((sec) => ({ sec, label: secLabel(sec), n: by[sec].length, open: K.tasks.filter((t) => t.due_at > now3() && t.secs.includes(sec)).length, reach: K.reach[sec] || null,
+        active: by[sec].filter((u) => d.attempts.some((a) => a.user === u.id && Date.now() - Date.parse(a.created_at) < 7 * 864e5)).length })); },
+    async reachPut(o) { dcOwner(); if (!o.secs || !o.secs.length) throw new Error("اختر الشعبة"); if (!ALL.includes(o.ch)) throw new Error("الفصل غير صالح");
+      const K = dcLoad(), chs = [...new Set((o.chs || []).concat(o.ch))].sort((a, b) => a - b); o.secs.forEach((x) => (K.reach[x] = { chs, ch: o.ch, t: o.t || "", title: o.title || "" })); dcSave(K); return { ok: true }; },
+    async secFix(id, sec) { dcOwner(); const d = load(), u = d.users.find((x) => x.id === id && x.kind === "school"); if (!u) throw new Error("الطالب غير موجود"); u.sec_fix = sec || null; store(d); return { ok: true }; },
+    async taskPut(t) { dcOwner(); if (!["hw", "quiz", "exam"].includes(t.kind)) throw new Error("نوع الواجب غير صالح"); if (!t.secs || !t.secs.length) throw new Error("اختر الشعبة");
+      if (!t.items || !t.items.length) throw new Error("أسئلة الواجب غير صالحة"); if (!/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(t.due || "")) throw new Error("الموعد غير صالح");
+      const K = dcLoad(), id = ++K.seq; K.tasks.push({ id, kind: t.kind, title: t.title || "واجب", secs: [...new Set(t.secs)], items: t.items, min: Math.max(0, Math.min(180, t.min | 0)),
+        due_at: (t.due.replace("T", " ") + ":00").slice(0, 19), created_at: now3() }); dcSave(K); return { id }; },
+    async taskDel(id) { dcOwner(); const K = dcLoad(); K.tasks = K.tasks.filter((t) => t.id !== +id); K.subs = K.subs.filter((x) => x.task !== +id); dcSave(K); return { ok: true }; },
+    async taskList() { dcOwner(); const K = dcLoad(), by = dcBy();
+      return K.tasks.slice().reverse().map((t) => { const S = K.subs.filter((x) => x.task === t.id);
+        return { ...dcRow(t), labels: t.secs.map(secLabel), assigned: t.secs.reduce((n, x) => n + (by[x] || []).length, 0), done: S.length, pct: S.length ? Math.round(S.reduce((a, x) => a + (100 * x.score) / x.total, 0) / S.length) : null }; }); },
+    async taskGet(id) { const u = me(load()), K = dcLoad(), t = K.tasks.find((x) => x.id === +id), full = t && { ...dcRow(t), items: t.items };
+      if (u && u.kind === "teacher") { if (!t) throw new Error("الواجب غير موجود"); const by = dcBy();
+        return { task: full, now: now3(), rows: t.secs.flatMap((sec) => (by[sec] || []).map((x) => ({ id: x.id, name: x.name, sec, label: secLabel(sec), sub: dcSub(K.subs.find((y) => y.task === t.id && y.user === x.id), true) }))) }; }
+      if (!t || !t.secs.includes(secOf(u))) throw new Error("الواجب غير موجود");
+      return { task: full, now: now3(), mine: dcSub(K.subs.find((y) => y.task === t.id && y.user === u.id), true) }; },
+    async taskSubmit(o) { const d = load(), u = me(d), K = dcLoad(), t = K.tasks.find((x) => x.id === +o.id);
+      if (!t || !t.secs.includes(secOf(u))) throw new Error("الواجب غير موجود"); if (K.subs.some((x) => x.task === t.id && x.user === u.id)) throw new Error("سلّمت هذا الواجب من قبل");
+      const late = now3() > t.due_at; K.subs.push({ task: t.id, user: u.id, score: o.score, total: o.total, secs: o.secs, answers: o.answers || [], late, at: now3() }); dcSave(K);
+      const per = {}; t.items.forEach((x) => (per[x.ch] = (per[x.ch] || 0) + x.pts));
+      for (const ch in per) d.attempts.push({ chapter: +ch, kind: t.kind === "quiz" ? "mcq" : "exam", score: Math.round((o.score / o.total) * per[ch]), total: per[ch], user: u.id, created_at: new Date().toISOString() });
+      store(d); return { ok: true, late }; },
+    async secView(sec) { dcOwner(); const K = dcLoad(), d = load(), list = dcBy()[sec] || [], tasks = K.tasks.filter((t) => t.secs.includes(sec)).reverse(), now = now3();
+      return { sec, label: secLabel(sec), reach: K.reach[sec] || null, now,
+        students: list.map((u) => { const S = K.subs.filter((x) => x.user === u.id && tasks.some((t) => t.id === x.task)), at = d.attempts.filter((a) => a.user === u.id);
+          return { id: u.id, name: u.name, last_at: at.length ? at[at.length - 1].created_at : null, week_n: at.filter((a) => Date.now() - Date.parse(a.created_at) < 7 * 864e5).length,
+            avg_pct: at.length ? Math.round(at.reduce((a, x) => a + (100 * x.score) / x.total, 0) / at.length) : null, tasks: tasks.length, done: S.length, fixed: !!u.sec_fix,
+            missed: tasks.filter((t) => t.due_at < now && !S.some((x) => x.task === t.id)).length, task_pct: S.length ? Math.round(S.reduce((a, x) => a + (100 * x.score) / x.total, 0) / S.length) : null }; }),
+        tasks: tasks.map((t) => ({ ...dcRow(t), assigned: list.length, done: K.subs.filter((x) => x.task === t.id && list.some((u) => u.id === x.user)).length })) }; },
     // امتحان يصحّحه الأستاذ في الوضع التجريبي: الأوراق وصورها في ذاكرة المتصفح، بنفس واجهة الخادم وقواعده الأساسية
     async paperCan() { const u = me(load()); return dpOk(u, dpLoad()) ? { can: true, pages: 12 } : { can: false }; },
     async paperNew(exam) {
@@ -332,6 +378,18 @@
     async papersFrom() { return dpLoad().from; },
     async papersPut(from) { if (!["school", "all", "off"].includes(from)) throw new Error("اختيار غير صالح"); const P = dpLoad(); P.from = from; dpSave(P); return { papers: from }; },
   };
+  // الشعبة كما يحسبها الخادم (sec_of في server/api.php): «بنين|أ» من اسم المدرسة وآخر كلمة في الشعبة، أو ما نقله إليه الأستاذ يدوياً
+  const secOf = (u) => { if (!u || u.kind !== "school") return null; if (u.sec_fix) return u.sec_fix; const sc = u.school || "";
+    return (sc.includes("بنات") ? "بنات" : sc.includes("بنين") ? "بنين" : sc || "الأمراء") + "|" + (String(u.section || "").trim().split(/\s+/).pop() || "؟"); };
+  const secLabel = (s) => String(s).replace("|", " · ");
+  const now3 = () => new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 19).replace("T", " ");
+  const DCK = "plat-demo-class";
+  const dcLoad = () => { let K = null; try { K = JSON.parse(localStorage.getItem(DCK) || "null"); } catch (e) {} K = K || {}; return { seq: K.seq || 0, tasks: K.tasks || [], subs: K.subs || [], reach: K.reach || {} }; };
+  const dcSave = (K) => localStorage.setItem(DCK, JSON.stringify(K));
+  const dcOwner = () => { const u = me(load()); if (!u || u.kind !== "teacher") throw new Error("للأستاذ فقط"); };
+  const dcBy = () => { const by = {}; load().users.filter((u) => u.kind === "school").sort((a, b) => a.name.localeCompare(b.name, "ar")).forEach((u) => (by[secOf(u)] = by[secOf(u)] || []).push(u)); return by; };
+  const dcRow = (t) => ({ id: t.id, kind: t.kind, title: t.title, secs: t.secs, n: t.items.length, min: t.min, due_at: t.due_at, created_at: t.created_at });
+  const dcSub = (x, ans) => (x ? Object.assign({ score: x.score, total: x.total, secs: x.secs, late: !!x.late, at: x.at }, ans ? { answers: x.answers || [] } : {}) : null);
   const DPK = "plat-demo-papers", dpNow = () => new Date().toISOString().slice(0, 19).replace("T", " ");
   const dpLoad = () => { let P = null; try { P = JSON.parse(localStorage.getItem(DPK) || "null"); } catch (e) {} return P || { seq: 0, from: "school", list: [] }; };
   const dpSave = (P) => { try { localStorage.setItem(DPK, JSON.stringify(P)); } catch (e) { throw new Error("الوضع التجريبي: لا مساحة كافية في هذا المتصفح لحفظ الصور"); } };
@@ -350,6 +408,7 @@
     async myAttempts() { return []; },
     async signOut() {},
     paperCan: async () => ({ can: false }), papersMine: async () => [], // نسخة الصف بلا خادم: لا أوراق تُرسل
+    classMe: async () => ({ sec: null }),
   };
 
   window.API = C.classroom ? classroom : PHP ? php : LIVE ? live : demo;
@@ -363,12 +422,12 @@
   if (window.API.mode !== "classroom") {
     const B = window.API, GK = "kanz-guest", GT = { teacher: "مدرّس", parent: "وليّ أمر", student: "طالب" };
     const gt = () => { try { return sessionStorage.getItem(GK); } catch (e) { return null; } };
-    const o = {}; ["user", "saveAttempt", "myAttempts", "chapters", "signOut", "paperCan", "papersMine", "pullProg", "pushProg"].forEach((k) => (o[k] = B[k]));
+    const o = {}; ["user", "saveAttempt", "myAttempts", "chapters", "signOut", "paperCan", "papersMine", "classMe", "pullProg", "pushProg"].forEach((k) => (o[k] = B[k]));
     const g = () => !o.user.call(B) && GT[gt()];
     const wrap = (k, f) => { const orig = o[k]; B[k] = function (...a) { return g() ? f(...a) : orig ? orig.apply(B, a) : undefined; }; };
     wrap("user", () => ({ id: "guest", kind: "guest", gtype: gt(), name: "زائر", gname: GT[gt()] }));
     wrap("saveAttempt", async () => {}); wrap("myAttempts", async () => []); wrap("chapters", async () => [1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    wrap("paperCan", async () => ({ can: false })); wrap("papersMine", async () => []);
+    wrap("paperCan", async () => ({ can: false })); wrap("papersMine", async () => []); wrap("classMe", async () => ({ sec: null }));
     if (o.pullProg) wrap("pullProg", async () => null); if (o.pushProg) wrap("pushProg", async () => {});
     B.signOut = async function (...a) { const was = g(); try { sessionStorage.removeItem(GK); } catch (e) {} if (!was && o.signOut) return o.signOut.apply(B, a); };
     B.guest = (t) => { if (!GT[t]) return; if (o.user.call(B)) return; sessionStorage.setItem(GK, t); if (B.visit) B.visit("g_" + t); };

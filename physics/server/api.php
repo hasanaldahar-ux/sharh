@@ -96,7 +96,7 @@ function db(): PDO {
 // الترحيل إلى البنية ٢: دور لكل حساب (owner/teacher/student)، مواد السادس العلمي، والفترة المجانية. يُنفَّذ مرة واحدة ولا يحذف شيئاً.
 const SUBJECTS = ['الفيزياء', 'الكيمياء', 'الأحياء', 'الرياضيات', 'اللغة العربية', 'اللغة الإنكليزية', 'التربية الإسلامية'];
 function migrate(PDO $db): void {
-  migrate3($db); migrate4($db);
+  migrate3($db); migrate4($db); migrate5($db);
   $done = fn() => (int) $db->query("SELECT v FROM settings WHERE k = 'schema'")->fetchColumn() >= 2;
   if ($done()) return;
   $db->exec('BEGIN IMMEDIATE'); // طلب واحد فقط يرحّل؛ والبقية تنتظر ثم تجد الترحيل منجزاً
@@ -136,6 +136,20 @@ function migrate4(PDO $db): void {
   $db->exec('CREATE INDEX IF NOT EXISTS papers_status ON papers(status, sent_at)'); $db->exec('CREATE INDEX IF NOT EXISTS papers_user ON papers(user_id, id)');
   if (!in_array('paper_id', array_column($db->query('PRAGMA table_info(attempts)')->fetchAll(), 'name'), true)) $db->exec('ALTER TABLE attempts ADD COLUMN paper_id INTEGER');
   $db->exec("INSERT INTO settings (k, v) VALUES ('schema4', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
+  $db->exec('COMMIT');
+}
+// البنية ٥ (صفّي: خانة طلاب الأمراء): الواجبات التي يرسلها الأستاذ إلى الشعب وتسليماتها، و«أين وصلنا» لكل شعبة،
+// و sec_fix شعبة يضعها الأستاذ يدوياً للطالب (تغلب ما يأتي من نظام الأمراء عند كل دخول)
+function migrate5(PDO $db): void {
+  if ((string) $db->query("SELECT v FROM settings WHERE k = 'schema5'")->fetchColumn() === '1') return;
+  $db->exec('BEGIN IMMEDIATE');
+  if (!in_array('sec_fix', array_column($db->query('PRAGMA table_info(users)')->fetchAll(), 'name'), true)) $db->exec('ALTER TABLE users ADD COLUMN sec_fix TEXT');
+  $db->exec("CREATE TABLE IF NOT EXISTS tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL CHECK (kind IN ('hw','quiz','exam')), title TEXT NOT NULL, secs TEXT NOT NULL,
+    items TEXT NOT NULL, min INTEGER NOT NULL DEFAULT 0, due_at TEXT NOT NULL, created_by INTEGER, created_at TEXT NOT NULL DEFAULT (datetime('now','+3 hours')))");
+  $db->exec("CREATE TABLE IF NOT EXISTS task_subs (task_id INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    score INTEGER NOT NULL, total INTEGER NOT NULL, secs INTEGER, answers TEXT, late INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL DEFAULT (datetime('now','+3 hours')), PRIMARY KEY (task_id, user_id))");
+  $db->exec('CREATE TABLE IF NOT EXISTS sec_reach (sec TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL)');
+  $db->exec("INSERT INTO settings (k, v) VALUES ('schema5', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
   $db->exec('COMMIT');
 }
 const GOVS = ['بغداد', 'البصرة', 'نينوى', 'أربيل', 'النجف', 'كربلاء', 'بابل', 'ذي قار', 'ميسان', 'واسط', 'الديوانية', 'المثنى', 'الأنبار', 'صلاح الدين', 'ديالى', 'كركوك', 'السليمانية', 'دهوك', 'حلبجة', 'خارج العراق'];
@@ -276,6 +290,55 @@ function paper_row(array $p): array {
   $note = in_array($p['status'], ['marked', 'back'], true);
   return ['id' => (int) $p['id'], 'status' => $p['status'], 'title' => $p['title'], 'max' => (int) $p['max'], 'mark' => $p['mark'] === null ? null : (float) $p['mark'], 'note' => $note ? (string) $p['note'] : '',
     'pages' => count(paper_pages($p)), 'created_at' => $p['created_at'], 'sent_at' => $p['sent_at'], 'marked_at' => $p['marked_at'], 'seen' => !($note && $p['seen_at'] === null)];
+}
+
+/* ------------------------------ صفّي: خانة طلاب الأمراء ------------------------------ */
+// الشعبة تأتي من دخول الطالب من نظام الأمراء (اسم المدرسة وحرف الشعبة)، فلا يجمع الأستاذ طلابه يدوياً: «بنين|أ»، «بنات|ب».
+// إن نقل الأستاذ طالباً يدوياً (sec_fix) غلب نقلُه ما يأتي من نظام الأمراء
+function sec_of(array $u): ?string {
+  if ($u['kind'] !== 'school') return null;
+  if (!empty($u['sec_fix'])) return $u['sec_fix'];
+  $school = (string) ($u['school'] ?? ''); $g = str_contains($school, 'بنات') ? 'بنات' : (str_contains($school, 'بنين') ? 'بنين' : ($school ?: 'الأمراء'));
+  $parts = preg_split('/\s+/u', trim((string) ($u['section'] ?? ''))); $l = end($parts) ?: '؟';
+  return $g . '|' . $l;
+}
+function sec_label(string $sec): string { return str_replace('|', ' · ', $sec); }
+function sec_ok(string $sec): bool { return (bool) preg_match('/^[^|<>"]{1,40}\|[^|<>"]{1,12}$/u', $sec); }
+// طلاب الأمراء في كل شعبة: [sec => [صفوف الطلاب]]
+function sec_students(): array { $by = []; foreach (rows("SELECT * FROM users WHERE kind = 'school' ORDER BY name") as $u) $by[sec_of($u)][] = $u; return $by; }
+function reach_of(string $sec): ?array { $r = row('SELECT data FROM sec_reach WHERE sec = ?', [$sec]); return $r ? json_decode($r['data'], true) : null; }
+function now3(): string { return gmdate('Y-m-d H:i:s', time() + 3 * 3600); } // الوقت بتوقيت بغداد (مواعيد الواجبات تُكتب به)
+// أسئلة الواجب: مراجع كما في ورقة الامتحان (exam_clean)، ومعها mc سؤال اختيار من متعدد برقمه في ملف الفصل. لا يُخزَّن نص HTML
+function task_items($items): array {
+  if (!is_array($items) || !array_is_list($items) || count($items) < 1 || count($items) > 40) fail('أسئلة الواجب غير صالحة');
+  $mc = []; $rest = [];
+  foreach ($items as $x) { if (is_array($x) && ($x['k'] ?? '') === 'mc') $mc[] = $x; else $rest[] = $x; }
+  $out = $rest ? exam_clean(['type' => 'daily', 'mode' => 'mix', 'items' => $rest])['items'] : [];
+  foreach ($mc as $x) {
+    $ch = $x['ch'] ?? 0; $id = $x['id'] ?? ''; $pts = $x['pts'] ?? 0;
+    if (!is_int($ch) || !in_array($ch, ALL_CH, true) || !is_string($id) || !preg_match('/^\d{1,4}$/', $id) || !is_int($pts) || $pts < 1 || $pts > 100) fail('أسئلة الواجب غير صالحة');
+    $out[] = ['k' => 'mc', 'ch' => $ch, 'id' => $id, 'pts' => $pts, 'txt' => is_string($x['txt'] ?? null) ? mb_substr($x['txt'], 0, 600) : ''];
+  }
+  // الترتيب كما أرسله الأستاذ
+  $byKey = [];
+  foreach ($out as $o) $byKey[$o['k'] . '|' . $o['ch'] . '|' . $o['id']][] = $o;
+  $res = []; foreach ($items as $x) { $k = ($x['k'] ?? '') . '|' . ($x['ch'] ?? '') . '|' . ($x['id'] ?? ''); $res[] = array_shift($byKey[$k]); }
+  return $res;
+}
+function task_row(array $t): array {
+  return ['id' => (int) $t['id'], 'kind' => $t['kind'], 'title' => $t['title'], 'secs' => json_decode($t['secs'], true), 'n' => count(json_decode($t['items'], true)),
+    'min' => (int) $t['min'], 'due_at' => $t['due_at'], 'created_at' => $t['created_at']];
+}
+function sub_row(?array $s, bool $answers = false): ?array {
+  if (!$s) return null;
+  $r = ['score' => (int) $s['score'], 'total' => (int) $s['total'], 'secs' => $s['secs'] === null ? null : (int) $s['secs'], 'late' => (bool) $s['late'], 'at' => $s['at']];
+  if ($answers) $r['answers'] = json_decode($s['answers'] ?: '[]', true) ?: [];
+  return $r;
+}
+function task_mine(int $id, array $u): array {
+  $t = row('SELECT * FROM tasks WHERE id = ?', [$id]); $sec = sec_of($u);
+  if (!$t || !$sec || !in_array($sec, json_decode($t['secs'], true), true)) fail('الواجب غير موجود', 404);
+  return $t;
 }
 
 // نهاية السنة الدراسية: آخر أيلول القادم
@@ -612,6 +675,112 @@ try {
       $me = owner(); $v = $s('from', 10); if (!in_array($v, ['school', 'all', 'off'], true)) fail('اختيار غير صالح');
       q("INSERT INTO settings (k, v) VALUES ('papers', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", [$v]);
       audit($me, 'papers_from', $v); out(['papers' => $v]);
+    }
+
+    /* ---------------------- صفّي: الواجبات والشعب ---------------------- */
+    case 'class_me': { // خانة الطالب: شعبته و«أين وصلنا» وواجبات شعبته في آخر ستين يوماً مع تسليمه
+      $u = me(); $sec = sec_of($u); if (!$sec) out(['sec' => null]);
+      $list = [];
+      foreach (rows("SELECT * FROM tasks WHERE created_at > datetime('now','+3 hours','-60 days') ORDER BY id DESC") as $t) {
+        if (!in_array($sec, json_decode($t['secs'], true), true)) continue;
+        $list[] = task_row($t) + ['mine' => sub_row(row('SELECT * FROM task_subs WHERE task_id = ? AND user_id = ?', [$t['id'], $u['id']]))];
+      }
+      out(['sec' => $sec, 'label' => sec_label($sec), 'reach' => reach_of($sec), 'now' => now3(), 'tasks' => $list]);
+    }
+    case 'task_get': { // الواجب: للطالب أسئلته وتسليمه، وللأستاذ معه كل طلاب الشعب المرسَل إليها (من سلّم ومن لم يسلّم)
+      $u = me(); $id = (int) ($in['id'] ?? 0);
+      if (role($u) === 'owner') {
+        $t = row('SELECT * FROM tasks WHERE id = ?', [$id]); if (!$t) fail('الواجب غير موجود', 404);
+        $secs = json_decode($t['secs'], true); $by = sec_students(); $out = [];
+        foreach ($secs as $sec) foreach ($by[$sec] ?? [] as $x) $out[] = ['id' => (string) $x['id'], 'name' => $x['name'], 'sec' => $sec, 'label' => sec_label($sec),
+          'sub' => sub_row(row('SELECT * FROM task_subs WHERE task_id = ? AND user_id = ?', [$id, $x['id']]), true)];
+        out(['task' => task_row($t) + ['items' => json_decode($t['items'], true)], 'now' => now3(), 'rows' => $out]);
+      }
+      $t = task_mine($id, $u);
+      out(['task' => task_row($t) + ['items' => json_decode($t['items'], true)], 'now' => now3(), 'mine' => sub_row(row('SELECT * FROM task_subs WHERE task_id = ? AND user_id = ?', [$id, $u['id']]), true)]);
+    }
+    case 'task_submit': { // تسليم الطالب: مرة واحدة. بعد الموعد يُقبل ويُعلَّم «متأخر». الدرجة تدخل سجل الطالب (محاولة لكل فصل)
+      $u = me(); $id = (int) ($in['id'] ?? 0); $t = task_mine($id, $u);
+      if (row('SELECT 1 FROM task_subs WHERE task_id = ? AND user_id = ?', [$id, $u['id']])) fail('سلّمت هذا الواجب من قبل');
+      $items = json_decode($t['items'], true); $max = array_sum(array_column($items, 'pts'));
+      $total = max(1, min(5000, (int) ($in['total'] ?? $max))); $score = max(0, min($total, (int) ($in['score'] ?? 0)));
+      $ans = []; foreach (array_slice(is_array($in['answers'] ?? null) ? $in['answers'] : [], 0, 40) as $a) $ans[] = ['mine' => mb_substr((string) (is_array($a) ? ($a['mine'] ?? '') : ''), 0, 2000), 's' => is_array($a) ? (float) ($a['s'] ?? 0) : 0];
+      $late = now3() > $t['due_at'] ? 1 : 0;
+      q('INSERT INTO task_subs (task_id, user_id, score, total, secs, answers, late) VALUES (?, ?, ?, ?, ?, ?, ?)', [$id, $u['id'], $score, $total, max(0, min(86400, (int) ($in['secs'] ?? 0))), json_encode($ans, JSON_UNESCAPED_UNICODE), $late]);
+      // محاولة لكل فصل في سجل الطالب، بنسبة درجته الكلية موزعة على درجات أسئلة كل فصل
+      $per = []; foreach ($items as $x) $per[$x['ch']] = ($per[$x['ch']] ?? 0) + $x['pts'];
+      foreach ($per as $ch => $pts) q('INSERT INTO attempts (user_id, chapter, kind, score, total, detail) VALUES (?, ?, ?, ?, ?, ?)',
+        [$u['id'], $ch, $t['kind'] === 'quiz' ? 'mcq' : 'exam', (int) round($score / $total * $pts), $pts, json_encode(['task' => $id])]);
+      out(['ok' => true, 'late' => (bool) $late]);
+    }
+    case 'class_secs': { // الشعب كما تكوّنت من دخول الطلاب: عدد الطلاب، من نشط في الأسبوع، «أين وصلنا»، والواجبات المفتوحة
+      owner(); $out = []; $tasks = rows('SELECT secs, due_at FROM tasks');
+      foreach (sec_students() as $sec => $list) {
+        $ids = array_column($list, 'id'); $in_ = implode(',', array_map('intval', $ids));
+        $act = (int) row("SELECT count(DISTINCT user_id) n FROM attempts WHERE user_id IN ($in_) AND created_at > datetime('now','-7 days')")['n'];
+        $open = count(array_filter($tasks, fn($t) => $t['due_at'] > now3() && in_array($sec, json_decode($t['secs'], true), true)));
+        $out[] = ['sec' => $sec, 'label' => sec_label($sec), 'n' => count($list), 'active' => $act, 'open' => $open, 'reach' => reach_of($sec)];
+      }
+      usort($out, fn($a, $b) => strcmp($a['sec'], $b['sec'])); out($out);
+    }
+    case 'reach_put': { // «أين وصلنا»: الفصول التي درستها الشعبة، والفصل والموضوع الحالي. لعدة شعب مرة واحدة
+      $me = owner(); $secs = $in['secs'] ?? null; $chs = $in['chs'] ?? null; $ch = $in['ch'] ?? 0;
+      if (!is_array($secs) || !$secs || count($secs) > 40) fail('اختر الشعبة');
+      foreach ($secs as $x) if (!is_string($x) || !sec_ok($x)) fail('الشعبة غير صالحة');
+      if (!is_array($chs) || !$chs) fail('اختر الفصول'); foreach ($chs as $c) if (!is_int($c) || !in_array($c, ALL_CH, true)) fail('الفصل غير صالح');
+      if (!is_int($ch) || !in_array($ch, ALL_CH, true)) fail('الفصل غير صالح');
+      $t = $s('t', 12); if ($t !== '' && !preg_match('/^[0-9A-Za-z-]{1,12}$/', $t)) fail('الموضوع غير صالح');
+      $chs = array_values(array_unique(array_merge($chs, [$ch]))); sort($chs);
+      $d = json_encode(['chs' => $chs, 'ch' => $ch, 't' => $t, 'title' => $s('title', 160)], JSON_UNESCAPED_UNICODE);
+      foreach ($secs as $x) q("INSERT INTO sec_reach (sec, data, updated_at) VALUES (?, ?, datetime('now','+3 hours')) ON CONFLICT(sec) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at", [$x, $d]);
+      audit($me, 'reach', implode(',', $secs) . ' ' . $d); out(['ok' => true]);
+    }
+    case 'sec_fix': { // نقل طالب إلى شعبة يدوياً (أو إلغاء النقل بشعبة فارغة فتعود شعبته من نظام الأمراء)
+      $me = owner(); $id = (int) ($in['id'] ?? 0); $sec = $s('sec', 60);
+      if ($sec !== '' && !sec_ok($sec)) fail('الشعبة غير صالحة');
+      if (!q("UPDATE users SET sec_fix = ? WHERE id = ? AND kind = 'school'", [$sec ?: null, $id])->rowCount()) fail('الطالب غير موجود', 404);
+      audit($me, 'sec_fix', "$id $sec"); out(['ok' => true]);
+    }
+    case 'task_put': { // الأستاذ يرسل واجباً: hw واجب يومي، quiz أسئلة يومية (اختيار من متعدد)، exam امتحان يومي بوقت
+      $me = owner(); $kind = $s('kind', 6); if (!in_array($kind, ['hw', 'quiz', 'exam'], true)) fail('نوع الواجب غير صالح');
+      $secs = $in['secs'] ?? null; if (!is_array($secs) || !$secs || count($secs) > 40) fail('اختر الشعبة');
+      foreach ($secs as $x) if (!is_string($x) || !sec_ok($x)) fail('الشعبة غير صالحة');
+      $items = task_items($in['items'] ?? null);
+      $due = $s('due', 20); if (!preg_match('/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?$/', $due) || strtotime($due) === false) fail('الموعد غير صالح');
+      $due = date('Y-m-d H:i:s', strtotime(str_replace('T', ' ', $due)));
+      $title = $s('title', 120) ?: 'واجب';
+      q('INSERT INTO tasks (kind, title, secs, items, min, due_at, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)', [$kind, $title, json_encode(array_values(array_unique($secs)), JSON_UNESCAPED_UNICODE),
+        json_encode($items, JSON_UNESCAPED_UNICODE), max(0, min(180, (int) ($in['min'] ?? 0))), $due, $me['id']]);
+      $id = (int) db()->lastInsertId(); audit($me, 'task_put', "$id $title"); out(['id' => $id]);
+    }
+    case 'task_del': { $me = owner(); $id = (int) ($in['id'] ?? 0); q('DELETE FROM task_subs WHERE task_id = ?', [$id]); q('DELETE FROM tasks WHERE id = ?', [$id]); audit($me, 'task_del', (string) $id); out(['ok' => true]); }
+    case 'task_list': { // الواجبات (الأحدث أولاً): كم طالباً أُرسل إليه وكم سلّم ومعدلهم
+      owner(); $by = sec_students(); $out = [];
+      foreach (rows('SELECT * FROM tasks ORDER BY id DESC LIMIT 100') as $t) {
+        $r = task_row($t); $r['labels'] = array_map('sec_label', $r['secs']);
+        $r['assigned'] = array_sum(array_map(fn($x) => count($by[$x] ?? []), $r['secs']));
+        $g = row('SELECT count(*) n, round(avg(100.0 * score / total)) pct FROM task_subs WHERE task_id = ?', [$t['id']]);
+        $r['done'] = (int) $g['n']; $r['pct'] = $g['pct'] === null ? null : (int) $g['pct']; $out[] = $r;
+      }
+      out($out);
+    }
+    case 'sec_view': { // لوحة الشعبة: لكل طالب آخر ظهوره ونشاط أسبوعه، وما سلّم من واجبات شعبته ومعدلها وما فاته
+      owner(); $sec = $s('sec', 60); if (!sec_ok($sec)) fail('الشعبة غير صالحة');
+      $list = sec_students()[$sec] ?? []; $now = now3();
+      $tasks = array_values(array_filter(rows('SELECT * FROM tasks ORDER BY id DESC LIMIT 200'), fn($t) => in_array($sec, json_decode($t['secs'], true), true)));
+      $tids = implode(',', array_map(fn($t) => (int) $t['id'], $tasks)) ?: '0'; $st = [];
+      foreach ($list as $u) {
+        $subs = rows("SELECT task_id, score, total FROM task_subs WHERE user_id = ? AND task_id IN ($tids)", [$u['id']]); $got = array_column($subs, null, 'task_id');
+        $missed = count(array_filter($tasks, fn($t) => $t['due_at'] < $now && !isset($got[$t['id']])));
+        $a = row("SELECT sum(created_at > datetime('now','-7 days')) w, round(avg(100.0 * score / total)) pct, max(created_at) last FROM attempts WHERE user_id = ?", [$u['id']]);
+        $st[] = ['id' => (string) $u['id'], 'name' => $u['name'], 'last_at' => $a['last'] ?: $u['last_at'], 'week_n' => (int) $a['w'], 'avg_pct' => $a['pct'] === null ? null : (int) $a['pct'],
+          'tasks' => count($tasks), 'done' => count($subs), 'missed' => $missed, 'fixed' => !empty($u['sec_fix']),
+          'task_pct' => $subs ? (int) round(array_sum(array_map(fn($x) => 100 * $x['score'] / $x['total'], $subs)) / count($subs)) : null];
+      }
+      $tl = array_map(function ($t) use ($list) { $r = task_row($t); $r['assigned'] = count($list);
+        $ids = implode(',', array_map(fn($u) => (int) $u['id'], $list)) ?: '0';
+        $r['done'] = (int) row("SELECT count(*) n FROM task_subs WHERE task_id = ? AND user_id IN ($ids)", [$t['id']])['n']; return $r; }, $tasks);
+      out(['sec' => $sec, 'label' => sec_label($sec), 'reach' => reach_of($sec), 'now' => $now, 'students' => $st, 'tasks' => $tl]);
     }
 
     /* ---------------------- الأستاذ ---------------------- */

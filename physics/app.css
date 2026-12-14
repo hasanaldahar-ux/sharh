@@ -774,3 +774,21 @@ body.solo.mz .why>b.wno{color:#BE185D}
 .isheet .ishr{display:inline-block;border:1.5px solid #2E1065;border-radius:5px;padding:0 5px;font-size:13px;line-height:1.4}
 @media (min-width:700px){.isheet{align-items:center}}
 .isheet h2{border:0;padding:0}.isheet h2::before,.isheet h2::after{display:none}
+/* ---------- صفّي: خانة طلاب الأمراء (الشعب والواجبات) بهوية الملزمة ---------- */
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 14px}
+.sec{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;background:var(--pn);border:1px solid var(--line);border-top:4px solid #2E1065;border-radius:14px;padding:12px 14px;min-width:0}
+.sec b{font-family:"El Messiri",var(--hd);font-size:19px;color:#2E1065}[data-theme=dark] .sec b{color:var(--pu)}
+.sec span{font-size:14px}.sec small{color:var(--mute);font-size:12px;overflow-wrap:anywhere}
+.task.tnew{border:2px solid #F5A623;background:linear-gradient(135deg,#FFFBEE,#FFF3D6)}
+.task.reach{border-inline-start:5px solid #2E1065}
+[data-theme=dark] .task.tnew{background:var(--pn)}
+.tlist .act.new{border-color:#F5A623;border-width:1.5px}.tlist .act.late{border-color:var(--no)}.tlist .act.done span span{color:var(--ok);font-weight:600}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;text-align:right;font:inherit;color:inherit;background:var(--pn);border:1px solid var(--line);border-inline-start:5px solid var(--ok);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.trow.no{border-inline-start-color:var(--no);cursor:default}.trow small{color:var(--mute)}.trow span{margin-inline-start:auto;font-weight:700}
+.trow.no span{color:var(--no);font-weight:600}.trow.ok span{color:var(--ok)}
+.tans{margin:0 0 12px}
+.srow{background:var(--pn);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;display:flex;flex-direction:column;gap:3px}
+.srow.miss{border-inline-start:5px solid var(--no)}.srow em{color:var(--no);font-style:normal;font-weight:700}.srow small{color:var(--mute)}
+.srow label{display:flex;align-items:center;gap:8px}.srow select{min-height:36px;padding:4px 8px;flex:1;min-width:0}
+.tnums label[hidden]{display:none}
+.exq .opts button.on{border-color:#2E1065;background:var(--pu3);box-shadow:inset 0 0 0 1px #2E1065}
