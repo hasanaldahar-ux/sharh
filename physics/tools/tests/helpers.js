@@ -33,7 +33,7 @@ const arN = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 // خادم PHP حقيقي لفحوص الخلفية (server/api.php): «php -S» على منفذ حر، ومجلد بيانات مؤقت خارج المستودع (قاعدة بيانات جديدة لكل فحص).
 // يعيد: url جذر الموقع، dir مجلد البيانات، api(a, body, token) يعيد JSON ويرمي خطأً فيه status عند الرفض، raw(...) يعيد { status, type, buf }،
-// teacher() حساب الأستاذ، student(name) طالب عام بالدخول السريع، umaraa(sid, name, section) طالب من مدارس الأمراء بتصريح الدخول المباشر،
+// teacher() حساب الأستاذ، student(name) طالب عام بالدخول السريع، umaraa(sid, name, section, school) طالب من مدارس الأمراء بتصريح الدخول المباشر،
 // sql(نص) ينفّذ أمراً على قاعدة البيانات (لتقديم التواريخ مثلاً)، stop() يوقف الخادم ويحذف المجلد.
 const cp = require('child_process'), os = require('os'), net = require('net'), crypto = require('crypto');
 const freePort = () => new Promise((ok, no) => { const s = net.createServer(); s.once('error', no); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => ok(p)); }); });
@@ -53,7 +53,7 @@ async function phpServer(opt = {}) {
   const teacher = async () => { await api('status'); const code = fs.readFileSync(path.join(dir, 'SETUP-CODE.txt'), 'utf8').trim();
     return (await api('setup', { code, name: 'الأستاذ عبد الحسن الدهر', phone: '07700000000', password: '12345678' })).token; };
   const student = async (name) => (await api('quick', { name: name || 'علي حسن كاظم', gov: 'بغداد', school: 'إعدادية الكرخ' })).token;
-  const umaraa = async (sid, name, section) => { const b = Buffer.from(JSON.stringify({ sid: String(sid || 1001), name: name || 'عباس علي حسن', section: section || 'أ', school: 'ثانوية الأمراء للبنين', grade: 'e6', exp: Math.floor(Date.now() / 1000) + 300, nonce: crypto.randomBytes(8).toString('hex') })).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const umaraa = async (sid, name, section, school) => { const b = Buffer.from(JSON.stringify({ sid: String(sid || 1001), name: name || 'عباس علي حسن', section: section || 'أ', school: school || 'ثانوية الأمراء للبنين', grade: 'e6', exp: Math.floor(Date.now() / 1000) + 300, nonce: crypto.randomBytes(8).toString('hex') })).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     return (await api('sso', { t: b + '.' + crypto.createHmac('sha256', secret).update(b).digest('hex') })).token; };
   const sql = (q) => cp.execFileSync('php', ['-r', '$d = new PDO("sqlite:" . $argv[1]); $d->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); $r = $d->query($argv[2]); echo json_encode($r ? $r->fetchAll(PDO::FETCH_ASSOC) : []);', path.join(dir, 'physics.db'), q], { encoding: 'utf8' });
   const stop = async () => { if (!dead) { proc.kill(); await new Promise((r) => proc.once('exit', r)); } fs.rmSync(dir, { recursive: true, force: true }); };

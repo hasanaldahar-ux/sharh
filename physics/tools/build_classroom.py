@@ -19,7 +19,8 @@ for c in idx: C["ch%d" % c["ch"]] = J("ch%d.json" % c["ch"])
 def group(kind):
     d = os.path.join(SRC, "content", kind)
     return {f[:-5]: json.load(open(os.path.join(d, f), encoding="utf8")) for f in sorted(os.listdir(d)) if re.match(r"ch\d+\.json$", f)} if os.path.isdir(d) else {}
-for k in ["bank", "problems", "wz"]: C[k] = group(k)
+for k in ["bank", "problems", "wz", "enrich"]: C[k] = group(k)
+C["hwmap"] = J("hwmap.json")  # «أين وصلت»: صفحات مسائل كل درس
 open(os.path.join(OUT, "content.js"), "w", encoding="utf8").write("window.CONTENT=" + json.dumps(C, ensure_ascii=False, separators=(",", ":")) + ";")
 FD = os.path.join(SRC, "content", "figs")  # رسوم الأسئلة: window.FIGS (app.js يقرؤها قبل أن يحاول جلب الملف)
 F = {f[:-4]: open(os.path.join(FD, f), encoding="utf8").read() for f in sorted(os.listdir(FD)) if f.endswith(".svg")}

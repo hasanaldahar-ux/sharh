@@ -1,0 +1,208 @@
+{
+ "ch": 1,
+ "items": [
+  {
+   "id": "e1-1-1-1",
+   "t": "1-1",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>متسعة مشحونة لوحها الأول يحمل <span class=\"mth\" dir=\"ltr\">+Q</span> والثاني <span class=\"mth\" dir=\"ltr\">−Q</span>. ما الشحنة الكلية للمتسعة؟ ولماذا نقول مع ذلك إنها «مشحونة»؟ وماذا نعني بعبارة «شحنة المتسعة»؟</div></div>",
+   "a": "<div class=\"enx\"><div>الشحنة الكلية صفر، لأن اللوحين يحملان شحنتين متساويتين مقداراً ومختلفتين نوعاً.</div><div>نقول إنها مشحونة لأن الشحنات انفصلت: صار أحد اللوحين موجباً والآخر سالباً، فنشأ بينهما مجال كهربائي وفرق جهد وطاقة مختزنة.</div><div>«شحنة المتسعة» تعني مقدار الشحنة على أحد لوحيها <span class=\"mth\" dir=\"ltr\">Q</span>، لا مجموع شحنتي اللوحين.</div></div>"
+  },
+  {
+   "id": "e1-1-1-2",
+   "t": "1-1",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>تُشحن المتسعة ببطارية، ولكن الشحنات لا تعبر العازل بين اللوحين. فكيف ينساب تيار في الأسلاك في أثناء الشحن؟ ومن أين جاءت شحنة اللوح الموجب؟</div></div>",
+   "a": "<div class=\"enx\"><div>تسحب البطارية الإلكترونات من اللوح المتصل بقطبها الموجب وتدفعها خلالها إلى اللوح المتصل بقطبها السالب، فينساب تيار في الأسلاك على جانبي المتسعة لا خلال العازل.</div><div>اللوح الموجب لم تُضف إليه شحنة موجبة، بل فقد إلكترونات، والإلكترونات نفسها تجمعت على اللوح الآخر. لذلك تكون شحنتا اللوحين متساويتين مقداراً دائماً.</div></div>"
+  },
+  {
+   "id": "e1-1-1-3",
+   "t": "1-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>متسعة سعتها <span class=\"mth\" dir=\"ltr\">2 μF</span> شُحنت حتى صار فرق الجهد بين لوحيها <span class=\"mth\" dir=\"ltr\">100 V</span>. كم إلكتروناً انتقل من أحد اللوحين إلى الآخر؟ (شحنة الإلكترون <span class=\"mth\" dir=\"ltr\">e = 1.6×10<sup>-19</sup> C</span>)</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">Q = C ΔV = 2×10<sup>-6</sup> × 100 = 2×10<sup>-4</sup> C</span></div><div><span class=\"mth\" dir=\"ltr\">N = Q / e = 2×10<sup>-4</sup> / 1.6×10<sup>-19</sup> = 1.25×10<sup>15</sup></span> إلكترون</div><div>لاحظ: عدد هائل من الإلكترونات، ومع ذلك تبقى الشحنة الكلية للمتسعة صفراً.</div></div>"
+  },
+  {
+   "id": "e1-2-1-1",
+   "t": "2-1",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>لماذا يكون المجال الكهربائي بين صفيحتي المتسعة ذات الصفيحتين المتوازيتين منتظماً (عدا الحافات)، ويكاد ينعدم خارجهما؟</div></div>",
+   "a": "<div class=\"enx\"><div>كل صفيحة مشحونة تولد مجالاً منتظماً على جانبيها. بين الصفيحتين يكون مجالا الصفيحتين بالاتجاه نفسه (من الموجبة إلى السالبة) فيتجمعان.</div><div>خارج الصفيحتين يكون المجالان متساويين مقداراً ومتعاكسين اتجاهاً فيلغي أحدهما الآخر تقريباً.</div><div>عند الحافات تنحني خطوط المجال، فلا يكون المجال منتظماً هناك، لذلك نعدّ البعد بين الصفيحتين صغيراً جداً مقارنة بأبعادهما.</div></div>"
+  },
+  {
+   "id": "e1-2-1-2",
+   "t": "2-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>متسعة ذات صفيحتين متوازيتين البعد بينهما <span class=\"mth\" dir=\"ltr\">2 mm</span> وُصلت ببطارية فرق جهدها <span class=\"mth\" dir=\"ltr\">12 V</span>.</div><div>(1) احسب المجال الكهربائي بين الصفيحتين.</div><div>(2) ضوعف البعد بين الصفيحتين وهي ما تزال متصلة بالبطارية: ما المجال الجديد؟</div><div>(3) لو فُصلت عن البطارية أولاً ثم ضوعف البعد: ما المجال؟ وما فرق الجهد؟</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\">(1) <span class=\"mth\" dir=\"ltr\">E = ΔV / d = 12 / 2×10<sup>-3</sup> = 6000 V/m</span></div><div>(2) البطارية تبقي فرق الجهد ثابتاً: <span class=\"mth\" dir=\"ltr\">E = 12 / 4×10<sup>-3</sup> = 3000 V/m</span> (قلّ إلى النصف).</div><div>(3) المتسعة معزولة فتبقى شحنتها ثابتة، والمجال بين الصفيحتين يعتمد على الشحنة لوحدة المساحة لا على البعد، فيبقى <span class=\"mth\" dir=\"ltr\">E = 6000 V/m</span>.</div><div>وفرق الجهد: <span class=\"mth\" dir=\"ltr\">ΔV = E d = 6000 × 4×10<sup>-3</sup> = 24 V</span> (تضاعف).</div><div>الفكرة: البطارية المتصلة تثبت فرق الجهد، والعزل يثبت الشحنة.</div></div>"
+  },
+  {
+   "id": "e1-3-1-1",
+   "t": "3-1",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>قال طالب: «بما أن <span class=\"mth\" dir=\"ltr\">C = Q / ΔV</span> فإن سعة المتسعة تزداد كلما زادت شحنتها». ناقش قوله.</div></div>",
+   "a": "<div class=\"enx\"><div>قوله خطأ. سعة المتسعة مقدار ثابت لها يعتمد على أبعادها الهندسية (المساحة المتقابلة والبعد) ونوع العازل.</div><div>إذا زادت الشحنة <span class=\"mth\" dir=\"ltr\">Q</span> زاد فرق الجهد <span class=\"mth\" dir=\"ltr\">ΔV</span> بالنسبة نفسها، فتبقى النسبة <span class=\"mth\" dir=\"ltr\">Q / ΔV</span> ثابتة.</div><div>العلاقة <span class=\"mth\" dir=\"ltr\">C = Q / ΔV</span> طريقة لحساب السعة وقياسها، لا تعني أن السعة تتبع الشحنة.</div></div>"
+  },
+  {
+   "id": "e1-3-1-2",
+   "t": "3-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>رُسم خط بياني للشحنة <span class=\"mth\" dir=\"ltr\">Q</span> (المحور الصادي) مقابل فرق الجهد <span class=\"mth\" dir=\"ltr\">ΔV</span> (المحور السيني) لمتسعتين A و B، فكان ميل خط A ضعف ميل خط B.</div><div>(1) ما نسبة سعة A إلى سعة B؟</div><div>(2) إذا كانت <span class=\"mth\" dir=\"ltr\">C<sub>B</sub> = 3 μF</span> وشُحنت كل منهما بالشحنة نفسها <span class=\"mth\" dir=\"ltr\">60 μC</span>، فما فرق جهد كل منهما؟ وأيهما يمكن أن يتحمل عازلها أكثر إذا كان العازلان متماثلين في السمك؟</div></div>",
+   "a": "<div class=\"enx\"><div>(1) الميل <span class=\"mth\" dir=\"ltr\">= Q / ΔV = C</span>، فإذا كان ميل A ضعف ميل B: <span class=\"mth\" dir=\"ltr\">C<sub>A</sub> = 2 C<sub>B</sub></span>، النسبة <span class=\"mth\" dir=\"ltr\">2 : 1</span>.</div><div class=\"eq\" dir=\"ltr\">(2) <span class=\"mth\" dir=\"ltr\">C<sub>A</sub> = 6 μF</span>: <span class=\"mth\" dir=\"ltr\">ΔV<sub>A</sub> = 60 / 6 = 10 V</span> ، <span class=\"mth\" dir=\"ltr\">ΔV<sub>B</sub> = 60 / 3 = 20 V</span></div><div>المتسعة B فرق جهدها أكبر، فمجالها أكبر (<span class=\"mth\" dir=\"ltr\">E = ΔV / d</span>) وهي الأقرب إلى انهيار عازلها؛ أي أن A أبعد عن الانهيار بالشحنة نفسها.</div></div>"
+  },
+  {
+   "id": "e1-3-1-3",
+   "t": "3-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>متسعة شحنتها <span class=\"mth\" dir=\"ltr\">Q</span> وفرق جهدها <span class=\"mth\" dir=\"ltr\">ΔV</span>. أُضيفت إليها شحنة مقدارها <span class=\"mth\" dir=\"ltr\">20 μC</span> فازداد فرق جهدها بمقدار <span class=\"mth\" dir=\"ltr\">5 V</span>. احسب سعتها.</div></div>",
+   "a": "<div class=\"enx\"><div>السعة ثابتة، لذلك <span class=\"mth\" dir=\"ltr\">C = ΔQ / Δ(ΔV)</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">C = 20 μC / 5 V = 4 μF</span></div><div>الفكرة: نسبة التغير في الشحنة إلى التغير في فرق الجهد تساوي السعة أيضاً (ميل الخط البياني).</div></div>"
+  },
+  {
+   "id": "e1-4-1-1",
+   "t": "4-1",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>لماذا يقل المجال الكهربائي بين صفيحتي متسعة معزولة (مفصولة عن البطارية) عند إدخال لوح عازل بينهما؟ وضّح دور الجزيئات.</div></div>",
+   "a": "<div class=\"enx\"><div>المجال الأصلي <span class=\"mth\" dir=\"ltr\">E<sub>0</sub></span> يستقطب جزيئات العازل: الجزيئات القطبية تترتب باتجاه المجال، وغير القطبية تصبح ثنائيات قطب محتثة.</div><div>تظهر على سطح العازل المجاور للصفيحة الموجبة شحنات سالبة، وعلى السطح المجاور للسالبة شحنات موجبة، فتولد مجالاً <span class=\"mth\" dir=\"ltr\">E<sub>d</sub></span> معاكساً للمجال الأصلي داخل العازل.</div><div>المجال المحصل <span class=\"mth\" dir=\"ltr\">E = E<sub>0</sub> − E<sub>d</sub></span> أصغر، وتكون النسبة <span class=\"mth\" dir=\"ltr\">E = E<sub>0</sub> / k</span>، لذلك يقل فرق الجهد وتزداد السعة.</div></div>"
+  },
+  {
+   "id": "e1-4-1-2",
+   "t": "4-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>متسعة سعتها <span class=\"mth\" dir=\"ltr\">4 μF</span> شُحنت ببطارية فرق جهدها <span class=\"mth\" dir=\"ltr\">50 V</span> ثم فُصلت عنها، وأُدخل بين صفيحتيها عازل ثابت عزله <span class=\"mth\" dir=\"ltr\">2.5</span> ملأ الحيز بينهما. احسب: السعة الجديدة، وفرق الجهد الجديد، والطاقة المختزنة قبل إدخال العازل وبعده. لماذا قلّت الطاقة؟ وأين ذهب الفرق؟</div></div>",
+   "a": "<div class=\"enx\"><div><span class=\"mth\" dir=\"ltr\">Q = C ΔV = 4×10<sup>-6</sup> × 50 = 200 μC</span> (تبقى ثابتة لأن المتسعة معزولة)</div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">C<sub>k</sub> = k C = 2.5 × 4 = 10 μF</span> ، <span class=\"mth\" dir=\"ltr\">ΔV<sub>k</sub> = Q / C<sub>k</sub> = 200 / 10 = 20 V</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">PE<sub>1</sub> = ½ C ΔV<sup>2</sup> = ½ × 4×10<sup>-6</sup> × 2500 = 5×10<sup>-3</sup> J</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">PE<sub>2</sub> = ½ × 10×10<sup>-6</sup> × 400 = 2×10<sup>-3</sup> J</span></div><div>قلّت الطاقة بمقدار <span class=\"mth\" dir=\"ltr\">3×10<sup>-3</sup> J</span>: المجال الكهربائي يجذب العازل المستقطب إلى داخل المتسعة، فيبذل شغلاً على العازل يساوي هذا النقص.</div></div>"
+  },
+  {
+   "id": "e1-4-1-3",
+   "t": "4-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>المتسعة نفسها (<span class=\"mth\" dir=\"ltr\">4 μF</span>) لكنها بقيت متصلة بالبطارية (<span class=\"mth\" dir=\"ltr\">50 V</span>) في أثناء إدخال العازل (<span class=\"mth\" dir=\"ltr\">k = 2.5</span>). احسب الشحنة الإضافية التي جهزتها البطارية، والطاقة المختزنة بعد إدخال العازل، وقارنها بالمسألة التي تُفصل فيها المتسعة.</div></div>",
+   "a": "<div class=\"enx\"><div>فرق الجهد ثابت <span class=\"mth\" dir=\"ltr\">50 V</span>، والسعة <span class=\"mth\" dir=\"ltr\">C<sub>k</sub> = 10 μF</span></div><div><span class=\"mth\" dir=\"ltr\">Q<sub>k</sub> = 10×10<sup>-6</sup> × 50 = 500 μC</span> ، الشحنة الإضافية <span class=\"mth\" dir=\"ltr\">= 500 − 200 = 300 μC</span></div><div><span class=\"mth\" dir=\"ltr\">PE = ½ × 10×10<sup>-6</sup> × 2500 = 12.5×10<sup>-3</sup> J</span> (ازدادت من <span class=\"mth\" dir=\"ltr\">5×10<sup>-3</sup> J</span>)</div><div>المقارنة: المتسعة المعزولة تقل طاقتها، والمتصلة بالبطارية تزداد طاقتها لأن البطارية تدفع شحنة إضافية وتجهز طاقة.</div></div>"
+  },
+  {
+   "id": "e1-5-1-1",
+   "t": "5-1",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>متسعتان لهما المساحة المتقابلة نفسها. البعد بين صفيحتي الأولى ضعف البعد في الثانية، وثابت عزل عازل الأولى أربعة أضعاف عازل الثانية. أيهما أكبر سعة؟ وبكم مرة؟</div></div>",
+   "a": "<div class=\"enx\"><div><span class=\"mth\" dir=\"ltr\">C = k ε<sub>0</sub> A / d</span>، أي أن السعة تتناسب طردياً مع <span class=\"mth\" dir=\"ltr\">k</span> وعكسياً مع <span class=\"mth\" dir=\"ltr\">d</span>.</div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">C<sub>1</sub> / C<sub>2</sub> = (k<sub>1</sub> / k<sub>2</sub>) × (d<sub>2</sub> / d<sub>1</sub>) = 4 × ½ = 2</span></div><div>سعة الأولى ضعف سعة الثانية.</div></div>"
+  },
+  {
+   "id": "e1-5-1-2",
+   "t": "5-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>متسعة ذات صفيحتين متوازيتين مساحة كل منهما <span class=\"mth\" dir=\"ltr\">0.02 m<sup>2</sup></span> والبعد بينهما <span class=\"mth\" dir=\"ltr\">0.885 mm</span> والهواء عازل بينهما. (<span class=\"mth\" dir=\"ltr\">ε<sub>0</sub> = 8.85×10<sup>-12</sup> C<sup>2</sup>/N·m<sup>2</sup></span>)</div><div>(1) احسب سعتها.</div><div>(2) أُدخل لوح عازل ثابت عزله <span class=\"mth\" dir=\"ltr\">3</span> بسمك المسافة كلها لكنه غطّى نصف المساحة فقط. احسب السعة الجديدة.</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\">(1) <span class=\"mth\" dir=\"ltr\">C<sub>0</sub> = ε<sub>0</sub> A / d = 8.85×10<sup>-12</sup> × 0.02 / 0.885×10<sup>-3</sup> = 2×10<sup>-10</sup> F = 200 pF</span></div><div>(2) تصبح المتسعة كأنها متسعتان على التوازي، كل منهما بنصف المساحة:</div><div>نصف الهواء: <span class=\"mth\" dir=\"ltr\">100 pF</span> ، نصف العازل: <span class=\"mth\" dir=\"ltr\">3 × 100 = 300 pF</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">C = 100 + 300 = 400 pF</span></div></div>"
+  },
+  {
+   "id": "e1-5-1-3",
+   "t": "5-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>المتسعة نفسها (<span class=\"mth\" dir=\"ltr\">200 pF</span> بالهواء)، لكن اللوح العازل (<span class=\"mth\" dir=\"ltr\">k = 3</span>) غطّى المساحة كلها وملأ نصف البعد بين الصفيحتين فقط. احسب السعة الجديدة.</div></div>",
+   "a": "<div class=\"enx\"><div>تصبح كأنها متسعتان على التوالي، كل منهما بنصف البعد (فسعة كل جزء ضعف الأصلية لو كان هواءً):</div><div>جزء الهواء: <span class=\"mth\" dir=\"ltr\">2 × 200 = 400 pF</span> ، جزء العازل: <span class=\"mth\" dir=\"ltr\">3 × 400 = 1200 pF</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">1/C = 1/400 + 1/1200 = 4/1200</span> ، <span class=\"mth\" dir=\"ltr\">C = 300 pF</span></div><div>لاحظ: العازل نفسه أعطى <span class=\"mth\" dir=\"ltr\">400 pF</span> حين وُضع بجانب الهواء، و<span class=\"mth\" dir=\"ltr\">300 pF</span> حين وُضع فوقه.</div></div>"
+  },
+  {
+   "id": "e1-6-1-1",
+   "t": "6-1",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>لماذا تكون السعة المكافئة لمتسعات مربوطة على التوالي أصغر من أصغر سعة فيها، وعلى التوازي أكبر من أكبرها؟ فسّر ذلك بالعوامل التي تعتمد عليها السعة.</div></div>",
+   "a": "<div class=\"enx\"><div>ربط التوالي يشبه زيادة البعد بين صفيحتي متسعة واحدة (الصفيحتان الخارجيتان فقط تتصلان بالمصدر، والعوازل تتتابع)، وزيادة البعد تقلل السعة.</div><div>ربط التوازي يشبه زيادة المساحة المتقابلة للصفيحتين، وزيادة المساحة تزيد السعة.</div></div>"
+  },
+  {
+   "id": "e1-6-1-2",
+   "t": "6-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>لديك ثلاث متسعات سعاتها <span class=\"mth\" dir=\"ltr\">2 μF</span> و<span class=\"mth\" dir=\"ltr\">3 μF</span> و<span class=\"mth\" dir=\"ltr\">6 μF</span>. كيف تربطها جميعاً لتحصل على سعة مكافئة <span class=\"mth\" dir=\"ltr\">4 μF</span>؟ وإذا وُصلت المجموعة ببطارية <span class=\"mth\" dir=\"ltr\">12 V</span> فاحسب شحنة كل متسعة.</div></div>",
+   "a": "<div class=\"enx\"><div>تُربط <span class=\"mth\" dir=\"ltr\">3 μF</span> و<span class=\"mth\" dir=\"ltr\">6 μF</span> على التوالي: <span class=\"mth\" dir=\"ltr\">C = 3×6/(3+6) = 2 μF</span>، ثم تُربط المجموعة مع <span class=\"mth\" dir=\"ltr\">2 μF</span> على التوازي: <span class=\"mth\" dir=\"ltr\">2 + 2 = 4 μF</span>.</div><div>(هذه الطريقة الوحيدة؛ جرّب الطرق الأخرى فلن تعطي <span class=\"mth\" dir=\"ltr\">4 μF</span>)</div><div>فرع <span class=\"mth\" dir=\"ltr\">2 μF</span>: <span class=\"mth\" dir=\"ltr\">Q = 2 × 12 = 24 μC</span></div><div>فرع التوالي: <span class=\"mth\" dir=\"ltr\">Q = 2 × 12 = 24 μC</span> لكل من <span class=\"mth\" dir=\"ltr\">3 μF</span> و<span class=\"mth\" dir=\"ltr\">6 μF</span> (شحنة التوالي متساوية)، وفرق جهد <span class=\"mth\" dir=\"ltr\">3 μF</span> هو <span class=\"mth\" dir=\"ltr\">8 V</span> و<span class=\"mth\" dir=\"ltr\">6 μF</span> هو <span class=\"mth\" dir=\"ltr\">4 V</span>.</div></div>"
+  },
+  {
+   "id": "e1-6-1-3",
+   "t": "6-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>متسعة <span class=\"mth\" dir=\"ltr\">C<sub>1</sub> = 6 μF</span> مشحونة إلى <span class=\"mth\" dir=\"ltr\">30 V</span>، ومتسعة <span class=\"mth\" dir=\"ltr\">C<sub>2</sub> = 3 μF</span> مشحونة إلى <span class=\"mth\" dir=\"ltr\">20 V</span>. فُصلتا عن مصدريهما ثم رُبطتا معاً بحيث اتصل اللوح الموجب لكل منهما باللوح السالب للأخرى. احسب فرق الجهد المشترك، وشحنة كل منهما، والطاقة قبل الربط وبعده.</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">Q<sub>1</sub> = 6 × 30 = 180 μC</span> ، <span class=\"mth\" dir=\"ltr\">Q<sub>2</sub> = 3 × 20 = 60 μC</span></div><div>عند ربط الموجب بالسالب تتعادل جزئياً: <span class=\"mth\" dir=\"ltr\">Q = 180 − 60 = 120 μC</span> تتوزع على متسعتين على التوازي <span class=\"mth\" dir=\"ltr\">C = 9 μF</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">ΔV = 120 / 9 = 13.3 V</span> ، <span class=\"mth\" dir=\"ltr\">Q<sub>1</sub>' = 6 × 13.3 = 80 μC</span> ، <span class=\"mth\" dir=\"ltr\">Q<sub>2</sub>' = 3 × 13.3 = 40 μC</span></div><div>الطاقة قبل: <span class=\"mth\" dir=\"ltr\">½×6×10<sup>-6</sup>×900 + ½×3×10<sup>-6</sup>×400 = 2.7×10<sup>-3</sup> + 0.6×10<sup>-3</sup> = 3.3×10<sup>-3</sup> J</span></div><div>الطاقة بعد: <span class=\"mth\" dir=\"ltr\">½ × 9×10<sup>-6</sup> × (13.3)<sup>2</sup> = 0.8×10<sup>-3</sup> J</span></div><div>فُقد <span class=\"mth\" dir=\"ltr\">2.5×10<sup>-3</sup> J</span> بشكل حرارة في أسلاك الربط (وقليل منه إشعاع).</div></div>"
+  },
+  {
+   "id": "e1-7-1-1",
+   "t": "7-1",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>متسعة مشحونة معزولة (مفصولة عن البطارية)، سُحبت صفيحتاها بعيداً عن بعضهما. هل تزداد طاقتها المختزنة أم تقل؟ ومن أين جاء التغير؟</div></div>",
+   "a": "<div class=\"enx\"><div>الشحنة ثابتة والسعة تقل (لأن البعد زاد)، والطاقة <span class=\"mth\" dir=\"ltr\">PE = Q<sup>2</sup> / 2C</span>، فتزداد الطاقة.</div><div>الزيادة جاءت من الشغل الذي بذلته القوة الخارجية في سحب الصفيحتين ضد قوة التجاذب الكهربائي بينهما.</div></div>"
+  },
+  {
+   "id": "e1-7-1-2",
+   "t": "7-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>متسعة سعتها <span class=\"mth\" dir=\"ltr\">2 μF</span> مشحونة إلى <span class=\"mth\" dir=\"ltr\">100 V</span> ثم فُصلت عن البطارية، وضوعف البعد بين صفيحتيها. احسب: فرق الجهد الجديد، والطاقة قبل وبعد، والشغل المبذول في إبعاد الصفيحتين.</div></div>",
+   "a": "<div class=\"enx\"><div><span class=\"mth\" dir=\"ltr\">Q = 2×10<sup>-6</sup> × 100 = 2×10<sup>-4</sup> C</span> (ثابتة)</div><div>السعة الجديدة <span class=\"mth\" dir=\"ltr\">1 μF</span>، فرق الجهد <span class=\"mth\" dir=\"ltr\">ΔV = 2×10<sup>-4</sup> / 1×10<sup>-6</sup> = 200 V</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">PE<sub>1</sub> = ½ × 2×10<sup>-6</sup> × 100<sup>2</sup> = 0.01 J</span> ، <span class=\"mth\" dir=\"ltr\">PE<sub>2</sub> = ½ × 1×10<sup>-6</sup> × 200<sup>2</sup> = 0.02 J</span></div><div>الشغل المبذول <span class=\"mth\" dir=\"ltr\">= PE<sub>2</sub> − PE<sub>1</sub> = 0.01 J</span></div></div>"
+  },
+  {
+   "id": "e1-7-1-3",
+   "t": "7-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>في مصباح الومض (الفلاش) متسعة سعتها <span class=\"mth\" dir=\"ltr\">5 μF</span> مشحونة إلى <span class=\"mth\" dir=\"ltr\">200 V</span>، تُفرغ شحنتها خلال المصباح في زمن <span class=\"mth\" dir=\"ltr\">1 ms</span>. احسب الطاقة المختزنة والقدرة المتوسطة للومضة. لماذا لا يُغذّى المصباح بالبطارية مباشرة؟</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">PE = ½ C ΔV<sup>2</sup> = ½ × 5×10<sup>-6</sup> × 4×10<sup>4</sup> = 0.1 J</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">P = PE / t = 0.1 / 1×10<sup>-3</sup> = 100 W</span></div><div>البطارية الصغيرة لا تستطيع أن تجهز هذه القدرة الكبيرة في زمن قصير جداً، فتجمع المتسعة الطاقة ببطء ثم تطلقها دفعة واحدة.</div></div>"
+  },
+  {
+   "id": "e1-8-1-1",
+   "t": "8-1",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>لماذا تُكتب على المتسعة الإلكتروليتية علامة القطبية، ويجب ربطها في الدائرة بالاتجاه الصحيح؟ وما الذي يجعل سعتها كبيرة رغم صغر حجمها؟</div></div>",
+   "a": "<div class=\"enx\"><div>عازلها طبقة رقيقة جداً من أوكسيد الألمنيوم تتكون بالتحليل الكهربائي. ربطها بقطبية معكوسة يزيل هذه الطبقة فينهار العازل وتتلف المتسعة (وقد تسخن وتنفجر).</div><div>سعتها كبيرة لأن البعد بين اللوحين (سمك طبقة الأوكسيد) صغير جداً، والسعة تتناسب عكسياً مع البعد.</div></div>"
+  },
+  {
+   "id": "e1-8-1-2",
+   "t": "8-1",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>في المتسعة متغيرة السعة ذات الصفائح الدوارة، كيف تتغير السعة عند تدوير المقبض؟ ولماذا تُصنع من صفائح كثيرة متداخلة لا من صفيحتين فقط؟</div></div>",
+   "a": "<div class=\"enx\"><div>تدوير المقبض يغير المساحة المتقابلة بين الصفائح الثابتة والدوارة، فتتغير السعة (أكبر ما يمكن حين تتقابل الصفائح كلها).</div><div>الصفائح المتداخلة تكوّن متسعات كثيرة مربوطة على التوازي، فتُجمع سعاتها وتعطي سعة كبيرة في حجم صغير.</div></div>"
+  },
+  {
+   "id": "e1-8-1-3",
+   "t": "8-1",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>المتسعة الورقية تُصنع من شريطين معدنيين بينهما ورق مشبع بالشمع، ثم يُلفّان بشكل أسطوانة. ما فائدة اللف؟ ولماذا يُستعمل الورق المشبع بالشمع لا الورق العادي؟</div></div>",
+   "a": "<div class=\"enx\"><div>اللف يجعل مساحة كبيرة جداً من الشريطين في حجم صغير، فتكون السعة كبيرة.</div><div>الشمع يمنع امتصاص الرطوبة (الورق الرطب يوصل الكهرباء)، ويزيد ثابت العزل وقوة العزل.</div></div>"
+  },
+  {
+   "id": "e1-9-1-1",
+   "t": "9-1",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>في دائرة شحن متسعة خلال مقاومة، لماذا يكون التيار أكبر ما يمكن لحظة غلق المفتاح ثم يتناقص حتى ينعدم؟ وماذا يتغير لو استُبدلت المقاومة بأخرى أكبر؟</div></div>",
+   "a": "<div class=\"enx\"><div>لحظة الغلق تكون المتسعة غير مشحونة (<span class=\"mth\" dir=\"ltr\">ΔV<sub>C</sub> = 0</span>)، فيكون فرق جهد البطارية كله على المقاومة: <span class=\"mth\" dir=\"ltr\">I = ΔV<sub>battery</sub> / R</span>.</div><div>كلما تجمعت الشحنة ازداد فرق جهد المتسعة المعاكس، فيقل فرق الجهد على المقاومة ويقل التيار، حتى يتساوى فرق جهد المتسعة مع البطارية فينعدم.</div><div>المقاومة الأكبر تجعل التيار الابتدائي أصغر، فتستغرق المتسعة زمناً أطول لتُشحن، لكنها تصل إلى الشحنة النهائية نفسها <span class=\"mth\" dir=\"ltr\">Q = C ΔV</span>.</div></div>"
+  },
+  {
+   "id": "e1-9-1-2",
+   "t": "9-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>متسعة <span class=\"mth\" dir=\"ltr\">10 μF</span> ومقاومة <span class=\"mth\" dir=\"ltr\">1 kΩ</span> وبطارية <span class=\"mth\" dir=\"ltr\">12 V</span> على التوالي. احسب: التيار لحظة غلق المفتاح، والشحنة النهائية للمتسعة، والتيار حين يكون فرق جهد المتسعة <span class=\"mth\" dir=\"ltr\">9 V</span>.</div></div>",
+   "a": "<div class=\"enx\"><div>لحظة الغلق: <span class=\"mth\" dir=\"ltr\">I<sub>0</sub> = 12 / 1000 = 0.012 A = 12 mA</span></div><div>الشحنة النهائية: <span class=\"mth\" dir=\"ltr\">Q = 10×10<sup>-6</sup> × 12 = 1.2×10<sup>-4</sup> C</span></div><div>حين <span class=\"mth\" dir=\"ltr\">ΔV<sub>C</sub> = 9 V</span>: فرق جهد المقاومة <span class=\"mth\" dir=\"ltr\">= 12 − 9 = 3 V</span>، <span class=\"mth\" dir=\"ltr\">I = 3 / 1000 = 3 mA</span></div></div>"
+  },
+  {
+   "id": "e1-9-1-3",
+   "t": "9-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>في دائرة تفريغ، متسعة <span class=\"mth\" dir=\"ltr\">20 μF</span> مشحونة إلى <span class=\"mth\" dir=\"ltr\">50 V</span> تُفرغ خلال مقاومة <span class=\"mth\" dir=\"ltr\">500 Ω</span>. احسب أكبر تيار تفريغ، والطاقة الحرارية الكلية المتولدة في المقاومة حتى انتهاء التفريغ.</div></div>",
+   "a": "<div class=\"enx\"><div>أكبر تيار لحظة بدء التفريغ: <span class=\"mth\" dir=\"ltr\">I = 50 / 500 = 0.1 A</span></div><div>الطاقة الحرارية الكلية تساوي الطاقة المختزنة كلها: <span class=\"mth\" dir=\"ltr\">PE = ½ × 20×10<sup>-6</sup> × 2500 = 0.025 J</span></div><div>لاحظ: الطاقة الحرارية لا تعتمد على مقدار المقاومة، فالمقاومة تغير سرعة التفريغ فقط.</div></div>"
+  },
+  {
+   "id": "e1-10-1-1",
+   "t": "10-1",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>في جهاز إزالة رجفان القلب (الصادم الكهربائي) تُشحن متسعة ثم تُفرغ خلال صدر المريض. لماذا تُستعمل متسعة ولا تُوصل البطارية مباشرة؟ وما الذي يحدد مقدار الطاقة التي تصل المريض؟</div></div>",
+   "a": "<div class=\"enx\"><div>البطارية لا تستطيع أن تجهز قدرة كبيرة جداً في زمن قصير، أما المتسعة فتُشحن ببطء ثم تطلق طاقتها المختزنة دفعة واحدة في جزء من الثانية.</div><div>الطاقة تحددها سعة المتسعة وفرق الجهد الذي شُحنت إليه: <span class=\"mth\" dir=\"ltr\">PE = ½ C ΔV<sup>2</sup></span>، لذلك يضبط الطبيب فرق الجهد لاختيار الطاقة المطلوبة.</div></div>"
+  },
+  {
+   "id": "e1-10-1-2",
+   "t": "10-1",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>متسعة جهاز صادم القلب سعتها <span class=\"mth\" dir=\"ltr\">40 μF</span>. ما فرق الجهد الذي يجب أن تُشحن إليه لتختزن طاقة <span class=\"mth\" dir=\"ltr\">200 J</span>؟ وما شحنتها عندئذ؟</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">PE = ½ C ΔV<sup>2</sup></span> ، <span class=\"mth\" dir=\"ltr\">ΔV<sup>2</sup> = 2 PE / C = 400 / 40×10<sup>-6</sup> = 10<sup>7</sup></span></div><div><span class=\"mth\" dir=\"ltr\">ΔV = 3162 V</span> (حوالي <span class=\"mth\" dir=\"ltr\">3.2 kV</span>)</div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">Q = C ΔV = 40×10<sup>-6</sup> × 3162 = 0.126 C</span></div></div>"
+  },
+  {
+   "id": "e1-10-1-3",
+   "t": "10-1",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>في لوحة مفاتيح الحاسوب يعمل كل مفتاح متسعةً: إحدى الصفيحتين مثبتة في المفتاح والأخرى في القاعدة. كيف يعرف الحاسوب أن المفتاح ضُغط؟</div></div>",
+   "a": "<div class=\"enx\"><div>الضغط على المفتاح يقلل البعد بين الصفيحتين فتزداد السعة، والدائرة الإلكترونية تتحسس هذا التغير في السعة فتعرف أي مفتاح ضُغط.</div></div>"
+  }
+ ]
+}

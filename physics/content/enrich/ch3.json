@@ -1,0 +1,201 @@
+{
+ "ch": 3,
+ "items": [
+  {
+   "id": "e3-1-3-1",
+   "t": "1-3",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>لماذا تُنقل الطاقة الكهربائية من محطات التوليد إلى المدن بفولطيات عالية جداً؟ ولماذا يُفضَّل التيار المتناوب لذلك؟</div></div>",
+   "a": "<div class=\"enx\"><div>القدرة المنقولة <span class=\"mth\" dir=\"ltr\">P = IV</span>، فرفع الفولطية يقلل التيار المطلوب لنقل القدرة نفسها، والقدرة الضائعة حرارةً في الأسلاك <span class=\"mth\" dir=\"ltr\">I<sup>2</sup> R</span> تقل بمربع التيار.</div><div>التيار المتناوب يمكن رفع فولطيته وخفضها بسهولة بالمحولات (بالحث المتبادل)، أما المستمر فلا تعمل معه المحولة.</div></div>"
+  },
+  {
+   "id": "e3-1-3-2",
+   "t": "1-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>تُنقل قدرة <span class=\"mth\" dir=\"ltr\">100 kW</span> في خط مقاومته الكلية <span class=\"mth\" dir=\"ltr\">5 Ω</span>. احسب القدرة الضائعة في الخط إذا نُقلت بفولطية <span class=\"mth\" dir=\"ltr\">1000 V</span>، ثم بفولطية <span class=\"mth\" dir=\"ltr\">10000 V</span>. ماذا تستنتج؟</div></div>",
+   "a": "<div class=\"enx\"><div>بفولطية <span class=\"mth\" dir=\"ltr\">1000 V</span>: <span class=\"mth\" dir=\"ltr\">I = 100000 / 1000 = 100 A</span>، الضائع <span class=\"mth\" dir=\"ltr\">I<sup>2</sup> R = 10<sup>4</sup> × 5 = 50 kW</span> (نصف القدرة!)</div><div>بفولطية <span class=\"mth\" dir=\"ltr\">10000 V</span>: <span class=\"mth\" dir=\"ltr\">I = 10 A</span>، الضائع <span class=\"mth\" dir=\"ltr\">= 100 × 5 = 500 W</span> (نصف بالمئة فقط)</div><div>رفع الفولطية عشرة أضعاف قلل الضياع مئة ضعف.</div></div>"
+  },
+  {
+   "id": "e3-2-3-1",
+   "t": "2-3",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>في دورة كاملة من التيار المتناوب يكون متوسط التيار صفراً، ومع ذلك يتوهج المصباح ويسخن المسخن. كيف تفسر ذلك؟</div></div>",
+   "a": "<div class=\"enx\"><div>متوسط التيار صفر لأن نصف الدورة الموجب يساوي السالب، لكن التأثير الحراري يعتمد على مربع التيار <span class=\"mth\" dir=\"ltr\">I<sup>2</sup> R</span>، والمربع موجب دائماً في الاتجاهين.</div><div>فالطاقة تُجهز للمصباح في كلا نصفي الدورة، ولذلك نستعمل المقدار المؤثر لا المتوسط.</div></div>"
+  },
+  {
+   "id": "e3-2-3-2",
+   "t": "2-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>فولطية متناوبة مقدارها الأعظم <span class=\"mth\" dir=\"ltr\">311 V</span> وترددها <span class=\"mth\" dir=\"ltr\">50 Hz</span>، وكانت صفراً عند <span class=\"mth\" dir=\"ltr\">t = 0</span> ثم بدأت تزداد. احسب: الفولطية الآنية بعد <span class=\"mth\" dir=\"ltr\">1/600 s</span>، والزمن اللازم لتصل أول مرة إلى مقدارها الأعظم، وعدد المرات التي تنعدم فيها في الثانية.</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">v = V<sub>m</sub> sin(2πft)</span>، <span class=\"mth\" dir=\"ltr\">2πft = 2π × 50 / 600 = π/6 = 30°</span>، <span class=\"mth\" dir=\"ltr\">v = 311 × 0.5 = 155.5 V</span></div><div>تصل إلى الأعظم بعد ربع دورة: <span class=\"mth\" dir=\"ltr\">T/4 = (1/50)/4 = 5 ms</span></div><div>تنعدم مرتين في كل دورة، أي <span class=\"mth\" dir=\"ltr\">100</span> مرة في الثانية.</div></div>"
+  },
+  {
+   "id": "e3-3-3-1",
+   "t": "3-3",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>لماذا لا تعتمد مقاومة المقاوم الصرف على تردد التيار المتناوب، بينما تعتمد عليه رادة المحث ورادة المتسعة؟</div></div>",
+   "a": "<div class=\"enx\"><div>المقاومة الصرف تعيق التيار بتصادم الإلكترونات بذرات المادة، وهذا لا يتعلق بسرعة تغير التيار.</div><div>رادة المحث تنشأ من القوة الدافعة المحتثة الذاتية التي تتناسب مع معدل تغير التيار، فتزداد بزيادة التردد.</div><div>رادة المتسعة تنشأ من فرق الجهد الذي تبنيه الشحنة المتجمعة؛ في التردد العالي لا يتسع الوقت لتجمع شحنة كبيرة، فتقل الرادة.</div></div>"
+  },
+  {
+   "id": "e3-3-3-2",
+   "t": "3-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>مقاومة صرف <span class=\"mth\" dir=\"ltr\">50 Ω</span> موصولة بمصدر متناوب مقدار فولطيته العظمى <span class=\"mth\" dir=\"ltr\">100 V</span>. احسب المقدار الأعظم للتيار. وما مقدار التيار الآني في اللحظة التي تكون فيها الفولطية الآنية <span class=\"mth\" dir=\"ltr\">50 V</span>؟ ولماذا يمكن حسابه مباشرة؟</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">I<sub>m</sub> = V<sub>m</sub> / R = 100 / 50 = 2 A</span></div><div>الفولطية والتيار متفقان في الطور في المقاومة الصرف، فعند <span class=\"mth\" dir=\"ltr\">v = 50 V</span>: <span class=\"mth\" dir=\"ltr\">i = v / R = 1 A</span>.</div><div>لا يمكن ذلك في المحث أو المتسعة لأن التيار هناك لا يتفق مع الفولطية في الطور.</div></div>"
+  },
+  {
+   "id": "e3-4-3-1",
+   "t": "4-3",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>لماذا لا نرى ومضاً في مصباح التنكستن الموصول بتيار متناوب تردده <span class=\"mth\" dir=\"ltr\">50 Hz</span> مع أن قدرته الآنية تنعدم مرات كثيرة في الثانية؟</div></div>",
+   "a": "<div class=\"enx\"><div>القدرة الآنية <span class=\"mth\" dir=\"ltr\">p = i<sup>2</sup> R</span> تنعدم مرتين في كل دورة، أي <span class=\"mth\" dir=\"ltr\">100</span> مرة في الثانية، وهذا أسرع من أن تتبعه العين.</div><div>فضلاً عن ذلك يبقى سلك التنكستن ساخناً متوهجاً في الفترات القصيرة بين الذروات لأنه لا يبرد بهذه السرعة.</div></div>"
+  },
+  {
+   "id": "e3-4-3-2",
+   "t": "4-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>مصباح مكتوب عليه <span class=\"mth\" dir=\"ltr\">(100 W، 220 V)</span> يعمل على مصدر متناوب. احسب مقاومته، والمقدار الأعظم للتيار، وأعظم قدرة آنية يستهلكها.</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">R = V<sub>eff</sub><sup>2</sup> / P = 220<sup>2</sup> / 100 = 484 Ω</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">I<sub>eff</sub> = 100 / 220 = 0.455 A</span>، <span class=\"mth\" dir=\"ltr\">I<sub>m</sub> = I<sub>eff</sub> / 0.707 = 0.643 A</span></div><div>القدرة الآنية العظمى <span class=\"mth\" dir=\"ltr\">= I<sub>m</sub><sup>2</sup> R = 200 W</span>، أي ضعف القدرة المتوسطة (<span class=\"mth\" dir=\"ltr\">P<sub>av</sub> = ½ I<sub>m</sub><sup>2</sup> R</span>).</div></div>"
+  },
+  {
+   "id": "e3-5-3-1",
+   "t": "5-3",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>لماذا يجب أن تتحمل متسعة تُربط على مصدر البيت (<span class=\"mth\" dir=\"ltr\">220 V</span>) فرق جهد أكبر من <span class=\"mth\" dir=\"ltr\">220 V</span>؟</div></div>",
+   "a": "<div class=\"enx\"><div><span class=\"mth\" dir=\"ltr\">220 V</span> هي الفولطية المؤثرة، أما الفولطية العظمى فهي <span class=\"mth\" dir=\"ltr\">V<sub>m</sub> = V<sub>eff</sub> / 0.707 = 311 V</span>.</div><div>المتسعة تتعرض في كل دورة إلى <span class=\"mth\" dir=\"ltr\">311 V</span>، فإذا كان أقصى ما يتحمله عازلها أقل من ذلك انهار.</div></div>"
+  },
+  {
+   "id": "e3-5-3-2",
+   "t": "5-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>متسعة مكتوب عليها «أقصى فولطية <span class=\"mth\" dir=\"ltr\">250 V</span>» رُبطت على مصدر متناوب فولطيته المؤثرة <span class=\"mth\" dir=\"ltr\">220 V</span>. هل تتحمل؟ وما أكبر فولطية مؤثرة لمصدر متناوب يمكن ربطها عليه بأمان؟</div></div>",
+   "a": "<div class=\"enx\"><div><span class=\"mth\" dir=\"ltr\">V<sub>m</sub> = 220 / 0.707 = 311 V &gt; 250 V</span>، فلا تتحمل وقد ينهار عازلها.</div><div>أكبر فولطية مؤثرة آمنة: <span class=\"mth\" dir=\"ltr\">V<sub>eff</sub> = 0.707 × 250 = 177 V</span></div></div>"
+  },
+  {
+   "id": "e3-5-3-3",
+   "t": "5-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>تيار متناوب مقداره المؤثر <span class=\"mth\" dir=\"ltr\">5 A</span> ينساب في مسخن. ما مقدار التيار المستمر الذي يولد الحرارة نفسها في المسخن في الزمن نفسه؟ وما المقدار الأعظم للتيار المتناوب؟</div></div>",
+   "a": "<div class=\"enx\"><div>بتعريف المقدار المؤثر: التيار المستمر المكافئ حرارياً <span class=\"mth\" dir=\"ltr\">= 5 A</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">I<sub>m</sub> = 5 / 0.707 = 7.07 A</span></div></div>"
+  },
+  {
+   "id": "e3-6-3-1",
+   "t": "6-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>محث صرف معامل حثه <span class=\"mth\" dir=\"ltr\">0.2 H</span> موصول بمصدر متناوب <span class=\"mth\" dir=\"ltr\">220 V</span> (مؤثرة) و<span class=\"mth\" dir=\"ltr\">50 Hz</span>. احسب رادة الحث والتيار. ثم ماذا يحصل للتيار إذا ضوعف التردد؟ ولماذا يكون ربط المحث نفسه على مصدر مستمر <span class=\"mth\" dir=\"ltr\">220 V</span> خطراً؟</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">X<sub>L</sub> = 2πfL = 2π × 50 × 0.2 = 62.8 Ω</span>، <span class=\"mth\" dir=\"ltr\">I = 220 / 62.8 = 3.5 A</span></div><div>مضاعفة التردد تضاعف الرادة فيصير التيار النصف: <span class=\"mth\" dir=\"ltr\">1.75 A</span></div><div>على المصدر المستمر <span class=\"mth\" dir=\"ltr\">f = 0</span> فتنعدم الرادة، ولا يحد التيار إلا مقاومة السلك الصغيرة جداً، فيكون التيار كبيراً جداً ويحترق الملف.</div></div>"
+  },
+  {
+   "id": "e3-6-3-2",
+   "t": "6-3",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>ينساب تيار في محث صرف موصول بمصدر متناوب، ومع ذلك تكون القدرة المتوسطة المستهلكة فيه صفراً. كيف يكون ذلك؟</div></div>",
+   "a": "<div class=\"enx\"><div>في ربع دورة يتنامى التيار فيأخذ المحث طاقة من المصدر ويختزنها في مجاله المغناطيسي، وفي الربع الذي يليه يتناقص التيار فيعيد الطاقة نفسها إلى المصدر.</div><div>لأن التيار يتخلف عن الفولطية بزاوية <span class=\"mth\" dir=\"ltr\">90°</span> تكون القدرة الآنية موجبة نصف الوقت وسالبة نصفه، فمتوسطها صفر.</div></div>"
+  },
+  {
+   "id": "e3-7-3-1",
+   "t": "7-3",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>لا تعبر الشحنات العازل بين صفيحتي المتسعة، فكيف نقول إن التيار المتناوب «يمر» خلال المتسعة بينما يحجبها التيار المستمر؟</div></div>",
+   "a": "<div class=\"enx\"><div>مع التيار المتناوب تُشحن المتسعة ثم تتفرغ ثم تُشحن بالقطبية المعاكسة باستمرار، فتتحرك الشحنات ذهاباً وإياباً في الأسلاك على جانبي المتسعة، فيقرأ الأميتر تياراً متناوباً مستمراً، مع أن الشحنات لا تعبر العازل.</div><div>مع التيار المستمر تُشحن المتسعة مرة واحدة ثم يتوقف التيار، فتعمل كمفتاح مفتوح.</div></div>"
+  },
+  {
+   "id": "e3-7-3-2",
+   "t": "7-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>متسعة سعتها <span class=\"mth\" dir=\"ltr\">10 μF</span> موصولة بمصدر متناوب <span class=\"mth\" dir=\"ltr\">220 V</span> (مؤثرة). احسب رادة السعة والتيار عند تردد <span class=\"mth\" dir=\"ltr\">50 Hz</span> ثم عند <span class=\"mth\" dir=\"ltr\">500 Hz</span>. ماذا تستنتج؟</div></div>",
+   "a": "<div class=\"enx\"><div>عند <span class=\"mth\" dir=\"ltr\">50 Hz</span>: <span class=\"mth\" dir=\"ltr\">X<sub>C</sub> = 1 / (2πfC) = 1 / (2π × 50 × 10<sup>-5</sup>) = 318 Ω</span>، <span class=\"mth\" dir=\"ltr\">I = 220 / 318 = 0.69 A</span></div><div>عند <span class=\"mth\" dir=\"ltr\">500 Hz</span>: <span class=\"mth\" dir=\"ltr\">X<sub>C</sub> = 31.8 Ω</span>، <span class=\"mth\" dir=\"ltr\">I = 6.9 A</span></div><div>رفع التردد عشرة أضعاف قلل الرادة عشرة أضعاف وزاد التيار عشرة أضعاف؛ المتسعة تمرر الترددات العالية بسهولة (عكس المحث).</div></div>"
+  },
+  {
+   "id": "e3-7-3-3",
+   "t": "7-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>عند أي تردد تتساوى رادة متسعة <span class=\"mth\" dir=\"ltr\">10 μF</span> مع رادة محث <span class=\"mth\" dir=\"ltr\">0.2 H</span>؟ وما مقدار كل منهما عندئذ؟</div></div>",
+   "a": "<div class=\"enx\"><div><span class=\"mth\" dir=\"ltr\">2πfL = 1 / (2πfC)</span>، ومنها <span class=\"mth\" dir=\"ltr\">f = 1 / (2π √(LC))</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">LC = 0.2 × 10<sup>-5</sup> = 2×10<sup>-6</sup></span>، <span class=\"mth\" dir=\"ltr\">√(LC) = 1.414×10<sup>-3</sup></span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">f = 1 / (2π × 1.414×10<sup>-3</sup>) = 112.5 Hz</span></div><div><span class=\"mth\" dir=\"ltr\">X<sub>L</sub> = X<sub>C</sub> = 2π × 112.5 × 0.2 = 141.4 Ω</span> (هذا هو التردد الرنيني لهما معاً، الدرس 11-3)</div></div>"
+  },
+  {
+   "id": "e3-8-3-1",
+   "t": "8-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>دائرة متوالية: <span class=\"mth\" dir=\"ltr\">R = 30 Ω</span>، <span class=\"mth\" dir=\"ltr\">X<sub>L</sub> = 80 Ω</span>، <span class=\"mth\" dir=\"ltr\">X<sub>C</sub> = 40 Ω</span>، والفولطية المؤثرة للمصدر <span class=\"mth\" dir=\"ltr\">100 V</span>. احسب الممانعة والتيار وفرق الجهد على كل عنصر. ستجد أن فرق الجهد على المحث أكبر من فولطية المصدر: كيف يكون ذلك؟</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">Z = √(R<sup>2</sup> + (X<sub>L</sub> − X<sub>C</sub>)<sup>2</sup>) = √(900 + 1600) = 50 Ω</span>، <span class=\"mth\" dir=\"ltr\">I = 100 / 50 = 2 A</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">V<sub>R</sub> = 60 V</span>، <span class=\"mth\" dir=\"ltr\">V<sub>L</sub> = 160 V</span>، <span class=\"mth\" dir=\"ltr\">V<sub>C</sub> = 80 V</span></div><div>لا تُجمع الفولطيات جمعاً عددياً بل اتجاهياً (بمتجهات الطور): <span class=\"mth\" dir=\"ltr\">V<sub>L</sub></span> و<span class=\"mth\" dir=\"ltr\">V<sub>C</sub></span> متعاكسان في الطور، فيلغي جزء من أحدهما الآخر:</div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">V = √(V<sub>R</sub><sup>2</sup> + (V<sub>L</sub> − V<sub>C</sub>)<sup>2</sup>) = √(3600 + 6400) = 100 V</span> ✓</div></div>"
+  },
+  {
+   "id": "e3-8-3-2",
+   "t": "8-3",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>في دائرة متوالية <span class=\"mth\" dir=\"ltr\">R-L-C</span> ذات خواص حثية، كيف تتغير زاوية فرق الطور والتيار إذا زيد التردد قليلاً؟ وإذا أُنقص حتى صارت <span class=\"mth\" dir=\"ltr\">X<sub>L</sub> = X<sub>C</sub></span>؟</div></div>",
+   "a": "<div class=\"enx\"><div>زيادة التردد تزيد <span class=\"mth\" dir=\"ltr\">X<sub>L</sub></span> وتنقص <span class=\"mth\" dir=\"ltr\">X<sub>C</sub></span>، فيكبر الفرق <span class=\"mth\" dir=\"ltr\">X<sub>L</sub> − X<sub>C</sub></span> وتزداد الممانعة والزاوية ويقل التيار، وتزداد الخواص الحثية.</div><div>إنقاص التردد حتى <span class=\"mth\" dir=\"ltr\">X<sub>L</sub> = X<sub>C</sub></span> يجعل الزاوية صفراً والممانعة أقل ما يمكن (<span class=\"mth\" dir=\"ltr\">Z = R</span>) والتيار أكبر ما يمكن: حالة الرنين.</div></div>"
+  },
+  {
+   "id": "e3-9-3-1",
+   "t": "9-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>للدائرة السابقة (<span class=\"mth\" dir=\"ltr\">R = 30 Ω</span>، <span class=\"mth\" dir=\"ltr\">X<sub>L</sub> = 80 Ω</span>، <span class=\"mth\" dir=\"ltr\">X<sub>C</sub> = 40 Ω</span>، <span class=\"mth\" dir=\"ltr\">I = 2 A</span>، <span class=\"mth\" dir=\"ltr\">V = 100 V</span>): احسب عامل القدرة والقدرة الحقيقية والقدرة الظاهرية. ثم ما رادة المتسعة التي تجعل عامل القدرة واحداً؟ وما سعتها إذا كان التردد <span class=\"mth\" dir=\"ltr\">50 Hz</span>؟</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">pf = R / Z = 30 / 50 = 0.6</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">P<sub>real</sub> = I<sup>2</sup> R = 4 × 30 = 120 W</span>، <span class=\"mth\" dir=\"ltr\">P<sub>app</sub> = IV = 200 VA</span> (<span class=\"mth\" dir=\"ltr\">pf = 120/200 = 0.6</span> ✓)</div><div>لجعل <span class=\"mth\" dir=\"ltr\">pf = 1</span> يجب <span class=\"mth\" dir=\"ltr\">X<sub>C</sub> = X<sub>L</sub> = 80 Ω</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">C = 1 / (2πf X<sub>C</sub>) = 1 / (2π × 50 × 80) = 39.8 μF</span></div></div>"
+  },
+  {
+   "id": "e3-9-3-2",
+   "t": "9-3",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>لماذا تفرض شركات الكهرباء على المعامل الكبيرة أن يكون عامل القدرة قريباً من الواحد؟</div></div>",
+   "a": "<div class=\"enx\"><div>القدرة الحقيقية <span class=\"mth\" dir=\"ltr\">P = IV × pf</span>. إذا كان عامل القدرة صغيراً احتاج المعمل إلى تيار أكبر ليحصل على القدرة الحقيقية نفسها.</div><div>التيار الأكبر يزيد الضياع الحراري في خطوط النقل والمحولات (<span class=\"mth\" dir=\"ltr\">I<sup>2</sup> R</span>) دون أن يستفيد منه أحد، لذلك تُضاف متسعات تجعل عامل القدرة قريباً من الواحد.</div></div>"
+  },
+  {
+   "id": "e3-10-3-1",
+   "t": "10-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>متسعة <span class=\"mth\" dir=\"ltr\">2 μF</span> مشحونة إلى <span class=\"mth\" dir=\"ltr\">50 V</span> وُصلت بمحث صرف <span class=\"mth\" dir=\"ltr\">0.5 mH</span> (دائرة مهتزة). احسب: تردد الاهتزاز، والطاقة الكلية في الدائرة، والمقدار الأعظم للتيار.</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">f = 1 / (2π √(LC))</span>، <span class=\"mth\" dir=\"ltr\">LC = 0.5×10<sup>-3</sup> × 2×10<sup>-6</sup> = 10<sup>-9</sup></span>، <span class=\"mth\" dir=\"ltr\">√(LC) = 3.16×10<sup>-5</sup></span></div><div><span class=\"mth\" dir=\"ltr\">f = 1 / (2π × 3.16×10<sup>-5</sup>) = 5033 Hz</span> (حوالي <span class=\"mth\" dir=\"ltr\">5 kHz</span>)</div><div>الطاقة الكلية: <span class=\"mth\" dir=\"ltr\">½ C ΔV<sup>2</sup> = ½ × 2×10<sup>-6</sup> × 2500 = 2.5×10<sup>-3</sup> J</span></div><div>عندما تتفرغ المتسعة كلها تكون الطاقة كلها في المحث: <span class=\"mth\" dir=\"ltr\">½ L I<sub>m</sub><sup>2</sup> = 2.5×10<sup>-3</sup></span>، <span class=\"mth\" dir=\"ltr\">I<sub>m</sub> = √(2 × 2.5×10<sup>-3</sup> / 0.5×10<sup>-3</sup>) = √10 = 3.16 A</span></div></div>"
+  },
+  {
+   "id": "e3-10-3-2",
+   "t": "10-3",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>في الدائرة المهتزة (<span class=\"mth\" dir=\"ltr\">L-C</span>) المثالية، لماذا لا يتوقف التيار لحظة تفرغ المتسعة تماماً، بل يستمر فيشحنها بالقطبية المعاكسة؟ ولماذا تتخامد الاهتزازات في الدوائر الحقيقية؟</div></div>",
+   "a": "<div class=\"enx\"><div>لحظة تفرغ المتسعة يكون التيار أعظم ما يمكن والطاقة كلها في المجال المغناطيسي للمحث. المحث يعاكس أي تغير في التيار (الحث الذاتي)، فيستمر التيار في الاتجاه نفسه فيشحن المتسعة بالقطبية المعاكسة.</div><div>في الدوائر الحقيقية توجد مقاومة في الأسلاك تحول جزءاً من الطاقة إلى حرارة في كل دورة (وجزءاً يُشع بشكل موجات)، فتقل السعة تدريجياً حتى تتلاشى.</div></div>"
+  },
+  {
+   "id": "e3-11-3-1",
+   "t": "11-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>دائرة متوالية فيها <span class=\"mth\" dir=\"ltr\">L = 0.2 H</span> و<span class=\"mth\" dir=\"ltr\">C = 10 μF</span> و<span class=\"mth\" dir=\"ltr\">R = 10 Ω</span> ومصدر فولطيته المؤثرة <span class=\"mth\" dir=\"ltr\">20 V</span> متغير التردد. احسب التردد الرنيني والتيار عنده وفرق الجهد على المحث. لماذا يُعدّ ذلك خطراً على المتسعة؟</div></div>",
+   "a": "<div class=\"enx\"><div><span class=\"mth\" dir=\"ltr\">f<sub>r</sub> = 1 / (2π √(LC)) = 112.5 Hz</span>، وعنده <span class=\"mth\" dir=\"ltr\">Z = R = 10 Ω</span>، <span class=\"mth\" dir=\"ltr\">I = 20 / 10 = 2 A</span></div><div><span class=\"mth\" dir=\"ltr\">X<sub>L</sub> = 2π × 112.5 × 0.2 = 141.4 Ω</span>، <span class=\"mth\" dir=\"ltr\">V<sub>L</sub> = I X<sub>L</sub> = 2 × 141.4 = 283 V</span>، وكذلك <span class=\"mth\" dir=\"ltr\">V<sub>C</sub> = 283 V</span></div><div>فرق الجهد على المتسعة أكبر من فولطية المصدر أربعة عشر ضعفاً، فقد ينهار عازلها إذا لم تُصمم لتحمله.</div></div>"
+  },
+  {
+   "id": "e3-11-3-2",
+   "t": "11-3",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>عند الرنين يكون <span class=\"mth\" dir=\"ltr\">V<sub>L</sub> = V<sub>C</sub></span>، وقد يكون كل منهما أكبر من فولطية المصدر. ومع ذلك فولطية المصدر تساوي <span class=\"mth\" dir=\"ltr\">V<sub>R</sub></span> فقط. فسّر ذلك.</div></div>",
+   "a": "<div class=\"enx\"><div><span class=\"mth\" dir=\"ltr\">V<sub>L</sub></span> و<span class=\"mth\" dir=\"ltr\">V<sub>C</sub></span> متساويان مقداراً ومتعاكسان في الطور (<span class=\"mth\" dir=\"ltr\">180°</span>)، فمحصلتهما صفر في كل لحظة: عندما يأخذ المحث طاقة تعطيها المتسعة، والعكس.</div><div>الطاقة تتبادل بين المحث والمتسعة، والمصدر يعوض فقط ما تبدده المقاومة، لذلك <span class=\"mth\" dir=\"ltr\">V = V<sub>R</sub></span> و<span class=\"mth\" dir=\"ltr\">I = V / R</span>.</div></div>"
+  },
+  {
+   "id": "e3-12-3-1",
+   "t": "12-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>للدائرة السابقة (<span class=\"mth\" dir=\"ltr\">L = 0.2 H</span>، <span class=\"mth\" dir=\"ltr\">C = 10 μF</span>، <span class=\"mth\" dir=\"ltr\">R = 10 Ω</span>، <span class=\"mth\" dir=\"ltr\">V = 20 V</span>): احسب عامل النوعية ونطاق التردد الزاوي. ثم قارن عامل النوعية بالنسبة <span class=\"mth\" dir=\"ltr\">V<sub>L</sub> / V</span> عند الرنين. ماذا تلاحظ؟</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">Q<sub>f</sub> = (1/R) √(L/C) = (1/10) × √(0.2 / 10<sup>-5</sup>) = (1/10) × 141.4 = 14.1</span></div><div><span class=\"mth\" dir=\"ltr\">Δω = R / L = 10 / 0.2 = 50 rad/s</span> (والتحقق: <span class=\"mth\" dir=\"ltr\">ω<sub>r</sub> = 2π × 112.5 = 707 rad/s</span>، <span class=\"mth\" dir=\"ltr\">ω<sub>r</sub> / Δω = 14.1</span> ✓)</div><div><span class=\"mth\" dir=\"ltr\">V<sub>L</sub> / V = 283 / 20 = 14.1</span>: عامل النوعية يساوي عدد المرات التي يكبر بها فرق الجهد على المحث (أو المتسعة) عن فولطية المصدر عند الرنين.</div></div>"
+  },
+  {
+   "id": "e3-12-3-2",
+   "t": "12-3",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>في جهاز الراديو نريد أن نسمع محطة واحدة دون تداخل المحطات المجاورة في التردد. هل نحتاج إلى عامل نوعية عالٍ أم واطئ؟ وكيف نحصل عليه؟ وما عيب أن يكون عالياً جداً؟</div></div>",
+   "a": "<div class=\"enx\"><div>نحتاج إلى عامل نوعية عالٍ، أي منحنٍ حاد ونطاق تردد ضيق، فيستجيب الجهاز للتردد المطلوب ويرفض المجاور.</div><div>نحصل عليه بمقاومة صغيرة في الدائرة (<span class=\"mth\" dir=\"ltr\">Q<sub>f</sub> = (1/R) √(L/C)</span>).</div><div>إذا كان عالياً جداً صار النطاق أضيق من عرض الإشارة نفسها، فتُقطع بعض ترددات الصوت ويتشوه.</div></div>"
+  },
+  {
+   "id": "e3-13-3-1",
+   "t": "13-3",
+   "k": "pr",
+   "q": "<div class=\"enx\"><div>دائرة متوازية فيها <span class=\"mth\" dir=\"ltr\">R = 100 Ω</span> و<span class=\"mth\" dir=\"ltr\">X<sub>L</sub> = 50 Ω</span> و<span class=\"mth\" dir=\"ltr\">X<sub>C</sub> = 50 Ω</span> موصولة بمصدر متناوب <span class=\"mth\" dir=\"ltr\">100 V</span>. احسب تيار كل فرع والتيار الكلي من المصدر والممانعة. لماذا يكون التيار الكلي أصغر من تيار فرع المحث وحده؟</div></div>",
+   "a": "<div class=\"enx\"><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">I<sub>R</sub> = 100/100 = 1 A</span>، <span class=\"mth\" dir=\"ltr\">I<sub>L</sub> = 100/50 = 2 A</span>، <span class=\"mth\" dir=\"ltr\">I<sub>C</sub> = 100/50 = 2 A</span></div><div class=\"eq\" dir=\"ltr\"><span class=\"mth\" dir=\"ltr\">I = √(I<sub>R</sub><sup>2</sup> + (I<sub>C</sub> − I<sub>L</sub>)<sup>2</sup>) = √(1 + 0) = 1 A</span>، <span class=\"mth\" dir=\"ltr\">Z = V / I = 100 Ω</span></div><div>تيار المحث يتخلف عن الفولطية <span class=\"mth\" dir=\"ltr\">90°</span> وتيار المتسعة يتقدم عليها <span class=\"mth\" dir=\"ltr\">90°</span>، فهما متعاكسان ويلغي أحدهما الآخر في السلك الرئيس، ويبقى تيار المقاومة فقط. التياران الكبيران يدوران بين المحث والمتسعة.</div></div>"
+  },
+  {
+   "id": "e3-13-3-2",
+   "t": "13-3",
+   "k": "th",
+   "q": "<div class=\"enx\"><div>قارن بين دائرة الرنين المتوالية ودائرة الرنين المتوازية من حيث الممانعة والتيار المسحوب من المصدر عند التردد الرنيني.</div></div>",
+   "a": "<div class=\"enx\"><div>المتوالية: الممانعة أقل ما يمكن (<span class=\"mth\" dir=\"ltr\">Z = R</span>) والتيار من المصدر أعظم ما يمكن.</div><div>المتوازية: الممانعة أعظم ما يمكن والتيار من المصدر أقل ما يمكن، مع أن تياري فرعي المحث والمتسعة قد يكونان كبيرين.</div><div>لذلك تُستعمل المتوالية لتمرير تردد معين، والمتوازية لرفض (منع) تردد معين من المصدر.</div></div>"
+  }
+ ]
+}
