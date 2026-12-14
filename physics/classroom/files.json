@@ -1,0 +1,197 @@
+{
+"v": "57147ffaf5",
+"files": [
+{
+"p": "app.css",
+"s": "app.css",
+"h": "35ef1a6624d89eafb3359c0022809fe48d8c0f70",
+"n": 77170
+},
+{
+"p": "app.js",
+"s": "app.js",
+"h": "6d0b1145a42ffc269bb8f4b6459e035adb36f1f5",
+"n": 254556
+},
+{
+"p": "api.js",
+"s": "api.js",
+"h": "fa2337d4978dbc64bbdeec5fcb0e3eb690651aea",
+"n": 39976
+},
+{
+"p": "grow.js",
+"s": "grow.js",
+"h": "e27f499bd23d8bd5659512486780d40a3a7208f5",
+"n": 40843
+},
+{
+"p": "basics.js",
+"s": "basics.js",
+"h": "8a34d61b4dc22db01d6a9ef505a75a1280fd4054",
+"n": 15506
+},
+{
+"p": "dahr-96.png",
+"s": "dahr-96.png",
+"h": "32fd0c4758a173dd36cb1db922eb3e1367cc4155",
+"n": 12521
+},
+{
+"p": "dahr-256.png",
+"s": "dahr-256.png",
+"h": "34a5804a365a0286e0776b9ca1e896038d4ff837",
+"n": 31263
+},
+{
+"p": "umaraa-96.png",
+"s": "umaraa-96.png",
+"h": "728920e78e904a22a98449bb8187bfa9fcf76817",
+"n": 30832
+},
+{
+"p": "umaraa-256.png",
+"s": "umaraa-256.png",
+"h": "4a00f3883d3f5e5b87a68952d35a1241435bac52",
+"n": 154378
+},
+{
+"p": "fonts/OFL-Alexandria.txt",
+"s": "fonts/OFL-Alexandria.txt",
+"h": "0a0eff06ecc118c086032727f3dc52284cc83650",
+"n": 4389
+},
+{
+"p": "fonts/OFL-IBMPlexSansArabic.txt",
+"s": "fonts/OFL-IBMPlexSansArabic.txt",
+"h": "bd3cc32bfa8ef90874e3b0e2855bfb34bd4e5add",
+"n": 4808
+},
+{
+"p": "fonts/alexandria-arabic-600-normal.woff2",
+"s": "fonts/alexandria-arabic-600-normal.woff2",
+"h": "cb5f8fee5ca212f824e5ec9f08b2df0e590625af",
+"n": 13164
+},
+{
+"p": "fonts/alexandria-arabic-800-normal.woff2",
+"s": "fonts/alexandria-arabic-800-normal.woff2",
+"h": "90d36646b8934a8db5fbbf3c5acf84d2442b58a6",
+"n": 13092
+},
+{
+"p": "fonts/alexandria-latin-600-normal.woff2",
+"s": "fonts/alexandria-latin-600-normal.woff2",
+"h": "4ea9f7892e5904e46ac8812be2d80861251e10fd",
+"n": 13184
+},
+{
+"p": "fonts/alexandria-latin-800-normal.woff2",
+"s": "fonts/alexandria-latin-800-normal.woff2",
+"h": "e33e4732cfc0e2aca10682bfedc8d67624367691",
+"n": 13092
+},
+{
+"p": "fonts/cairo-ar.woff2",
+"s": "fonts/cairo-ar.woff2",
+"h": "714d40cf07db15fa9268ea607211c31438e4ded4",
+"n": 30896
+},
+{
+"p": "fonts/cairo-lat.woff2",
+"s": "fonts/cairo-lat.woff2",
+"h": "caa2f572bcbbe2985a96a9d59a459b2d1990b356",
+"n": 33820
+},
+{
+"p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
+"s": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
+"h": "a9cefdcae54676211fe42927574e4c013a1af538",
+"n": 42848
+},
+{
+"p": "fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2",
+"s": "fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2",
+"h": "9e5c019d8d6e9acb93f69e74d9ff5ab0fb49944f",
+"n": 45688
+},
+{
+"p": "fonts/ibm-plex-sans-arabic-latin-400-normal.woff2",
+"s": "fonts/ibm-plex-sans-arabic-latin-400-normal.woff2",
+"h": "653bfd524aa4674232e85a15acd2e914a9f330bd",
+"n": 19164
+},
+{
+"p": "fonts/ibm-plex-sans-arabic-latin-600-normal.woff2",
+"s": "fonts/ibm-plex-sans-arabic-latin-600-normal.woff2",
+"h": "ee160f53bfe8585270adcde9c6864054675f4856",
+"n": 20500
+},
+{
+"p": "fonts/messiri-ar.woff2",
+"s": "fonts/messiri-ar.woff2",
+"h": "3bdef98d957354947b8f63884729874bbc49a805",
+"n": 12212
+},
+{
+"p": "fonts/messiri-lat.woff2",
+"s": "fonts/messiri-lat.woff2",
+"h": "e407e7df135e9cad807a734c90083be97fe2a2bb",
+"n": 13956
+},
+{
+"p": "lib/jsqr.js",
+"s": "lib/jsqr.js",
+"h": "ae81b7cf49a4006a3c34d2a6f703927929bba8be",
+"n": 256885
+},
+{
+"p": "lib/qrcode.js",
+"s": "lib/qrcode.js",
+"h": "e84be42f244b74760ad9e8447670c818c8c4f6bb",
+"n": 56694
+},
+{
+"p": "config.js",
+"s": "classroom/config.js",
+"h": "a3eef37f97436eb0230e276a41bfbc1405952353",
+"n": 63
+},
+{
+"p": "content.js",
+"s": "classroom/content.js",
+"h": "c15eabc9dd59c6b35daea2d2951cbeb64afba225",
+"n": 3144446
+},
+{
+"p": "figs.js",
+"s": "classroom/figs.js",
+"h": "16d92b5c791baf906130e31bd49205d293583956",
+"n": 653176
+},
+{
+"p": "index.html",
+"s": "classroom/index.html",
+"h": "1ec62c86b0ace7c359e03c295770e354aa8a6815",
+"n": 2015
+},
+{
+"p": "update.ps1",
+"s": "classroom/update.ps1",
+"h": "4799012d05481f00bfc1d1d2e34474ae389add65",
+"n": 3876
+},
+{
+"p": "update.vbs",
+"s": "classroom/update.vbs",
+"h": "1295249d6342ff5f780289f89bb32f48d5713e1d",
+"n": 6520
+},
+{
+"p": "classroom-ver.js",
+"s": "classroom/classroom-ver.js",
+"h": "5b4ea766922f8fd7b62ce75384ba57464be0e488",
+"n": 120
+}
+]
+}

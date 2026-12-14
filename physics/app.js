@@ -106,7 +106,7 @@
     const u = A.user();
     if (SOLO) { const br = $(".brand"); if (br) br.setAttribute("href", SOLOHOME); $("#who").innerHTML = '<button id="solox" class="btn ghost">🏠 الرئيسية</button>'; $("#solox").onclick = () => { if (window.opener && !window.opener.closed) { try { window.opener.focus(); } catch (_) {} window.close(); } else location.href = "../../" + encodeURI("منصة الفيزياء.html"); }; return; }
     $("#demo").hidden = true; // ملاحظة الوضع التجريبي تظهر في «حسابي» فقط
-    if (A.mode === "classroom") { $("#who").innerHTML = '<span class="small">نسخة الصف · تعمل بدون إنترنت</span>'; return; }
+    if (A.mode === "classroom") { $("#who").innerHTML = '<span class="small">نسخة الصف</span> <a id="upd" class="btn ghost" href="#/update">⟳ تحديث</a>'; return; }
     $("#who").innerHTML = u ? esc(u.kind === "teacher" ? "الأستاذ" : u.kind === "guest" ? "زائر" : u.name.split(" ")[0]) + ' <button id="out">خروج</button>' : "";
     let gs = $("#gstrip");
     if (u && u.kind === "guest") {
@@ -308,7 +308,7 @@
     }
     n.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.k === cur));
   }
-  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", wz: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", paper: "train", papers: "train", marking: "me", placement: "home", me: "me", activate: "me", teacher: "me", today: "home", class: "home", reach: "home" };
+  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", wz: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", paper: "train", papers: "train", marking: "me", placement: "home", me: "me", activate: "me", teacher: "me", today: "home", class: "home", reach: "home", update: "home" };
 
   // التقدم محفوظ في الجهاز لكل حساب: أيام النشاط، مستوى كل سؤال، صندوق البطاقات، الأخطاء، آخر موضوع
   const day = (d) => (d || new Date()).toISOString().slice(0, 10);
@@ -1200,6 +1200,31 @@
   }
 
   /* ------------------------- حسابي ------------------------- */
+  /* ===================== تحديث نسخة الصف ===================== */
+  // نسخة الصف تُفتح من ملف على الحاسوب أو الفلاش. زر «تحديث» في أعلى كل شاشة يقارن نسختها (classroom-ver.js) بقائمة الملفات
+  // على GitHub (classroom/files.json، تبنيها tools/build_classroom.py --repo)، فإن وُجد جديد فتح الرابط kanz-update:<مسار المجلد>
+  // الذي يسجّله update.vbs على الحاسوب، فيشغّل update.ps1 فينزّل الملفات المتغيرة فقط ويبقي roster.js. بلا إنترنت تبقى النسخة كما هي.
+  const UPD_URL = "https://raw.githubusercontent.com/hasanaldahar-ux/sharh/main/physics/classroom/files.json";
+  const hexPath = (s) => [...s].map((c) => c.charCodeAt(0).toString(16).padStart(4, "0")).join("");
+  function localDir() { // file:///G:/الملزمة/كنز%20الفيزياء/ملفات/منصة/index.html ← G:\الملزمة\كنز الفيزياء\ملفات\منصة
+    if (location.protocol !== "file:") return "";
+    const p = decodeURIComponent(location.pathname).replace(/^\/(?=[A-Za-z]:)/, "").replace(/\/[^/]*$/, "");
+    return /^[A-Za-z]:\//.test(p) ? p.replace(/\//g, "\\") : "";
+  }
+  async function pageUpdate() {
+    const mine = window.KANZ_CLASS_V || "", dir = localDir();
+    view.innerHTML = `<p><a href="#/home">→ الرئيسية</a></p><h1>تحديث نسخة الصف</h1><div class="card" id="updc"><p class="mute" style="margin:0">أتحقق من وجود نسخة أحدث…</p></div>`;
+    let r = null; try { const res = await fetch(UPD_URL + "?t=" + Date.now(), { cache: "no-store" }); if (res.ok) r = await res.json(); } catch (e) {}
+    const box = $("#updc"); if (!box) return;
+    if (!r || !r.v) { box.innerHTML = `<p style="margin-top:0"><b>لا يوجد اتصال بالإنترنت الآن.</b></p><p class="mute" style="margin-bottom:0">النسخة الحالية تعمل كما هي. جرّب التحديث حين تتصل الشاشة بالإنترنت.</p>`; return; }
+    const isNew = r.v !== mine, link = dir ? "kanz-update:" + hexPath(dir) : "";
+    box.innerHTML = (isNew ? `<p style="margin-top:0"><b>يوجد تحديث جديد لكنز الفيزياء.</b></p>` : `<p style="margin-top:0"><b>لديك آخر نسخة ✓</b></p>`)
+      + (link ? `<a class="btn ${isNew ? "gold" : "ghost"} block" id="updgo" href="${link}">${isNew ? "حدّث الآن" : "تحقق من الملفات وأصلحها"}</a>
+        <p class="small mute" id="updn">يُنزّل الملفات المتغيرة فقط، ولا يمسّ أسماء الطلاب. إن ظهرت رسالة من المتصفح تسأل عن فتح التطبيق فاختر «فتح». تظهر رسالة حين ينتهي التحديث، ثم أغلق المنصة وافتحها من جديد.</p>
+        <div class="tnote">إن لم يحدث شيء بعد الضغط: افتح مجلد المنصة (${esc(dir)}) وانقر مرتين على الملف <b>update</b> مرة واحدة على هذا الحاسوب، فيعمل هذا الزر بعدها دائماً.</div>`
+        : `<p class="mute">افتح مجلد «منصة» في نسخة الصف على الحاسوب، وانقر مرتين على الملف <b>update</b>.</p>`);
+  }
+
   /* ===================== أين وصلت ===================== */
   // كل طالب يحدد الدرس الذي وصل إليه في الصف (الفصل ثم الدرس بترتيب الملزمة)، فتظهر له أيقونات الدرس: الشرح، المسائل
   // (صفحات ملزمة الواجبات للدرس: القوانين، أمثلة الكتاب المحلولة، حل مسائل الكتاب؛ من content/hwmap.json)، اختبر نفسك،
@@ -2081,6 +2106,7 @@
         case "today": return await pageToday(parts[1], parts[2]);
         case "class": return await pageClass(parts[1], P2);
         case "reach": return await pageReach(parts[1], P2);
+        case "update": return await pageUpdate();
         default: return go("#/home");
       }
     } catch (e) {
