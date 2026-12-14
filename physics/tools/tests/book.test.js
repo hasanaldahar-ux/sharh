@@ -109,7 +109,7 @@ uitest('ربط الملزمة: زر «الواجبات» في صفحتي الف�
   const check = async (page) => {
     const out = await pg.$$eval('#view a[href]', (as) => as.filter((a) => !a.getAttribute('href').startsWith('#') && new URL(a.href).origin === location.origin && !new URL(a.href).pathname.startsWith('/physics/')).map((a) => a.getAttribute('href')));
     assert.deepStrictEqual(out, [], page + ': روابط تخرج من مجلد المنصة في الموقع نفسه: ' + out.join(' '));
-    const hw = pg.locator('#view .acts a:has-text("الواجبات")');
+    const hw = pg.locator('#view .acts a:not(.hwb):has-text("الواجبات")');
     assert.strictEqual(await hw.getAttribute('href'), HW + 'w2/1/'); assert.strictEqual(await hw.getAttribute('target'), '_blank'); assert.ok(/noopener/.test(await hw.getAttribute('rel') || ''));
   };
   await check('صفحة الفصل'); await pg.click('#view .path a.pn'); await pg.waitForSelector('#view a[href="#/ch/2"]'); await check('صفحة الموضوع');
