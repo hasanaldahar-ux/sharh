@@ -197,9 +197,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   const capHt = api => { const e = api.view.querySelector('.ph-cap'); return e && e.style.display !== 'none' ? e.offsetHeight + 16 : 10; };
   // area hidden by the teacher's sign on the lab wall (top-left of the view), in canvas units
   function wallOf(api, w) {
-    const e = api.view.querySelector('.ph-wall'); if (!e) return { x: 0, y: 0 };
-    const r = e.getBoundingClientRect(), v = api.view.getBoundingClientRect(); if (!r.width || !v.width) return { x: 0, y: 0 };
-    const k = w / v.width; return { x: (r.right - v.left) * k + 10, y: (r.bottom - v.top) * k + 8 };
+    return { x: 0, y: 0 }; // the logo is now a faint centred watermark: nothing to keep clear of
   }
   // colour used to DRAW the light: UV and deep violet/red are brightened so they stay visible on the dark lab wall
   const lightCol = nm => nm < 380 ? 'rgb(196,170,255)' : nm < 440 ? 'rgb(170,120,255)' : nm > 690 ? 'rgb(248,90,90)' : H.wlColor(nm);
@@ -3289,7 +3287,8 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
   // =====================================================================================  AC / DC generator
   function gen(api, ui, pre) {
     const cap = capper(api);
-    const S = { f: clamp(+P(pre, 'f', 1), 0.2, 60), N: clamp(+P(pre, 'N', 200), 10, 1000), B: clamp(+P(pre, 'B', 0.5), 0.05, 1.5), A: clamp(+P(pre, 'A', 100), 10, 500), dc: !!P(pre, 'dc', false), ts: 0 };
+    const S = { f: clamp(+P(pre, 'f', 1), 0.2, 60), N: clamp(+P(pre, 'N', 200), 10, 1000), B: clamp(+P(pre, 'B', 0.5), 0.05, 1.5), A: clamp(+P(pre, 'A', 100), 10, 500), dc: !!P(pre, 'dc', false), ts: 0, run: P(pre, 'run', true) !== false };
+    if (P(pre, 'th', null) != null) { S.ts = (+P(pre, 'th', 0) / 360) / S.f; S.run = false; }
     const roll = Roll(2);
     const sl = () => Math.min(1, 0.6 / S.f);
     ui.slider('تردد الدوران f', 0.2, 60, 0.1, S.f, v => v.toFixed(1) + ' Hz', v => { S.f = v; roll.win = 2 / v; });
@@ -3300,16 +3299,23 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     const bD = ui.button(r, '', 'gold wide', () => { S.dc = !S.dc; sync(); });
     function sync() { bD.textContent = S.dc ? 'مولد تيار مستمر: المبادل ⇄ حوّل إلى متناوب' : 'مولد تيار متناوب: حلقتا الزلق ⇄ حوّل إلى مستمر'; }
     sync(); roll.win = 2 / S.f;
+    // stop the coil at the positions the book asks about (ε = 0, ½εmax, εmax ...) and show their angles
+    const goTh = d => { S.ts = (d / 360) / S.f; S.run = false; roll.clear(); syR(); };
+    const rR = ui.row(), bRun = ui.button(rR, '', 'wide', () => { S.run = !S.run; syR(); });
+    function syR() { bRun.textContent = S.run ? '⏸ أوقف الدوران عند الوضع الحالي' : '▶ استمر في الدوران'; bRun.className = 'ph-btn wide ' + (S.run ? '' : 'go'); }
+    syR();
+    const rP = ui.row(); [[0, 'ε = صفر · θ = 0°'], [30, 'ε = ½ εmax · θ = 30°'], [90, 'ε = εmax · θ = 90°']].forEach(([d, t]) => ui.button(rP, t, '', () => goTh(d)));
+    const rP2 = ui.row(); [[150, 'ε = ½ εmax · θ = 150°'], [180, 'ε = صفر · θ = 180°'], [270, 'ε = −εmax · θ = 270°']].forEach(([d, t]) => ui.button(rP2, t, '', () => goTh(d)));
     const M = ui.meters([['em', 'εmax = NBAω'], ['e', 'ε الآنية'], ['eff', 'القيمة المؤثرة / المعدل'], ['phi', 'الفيض Φ = BA cosθ'], ['th', 'الزاوية θ'], ['w', 'السرعة الزاوية ω']]);
     const G = ui.graph();
     ui.note('<b>تذكّر:</b> ε = NBAω sin(ωt). تكون ε <b>عظمى</b> عندما يكون مستوي الملف <b>موازياً</b> للمجال (الفيض صفر لكن معدل تغيره أعظم)، وتكون <b>صفراً</b> عندما يكون مستوي الملف <b>عمودياً</b> على المجال (الفيض أعظم). المبادل في مولد التيار المستمر يعكس ربط طرفي الملف كل نصف دورة فيصبح التيار باتجاه واحد (متغير المقدار).' + TH('يمكنك سحب الملف بإصبعك لإيقافه وتدويره إلى أي زاوية، ولمس حلقتي الزلق (أو المبادل) للتبديل بينهما.'));
-    function step(dt) { if (!held('coil')) S.ts += dt * sl(); const w = 2 * Math.PI * S.f, th = w * S.ts, A = S.A * 1e-4, e = S.N * S.B * A * w * Math.sin(th); roll.push(S.ts, [S.dc ? Math.abs(e) : e, S.N * S.B * A * Math.cos(th)]); }
+    function step(dt) { if (S.run && !held('coil') && !held('top')) S.ts += dt * sl(); const w = 2 * Math.PI * S.f, th = w * S.ts, A = S.A * 1e-4, e = S.N * S.B * A * w * Math.sin(th); roll.push(S.ts, [S.dc ? Math.abs(e) : e, S.N * S.B * A * Math.cos(th)]); }
     function draw(g, w, h) {
       g.clearRect(0, 0, w, h);
       const hu = h - capHeight(api), k = K(w, hu);
       const om = 2 * Math.PI * S.f, th = om * S.ts, A = S.A * 1e-4, em = S.N * S.B * A * om, e = em * Math.sin(th), out = S.dc ? Math.abs(e) : e, phi = S.B * A * Math.cos(th);
       const Mc = machine(g, w, hu, k, th, { dc: S.dc, sideDir: Math.sin(th) * clamp(em / 5, 0.3, 1) }), cx = Mc.cx, rr = Mc.rr, yR = Mc.yR, yR2 = Mc.yR2;
-      tz(g, 'coil', cx - Mc.a, Mc.cy - Mc.hc / 2, 2 * Mc.a, Mc.hc, { drag(dx) { const dd = dx / Mc.a / om; if (dd < 0) roll.clear(); S.ts = Math.max(0, S.ts + dd); } });
+      tz(g, 'coil', cx - Mc.a, Mc.cy - Mc.hc / 2, 2 * Mc.a, Mc.hc, { drag(dx) { const dd = dx / Mc.a / om; if (dd < 0) roll.clear(); S.ts = Math.max(0, S.ts + dd); }, hint: 'اسحب لتدوير الملف' });
       tz(g, 'rings', cx - rr - 2, (yR + yR2) / 2 - 23, 2 * rr + 4, 46, { tap() { bD.click(); }, icon: false });
       const gr = clamp(32 * k, 24, 38), lr = 14 * k + 5, br = (out / Math.max(em, 1e-9)) ** 2 * clamp(em / 15, 0.15, 1.2), vm = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(q => q >= em) || 2000;
       let lx, ly, x1, x2;
@@ -3332,6 +3338,7 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
         galv(g, vx, vy, gr, out, { type: 'V', max: vm, center: true, unit: 'V', label: 'فولطميتر' }); }
       // angle indicator
       const deg = ((th * 180 / Math.PI) % 360 + 360) % 360;
+      topView(g, w, hu, k, Mc, th, deg, e, em, om);
       { const tx = w > 1000 ? (Mc.xPoleR + w) / 2 : Math.max(SIGN.w + 170, cx), ty = w > 1000 ? Mc.cy - Mc.ph / 2 + 10 : 22;
         if (w > 1000) { H.text(g, `θ = ${deg.toFixed(0)}°`, tx, ty, { s: fs(k, 15), c: '#fde68a', dir: 'ltr' }); H.text(g, `Φ = ${fmt(phi, 'Wb')}`, tx, ty + fs(k, 24), { s: fs(k, 15), c: '#93c5fd', dir: 'ltr' }); H.text(g, `ε = ${fmt(out, 'V')}`, tx, ty + fs(k, 48), { s: fs(k, 15), c: '#facc15', dir: 'ltr' }); H.text(g, 'الزاوية θ بين المجال والعمود على مستوي الملف', tx, ty + fs(k, 74), { s: fs(k, 11.5), c: '#94a3b8' }); }
         else H.text(g, `θ = ${deg.toFixed(0)}°   Φ = ${fmt(phi, 'Wb')}   ε = ${fmt(out, 'V')}`, tx, ty, { s: fs(k, 13), c: '#fde68a', dir: 'ltr' }); }
@@ -3340,8 +3347,42 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
       M.phi.textContent = fmt(phi, 'Wb'); M.th.textContent = deg.toFixed(0) + '°'; M.w.textContent = om.toFixed(om >= 100 ? 0 : 1) + ' rad/s';
       drawRoll(G, roll, S.ts, [{ i: 1, c: '#facc15', lab: 'ε (V)' }, { i: 2, c: '#60a5fa', lab: 'Φ (نسبي)', norm: 1, dash: [5, 4] }], { yl: 'ε (V)', xl: 't (s)', y0: S.dc ? -em * 0.25 : -em * 1.15, y1: em * 1.15 + 1e-9 });
       const sN = Math.abs(Math.sin(th)), par = sN > 0.92, per = sN < 0.2;
-      cap((par ? 'مستوي الملف <b>موازٍ</b> للمجال الآن: الفيض صفر لكن جانبا الملف يقطعان خطوط الفيض عمودياً بأقصى معدل ← <b>ε عظمى</b>. ' : per ? 'مستوي الملف <b>عمودي</b> على المجال الآن: الفيض أعظم لكن جانبا الملف يتحركان موازيين للخطوط ← <b>ε = صفر</b>. ' : 'الملف يدور بقوة خارجية (طاقة ميكانيكية) فيتغير الفيض الذي يخترقه ← تتولد <b><bdi dir="ltr">ε = NBAω sinωt</bdi></b>. ')
+      cap((Math.abs(sN - 0.5) < 0.03 ? `الزاوية θ = ${deg.toFixed(0)}° بين المجال والعمود على مستوي الملف (مستوي الملف يصنع ${Math.abs(90 - deg % 180).toFixed(0)}° مع المجال) ← sinθ = ½ ← <b>ε = ½ εmax</b>. ` : par ? 'مستوي الملف <b>موازٍ</b> للمجال الآن: الفيض صفر لكن جانبا الملف يقطعان خطوط الفيض عمودياً بأقصى معدل ← <b>ε عظمى</b>. ' : per ? 'مستوي الملف <b>عمودي</b> على المجال الآن: الفيض أعظم لكن جانبا الملف يتحركان موازيين للخطوط ← <b>ε = صفر</b>. ' : 'الملف يدور بقوة خارجية (طاقة ميكانيكية) فيتغير الفيض الذي يخترقه ← تتولد <b><bdi dir="ltr">ε = NBAω sinωt</bdi></b>. ')
         + (S.dc ? 'المبادل يجعل الإخراج <b>باتجاه واحد</b> (تيار مستمر نابض).' : 'حلقتا الزلق تنقلان الإخراج كما هو: <b>تيار متناوب</b> يعكس اتجاهه كل نصف دورة.'));
+    }
+    // top view of the coil between the poles: the coil plane, its normal A⃗, the angle θ between B⃗ and A⃗,
+    // the angle α between the coil plane and B⃗, the velocity of the two sides and their current (⊗ / ⊙). Turn it with a finger.
+    function topView(g, w, hu, k, Mc, th, deg, e, em, om) {
+      const big = w > 1000, r = big ? clamp(Math.min((w - Mc.xPoleR) / 2 - 70, 80 * k + 20), 46, 92) : clamp(Math.min(Mc.xPoleL / 2 - 34, 62 * k + 10), 34, 70);
+      const cx = big ? (Mc.xPoleR + w) / 2 : Mc.xPoleL / 2, cy = big ? Math.min(hu - r - 64, Math.max(Mc.cy + Mc.ph * 0.18 + r * 0.55, Mc.cy - Mc.ph / 2 + 10 + fs(k, 74) + 22 + r + 44)) : Mc.cy + r * 0.2, s = Math.sin(th), c = Math.cos(th);
+      g.save(); g.fillStyle = 'rgba(8,12,32,.72)'; H.rr(g, cx - r - 34, cy - r - 44, 2 * r + 68, 2 * r + 92, 12); g.fill(); g.strokeStyle = '#2a3566'; g.lineWidth = 1; g.stroke(); g.restore();
+      H.text(g, 'منظر علوي للملف', cx, cy - r - 30, { s: fs(k, 12.5), c: '#cbd5ff' });
+      // field lines (B to the right) + pole letters
+      g.save(); g.strokeStyle = 'rgba(125,211,252,.45)'; g.lineWidth = 1.2; for (const q of [-0.66, -0.33, 0, 0.33, 0.66]) { g.beginPath(); g.moveTo(cx - r - 18, cy + q * r); g.lineTo(cx + r + 14, cy + q * r); g.stroke(); } g.restore();
+      H.arrow(g, cx + r - 2, cy - r * 0.66, cx + r + 16, cy - r * 0.66, '#7dd3fc', 1.6, 7); H.text(g, 'N', cx - r - 24, cy, { s: fs(k, 13), c: '#f87171', dir: 'ltr' }); H.text(g, 'S', cx + r + 24, cy, { s: fs(k, 13), c: '#60a5fa', dir: 'ltr' });
+      // coil seen edge-on: side 1 at (−s, −c), side 2 at (s, c) (far = up)
+      const p1 = [cx - r * 0.8 * s, cy - r * 0.8 * c], p2 = [cx + r * 0.8 * s, cy + r * 0.8 * c];
+      g.save(); g.lineCap = 'round'; g.strokeStyle = '#5b3a06'; g.lineWidth = 9; g.beginPath(); g.moveTo(...p1); g.lineTo(...p2); g.stroke(); g.strokeStyle = '#e0a11b'; g.lineWidth = 5; g.stroke(); g.restore();
+      // normal A⃗ and the angle θ from B⃗
+      const nA = -th, nl = r * 0.92; g.save(); g.setLineDash([4, 4]); H.arrow(g, cx, cy, cx + nl * Math.cos(nA), cy + nl * Math.sin(nA), '#fde68a', 2.2, 8); g.restore();
+      H.text(g, 'A⃗', cx + (nl + 12) * Math.cos(nA), cy + (nl + 12) * Math.sin(nA), { s: fs(k, 13), c: '#fde68a', dir: 'ltr' });
+      g.save(); g.setLineDash([3, 3]); g.strokeStyle = '#7dd3fc'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + r * 0.95, cy); g.stroke(); g.restore();
+      const dr = th * 1, d0 = ((dr % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      if (deg > 1.5 && deg < 358.5) { g.strokeStyle = '#fde68a'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, r * 0.32, 0, -d0, true); g.stroke(); const mid = -d0 / 2; H.text(g, 'θ', cx + r * 0.46 * Math.cos(mid), cy + r * 0.46 * Math.sin(mid), { s: fs(k, 13), c: '#fde68a', dir: 'ltr' }); }
+      // velocity of the sides (tangent): they cut the lines at the rate |sinθ|
+      const vL = r * 0.42; H.arrow(g, p1[0], p1[1], p1[0] - vL * c, p1[1] + vL * s, '#c084fc', 2, 7); H.arrow(g, p2[0], p2[1], p2[0] + vL * c, p2[1] - vL * s, '#c084fc', 2, 7);
+      // current in the sides: side 1 down (into the page, ⊗) when sinθ > 0
+      const mark = (q, into) => { g.save(); g.fillStyle = '#0b1026'; g.strokeStyle = '#4ade80'; g.lineWidth = 2; g.beginPath(); g.arc(q[0], q[1], 8, 0, 7); g.fill(); g.stroke(); if (into) { g.beginPath(); g.moveTo(q[0] - 4.5, q[1] - 4.5); g.lineTo(q[0] + 4.5, q[1] + 4.5); g.moveTo(q[0] + 4.5, q[1] - 4.5); g.lineTo(q[0] - 4.5, q[1] + 4.5); g.stroke(); } else { g.fillStyle = '#4ade80'; g.beginPath(); g.arc(q[0], q[1], 2.6, 0, 7); g.fill(); } g.restore(); };
+      if (Math.abs(s) > 0.04) { mark(p1, s > 0); mark(p2, s < 0); }
+      const al = Math.abs(90 - (deg % 180)), rel = Math.abs(e) / Math.max(em, 1e-12);
+      const st = rel > 0.985 ? 'ε = εmax (أعظم)' : rel < 0.015 ? 'ε = صفر' : Math.abs(rel - 0.5) < 0.02 ? 'ε = ½ εmax (نصف الأعظم)' : 'ε = ' + (rel * 100).toFixed(0) + '% من εmax';
+      H.text(g, 'θ = ' + deg.toFixed(0) + '°   α = ' + al.toFixed(0) + '°', cx, cy + r + 16, { s: fs(k, 12.5), c: '#fde68a', dir: 'ltr' });
+      H.text(g, st, cx, cy + r + 34, { s: fs(k, 12.5), c: rel > 0.985 ? '#facc15' : rel < 0.015 ? '#f87171' : '#e2e8f0' });
+      if (big) H.text(g, 'α: زاوية مستوي الملف مع المجال', cx, cy + r + 52, { s: fs(k, 10.5), c: '#94a3b8' });
+      // turn the coil with a finger in this view (angular drag)
+      tz(g, 'top', cx - r - 20, cy - r - 20, 2 * r + 40, 2 * r + 40, { round: true, hint: 'دوّر الملف بإصبعك', drag(dx, dy, qx, qy) { if (Math.hypot(qx - cx, qy - cy) < 10) return;
+        let da = Math.atan2(qy - cy, qx - cx) - Math.atan2(qy - dy - cy, qx - dx - cx); if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI;
+        const dd = -da / om; if (dd < 0) roll.clear(); S.ts = Math.max(0, S.ts + dd); S.run = false; syR(); } });
     }
     return { step, draw };
   }
@@ -4358,6 +4399,45 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     if (o.foot && w > 330) H.text(g, o.foot, x + w - 10, y + h - 11, { s: 11, c: '#7f8bbd', a: 'right' });
     if (o.cursor) { g.strokeStyle = 'rgba(250,204,21,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + w - 1, y + 4); g.lineTo(x + w - 1, y + h - 4); g.stroke(); }
   }
+  // two stacked screens sharing one time axis: (1) v and i with their peaks, (2) p = v·i on its OWN scale,
+  // with Pmax / Pmin / Pav / zero lines and the periods T (of v, i) and T/2 (of p) -> power at frequency 2f
+  function vipScope(g, x, y, w, h, o) {
+    const { th, ph, Vm, Im, f } = o, cyc = o.cyc || 2, gap = 6, h1 = Math.round((h - gap) * 0.47), h2 = h - gap - h1, y2 = y + h1 + gap;
+    const T = u => th - (1 - u) * cyc * TAU, N = Math.max(120, Math.floor(w / 1.5)), lx = x + 10;
+    const bg = (yy, hh) => { g.fillStyle = '#060a1c'; H.rr(g, x, yy, w, hh, 10); g.fill(); g.strokeStyle = '#25305e'; g.lineWidth = 1; g.stroke();
+      g.strokeStyle = '#141d44'; g.beginPath(); for (let i = 1; i < 10; i++) { const xx = x + w * i / 10; g.moveTo(xx, yy); g.lineTo(xx, yy + hh); } g.stroke(); };
+    const curve = (fn, Y, c, lw, dash) => { g.save(); g.strokeStyle = c; g.lineWidth = lw; if (dash) g.setLineDash(dash); g.beginPath(); for (let k = 0; k <= N; k++) { const u = k / N, X = x + u * w, YY = Y(fn(u)); k ? g.lineTo(X, YY) : g.moveTo(X, YY); } g.stroke(); g.restore(); };
+    const hl = (yy, c, dash, lw) => { g.save(); g.strokeStyle = c; g.lineWidth = lw || 1.3; g.setLineDash(dash || [6, 4]); g.beginPath(); g.moveTo(x + 4, yy); g.lineTo(x + w - 4, yy); g.stroke(); g.restore(); };
+    const tag = (t, tx, ty, c, a) => { g.font = '700 12px Cairo,system-ui,sans-serif'; const tw = g.measureText(t).width; const x0 = a === 'right' ? tx - tw : tx; g.fillStyle = 'rgba(6,10,28,.82)'; g.fillRect(x0 - 3, ty - 8, tw + 6, 16); H.text(g, t, tx, ty, { s: 12, c, a: a || 'left', dir: 'ltr' }); };
+    const brk = (yy, x0, len, c, t) => { g.strokeStyle = c; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x0, yy - 4); g.lineTo(x0, yy + 4); g.moveTo(x0, yy); g.lineTo(x0 + len, yy); g.moveTo(x0 + len, yy - 4); g.lineTo(x0 + len, yy + 4); g.stroke(); tag(t, x0 + len + 6, yy, c); };
+    // ---- screen 1: v and i
+    bg(y, h1); const m1 = y + h1 / 2, A1 = h1 * 0.36, iA = A1 * 0.62;
+    hl(m1, '#64748b', [], 1); tag('0', x + w - 8, m1, '#94a3b8', 'right');
+    hl(m1 - A1, 'rgba(250,204,21,.55)'); hl(m1 + A1, 'rgba(250,204,21,.35)'); hl(m1 - iA, 'rgba(244,114,182,.55)'); hl(m1 + iA, 'rgba(244,114,182,.35)');
+    curve(u => Math.sin(T(u) + ph), v => m1 - A1 * v, '#facc15', 2.2); curve(u => Math.sin(T(u)), v => m1 - iA * v, '#f472b6', 2, [6, 4]);
+    tag('+Vm = ' + si(Vm, 'V'), x + w - 8, m1 - A1 - 10, '#facc15', 'right'); tag('−Vm', x + w - 8, m1 + A1 + 10, '#facc15', 'right');
+    tag('+Im = ' + si(Im, 'A'), x + w - 120, m1 - iA - 10, '#f472b6', 'right'); tag('−Im', x + w - 60, m1 + iA + 10, '#f472b6', 'right');
+    tag('v', lx, y + 13, '#facc15'); tag('i', lx + 22, y + 13, '#f472b6');
+    if (w > 380) brk(y + h1 - 12, lx, w / cyc, '#e2e8f0', 'T = ' + si(1 / f, 's') + ' (دورة v و i)');
+    // ---- screen 2: instantaneous power on its own scale (|p| <= Vm·Im)
+    bg(y2, h2); const P0 = Vm * Im, m2 = y2 + h2 * 0.5, A2 = h2 * 0.4, Y2 = q => m2 - A2 * q / P0;
+    const cp = Math.cos(ph), pmx = P0 * (1 + cp) / 2, pmn = P0 * (cp - 1) / 2, pav = P0 * cp / 2, pure = Math.abs(cp) < 0.02, res = Math.abs(cp) > 0.98;
+    const pf = u => Vm * Im * Math.sin(T(u) + ph) * Math.sin(T(u));
+    { const dx = w / N + 0.6; for (let k = 0; k <= N; k++) { const u = k / N, q = pf(u), py = Y2(q); g.fillStyle = q >= 0 ? 'rgba(74,222,128,.22)' : 'rgba(248,113,113,.28)'; g.fillRect(x + u * w, Math.min(py, m2), dx, Math.abs(py - m2)); } }
+    hl(m2, '#94a3b8', [], 1.2);
+    hl(Y2(pmx), '#e2e8f0', [6, 4], 1.4); if (!res) hl(Y2(pmn), '#fca5a5', [6, 4], 1.4); if (!pure) hl(Y2(pav), '#4ade80', [10, 4], 2);
+    curve(pf, Y2, '#f8fafc', 2.6);
+    const pmTxt = pure ? '+Pmax = ½Vm·Im = ' + si(pmx, 'W') : res ? 'Pmax = Vm·Im = ' + si(pmx, 'W') : 'pmax = ' + si(pmx, 'W');
+    tag(pmTxt, x + w - 8, Y2(pmx) - 10, '#e2e8f0', 'right');
+    if (res) tag('0 (أصغر قيمة)', x + w - 8, m2 + 10, '#94a3b8', 'right');
+    else { tag('0', x + w - 8, m2 + (pure ? 10 : (pav > 0 ? 10 : -10)), '#94a3b8', 'right'); tag(pure ? '−Pmax = ' + si(pmn, 'W') : 'pmin = ' + si(pmn, 'W'), x + w - 8, Y2(pmn) + 10, '#fca5a5', 'right'); }
+    if (!pure) tag('Pav = ½Vm·Im·cosΦ = ' + si(pav, 'W'), x + w * 0.42, Y2(pav) + (res ? 10 : -10), '#4ade80', 'right');
+    else tag('Pav = 0', x + w * 0.42, m2 - 10, '#4ade80', 'right');
+    tag('p = v·i', lx, y2 + 13, '#f8fafc');
+    if (w > 380) brk(y2 + h2 - 12, lx, w / cyc / 2, '#facc15', 'Tp = T/2  ⇒  fp = 2f = ' + si(2 * f, 'Hz'));
+    if (w > 560) H.text(g, res ? 'القدرة موجبة دائماً: تتغير بين الصفر والمقدار الأعظم' : pure ? 'القدرة تتغير بين الأعظم الموجب والأعظم السالب ومعدلها صفر' : 'الأخضر: طاقة تصل الحمل · الأحمر: طاقة تعود للمصدر', x + w - 10, y2 + h2 - 12, { s: 11.5, c: '#cbd5e1', a: 'right' });
+    g.strokeStyle = 'rgba(250,204,21,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + w - 1, y + 4); g.lineTo(x + w - 1, y2 + h2 - 4); g.stroke();
+  }
   function box(g, x, y, w, h, title) { g.fillStyle = 'rgba(8,12,32,.55)'; H.rr(g, x, y, w, h, 12); g.fill(); g.strokeStyle = '#212b58'; g.lineWidth = 1; g.stroke(); if (title) H.text(g, title, x + w - 10, y + 13, { s: 12, c: '#8b97c9', a: 'right' }); }
   function line(P, pts, c, w, dash) { const g = P.g; g.save(); g.strokeStyle = c; g.lineWidth = w || 2; if (dash) g.setLineDash(dash); g.beginPath(); let st = false; pts.forEach(([x, y]) => { if (!isFinite(y)) { st = false; return; } const X = P.X(x), Y = P.Y(y); st ? g.lineTo(X, Y) : g.moveTo(X, Y); st = true; }); g.stroke(); g.restore(); }
   function sample(fn, x0, x1, n) { const a = []; for (let k = 0; k <= n; k++) { const x = x0 + (x1 - x0) * k / n; a.push([x, fn(x)]); } return a; }
@@ -4370,8 +4450,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     return { top, yb, H1, sp, A: [8, top, sp - 12, H1], B: [sp, top, w - sp - 8, H1], S: [8, top + H1 + 8, w - 16, yb - top - H1 - 8] };
   }
 
-  // the teacher's name sign (.ph-wall) covers the top-left corner of the view: its right/bottom edge in canvas units
-  function signRect(api, w) { const e = api.view.querySelector('.ph-wall'); if (!e || !e.offsetWidth) return { x: 0, y: 0 }; const k = w / (api.view.clientWidth || w); return { x: (e.offsetLeft + e.offsetWidth) * k + 8, y: (e.offsetTop + e.offsetHeight) * k + 8 }; }
+  function signRect() { return { x: 0, y: 0 }; } // the logo is now a faint centred watermark: drawings no longer need to keep clear of it
   // centre and radius of a phasor diagram inside a box, kept clear of the sign
   function phPlace(api, w, bx) { const [ax, ay, aw, ah] = bx, s = signRect(api, w), t = ax < s.x && ay < s.y ? Math.max(ay + 14, s.y) : ay + 14, R0 = Math.max(20, Math.min(aw * 0.36, (ay + ah - t) / 2 - 26)); return { cx: ax + aw / 2, cy: t + (ay + ah - t) / 2 + 2, R0 }; }
 
@@ -4418,7 +4497,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     return {
       step(dt) { S.th += TAU * FD * dt; const c = calc(); moveDots(us, -Math.sin(S.th) * clamp(c.Im / (S.Vm / 60), 0.15, 1.6) * dt * 0.12); },
       draw(g, w, h) {
-        g.clearRect(0, 0, w, h); const T = api.T; T.begin(); const c = calc(), Lo = layout(api, w, h), Ie = c.Im / Math.SQRT2;
+        g.clearRect(0, 0, w, h); const T = api.T; T.begin(); const c = calc(), Lo = layout(api, w, h, 0.48), Ie = c.Im / Math.SQRT2;
         const nm = { R: 'R', L: 'L', C: 'C' }[S.el];
         box(g, ...Lo.A, S.spin ? 'المخطط الطوري (يدور)' : 'المخطط الاتجاهي عند t = 0'); box(g, ...Lo.B, 'الدائرة');
         const [ax, ay, aw, ah] = Lo.A, PP = phPlace(api, w, Lo.A), R0 = PP.R0;
@@ -4429,11 +4508,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         drawDots(g, pts, us, Math.abs(Math.sin(S.th)));
         zoneC(T, g, 'el', cmp.cx, pts[0][1], 92, 78, { icon: false, tap() { selEl.set({ R: 'L', L: 'C', C: 'R' }[S.el]); } }); // tap the load: R -> L -> C
         zoneC(T, g, 'lamp', pts.lamp[0], pts.lamp[1], 44, 44, { round: true, icon: false, tap: togLamp }); // tap the lamp (or its empty place) to remove / add it
-        const [sx, sy, sw, sh] = Lo.S, cyc = 2.5;
-        scope(g, sx, sy, sw, sh, [
-          { f: u => Math.sin(S.th - (1 - u) * cyc * TAU + c.ph), c: '#facc15', lab: 'v = Vm sin(ωt + Φ)   Vm = ' + S.Vm + ' V' },
-          { f: u => 0.7 * Math.sin(S.th - (1 - u) * cyc * TAU), c: '#f472b6', lab: 'i = Im sin(ωt)   Im = ' + si(c.Im, 'A') },
-        ], { foot: 'T = ' + si(1 / S.f, 's') + ' · 1 div = ' + si(cyc / S.f / 10, 's') + ' · عرض بطيء', cursor: 1 });
+        { const [sx, sy, sw, sh] = Lo.S; vipScope(g, sx, sy, sw, sh, { th: S.th, ph: c.ph, Vm: S.Vm, Im: c.Im, f: S.f, cyc: 2 }); }
         M.X.textContent = si(X, 'Ω'); M.Im.textContent = si(c.Im, 'A'); M.Ie.textContent = si(Ie, 'A'); M.Ve.textContent = (S.Vm / Math.SQRT2).toFixed(1) + ' V';
         M.ph.textContent = S.el === 'R' ? '0°' : S.el === 'L' ? '+90°' : '−90°'; M.P.textContent = S.el === 'R' ? si(Ie * Ie * S.R, 'W') : '0 W';
         api.cap(S.el === 'R' ? `<b>مقاومة صرف</b>: الفولطية والتيار <b>بطور واحد</b> ${F('(Φ = 0)')} فيبلغان الصفر والقيمة العظمى معاً. المقاومة لا تعتمد على التردد، فتغيير f لا يغير قراءة الأميتر (${si(Ie, 'A')}).`
@@ -4701,13 +4776,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
         if (Math.abs(pr) > 0.03 && yA - yB > 16) { const col = pr > 0 ? '#4ade80' : '#f87171', lw = 2 + 6 * Math.abs(pr); pr > 0 ? H.arrow(g, mx, yA, mx, yB, col, lw, 12) : H.arrow(g, mx, yB, mx, yA, col, lw, 12); }
         if (!Lo.narrow) H.text(g, pr > 0.03 ? 'الطاقة: المصدر ← الحمل' : pr < -0.03 ? 'الطاقة تعود: الحمل ← المصدر' : '', mx + 12, (yA + yB) / 2, { s: 12, c: pr > 0 ? '#4ade80' : '#f87171', a: 'left' });
         // scope
-        const [sx, sy, sw, sh] = Lo.S, cyc = 2, T = u => S.th - (1 - u) * cyc * TAU, pn = pmax ? 1 / pmax : 0;
-        scope(g, sx, sy, sw, sh, [
-          { f: u => pn * S.Vm * Im * Math.sin(T(u) + c.ph) * Math.sin(T(u)), c: '#e2e8f0', lab: 'p = v·i', w: 2.4, fill: 1 },
-          { f: u => 0.8 * Math.sin(T(u) + c.ph), c: '#facc15', lab: 'v', w: 1.4 },
-          { f: u => 0.55 * Math.sin(T(u)), c: '#f472b6', lab: 'i', w: 1.4, dash: [5, 4] },
-          { f: () => 0, hline: pn * Pr, c: '#4ade80', lab: 'Pav = ' + si(Pr, 'W') },
-        ], { foot: 'المساحة الخضراء: طاقة تصل الحمل · الحمراء: طاقة تعود للمصدر', cursor: 1 });
+        { const [sx, sy, sw, sh] = Lo.S; vipScope(g, sx, sy, sw, sh, { th: S.th, ph: c.ph, Vm: S.Vm, Im, f: S.f, cyc: 2 }); }
         M.Pr.textContent = si(Pr, 'W'); M.Pa.textContent = si(Pa, 'VA'); M.pf.textContent = pf.toFixed(3); M.ph.textContent = (c.ph >= 0 ? '+' : '') + degs(c.ph); M.I.textContent = si(Ie, 'A'); M.Z.textContent = si(c.Z, 'Ω');
         api.cap(S.load === 'R' || Math.abs(c.ph) < 0.02 ? `${S.load === 'R' ? 'مقاومة صرف' : 'حالة رنين'}: ${F('Φ = 0')} فعامل القدرة <b>= 1</b>، والقدرة الآنية <b>موجبة دائماً</b>: كل الطاقة تُستهلك في المقاومة حرارةً. ${F('Preal = Papp = ' + si(Pr, 'W'))}.`
           : !c.hasR ? `${S.load === 'L' ? 'محث صرف' : 'متسعة صرف'}: ${F('Φ = ' + (c.ph > 0 ? '+' : '−') + '90°')} فعامل القدرة <b>صفر</b>. المساحتان الموجبة والسالبة متساويتان: الطاقة تُختزن في ${S.load === 'L' ? 'المجال المغناطيسي' : 'المجال الكهربائي'} ثم تعود للمصدر، فالقدرة المتوسطة <b>صفر</b> رغم مرور تيار ${si(Ie, 'A')}.`
@@ -5475,9 +5544,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
   function ansBtn(ui, fn) { ANS = null; const b = ui.button(null, '📜 الجواب الوزاري', 'gold wide', () => { ANS = ANS ? null : fn; b.classList.toggle('on', !!ANS); }); return b; }
   // area hidden by the teacher's sign on the lab wall (top-left of the view), in canvas units
   function wallOf(api, w) {
-    const e = api.view.querySelector('.ph-wall'); if (!e) return { x: 0, y: 0 };
-    const r = e.getBoundingClientRect(), v = api.view.getBoundingClientRect(); if (!r.width || !v.width) return { x: 0, y: 0 };
-    const k = w / v.width; return { x: (r.right - v.left) * k + 10, y: (r.bottom - v.top) * k + 8 };
+    return { x: 0, y: 0 }; // the logo is now a faint centred watermark: nothing to keep clear of
   }
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : (typeof v === 'string' && v !== '' && isFinite(+v) ? +v : d));
