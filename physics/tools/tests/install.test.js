@@ -45,3 +45,14 @@ I('داخل التطبيق المثبّت لا يظهر الزر، و«لاحق�
   await p2.waitForFunction(() => !document.querySelector('#instb')); await p2.reload(); await p2.waitForSelector('#view .tiles'); assert.strictEqual(await p2.$('#instb'), null);
   await p2.go('#/me'); await p2.waitForSelector('#instm');
 });
+
+test('تثبيت التطبيق: الأيقونة شعار الدهر على خلفية بيضاء (بلا بنفسجي ولا دائرة)، واسمها «كنز الفيزياء»', () => {
+  const { execFileSync } = require('child_process');
+  const px = (f, x, y) => execFileSync('python3', ['-c', 'import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert("RGB");print(*im.getpixel((int(sys.argv[2]),int(sys.argv[3]))))', path.join(R, f), String(x), String(y)], { encoding: 'utf8' }).trim().split(' ').map(Number);
+  for (const [f, s] of [['icon-512.png', 512], ['icon-192.png', 192], ['icon-180.png', 180], ['icon-maskable-512.png', 512]]) {
+    for (const [x, y] of [[2, 2], [s - 3, 2], [Math.round(s * 0.12), Math.round(s / 2)], [Math.round(s / 2), Math.round(s * 0.1)]]) assert.ok(px(f, x, y).every((v) => v >= 250), f + ' أبيض عند ' + x + ',' + y);
+  }
+  const m = JSON.parse(fs.readFileSync(path.join(R, 'manifest.webmanifest'), 'utf8'));
+  assert.strictEqual(m.short_name, 'كنز الفيزياء'); assert.strictEqual(m.icons.find((i) => i.purpose === 'maskable').src, 'icon-maskable-512.png');
+  assert.match(fs.readFileSync(path.join(R, 'index.html'), 'utf8'), /apple-mobile-web-app-title" content="كنز الفيزياء"/);
+});
