@@ -3313,8 +3313,23 @@ let done=false;window.DAHR_WM=function(pos,dark){if(!done){const s=document.crea
     function draw(g, w, h) {
       g.clearRect(0, 0, w, h);
       const hu = h - capHeight(api), k = K(w, hu);
-      const om = 2 * Math.PI * S.f, th = om * S.ts, A = S.A * 1e-4, em = S.N * S.B * A * om, e = em * Math.sin(th), out = S.dc ? Math.abs(e) : e, phi = S.B * A * Math.cos(th);
+      const om = 2 * Math.PI * S.f, th = om * S.ts, A = S.A * 1e-4, em = S.N * S.B * A * om, e = em * Math.sin(th), out = S.dc ? Math.abs(e) : e, phi0 = S.B * A * Math.cos(th), phi = Math.abs(phi0) < S.B * A * 1e-6 ? 0 : phi0;
       const Mc = machine(g, w, hu, k, th, { dc: S.dc, sideDir: Math.sin(th) * clamp(em / 5, 0.3, 1) }), cx = Mc.cx, rr = Mc.rr, yR = Mc.yR, yR2 = Mc.yR2;
+      { // the coil plane (dashed sheet) and its area vector A⃗ (normal to the plane) with the angle θ from B⃗
+        const s = Math.sin(th), c = Math.cos(th), sk = 0.26, e1 = 1.3 * Mc.a, e2 = 0.62 * Mc.hc, ccy = Mc.cy;
+        const P = [[cx - e1 * s, ccy - e2 - e1 * c * sk], [cx + e1 * s, ccy - e2 + e1 * c * sk], [cx + e1 * s, ccy + e2 + e1 * c * sk], [cx - e1 * s, ccy + e2 - e1 * c * sk]];
+        g.save(); g.fillStyle = 'rgba(196,181,253,.10)'; g.strokeStyle = 'rgba(196,181,253,.75)'; g.lineWidth = 1.5; g.setLineDash([7, 5]); g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill(); g.stroke(); g.restore();
+        const top = P[0][1] < P[1][1] ? P[0] : P[1]; H.text(g, 'مستوي الملف', top[0] + (top === P[0] ? -1 : 1) * fs(k, 30), top[1] - fs(k, 12), { s: fs(k, 12.5), c: '#c4b5fd' });
+        const L = Mc.a * 1.45, ex = cx + L * c, ey = ccy - L * s * sk;
+        g.save(); g.setLineDash([4, 4]); g.strokeStyle = 'rgba(125,211,252,.8)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(cx, ccy); g.lineTo(cx + L, ccy); g.stroke(); g.restore();
+        const endOn = Math.abs(c) < 0.25; // A⃗ almost along the line of sight: drawn as ⊗ (away) or ⊙ (towards the viewer)
+        if (!endOn) H.arrow(g, cx, ccy, ex, ey, '#fde68a', 3.2, 11);
+        g.save(); g.fillStyle = '#0b1026'; g.strokeStyle = '#fde68a'; g.lineWidth = 2.4; g.beginPath(); g.arc(cx, ccy, endOn ? 11 : 4, 0, 7); g.fill(); g.stroke();
+        if (endOn) { g.beginPath(); if (s > 0) { g.moveTo(cx - 6, ccy - 6); g.lineTo(cx + 6, ccy + 6); g.moveTo(cx + 6, ccy - 6); g.lineTo(cx - 6, ccy + 6); g.stroke(); } else { g.fillStyle = '#fde68a'; g.arc(cx, ccy, 3.5, 0, 7); g.fill(); } } g.restore();
+        H.text(g, endOn ? (s > 0 ? 'A⃗ (داخل)' : 'A⃗ (خارج)') : 'A⃗', endOn ? cx + 44 : ex + (c >= 0 ? 16 : -16), endOn ? ccy - 20 : ey - 12, { s: fs(k, 15), c: '#fde68a', dir: 'ltr' });
+        const dg = ((th * 180 / Math.PI) % 360 + 360) % 360;
+        H.text(g, 'θ = ' + dg.toFixed(0) + '°', cx + L * 0.55, ccy + fs(k, 16), { s: fs(k, 13), c: '#fde68a', dir: 'ltr' });
+      }
       tz(g, 'coil', cx - Mc.a, Mc.cy - Mc.hc / 2, 2 * Mc.a, Mc.hc, { drag(dx) { const dd = dx / Mc.a / om; if (dd < 0) roll.clear(); S.ts = Math.max(0, S.ts + dd); }, hint: 'اسحب لتدوير الملف' });
       tz(g, 'rings', cx - rr - 2, (yR + yR2) / 2 - 23, 2 * rr + 4, 46, { tap() { bD.click(); }, icon: false });
       const gr = clamp(32 * k, 24, 38), lr = 14 * k + 5, br = (out / Math.max(em, 1e-9)) ** 2 * clamp(em / 15, 0.15, 1.2), vm = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(q => q >= em) || 2000;
