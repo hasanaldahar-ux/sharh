@@ -516,6 +516,7 @@
     view.innerHTML = `<div class="hello"><div><small>${cls ? "نسخة الصف" : hour < 12 ? "صباح الخير" : "مساء الخير"}</small><b>${cls ? "فيزياء السادس العلمي" : u.kind === "teacher" ? "أهلاً أستاذ" : esc(u.name.split(" ").slice(0, 2).join(" "))}</b></div>
         ${cls ? "" : `<span class="pill" title="أيام متتالية">${IC.fire}${ar(st)} ${st === 1 ? "يوم" : "يوماً"}</span>`}</div>
       <a class="hero2" href="${esc(last.href)}"><small>${p.last ? "أكمل من حيث توقفت" : "ابدأ من هنا"}</small><b>${esc(fixT(last.title))}</b><div class="bar"><i style="width:${lastPct}%"></i></div><span class="go">${ar(lastPct)}٪ من الفصل · متابعة ←</span></a>
+      ${A.room ? `<a class="task rhome" href="#/room">${IC.bolt}<div><small>مسابقة مباشرة مع أصدقائك ⚔️</small><b>أنشئ غرفة وتحدَّ حتى عشرة طلاب الآن</b></div><span class="go">ابدأ</span></a>` : ""}
       ${paperAlert(pm)}${cls ? "" : paperResume()}
       ${cNew.length ? `<a class="task tnew" href="#/class/t/${cNew[0].id}">${IC.pen}<div><small>${TSK[cNew[0].kind] ? TSK[cNew[0].kind].name : "واجب"} من الأستاذ${cNew.length > 1 ? " · " + ar(cNew.length) + " واجبات جديدة" : ""}</small><b>${esc(cNew[0].title)}</b></div><span class="go">حلّ</span></a>` : ""}
       ${rc ? `<a class="task reach" href="${reachHref(rc)}">${IC.path}<div><small>وصلنا في الصف</small><b>${esc(reachTxt(rc))}</b></div><span class="go">تدرّب</span></a>` : ""}${instHome()}

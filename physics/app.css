@@ -826,6 +826,8 @@ body.solo.mz .why>b.wno{color:#BE185D}
 .enx .eq{text-align:right;line-height:1.9}
 
 /* ---------- المسابقة المباشرة (#/room) ---------- */
+.task.rhome{border-color:var(--gold2);background:linear-gradient(135deg,#FFFBEE,#FFF4D6)}
+[data-theme=dark] .task.rhome{background:var(--pn)}
 .act.rgo{border-color:var(--gold2);background:linear-gradient(135deg,#FFFBEE,#FFF4D6)}
 [data-theme=dark] .act.rgo{background:var(--pn)}
 .rhead{display:flex;justify-content:space-between;gap:8px;background:var(--band,#2E1065);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;border-bottom:3px solid var(--gold2)}

@@ -133,3 +133,11 @@ U('من يفتح رابط الغرفة بلا حساب يُطلب منه الا�
   const u = srv.sql("SELECT u.src, r.name inviter FROM users u JOIN users r ON r.id = u.ref_by WHERE u.name = 'زينب علي حسين'")[0];
   assert.deepStrictEqual(u, { src: 'room', inviter: 'علي حسن كاظم' });
 });
+
+U('زر المسابقة في الرئيسية: يراه الطالب أول ما يدخل، تحت «أكمل من حيث توقفت» مباشرة، ويفتح إنشاء الغرفة', async (env, srv) => {
+  const A = await player(env, srv, 'علي حسن كاظم'); await A.at('#/home'); await A.waitForSelector('#view .hero2');
+  const next = await A.evaluate(() => { const h = document.querySelector('#view .hero2'); let n = h.nextElementSibling; return n && n.getAttribute('href'); });
+  assert.strictEqual(next, '#/room', 'أول ما بعد «أكمل من حيث توقفت»');
+  assert.match(norm(await A.textContent('#view a.task.rhome')), /مسابقة مباشرة/);
+  await A.click('#view a.task.rhome'); await A.waitForSelector('#rnew'); assert.deepStrictEqual(A.errors, []);
+});
