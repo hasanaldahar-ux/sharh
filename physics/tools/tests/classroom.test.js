@@ -19,7 +19,7 @@ test('نسخة الصف (البيانات): ملفات التحديث المنش
 });
 
 let OUT = null;
-const built = () => { if (!OUT) { OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'kcls-')); execFileSync('python3', [PY, OUT], { stdio: 'pipe' }); } return OUT; };
+const built = () => { if (!OUT) { OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'kcls-')); execFileSync('python3', [PY, OUT], { stdio: 'pipe' }); process.on('exit', () => fs.rmSync(OUT, { recursive: true, force: true })); } return OUT; };
 async function cls(env, reply) {
   const pg = await env.page({ user: null }); const out = built();
   await pg.context().route(RAW + '*', (r) => (reply ? r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify(reply) }) : r.abort()));
@@ -35,4 +35,15 @@ uitest('نسخة الصف: «لديك آخر نسخة» حين تطابق نسخ
   let pg = await cls(env, { v: myV(), files: [] }); await pg.click('#upd'); await pg.waitForSelector('#updc b'); assert.match(norm(await pg.textContent('#updc')), /لديك آخر نسخة/);
   pg = await cls(env, null); await pg.click('#upd'); await pg.waitForSelector('#updc b'); assert.match(norm(await pg.textContent('#updc')), /لا يوجد اتصال بالإنترنت/);
   await pg.goto('file://' + built() + '/index.html#/reach'); await pg.waitForSelector('.rchs a'); assert.deepStrictEqual(pg.errors, []);
+});
+
+uitest('نسخة الصف: التحديث الصامت: حين يكتمل تحديث الملفات على الحاسوب تعيد الصفحة تحميل نفسها دون أن يضغط أحد زراً', async (env) => {
+  const out = built(), pg = await cls(env, { v: 'aaaaaaaaaa', files: [] });
+  await pg.evaluate(() => (window.__old = 1)); await pg.click('#view'); // أول لمسة على الشاشة
+  await pg.waitForTimeout(1500); assert.strictEqual(await pg.evaluate(() => window.__old), 1, 'لا تُعاد قبل اكتمال التحديث');
+  assert.strictEqual(await pg.$('#updc'), null, 'لا نافذة ولا رسالة');
+  const vf = path.join(out, 'classroom-ver.js'), old = fs.readFileSync(vf, 'utf8');
+  try { fs.writeFileSync(vf, old.replace(/"[0-9a-f]+"/, '"aaaaaaaaaa"')); // update.ps1 كتب النسخة الجديدة
+    await pg.waitForFunction(() => !window.__old, null, { timeout: 15000 }); } finally { fs.writeFileSync(vf, old); }
+  assert.deepStrictEqual(pg.errors, []);
 });

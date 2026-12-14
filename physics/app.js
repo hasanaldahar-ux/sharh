@@ -1211,6 +1211,23 @@
     const p = decodeURIComponent(location.pathname).replace(/^\/(?=[A-Za-z]:)/, "").replace(/\/[^/]*$/, "");
     return /^[A-Za-z]:\//.test(p) ? p.replace(/\//g, "\\") : "";
   }
+  // التحديث الصامت لنسخة الصف: حين تُفتح والإنترنت متصل وعلى الموقع نسخة أحدث، أول لمسة على الشاشة تشغّل التحديث بلا رسالة
+  // (kanz-update:q…؛ المتصفح لا يفتح تطبيقاً إلا بعد لمسة)، ثم تراقب الصفحة classroom-ver.js وتعيد تحميل نفسها حين يكتمل.
+  // التحديث نفسه يجري أيضاً وحده عند تشغيل الحاسوب (update.vbs يسجّله)، فتلتقطه هذه المراقبة كذلك.
+  async function autoUpdate() {
+    if (A.mode !== "classroom" || location.protocol !== "file:" || navigator.onLine === false) return;
+    let r = null; try { const res = await fetch(UPD_URL + "?t=" + Date.now(), { cache: "no-store" }); if (res.ok) r = await res.json(); } catch (e) {}
+    if (!r || !r.v || r.v === window.KANZ_CLASS_V) return;
+    const dir = localDir(), k = "kanz-auto-" + r.v;
+    if (dir && !sessionStorage.getItem(k)) {
+      const go1 = () => { document.removeEventListener("pointerdown", go1, true); sessionStorage.setItem(k, "1"); location.href = "kanz-update:q" + hexPath(dir); };
+      document.addEventListener("pointerdown", go1, true);
+    }
+    let n = 0; const poll = () => { if (++n > 60) return; const sc = document.createElement("script"); sc.src = "classroom-ver.js?t=" + Date.now();
+      sc.onload = sc.onerror = () => { sc.remove(); if (window.KANZ_CLASS_V === r.v) location.reload(); else setTimeout(poll, 5000); }; document.head.appendChild(sc); };
+    setTimeout(poll, 5000);
+  }
+  autoUpdate();
   async function pageUpdate() {
     const mine = window.KANZ_CLASS_V || "", dir = localDir();
     view.innerHTML = `<p><a href="#/home">→ الرئيسية</a></p><h1>تحديث نسخة الصف</h1><div class="card" id="updc"><p class="mute" style="margin:0">أتحقق من وجود نسخة أحدث…</p></div>`;
