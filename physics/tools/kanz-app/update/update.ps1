@@ -2,12 +2,13 @@
 # يقرأ قائمة ملفات النسخة classroom/files.json من موقع المنصة (أو من GitHub إن تعذّر)، ولا ينزّل إلا الملفات التي تغيّرت
 # (يقارن بصمة SHA1 لكل ملف)، ويتحقق من كل ملف بعد تنزيله قبل أن يضعه. roster.js (أسماء الطلاب) ليس في القائمة فلا يُمسّ أبداً.
 # إن انقطع الاتصال في الوسط لا يتغير شيء: الملفات تُنزّل أولاً إلى مجلد مؤقت ثم تُنسخ كلها.
+# -Quiet: تحديث صامت (عند تشغيل الحاسوب، أو حين تُفتح المنصة): بلا أي رسالة، ويعيد المحاولة إن لم يكن الإنترنت جاهزاً بعد.
 # المصدر UTF-8 هنا، ويكتبه build_classroom.py في المجلد «منصة» بترميز UTF-8 مع BOM (يلزم PowerShell 5 للحروف العربية).
-param([string]$Dir = $PSScriptRoot)
+param([string]$Dir = $PSScriptRoot, [switch]$Quiet)
 $ErrorActionPreference = 'Stop'
 $title = 'تحديث كنز الفيزياء'
 $sh = New-Object -ComObject WScript.Shell
-function Say([string]$m, [int]$icon) { [void]$sh.Popup($m, 0, $title, $icon) }
+function Say([string]$m, [int]$icon) { if (-not $Quiet) { [void]$sh.Popup($m, 0, $title, $icon) } }
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
 $bases = @('https://alumaraa-school.com/physics/', 'https://raw.githubusercontent.com/hasanaldahar-ux/sharh/main/physics/')
 $wc = New-Object Net.WebClient
@@ -15,11 +16,19 @@ $wc.Encoding = [Text.Encoding]::UTF8
 $t = [DateTime]::Now.Ticks
 
 # قائمة الملفات: { v, files: [{ p: المسار في المجلد, s: المسار على الموقع, h: بصمة SHA1, n: الحجم }] }
+# تحديث واحد في كل مرة لكل مجلد (قد يبدأ عند تشغيل الحاسوب وعند فتح المنصة معاً)
+$lock = Join-Path $env:TEMP ('kanz-update-' + [BitConverter]::ToString([Security.Cryptography.SHA1]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($Dir.ToLower()))).Replace('-', '').Substring(0, 12) + '.lock')
+if ((Test-Path -LiteralPath $lock) -and ((Get-Date) - (Get-Item -LiteralPath $lock).LastWriteTime).TotalMinutes -lt 10) { exit 0 }
+Set-Content -LiteralPath $lock -Value $PID
 $man = $null; $txt = $null; $base = $null
-foreach ($b in $bases) {
-  try { $txt = $wc.DownloadString($b + 'classroom/files.json?t=' + $t); $man = $txt | ConvertFrom-Json; $base = $b; break } catch {}
+$tries = 1; if ($Quiet) { $tries = 6 }
+for ($i = 0; $i -lt $tries -and -not $man; $i++) {
+  if ($i -gt 0) { Start-Sleep -Seconds 30 }
+  foreach ($b in $bases) {
+    try { $txt = $wc.DownloadString($b + 'classroom/files.json?t=' + $t); $man = $txt | ConvertFrom-Json; $base = $b; break } catch {}
+  }
 }
-if (-not $man -or -not $man.files) { Say "تعذّر الاتصال بالإنترنت أو بموقع المنصة.`nالنسخة الحالية تبقى تعمل كما هي." 48; exit 1 }
+if (-not $man -or -not $man.files) { Remove-Item -LiteralPath $lock -Force -ErrorAction SilentlyContinue; Say "تعذّر الاتصال بالإنترنت أو بموقع المنصة.`nالنسخة الحالية تبقى تعمل كما هي." 48; exit 1 }
 
 function Sha1([string]$path) { (Get-FileHash -LiteralPath $path -Algorithm SHA1).Hash.ToLower() }
 $need = @()
@@ -32,6 +41,7 @@ foreach ($f in $man.files) {
 $lm = Join-Path $Dir 'files.json'
 if ($need.Count -eq 0) {
   [IO.File]::WriteAllText($lm, $txt, (New-Object Text.UTF8Encoding $false))
+  Remove-Item -LiteralPath $lock -Force -ErrorAction SilentlyContinue
   Say "لديك آخر نسخة من كنز الفيزياء ✓" 64; exit 0
 }
 
@@ -58,4 +68,5 @@ try {
   Say ("لم يكتمل التحديث، والنسخة الحالية باقية كما هي.`n" + $_.Exception.Message) 48
 } finally {
   Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
+  Remove-Item -LiteralPath $lock -Force -ErrorAction SilentlyContinue
 }
