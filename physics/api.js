@@ -319,7 +319,8 @@
     async secView(sec) { dcOwner(); const K = dcLoad(), d = load(), list = dcBy()[sec] || [], tasks = K.tasks.filter((t) => t.secs.includes(sec)).reverse(), now = now3();
       return { sec, label: secLabel(sec), reach: K.reach[sec] || null, now,
         students: list.map((u) => { const S = K.subs.filter((x) => x.user === u.id && tasks.some((t) => t.id === x.task)), at = d.attempts.filter((a) => a.user === u.id);
-          return { id: u.id, name: u.name, last_at: at.length ? at[at.length - 1].created_at : null, week_n: at.filter((a) => Date.now() - Date.parse(a.created_at) < 7 * 864e5).length,
+          let pos = null; try { const pp = JSON.parse(localStorage.getItem("plat-prog:" + u.id) || "null"); if (pp && pp.at && pp.at.ch) pos = { ch: +pp.at.ch, t: String(pp.at.t || "") }; } catch (e) {}
+          return { id: u.id, name: u.name, at: pos, last_at: at.length ? at[at.length - 1].created_at : null, week_n: at.filter((a) => Date.now() - Date.parse(a.created_at) < 7 * 864e5).length,
             avg_pct: at.length ? Math.round(at.reduce((a, x) => a + (100 * x.score) / x.total, 0) / at.length) : null, tasks: tasks.length, done: S.length, fixed: !!u.sec_fix,
             missed: tasks.filter((t) => t.due_at < now && !S.some((x) => x.task === t.id)).length, task_pct: S.length ? Math.round(S.reduce((a, x) => a + (100 * x.score) / x.total, 0) / S.length) : null }; }),
         tasks: tasks.map((t) => ({ ...dcRow(t), assigned: list.length, done: K.subs.filter((x) => x.task === t.id && list.some((u) => u.id === x.user)).length })) }; },
@@ -417,6 +418,10 @@
   window.API.bank = (ch) => getC("bank", ch);
   window.API.problems = (ch) => getC("problems", ch);
   window.API.wz = (ch) => getC("wz", ch);
+  // خريطة مسائل الدروس (tools/build_hwmap.js): صفحات ملزمة الواجبات لكل درس، لـ«أين وصلت»
+  // إثرائي (tools/build_enrich.js): أسئلة ومسائل أصعب لكل درس، لـ«أين وصلت»
+  window.API.enrich = (ch) => (window.CONTENT ? Promise.resolve((window.CONTENT.enrich || {})["ch" + ch] || { ch, items: [] }) : fetch(VQ("content/enrich/ch" + ch + ".json")).then((r) => (r.ok ? r.json() : { ch, items: [] }), () => ({ ch, items: [] })));
+  window.API.hwmap = () => (window.CONTENT ? Promise.resolve(window.CONTENT.hwmap || {}) : fetch(VQ("content/hwmap.json")).then((r) => (r.ok ? r.json() : {}), () => ({})));
   // الزائر: يتصفّح بلا حساب (للمدرسين وأولياء الأمور). نوعه في sessionStorage فقط، ولا يُحفظ له شيء على الخادم:
   // لا محاولات ولا تقدّم ولا أوراق، وكل الفصول مفتوحة. الخادم يعدّ زيارته بلا اسم (visit بمصدر g_<النوع>)
   if (window.API.mode !== "classroom") {

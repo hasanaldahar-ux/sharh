@@ -798,3 +798,29 @@ body.solo.mz .why>b.wno{color:#BE185D}
 .sopts{display:flex;flex-wrap:wrap;gap:0 18px;padding-inline-start:6px}.sopts .chk{margin:6px 0}
 .tchs .chk{margin:8px 0}
 .tnote{background:#FFFBEE;border:1px solid #F5D78E;border-inline-start:4px solid #F5A623;border-radius:10px;padding:8px 12px;margin:8px 0;white-space:pre-wrap;color:#3B2A06}
+/* أين وصلت: اختيار الفصل والدرس، وبطاقة الدرس وأيقوناته (هوية الملزمة: بنفسجي داكن وخط ذهبي) */
+.rchs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.rchs .ch b{font-size:15px}
+.rtps{display:grid;gap:8px}
+.rtps button{display:flex;align-items:center;gap:10px;text-align:start;width:100%;background:var(--pn);color:var(--ink);border:1px solid var(--line);border-inline-start:5px solid #F5A623;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;cursor:pointer;min-height:52px}
+.rtps button:active{transform:scale(.98)}
+.rtps .qn{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#2E1065;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.rnow{border-top:5px solid #2E1065;box-shadow:inset 0 3px 0 #F5A623}
+.rnow small{display:block;color:var(--mute)}.rnow>b{display:block;font-family:"El Messiri",var(--hd);font-size:22px;color:#2E1065;margin:4px 0}
+[data-theme=dark] .rnow>b{color:#D8C9FF}
+.rnow .btn{margin-top:10px}
+.rnext{background:#FFFBEE;border-color:#F5A623;color:#3A2A00}
+.ricons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.ricons a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;text-decoration:none;color:var(--ink);background:var(--pn);border:1px solid var(--line);border-bottom:4px solid #F5A623;border-radius:16px;padding:16px 8px;min-height:128px}
+.ricons a:active{transform:scale(.97)}
+.ricons a .ic{width:46px;height:46px}
+.ricons a b{font-family:"El Messiri",var(--hd);font-size:17px;color:#2E1065}
+[data-theme=dark] .ricons a b{color:#D8C9FF}
+.ricons a small{color:var(--mute);font-size:12.5px}
+.ricons a.wide{grid-column:1/-1;min-height:96px}
+.act.off{opacity:.6}
+.rpages h2{border-inline-start:5px solid #F5A623;padding-inline-start:8px}
+/* إثرائي: سطور الجواب، والمعادلات تلتف ولا تخرج عن الشاشة */
+.enx>div{margin:2px 0}
+.enx .mth{white-space:normal;overflow-wrap:anywhere}
+.enx .eq{text-align:right;line-height:1.9}

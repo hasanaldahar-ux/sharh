@@ -30,7 +30,7 @@
   // يُكتب السؤال كما في صفحات الملزمة: شارة نوعه بلونها، وشريط البطاقة الجانبي باللون نفسه (المتغير --tc)، ثم شارة «وزاري» وسنواته.
   // الألوان مأخوذة من صفحات الملزمة نفسها (app/part1 و part2). فحوصها: tools/tests/theme.test.js
   const TAGC = { "سؤال": "#6D28D9", "تعريف": "#1D4ED8", "علل": "#BE185D", "ماذا يحصل": "#C2410C", "علام يعتمد": "#4338CA", "قارن": "#0F766E", "نشاط": "#B45309", "اشتق": "#047857",
-    "صح/خطأ": "#E11D48", "اختر": "#7C3AED", "ما الفائدة": "#0E7490", "فكّر": "#A16207", "ارسم": "#92400E", "وضّح": "#0E7490", "مسألة": "#5B21B6" };
+    "صح/خطأ": "#E11D48", "اختر": "#7C3AED", "ما الفائدة": "#0E7490", "فكّر": "#A16207", "ارسم": "#92400E", "وضّح": "#0E7490", "مسألة": "#5B21B6", "إثرائي": "#B45309", "مسألة إثرائية": "#9A3412" };
   const tcS = (tag) => ` style="--tc:${TAGC[tag] || TAGC["سؤال"]}"`; // يوضع على البطاقة (class="… qc") وعلى الشارة
   const tagH = (tag) => `<span class="tag"${tcS(tag)}>${esc(tag)}</span>`;
   const wzH = (src, sim) => { const ys = String(src || "").split("·").map((y) => y.trim()).filter(Boolean); return ys.length ? ` <span class="wz${sim ? " sim" : ""}"><b>${sim ? "ورد مشابهاً" : "وزاري"}</b>${ys.map((y) => `<span>${esc(y)}</span>`).join(" <i>·</i> ")}</span>` : ""; }; // الفراغ حول النقطة هو موضع التفاف السطر: بدونه تصير السنوات كلها سطراً واحداً أعرض من الهاتف
@@ -308,7 +308,7 @@
     }
     n.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.k === cur));
   }
-  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", wz: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", paper: "train", papers: "train", marking: "me", placement: "home", me: "me", activate: "me", teacher: "me", today: "home", class: "home" };
+  const NAVOF = { home: "home", path: "path", ch: "path", topic: "path", practice: "train", wz: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", paper: "train", papers: "train", marking: "me", placement: "home", me: "me", activate: "me", teacher: "me", today: "home", class: "home", reach: "home" };
 
   // التقدم محفوظ في الجهاز لكل حساب: أيام النشاط، مستوى كل سؤال، صندوق البطاقات، الأخطاء، آخر موضوع
   const day = (d) => (d || new Date()).toISOString().slice(0, 10);
@@ -495,11 +495,13 @@
     // «أين وصلنا» في الصف: فصول الشعبة أولاً (والحالي قبلها) في مهمة اليوم
     const rc = cm && cm.reach, open = rc ? rc.chs.filter((c) => open0.includes(c)).sort((a, b) => (b === rc.ch) - (a === rc.ch)).concat(open0.filter((c) => !rc.chs.includes(c))) : open0;
     const p = prog(), st = streak(p), today = p.days[day()] || 0;
+    const at = !cls && u.kind !== "teacher" ? await myAt(cm) : null, atTp = at && (await topicOf(at.ch, at.t).catch(() => null));
     const last = p.last || { ch: open[0] || 1, title: chN(open[0] || 1) + ": " + idx[0].title, href: "#/ch/" + (open[0] || 1) };
     const lastPct = await chapterPct(p, last.ch);
     // مهمة اليوم: أضعف موضوع بدأه الطالب، وإلا أول موضوع لم يبدأه
     let task = null;
-    for (const ch of open) { const b = await bankOf(ch); for (const t of b.topics) { const x = topicLv(p, b, t.num); if (!x.n) continue; if (x.touched && x.lv < 3 && (!task || !task.touched || x.lv < task.lv)) task = { ch, t: t.num, title: t.title, lv: x.lv, touched: true }; else if (!x.touched && !task) task = { ch, t: t.num, title: t.title, lv: 0, touched: false }; } if (task && task.touched) break; }
+    if (atTp && open.includes(at.ch)) { const x = topicLv(p, await bankOf(at.ch), at.t); if (x.n && x.lv < 3) task = { ch: at.ch, t: at.t, title: atTp.title, lv: x.lv, touched: x.touched }; } // «أين وصلت»: درس الطالب أولاً
+    if (!task) for (const ch of open) { const b = await bankOf(ch); for (const t of b.topics) { const x = topicLv(p, b, t.num); if (!x.n) continue; if (x.touched && x.lv < 3 && (!task || !task.touched || x.lv < task.lv)) task = { ch, t: t.num, title: t.title, lv: x.lv, touched: true }; else if (!x.touched && !task) task = { ch, t: t.num, title: t.title, lv: 0, touched: false }; } if (task && task.touched) break; }
     const due = Object.values(p.box).filter((b) => b.due <= day() && open.includes(b.ch)).length;
     const exam = C.examDate ? Math.max(0, Math.ceil((new Date(C.examDate) - Date.now()) / 864e5)) : null;
     let mastered = 0; for (const ch of open) { const b = await bankOf(ch); b.topics.forEach((t) => { if (topicLv(p, b, t.num).lv >= 3) mastered++; }); }
@@ -533,7 +535,7 @@
         ${canToday() ? `<a class="tile" href="#/today">${IC.target}<b>أسئلة اليوم</b><small>أسئلة شفوية لطلاب الشعبة</small></a>` : ""}
         ${canClass() ? `<a class="tile" href="#/class">${IC.cards}<b>${u.kind === "teacher" ? "صفوفي" : "صفّي"}</b><small>${u.kind === "teacher" ? "واجبات شعب الأمراء ومتابعتها" : "واجبات الأستاذ لشعبتك"}</small></a>` : ""}
         ${u.kind === "teacher" ? `<a class="tile" href="#/teacher">${IC.chart}<b>لوحة الأستاذ</b><small>الطلاب والدرجات والكارتات</small></a>` : ""}
-        ${cls || u.kind === "teacher" ? "" : `<a class="tile" href="#/me">${IC.user}<b>حسابي</b><small>تقدّمي والأوسمة</small></a>`}
+        ${cls || u.kind === "teacher" ? "" : `<a class="tile" href="#/reach">${IC.target}<b>أين وصلت</b><small>${atTp ? esc(atTp.title) : "حدّد درسك في الصف"}</small></a>`}
       </div>`;
     if ($("#hinv")) $("#hinv").onclick = () => GROW.shareInvite();
     bindInst();
@@ -612,8 +614,8 @@
     function show() {
       const { q, w, ch } = items[i];
       view.innerHTML = `<p><a href="${back}">→ ${opt.backT || "رجوع"}</a></p><h1>${esc(title)}</h1>
-        <div class="prog"><span>السؤال ${ar(i + 1)} من ${ar(items.length)}</span><span>${opt.chName ? chN(ch) + " " : ""}${q ? lvDots(p.m[q.id] || 0) : ""}</span></div><div class="bar"><i style="width:${(100 * i) / items.length}%"></i></div>
-        ${q ? `<div class="card qc" data-id="${esc(q.id)}"${tcS(q.tag)}><div class="q">${tagH(q.tag)}${esc(q.q)}${wzH(q.src)}</div>${figHtml(q, "fig")}${q.o ? `<div class="qo">${q.o}</div>` : ""}
+        <div class="prog"><span>السؤال ${ar(i + 1)} من ${ar(items.length)}</span><span>${opt.chName ? chN(ch) + " " : ""}${q && !opt.rate ? lvDots(p.m[q.id] || 0) : ""}</span></div><div class="bar"><i style="width:${(100 * i) / items.length}%"></i></div>
+        ${q ? `<div class="card qc" data-id="${esc(q.id)}"${tcS(q.tag)}><div class="q">${tagH(q.tag)}${q.html ? q.q : esc(q.q)}${wzH(q.src)}</div>${figHtml(q, "fig")}${q.o ? `<div class="qo">${q.o}</div>` : ""}
         <textarea id="mine" class="mine" rows="3" placeholder="اكتب جوابك هنا (أو على الورق)، ثم قارنه بالجواب النموذجي"></textarea>
         <button class="btn ghost block" id="show" style="margin-top:10px">أظهر الجواب النموذجي</button><div id="after"></div></div>`
         : `<div class="card qc wzp" data-id="${esc(w.id)}"${tcS("مسألة")}><div class="pq">${tagH("مسألة")}${w.q}${w.book ? ` <span class="wzb">${esc(w.book)}</span>` : ""}${wzH(w.src)}${wzH(w.sim, true)}</div>${figHtml(w, "fig")}
@@ -624,12 +626,12 @@
         const hw = w && hwPage(ch, w.pg);
         $("#after").innerHTML = q ? `<div class="ans">${q.a || ""}${figHtml(q, "afig")}</div><p class="small mute" style="margin-top:10px">قيّم جوابك بصدق:</p>${self("أجبت صح")}`
           : `<div class="wsol">${w.a}${figHtml(w, "afig")}</div>${hw ? `<p class="small" style="margin:10px 0 0"><a class="hwx" href="${hw}"${/^https?:/.test(hw) ? ' target="_blank" rel="noopener"' : ""}>🔊 استمع لشرح هذه المسألة في صفحة الواجبات</a></p>` : ""}<p class="small mute" style="margin-top:10px">قيّم حلك بصدق:</p>${self("حللتها صح")}`;
-        view.querySelectorAll(".self button").forEach((bt) => (bt.onclick = () => { const s = +bt.dataset.s; q ? rate(q, ch, s) : rateWz(w, s); res.push(s); i++; i < items.length ? show() : finish(); }));
+        view.querySelectorAll(".self button").forEach((bt) => (bt.onclick = () => { const s = +bt.dataset.s; q ? (opt.rate ? opt.rate(q, s) : rate(q, ch, s)) : rateWz(w, s); res.push(s); i++; i < items.length ? show() : finish(); }));
       };
     }
     function finish() {
       const ok = res.filter((s) => s === 2).length, part = res.filter((s) => s === 1).length, lost = items.length - ok - part;
-      view.innerHTML = `<div class="card res"><p class="mute">${esc(title)}</p><div class="big">${ar(ok)} / ${ar(items.length)}</div><p>${part ? ar(part) + " جزئياً · " : ""}${opt.lostT ? opt.lostT(lost) : ar(lost) + " ذهبت إلى دفتر أخطائك"}</p>${opt.foot ? opt.foot() : ""}
+      view.innerHTML = `<div class="card res"><p class="mute">${esc(title)}</p><div class="big">${ar(ok)} / ${ar(items.length)}</div><p>${part ? ar(part) + " جزئياً · " : ""}${opt.lostT ? opt.lostT(lost) : opt.rate ? ar(lost) + " لم تعرفها" : ar(lost) + " ذهبت إلى دفتر أخطائك"}</p>${opt.foot ? opt.foot() : ""}
         ${noShare() ? "" : `<button class="btn gold block" id="gshare" type="button">📸 شارك نتيجتك</button>`}
         <div class="row"><a class="btn" href="#" id="again">جولة أخرى</a><a class="btn ghost" href="${back}">${opt.backT || "رجوع"}</a></div></div>`;
       $("#again").onclick = (e) => { e.preventDefault(); route(true); };
@@ -1198,6 +1200,98 @@
   }
 
   /* ------------------------- حسابي ------------------------- */
+  /* ===================== أين وصلت ===================== */
+  // كل طالب يحدد الدرس الذي وصل إليه في الصف (الفصل ثم الدرس بترتيب الملزمة)، فتظهر له أيقونات الدرس: الشرح، المسائل
+  // (صفحات ملزمة الواجبات للدرس: القوانين، أمثلة الكتاب المحلولة، حل مسائل الكتاب؛ من content/hwmap.json)، اختبر نفسك،
+  // ووزاريات الدرس (الكلاميات الوزارية من بنك الملزمة، والمسائل الوزارية المحلولة من صفحات الدرس). الموضع في تقدم الطالب p.at
+  // (يُحفظ على الخادم مع التقدم، فيراه الأستاذ في لوحة الشعبة). طالب الأمراء بلا موضع يأخذ موضع شعبته («أين وصلنا»).
+  // فحوصه: tools/tests/reach.test.js
+  const tOrd = (t) => parseInt(t, 10) || 0; // رقم الدرس في فصله: 5-2 ← 5
+  const atCmp = (a, b) => a.ch - b.ch || tOrd(a.t) - tOrd(b.t);
+  let HWM = null; const hwmap = () => HWM || (HWM = A.hwmap ? A.hwmap().catch(() => ({})) : Promise.resolve({}));
+  async function myAt(cm) {
+    const p = prog(); if (p.at && p.at.ch) return { ch: +p.at.ch, t: String(p.at.t), own: true };
+    if (cm === undefined) cm = await myClass(); const r = cm && cm.reach; return r && r.t ? { ch: r.ch, t: r.t, sec: true } : null;
+  }
+  const topicOf = async (ch, t) => (await bankOf(ch)).topics.find((x) => x.num === t) || null;
+  function setAt(ch, t) { const p = prog(); p.at = { ch, t }; saveP(p); }
+  async function nextTopic(at) {
+    const b = await bankOf(at.ch), i = b.topics.findIndex((x) => x.num === at.t); if (i >= 0 && i + 1 < b.topics.length) return { ch: at.ch, tp: b.topics[i + 1] };
+    if (at.ch < 9) { const n = await bankOf(at.ch + 1).catch(() => null); if (n && n.topics.length) return { ch: at.ch + 1, tp: n.topics[0] }; } return null;
+  }
+  async function pageReach(sub, arg) {
+    if (sub === "pr") return pageReachPr(); if (sub === "wz") return pageReachWz(arg); if (sub === "en") return pageReachEn(arg);
+    const [idx, open] = await Promise.all([index(), A.chapters()]);
+    const at = sub === "set" ? null : await myAt();
+    const tp = at && (await topicOf(at.ch, at.t));
+    if (!at || !tp) { // الاختيار: الفصل ثم الدرس
+      const ch = sub === "set" ? +arg || 0 : 0, c = idx.find((x) => x.ch === ch);
+      view.innerHTML = `<p><a href="${ch ? "#/reach/set" : "#/home"}">→ ${ch ? "الفصول" : "الرئيسية"}</a></p><h1>أين وصلت؟</h1>
+        <p class="mute">${ch ? "اختر الدرس الذي وصلتم إليه في الصف (أو الذي تدرسه الآن)." : "اختر الفصل الذي تدرسه الآن، ثم الدرس."}</p>
+        ${ch && c ? `<h2>${chN(ch)}: ${esc(c.title)}</h2><div class="rtps">${(await bankOf(ch)).topics.map((t, i) => `<button type="button" data-t="${esc(t.num)}"><span class="qn">${ar(i + 1)}</span><span>${esc(t.title)}</span></button>`).join("")}</div>`
+          : `<div class="rchs">${idx.map((c) => { const lock = !open.includes(c.ch); return `<a class="ch${lock ? " lock" : ""}" data-ch="${c.ch}" href="${lock ? "#/activate" : "#/reach/set/" + c.ch}"><span class="n">${chN(c.ch)}</span><b>${esc(c.title)}</b></a>`; }).join("")}</div>`}`;
+      view.querySelectorAll(".rtps button").forEach((b) => (b.onclick = () => { setAt(ch, b.dataset.t); go("#/reach"); }));
+      return;
+    }
+    const c = idx.find((x) => x.ch === at.ch), p = prog(), lv = topicLv(p, await bankOf(at.ch), at.t), cm = await myClass(), rc = cm && cm.reach, nx = lv.lv >= 3 ? await nextTopic(at) : null;
+    view.innerHTML = `<p><a href="#/home">→ الرئيسية</a></p><h1>أين وصلت</h1>
+      <div class="card rnow"><small>${chN(at.ch)}: ${esc(c ? c.title : "")}</small><b>${esc(tp.title)}</b><p style="margin:6px 0 0">الإتقان: <b>${LVN[lv.lv]}</b> ${lvDots(lv.lv)}</p>
+        ${at.sec ? `<p class="small mute">حسب شعبتك («أين وصلنا» في الصف). إن كنت متأخراً عنها أو متقدماً فحدد درسك.</p>` : rc && rc.t && atCmp(at, rc) ? `<p class="small mute">شعبتك وصلت إلى: ${esc(reachTxt(rc))}</p>` : ""}
+        <a class="btn ghost" id="rchg" href="#/reach/set/${at.ch}">غيّر درسي</a></div>
+      ${nx ? `<div class="card rnext"><p style="margin-top:0">أتقنت هذا الدرس 👏 هل انتقلتم إلى الدرس التالي: <b>${esc(nx.tp.title)}</b>؟</p><button class="btn gold" id="rnext" type="button">نعم، انتقلت إليه</button></div>` : ""}
+      <div class="ricons">
+        <a id="rk-book" data-book="${c ? c.part : 1}" href="${bookUrl(at.ch, c ? c.part : 1)}">${IC.book}<b>الشرح</b><small>الملزمة التفاعلية</small></a>
+        <a id="rk-pr" href="#/reach/pr">${IC.calc}<b>المسائل</b><small>أمثلة الكتاب ومسائله</small></a>
+        <a id="rk-test" href="#/practice/${at.ch}/${encodeURIComponent(at.t)}">${IC.qmark}<b>اختبر نفسك</b><small>أسئلة هذا الدرس فقط</small></a>
+        <a id="rk-wz" href="#/reach/wz">${IC.star}<b>وزاريات الدرس</b><small>كلاميات ومسائل</small></a>
+        <a id="rk-en" class="wide" href="#/reach/en">${IC.target}<b>إثرائي</b><small>أسئلة ومسائل أصعب من المعتاد في هذا الدرس</small></a></div>
+      <p class="center small"><a href="#/topic/${at.ch}/${encodeURIComponent(at.t)}">كل ما في هذا الدرس (المحاكاة وغيرها)</a></p>`;
+    if ($("#rnext")) $("#rnext").onclick = () => { setAt(nx.ch, nx.tp.num); route(true); };
+    if (c) bookFresh(c.part);
+  }
+  async function pageReachPr() {
+    const at = await myAt(); if (!at) return go("#/reach");
+    const [M, tp, pb] = await Promise.all([hwmap(), topicOf(at.ch, at.t), probsOf(at.ch)]);
+    const ns = (((M[at.ch] || {}).topics || {})[at.t]) || [], pages = ((M[at.ch] || {}).pages || []).filter((x) => ns.includes(x[1])), np = pb.items.filter((x) => x.t === at.t).length;
+    const G = [["law", "القوانين وطريقة الحل"], ["ex", "أمثلة الكتاب (المسائل المحلولة)"], ["hw", "مسائل الكتاب (حل الواجبات)"]];
+    const link = (x) => { const u = hwPage(at.ch, x[0]); return u ? `<a class="act" href="${u}" target="_blank" rel="noopener">${IC.pen}<span><b>${esc(x[3])}</b><span>صفحة ${ar(x[0])} من شرح ملزمة الواجبات، مع الشرح الصوتي</span></span></a>` : ""; };
+    view.innerHTML = `<p><a href="#/reach">→ ${esc(tp ? tp.title : "أين وصلت")}</a></p><h1>المسائل</h1>
+      ${pages.length && hwPage(at.ch, 1) ? `<div class="rpages">${G.map(([k, h]) => { const l = pages.filter((x) => x[2] === k); return l.length ? `<h2>${h}</h2>${l.map(link).join("")}` : ""; }).join("")}</div>`
+        : `<div class="card"><p class="mute" style="margin:0">${pages.length ? "صفحات شرح المسائل تُفتح من النسخة الإلكترونية." : "هذا الدرس نظري، لا مسائل له في ملزمة الواجبات."}</p></div>`}
+      ${np ? `<h2>تدرّب بنفسك</h2><a class="btn block" href="#/prob/${at.ch}/${encodeURIComponent(at.t)}">${np === 1 ? "مسألة واحدة" : np === 2 ? "مسألتان" : ar(np) + " مسائل"} بمعطيات تتغير وتصحيح فوري</a>` : ""}`;
+  }
+  async function pageReachWz(mode) {
+    const at = await myAt(); if (!at) return go("#/reach");
+    const [bk, wz, M, tp] = await Promise.all([bankOf(at.ch), wzOf(at.ch), hwmap(), topicOf(at.ch, at.t)]);
+    const ns = (((M[at.ch] || {}).topics || {})[at.t]) || [], pgs = new Set(((M[at.ch] || {}).pages || []).filter((x) => ns.includes(x[1])).map((x) => x[0]));
+    const th = bk.qs.filter((q) => q.src && q.t === at.t), pr = wz.items.filter((w) => pgs.has(w.pg)), name = tp ? tp.title : "";
+    if (mode === "th" && th.length) return runCards(th.map((q) => ({ q, ch: at.ch })), "الكلاميات الوزارية · " + name, "#/reach/wz", { backT: "وزاريات الدرس" });
+    if (mode === "pr" && pr.length) return runCards(pr.map((w) => ({ w, ch: at.ch })), "المسائل الوزارية · " + name, "#/reach/wz", { backT: "وزاريات الدرس" });
+    const btn = (id, m, n, b, s) => (n ? `<a class="act exa" id="${id}" href="#/reach/wz/${m}">${IC.star}<span><b>${b} · ${ar(n)}</b><span>${s}</span></span></a>` : `<div class="act off" id="${id}">${IC.star}<span><b>${b}</b><span>لا شيء منها في هذا الدرس</span></span></div>`);
+    view.innerHTML = `<p><a href="#/reach">→ ${esc(name || "أين وصلت")}</a></p><h1>وزاريات الدرس</h1><p class="mute">${esc(name)}</p>
+      ${btn("rwth", "th", th.length, "الكلاميات الوزارية", "أسئلة الشرح التي جاءت في الامتحانات الوزارية، مع دوراتها")}
+      ${btn("rwpr", "pr", pr.length, "المسائل الوزارية", "مسائل وزارية محلولة خطوة بخطوة")}`;
+  }
+
+  // إثرائي: أسئلة ومسائل للدرس أصعب من النمط المعتاد وبأفكار غير الوزارية (content/enrich/chN.json، تبنيها tools/build_enrich.js
+  // من tools/enrich/chN.txt). يقيّم الطالب نفسه كالبطاقات، ويُحفظ تقييمه في p.en فقط: لا يدخل دفتر الأخطاء ولا إتقان الدرس.
+  const ENP = {}; const enOf = (ch) => ENP[ch] || (ENP[ch] = (A.enrich ? A.enrich(ch) : Promise.resolve({ items: [] })).catch(() => { delete ENP[ch]; return { items: [] }; }));
+  function rateEn(q, s) { const p = prog(); p.en = p.en || {}; p.en[q.id] = s; p.days[day()] = (p.days[day()] || 0) + 1; saveP(p); }
+  async function pageReachEn(mode) {
+    const at = await myAt(); if (!at) return go("#/reach");
+    const [E, tp] = await Promise.all([enOf(at.ch), topicOf(at.ch, at.t)]), name = tp ? tp.title : "", en = prog().en || {};
+    const card = (x) => ({ q: { id: x.id, tag: x.k === "pr" ? "مسألة إثرائية" : "إثرائي", q: x.q, a: x.a, html: true }, ch: at.ch });
+    const th = E.items.filter((x) => x.t === at.t && x.k === "th"), pr = E.items.filter((x) => x.t === at.t && x.k === "pr");
+    const go2 = (l, h) => runCards(l.map(card), h + " · " + name, "#/reach/en", { backT: "إثرائي", rate: rateEn });
+    if (mode === "th" && th.length) return go2(th, "أسئلة إثرائية"); if (mode === "pr" && pr.length) return go2(pr, "مسائل إثرائية");
+    const done = (l) => l.filter((x) => en[x.id] != null).length;
+    const btn = (id, m, l, b, s) => (l.length ? `<a class="act exa" id="${id}" href="#/reach/en/${m}">${IC.target}<span><b>${b} · ${ar(l.length)}</b><span>${s}${done(l) ? " · أجبت عن " + ar(done(l)) : ""}</span></span></a>` : `<div class="act off" id="${id}">${IC.target}<span><b>${b}</b><span>لا شيء منها في هذا الدرس بعد</span></span></div>`);
+    view.innerHTML = `<p><a href="#/reach">→ ${esc(name || "أين وصلت")}</a></p><h1>إثرائي</h1><p class="mute">${esc(name)}</p>
+      <div class="tnote">أسئلة ومسائل أصعب من المعتاد، بأفكار غير التي في الأسئلة الوزارية: حالات خاصة، ومقارنات، وربط هذا الدرس بغيره. فكّر فيها قبل أن تنظر إلى الجواب.</div>
+      ${th.length || pr.length ? btn("reth", "th", th, "أسئلة إثرائية", "تفكير وتفسير في تفاصيل الدرس") + btn("repr", "pr", pr, "مسائل إثرائية", "مسائل بأفكار جديدة، مع الحل خطوة بخطوة")
+        : `<div class="card" id="reth"><p class="mute" style="margin:0">أسئلة هذا الفصل الإثرائية قيد الإعداد، وتصل قريباً.</p></div>`}`;
+  }
+
   /* ===================== صفّي: خانة طلاب الأمراء ===================== */
   // الشعبة تأتي تلقائياً من دخول الطالب من نظام الأمراء (المدرسة والشعبة)، فلا يجمع الأستاذ طلابه يدوياً، ويستطيع نقل طالب عند الحاجة.
   // الأستاذ يرسل إلى شعبة أو أكثر: واجباً يومياً (شرح ومسائل بلا وقت)، أو أسئلة يومية (اختيار من متعدد)، أو امتحاناً يومياً بوقت؛
@@ -1225,7 +1319,7 @@
   const pctOf = (x) => Math.round((100 * x.score) / x.total);
   async function pageClass(sub, arg) {
     const u = A.user(); if (!canClass()) return go("#/home");
-    if (u.kind === "teacher") return sub === "new" ? pageTaskNew() : sub === "reach" ? pageReach() : sub === "s" ? pageSecView(arg) : sub === "t" ? pageTaskT(+arg) : pageClassT();
+    if (u.kind === "teacher") return sub === "new" ? pageTaskNew() : sub === "reach" ? pageSecReach() : sub === "s" ? pageSecView(arg) : sub === "t" ? pageTaskT(+arg) : pageClassT();
     return sub === "t" ? pageTaskS(+arg) : pageClassS();
   }
   async function pageClassT() {
@@ -1240,7 +1334,7 @@
         : `<p class="mute">لا واجبات بعد. اضغط «واجب جديد».</p>`}`;
   }
   // «أين وصلنا»: لعدة شعب مرة واحدة (حين تصل الشعب إلى المستوى نفسه)
-  async function pageReach() {
+  async function pageSecReach() {
     const [secs, idx] = await Promise.all([A.classSecs(), index()]);
     view.innerHTML = `<p><a href="#/class">→ صفوفي</a></p><h1>أين وصلنا</h1>
       <p class="small mute">اختر الشعب التي وصلت إلى المستوى نفسه. يظهر للطالب في رئيسيته «وصلنا في الصف» ويتدرّب عليه، ويبدأ منه اختبار تحديد المستوى ومهمة اليوم.</p>
@@ -1371,11 +1465,13 @@
   // لوحة الشعبة: كل طالب، ما سلّم من واجبات شعبته ومعدلها وما فاته ونشاط أسبوعه؛ ونقل الطالب إلى شعبة أخرى عند الحاجة
   async function pageSecView(sec) {
     const [v, secs] = await Promise.all([A.secView(sec), A.classSecs()]);
+    const tt = {}; for (const x of v.students) if (x.at) tt[x.id] = ((await topicOf(x.at.ch, x.at.t).catch(() => null)) || {}).title || "";
     view.innerHTML = `<p><a href="#/class">→ صفوفي</a></p><h1>${esc(v.label)}</h1>
       <p class="small mute">${v.reach ? "وصلنا: " + esc(reachTxt(v.reach)) : "لم تحدد أين وصلت هذه الشعبة"} · <a href="#/class/reach">غيّر</a></p>
       <h2>الطلاب (${ar(v.students.length)})</h2>${v.students.map((x) => `<div class="srow${x.missed ? " miss" : ""}"><b>${esc(x.name)}</b>
         <span>سلّم ${ar(x.done)} من ${ar(x.tasks)}${x.task_pct != null ? " · معدل الواجبات " + ar(x.task_pct) + "٪" : ""}${x.missed ? ` · <em>فاته ${ar(x.missed)}</em>` : ""}</span>
         <small>تدرّب هذا الأسبوع ${ar(x.week_n)} مرة · آخر نشاط ${fmtD(x.last_at)}</small>
+        ${x.at ? `<small>موضعه: ${chN(x.at.ch)} · ${esc(tt[x.id])}${v.reach && v.reach.t && atCmp(x.at, v.reach) < 0 ? " · <em>متأخر عن الشعبة</em>" : ""}</small>` : ""}
         <label class="small mute">الشعبة <select class="mv" data-id="${esc(x.id)}"><option value="">${x.fixed ? "أعِده إلى شعبته في نظام الأمراء" : "من نظام الأمراء"}</option>${secs.map((s) => `<option value="${esc(s.sec)}"${x.fixed && s.sec === v.sec ? " selected" : ""}>${esc(s.label)}</option>`).join("")}</select></label></div>`).join("") || '<p class="mute">لا طلاب.</p>'}
       <h2>واجبات الشعبة</h2>${v.tasks.map((t) => `<a class="act" href="#/class/t/${t.id}">${IC[TSK[t.kind].ic]}<span><b>${esc(t.title)}</b><span>${TSK[t.kind].name} · آخر موعد ${fmtT(t.due_at)} · سلّم ${ar(t.done)} من ${ar(t.assigned)}</span></span></a>`).join("") || '<p class="mute">لا واجبات بعد.</p>'}`;
     view.querySelectorAll(".mv").forEach((s) => (s.onchange = async () => { try { await A.secFix(s.dataset.id, s.value); toast("نُقل ✓"); route(true); } catch (e) { toast(e.message); } }));
@@ -1984,6 +2080,7 @@
         case "teacher": return await pageTeacher();
         case "today": return await pageToday(parts[1], parts[2]);
         case "class": return await pageClass(parts[1], P2);
+        case "reach": return await pageReach(parts[1], P2);
         default: return go("#/home");
       }
     } catch (e) {

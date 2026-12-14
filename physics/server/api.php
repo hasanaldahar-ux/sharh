@@ -779,7 +779,9 @@ try {
         $subs = rows("SELECT task_id, score, total FROM task_subs WHERE user_id = ? AND task_id IN ($tids)", [$u['id']]); $got = array_column($subs, null, 'task_id');
         $missed = count(array_filter($tasks, fn($t) => $t['due_at'] < $now && !isset($got[$t['id']])));
         $a = row("SELECT sum(created_at > datetime('now','-7 days')) w, round(avg(100.0 * score / total)) pct, max(created_at) last FROM attempts WHERE user_id = ?", [$u['id']]);
-        $st[] = ['id' => (string) $u['id'], 'name' => $u['name'], 'last_at' => $a['last'] ?: $u['last_at'], 'week_n' => (int) $a['w'], 'avg_pct' => $a['pct'] === null ? null : (int) $a['pct'],
+        $pd = row('SELECT data FROM progress WHERE user_id = ?', [$u['id']]); $pd = $pd ? json_decode($pd['data'], true) : null; // «أين وصلت»: الدرس الذي حدده الطالب لنفسه
+        $at = is_array($pd['at'] ?? null) && in_array($pd['at']['ch'] ?? 0, ALL_CH, true) ? ['ch' => (int) $pd['at']['ch'], 't' => mb_substr((string) ($pd['at']['t'] ?? ''), 0, 12)] : null;
+        $st[] = ['id' => (string) $u['id'], 'name' => $u['name'], 'at' => $at, 'last_at' => $a['last'] ?: $u['last_at'], 'week_n' => (int) $a['w'], 'avg_pct' => $a['pct'] === null ? null : (int) $a['pct'],
           'tasks' => count($tasks), 'done' => count($subs), 'missed' => $missed, 'fixed' => !empty($u['sec_fix']),
           'task_pct' => $subs ? (int) round(array_sum(array_map(fn($x) => 100 * $x['score'] / $x['total'], $subs)) / count($subs)) : null];
       }
