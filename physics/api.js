@@ -182,6 +182,9 @@
       return r.blob();
     },
     // صفّي (خانة طلاب الأمراء): الواجبات التي يرسلها الأستاذ إلى الشعب، و«أين وصلنا»، ولوحة كل شعبة (الأوامر class_*/task_*/sec_* في server/api.php)
+    // المسابقة المباشرة (الأوامر room_* في server/api.php)
+    room: { peek: (code) => php.call("room_peek", { code }), create: (o) => php.call("room_new", o), get: (code) => php.call("room", { code }), join: (code) => php.call("room_join", { code }),
+      start: (code) => php.call("room_start", { code }), answer: (code, i, k) => php.call("room_ans", { code, i, k }), again: (code) => php.call("room_again", { code }) },
     classMe: () => php.call("class_me"),
     classSecs: () => php.call("class_secs"),
     reachPut: (o) => php.call("reach_put", o),
