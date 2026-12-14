@@ -858,3 +858,11 @@ body.solo.mz .why>b.wno{color:#BE185D}
 .rinv{display:flex;flex-direction:column;gap:4px;border-color:var(--gold2);background:#FFFBEE;text-align:center}
 .rinv b{color:#2E1065;font-family:var(--hd,"El Messiri");font-size:20px}
 [data-theme=dark] .rinv{background:var(--pn)}[data-theme=dark] .rinv b{color:var(--pu)}
+
+/* ---------- ملزمة الواجبات (PDF) ---------- */
+.hwbks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.hwbk{display:flex;align-items:center;gap:8px;text-decoration:none;background:var(--pn);border:1.5px solid var(--gold2);border-radius:14px;padding:10px;color:var(--ink);min-width:0}
+.hwbk svg{flex:none;width:26px;height:26px;color:var(--qc,#2E1065)}
+.hwbk b{display:block;font-size:14px;color:var(--qc,#2E1065)}
+.hwbk small{display:block;color:var(--mute);font-size:12px}
+.hwbk b{font-size:16px}
