@@ -153,3 +153,13 @@
   const want = new Set([...LINKS.map(l => l.page), ...Object.keys(PS), ...Object.keys(FIGS).map(k => k.slice(0, 5))]);
   document.querySelectorAll('.pg').forEach(pg => setup(pg));
 })();
+/* WM2: teacher logo only, as a faint centred watermark (no frame, no name) in every lab/sim window */
+(function () {
+  const css = '.dahr-wm.wm2{position:absolute!important;inset:0!important;top:0!important;left:0!important;right:0!important;bottom:0!important;display:grid!important;place-items:center;pointer-events:none;z-index:1;background:none!important;padding:0!important;border:0!important;box-shadow:none!important;font-size:0!important}.dahr-wm.wm2 img{width:min(36%,340px)!important;height:auto!important;max-height:62%;object-fit:contain;opacity:.10;filter:brightness(0) invert(1);border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}.dahr-wm.wm2.dark img{opacity:.08;filter:none}.dahr-wm.wm2 span,.dahr-wm.wm2 b,.dahr-wm.wm2 small{display:none!important}';
+  let done = false;
+  window.DAHR_WM = function (pos, dark) {
+    if (!done) { const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); done = true; }
+    const d = document.createElement('div'); d.className = 'dahr-wm wm2' + (dark ? ' dark' : '');
+    const i = document.createElement('img'); i.alt = ''; i.src = window.DAHR_LOGO || ''; d.appendChild(i); return d;
+  };
+})();
