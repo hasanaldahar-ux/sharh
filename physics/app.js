@@ -118,19 +118,28 @@
   }
 
   /* ------------------------- الدخول ------------------------- */
+  // معرّف عشوائي لهذا الجهاز (لحدّ الحسابات لكل جهاز عند التسجيل)، لا يحمل شيئاً عن صاحبه
+  const devId = () => { try { let d = localStorage.getItem("kanz-dev"); if (!d) { d = "d" + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("kanz-dev", d); } return d; } catch (e) { return ""; } };
+  const AR_NAME = /^[\u0621-\u064A\u0671-\u06D3\u0640 ]+$/;
   function pageLogin() {
     const rinv = A.room && ((sessionStorage.getItem("afterLogin") || "").match(/^#\/room\/(\d{4})/) || [])[1];
+    // على الهاتف: الخطوة الأولى تثبيت التطبيق ثم التسجيل من داخله (إلا القادم إلى مسابقة جارية، فيسجّل فوراً)
+    const step1 = !rinv && canInstall() && matchMedia("(pointer:coarse)").matches && innerWidth < 900 && !sessionStorage.getItem("kanz-skipinst");
     view.innerHTML = `${rinv ? `<div class="card rinv" id="rinv"><b>مسابقة فيزياء مباشرة ⚔️</b><span>اكتب اسمك ومدرستك لتدخل الغرفة</span></div>` : ""}<div class="hero"><div class="lgos"><img class="lgo" src="dahr-256.png" alt="الدهر"><img class="lgo" src="umaraa-256.png" alt="مدارس الأمراء الأهلية"></div><h1>أهلاً بك في «كنز الفيزياء»</h1>
       <p class="mute">الشرح التفاعلي، والمختبرات، والامتحانات، في مكان واحد</p></div>
-      ${A.quick ? `<form id="qf" class="card quick"><p class="qh"><b>ادخل مجاناً في ثوانٍ</b><span class="small mute">كل فصول السادس العلمي مفتوحة لك</span></p>
+      ${A.quick ? `${step1 ? `<ol class="steps" id="steps"><li class="on">ثبّت التطبيق</li><li>سجّل</li><li>فعّل الإشعارات</li></ol>
+        <div class="card step1" id="step1"><img src="icon-192.png" alt=""><b>الخطوة الأولى: ثبّت «كنز الفيزياء» على هاتفك</b><span class="small mute">يفتح بنقرة من شاشة هاتفك كأي تطبيق، وتصلك منه التنبيهات. ثم تسجّل من داخله.</span>
+        <button type="button" class="btn gold block" id="ins1">ثبّت التطبيق</button><button type="button" class="later">سجّل الآن وثبّت لاحقاً</button></div>` : ""}<form id="qf" class="card quick"${step1 ? " hidden" : ""}><p class="qh"><b>ادخل مجاناً في ثوانٍ</b><span class="small mute">كل فصول السادس العلمي مفتوحة لك</span></p>
         <div id="qerr" class="err" hidden></div>
         <label>اسمك الثلاثي<input id="qn" autocomplete="name" placeholder="مثلاً: علي حسن محمد" maxlength="80" required><span class="small mute">اكتبه صحيحاً: هو الاسم الذي يظهر على بطاقة نتيجتك وشهادة التفوق.</span></label>
         <label>محافظتك<select id="qg" required><option value="">اختر المحافظة</option>${GROW.GOVS.map((g) => `<option>${g}</option>`).join("")}</select></label>
         <label id="qaw" hidden>القضاء أو الناحية <span class="small mute">(اختياري)</span><select id="qa"></select></label>
         <label>مدرستك<input id="qs" list="qsl" placeholder="مثلاً: إعدادية الكرخ" maxlength="80" autocomplete="off" required><datalist id="qsl"></datalist></label>
+        <label>رقم هاتفك<input id="qp" class="ltr" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXXX" maxlength="14" required><span class="small mute">رقمك أنت، تدخل به حسابك من أي هاتف.</span></label>
+        <label>رمز سري من ٤ أرقام<input id="qpin" class="ltr" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" required><span class="small mute">احفظه: تدخل به مع رقم هاتفك إن غيّرت هاتفك.</span></label>
         <button class="btn gold block" id="qgo">ادخل المنصة</button>
         <p class="small mute center" style="margin:6px 0 0">المدرسة والمحافظة لمعرفة أين وصلت المنصة فقط، ولا يراها غير الأستاذ.</p></form>
-        <p class="center"><a href="#/public">عندي حساب برقم الهاتف</a></p>`
+        <p class="center"><a href="#/public">عندي حساب: أدخل برقم هاتفي ورمزي السري</a></p>`
       : `<div class="gate"><a href="#/public"><b>ادخل المنصة</b><span>سجّل برقم هاتفك، وكل الفصول مفتوحة لك مجاناً</span></a></div>`}
       ${A.guest && !rinv ? `<p class="center glink"><a href="#/guest">تصفّح كزائر (للمدرسين وأولياء الأمور)</a></p>` : ""}
       <p class="small center" id="setupL" hidden><a href="#/setup">إعداد حساب الأستاذ (أول مرة)</a></p>`;
@@ -141,13 +150,19 @@
       $("#qa").innerHTML = `<option value="">اختر (أو اتركه)</option>${ar2.map((a) => `<option>${a}</option>`).join("")}<option>منطقة أخرى</option>`; $("#qaw").hidden = !ar2.length;
       const list = g && A.schools ? await A.schools(g) : []; $("#qsl").innerHTML = list.map((x) => `<option value="${esc(x)}">`).join("");
     };
+    if ($("#ins1")) $("#ins1").onclick = () => install();
+    if ($("#step1")) $("#step1 .later").onclick = () => { sessionStorage.setItem("kanz-skipinst", "1"); $("#step1").hidden = true; $("#qf").hidden = false;
+      const li = view.querySelectorAll("#steps li"); li[0].classList.remove("on"); li[0].classList.add("skip"); li[1].classList.add("on"); $("#qn").focus(); };
     if ($("#qf")) $("#qf").onsubmit = async (e) => {
-      e.preventDefault(); const er = $("#qerr"), b = $("#qgo"); er.hidden = true;
-      if ($("#qn").value.trim().split(/\s+/).length < 3) { er.textContent = "اكتب اسمك الثلاثي (ثلاث كلمات)"; er.hidden = false; return; }
+      e.preventDefault(); const er = $("#qerr"), b = $("#qgo"); er.hidden = true; const nm = $("#qn").value.trim().replace(/\s+/g, " ");
+      if (!AR_NAME.test(nm)) { er.textContent = "اكتب اسمك الثلاثي بالعربية، بلا أرقام ولا رموز"; er.hidden = false; return; }
+      if (nm.split(" ").length < 3) { er.textContent = "اكتب اسمك الثلاثي (ثلاث كلمات)"; er.hidden = false; return; }
+      if (!/^\s*(07|٠٧)[\d٠-٩]{9}\s*$/.test($("#qp").value)) { er.textContent = "اكتب رقم هاتفك كاملاً، مثل 07701234567"; er.hidden = false; return; }
+      if (!/^[\d٠-٩]{4}$/.test($("#qpin").value)) { er.textContent = "الرمز السري ٤ أرقام"; er.hidden = false; return; }
       if (!$("#qg").value) { er.textContent = "اختر محافظتك"; er.hidden = false; return; }
       if ($("#qs").value.trim().length < 3) { er.textContent = "اكتب اسم مدرستك"; er.hidden = false; return; }
       busy(b, true);
-      try { await A.quick(Object.assign({ name: $("#qn").value.trim(), gov: $("#qg").value, area: $("#qa").value, school: $("#qs").value.trim() }, GROW.signupExtra()));
+      try { await A.quick(Object.assign({ name: nm, gov: $("#qg").value, area: $("#qa").value, school: $("#qs").value.trim(), phone: $("#qp").value.trim(), pin: $("#qpin").value, dev: devId() }, GROW.signupExtra()));
         const nx = sessionStorage.getItem("afterLogin"); sessionStorage.removeItem("afterLogin"); go(nx || "#/home"); }
       catch (x) { er.textContent = x.message; er.hidden = false; } finally { busy(b, false); }
     };
@@ -249,7 +264,7 @@
         <label data-up hidden>المدرسة<input id="school" placeholder="مثلاً: ثانوية الأمراء للبنين" maxlength="80"></label>
         <p data-up hidden class="small mute">نسأل عن مدرستك ومحافظتك لنعرف أين وصلت المنصة فقط. لا يراها أحد غير الأستاذ، ولا تظهر لأي طالب.</p>
         <label>رقم الهاتف<input class="ltr" id="phone" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXXX" required></label>
-        <label>كلمة المرور<input class="ltr" id="pass" type="password" autocomplete="current-password" minlength="4" required></label>
+        <label>الرمز السري أو كلمة المرور<input class="ltr" id="pass" type="password" autocomplete="current-password" minlength="4" required></label>
         <button class="btn block" id="go">دخول</button>
       </form>
       <p class="small mute">كل فصول السادس العلمي مفتوحة لك مجاناً بعد التسجيل.</p>`;
@@ -1827,7 +1842,7 @@
     const table = (list) => list.length ? `<div class="tw"><table><tr><th>الطالب</th><th>المدرسة</th><th>المحافظة</th><th>دعاه</th><th>الهاتف</th><th>اختبارات</th><th>المعدل</th><th>سجّل</th><th>آخر نشاط</th></tr>${list.map(tr).join("")}</table></div>` : `<p class="mute">لا يوجد طلاب بعد.</p>`;
     view.innerHTML = `<h1>لوحة الأستاذ</h1>${canClass() ? `<a class="act" href="#/class">${IC.cards}<span><b>صفوفي · طلاب الأمراء</b><span>واجبات يومية وأسئلة وامتحانات لكل شعبة، و«أين وصلنا»، ومن سلّم ومن لم يسلّم</span></span></a>` : ""}
       <div class="stats"><div><b>${ar(rows.length)}</b>طالباً مسجّلاً</div><div><b>${ar(active)}</b>نشطون هذا الأسبوع</div><div><b>${ar(rows.filter((r) => r.invited).length)}</b>طالباً دعوا أصدقاءهم</div></div>
-      <div id="tpw"></div><div id="gvw"></div>
+      <div id="rvw"></div><div id="tpw"></div><div id="gvw"></div>
       <div id="spread"></div>
       <h2>كل الطلاب</h2><div class="row"><input id="tq" type="search" placeholder="ابحث باسم الطالب أو المدرسة أو المحافظة"><button class="btn ghost" id="csv" type="button" style="flex:0 0 auto">تنزيل Excel (CSV)</button></div><p class="small mute" id="tcnt"></p><div id="tall"></div>
       <h2>طباعة كارتات اشتراك</h2>
@@ -1851,6 +1866,15 @@
       (v || []).forEach((x) => { if (x.src in c) { c[x.src] += x.n; if (x.day > wk) cw[x.src] += x.n; } });
       $("#gvw").innerHTML = `<h2>زوار بلا تسجيل</h2><div class="card" id="guests"><div class="stats">${[["g_teacher", "مدرّس"], ["g_parent", "وليّ أمر"], ["g_student", "طالب"]].map(([k, t]) => `<div><b>${ar(c[k])}</b>${t}<br><span class="small mute">هذا الأسبوع ${ar(cw[k])}</span></div>`).join("")}</div>
         <p class="small mute">آخر ١٤ يوماً، مرة لكل جهاز في اليوم، بلا أسماء.</p></div>`; }).catch(() => {});
+    if (A.review) A.review().then((l) => {
+      if (!$("#rvw") || !l || !l.length) return;
+      $("#rvw").innerHTML = `<h2>حسابات للمراجعة</h2><div class="card" id="rvlist"><p class="small mute">حسابات بمدرسة جديدة أو من جهاز سجّل منه حساب آخر. اقبلها أو احذفها.</p>${l.map((r) => `<div class="rvi" data-id="${r.id}"><div><b>${esc(r.name)}</b><br><span class="small mute">${esc(r.school || "")}، ${esc(r.gov || "")}</span><br><span class="small why">${esc(r.why || "")}</span></div><div class="rvb"><button class="btn ghost rvok">قبول</button><button class="btn ghost rvdel">حذف</button></div></div>`).join("")}</div>`;
+      $("#rvw").querySelectorAll(".rvi").forEach((d) => {
+        const id = +d.dataset.id, gone = () => { d.remove(); if (!$("#rvw .rvi")) $("#rvw").innerHTML = ""; };
+        d.querySelector(".rvok").onclick = async () => { try { await A.reviewOk(id); gone(); toast("قُبل ✓"); } catch (x) { toast(x.message); } };
+        d.querySelector(".rvdel").onclick = async () => { if (!confirm("هل تحذف حساب " + d.querySelector("b").textContent + "؟")) return; try { await A.reviewDel(id); gone(); toast("حُذف"); } catch (x) { toast(x.message); } };
+      });
+    }).catch(() => {});
     if (A.paperList) Promise.all([A.paperList("sent"), A.papersFrom ? A.papersFrom() : "school"]).then(([r, from]) => {
       if (!$("#tpw")) return;
       $("#tpw").innerHTML = `<h2>أوراق الامتحانات</h2><div class="card" id="tpapers"><p><b>${ar(r.waiting)} ورقة تنتظر التصحيح</b></p><a class="btn${r.waiting ? " gold" : " ghost"}" href="#/marking">${r.waiting ? "صحّح الأوراق" : "الأوراق المصحّحة"}</a>

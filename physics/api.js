@@ -170,7 +170,8 @@
     claim: async (a) => { const u = await php.call("claim", a); if (ps) psave({ token: ps.token, user: u }); return u; },
     async sso(t) { const j = await this.call("sso", { t }); psave(j); return j.user; },
     stats: () => php.call("stats"),
-    ckey: () => php.call("ckey"), // مفتاح تشفير نسخة الهاتف (sw.js)
+    ckey: () => php.call("ckey"),
+    review: () => php.call("review"), reviewOk: (id) => php.call("review_ok", { id }), reviewDel: (id) => php.call("review_del", { id }), // حسابات للمراجعة (الأستاذ) // مفتاح تشفير نسخة الهاتف (sw.js)
     pullProg: () => php.call("progress_get"),
     pushProg: (data) => php.call("progress_put", { data }),
     content,

@@ -96,7 +96,7 @@ function db(): PDO {
 // الترحيل إلى البنية ٢: دور لكل حساب (owner/teacher/student)، مواد السادس العلمي، والفترة المجانية. يُنفَّذ مرة واحدة ولا يحذف شيئاً.
 const SUBJECTS = ['الفيزياء', 'الكيمياء', 'الأحياء', 'الرياضيات', 'اللغة العربية', 'اللغة الإنكليزية', 'التربية الإسلامية'];
 function migrate(PDO $db): void {
-  migrate3($db); migrate4($db); migrate5($db); migrate6($db);
+  migrate3($db); migrate4($db); migrate5($db); migrate6($db); migrate7($db);
   $done = fn() => (int) $db->query("SELECT v FROM settings WHERE k = 'schema'")->fetchColumn() >= 2;
   if ($done()) return;
   $db->exec('BEGIN IMMEDIATE'); // طلب واحد فقط يرحّل؛ والبقية تنتظر ثم تجد الترحيل منجزاً
@@ -165,6 +165,36 @@ function migrate6(PDO $db): void {
     score INTEGER NOT NULL DEFAULT 0, ans TEXT NOT NULL DEFAULT '{}', late INTEGER NOT NULL DEFAULT 0, cur INTEGER, cur_at REAL, all_at REAL, joined REAL NOT NULL, PRIMARY KEY (room, user_id))");
   $db->exec("INSERT INTO settings (k, v) VALUES ('schema6', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
   $db->exec('COMMIT');
+}
+// البنية ٧ (ضوابط التسجيل): dev معرّف الجهاز الذي سجّل منه (عشوائي من المتصفح)، flag سبب المراجعة عند الأستاذ (null: لا مراجعة)
+function migrate7(PDO $db): void {
+  if ((string) $db->query("SELECT v FROM settings WHERE k = 'schema7'")->fetchColumn() === '1') return;
+  $db->exec('BEGIN IMMEDIATE');
+  $cols = array_column($db->query('PRAGMA table_info(users)')->fetchAll(), 'name');
+  if (!in_array('dev', $cols, true)) $db->exec('ALTER TABLE users ADD COLUMN dev TEXT');
+  if (!in_array('flag', $cols, true)) $db->exec('ALTER TABLE users ADD COLUMN flag TEXT');
+  $db->exec("INSERT INTO settings (k, v) VALUES ('schema7', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
+  $db->exec('COMMIT');
+}
+// الاسم الثلاثي: كلمات عربية فقط (٣ إلى ٦)، كل كلمة حرفان فأكثر، بلا حرف مكرر ثلاث مرات متتالية، ولا كلمة تتكرر في الاسم، ولا كلمة مسيئة
+const BAD_WORDS = ['حمار', 'كلب', 'زبالة', 'غبي', 'حيوان', 'قرد', 'خنزير', 'تافه', 'زق', 'منيوك', 'كحبة', 'عاهرة', 'قحبة', 'شرموطة', 'طيز', 'زب', 'كس', 'خرا', 'اختبار', 'مجهول'];
+function name_check(string $n): string {
+  $n = trim(preg_replace('/\s+/u', ' ', $n));
+  if (preg_match('/[^\x{0621}-\x{064A}\x{0671}-\x{06D3}\x{0640} ]/u', $n)) fail('اكتب اسمك الثلاثي بالعربية، بلا أرقام ولا رموز');
+  $w = explode(' ', $n);
+  if (count($w) < 3 || count($w) > 6) fail('اكتب اسمك الثلاثي: اسمك واسم أبيك وجدك');
+  foreach ($w as $x) {
+    if (mb_strlen($x) < 2) fail('اكتب اسمك الثلاثي كاملاً، لا حروفاً مفردة');
+    if (preg_match('/(.)\1\1/u', $x)) fail('تأكد من كتابة اسمك صحيحاً');
+    if (in_array($x, BAD_WORDS, true)) fail('هذا لا يبدو اسماً حقيقياً. اكتب اسمك الثلاثي');
+  }
+  if (count(array_unique($w)) < count($w)) fail('تأكد من كتابة اسمك الثلاثي صحيحاً');
+  return $n;
+}
+function pin_check(string $p): string {
+  $p = latin($p); if (!preg_match('/^\d{4}$/', $p)) fail('الرمز السري ٤ أرقام');
+  if (preg_match('/^(\d)\1{3}$/', $p) || in_array($p, ['1234', '4321', '0123', '9876', '1212'], true)) fail('اختر رمزاً سرياً أصعب من هذا');
+  return $p;
 }
 const GOVS = ['بغداد', 'البصرة', 'نينوى', 'أربيل', 'النجف', 'كربلاء', 'بابل', 'ذي قار', 'ميسان', 'واسط', 'الديوانية', 'المثنى', 'الأنبار', 'صلاح الدين', 'ديالى', 'كركوك', 'السليمانية', 'دهوك', 'حلبجة', 'خارج العراق'];
 const SRCS = ['direct', 'card', 'challenge', 'room', 'invite', 'qr', 'umaraa', 'g_teacher', 'g_parent', 'g_student']; // g_*: زائر بلا حساب (مدرّس، ولي أمر، طالب)
@@ -501,17 +531,43 @@ try {
       out(new_session((int) db()->lastInsertId()));
     }
 
-    case 'quick': { // دخول سريع لمن يصله الرابط: الاسم والمحافظة والمدرسة فقط. الجلسة تبقى في جهازه، ويستطيع لاحقاً حفظ حسابه برقم هاتف
-      $name = preg_replace('/\s+/u', ' ', $s('name', 80));
-      if (count(explode(' ', $name)) < 3) fail('اكتب اسمك الثلاثي');
+    case 'quick': { // تسجيل سريع لمن يصله الرابط: الاسم الثلاثي والمحافظة والمدرسة، وهاتف الطالب ورمزه السري (يدخل بهما من أي جهاز).
+      // الضوابط: name_check، ثلاثة حسابات لكل جهاز في اليوم، أربعون لكل شبكة في الساعة (المدارس تسجّل من شبكة واحدة)،
+      // والمدرسة الجديدة أو الجهاز الذي سجّل من قبل يُعلَّم للمراجعة عند الأستاذ (review). الفحوص: tools/tests/signup.test.js
+      $name = name_check($s('name', 80));
       $area = $s('area', 40) ?: null;
       $gov = $s('gov', 30); if (!in_array($gov, GOVS, true)) fail('اختر محافظتك');
-      $school = $s('school', 80); if (mb_strlen($school) < 3) fail('اكتب اسم مدرستك');
-      throttle('quick:' . ip(), 120, 3600, 'محاولات كثيرة من هذه الشبكة، انتظر قليلاً'); hit('quick:' . ip());
+      $school = preg_replace('/\s+/u', ' ', $s('school', 80)); if (mb_strlen($school) < 3) fail('اكتب اسم مدرستك');
+      if ($s('phone') === '') fail('اكتب رقم هاتفك'); $ph = norm_phone($s('phone'));
+      $pin = pin_check($s('pin', 8));
+      $dev = preg_replace('/[^\w.-]/', '', $s('dev', 60)) ?: null;
+      throttle('quick:' . ip(), 40, 3600, 'محاولات كثيرة من هذه الشبكة، انتظر قليلاً');
+      if ($dev) throttle('qdev:' . $dev, 3, 86400, 'سُجّلت ثلاثة حسابات من هذا الجهاز اليوم. ادخل بحسابك من «عندي حساب»');
+      if (row('SELECT 1 FROM users WHERE phone = ?', [$ph])) fail('هذا الرقم مسجل من قبل. اختر «عندي حساب» وادخل برمزك السري');
+      $flag = [];
+      if (!row('SELECT 1 FROM users WHERE gov = ? AND school = ?', [$gov, $school])) $flag[] = 'مدرسة جديدة';
+      if ($dev && row('SELECT 1 FROM users WHERE dev = ?', [$dev])) $flag[] = 'سجّل من الجهاز نفسه حساباً آخر';
+      hit('quick:' . ip()); if ($dev) hit('qdev:' . $dev);
       $rid = ref_id($s('ref', 12)); if ($rid && !row('SELECT 1 FROM users WHERE id = ?', [$rid])) $rid = null;
       $src = $s('src', 12); if (!in_array($src, SRCS, true)) $src = $rid ? 'invite' : 'direct';
-      q("INSERT INTO users (kind, role, name, school, gov, area, ref_by, src) VALUES ('public', 'student', ?, ?, ?, ?, ?, ?)", [$name, $school, $gov, $area, $rid, $src]);
+      q("INSERT INTO users (kind, role, name, phone, pass, school, gov, area, ref_by, src, dev, flag) VALUES ('public', 'student', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        [$name, $ph, password_hash($pin, PASSWORD_DEFAULT), $school, $gov, $area, $rid, $src, $dev, $flag ? implode('، ', $flag) : null]);
       out(new_session((int) db()->lastInsertId()));
+    }
+    case 'review': { // حسابات للمراجعة عند الأستاذ: سبب العلامة والاسم والمدرسة والمحافظة
+      owner(); out(rows("SELECT id, name, school, gov, flag why, created_at FROM users WHERE flag IS NOT NULL AND kind = 'public' ORDER BY id DESC LIMIT 300"));
+    }
+    case 'review_ok': { owner(); q("UPDATE users SET flag = NULL WHERE id = ? AND kind = 'public'", [(int) ($in['id'] ?? 0)]); out(['ok' => true]); }
+    case 'review_del': { // حذف حساب وهمي: من دعاهم يبقون بلا داعٍ، وتُحذف بياناته معه
+      owner(); $id = (int) ($in['id'] ?? 0); if (!row("SELECT 1 FROM users WHERE id = ? AND kind = 'public'", [$id])) fail('الحساب غير موجود', 404);
+      $db = db(); $db->beginTransaction();
+      try {
+        q('UPDATE users SET ref_by = NULL WHERE ref_by = ?', [$id]);
+        foreach (['room_players' => 'user_id', 'rooms' => 'owner'] as $t => $c) if (row("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", [$t])) q("DELETE FROM $t WHERE $c = ?", [$id]);
+        q('UPDATE cards SET used_by = NULL WHERE used_by = ?', [$id]);
+        q('DELETE FROM users WHERE id = ?', [$id]); $db->commit();
+      } catch (Throwable $e) { $db->rollBack(); fail('تعذّر حذف الحساب: ' . $e->getMessage(), 500); }
+      out(['ok' => true]);
     }
     case 'schools': { // أسماء المدارس التي كتبها الطلاب في محافظة (لاقتراحها على من بعدهم). أسماء مدارس فقط، بلا طلاب
       $gov = $s('gov', 30); if (!in_array($gov, GOVS, true)) out([]);
@@ -533,6 +589,7 @@ try {
       throttle('inday:' . $ph, 20, 86400, 'أُغلق الدخول لهذا الرقم يوماً كاملاً بسبب محاولات خاطئة كثيرة');
       $u = row('SELECT * FROM users WHERE phone = ?', [$ph]);
       if ($u && $u['kind'] === 'teacher') $pw = latin($pw);
+      if ($u && $u['pass'] && !password_verify($pw, $u['pass']) && password_verify(latin($pw), $u['pass'])) $pw = latin($pw); // الرمز السري بالأرقام العربية
       if (!$u || !$u['pass'] || !password_verify($pw, $u['pass'])) { hit('in:' . $ph); hit('inip:' . ip()); hit('inday:' . $ph);
         audit($u, 'signin_fail', $u && role($u) !== 'student' ? 'حساب إداري' : ''); fail('رقم الهاتف أو كلمة المرور غير صحيحة'); }
       if (role($u) !== 'student') audit($u, 'signin');

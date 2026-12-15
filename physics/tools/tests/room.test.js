@@ -46,8 +46,8 @@ S('النقاط للإجابة الصحيحة ومعها مكافأة السرع
 S('الغرفة لا تتسع لأكثر من عشرة، ولا تُدخل بلا تسجيل، ولا يرى الأسئلة من لم يدخلها', async (srv) => {
   const A = await srv.student('علي حسن كاظم'); const { code } = await srv.api('room_new', { chs: [1, 2], n: 10, secs: 15 }, A);
   await assert.rejects(srv.api('room_join', { code }), /سجّل/);
-  for (let k = 0; k < 9; k++) await srv.api('room_join', { code }, await srv.student('طالب رقم ' + 'أبجدهوزحطي'[k]));
-  await assert.rejects(srv.api('room_join', { code }, await srv.student('طالب رقم ك')), /ممتلئة/);
+  for (let k = 0; k < 9; k++) await srv.api('room_join', { code }, await srv.student('طالب رقم ' + ['أول', 'ثان', 'ثالث', 'رابع', 'خامس', 'سادس', 'سابع', 'ثامن', 'تاسع'][k]));
+  await assert.rejects(srv.api('room_join', { code }, await srv.student('طالب رقم عاشر')), /ممتلئة/);
   await srv.api('room_start', { code }, A); later(srv, code, 3);
   const out = await srv.student('طالب من خارج'); const v = await srv.api('room', { code }, out);
   assert.strictEqual(v.joined, false); assert.strictEqual(v.q, undefined);
@@ -81,7 +81,7 @@ S('«إعادة المسابقة»: غرفة جديدة بالإعدادات ن�
 S('لوحة الأستاذ: عدد المسابقات ومن لعب فيها، ومن دخل المنصة من رابط مسابقة', async (srv) => {
   const T = await srv.teacher(), A = await srv.student('علي حسن كاظم');
   const me = await srv.api('me', {}, A);
-  const B = (await srv.api('quick', { name: 'كرار محمد جاسم', gov: 'البصرة', school: 'إعدادية العشار', ref: me.ref, src: 'room' })).token;
+  const B = (await srv.api('quick', { name: 'كرار محمد جاسم', gov: 'البصرة', school: 'إعدادية العشار', phone: srv.sphone(), pin: '2580', ref: me.ref, src: 'room' })).token;
   const { code } = await srv.api('room_new', { chs: [2], n: 5, secs: 20 }, A); await srv.api('room_join', { code }, B);
   const s = await srv.api('stats', {}, T); assert.strictEqual(s.rooms.n, 1); assert.strictEqual(s.rooms.players, 2);
   assert.strictEqual(s.by_src.find((x) => x.src === 'room').n, 1);
@@ -91,7 +91,7 @@ S('لوحة الأستاذ: عدد المسابقات ومن لعب فيها، �
 /* ============================== الواجهة (على خادم php حقيقي، لكل لاعب متصفح مستقل) ============================== */
 const U = (name, fn) => uitest('المسابقة المباشرة: ' + name, async (env) => { const srv = await phpServer(); try { await fn(env, srv); } finally { await srv.stop(); } });
 async function player(env, srv, name, opt = {}) {
-  const tok = name ? (await srv.api('quick', { name, gov: 'بغداد', school: 'إعدادية الكرخ' })) : null;
+  const tok = name ? (await srv.api('quick', { name, gov: 'بغداد', school: 'إعدادية الكرخ', phone: srv.sphone(), pin: '2580', dev: 'p' + Math.random() })) : null;
   const pg = await env.page({ user: null, width: opt.width });
   await pg.context().addInitScript((s) => { localStorage.setItem('fahm-php', '1'); if (s && !localStorage.getItem('fahm-session')) localStorage.setItem('fahm-session', s); }, tok ? JSON.stringify(tok) : '');
   if (tok) await pg.context().addInitScript(() => { const k = 'plat-prog:' + JSON.parse(localStorage.getItem('fahm-session')).user.id; if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({ place: { kind: 'studied', upto: [1], pct: 80, day: '2026-01-01' } })); });
@@ -128,7 +128,7 @@ U('من يفتح رابط الغرفة بلا حساب يُطلب منه الا�
   const N = await player(env, srv, null); await N.goto(link.replace(/^https?:\/\/[^/]+\/physics\//, srv.url + 'physics/index.html'));
   await N.waitForSelector('#qf'); assert.match(norm(await N.textContent('#view')), /علي يدعوك/);
   assert.strictEqual(await N.$('a[href="#/guest"]'), null, 'لا دخول كزائر إلى المسابقة');
-  await N.fill('#qn', 'زينب علي حسين'); await N.selectOption('#qg', 'البصرة'); await N.fill('#qs', 'ثانوية البنات'); await N.click('#qgo');
+  await N.fill('#qn', 'زينب علي حسين'); await N.selectOption('#qg', 'البصرة'); await N.fill('#qs', 'ثانوية البنات'); await N.fill('#qp', '07719876543'); await N.fill('#qpin', '2580'); await N.click('#qgo');
   await N.waitForSelector('#rjoin'); await N.click('#rjoin'); await N.waitForSelector('.rpl li:nth-child(2)');
   const u = srv.sql("SELECT u.src, r.name inviter FROM users u JOIN users r ON r.id = u.ref_by WHERE u.name = 'زينب علي حسين'")[0];
   assert.deepStrictEqual(u, { src: 'room', inviter: 'علي حسن كاظم' });
