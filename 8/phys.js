@@ -7263,6 +7263,7 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     const r1 = ui.row(); ui.button(r1, '⚡ أعطِ الطاقة (أطلق الفوتون)', 'go wide', () => fire(S.hf));
     const r2 = ui.row(), bD = ui.button(r2, 'العودة مباشرة إلى n=1', '', () => setRet('direct')), bS = ui.button(r2, 'العودة على مراحل', '', () => setRet('steps'));
     function setRet(k) { S.ret = k; bD.classList.toggle('on', k === 'direct'); bS.classList.toggle('on', k === 'steps'); } setRet('direct');
+    const r4 = ui.row(); ui.button(r4, '📊 سلاسل طيف الهيدروجين بالتفصيل', 'wide', () => { const b = api.view.closest('.ph') && api.view.closest('.ph').querySelector('.ph-tabs button[data-m="series"]'); if (b) b.click(); });
     const r3 = ui.row(); ui.button(r3, '↺ إلى المستوى الأرضي', '', () => { S.n = 1; ph = 'stay'; phot = null; msg = ''; }); ui.button(r3, '🧹 امسح الطيف', '', () => { seen = []; });
     ansBtn(ui, api, BANS[BANS[pre.q] ? pre.q : 'post'] + '<br><br><b>هل مستوى الطاقة هو المدار؟</b> في أنموذج بور كل مدار مسموح نصف قطره r<sub>n</sub> = n² r₁ له طاقة محددة E<sub>n</sub> = −13.6/n² eV، فالمدار هو المكان ومستوى الطاقة هو طاقته، ولذلك يقال: مدارات محددة المواقع تمثل مستويات الطاقة.');
     const M = ui.meters([['n', 'المستوى الحالي'], ['E', 'طاقة الإلكترون E_n (eV)'], ['R', 'نصف قطر المدار r_n (nm)'], ['dE', 'آخر فوتون hf (eV)'], ['L', 'طوله الموجي λ (nm)'], ['S', 'الحالة', 1]]);
@@ -8409,12 +8410,81 @@ PHYS.ANS2 = Object.assign(PHYS.ANS2 || {}, {
     return { step(dt) { inner.step(dt); }, draw(g, w, h) { inner.draw(g, w, h); } };
   }
 
+  // ======================================================================= SERIES OF THE HYDROGEN SPECTRUM (Lyman, Balmer, Paschen, Brackett, Pfund)
+  function seriesSim(api, ui, pre) {
+    const SN = ['', 'لايمان', 'بالمر', 'باشن', 'براكت', 'فوند'], SR = ['', 'فوق البنفسجية (غير مرئية)', 'المرئية، وتمتد حتى فوق البنفسجية', 'تحت الحمراء (غير مرئية)', 'تحت الحمراء (غير مرئية)', 'تحت الحمراء (غير مرئية)'];
+    const SC = ['', '#C4B5FD', '#F472B6', '#FCA5A5', '#FDBA74', '#FDE68A'], NI = 7; // NI = ∞ in this view
+    const E = n => n >= NI ? 0 : -13.6 / (n * n), lam = (ni, nf) => HC / (E(ni) - E(nf));
+    const S = { nf: clamp(pre.nf | 0 || (pre.n_to | 0) || 2, 1, 5), ni: 0, auto: false };
+    S.ni = clamp(pre.ni | 0 || (pre.n_from | 0) || S.nf + 1, S.nf + 1, NI);
+    let t = 0, cyc = 0; const TZ = H.touch(api);
+    const rows = [ui.row(), ui.row(), ui.row()], bs = [];
+    for (let k = 1; k <= 5; k++) bs[k] = ui.button(rows[Math.floor((k - 1) / 2)], (k === 2 ? '🌈 ' : '') + 'سلسلة ' + SN[k] + ' (n=' + k + ')', k === 5 ? 'wide' : '', () => pick(k));
+    const sI = ui.slider('المستوى الذي يبدأ منه الهبوط n_i', 2, NI, 1, S.ni, v => v >= NI ? 'n = ∞ (حد السلسلة)' : 'n = ' + v, v => { S.ni = Math.max(v, S.nf + 1); if (v !== S.ni) sI && sI.set(S.ni); t = 0; });
+    const ra = ui.row(), bA = ui.button(ra, '▶ اعرض كل خطوط السلسلة', 'go wide', () => { S.auto = !S.auto; bA.textContent = S.auto ? '⏸ أوقف العرض' : '▶ اعرض كل خطوط السلسلة'; if (S.auto) { sI.set(S.nf + 1); cyc = 0; } });
+    ansBtn(ui, api, BANS.series + '<br><b>القاعدة:</b> السلسلة تُعرف من <b>المستوى النهائي</b> الذي يهبط إليه الإلكترون، لا من المستوى الذي بدأ منه.');
+    const M = ui.meters([['S', 'السلسلة', 1], ['F', 'المستوى النهائي'], ['R', 'المنطقة'], ['L', 'λ هذا الخط (nm)'], ['E', 'طاقة الفوتون (eV)'], ['X', 'أطول λ في السلسلة (nm)'], ['N', 'حد السلسلة، أقصر λ (nm)']]);
+    ui.note('<b>كيف تقرأ المحاكاة؟</b> كل سهم نازل في مخطط الطاقة انتقال يبعث فوتوناً واحداً، فيظهر خطاً واحداً في الطيف أسفل الشاشة. الأسهم التي <b>تنتهي عند المستوى نفسه</b> لها لون واحد وتكوّن <b>سلسلة</b>. المس أي سهم أو اسم سلسلة لتختاره. كلما كان السهم <b>أطول</b> كانت طاقة الفوتون <b>أكبر</b> وطوله الموجي <b>أقصر</b>؛ لذلك لايمان (أطول الأسهم) فوق بنفسجية، وباشن وبراكت وفوند (أقصرها) تحت حمراء. والهبوط من <b>n = ∞</b> يعطي <b>حد السلسلة</b>، أي أقصر طول موجي فيها.');
+    function pick(k) { S.nf = k; bs.forEach((b, i) => b && b.classList.toggle('on', i === k)); sI.input.min = k + 1; sI.set(Math.max(S.ni, k + 1)); t = 0; cyc = 0; }
+    pick(S.nf); sI.set(S.ni);
+    return {
+      step(dt) { t += dt; if (S.auto) { cyc += dt; if (cyc > 2.4) { cyc = 0; let n = S.ni + 1; if (n > NI) n = S.nf + 1; sI.set(n); } } },
+      draw(g, w, h) {
+        g.clearRect(0, 0, w, h); TZ.begin();
+        const ch = capH(api), small = w < 700, top = 14, stripH = small ? 46 : 58, sy = h - ch - stripH - 26, bot = sy - 30;
+        // ---------- energy-level diagram (not to scale: y ∝ 1/n)
+        const dx0 = 12, dx1 = small ? w - 12 : w * 0.66, lx0 = dx0 + (small ? 66 : 92), lx1 = dx1 - 10;
+        panelBox(g, dx0, top, dx1 - dx0, bot - top);
+        const Y = n => { const s = n >= NI ? 0 : 1 / n; return top + 34 + s * (bot - top - 64); };
+        H.text(g, 'مخطط مستويات الطاقة لذرة الهيدروجين (ليس بمقياس رسم)', (dx0 + dx1) / 2, top + 13, { s: 12.5, c: '#FDE68A' });
+        for (let n = 1; n <= NI; n++) { const y = Y(n), hl = n === S.nf || n === S.ni; g.strokeStyle = hl ? '#E2E8F0' : 'rgba(160,175,230,.55)'; g.lineWidth = hl ? 2.4 : 1.2; g.setLineDash(n === NI ? [6, 4] : []); g.beginPath(); g.moveTo(lx0, y); g.lineTo(lx1, y); g.stroke(); g.setLineDash([]);
+          H.text(g, n >= NI ? 'n=∞' : 'n=' + n, lx0 - 6, y, { s: 11.5, c: hl ? '#fff' : '#9fb0e8', a: 'right', dir: 'ltr' }); H.text(g, (n >= NI ? '0' : E(n).toFixed(2)) + ' eV', lx0 - (small ? 36 : 48), y, { s: 10.5, c: '#7f8bbd', a: 'right', dir: 'ltr' }); }
+        const gw = (lx1 - lx0) / 5;
+        for (let k = 1; k <= 5; k++) {
+          const gx0 = lx0 + (k - 1) * gw + 8, gx1 = gx0 + gw - 16, sel = k === S.nf, c = SC[k], ups = []; for (let n = k + 1; n <= NI; n++) ups.push(n);
+          g.save(); g.globalAlpha = sel ? 1 : .28;
+          ups.forEach((n, i) => { const x = lerp(gx0, gx1, ups.length > 1 ? i / (ups.length - 1) : .5), cur = sel && n === S.ni; g.setLineDash(n >= NI ? [4, 3] : []); H.arrow(g, x, Y(n), x, Y(k), c, cur ? 3.6 : 1.8, cur ? 10 : 7); g.setLineDash([]);
+            if (sel) TZ.zone(g, 'a' + k + '_' + n, x - 7, Y(n), 14, Y(k) - Y(n), { hint: false, tap() { S.auto = false; bA.textContent = '▶ اعرض كل خطوط السلسلة'; sI.set(n); } }); });
+          H.text(g, SN[k], (gx0 + gx1) / 2, Y(k) + 16, { s: sel ? 14 : 12, c: c }); g.restore();
+          TZ.zone(g, 'g' + k, gx0 - 4, Y(k) + 6, gx1 - gx0 + 8, 22, { hint: false, tap() { pick(k); } });
+        }
+        // moving electron on the chosen arrow
+        { const ups = []; for (let n = S.nf + 1; n <= NI; n++) ups.push(n); const i = ups.indexOf(S.ni), gx0 = lx0 + (S.nf - 1) * gw + 8, gx1 = gx0 + gw - 16, x = lerp(gx0, gx1, ups.length > 1 ? i / (ups.length - 1) : .5), k = (t % 2.4) / 1.2;
+          if (k < 1) { dot(g, x, lerp(Y(S.ni), Y(S.nf), k * k), 5.5, '#38bdf8', 10); } else { const l = lam(S.ni, S.nf), c = l >= 380 && l <= 750 ? H.wlColor(l) : SC[S.nf]; wave(g, x + 14 + (k - 1) * 60, Y(S.nf) - 10, 0, clamp(4 + 14 * Math.log10(l / 30), 4, 40), c, 22, 5); } }
+        // ---------- atom (right): same transition between orbits
+        if (!small) { const ax = (dx1 + w) / 2, ay = top + (bot - top) * .45, Rm = Math.min((w - dx1) / 2 - 16, (bot - top) * .42), R = n => n >= NI ? Rm * 1.08 : Rm * (0.1 + 0.9 * (n * n - 1) / 35);
+          panelBox(g, dx1 + 8, top, w - dx1 - 20, bot - top); H.text(g, 'المدارات نفسها في الذرة', ax, top + 13, { s: 12.5, c: '#FDE68A' });
+          for (let n = 1; n <= 6; n++) { g.beginPath(); g.arc(ax, ay, R(n), 0, 7); g.strokeStyle = n === S.nf ? SC[S.nf] : n === S.ni ? '#E2E8F0' : 'rgba(125,150,220,.3)'; g.lineWidth = n === S.nf || n === S.ni ? 2 : 1; g.stroke(); if (n <= 3 || n === S.ni || n === S.nf) H.text(g, 'n=' + n, ax + R(n) * .71 + 3, ay - R(n) * .71 - 3, { s: 10.5, c: '#9fb0e8', a: 'left', dir: 'ltr' }); }
+          dot(g, ax, ay, 6, '#f87171', 10); const k = (t % 2.4) / 1.2, a = -0.6, rr = k < 1 ? lerp(R(S.ni), R(S.nf), k * k) : R(S.nf); dot(g, ax + rr * Math.cos(a), ay + rr * Math.sin(a), 5.5, '#38bdf8', 10);
+          if (k >= 1) { const l = lam(S.ni, S.nf), c = l >= 380 && l <= 750 ? H.wlColor(l) : SC[S.nf], d = R(S.nf) + (k - 1) * Rm; wave(g, ax + d * Math.cos(a), ay + d * Math.sin(a), a, clamp(4 + 14 * Math.log10(l / 30), 4, 40), c, 20, 5); }
+          H.text(g, 'من n=' + (S.ni >= NI ? '∞' : S.ni) + ' إلى n=' + S.nf, ax, bot - 40, { s: 15, c: '#F5F3FF' }); H.text(g, 'سلسلة ' + SN[S.nf], ax, bot - 18, { s: 14, c: SC[S.nf] }); }
+        // ---------- spectrum (log λ) with every series
+        const sx0 = 14, sx1 = w - 14, l0 = 80, l1 = 8000, LX = l => sx0 + (Math.log10(l) - Math.log10(l0)) / (Math.log10(l1) - Math.log10(l0)) * (sx1 - sx0);
+        g.fillStyle = '#05070f'; g.fillRect(sx0, sy, sx1 - sx0, stripH);
+        for (let x = Math.ceil(LX(380)); x < LX(750); x++) { g.fillStyle = H.wlColor(Math.pow(10, Math.log10(l0) + (x - sx0) / (sx1 - sx0) * (Math.log10(l1) - Math.log10(l0)))); g.globalAlpha = .16; g.fillRect(x, sy, 1, stripH); } g.globalAlpha = 1;
+        g.strokeStyle = 'rgba(255,255,255,.35)'; [380, 750].forEach(l => { g.beginPath(); g.moveTo(LX(l), sy); g.lineTo(LX(l), sy + stripH); g.stroke(); });
+        for (let k = 1; k <= 5; k++) { const sel = k === S.nf, lmx = lam(k + 1, k), lmn = lam(NI, k);
+          for (let n = k + 1; n <= 30; n++) { const l = lam(n, k); g.globalAlpha = sel ? (n === S.ni ? 1 : .85) : .3; g.fillStyle = sel && l >= 380 && l <= 750 ? H.wlColor(l) : SC[k]; g.fillRect(LX(l) - (sel && n === S.ni ? 2 : .75), sy + 3, sel && n === S.ni ? 4 : 1.5, stripH - 6); }
+          g.globalAlpha = sel ? 1 : .45; g.strokeStyle = SC[k]; g.lineWidth = sel ? 2 : 1; const yb = sy - (k % 2 ? 6 : 16); g.beginPath(); g.moveTo(LX(lmn), yb + 4); g.lineTo(LX(lmn), yb); g.lineTo(LX(lmx), yb); g.lineTo(LX(lmx), yb + 4); g.stroke(); g.globalAlpha = 1;
+          if (sel || !small) H.text(g, SN[k], (LX(lmn) + LX(lmx)) / 2, yb - 7, { s: sel ? 12.5 : 10.5, c: SC[k] }); }
+        if (S.ni < NI || true) { const l = lam(S.ni, S.nf); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.strokeRect(LX(l) - 5, sy, 10, stripH); }
+        [100, 1000].forEach(l => H.text(g, l + ' nm', LX(l), sy + stripH + 10, { s: 10.5, c: '#7f8bbd', dir: 'ltr' }));
+        H.text(g, 'فوق بنفسجية', LX(small ? 150 : 180), sy + stripH - 10, { s: 11, c: '#c4b5fd' }); H.text(g, 'مرئية', LX(530), sy + stripH - 10, { s: 11, c: '#86efac' }); H.text(g, 'تحت حمراء', LX(2600), sy + stripH - 10, { s: 11, c: '#fca5a5' });
+        const l = lam(S.ni, S.nf), d = E(S.ni) - E(S.nf);
+        M.S.textContent = SN[S.nf]; M.F.textContent = 'n = ' + S.nf; M.R.textContent = l < 380 ? 'فوق بنفسجية' : l <= 750 ? 'مرئية' : 'تحت حمراء'; M.L.textContent = l.toFixed(1); M.E.textContent = d.toFixed(2); M.X.textContent = lam(S.nf + 1, S.nf).toFixed(1); M.N.textContent = lam(NI, S.nf).toFixed(1);
+        const vis = S.nf === 2 && l >= 380 && l <= 750 ? ` وهو خط <b>مرئي</b> لونه ${l > 620 ? 'أحمر' : l > 470 ? 'أزرق مخضر' : 'بنفسجي'}` : '';
+        api.cap(`الهبوط من <b>n = ${S.ni >= NI ? '∞' : S.ni}</b> إلى <b>n = ${S.nf}</b> يبعث فوتوناً طاقته <b>${d.toFixed(2)} eV</b> وطوله الموجي <b>${l.toFixed(1)} nm</b>${vis}. كل انتقال ينتهي عند <b>n = ${S.nf}</b> ينتمي إلى <b>سلسلة ${SN[S.nf]}</b> التي تقع في المنطقة <b>${SR[S.nf]}</b>${S.ni >= NI ? '، وهذا الخط هو <b>حد السلسلة</b> (أقصر طول موجي فيها)' : S.ni === S.nf + 1 ? '، وهذا أطول طول موجي في السلسلة' : ''}.`);
+      },
+    };
+  }
+
   PHYS.register('atom', {
     title: 'محاكي الأطياف الذرية والليزر', sub: 'أنموذج بور، أنواع الأطياف، الأشعة السينية، تأثير كومبتن، آلية عمل الليزر ومكوناته',
-    modes: [['models', 'النماذج الفاشلة'], ['bohr', 'أنموذج بور'], ['act', 'نشاط أنواع الأطياف'], ['spectra', 'أنواع الأطياف'], ['xray', 'الأشعة السينية'], ['compton', 'تأثير كومبتن'], ['props', 'خصائص الليزر'], ['trans', 'الامتصاص والانبعاث'], ['boltz', 'توزيع بولتزمان'], ['laser', 'جهاز الليزر'], ['levels', 'منظومات المستويات']],
+    modes: [['models', 'النماذج الفاشلة'], ['bohr', 'أنموذج بور'], ['series', 'سلاسل طيف الهيدروجين'], ['act', 'نشاط أنواع الأطياف'], ['spectra', 'أنواع الأطياف'], ['xray', 'الأشعة السينية'], ['compton', 'تأثير كومبتن'], ['props', 'خصائص الليزر'], ['trans', 'الامتصاص والانبعاث'], ['boltz', 'توزيع بولتزمان'], ['laser', 'جهاز الليزر'], ['levels', 'منظومات المستويات']],
     create(api, ui, mode, pre) {
       pre = pre || {}; api.view.querySelectorAll('.at-ans').forEach(e => e.remove()); H.touch(api);
       if (mode === 'models') return models(api, ui, pre);
+      if (mode === 'series') return seriesSim(api, ui, pre);
       if (mode === 'act') return act(api, ui, pre);
       if (mode === 'spectra') return spectra(api, ui, pre);
       if (mode === 'xray') return xray(api, ui, pre);
