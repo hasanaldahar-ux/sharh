@@ -96,7 +96,7 @@ function db(): PDO {
 // الترحيل إلى البنية ٢: دور لكل حساب (owner/teacher/student)، مواد السادس العلمي، والفترة المجانية. يُنفَّذ مرة واحدة ولا يحذف شيئاً.
 const SUBJECTS = ['الفيزياء', 'الكيمياء', 'الأحياء', 'الرياضيات', 'اللغة العربية', 'اللغة الإنكليزية', 'التربية الإسلامية'];
 function migrate(PDO $db): void {
-  migrate3($db); migrate4($db); migrate5($db); migrate6($db); migrate7($db); migrate8($db); migrate9($db);
+  migrate3($db); migrate4($db); migrate5($db); migrate6($db); migrate7($db); migrate8($db); migrate9($db); migrate10($db);
   $done = fn() => (int) $db->query("SELECT v FROM settings WHERE k = 'schema'")->fetchColumn() >= 2;
   if ($done()) return;
   $db->exec('BEGIN IMMEDIATE'); // طلب واحد فقط يرحّل؛ والبقية تنتظر ثم تجد الترحيل منجزاً
@@ -184,6 +184,16 @@ function migrate8(PDO $db): void {
     p256dh TEXT NOT NULL, auth TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')), seen_at TEXT)");
   $db->exec('CREATE INDEX IF NOT EXISTS push_subs_user ON push_subs(user_id)');
   $db->exec("INSERT INTO settings (k, v) VALUES ('schema8', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
+  $db->exec('COMMIT');
+}
+
+// البنية ١٠ (لوحة التحكم): الأستاذ يوقف حساب طالب (blocked = 1) فيخرج من كل أجهزته ولا يدخل حتى يعيده
+function migrate10(PDO $db): void {
+  if ((string) $db->query("SELECT v FROM settings WHERE k = 'schema10'")->fetchColumn() === '1') return;
+  $db->exec('BEGIN IMMEDIATE');
+  $cols = array_column($db->query('PRAGMA table_info(users)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+  if (!in_array('blocked', $cols, true)) $db->exec('ALTER TABLE users ADD COLUMN blocked INTEGER NOT NULL DEFAULT 0');
+  $db->exec("INSERT INTO settings (k, v) VALUES ('schema10', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
   $db->exec('COMMIT');
 }
 
@@ -304,6 +314,7 @@ function pin_check(string $p): string {
   if (preg_match('/^(\d)\1{3}$/', $p) || in_array($p, ['1234', '4321', '0123', '9876', '1212'], true)) fail('اختر رمزاً سرياً أصعب من هذا');
   return $p;
 }
+const BLOCKED = 'هذا الحساب موقوف. راسل الأستاذ لإعادته';
 const GOVS = ['بغداد', 'البصرة', 'نينوى', 'أربيل', 'النجف', 'كربلاء', 'بابل', 'ذي قار', 'ميسان', 'واسط', 'الديوانية', 'المثنى', 'الأنبار', 'صلاح الدين', 'ديالى', 'كركوك', 'السليمانية', 'دهوك', 'حلبجة', 'خارج العراق'];
 const SRCS = ['direct', 'card', 'challenge', 'room', 'invite', 'qr', 'umaraa', 'g_teacher', 'g_parent', 'g_student']; // g_*: زائر بلا حساب (مدرّس، ولي أمر، طالب)
 // رمز الدعوة: رقم الحساب بصيغة قصيرة (لا يكشف شيئاً، ويُعرف به من دعا من)
@@ -361,7 +372,15 @@ function yt_id(string $url): string {
   if (preg_match('~^https?://(?:www\.|m\.)?(?:youtu\.be/|youtube\.com/(?:watch\?(?:[^#]*&)?v=|live/|embed/|shorts/))([A-Za-z0-9_-]{11})(?:[?&#/].*)?$~', $url, $m)) return $m[1];
   fail('رابط يوتيوب غير صحيح. انسخ رابط الفيديو كما هو من يوتيوب');
 }
+// إعدادات الموقع من لوحة التحكم (settings k = 'site'): تعريف الأستاذ وحساباته، إعلان الرئيسية، موعد الامتحان، فتح التسجيل
+const SOCS = ['whatsapp', 'telegram', 'instagram', 'tiktok', 'facebook', 'youtube'];
+function site_get(): array {
+  $v = json_decode((string) (row("SELECT v FROM settings WHERE k = 'site'")['v'] ?? ''), true);
+  return is_array($v) ? $v : [];
+}
+function site_clean(string $t, int $max): string { return mb_substr(trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $t)), 0, $max); }
 function new_session(int $uid): array {
+  if ((int) (row('SELECT blocked FROM users WHERE id = ?', [$uid])['blocked'] ?? 0)) fail(BLOCKED, 403);
   $t = bin2hex(random_bytes(32));
   q('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, datetime(\'now\', ?))', [hash('sha256', $t), $uid, '+' . SESSION_DAYS . ' days']);
   q('UPDATE users SET last_at = datetime(\'now\') WHERE id = ?', [$uid]);
@@ -377,6 +396,7 @@ function me(bool $required = true): ?array {
   $t = bearer(); $u = null;
   if ($t) $u = row('SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > datetime(\'now\')', [hash('sha256', $t)]);
   if (!$u && $required) fail('انتهت الجلسة، سجّل الدخول مرة أخرى', 401);
+  if ($u && (int) ($u['blocked'] ?? 0)) { $u = null; fail(BLOCKED, 403); }
   // آخر ظهور: يُحدَّث مرة كل عشر دقائق على الأكثر، لتعرف لوحة المالك من دخل اليوم
   if ($u) q("UPDATE users SET last_at = datetime('now') WHERE id = ? AND (last_at IS NULL OR last_at < datetime('now','-10 minutes'))", [$u['id']]);
   return $u;
@@ -642,6 +662,7 @@ try {
     case 'quick': { // تسجيل سريع لمن يصله الرابط: الاسم الثلاثي والمحافظة والمدرسة، وهاتف الطالب ورمزه السري (يدخل بهما من أي جهاز).
       // الضوابط: name_check، ثلاثة حسابات لكل جهاز في اليوم، أربعون لكل شبكة في الساعة (المدارس تسجّل من شبكة واحدة)،
       // والمدرسة الجديدة أو الجهاز الذي سجّل من قبل يُعلَّم للمراجعة عند الأستاذ (review). الفحوص: tools/tests/signup.test.js
+      if ((site_get()['signup'] ?? 'open') === 'closed') fail('التسجيل مغلق الآن. اسأل الأستاذ عن موعد فتحه');
       $name = name_check($s('name', 80));
       $area = $s('area', 40) ?: null;
       $gov = $s('gov', 30); if (!in_array($gov, GOVS, true)) fail('اختر محافظتك');
@@ -1403,6 +1424,55 @@ try {
       throttle('push:' . $me['id'], 30, 3600, 'أرسلت إشعارات كثيرة، انتظر قليلاً');  hit('push:' . $me['id']);
       [$ok, $bad] = push_send(push_subs_for($to === 'all' ? null : [$to]), ['title' => $t ?: 'كنز الفيزياء', 'body' => $b, 'url' => $url ?: '#/home', 'tag' => 'kanz-' . time()]);
       audit($me, 'push_send', "$to $ok/$bad $t"); out(['sent' => $ok, 'failed' => $bad]);
+    }
+    case 'site': { // للجميع: ما يظهر في التطبيق من إعدادات لوحة التحكم
+      $v = site_get();
+      out(['teacher' => $v['teacher'] ?? null, 'ann' => !empty($v['ann']['text']) ? $v['ann'] : null, 'examDate' => $v['examDate'] ?? '', 'signup' => $v['signup'] ?? 'open']);
+    }
+    case 'site_put': { // الأستاذ يحفظ الإعدادات؛ الحقل الغائب يبقى كما كان
+      owner(); $v = site_get();
+      if (isset($in['teacher']) && is_array($in['teacher'])) { $t = $in['teacher']; $L = is_array($t['links'] ?? null) ? $t['links'] : [];
+        $v['teacher'] = ['name' => site_clean((string) ($t['name'] ?? ''), 60), 'title' => site_clean((string) ($t['title'] ?? ''), 160), 'bio' => site_clean((string) ($t['bio'] ?? ''), 600), 'links' => []];
+        foreach (SOCS as $k) { $x = site_clean((string) ($L[$k] ?? ''), 120);
+          if ($x !== '' && preg_match('/^https?:/i', $x) && !preg_match('#^https://[^\s<>"]+$#i', $x)) fail('رابط ' . $k . ' غير صحيح');
+          $v['teacher']['links'][$k] = $x; } }
+      if (isset($in['ann'])) { $a = is_array($in['ann']) ? $in['ann'] : []; $tx = site_clean((string) ($a['text'] ?? ''), 300); $ln = site_clean((string) ($a['link'] ?? ''), 300);
+        if ($ln !== '' && !preg_match('#^(\#/[\w/~%.-]*|https://[^\s<>"]+)$#u', $ln)) fail('الرابط في الإعلان يبدأ بـ https:// أو #/');
+        $v['ann'] = $tx === '' ? null : ['text' => $tx, 'link' => $ln, 'at' => gmdate('Y-m-d H:i:s')]; }
+      if (isset($in['examDate'])) { $d = (string) $in['examDate'];
+        if ($d !== '' && (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) || !checkdate((int) substr($d, 5, 2), (int) substr($d, 8, 2), (int) substr($d, 0, 4)))) fail('التاريخ غير صحيح');
+        $v['examDate'] = $d; }
+      if (isset($in['signup'])) $v['signup'] = $in['signup'] === 'closed' ? 'closed' : 'open';
+      q("INSERT INTO settings (k, v) VALUES ('site', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", [json_encode($v, JSON_UNESCAPED_UNICODE)]);
+      out(['ok' => true]);
+    }
+    case 'u_info': { // تفاصيل طالب للأستاذ: بياناته وآخر محاولاته
+      owner(); $id = (int) ($in['user'] ?? 0);
+      $u = row("SELECT id, kind, name, phone, student_no, section, school, gov, area, src, created_at, last_at, blocked, flag FROM users WHERE id = ? AND kind <> 'teacher'", [$id]);
+      if (!$u) fail('الطالب غير موجود', 404); $u['blocked'] = (int) $u['blocked'];
+      $u['ref_name'] = row('SELECT x.name FROM users u JOIN users x ON x.id = u.ref_by WHERE u.id = ?', [$id])['name'] ?? null;
+      $u['invited'] = (int) row('SELECT count(*) n FROM users WHERE ref_by = ?', [$id])['n'];
+      out(['user' => $u, 'attempts' => rows('SELECT chapter, kind, score, total, created_at FROM attempts WHERE user_id = ? ORDER BY id DESC LIMIT 30', [$id]),
+        'devices' => (int) row('SELECT count(*) n FROM sessions WHERE user_id = ? AND expires_at > datetime(\'now\')', [$id])['n']]);
+    }
+    case 'u_admin': { // الأستاذ يدير حساب طالب: block / unblock / pin (رمز سري جديد) / del
+      $me = owner(); $id = (int) ($in['user'] ?? 0); $op = (string) ($in['op'] ?? '');
+      $u = row('SELECT * FROM users WHERE id = ?', [$id]); if (!$u) fail('الطالب غير موجود', 404);
+      if ($u['kind'] === 'teacher' || $id === (int) $me['id']) fail('لا يُدار حساب الأستاذ من هنا');
+      if ($op === 'block') { q('UPDATE users SET blocked = 1 WHERE id = ?', [$id]); q('DELETE FROM sessions WHERE user_id = ?', [$id]); audit($me, 'u_block', (string) $id); out(['ok' => true]); }
+      if ($op === 'unblock') { q('UPDATE users SET blocked = 0 WHERE id = ?', [$id]); audit($me, 'u_unblock', (string) $id); out(['ok' => true]); }
+      if ($op === 'pin') { if (!$u['phone']) fail('هذا الطالب يدخل من تطبيق الأمراء، ليس له رمز سري هنا');
+        $pin = (string) random_int(1000, 9999); q('UPDATE users SET pass = ? WHERE id = ?', [password_hash($pin, PASSWORD_DEFAULT), $id]);
+        q('DELETE FROM sessions WHERE user_id = ?', [$id]); audit($me, 'u_pin', (string) $id); out(['ok' => true, 'pin' => $pin]); }
+      if ($op === 'del') { $db = db(); $db->beginTransaction();
+        try {
+          q('UPDATE users SET ref_by = NULL WHERE ref_by = ?', [$id]);
+          foreach (['room_players' => 'user_id', 'rooms' => 'owner'] as $t => $c) if (row("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", [$t])) q("DELETE FROM $t WHERE $c = ?", [$id]);
+          q('UPDATE cards SET used_by = NULL WHERE used_by = ?', [$id]);
+          q('DELETE FROM users WHERE id = ?', [$id]); $db->commit();
+        } catch (Throwable $e) { $db->rollBack(); fail('تعذّر حذف الحساب: ' . $e->getMessage(), 500); }
+        audit($me, 'u_del', (string) $id); out(['ok' => true]); }
+      fail('عملية غير معروفة');
     }
     case 'msg_send': { // الطالب يراسل الأستاذ
       $me = me(); if (role($me) === 'owner') fail('الأستاذ يرد من لوحته'); $b = msg_body($in);

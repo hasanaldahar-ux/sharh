@@ -1033,3 +1033,16 @@ body.stagebg,body.solo.mz.stagebg{background:radial-gradient(ellipse at 50% -10%
 .act.paperc{border-color:#F5A623;background:#FFFBEE}
 .abt{flex-direction:column;text-align:center}.abt h1{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;color:#2E1065!important;font-size:1.6rem;display:block}
 .abt h1::after{display:none!important}
+/* لوحة التحكم (admin.test.js): شريط أقسام يلتف على الهاتف، قائمة الطلاب، إعلان الرئيسية */
+nav.adm{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+nav.adm a{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:10px;background:var(--pn2);color:var(--mute);border:1px solid var(--line);white-space:nowrap}
+nav.adm a.on{background:#2E1065;color:#fff;border-color:#F5A623;box-shadow:inset 0 -3px 0 #F5A623}
+.admh{margin-top:4px}
+.admf label{display:block;margin-bottom:10px}.admf input,.admf textarea{width:100%;box-sizing:border-box}
+.admf .tgl{display:flex;align-items:center;gap:10px;font-weight:700}.admf .tgl input{width:auto}
+.ul{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:60vh;overflow:auto}
+.ur{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--pn);color:var(--ink);font:inherit;cursor:pointer}
+.ur b{font-size:15px}.ud .acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ud .acts .btn{flex:1 1 auto}
+.btn.danger{color:#B91C1C;border-color:#B91C1C}.pinok{color:#15803D;font-size:17px}
+.ann{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#FFFBEE;border:1px solid #F5A623;border-inline-start:5px solid #F5A623;color:#2E1065;font-weight:700;text-decoration:none;line-height:1.6}
+[data-theme=dark] .ann{background:#2a2410;color:#FFE7B0}
