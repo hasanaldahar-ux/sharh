@@ -1985,6 +1985,7 @@
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
   async function pageToday(sub, arg) {
+    tdStop(); if (sub !== "ladder") document.body.classList.remove("stagebg");
     if (!canToday()) return go("#/home");
     await loadSrvRoster();
     if (sub === "roster") return pageRoster();
@@ -1995,6 +1996,8 @@
     const sec = (roster().sections || []).find((s) => s.name === T.section) || { name: T.section, students: [] };
     if (sub === "s") return pageTodayStudent(T, bank, pool, sec, +arg);
     if (sub === "results") return pageTodayResults(T, bank, sec);
+    if (sub === "duel") return pageTodayDuel(T, bank, pool, sec);
+    if (sub === "ladder") return pageTodayLadder(T, bank, pool, sec);
     return pageTodayBoard(T, bank, pool, sec);
   }
 
@@ -2009,14 +2012,17 @@
       ${R.sections.length ? `<div class="chips" id="secs">${R.sections.map((s) => `<button data-s="${esc(s.name)}">الشعبة ${esc(s.name)}<small>${ar(s.students.length)} طالباً</small></button>`).join("")}</div>` : `<p class="err">لم تُضف أسماء الطلاب بعد.</p>`}
       <p><a href="#/today/roster">✏️ أسماء الطلاب حسب الشعب</a></p>
       <h2>رابعاً: عدد الأسئلة لكل طالب</h2><div class="chips" id="per">${[1, 2, 3, 4, 5].map((n) => `<button data-n="${n}">${ar(n)}</button>`).join("")}</div>
+      <h2>خامساً: وقت التفكير لكل سؤال</h2><div class="chips" id="tmc">${[0, 20, 30, 45, 60].map((n) => `<button data-n="${n}">${n ? ar(n) + " ثانية" : "بلا عدّاد"}</button>`).join("")}</div>
       <label class="chk"><input type="checkbox" id="all"> تضمين الاشتقاقات والأنشطة</label>
       <p id="msg"></p><button class="btn block gold" id="go">ابدأ أسئلة اليوم</button>`;
     let section = prev && R.sections.some((s) => s.name === prev.section) ? prev.section : R.sections[0] && R.sections[0].name, per = prev ? prev.per : 3;
+    let tm = prev && prev.tm != null ? prev.tm : 30;
     $("#all").checked = !!(prev && prev.all);
     const mark = () => {
       view.querySelectorAll("#chs button").forEach((b) => b.classList.toggle("on", +b.dataset.ch === ch));
       view.querySelectorAll("#secs button").forEach((b) => b.classList.toggle("on", b.dataset.s === section));
       view.querySelectorAll("#per button").forEach((b) => b.classList.toggle("on", +b.dataset.n === per));
+      view.querySelectorAll("#tmc button").forEach((b) => b.classList.toggle("on", +b.dataset.n === tm));
     };
     async function topics() {
       const bank = await A.bank(ch), all = $("#all").checked;
@@ -2027,13 +2033,14 @@
     $("#chs").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (+b.dataset.ch !== ch) sel.clear(); ch = +b.dataset.ch; mark(); topics(); };
     if ($("#secs")) $("#secs").onclick = (e) => { const b = e.target.closest("button"); if (b) { section = b.dataset.s; mark(); } };
     $("#per").onclick = (e) => { const b = e.target.closest("button"); if (b) { per = +b.dataset.n; mark(); } };
+    $("#tmc").onclick = (e) => { const b = e.target.closest("button"); if (b) { tm = +b.dataset.n; mark(); } };
     $("#all").onchange = topics;
     mark(); await topics();
     $("#go").onclick = () => {
       if (!sel.size) return ($("#msg").innerHTML = '<span class="err">اختر موضوعاً واحداً على الأقل.</span>');
       if (!section) return ($("#msg").innerHTML = '<span class="err">أضف أسماء الطلاب أولاً.</span>');
       const keep = prev && prev.ch === ch && prev.section === section && prev.date === new Date().toDateString();
-      saveJ(TK, { date: new Date().toDateString(), ch, topics: [...sel], section, per, all: $("#all").checked, used: keep ? prev.used : [], res: keep ? prev.res : {} });
+      saveJ(TK, { date: new Date().toDateString(), ch, topics: [...sel], section, per, tm, all: $("#all").checked, used: keep ? prev.used : [], res: keep ? prev.res : {}, duels: keep ? prev.duels || [] : [], ladders: keep ? prev.ladders || [] : [], duelPrev: prev && prev.duelPrev });
       go("#/today");
     };
   }
@@ -2053,17 +2060,154 @@
     };
   }
 
-  const stat = (r) => { if (!r || r.absent) return null; const m = r.set.map((id) => r.marks[id]).filter((v) => v === 0 || v === 1); return { done: m.length, ok: m.filter((v) => v === 1).length, total: r.set.length }; };
+  /* ---------- مؤثرات «أسئلة اليوم»: أصوات وموسيقى تُولَّد في المتصفح (Web Audio) فتعمل بلا إنترنت ولا ملفات ---------- */
+  // كلها من تأليف المنصة: تصفيق (نقرات ضجيج مرشَّحة لعشرين مصفقاً)، نغمات قصيرة، ولحن حماسي للسُّلَّم يتصاعد مع الدرجة.
+  const FX = (() => {
+    let ac = null, out = null, nb = null, loop = null, sus = null;
+    const on = () => localStorage.getItem("plat-fx") !== "off";
+    const ctx = () => {
+      if (!on()) return null;
+      if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); out = ac.createDynamicsCompressor(); out.connect(ac.destination); }
+      if (ac.state === "suspended") ac.resume(); return ac;
+    };
+    const noise = () => { if (!nb) { const n = ac.sampleRate * 2; nb = ac.createBuffer(1, n, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; } return nb; };
+    function env(t, a, peak, d, dest) { const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); g.connect(dest || out); return g; }
+    function tone(f, t, d, o = {}) {
+      const s = ac.createOscillator(); s.type = o.type || "sine"; s.frequency.setValueAtTime(f, t); if (o.f2) s.frequency.exponentialRampToValueAtTime(o.f2, t + d);
+      let dest = env(t, o.a || 0.01, o.vol || 0.2, d, o.dest);
+      if (o.lp) { const fl = ac.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = o.lp; fl.connect(dest); dest = fl; }
+      s.connect(dest); s.start(t); s.stop(t + d + 0.05);
+    }
+    function burst(t, d, vol, type, f, q, dest) { const s = ac.createBufferSource(); s.buffer = noise(); const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q || 1; s.connect(fl); fl.connect(env(t, 0.002, vol, d, dest)); s.start(t, Math.random() * 1.5); s.stop(t + d + 0.05); }
+    function applause(sec, vol) { // عشرون مصفقاً، لكلٍّ إيقاعه، مع هدير خفيف يعلو ثم يخفت
+      const c = ctx(); if (!c) return; const t0 = c.currentTime + 0.02, people = sec > 3 ? 26 : 18;
+      for (let p = 0; p < people; p++) { const rate = 3.6 + Math.random() * 2.2, f = 900 + Math.random() * 1700; let t = t0 + Math.random() * 0.25;
+        while (t < t0 + sec) { const k = t - t0, shape = Math.min(1, k / 0.25) * Math.min(1, (t0 + sec - t) / (sec * 0.45)); if (shape > 0.02) burst(t, 0.035 + Math.random() * 0.03, vol * shape * (0.5 + Math.random() * 0.5) * 0.5, "bandpass", f, 1.2); t += (1 / rate) * (0.85 + Math.random() * 0.3); } }
+      burst(t0, sec, vol * 0.12, "bandpass", 1400, 0.6);
+    }
+    const NOTE = (n) => 440 * Math.pow(2, (n - 69) / 12);
+    function fanfare(big) { const c = ctx(); if (!c) return; const t = c.currentTime + 0.02, seq = big ? [60, 64, 67, 72, 67, 72, 76] : [67, 72, 76], st = big ? 0.13 : 0.1;
+      seq.forEach((n, i) => { tone(NOTE(n), t + i * st, 0.22, { type: "sawtooth", vol: 0.09, lp: 2600 }); tone(NOTE(n + 12), t + i * st, 0.2, { type: "triangle", vol: 0.05 }); });
+      const e = t + seq.length * st; [72, 76, 79, 84].forEach((n) => tone(NOTE(n), e, big ? 1.4 : 0.7, { type: "sawtooth", vol: 0.06, lp: 3000, a: 0.03 }));
+    }
+    function kick(t, vol) { tone(150, t, 0.28, { f2: 42, vol: vol || 0.5 }); }
+    // اللحن الحماسي: أربعة أوتار صغيرة (i–VI–iv–V) بنبض جهير وأرپيج سريع وصنج؛ يزداد سرعة وانفتاحاً مع درجة السلم
+    const CH = [[57, 60, 64], [53, 57, 60], [50, 53, 57], [52, 56, 59]];
+    function music(level) {
+      stop(); const c = ctx(); if (!c) return; const g = c.createGain(); g.gain.value = 0.0001; g.gain.exponentialRampToValueAtTime(0.9, c.currentTime + 0.8); g.connect(out);
+      const bpm = 104 + (level || 0) * 4, beat = 60 / bpm, lp = 900 + (level || 0) * 260; let next = c.currentTime + 0.05, step = 0;
+      const tick = () => { while (next < c.currentTime + 0.25) { const bar = Math.floor(step / 16) % 4, s16 = step % 16, chd = CH[bar];
+          if (s16 % 4 === 0) { kick(next, 0.32); tone(NOTE(chd[0] - 24), next, beat * 0.9, { type: "sawtooth", vol: 0.07, lp: 300, dest: g }); }
+          if (s16 === 0) chd.forEach((n) => tone(NOTE(n), next, beat * 3.9, { type: "sawtooth", vol: 0.025, lp, a: 0.15, dest: g }));
+          tone(NOTE(chd[s16 % 3] + 12 + (s16 > 11 ? 12 : 0)), next, beat * 0.22, { type: "triangle", vol: 0.035, dest: g });
+          if (s16 % 2 === 1) burst(next, 0.03, 0.05, "highpass", 7000, 0.7, g);
+          next += beat / 4; step++; } };
+      tick(); loop = { iv: setInterval(tick, 90), g };
+    }
+    function suspense() { // «جوابي نهائي»: نبض قلب ونغمة صاعدة حتى يُكشف الجواب
+      stop(); const c = ctx(); if (!c) return; const g = c.createGain(); g.gain.value = 1; g.connect(out); let t = c.currentTime + 0.05;
+      const s = c.createOscillator(); s.type = "sawtooth"; s.frequency.setValueAtTime(110, t); s.frequency.exponentialRampToValueAtTime(330, t + 6); const fl = c.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 700; const sg = c.createGain(); sg.gain.setValueAtTime(0.0001, t); sg.gain.exponentialRampToValueAtTime(0.05, t + 1); s.connect(fl); fl.connect(sg); sg.connect(g); s.start(t);
+      let n = t; const beat = () => { while (n < c.currentTime + 0.4) { kick(n, 0.55); kick(n + 0.18, 0.35); n += 0.75; } }; beat();
+      sus = { iv: setInterval(beat, 150), s, g };
+    }
+    function stop() {
+      [loop, sus].forEach((x) => { if (!x) return; clearInterval(x.iv); try { const t = ac.currentTime; x.g.gain.cancelScheduledValues(t); x.g.gain.setValueAtTime(x.g.gain.value, t); x.g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25); if (x.s) x.s.stop(t + 0.3); } catch (e) {} });
+      loop = sus = null;
+    }
+    const API = {
+      on, stop, music, suspense,
+      toggle() { const v = !on(); localStorage.setItem("plat-fx", v ? "on" : "off"); if (!v) stop(); return v; },
+      clap() { applause(2.4, 0.55); },
+      half() { applause(1.1, 0.3); },
+      bigClap() { applause(4.2, 0.7); fanfare(true); },
+      win() { fanfare(false); applause(2.8, 0.6); },
+      help() { const c = ctx(); if (c) { const t = c.currentTime; tone(NOTE(76), t, 0.25, { type: "triangle", vol: 0.12 }); tone(NOTE(81), t + 0.12, 0.35, { type: "triangle", vol: 0.12 }); } },
+      wrong() { const c = ctx(); if (c) { const t = c.currentTime; tone(NOTE(64), t, 0.22, { type: "triangle", vol: 0.13 }); tone(NOTE(60), t + 0.2, 0.4, { type: "triangle", vol: 0.13 }); } },
+      lose() { const c = ctx(); if (c) { const t = c.currentTime; [62, 61, 60, 59].forEach((n, i) => tone(NOTE(n), t + i * 0.32, i === 3 ? 0.9 : 0.3, { type: "sawtooth", vol: 0.08, lp: 900 })); } },
+      tick(last) { const c = ctx(); if (c) tone(last ? 1320 : 990, c.currentTime, 0.06, { type: "square", vol: 0.04, lp: 3000 }); },
+      timeUp() { const c = ctx(); if (c) { const t = c.currentTime; tone(220, t, 0.5, { type: "square", vol: 0.05, lp: 900 }); } },
+      roll(n) { const c = ctx(); if (c) burst(c.currentTime, 0.04, 0.35, "bandpass", 2600 + Math.random() * 1500, 2); },
+      pickd() { const c = ctx(); if (c) { const t = c.currentTime; burst(t, 0.5, 0.2, "bandpass", 1200, 0.8); [72, 79, 84].forEach((n, i) => tone(NOTE(n), t + 0.05 + i * 0.07, 0.4, { type: "triangle", vol: 0.1 })); } },
+      sting() { const c = ctx(); if (c) { const t = c.currentTime; burst(t, 0.45, 0.12, "bandpass", 800, 0.5); tone(NOTE(57), t, 0.5, { type: "sawtooth", vol: 0.06, lp: 1400 }); tone(NOTE(64), t + 0.08, 0.5, { type: "sawtooth", vol: 0.05, lp: 1400 }); } },
+      up() { const c = ctx(); if (c) { const t = c.currentTime; [60, 64, 67, 72, 76].forEach((n, i) => tone(NOTE(n), t + i * 0.06, 0.18, { type: "triangle", vol: 0.1 })); } },
+    };
+    return API;
+  })();
+  const fxBtn = () => `<button class="btn ghost fxm" id="fxm" title="الأصوات">${FX.on() ? "🔊" : "🔇"}</button>`;
+  function fxWire() { const b = $("#fxm"); if (b) b.onclick = () => { b.textContent = FX.toggle() ? "🔊" : "🔇"; }; }
+  // كل ما يعمل في الخلفية (عدّاد، موسيقى) يتوقف عند مغادرة الشاشة
+  let tdTimers = [];
+  function tdStop() { tdTimers.forEach((h) => clearInterval(h)); tdTimers = []; FX.stop(); }
+  addEventListener("hashchange", tdStop);
+
+  function confetti(n) {
+    const box = document.createElement("div"); box.className = "fxconf"; const C = ["#F5A623", "#7C3AED", "#15803D", "#E11D48", "#0E7490", "#FFD06B", "#fff"];
+    for (let i = 0; i < (n || 140); i++) { const p = document.createElement("i"); p.style.cssText = `left:${Math.random() * 100}%;background:${C[i % C.length]};animation-delay:${Math.random() * 0.7}s;animation-duration:${2.2 + Math.random() * 1.8}s;--dx:${(Math.random() - 0.5) * 260}px;--r:${Math.random() * 720}deg;width:${6 + Math.random() * 8}px;height:${8 + Math.random() * 10}px`; box.appendChild(p); }
+    document.body.appendChild(box); setTimeout(() => box.remove(), 4800);
+  }
+  // النرد: مكعب يتدحرج وأسماء الطلاب تمر أمامه وتتباطأ حتى تقف على المختار. لمسة على الشاشة تختصر الحركة
+  const PIPS = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
+  const FACE_ROT = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
+  function rollDice(names, chosen, title) {
+    return new Promise((res) => {
+      const face = (k) => `<div class="df f${k}">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((p) => `<span${PIPS[k].includes(p) ? ' class="on"' : ""}></span>`).join("")}</div>`;
+      const ov = document.createElement("div"); ov.className = "diceov";
+      ov.innerHTML = `<div class="dicebox"><p class="dtitle">${esc(title || "🎲 من سيُجيب؟")}</p><div class="dscene"><div class="cube">${[1, 2, 3, 4, 5, 6].map(face).join("")}</div></div><div class="dname"><b>…</b></div><p class="small dskip">المس الشاشة لإظهار الاسم فوراً</p></div>`;
+      document.body.appendChild(ov);
+      const cube = ov.querySelector(".cube"), nm = ov.querySelector(".dname b"), end = 1 + Math.floor(Math.random() * 6), [ex, ey] = FACE_ROT[end];
+      const tx = ex + 360 * (3 + Math.floor(Math.random() * 2)), ty = ey + 360 * (4 + Math.floor(Math.random() * 2)), T0 = performance.now(), DUR = 2600;
+      let last = 0, done = false, raf = 0;
+      const finish = () => {
+        if (done) return; done = true; cancelAnimationFrame(raf); cube.style.transform = `rotateX(${tx}deg) rotateY(${ty}deg)`;
+        nm.textContent = chosen; ov.classList.add("got"); FX.pickd();
+        setTimeout(() => { ov.classList.add("out"); setTimeout(() => { ov.remove(); res(); }, 350); }, 1300);
+      };
+      const frame = (now) => {
+        const k = Math.min(1, (now - T0) / DUR), e = 1 - Math.pow(1 - k, 3);
+        cube.style.transform = `translateY(${-Math.abs(Math.sin(k * Math.PI * 3)) * 40 * (1 - k)}px) rotateX(${tx * e}deg) rotateY(${ty * e}deg)`;
+        const gap = 60 + 380 * k * k; if (now - last > gap && k < 0.97) { last = now; nm.textContent = names.length ? pick(names) : chosen; FX.roll(); }
+        if (k < 1) raf = requestAnimationFrame(frame); else finish();
+      };
+      raf = requestAnimationFrame(frame); ov.onclick = finish;
+    });
+  }
+  // عدّاد التفكير: حلقة تنقص، دقات في آخر عشر ثوانٍ، ثم يواصل العدّ بالأحمر (+ث) فيُعرف كم تأخر الطالب
+  function thinkTimer(el, secs, onT) {
+    if (!el || !secs) return { el: () => 0, stop() {} };
+    const R = 26, L = 2 * Math.PI * R; let t0 = Date.now(), run = true, beeped = -1, up = false;
+    el.innerHTML = `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${R}" class="tb"/><circle cx="32" cy="32" r="${R}" class="tf" stroke-dasharray="${L}"/></svg><b></b>`;
+    const f = el.querySelector(".tf"), b = el.querySelector("b");
+    const draw = () => { if (!run) return; const s = (Date.now() - t0) / 1000, left = secs - s;
+      if (left > 0) { f.style.strokeDashoffset = String(L * (1 - left / secs)); b.textContent = ar(Math.ceil(left)); el.classList.toggle("warn", left <= 10); const w = Math.ceil(left); if (left <= 10 && w !== beeped) { beeped = w; FX.tick(w <= 3); } }
+      else { if (!up) { up = true; el.classList.add("over"); FX.timeUp(); if (onT) onT(); } f.style.strokeDashoffset = "0"; b.textContent = "+" + ar(Math.floor(-left)); } };
+    draw(); const h = setInterval(draw, 200); tdTimers.push(h);
+    el.title = "المس لإعادة العدّ"; el.onclick = () => { t0 = Date.now(); up = false; beeped = -1; el.classList.remove("over", "warn"); run = true; draw(); };
+    return { el: () => Math.round((Date.now() - t0) / 1000), stop() { run = false; clearInterval(h); el.classList.add("paused"); } };
+  }
+  // درجات التقييم: كامل، نصف جواب، بمساعدة (تلميح من الأستاذ)، لم يعرف
+  const GR = [{ v: 1, k: "full", t: "✓ كامل" }, { v: 0.5, k: "half", t: "½ نصف جواب" }, { v: 0.25, k: "help", t: "💡 بمساعدة" }, { v: 0, k: "none", t: "✗ لم يعرف" }];
+  const grSym = (m) => (m === 1 ? "✓" : m === 0.5 ? "½" : m === 0.25 ? "💡" : m === 0 ? "✗" : "•");
+  const fr = (x) => ar(String(Math.round(x * 100) / 100).replace(".", "٫"));
+  const isM = (v) => typeof v === "number" && v >= 0 && v <= 1;
+  const stat = (r) => { if (!r || r.absent) return null; const m = r.set.map((id) => r.marks[id]).filter(isM); return { done: m.length, ok: m.reduce((a, v) => a + v, 0), total: r.set.length }; };
+  const leftOf = (T, sec) => sec.students.map((n, i) => i).filter((i) => { const r = T.res[sec.students[i]]; return !r || (!r.absent && !Object.keys(r.marks).length); });
+  async function diceTo(T, sec, title) { const left = leftOf(T, sec); if (!left.length) return go("#/today/results"); const i = pick(left); await rollDice(left.map((k) => sec.students[k]), sec.students[i], title); go("#/today/s/" + i); }
+  const qCard = (q, bank, show) => { const t = q && bank.topics.find((x) => x.num === q.t);
+    return `<div class="tq qc"${tcS(q.tag)}><div class="tmeta">${tagH(q.tag)}${t ? `<span class="small mute"><bdi dir="ltr">${ar(t.num)}</bdi> ${esc(t.title)}</span>` : ""}${wzH(q.src)}</div>
+      <div class="qq">${esc(q.q)}</div>${figHtml(q, "fig")}${q.o ? `<div class="mz qo">${q.o}</div>` : ""}<div class="mz ansz"${show ? "" : " hidden"}>${q.a}${figHtml(q, "afig")}</div></div>`; };
 
   function pageTodayBoard(T, bank, pool, sec) {
     const tl = T.topics.map((n) => { const t = bank.topics.find((x) => x.num === n); return t ? `<bdi dir="ltr">${ar(t.num)}</bdi> ` + esc(t.title) : esc(n); }).join(" ، ");
-    const fresh = (n) => { const r = T.res[n]; return !r || (!r.absent && !Object.keys(r.marks).length); };
-    const left = sec.students.map((n, i) => i).filter((i) => fresh(sec.students[i]));
-    view.innerHTML = `<div class="tbar"><div><h1>🎯 أسئلة اليوم · الشعبة ${esc(sec.name)}</h1><p class="mute">${chN(T.ch)}: ${tl} · ${ar(T.per)} أسئلة لكل طالب · ${ar(pool.length)} سؤالاً في البنك</p></div>
-      <div class="row0"><button class="btn gold" id="rnd" ${left.length ? "" : "disabled"}>🎲 طالب عشوائي</button><a class="btn ghost" href="#/today/results">📊 النتائج</a><a class="btn ghost" href="#/today/setup">⚙️ تغيير</a></div></div>
+    const left = leftOf(T, sec);
+    view.innerHTML = `<div class="tbar"><div><h1>🎯 أسئلة اليوم · الشعبة ${esc(sec.name)}</h1><p class="mute">${chN(T.ch)}: ${tl} · ${ar(T.per)} أسئلة لكل طالب · ${ar(pool.length)} سؤالاً في البنك${T.tm ? " · ⏱ " + ar(T.tm) + " ثانية للتفكير" : ""}</p></div>
+      <div class="row0"><a class="btn ghost" href="#/today/results">📊 النتائج</a><a class="btn ghost" href="#/today/setup">⚙️ تغيير</a>${fxBtn()}</div></div>
+      <div class="tmodes"><button class="tmode m1" id="rnd" ${left.length ? "" : "disabled"}><b>🎲</b><span>طالب عشوائي<small>النرد يختار من لم يُسأل بعد (${ar(left.length)})</small></span></button>
+        <a class="tmode m2" href="#/today/duel"><b>⚔️</b><span>تحدي فريقين<small>طالبان أو مجموعتان، سؤال السرعة أو بالتناوب</small></span></a>
+        <a class="tmode m3" href="#/today/ladder"><b>🏆</b><span>سُلَّم التحدي<small>عشر درجات تصعب، ومساعدات وموسيقى</small></span></a></div>
       ${sec.students.length ? `<div class="studs">${sec.students.map((n, i) => { const s = stat(T.res[n]), ab = T.res[n] && T.res[n].absent;
-        return `<a href="#/today/s/${i}" class="stud${ab ? " ab" : s && s.done ? (s.done === s.total ? (s.ok * 2 >= s.total ? " good" : " bad") : " part") : ""}"><b>${esc(n)}</b><small>${ab ? "غائب" : s && s.done ? ar(s.ok) + " / " + ar(s.total) : "لم يُسأل"}</small></a>`; }).join("")}</div>` : `<p class="err">لا أسماء في هذه الشعبة. <a href="#/today/roster">أضف الأسماء</a></p>`}`;
-    $("#rnd").onclick = () => go("#/today/s/" + pick(left));
+        return `<a href="#/today/s/${i}" class="stud${ab ? " ab" : s && s.done ? (s.done === s.total ? (s.ok * 2 >= s.total ? " good" : " bad") : " part") : ""}"><b>${esc(n)}</b><small>${ab ? "غائب" : s && s.done ? fr(s.ok) + " / " + ar(s.total) : "لم يُسأل"}</small></a>`; }).join("")}</div>` : `<p class="err">لا أسماء في هذه الشعبة. <a href="#/today/roster">أضف الأسماء</a></p>`}`;
+    fxWire();
+    $("#rnd").onclick = () => diceTo(T, sec);
   }
 
   function pageTodayStudent(T, bank, pool, sec, i) {
@@ -2072,40 +2216,187 @@
     const draw = (exclude) => { const fresh = pool.filter((q) => !T.used.includes(q.id) && !exclude.includes(q.id)); const from = fresh.length ? fresh : pool.filter((q) => !exclude.includes(q.id)); if (!from.length) return null; const q = pick(from); T.used.push(q.id); return q.id; };
     let r = T.res[name];
     if (!r || !r.set.length) { r = T.res[name] = { set: [], marks: {} }; for (let k = 0; k < T.per; k++) { const id = draw(r.set); if (id) r.set.push(id); } saveJ(TK, T); }
+    r.tm = r.tm || {};
     let cur = r.set.findIndex((id) => r.marks[id] == null); if (cur < 0) cur = 0;
-    let show = false;
-    function draw1() {
-      const s = stat(r), id = r.set[cur], q = byId[id];
-      const t = q && bank.topics.find((x) => x.num === q.t);
-      view.innerHTML = `<div class="tbar"><div><h1 class="sname">👤 ${esc(name)}</h1><p class="mute">الشعبة ${esc(sec.name)} · السؤال ${ar(cur + 1)} من ${ar(r.set.length)} · الدرجة ${ar(s.ok)} / ${ar(s.total)}</p></div>
-        <div class="row0"><a class="btn ghost" href="#/today">→ الطلاب</a></div></div>
-        <div class="dots">${r.set.map((x, k) => `<button data-k="${k}" class="${r.marks[x] === 1 ? "ok" : r.marks[x] === 0 ? "no" : ""}${k === cur ? " cur" : ""}">${ar(k + 1)}</button>`).join("")}</div>
-        ${q ? `<div class="tq qc"${tcS(q.tag)}><div class="tmeta">${tagH(q.tag)}${t ? `<span class="small mute">${`<bdi dir="ltr">${ar(t.num)}</bdi>`} ${esc(t.title)}</span>` : ""}${wzH(q.src)}</div>
-          <div class="qq">${esc(q.q)}</div>${figHtml(q, "fig")}${q.o ? `<div class="mz qo">${q.o}</div>` : ""}
-          <div class="mz ansz"${show ? "" : " hidden"}>${q.a}${figHtml(q, "afig")}</div></div>
-        <div class="judge"><button class="yes${r.marks[id] === 1 ? " on" : ""}" id="yes">✓ صح</button><button class="no${r.marks[id] === 0 ? " on" : ""}" id="no">✗ خطأ</button></div>
+    let show = false, clock = null;
+    function draw1(celebrate) {
+      tdStop();
+      const s = stat(r), id = r.set[cur], q = byId[id], m = r.marks[id];
+      view.innerHTML = `<div class="tbar"><div><h1 class="sname">👤 ${esc(name)}</h1><p class="mute">الشعبة ${esc(sec.name)} · السؤال ${ar(cur + 1)} من ${ar(r.set.length)} · الدرجة ${fr(s.ok)} / ${ar(s.total)}</p></div>
+        <div class="row0"><a class="btn ghost" href="#/today">→ الطلاب</a>${fxBtn()}</div></div>
+        <div class="dotsrow"><div class="dots">${r.set.map((x, k) => { const v = r.marks[x]; return `<button data-k="${k}" class="${v === 1 ? "ok" : v === 0 ? "no" : isM(v) ? "hf" : ""}${k === cur ? " cur" : ""}">${isM(v) ? grSym(v) : ar(k + 1)}</button>`; }).join("")}</div>${q && T.tm && m == null ? '<div class="tmr" id="tmr"></div>' : ""}</div>
+        ${q ? `${qCard(q, bank, show)}
+        <div class="judge j4">${GR.map((g) => `<button class="${g.k}${m === g.v ? " on" : ""}" data-v="${g.v}">${g.t}</button>`).join("")}</div>
         <div class="row0 mid"><button class="btn ghost" id="sh">${show ? "إخفاء الجواب" : "👁 إظهار الجواب"}</button><button class="btn ghost" id="sw">🔁 سؤال آخر</button><button class="btn ghost" id="ab">🚫 غائب</button></div>` : `<p class="err">لا توجد أسئلة كافية في المواضيع المختارة.</p>`}
-        ${s.done === s.total ? `<div class="card res"><div class="big">${ar(s.ok)} / ${ar(s.total)}</div><p>${s.ok === s.total ? "ممتاز 👏" : s.ok * 2 >= s.total ? "جيد" : "يحتاج مراجعة"}</p><button class="btn gold" id="nx">🎲 الطالب التالي</button> <a class="btn ghost" href="#/today">الطلاب</a></div>` : ""}`;
+        ${s.done === s.total ? `<div class="card res"><div class="big">${fr(s.ok)} / ${ar(s.total)}</div><p>${s.ok === s.total ? "ممتاز 👏" : s.ok * 2 >= s.total ? "جيد" : "يحتاج مراجعة"}</p><button class="btn gold" id="nx">🎲 الطالب التالي</button> <a class="btn ghost" href="#/today">الطلاب</a></div>` : ""}`;
+      fxWire();
       view.querySelector(".dots").onclick = (e) => { const b = e.target.closest("button"); if (b) { cur = +b.dataset.k; show = false; draw1(); } };
+      if (celebrate) { if (celebrate === "all") { FX.bigClap(); confetti(); } else if (celebrate === 1) FX.clap(); else if (celebrate === 0.5) FX.half(); else if (celebrate === 0.25) FX.help(); else FX.wrong(); }
+      const nx = $("#nx"); if (nx) nx.onclick = () => diceTo(T, sec, "🎲 الطالب التالي");
       if (!q) return;
-      const markIt = (v) => { r.marks[id] = v; delete r.absent; saveJ(TK, T); const nxt = r.set.findIndex((x) => r.marks[x] == null); if (nxt >= 0) { cur = nxt; show = false; } draw1(); };
-      $("#yes").onclick = () => markIt(1); $("#no").onclick = () => markIt(0);
-      $("#sh").onclick = () => { show = !show; draw1(); };
-      $("#sw").onclick = () => { const nid = draw(r.set); if (!nid) return toast("لا يوجد سؤال آخر في هذه المواضيع"); delete r.marks[id]; r.set[cur] = nid; show = false; saveJ(TK, T); draw1(); };
+      clock = thinkTimer($("#tmr"), m == null ? T.tm : 0);
+      const markIt = (v) => { if (r.marks[id] == null) r.tm[id] = clock.el(); r.marks[id] = v; delete r.absent; saveJ(TK, T); const nxt = r.set.findIndex((x) => r.marks[x] == null); if (nxt >= 0) { cur = nxt; show = false; }
+        const st = stat(r); draw1(st.done === st.total && st.ok === st.total ? "all" : v); };
+      view.querySelectorAll(".judge button").forEach((b) => (b.onclick = () => markIt(+b.dataset.v)));
+      $("#sh").onclick = () => { show = !show; const a = view.querySelector(".ansz"); a.hidden = !show; $("#sh").textContent = show ? "إخفاء الجواب" : "👁 إظهار الجواب"; };
+      $("#sw").onclick = () => { const nid = draw(r.set); if (!nid) return toast("لا يوجد سؤال آخر في هذه المواضيع"); delete r.marks[id]; delete r.tm[id]; r.set[cur] = nid; show = false; saveJ(TK, T); draw1(); };
       $("#ab").onclick = () => { T.res[name] = { set: [], marks: {}, absent: true }; saveJ(TK, T); go("#/today"); };
-      const nx = $("#nx"); if (nx) nx.onclick = () => { const left = sec.students.map((n, k) => k).filter((k) => { const x = T.res[sec.students[k]]; return !x || (!x.absent && !Object.keys(x.marks).length); }); if (!left.length) return go("#/today/results"); go("#/today/s/" + pick(left)); };
     }
     draw1();
+  }
+
+  /* ---------- تحدي فريقين: طالبان أو مجموعتان، سؤال السرعة (من يرفع يده أولاً) أو بالتناوب، والسؤال الأخير بنقطتين ---------- */
+  function pageTodayDuel(T, bank, pool, sec) {
+    tdStop();
+    const P = T.duelPrev || {}; let kind = P.kind || "groups", style = P.style || "fast", n = P.n || 7, A1 = P.a || "", B1 = P.b || "";
+    const names = sec.students;
+    const sel = (id, v) => `<select id="${id}"><option value="">— اختر —</option>${names.map((x) => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join("")}</select>`;
+    function form() {
+      view.innerHTML = `<div class="tbar"><div><h1>⚔️ تحدي فريقين</h1><p class="mute">${chN(T.ch)} · أسئلة من المواضيع المختارة</p></div><div class="row0"><a class="btn ghost" href="#/today">→ الطلاب</a>${fxBtn()}</div></div>
+        <div class="card"><h2>من يتنافس؟</h2><div class="seg" id="dk"><a href="#" data-v="groups">👥 مجموعتان</a><a href="#" data-v="two">🧑‍🤝‍🧑 طالبان</a></div>
+          <div class="dteams">${kind === "groups" ? `<label class="tA">الفريق الأول<input id="na" value="${esc(A1 && !names.includes(A1) ? A1 : "الفريق البنفسجي")}"></label><label class="tB">الفريق الثاني<input id="nb" value="${esc(B1 && !names.includes(B1) ? B1 : "الفريق الذهبي")}"></label>`
+            : `<label class="tA">الطالب الأول ${sel("na", names.includes(A1) ? A1 : "")}<button class="btn ghost" id="ra" type="button">🎲</button></label><label class="tB">الطالب الثاني ${sel("nb", names.includes(B1) ? B1 : "")}<button class="btn ghost" id="rb" type="button">🎲</button></label>`}</div>
+          <h2>طريقة اللعب</h2><div class="seg" id="ds"><a href="#" data-v="fast">⚡ سؤال السرعة: من يرفع يده أولاً</a><a href="#" data-v="turn">🔁 بالتناوب</a></div>
+          <h2>عدد الأسئلة</h2><div class="chips" id="dn">${[5, 7, 10].map((x) => `<button data-n="${x}">${ar(x)}</button>`).join("")}</div>
+          <p class="small mute">الجواب الكامل نقطة، ونصف الجواب نصف نقطة، والسؤال الأخير بنقطتين. إن أخطأ فريق انتقل السؤال إلى الآخر.</p>
+          <p id="msg"></p><button class="btn gold block" id="go">ابدأ التحدي</button></div>`;
+      fxWire();
+      view.querySelectorAll("#dk a").forEach((a) => a.classList.toggle("on", a.dataset.v === kind));
+      view.querySelectorAll("#ds a").forEach((a) => a.classList.toggle("on", a.dataset.v === style));
+      view.querySelectorAll("#dn button").forEach((b) => b.classList.toggle("on", +b.dataset.n === n));
+      $("#dk").onclick = (e) => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); kind = a.dataset.v; A1 = B1 = ""; form(); };
+      $("#ds").onclick = (e) => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); style = a.dataset.v; view.querySelectorAll("#ds a").forEach((x) => x.classList.toggle("on", x === a)); };
+      $("#dn").onclick = (e) => { const b = e.target.closest("button"); if (b) { n = +b.dataset.n; view.querySelectorAll("#dn button").forEach((x) => x.classList.toggle("on", x === b)); } };
+      const rd = (me, other) => async () => { const o = $(other).value, from = names.filter((x) => x !== o); if (!from.length) return; const c = pick(from); await rollDice(from, c, "🎲 من يدخل التحدي؟"); $(me).value = c; };
+      if ($("#ra")) { $("#ra").onclick = rd("#na", "#nb"); $("#rb").onclick = rd("#nb", "#na"); }
+      $("#go").onclick = () => { const a = $("#na").value.trim(), b = $("#nb").value.trim();
+        if (!a || !b || a === b) return ($("#msg").innerHTML = '<span class="err">اختر متنافسَين مختلفين.</span>');
+        if (!pool.length) return ($("#msg").innerHTML = '<span class="err">لا أسئلة في المواضيع المختارة.</span>');
+        T.duelPrev = { kind, style, n, a, b }; saveJ(TK, T); play({ a, b, style, n, sa: 0, sb: 0, k: 0, used: [] }); };
+    }
+    function play(G) {
+      const byId = Object.fromEntries(bank.qs.map((q) => [q.id, q]));
+      const nextQ = () => { const fresh = pool.filter((q) => !G.used.includes(q.id) && !T.used.includes(q.id)); const from = fresh.length ? fresh : pool.filter((q) => !G.used.includes(q.id)); const q = pick(from.length ? from : pool); G.used.push(q.id); T.used.push(q.id); return q.id; };
+      let qid = nextQ(), turn = null, tried = [], show = false, clock = null, done = false;
+      if (G.style === "turn") turn = G.k % 2 ? "b" : "a";
+      FX.sting();
+      function draw() {
+        tdStop();
+        const q = byId[qid], last = G.k === G.n - 1, pts = last ? 2 : 1, tot = G.sa + G.sb, pa = tot ? (100 * G.sa) / tot : 50, other = turn === "a" ? "b" : "a";
+        view.innerHTML = `<div class="duel"><div class="dbar"><div class="dt tA${turn === "a" ? " now" : ""}"><b>${esc(G.a)}</b><span>${fr(G.sa)}</span></div>
+            <div class="dmid"><small>السؤال ${ar(G.k + 1)} من ${ar(G.n)}${last ? " · ⭐ بنقطتين" : ""}</small><div class="tug"><i style="width:${pa}%"></i></div>${T.tm && !done ? '<div class="tmr" id="tmr"></div>' : ""}</div>
+            <div class="dt tB${turn === "b" ? " now" : ""}"><b>${esc(G.b)}</b><span>${fr(G.sb)}</span></div></div>
+          ${qCard(q, bank, show)}
+          <div id="dctl" class="dctl">${done ? `<button class="btn gold" id="nxq">${G.k + 1 >= G.n ? "🏁 النتيجة" : "▶ السؤال التالي"}</button>`
+            : !turn ? `<p class="dask">من رفع يده أولاً؟</p><div class="dpick"><button class="tA" data-t="a">✋ ${esc(G.a)}</button><button class="tB" data-t="b">✋ ${esc(G.b)}</button></div><p class="center"><button class="btn ghost" id="nobody">لم يعرفها أحد</button></p>`
+            : `<p class="dask">${tried.length ? "فرصة لـ" : "الجواب عند "}<b class="t${turn.toUpperCase()}">${esc(G[turn])}</b></p><div class="judge j3"><button class="full" data-v="1">✓ كامل (+${ar(pts)})</button><button class="half" data-v="0.5">½ نصف (+${fr(pts / 2)})</button><button class="none" data-v="0">✗ خطأ${tried.length ? "" : " (ينتقل السؤال)"}</button></div>`}</div>
+          <div class="row0 mid"><button class="btn ghost" id="sh">${show ? "إخفاء الجواب" : "👁 إظهار الجواب"}</button>${done ? "" : '<button class="btn ghost" id="sw">🔁 سؤال آخر</button>'}<button class="btn ghost" id="qt">⏹ إنهاء التحدي</button>${fxBtn()}</div></div>`;
+        fxWire();
+        clock = thinkTimer($("#tmr"), T.tm);
+        const finishQ = () => { done = true; show = true; draw(); };
+        view.querySelectorAll(".dpick button").forEach((b) => (b.onclick = () => { turn = b.dataset.t; FX.help(); draw(); }));
+        if ($("#nobody")) $("#nobody").onclick = () => { FX.wrong(); finishQ(); };
+        view.querySelectorAll("#dctl .judge button").forEach((b) => (b.onclick = () => { const v = +b.dataset.v;
+          if (v > 0) { G["s" + turn] += v * pts; v === 1 ? FX.clap() : FX.half(); finishQ(); }
+          else { tried.push(turn); FX.wrong(); if (tried.length >= 2) finishQ(); else { turn = other; draw(); } } }));
+        $("#sh").onclick = () => { show = !show; draw(); };
+        if ($("#sw")) $("#sw").onclick = () => { qid = nextQ(); show = false; draw(); };
+        $("#qt").onclick = () => end();
+        if ($("#nxq")) $("#nxq").onclick = () => { G.k++; if (G.k >= G.n) return end(); qid = nextQ(); tried = []; show = false; done = false; turn = G.style === "turn" ? (G.k % 2 ? "b" : "a") : null; FX.sting(); draw(); };
+      }
+      function end() {
+        tdStop(); scrollTo(0, 0);
+        (T.duels = T.duels || []).push({ a: G.a, b: G.b, sa: G.sa, sb: G.sb, n: G.k + (done ? 1 : 0), at: Date.now() }); saveJ(TK, T);
+        const w = G.sa === G.sb ? null : G.sa > G.sb ? "a" : "b";
+        view.innerHTML = `<div class="duel dend"><div class="card res"><div class="trophy">${w ? "🏆" : "🤝"}</div><h1 class="dwin">${w ? "الفائز: " + esc(G[w]) : "تعادل!"}</h1>
+          <div class="dbar"><div class="dt tA${w === "a" ? " now" : ""}"><b>${esc(G.a)}</b><span>${fr(G.sa)}</span></div><div class="dmid"><small>النتيجة النهائية</small></div><div class="dt tB${w === "b" ? " now" : ""}"><b>${esc(G.b)}</b><span>${fr(G.sb)}</span></div></div>
+          <p><button class="btn gold" id="again">🔁 تحدٍّ جديد</button> <a class="btn ghost" href="#/today">الطلاب</a> <a class="btn ghost" href="#/today/results">📊 النتائج</a></p></div></div>`;
+        FX.bigClap(); confetti(180);
+        $("#again").onclick = () => form();
+      }
+      draw();
+    }
+    form();
+  }
+
+  /* ---------- سُلَّم التحدي: عشر درجات تصعب، محطتا أمان، ثلاث مساعدات، موسيقى تتصاعد، و«جوابي نهائي» بتشويق قبل الكشف ---------- */
+  const LADDER = [10, 20, 30, 50, 100, 150, 250, 400, 600, 1000], SAFE = [2, 5];
+  const HARD = { "صح/خطأ": 0, "اختر": 0, "تعريف": 1, "ما الفائدة": 1, "علام يعتمد": 1, "ماذا يحصل": 2, "علل": 2, "قارن": 2, "وضّح": 2, "سؤال": 2, "ارسم": 3, "فكّر": 3, "نشاط": 3, "اشتق": 4 };
+  function ladderSet(pool, used) { // الأسئلة مرتبة بالصعوبة (نوع السؤال وطول جوابه) ومقسومة عشرة أقسام: سؤال من كل قسم
+    const txt = (h) => String(h || "").replace(/<[^>]+>/g, "").length;
+    const s = pool.map((q) => ({ q, d: (HARD[q.tag] == null ? 2 : HARD[q.tag]) + Math.min(3, txt(q.a) / 350) + Math.random() * 0.6 })).sort((x, y) => x.d - y.d);
+    const N = LADDER.length, bins = Array.from({ length: N }, (_, i) => s.slice(Math.floor((i * s.length) / N), Math.max(Math.floor(((i + 1) * s.length) / N), Math.floor((i * s.length) / N) + 1)).map((x) => x.q));
+    return bins.map((b) => { const f = b.filter((q) => !used.includes(q.id)); return (f.length ? f : b.length ? b : pool).map((q) => q.id); });
+  }
+  function pageTodayLadder(T, bank, pool, sec) {
+    tdStop();
+    if (!pool.length) { view.innerHTML = `<p class="err">لا أسئلة في المواضيع المختارة.</p><a class="btn" href="#/today/setup">⚙️ تغيير</a>`; return; }
+    const byId = Object.fromEntries(bank.qs.map((q) => [q.id, q]));
+    view.innerHTML = `<div class="tbar"><div><h1>🏆 سُلَّم التحدي</h1><p class="mute">عشر درجات تصعب كلما صعد الطالب. محطتا الأمان: الدرجة ${ar(3)} والدرجة ${ar(6)}.</p></div><div class="row0"><a class="btn ghost" href="#/today">→ الطلاب</a>${fxBtn()}</div></div>
+      <div class="card"><h2>من يصعد السُّلَّم؟</h2><div class="chips" id="lp">${sec.students.map((x) => `<button>${esc(x)}</button>`).join("")}</div>
+      <p><button class="btn gold" id="lr">🎲 اختر بالنرد</button></p><p class="small mute">الجوائز نقاط، ولمن يبلغ القمة ما تحدده أنت. المساعدات: بدّل السؤال، اسأل صديقاً، رأي الصف (مرة واحدة لكل منها).</p></div>`;
+    fxWire();
+    const start = (who) => { const G = { who, k: 0, ids: ladderSet(pool, T.used), life: { sw: 1, fr: 1, cl: 1 } }; G.q = pick(G.ids[0]); T.used.push(G.q); saveJ(TK, T); play(G); };
+    $("#lp").onclick = (e) => { const b = e.target.closest("button"); if (b) start(b.textContent); };
+    $("#lr").onclick = async () => { if (!sec.students.length) return; const c = pick(sec.students); await rollDice(sec.students, c, "🎲 من يصعد السُّلَّم؟"); start(c); };
+    function play(G) {
+      let phase = "ask", show = false, extra = "", clock = null; // ask ← lock (تشويق) ← reveal ← (up | out)
+      document.body.classList.add("stagebg");
+      const offStage = () => { document.body.classList.remove("stagebg"); removeEventListener("hashchange", offStage); }; addEventListener("hashchange", offStage);
+      function draw(fx) {
+        tdStop(); scrollTo(0, 0);
+        const q = byId[G.q], safeNow = SAFE.filter((s) => s < G.k).pop();
+        view.innerHTML = `<div class="stage"><div class="lights"><i></i><i></i><i></i></div>
+          <div class="lhead"><div><small>على السُّلَّم</small><b>${esc(G.who)}</b></div><div class="lpts"><small>رصيده</small><b>${ar(G.k ? LADDER[G.k - 1] : 0)}</b></div>${fxBtn()}<a class="btn ghost" href="#/today">→ الطلاب</a></div>
+          <div class="lgrid"><ol class="ladder">${LADDER.map((p, i) => `<li class="${i === G.k ? "cur" : i < G.k ? "done" : ""}${SAFE.includes(i) ? " safe" : ""}"><span>${ar(i + 1)}</span><b>${ar(p)}</b>${SAFE.includes(i) ? "<em>🛡</em>" : ""}</li>`).reverse().join("")}</ol>
+          <div class="lmain"><div class="lqhd"><span>${phase === "up" ? "✓ أحسنت! صعد إلى رصيد " + ar(LADDER[G.k - 1]) + " نقطة" : "سؤال الدرجة " + ar(G.k + 1) + " · " + ar(LADDER[G.k]) + " نقطة"}</span>${phase === "ask" && T.tm ? '<div class="tmr" id="tmr"></div>' : ""}</div>
+            ${qCard(q, bank, show)}${extra}
+            <div class="lctl">${phase === "ask" ? `<div class="lifes"><button id="l-sw" ${G.life.sw ? "" : "disabled"}><b>🔄</b>بدّل السؤال</button><button id="l-fr" ${G.life.fr ? "" : "disabled"}><b>📞</b>اسأل صديقاً</button><button id="l-cl" ${G.life.cl ? "" : "disabled"}><b>👥</b>رأي الصف</button></div>
+                <button class="btn gold block lock" id="lock">🔒 جوابي نهائي</button><p class="center"><button class="btn ghost" id="quit">🏳 ينسحب ويأخذ ${ar(G.k ? LADDER[G.k - 1] : 0)} نقطة</button></p>`
+              : phase === "lock" ? `<p class="lsus">… لحظة الحقيقة …</p>`
+              : phase === "reveal" ? `<div class="judge"><button class="full" id="ok">✓ جوابه صحيح</button><button class="none" id="bad">✗ جوابه خطأ</button></div>`
+              : `<button class="btn gold block" id="nxq">▶ إلى الدرجة ${ar(G.k + 1)}</button>`}</div></div></div></div>`;
+        fxWire(); const fb = $("#fxm"); if (fb) fb.addEventListener("click", () => { if (FX.on() && phase === "ask") FX.music(G.k); });
+        if (fx) fx();
+        if (phase === "ask") {
+          FX.music(G.k); clock = thinkTimer($("#tmr"), T.tm);
+          $("#lock").onclick = () => { phase = "lock"; extra = ""; draw(() => FX.suspense()); setTimeout(() => { if (!/^#\/today\/ladder/.test(location.hash)) return; phase = "reveal"; show = true; draw(() => FX.stop()); }, 2600); };
+          $("#quit").onclick = () => over(G.k ? LADDER[G.k - 1] : 0, "انسحب وأخذ رصيده");
+          $("#l-sw").onclick = () => { G.life.sw = 0; const f = G.ids[G.k].filter((id) => id !== G.q); G.q = f.length ? pick(f) : pick(pool).id; T.used.push(G.q); saveJ(TK, T); extra = ""; draw(); };
+          $("#l-fr").onclick = async () => { G.life.fr = 0; const from = sec.students.filter((x) => x !== G.who); if (!from.length) return draw(); const c = pick(from); FX.stop(); await rollDice(from, c, "📞 من يساعد " + G.who + "؟");
+            extra = `<div class="lhelp">📞 صديقه <b>${esc(c)}</b> يساعده: <span class="tmr sm" id="ftm"></span></div>`; draw(); thinkTimer($("#ftm"), 20); };
+          $("#l-cl").onclick = () => { G.life.cl = 0; extra = `<div class="lhelp lvote"><p>👥 ارفعوا أيديكم إن كنتم توافقون على جوابه، ثم اختر النسبة:</p><div class="vbtn">${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((v) => `<button data-v="${v}">${ar(v)}٪</button>`).join("")}</div><div class="vbar"><i></i><b></b></div></div>`; draw();
+            view.querySelector(".vbtn").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const v = +b.dataset.v; view.querySelector(".vbar i").style.width = v + "%"; view.querySelector(".vbar b").textContent = ar(v) + "٪ يوافقون"; FX.up(); }; };
+        }
+        if (phase === "reveal") {
+          $("#ok").onclick = () => { G.k++; if (G.k >= LADDER.length) return over(LADDER[LADDER.length - 1], "بلغ القمة! بطل السُّلَّم", true); phase = "up"; draw(() => { FX.win(); confetti(70); }); };
+          $("#bad").onclick = () => { const s = SAFE.filter((x) => x < G.k).pop(); FX.lose(); setTimeout(() => over(s == null ? 0 : LADDER[s], s == null ? "توقف قبل أول محطة أمان" : "نزل إلى محطة الأمان"), 1200); };
+        }
+        if (phase === "up") $("#nxq").onclick = () => { G.q = pick(G.ids[G.k]); T.used.push(G.q); saveJ(TK, T); phase = "ask"; show = false; extra = ""; draw(() => FX.up()); };
+      }
+      function over(pts, why, top) {
+        tdStop(); scrollTo(0, 0); (T.ladders = T.ladders || []).push({ who: G.who, step: G.k, pts, at: Date.now() }); saveJ(TK, T);
+        view.innerHTML = `<div class="stage"><div class="lights"><i></i><i></i><i></i></div><div class="card res lover"><div class="trophy">${top ? "👑" : pts ? "🏅" : "🌱"}</div><h1>${esc(G.who)}</h1><p class="lwhy">${esc(why)}</p><div class="big">${ar(pts)} نقطة</div><p class="mute">وصل إلى الدرجة ${ar(G.k)} من ${ar(LADDER.length)}</p>
+          <p><button class="btn gold" id="again">🏆 متسابق جديد</button> <a class="btn ghost" href="#/today">الطلاب</a> <a class="btn ghost" href="#/today/results">📊 النتائج</a></p></div></div>`;
+        if (top) { FX.bigClap(); confetti(220); } else if (pts) { FX.win(); confetti(60); } else FX.half();
+        $("#again").onclick = () => { offStage(); pageTodayLadder(T, bank, pool, sec); };
+      }
+      draw();
+    }
   }
 
   function pageTodayResults(T, bank, sec) {
     const rows = sec.students.map((n) => ({ n, s: stat(T.res[n]), ab: T.res[n] && T.res[n].absent }));
     const asked = rows.filter((x) => x.s && x.s.done);
+    const D = T.duels || [], L = T.ladders || [];
     view.innerHTML = `<div class="noprint"><p><a href="#/today">→ الطلاب</a></p></div><h1>نتائج أسئلة اليوم · الشعبة ${esc(sec.name)}</h1>
-      <p class="mute">${new Date().toLocaleDateString("ar-IQ")} · ${chN(T.ch)} · سُئل ${ar(asked.length)} من ${ar(sec.students.length)} طالباً</p>
-      <div class="tw"><table><tr><th>#</th><th>الطالب</th><th>الدرجة</th><th>الأسئلة</th></tr>${rows.map((x, i) => `<tr><td>${ar(i + 1)}</td><td>${esc(x.n)}</td><td>${x.ab ? "غائب" : x.s && x.s.done ? ar(x.s.ok) + " / " + ar(x.s.done) : "—"}</td><td class="small">${x.s && x.s.done ? T.res[x.n].set.map((id) => { const q = bank.qs.find((y) => y.id === id); const m = T.res[x.n].marks[id]; return (m === 1 ? "✓ " : m === 0 ? "✗ " : "• ") + esc(q ? q.q.slice(0, 60) : id); }).join("<br>") : ""}</td></tr>`).join("")}</table></div>
+      <p class="mute">${new Date().toLocaleDateString("ar-IQ")} · ${chN(T.ch)} · سُئل ${ar(asked.length)} من ${ar(sec.students.length)} طالباً · ✓ كامل، ½ نصف جواب، 💡 بمساعدة، ✗ لم يعرف</p>
+      <div class="tw"><table><tr><th>#</th><th>الطالب</th><th>الدرجة</th><th>الأسئلة</th></tr>${rows.map((x, i) => `<tr><td>${ar(i + 1)}</td><td>${esc(x.n)}</td><td>${x.ab ? "غائب" : x.s && x.s.done ? fr(x.s.ok) + " / " + ar(x.s.done) : "—"}</td><td class="small">${x.s && x.s.done ? T.res[x.n].set.map((id) => { const q = bank.qs.find((y) => y.id === id), m = T.res[x.n].marks[id], tm = (T.res[x.n].tm || {})[id];
+        return grSym(m) + " " + esc(q ? q.q.slice(0, 60) : id) + (tm && T.tm && tm > T.tm ? ` <span class="late">⏱ ${ar(tm)} ث</span>` : ""); }).join("<br>") : ""}</td></tr>`).join("")}</table></div>
+      ${D.length ? `<h2>⚔️ تحديات الفريقين</h2><div class="tw"><table><tr><th>المتنافسان</th><th>النتيجة</th><th>الفائز</th></tr>${D.map((d) => `<tr><td>${esc(d.a)} × ${esc(d.b)}</td><td>${fr(d.sa)} – ${fr(d.sb)}</td><td>${d.sa === d.sb ? "تعادل" : esc(d.sa > d.sb ? d.a : d.b)}</td></tr>`).join("")}</table></div>` : ""}
+      ${L.length ? `<h2>🏆 سُلَّم التحدي</h2><div class="tw"><table><tr><th>الطالب</th><th>الدرجة التي بلغها</th><th>النقاط</th></tr>${L.map((d) => `<tr><td>${esc(d.who)}</td><td>${ar(d.step)} من ${ar(LADDER.length)}</td><td>${ar(d.pts)}</td></tr>`).join("")}</table></div>` : ""}
       <p class="noprint"><button class="btn" onclick="print()">🖨️ طباعة</button> <button class="btn ghost" id="clr">🗑️ مسح نتائج اليوم</button></p>`;
-    $("#clr").onclick = () => { if (confirm("مسح نتائج هذه الشعبة لليوم؟")) { T.res = {}; T.used = []; saveJ(TK, T); go("#/today"); } };
+    $("#clr").onclick = () => { if (confirm("مسح نتائج هذه الشعبة لليوم؟")) { T.res = {}; T.used = []; T.duels = []; T.ladders = []; saveJ(TK, T); go("#/today"); } };
   }
 
   /* ------------------------- المسابقة المباشرة: غرفة حتى عشرة طلاب، كلٌّ من جهازه ------------------------- */
