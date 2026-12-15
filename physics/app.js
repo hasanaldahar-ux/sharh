@@ -404,8 +404,15 @@
   const pOK = (x, ans) => Math.abs(x - ans) <= 0.02 * Math.abs(ans) + 1e-12;
   const probDone = (p, id) => ((p.pr || {})[id] || {}).best || 0;
   function savePr(id, pts) { const p = prog(); p.pr = p.pr || {}; const r = p.pr[id] || { best: 0, n: 0 }; r.best = Math.max(r.best, pts); r.n++; r.day = day(); p.pr[id] = r; p.days[day()] = (p.days[day()] || 0) + 1; saveP(p); }
-  async function dailyProblem(open) {
-    const all = []; for (const ch of open) { const b = await probsOf(ch); b.items.forEach((it) => all.push({ ch, it })); }
+  // مسألة اليوم من الدروس التي درسها الطالب فقط: فصول شعبته («أين وصلنا») أو الفصول حتى موضعه في «أين وصلت»، وفي فصل موضعه
+  // الدروس حتى درسه. بلا موضع: الفصول التي ذكرها في اختبار المستوى. الفحص: tools/tests/daily.test.js
+  async function dailyProblem(open, at, rc) {
+    const pl = (prog().place || {}).upto;
+    let chs = rc && rc.chs && rc.chs.length ? rc.chs.slice() : at ? [1, 2, 3, 4, 5, 6, 7, 8, 9] : pl && pl.length ? pl.slice() : open;
+    if (at) { chs = chs.filter((c) => c <= at.ch); if (!chs.includes(at.ch)) chs.push(at.ch); }
+    chs = open.filter((c) => chs.includes(c));
+    let upto = null; if (at) { const nums = (await bankOf(at.ch)).topics.map((t) => t.num), k = nums.indexOf(at.t); if (k >= 0) upto = new Set(nums.slice(0, k + 1)); }
+    const all = []; for (const ch of chs) { const b = await probsOf(ch); b.items.forEach((it) => { if (!(upto && ch === at.ch && it.t && !upto.has(it.t))) all.push({ ch, it }); }); }
     if (!all.length) return null; let s = 0; const key = day() + ((A.user() || {}).id || ""); for (const c of key) s = (s * 31 + c.charCodeAt(0)) >>> 0;
     return all[s % all.length];
   }
@@ -514,7 +521,7 @@
     let mastered = 0; for (const ch of open) { const b = await bankOf(ch); b.topics.forEach((t) => { if (topicLv(p, b, t.num).lv >= 3) mastered++; }); }
     const needCard = u.kind === "public" && open.length < 9;
     const hour = new Date().getHours();
-    const dp = await dailyProblem(open).catch(() => null), dpDone = dp && ((p.pr || {})[dp.it.id] || {}).day === day();
+    const dp = await dailyProblem(open0, at, rc).catch(() => null), dpDone = dp && ((p.pr || {})[dp.it.id] || {}).day === day();
     const pm = !cls && u.kind !== "teacher" && A.papersMine ? await A.papersMine().catch(() => []) : [];
     const pw = !cls && u.kind === "teacher" && A.paperList ? ((await A.paperList("sent").catch(() => null)) || {}).waiting || 0 : 0;
     const cNew = cm && cm.sec ? cm.tasks.filter((t) => !t.mine && t.due_at > cm.now) : [];
