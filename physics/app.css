@@ -885,3 +885,14 @@ body.solo.mz .why>b.wno{color:#BE185D}
 .hwex{flex:none;display:flex;align-items:center;padding:0 10px;border-radius:10px;background:#2E1065;color:#fff;text-decoration:none;font-size:12.5px}
 [data-theme=dark] .hwpg{background:var(--pn);border-color:var(--line)}
 [data-theme=dark] .hwpg .pgn{background:var(--pn);color:var(--gold2)}
+/* خطوات البدء: ثبّت ثم سجّل ثم فعّل الإشعارات، ومراجعة الحسابات */
+.steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 12px;counter-reset:st}
+.steps li{flex:1;counter-increment:st;text-align:center;font:700 .82rem "Cairo",sans-serif;color:var(--mute);border-bottom:3px solid var(--line);padding:6px 2px}
+.steps li::before{content:counter(st,arabic-indic);display:block;width:26px;height:26px;line-height:26px;margin:0 auto 4px;border-radius:50%;background:var(--line);color:var(--ink)}
+.steps li.on{color:#2E1065;border-color:#F5A623}.steps li.on::before{background:#2E1065;color:#fff}
+.step1{text-align:center;border-top:4px solid #F5A623}.step1 img{width:84px;height:84px;border-radius:18px}
+.step1 h2{font-family:"El Messiri",serif;color:#2E1065;margin:8px 0}
+.step1 .later{background:none;border:0;color:var(--mute);text-decoration:underline;margin-top:10px;min-height:44px}
+.rvi{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}
+.rvi .why{color:#B05F00;font-weight:700}.rvi .rvb{display:flex;gap:6px;flex-shrink:0}.rvi .rvb .btn{min-height:40px;padding:6px 12px}
+.step1{display:flex;flex-direction:column;align-items:center;gap:8px}.step1>b{font:700 1.15rem "El Messiri",serif;color:#2E1065}.step1>.btn{align-self:stretch}

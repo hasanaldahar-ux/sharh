@@ -52,11 +52,12 @@ async function phpServer(opt = {}) {
     if (r.status >= 400) { const er = new Error((j && j.error) || 'HTTP ' + r.status); er.status = r.status; throw er; } return j; };
   const teacher = async () => { await api('status'); const code = fs.readFileSync(path.join(dir, 'SETUP-CODE.txt'), 'utf8').trim();
     return (await api('setup', { code, name: 'الأستاذ عبد الحسن الدهر', phone: '07700000000', password: '12345678' })).token; };
-  const student = async (name) => (await api('quick', { name: name || 'علي حسن كاظم', gov: 'بغداد', school: 'إعدادية الكرخ' })).token;
+  let sn = 0; const sphone = () => '0771' + String(1000000 + (++sn)).slice(-7);
+  const student = async (name) => (await api('quick', { name: name || 'علي حسن كاظم', gov: 'بغداد', school: 'إعدادية الكرخ', phone: sphone(), pin: '2580', dev: 'test-' + sn })).token;
   const umaraa = async (sid, name, section, school) => { const b = Buffer.from(JSON.stringify({ sid: String(sid || 1001), name: name || 'عباس علي حسن', section: section || 'أ', school: school || 'ثانوية الأمراء للبنين', grade: 'e6', exp: Math.floor(Date.now() / 1000) + 300, nonce: crypto.randomBytes(8).toString('hex') })).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     return (await api('sso', { t: b + '.' + crypto.createHmac('sha256', secret).update(b).digest('hex') })).token; };
   const sql = (q) => cp.execFileSync('php', ['-r', '$d = new PDO("sqlite:" . $argv[1]); $d->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); $r = $d->query($argv[2]); echo json_encode($r ? $r->fetchAll(PDO::FETCH_ASSOC) : []);', path.join(dir, 'physics.db'), q], { encoding: 'utf8' });
   const stop = async () => { if (!dead) { proc.kill(); await new Promise((r) => proc.once('exit', r)); } fs.rmSync(dir, { recursive: true, force: true }); };
-  return { url, dir, api, raw, teacher, student, umaraa, sql: (q) => JSON.parse(sql(q) || '[]'), stop };
+  return { url, dir, api, raw, teacher, student, sphone, umaraa, sql: (q) => JSON.parse(sql(q) || '[]'), stop };
 }
 module.exports = { PHYS, J, only, hex, css, fontsReady, contrast, rest, overflow, PURPLE, GOLD, CREAM, TAGCOL, arN, norm, phpServer };

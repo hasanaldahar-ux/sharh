@@ -13,7 +13,7 @@ test('الحفظ في الهاتف (الخادم): مفتاح التشفير ل�
 });
 
 async function student(env, srv) {
-  const tok = await srv.api('quick', { name: 'علي حسن كاظم', gov: 'بغداد', school: 'إعدادية الكرخ' });
+  const tok = await srv.api('quick', { name: 'علي حسن كاظم', gov: 'بغداد', school: 'إعدادية الكرخ', phone: srv.sphone(), pin: '2580' });
   const pg = await env.page({ user: null });
   await pg.context().addInitScript((s) => { localStorage.setItem('fahm-php', '1'); if (!localStorage.getItem('fahm-session') && !sessionStorage.getItem('__out')) localStorage.setItem('fahm-session', s); }, JSON.stringify(tok));
   await pg.context().addInitScript(() => { const s = localStorage.getItem('fahm-session'); if (!s) return; const k = 'plat-prog:' + JSON.parse(s).user.id; if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({ place: { kind: 'studied', upto: [1], pct: 80, day: '2026-01-01' } })); });
