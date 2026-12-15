@@ -171,6 +171,8 @@
     async sso(t) { const j = await this.call("sso", { t }); psave(j); return j.user; },
     stats: () => php.call("stats"),
     ckey: () => php.call("ckey"),
+    msgSend: (body) => php.call("msg_send", { body }), msgMine: () => php.call("msg_mine"), msgUnread: () => php.call("msg_unread"), // مراسلة الأستاذ
+    msgInbox: () => php.call("msg_inbox"), msgThread: (user) => php.call("msg_thread", { user }), msgReply: (user, body) => php.call("msg_reply", { user, body }),
     pushKey: () => php.call("push_key"), pushSub: (sub) => php.call("push_sub", sub), pushStats: () => php.call("push_stats"), pushSend: (m) => php.call("push_send", m), // الإشعارات
     review: () => php.call("review"), reviewOk: (id) => php.call("review_ok", { id }), reviewDel: (id) => php.call("review_del", { id }), // حسابات للمراجعة (الأستاذ) // مفتاح تشفير نسخة الهاتف (sw.js)
     pullProg: () => php.call("progress_get"),

@@ -1020,3 +1020,16 @@ body.stagebg,body.solo.mz.stagebg{background:radial-gradient(ellipse at 50% -10%
 .dt .dms i.on{background:#FFD06B;color:#2E1065}
 .dask b+b{margin-inline-start:4px}
 .diceov.multi .dname b{font-size:34px;max-width:86vw;white-space:normal}.diceov.multi.got .dname b{transform:scale(1.08)}
+/* عن الأستاذ ومراسلته */
+.abt{display:flex;gap:16px;align-items:center;border-top:4px solid #F5A623}.abt .abimg{width:96px;height:96px;border-radius:50%;border:3px solid #F5A623;background:#fff;flex-shrink:0}
+.abt h1{margin:0 0 4px;font-family:"El Messiri",serif;color:#2E1065}
+.soc-l{display:flex;flex-wrap:wrap;gap:8px}.soc{padding:10px 16px;border-radius:999px;font-weight:700;color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.s-whatsapp{background:#128C4B}.s-telegram{background:#1C7DB8}.s-instagram{background:#B4246A}.s-tiktok{background:#111}.s-facebook{background:#1658C9}.s-youtube{background:#C4161C}
+.thr{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;margin-bottom:8px}
+.thr .m{max-width:85%;padding:8px 12px;border-radius:14px}.thr .m p{margin:0 0 2px;white-space:pre-wrap}.thr .m small{color:var(--mute);font-size:.75rem}
+.thr .m.s{align-self:flex-start;background:#EDE7FB}.thr .m.t{align-self:flex-end;background:#FFFBEE;border:1px solid #F5A623}
+.nb{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:#C4161C;color:#fff;font-size:.75rem;font-weight:700;text-align:center}
+.ibx{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 4px;cursor:pointer;color:var(--ink);font:inherit}.ibx.un b{color:#2E1065}
+.act.paperc{border-color:#F5A623;background:#FFFBEE}
+.abt{flex-direction:column;text-align:center}.abt h1{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;color:#2E1065!important;font-size:1.6rem;display:block}
+.abt h1::after{display:none!important}
