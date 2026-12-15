@@ -44,3 +44,24 @@ uitest('سُلَّم التحدي: عشر درجات، المساعدة تُست
   assert.ok((await pg.textContent('.lover .big')).includes('٣٠'));
   assert.deepStrictEqual(pg.errors, []);
 });
+uitest('تحدي فريقين بين شعبتين: كل فريق من شعبة، أعضاؤه يختارهم النرد بعدد محدد أو باليد، ويُذكر من يجيب', async (env) => {
+  const T = T0(); const pg = await env.page({ user: 'teacher', width: 1920, height: 1080, store: { 'plat-fx': 'off', 'plat-roster': JSON.stringify({ sections: [{ name: 'أ', students: STUDS }, { name: 'ب', students: ['سجاد علي', 'منتظر حسين', 'حيدر كريم', 'أمير صادق'] }] }), 'plat-today': JSON.stringify(T) } });
+  await pg.goto(env.base + '?solo=today#/today/duel'); await pg.waitForSelector('.dsecs');
+  await pg.selectOption('.dsecs[data-k="b"]', 'ب'); await pg.waitForFunction(() => document.querySelector('.dname[data-k="b"]').value === 'فريق الشعبة ب');
+  await pg.click('.dcnt[data-k="b"][data-c="2"]'); await pg.click('.drnd[data-k="b"]'); await pg.click('.diceov'); await pg.waitForSelector('.diceov', { state: 'detached', timeout: 5000 });
+  assert.strictEqual(await pg.locator('.dside.tB .dmem button.on').count(), 2);
+  await pg.click('.dside.tA .dmem button >> nth=0'); await pg.click('.dside.tA .dmem button >> nth=1');
+  await pg.click('#ds a[data-v="turn"]'); await pg.click('#go'); await pg.waitForSelector('.dask');
+  assert.ok((await pg.textContent('.dask')).includes('يجيب ' + STUDS[0]) || (await pg.textContent('.dask')).includes('يجيب ' + STUDS[1]));
+  assert.ok((await pg.textContent('.dt.tB')).includes('الشعبة ب'));
+  // طالبان من شعبتين
+  await pg.click('#qt'); await pg.click('#again'); await pg.click('#dk a[data-v="two"]'); await pg.selectOption('.dsecs[data-k="b"]', 'ب');
+  await pg.selectOption('.dstu[data-k="a"]', STUDS[2]); await pg.selectOption('.dstu[data-k="b"]', 'حيدر كريم'); await pg.click('#go'); await pg.waitForSelector('.dbar');
+  assert.ok((await pg.textContent('.dt.tB')).includes('حيدر كريم')); assert.deepStrictEqual(pg.errors, []);
+});
+uitest('سُلَّم التحدي: عدد الأسئلة يُختار (٥، ٧، ١٠، ١٥) ومحطتا الأمان عند ثلثه وثلثيه', async (env) => {
+  const pg = await open(env); await pg.goto(env.base + '?solo=today#/today/ladder'); await pg.waitForSelector('#ln button');
+  await pg.click('#ln button[data-n="5"]'); assert.ok((await pg.textContent('#lsafe')).includes('الدرجة ١ والدرجة ٣'));
+  await pg.click('#lp button'); await pg.waitForSelector('#lock'); assert.strictEqual(await pg.locator('.ladder li').count(), 5);
+  assert.strictEqual(await pg.locator('.ladder li.safe').count(), 2);
+});
