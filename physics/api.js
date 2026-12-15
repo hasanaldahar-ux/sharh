@@ -171,6 +171,8 @@
     async sso(t) { const j = await this.call("sso", { t }); psave(j); return j.user; },
     stats: () => php.call("stats"),
     ckey: () => php.call("ckey"),
+    site: () => php.call("site"), sitePut: (v) => php.call("site_put", v), // إعدادات لوحة التحكم (admin.test.js)
+    uInfo: (user) => php.call("u_info", { user }), uAdmin: (user, op) => php.call("u_admin", { user, op }),
     msgSend: (body) => php.call("msg_send", { body }), msgMine: () => php.call("msg_mine"), msgUnread: () => php.call("msg_unread"), // مراسلة الأستاذ
     msgInbox: () => php.call("msg_inbox"), msgThread: (user) => php.call("msg_thread", { user }), msgReply: (user, body) => php.call("msg_reply", { user, body }),
     pushKey: () => php.call("push_key"), pushSub: (sub) => php.call("push_sub", sub), pushStats: () => php.call("push_stats"), pushSend: (m) => php.call("push_send", m), // الإشعارات
