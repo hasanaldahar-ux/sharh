@@ -100,13 +100,18 @@
   // وضع «أسئلة اليوم» وحدها (يُفتح من زر الصف في منصة الفيزياء): لا قائمة ولا صفحات أخرى
   const SOLO = (location.search.match(/[?&]solo=(today|bank)\b/) || [])[1] || "";
   const SOLOHOME = SOLO === "bank" ? "#/train" : "#/today";
+  // نسخة الصف تُفتح من ملف: كل رابط إلى الإنترنت يُفتح في نافذة جديدة، فتبقى نسخة الصف في مكانها ويُغلق ما فوقها للعودة
+  if ((window.PLATFORM_CONFIG || {}).classroom) document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href^="https://"]'); if (a && !a.target) a.target = "_blank"; }, true);
+  const START = /\/ملفات-المنصة\/منصة\/[^/]*$/.test(decodeURIComponent(location.pathname)) ? "../../" + encodeURI("منصة الفيزياء.html") : "";
   const SOLOOK = SOLO === "bank" ? ["train", "exams", "quiz", "problems", "prob", "practice", "wz", "path", "ch", "topic"] : ["today"];
   if (SOLO) document.body.classList.add("solo", "mz");
   function header() {
     const u = A.user();
     if (SOLO) { const br = $(".brand"); if (br) br.setAttribute("href", SOLOHOME); $("#who").innerHTML = '<button id="solox" class="btn ghost">🏠 الرئيسية</button>'; $("#solox").onclick = () => { if (window.opener && !window.opener.closed) { try { window.opener.focus(); } catch (_) {} window.close(); } else location.href = "../../" + encodeURI("منصة الفيزياء.html"); }; return; }
     $("#demo").hidden = true; // ملاحظة الوضع التجريبي تظهر في «حسابي» فقط
-    if (A.mode === "classroom") { $("#who").innerHTML = '<span class="small">نسخة الصف</span>'; return; }
+    if (A.mode === "classroom") { // داخل واجهة بدء الدرس (منصة الفيزياء.html ← ملفات-المنصة/منصة): زر يعود إليها من كل شاشة
+      $("#who").innerHTML = (START ? '<button id="starthome" class="btn ghost">🏠 واجهة الدرس</button> ' : "") + '<span class="small">نسخة الصف</span>';
+      if (START) $("#starthome").onclick = () => { location.href = START; }; return; }
     $("#who").innerHTML = u ? esc(u.kind === "teacher" ? "الأستاذ" : u.kind === "guest" ? "زائر" : u.name.split(" ")[0]) + ' <button id="out">خروج</button>' : "";
     let gs = $("#gstrip");
     if (u && u.kind === "guest") {
@@ -377,12 +382,14 @@
   const bookA = (ch, part) => `<a data-book="${part}" href="${bookUrl(ch, part)}">${IC.book}الشرح</a>`;
   const bookFresh = (part) => bookStamp(part).then((v) => { if (v) view.querySelectorAll('a[data-book="' + part + '"]').forEach((a) => a.setAttribute("href", a.getAttribute("href").replace(/index\.html(\?b=[^#]*)?#/, "index.html?b=" + v + "#"))); });
   // شرح الواجبات: صفحات خارج المنصة. hwBase عنوانها العام (موقع المدرسة يخدم مجلد المنصة وحده، فالرابط النسبي ../wN لا يعمل فيه)، وتُفتح في نافذة فوق المنصة
-  const hwUrl = (ch) => (A.mode === "classroom" ? null : (C.hwBase || "../") + "w" + ch + "/1/");
-  const hwPage = (ch, pg) => (A.mode === "classroom" ? null : (C.hwBase || "../") + "w" + ch + "/" + pg + "/"); // صفحة شرح مسألة بعينها (فيها الشرح الصوتي)
+  // نسخة الصف: شاشات الصف متصلة بالإنترنت، فملزمة الواجبات من موقع المدرسة وشرحها من صفحات الشرح العامة (نافذة فوق نسخة الصف)
+  const CLSNET = A.mode === "classroom", HWW = CLSNET ? "https://hasanaldahar-ux.github.io/sharh/" : C.hwBase || "../", HWAPP = CLSNET ? "https://alumaraa-school.com/physics/app/" : C.bookBase || "app/";
+  const hwUrl = (ch) => HWW + "w" + ch + "/1/";
+  const hwPage = (ch, pg) => HWW + "w" + ch + "/" + pg + "/"; // صفحة شرح مسألة بعينها (فيها الشرح الصوتي)
   // ملزمة الواجبات نفسها (PDF) في تطبيق القلم app/hw/: h1 للفصول ١-٤ و h2 للفصول ٥-٩. الرقم: صفحة عنوان الفصل في الملف.
   // صفحة الملف لصفحة الفصل المطبوعة k = بداية الفصل + ١ (صفحة الشعار) + k
   const HWB = { 1: ["h1", 3], 2: ["h1", 59], 3: ["h1", 101], 4: ["h1", 155], 5: ["h2", 3], 6: ["h2", 25], 7: ["h2", 65], 8: ["h2", 79], 9: ["h2", 99] };
-  const hwBook = (ch, k) => { const b = HWB[ch]; return A.mode === "classroom" || !b ? null : (C.bookBase || "app/") + "hw/?book=" + b[0] + "&p=" + (k ? b[1] + 1 + k : b[1]); };
+  const hwBook = (ch, k) => { const b = HWB[ch]; return !b ? null : HWAPP + "hw/?book=" + b[0] + "&p=" + (k ? b[1] + 1 + k : b[1]); };
   const hwBookA = (ch) => (hwBook(ch) ? `<a class="hwb" href="#/hwpath/${ch}">${IC.book}ملزمة الواجبات</a>` : ""); // مسار واجبات الفصل (#/hwpath/N)
   const hwA = (hw) => `<a href="${hw}"${/^https?:/.test(hw) ? ' target="_blank" rel="noopener"' : ""}>${IC.pen}الواجبات</a>`;
   function setLast(o) { const p = prog(); p.last = o; saveP(p); }
@@ -578,7 +585,7 @@
     const [idx, open] = await Promise.all([index(), A.chapters()]); const p = prog();
     const pcts = await Promise.all(idx.map((c) => (open.includes(c.ch) ? chapterPct(p, c.ch) : 0)));
     const cur = idx.findIndex((c, i) => open.includes(c.ch) && pcts[i] < 75);
-    view.innerHTML = `<h1>المسار</h1>${A.mode === "classroom" ? "" : `<a class="hwpath" href="#/hwpath">${IC.pen}<span><b>مسار الواجبات</b><small>ملزمة الواجبات بالفصول والمواضيع: القوانين، المسائل المحلولة، حل الواجبات</small></span></a><div class="hwbks">${[["h1", "الجزء الأول", "الفصول ١ إلى ٤"], ["h2", "الجزء الثاني", "الفصول ٥ إلى ٩"]].map(([b, t, sub]) => `<a class="hwbk" href="${C.bookBase || "app/"}hw/?book=${b}">${IC.book}<span><small>ملزمة الواجبات</small><b>${t}</b><small>${sub}</small></span></a>`).join("")}</div>`}<p class="mute">الفصول التسعة بالترتيب. افتح الفصل لترى مواضيعه.</p>
+    view.innerHTML = `<h1>المسار</h1>${`<a class="hwpath" href="#/hwpath">${IC.pen}<span><b>مسار الواجبات</b><small>ملزمة الواجبات بالفصول والمواضيع: القوانين، المسائل المحلولة، حل الواجبات</small></span></a><div class="hwbks">${[["h1", "الجزء الأول", "الفصول ١ إلى ٤"], ["h2", "الجزء الثاني", "الفصول ٥ إلى ٩"]].map(([b, t, sub]) => `<a class="hwbk" href="${HWAPP}hw/?book=${b}">${IC.book}<span><small>ملزمة الواجبات</small><b>${t}</b><small>${sub}</small></span></a>`).join("")}</div>`}<p class="mute">الفصول التسعة بالترتيب. افتح الفصل لترى مواضيعه.</p>
       <div class="path">${idx.map((c, i) => { const lock = !open.includes(c.ch), lv = Math.min(4, Math.floor(pcts[i] / 25));
         return `<a class="pn l${lv}${i === cur ? " cur" : ""}" href="${lock ? "#/activate" : "#/ch/" + c.ch}"><span class="dot">${lock ? IC.lock : ar(c.ch)}</span><span class="tx"><b>${esc(c.title)}</b><small>${lock ? "يُفتح بالكارت" : ar(pcts[i]) + "٪ إتقان"}</small></span></a>`; }).join("")}</div>`;
   }
@@ -594,7 +601,7 @@
       view.innerHTML = `<p><a href="#/path">→ المسار</a></p><h1>مسار الواجبات</h1><p class="mute">اختر الفصل، ثم الموضوع، ثم الصفحة: تُفتح في ملزمة الواجبات على رقمها، ومع كل صفحة شرحها الصوتي.</p>
         <div class="path">${idx.map((c) => { const m = M[c.ch] || { pages: [], tt: [] }, lock = !open.includes(c.ch);
           return `<a class="pn hwch" href="${lock ? "#/activate" : "#/hwpath/" + c.ch}"><span class="dot">${lock ? IC.lock : ar(c.ch)}</span><span class="tx"><b>${esc(c.title)}</b><small>${lock ? "يُفتح بالكارت" : ar((m.tt || []).length) + " مواضيع، " + ar(m.pages.length) + " صفحة"}</small></span></a>`; }).join("")}</div>
-        <div class="hwbks">${[["h1", "الجزء الأول", "الفصول ١ إلى ٤"], ["h2", "الجزء الثاني", "الفصول ٥ إلى ٩"]].map(([b, t, sub]) => `<a class="hwbk" href="${C.bookBase || "app/"}hw/?book=${b}">${IC.book}<span><small>الملزمة كاملة</small><b>${t}</b><small>${sub}</small></span></a>`).join("")}</div>`;
+        <div class="hwbks">${[["h1", "الجزء الأول", "الفصول ١ إلى ٤"], ["h2", "الجزء الثاني", "الفصول ٥ إلى ٩"]].map(([b, t, sub]) => `<a class="hwbk" href="${HWAPP}hw/?book=${b}">${IC.book}<span><small>الملزمة كاملة</small><b>${t}</b><small>${sub}</small></span></a>`).join("")}</div>`;
       return;
     }
     const c = idx.find((x) => x.ch === ch), m = M[ch]; if (!c || !m) return go("#/hwpath");
@@ -604,7 +611,7 @@
       <div class="acts"><a class="hwall" href="${hwBook(ch)}">${IC.book}الفصل في الملزمة</a><a href="#/ch/${ch}">${IC.qmark}مواضيع الشرح</a></div>
       ${(m.tt || []).map(([t, pdf], i) => { const ps = m.pages.filter((p) => p[1] === i + 1);
         return `<section class="card hwtp"><div class="hwh"><span class="dot">${ar(i + 1)}</span><div><small class="mute">الموضوع ${ORD[i + 1] || ar(i + 1)}</small><b>${esc(t)}</b></div></div>
-          <a class="btn block tpopen" href="${C.bookBase || "app/"}hw/?book=${HWB[ch][0]}&p=${pdf}">افتح الموضوع في الملزمة</a>
+          <a class="btn block tpopen" href="${HWAPP}hw/?book=${HWB[ch][0]}&p=${pdf}">افتح الموضوع في الملزمة</a>
           ${HWK.map(([k, kt]) => { const l = ps.filter((p) => p[2] === k); return l.length ? `<h3 class="hwk k-${k}">${kt}</h3><ul class="hwpgs">${l.map((p) => `<li><a class="hwpg" href="${hwBook(ch, p[0])}"><bdi class="pgn">ص ${ar(p[0])}</bdi><span>${esc(p[3])}</span></a>${ex(p[0]) ? `<a class="hwex" href="${ex(p[0])}" target="_blank" rel="noopener" title="شرح الصفحة الصوتي">الشرح</a>` : ""}</li>`).join("")}</ul>` : ""; }).join("")}</section>`; }).join("")}`;
   }
 

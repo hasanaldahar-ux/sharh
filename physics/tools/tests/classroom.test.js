@@ -49,3 +49,37 @@ uitest('نسخة الصف: التحديث الصامت: حين يكتمل تحد
     await pg.waitForFunction(() => !window.__old, null, { timeout: 15000 }); } finally { fs.writeFileSync(vf, old); }
   assert.deepStrictEqual(pg.errors, []);
 });
+
+// بلاغ الأستاذ 2026-12-15: من واجهة بدء الدرس «منصة الفيزياء.html» يفتح زر «كنز الفيزياء كاملاً» نسخة الصف (ملفات-المنصة/منصة)،
+// ولا زر يعود منها إلى الواجهة. نسخة الصف تحت ملفات-المنصة/منصة تعرض «🏠 واجهة الدرس» في أعلى كل شاشة
+uitest('نسخة الصف داخل واجهة الدرس: زر «واجهة الدرس» في كل شاشة يعود إلى «منصة الفيزياء.html»', async (env) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'kstart-')), plat = path.join(root, 'ملفات-المنصة', 'منصة'); fs.mkdirSync(plat, { recursive: true });
+  fs.cpSync(built(), plat, { recursive: true }); fs.writeFileSync(path.join(root, 'منصة الفيزياء.html'), '<!doctype html><meta charset="utf-8"><title>واجهة</title><h1 id="start">واجهة بدء الدرس</h1>');
+  try {
+    const pg = await env.page({ user: null, width: 1280 }); await pg.context().route(RAW + '*', (r) => r.abort());
+    for (const h of ['#/home', '#/path', '#/lab', '#/train', '#/exams', '#/today']) {
+      await pg.goto('file://' + plat + '/index.html' + h); await pg.waitForSelector('#view > *');
+      assert.ok(await pg.isVisible('#who #starthome'), 'زر العودة في ' + h); assert.match(norm(await pg.textContent('#who #starthome')), /واجهة الدرس/);
+    }
+    await pg.click('#who #starthome'); await pg.waitForSelector('#start'); assert.match(decodeURIComponent(pg.url()), /منصة الفيزياء\.html$/);
+    // النسخة المستقلة (كنز الفيزياء\ملفات\منصة) بلا واجهة فوقها: لا زر
+    await pg.goto('file://' + built() + '/index.html#/home'); await pg.waitForSelector('#who .small'); assert.strictEqual(!!(await pg.$('#starthome')), false);
+    assert.deepStrictEqual(pg.errors, []);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+// «طابق كل شيء» (الأستاذ 2026-12-15): نسخة الصف فيها ملزمة الواجبات كما في المنصة على الإنترنت: «مسار الواجبات» في المسار،
+// وصفحاته تُفتح من موقع المدرسة (شاشات الصف متصلة بالإنترنت) في نافذة فوق نسخة الصف، وشرحها الصوتي من صفحات الشرح العامة
+uitest('نسخة الصف: «مسار الواجبات» كما في المنصة، وصفحات الملزمة من موقع المدرسة في نافذة جديدة', async (env) => {
+  const pg = await env.page({ user: null, width: 1280 }); await pg.context().route(RAW + '*', (r) => r.abort());
+  await pg.goto('file://' + built() + '/index.html#/path'); await pg.waitForSelector('#view h1');
+  assert.ok(await pg.isVisible('a.hwpath'), 'زر مسار الواجبات في المسار');
+  await pg.click('a.hwpath'); await pg.waitForSelector('a.hwch'); await pg.click('a.hwch[href="#/hwpath/1"]'); await pg.waitForSelector('a.hwpg');
+  assert.match(await pg.getAttribute('a.hwall', 'href'), /^https:\/\/alumaraa-school\.com\/physics\/app\/hw\/\?book=h1&p=\d+$/);
+  assert.match(await pg.getAttribute('a.hwpg', 'href'), /^https:\/\/alumaraa-school\.com\/physics\/app\/hw\/\?book=h1&p=\d+$/);
+  assert.match(await pg.getAttribute('a.hwex', 'href'), /^https:\/\/hasanaldahar-ux\.github\.io\/sharh\/w1\/\d+\/$/);
+  await pg.context().route('https://alumaraa-school.com/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<title>hw</title>' }));
+  const [w] = await Promise.all([pg.context().waitForEvent('page'), pg.click('a.hwpg')]);
+  assert.match(w.url(), /book=h1/); assert.match(pg.url(), /#\/hwpath\/1$/, 'نسخة الصف باقية في مكانها');
+  assert.deepStrictEqual(pg.errors, []);
+});
