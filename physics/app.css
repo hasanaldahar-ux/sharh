@@ -444,6 +444,8 @@ body.solo.mz .prog,body.solo.mz .mute,body.solo.mz .small{color:#5B4E7A}
 body.solo.mz .tile,body.solo.mz .ch,body.solo.mz .tp,body.solo.mz .chips button,body.solo.mz .seg{background:#fff;border-color:#E4DAF7;color:#1E1533}
 body.solo.mz .tile b,body.solo.mz .ch b,body.solo.mz .chips button{color:#2E1065}
 body.solo.mz .tp.on,body.solo.mz .ch.on{border-color:#F5A623;background:#FFFBF0}
+body.solo.mz .chips button.on{background:#3B1378;border-color:#3B1378;color:#fff;box-shadow:0 3px 0 #F5A623}
+body.solo.mz .chips button.on small{color:#F5D48A}
 body.solo.mz h2,body.solo.mz h3{color:#2E1065;font-family:"El Messiri",sans-serif}
 body.solo.mz input,body.solo.mz select,body.solo.mz textarea{background:#fff;color:#1E1533;border-color:#C4B1EE}
 
