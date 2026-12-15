@@ -423,8 +423,9 @@
   // مسألة اليوم من الدروس التي درسها الطالب فقط: فصول شعبته («أين وصلنا») أو الفصول حتى موضعه في «أين وصلت»، وفي فصل موضعه
   // الدروس حتى درسه. بلا موضع: الفصول التي ذكرها في اختبار المستوى. الفحص: tools/tests/daily.test.js
   async function dailyProblem(open, at, rc) {
-    const pl = (prog().place || {}).upto;
-    let chs = rc && rc.chs && rc.chs.length ? rc.chs.slice() : at ? [1, 2, 3, 4, 5, 6, 7, 8, 9] : pl && pl.length ? pl.slice() : open;
+    const pr = prog(), pl = (pr.place || {}).upto;
+    // بلا «أين وصلت» ولا اختبار مستوى (نسخة الصف، الأستاذ): الفصول حتى آخر فصل فُتح
+    let chs = rc && rc.chs && rc.chs.length ? rc.chs.slice() : at ? [1, 2, 3, 4, 5, 6, 7, 8, 9] : pl && pl.length ? pl.slice() : pr.last && pr.last.ch ? open.filter((c) => c <= pr.last.ch) : open;
     if (at) { chs = chs.filter((c) => c <= at.ch); if (!chs.includes(at.ch)) chs.push(at.ch); }
     chs = open.filter((c) => chs.includes(c));
     let upto = null; if (at) { const nums = (await bankOf(at.ch)).topics.map((t) => t.num), k = nums.indexOf(at.t); if (k >= 0) upto = new Set(nums.slice(0, k + 1)); }
