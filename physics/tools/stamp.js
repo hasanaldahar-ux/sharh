@@ -6,7 +6,7 @@
 //   node physics/tools/stamp.js --check   يتحقق فقط، ويخرج بالرمز ١ إن كانت البصمة قديمة
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const PHYS = path.resolve(__dirname, '..');
-const ROOT_FILES = ['index.html', 'app.css', 'app.js', 'api.js', 'grow.js', 'config.js', 'basics.js', 'manifest.webmanifest']; // ملفات الجذر التي يحمّلها المتصفح
+const ROOT_FILES = ['index.html', 'app.css', 'app.js', 'api.js', 'grow.js', 'config.js', 'basics.js', 'snd.js', 'manifest.webmanifest']; // ملفات الجذر التي يحمّلها المتصفح
 const DIRS = ['lib', 'content'];                                 // ومجلدات المكتبات والمحتوى (الأسئلة والرسوم)
 const ASSETS = ['app.css', 'config.js', 'api.js', 'grow.js', 'app.js']; // ما يُربط بالبصمة داخل index.html
 const walk = (d) => fs.readdirSync(path.join(PHYS, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]));

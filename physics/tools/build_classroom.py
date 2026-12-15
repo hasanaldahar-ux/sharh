@@ -10,7 +10,7 @@
 import hashlib, json, os, re, shutil, sys
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UPD = os.path.join(SRC, "tools", "kanz-app", "update")
-STATIC = ["app.css", "app.js", "api.js", "grow.js", "basics.js", "dahr-96.png", "dahr-256.png", "umaraa-96.png", "umaraa-256.png"]
+STATIC = ["app.css", "app.js", "api.js", "grow.js", "basics.js", "snd.js", "dahr-96.png", "dahr-256.png", "umaraa-96.png", "umaraa-256.png"]
 DIRS = ["fonts", "lib"]
 
 def generated():

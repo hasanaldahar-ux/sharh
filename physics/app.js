@@ -2087,7 +2087,7 @@
         // تكبير عالٍ ثم محدِّد: سماعات شاشة الصف ضعيفة، فالصوت يخرج قريباً من أعلى مستوى دون تشويه
         const lim = ac.createDynamicsCompressor(); lim.threshold.value = -6; lim.knee.value = 4; lim.ratio.value = 12; lim.attack.value = 0.002; lim.release.value = 0.15; lim.connect(ac.destination);
         out = ac.createGain(); out.gain.value = GAIN; out.connect(lim); }
-      if (ac.state === "suspended") ac.resume(); return ac;
+      if (ac.state === "suspended") ac.resume(); loadSnd(); return ac;
     };
     const noise = () => { if (!nb) { const n = ac.sampleRate * 2; nb = ac.createBuffer(1, n, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; } return nb; };
     function env(t, a, peak, d, dest) { const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); g.connect(dest || out); return g; }
@@ -2098,6 +2098,29 @@
       s.connect(dest); s.start(t); s.stop(t + d + 0.05);
     }
     function burst(t, d, vol, type, f, q, dest) { const s = ac.createBufferSource(); s.buffer = noise(); const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q || 1; s.connect(fl); fl.connect(env(t, 0.002, vol, d, dest)); s.start(t, Math.random() * 1.5); s.stop(t + d + 0.05); }
+    // تسجيلات حقيقية (snd.js: تصفيق جمهور ونرد على خشب، CC0) تُحمَّل عند أول صوت؛ وإلى أن تجهز يُستعمل الصوت المولَّد
+    const SB = {}, SBP = {}; let sndJs = false;
+    function decode() { const S = window.KANZ_SND; if (!S || !ac) return; Object.keys(S).forEach((k) => { if (SBP[k]) return;
+      SBP[k] = new Promise((res) => { try { const bin = atob(S[k].split(",")[1]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        ac.decodeAudioData(u.buffer, (x) => { SB[k] = x; res(x); }, () => res(null)); } catch (e) { res(null); } }); }); }
+    function loadSnd() { // يُحمَّل الملف مبكراً عند فتح «أسئلة اليوم»، ويُفك عند أول صوت
+      if (window.KANZ_SND) return decode(); if (sndJs) return; sndJs = true;
+      const s = document.createElement("script"); s.src = VQ("snd.js"); s.onload = decode; s.onerror = () => {}; document.head.appendChild(s);
+    }
+    if (/^#\/today/.test(location.hash) || /solo=today/.test(location.search)) loadSnd();
+    let rec = null; // التسجيل الذي يعمل الآن (يُوقف عند لمس الشاشة لتخطي النرد)
+    function play(k, sec, vol) {
+      const c = ac, s = c.createBufferSource(), g = c.createGain(), t = c.currentTime, d = Math.min(sec, SB[k].duration), f = Math.min(0.8, d * 0.35);
+      s.buffer = SB[k]; g.gain.setValueAtTime(vol, t); g.gain.setValueAtTime(vol, t + d - f); g.gain.linearRampToValueAtTime(0.0001, t + d);
+      s.connect(g); g.connect(c.destination); s.start(t); s.stop(t + d + 0.05); rec = { s, g };
+    }
+    function sample(k, sec, vol) { // يشغّل التسجيل k مدة sec ثم يخفت؛ إن كان يُفك الآن ينتظره قليلاً؛ يعيد false إن لم يتوفر فيُستعمل الصوت المولَّد
+      const c = ctx(); if (!c) return false;
+      if (SB[k]) { play(k, sec, vol); return true; }
+      if (!SBP[k]) return false;
+      const t0 = Date.now(); SBP[k].then((x) => { if (x && Date.now() - t0 < 1500) play(k, sec, vol); }); return true;
+    }
+    function bell(t, n, d, vol) { const f = NOTE(n); tone(f, t, d, { vol }); tone(f * 2, t, d * 0.6, { vol: vol * 0.35 }); tone(f * 3.01, t, d * 0.3, { vol: vol * 0.12 }); }
     function applause(sec, vol) { // عشرون مصفقاً، لكلٍّ إيقاعه، مع هدير خفيف يعلو ثم يخفت
       const c = ctx(); if (!c) return; const t0 = c.currentTime + 0.02, people = sec > 3 ? 26 : 18;
       for (let p = 0; p < people; p++) { const rate = 3.6 + Math.random() * 2.2, f = 900 + Math.random() * 1700; let t = t0 + Math.random() * 0.25;
@@ -2136,19 +2159,22 @@
     const API = {
       on, stop, music, suspense,
       unlock() { const c = ctx(); if (c && !c._u) { c._u = 1; const b = c.createBuffer(1, 1, 22050), src = c.createBufferSource(); src.buffer = b; src.connect(c.destination); src.start(0); } },
-      test() { applause(1.6, 0.55); },
+      test() { sample("clap", 2.2, 1) || applause(1.6, 0.55); },
       toggle() { const v = !on(); localStorage.setItem("plat-fx", v ? "on" : "off"); if (!v) stop(); return v; },
-      clap() { applause(2.4, 0.55); },
-      half() { applause(1.1, 0.3); },
-      bigClap() { applause(4.2, 0.7); fanfare(true); },
-      win() { fanfare(false); applause(2.8, 0.6); },
+      clap() { sample("clap", 3, 1) || applause(2.4, 0.55); },
+      half() { sample("clap", 1.6, 0.55) || applause(1.1, 0.3); },
+      bigClap() { sample("bigclap", 6.5, 1) || applause(4.2, 0.7); fanfare(true); },
+      win() { fanfare(false); sample("clap", 3.5, 1) || applause(2.8, 0.6); },
       help() { const c = ctx(); if (c) { const t = c.currentTime; tone(NOTE(76), t, 0.25, { type: "triangle", vol: 0.12 }); tone(NOTE(81), t + 0.12, 0.35, { type: "triangle", vol: 0.12 }); } },
       wrong() { const c = ctx(); if (c) { const t = c.currentTime; tone(NOTE(64), t, 0.22, { type: "triangle", vol: 0.13 }); tone(NOTE(60), t + 0.2, 0.4, { type: "triangle", vol: 0.13 }); } },
       lose() { const c = ctx(); if (c) { const t = c.currentTime; [62, 61, 60, 59].forEach((n, i) => tone(NOTE(n), t + i * 0.32, i === 3 ? 0.9 : 0.3, { type: "sawtooth", vol: 0.08, lp: 900 })); } },
       tick(last) { const c = ctx(); if (c) tone(last ? 1320 : 990, c.currentTime, 0.08, { type: "square", vol: 0.12, lp: 3000 }); },
       timeUp() { const c = ctx(); if (c) { const t = c.currentTime; tone(220, t, 0.5, { type: "square", vol: 0.05, lp: 900 }); } },
-      roll(n) { const c = ctx(); if (c) burst(c.currentTime, 0.05, 0.8, "bandpass", 2200 + Math.random() * 1500, 1.5); },
-      pickd() { const c = ctx(); if (c) { const t = c.currentTime; burst(t, 0.5, 0.2, "bandpass", 1200, 0.8); [72, 79, 84].forEach((n, i) => tone(NOTE(n), t + 0.05 + i * 0.07, 0.4, { type: "triangle", vol: 0.1 })); } },
+      dice() { return sample("dice", 2.5, 1); }, // صوت النرد الحقيقي طوال دحرجته
+      roll(n) { const c = ctx(); if (c) tone(1700 + Math.random() * 300, c.currentTime, 0.025, { vol: SB.dice ? 0.035 : 0.09 }); }, // نقرة خفيفة مع كل اسم يمر
+      cut() { if (rec && ac) { try { rec.g.gain.cancelScheduledValues(ac.currentTime); rec.g.gain.setTargetAtTime(0.0001, ac.currentTime, 0.05); } catch (e) {} } },
+      pickd() { const c = ctx(); if (c) { const t = c.currentTime; tone(NOTE(48), t, 0.5, { vol: 0.35, f2: NOTE(36) }); burst(t + 0.02, 0.9, 0.05, "highpass", 6000, 0.7);
+        [72, 76, 79, 84].forEach((n, i) => bell(t + 0.04 + i * 0.075, n, 1.3 - i * 0.15, 0.11)); } }, // ظهور الاسم: ضربة ناعمة ثم أجراس صاعدة
       sting() { const c = ctx(); if (c) { const t = c.currentTime; burst(t, 0.45, 0.12, "bandpass", 800, 0.5); tone(NOTE(57), t, 0.5, { type: "sawtooth", vol: 0.06, lp: 1400 }); tone(NOTE(64), t + 0.08, 0.5, { type: "sawtooth", vol: 0.05, lp: 1400 }); } },
       up() { const c = ctx(); if (c) { const t = c.currentTime; [60, 64, 67, 72, 76].forEach((n, i) => tone(NOTE(n), t + i * 0.06, 0.18, { type: "triangle", vol: 0.1 })); } },
     };
@@ -2190,7 +2216,7 @@
         const gap = 60 + 380 * k * k; if (now - last > gap && k < 0.97) { last = now; nm.textContent = names.length ? pick(names) : chosen; FX.roll(); }
         if (k < 1) raf = requestAnimationFrame(frame); else finish();
       };
-      raf = requestAnimationFrame(frame); ov.onclick = finish;
+      FX.dice(); raf = requestAnimationFrame(frame); ov.onclick = () => { FX.cut(); finish(); };
     });
   }
   // عدّاد التفكير: حلقة تنقص، دقات في آخر عشر ثوانٍ، ثم يواصل العدّ بالأحمر (+ث) فيُعرف كم تأخر الطالب
