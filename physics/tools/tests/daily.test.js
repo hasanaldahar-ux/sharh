@@ -20,3 +20,13 @@ uitest('مسألة اليوم: وصل إلى «عامل القدرة» (الفص
 uitest('مسألة اليوم: بلا «أين وصلت» تأتي من الفصول التي درسها في اختبار المستوى', async (env) => {
   const r = await dp(env, { place: { kind: 'studied', upto: [2], pct: 80, day: '2026-01-01' } }); assert.strictEqual(r.ch, 2);
 });
+// بلاغ الأستاذ 2026-12-15 (نسخة الصف على الفلاش): «أكمل من حيث توقفت» في الفصل الثاني و«مسألة اليوم» من الفصل التاسع.
+// نسخة الصف بلا حساب ولا «أين وصلت»: المسألة من الفصول حتى آخر فصل فتحه الأستاذ في الصف
+uitest('مسألة اليوم في نسخة الصف: من الفصول حتى آخر فصل فُتح في الصف، لا من الفصل التاسع', async (env) => {
+  // نسخة الصف = المنصة نفسها مع classroom: true في الإعداد (tools/build_classroom.py)
+  const pg = await env.page({ user: null, store: { 'plat-prog:class': JSON.stringify({ last: { ch: 2, title: 'الفصل الثاني', href: '#/ch/2' } }) },
+    init: () => { let c; Object.defineProperty(window, 'PLATFORM_CONFIG', { configurable: true, get: () => c, set: (v) => { c = Object.assign(v || {}, { classroom: true }); } }); } });
+  await pg.goto(env.base + 'index.html#/home'); await pg.waitForSelector('a.task[href^="#/prob/"]');
+  const h = await pg.getAttribute('a.task[href^="#/prob/"]', 'href'); const ch = +h.split('/')[2];
+  assert.ok([1, 2].includes(ch), 'ظهر الفصل ' + ch);
+});
