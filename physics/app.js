@@ -144,7 +144,7 @@
         <label>رمز سري من ٤ أرقام<input id="qpin" class="ltr" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" required><span class="small mute">احفظه: تدخل به مع رقم هاتفك إن غيّرت هاتفك.</span></label>
         <button class="btn gold block" id="qgo">ادخل المنصة</button>
         <p class="small mute center" style="margin:6px 0 0">المدرسة والمحافظة لمعرفة أين وصلت المنصة فقط، ولا يراها غير الأستاذ.</p></form>
-        <p class="center"><a href="#/public">عندي حساب: أدخل برقم هاتفي ورمزي السري</a></p>`
+        <p class="center"><a href="#/public">عندي حساب: أدخل برقم هاتفي ورمزي السري</a></p><p class="center small"><a class="tlogin" href="#/public">دخول الأستاذ</a></p>`
       : `<div class="gate"><a href="#/public"><b>ادخل المنصة</b><span>سجّل برقم هاتفك، وكل الفصول مفتوحة لك مجاناً</span></a></div>`}
       ${A.guest && !rinv ? `<p class="center glink"><a href="#/guest">تصفّح كزائر (للمدرسين وأولياء الأمور)</a></p>` : ""}
       <p class="small center" id="setupL" hidden><a href="#/setup">إعداد حساب الأستاذ (أول مرة)</a></p>`;
@@ -331,7 +331,7 @@
     }
     n.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.k === cur));
   }
-  const NAVOF = { home: "home", path: "path", hwpath: "path", ch: "path", topic: "path", practice: "train", wz: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", paper: "train", papers: "train", marking: "me", placement: "home", me: "me", activate: "me", teacher: "me", today: "home", class: "home", reach: "home", update: "home", room: "train" };
+  const NAVOF = { home: "home", path: "path", hwpath: "path", ch: "path", topic: "path", practice: "train", wz: "train", problems: "train", prob: "train", lab: "lab", train: "train", exams: "train", quiz: "train", exam: "train", paper: "train", papers: "train", marking: "me", placement: "home", me: "me", activate: "me", teacher: "me", today: "home", about: "me", class: "home", reach: "home", update: "home", room: "train" };
 
   // التقدم محفوظ في الجهاز لكل حساب: أيام النشاط، مستوى كل سؤال، صندوق البطاقات، الأخطاء، آخر موضوع
   const day = (d) => (d || new Date()).toISOString().slice(0, 10);
@@ -547,6 +547,7 @@
     const hour = new Date().getHours();
     const dp = await dailyProblem(open0, at, rc).catch(() => null), dpDone = dp && ((p.pr || {})[dp.it.id] || {}).day === day();
     const pm = !cls && u.kind !== "teacher" && A.papersMine ? await A.papersMine().catch(() => []) : [];
+    const unreadM = !cls && u.kind !== "teacher" && u.kind !== "guest" && A.msgUnread ? ((await A.msgUnread().catch(() => null)) || {}).n || 0 : 0;
     const pw = !cls && u.kind === "teacher" && A.paperList ? ((await A.paperList("sent").catch(() => null)) || {}).waiting || 0 : 0;
     const cNew = cm && cm.sec ? cm.tasks.filter((t) => !t.mine && t.due_at > cm.now) : [];
     view.innerHTML = `<div class="hello"><div><small>${cls ? "نسخة الصف" : hour < 12 ? "صباح الخير" : "مساء الخير"}</small><b>${cls ? "فيزياء السادس العلمي" : u.kind === "teacher" ? "أهلاً أستاذ" : esc(u.name.split(" ").slice(0, 2).join(" "))}</b></div>
@@ -573,6 +574,7 @@
         <a class="tile" href="#/exams">${IC.exam}<b>الامتحانات</b><small>بوقت ودرجة</small></a>
         ${canToday() ? `<a class="tile" href="#/today">${IC.target}<b>أسئلة اليوم</b><small>أسئلة شفوية لطلاب الشعبة</small></a>` : ""}
         ${canClass() ? `<a class="tile" href="#/class">${IC.cards}<b>${u.kind === "teacher" ? "صفوفي" : "صفّي"}</b><small>${u.kind === "teacher" ? "واجبات شعب الأمراء ومتابعتها" : "واجبات الأستاذ لشعبتك"}</small></a>` : ""}
+        ${cls || u.kind === "teacher" ? "" : `<a class="tile" href="#/about">${IC.user}<b>عن الأستاذ</b><small>تعرّف إليه وراسله${unreadM ? ` <span class="nb">${ar(unreadM)}</span>` : ""}</small></a>`}
         ${u.kind === "teacher" ? `<a class="tile" href="#/teacher">${IC.chart}<b>لوحة الأستاذ</b><small>الطلاب والدرجات والكارتات</small></a>` : ""}
         ${cls || u.kind === "teacher" ? "" : `<a class="tile" href="#/reach">${IC.target}<b>أين وصلت</b><small>${atTp ? esc(atTp.title) : "حدّد درسك في الصف"}</small></a>`}
       </div>`;
@@ -859,12 +861,13 @@
       </div>`;
   }
   async function pageExams() {
-    const [idx, open, atts, pm] = await Promise.all([index(), A.chapters(), A.myAttempts(), A.papersMine && A.mode !== "classroom" ? A.papersMine().catch(() => []) : []]);
+    const [idx, open, atts, pm, pcan] = await Promise.all([index(), A.chapters(), A.myAttempts(), A.papersMine && A.mode !== "classroom" ? A.papersMine().catch(() => []) : [], A.paperCan ? A.paperCan().catch(() => ({ can: false })) : { can: false }]);
     const sentN = pm.filter((x) => x.status !== "draft").length;
     const best = {}; atts.forEach((a) => { const q = Math.round((100 * a.score) / a.total); best[a.chapter] = Math.max(best[a.chapter] || 0, q); });
     view.innerHTML = `<h1>الامتحانات</h1><div class="seg"><a href="#/train">تدرّب</a><a href="#/exams" class="on">الامتحانات</a></div>
       ${paperAlert(pm)}${paperResume()}
       ${sentN ? `<a class="act" href="#/papers">${IC.exam}<span><b>أوراقي</b><span>${ar(sentN)} ${sentN === 1 ? "ورقة أرسلتها" : "أوراق أرسلتها"} إلى الأستاذ: الدرجات والملاحظات</span></span></a>` : ""}
+      ${pcan.can ? `<a class="act paperc" href="#/exam/daily/tch">${IC.exam}<span><b>📷 امتحان يصحّحه الأستاذ</b><span>تحلّ على ورقة، ثم تصوّرها بالهاتف وترسلها، فيصحّحها الأستاذ وتصلك درجته وملاحظته</span></span></a>` : ""}
       ${["daily", "monthly", "mid"].map((t) => `<a class="act exa" href="#/exam/${t}">${t === "daily" ? IC.bolt : t === "monthly" ? IC.exam : IC.star}<span><b>${EXT[t].name}</b><span>${EXT[t].sub} · شرح أو مسائل أو شامل</span></span></a>`).join("")}
       <h2>اختبارات سريعة (اختيار من متعدد)</h2>
       <a class="act" href="#/quiz/all/mcq">${IC.exam}<span><b>الاختبار الشامل السريع</b><span>عشرون سؤالاً من كل الفصول المفتوحة في عشرين دقيقة</span></span></a>
@@ -882,7 +885,7 @@
   };
   const MODES = [["mix", "شامل"], ["th", "شرح فقط"], ["pr", "مسائل فقط"]];
   const TH_PTS = 10, PR_PTS = 20; // درجة سؤال الشرح ودرجة المسألة
-  async function pageExamSetup(type) {
+  async function pageExamSetup(type, pre) {
     const X = EXT[type]; if (!X) return go("#/exams");
     const [idx, open, pc] = await Promise.all([index(), A.chapters(), A.paperCan ? A.paperCan().catch(() => ({ can: false })) : { can: false }]); const chs = idx.filter((c) => open.includes(c.ch));
     const multi = type === "mid";
@@ -897,6 +900,7 @@
         ${pc.can || pc.why ? `<h3>${multi ? "٣" : "٤"}. من يصحّح؟</h3><div class="seg" id="ewho"><a href="#" data-v="sys" class="on">المنصة فوراً</a><a href="#" data-v="tch"${pc.can ? "" : ' class="off" aria-disabled="true"'}>الأستاذ يصحّح ورقتي</a></div>` : ""}
         <p class="small mute" id="ehint"></p><button class="btn block" id="ego">ابدأ الامتحان</button></div>`;
     let mode = "mix", scope = "all", who = "sys";
+    if (pre === "tch" && pc.can) { who = "tch"; view.querySelectorAll("#ewho a").forEach((x) => x.classList.toggle("on", x.dataset.v === "tch")); }
     const seg = (id, f) => view.querySelectorAll(`#${id} a`).forEach((a) => (a.onclick = (e) => { e.preventDefault(); view.querySelectorAll(`#${id} a`).forEach((x) => x.classList.toggle("on", x === a)); f(a.dataset.v); }));
     const hint = () => { const n = X[mode]; $("#ehint").textContent = [n.th ? ar(n.th) + " أسئلة شرح" : "", n.pr ? ar(n.pr) + " مسائل" : ""].filter(Boolean).join(" و") + " · الوقت " + (X.min >= 60 ? ar(X.min / 60) + (X.min === 60 ? " ساعة" : " ساعة") : ar(X.min) + " دقيقة")
       + (who === "tch" ? ". تحلّ على ورقة ثم تصوّرها وترسلها، فيصحّحها الأستاذ وتصلك درجته." : ""); };
@@ -1851,7 +1855,7 @@
     const table = (list) => list.length ? `<div class="tw"><table><tr><th>الطالب</th><th>المدرسة</th><th>المحافظة</th><th>دعاه</th><th>الهاتف</th><th>اختبارات</th><th>المعدل</th><th>سجّل</th><th>آخر نشاط</th></tr>${list.map(tr).join("")}</table></div>` : `<p class="mute">لا يوجد طلاب بعد.</p>`;
     view.innerHTML = `<h1>لوحة الأستاذ</h1>${canClass() ? `<a class="act" href="#/class">${IC.cards}<span><b>صفوفي · طلاب الأمراء</b><span>واجبات يومية وأسئلة وامتحانات لكل شعبة، و«أين وصلنا»، ومن سلّم ومن لم يسلّم</span></span></a>` : ""}
       <div class="stats"><div><b>${ar(rows.length)}</b>طالباً مسجّلاً</div><div><b>${ar(active)}</b>نشطون هذا الأسبوع</div><div><b>${ar(rows.filter((r) => r.invited).length)}</b>طالباً دعوا أصدقاءهم</div></div>
-      <div id="rvw"></div><div id="pushw"></div><div id="tpw"></div><div id="gvw"></div>
+      <div id="inbox"></div><div id="rvw"></div><div id="pushw"></div><div id="tpw"></div><div id="gvw"></div>
       <div id="spread"></div>
       <h2>كل الطلاب</h2><div class="row"><input id="tq" type="search" placeholder="ابحث باسم الطالب أو المدرسة أو المحافظة"><button class="btn ghost" id="csv" type="button" style="flex:0 0 auto">تنزيل Excel (CSV)</button></div><p class="small mute" id="tcnt"></p><div id="tall"></div>
       <h2>طباعة كارتات اشتراك</h2>
@@ -1875,6 +1879,16 @@
       (v || []).forEach((x) => { if (x.src in c) { c[x.src] += x.n; if (x.day > wk) cw[x.src] += x.n; } });
       $("#gvw").innerHTML = `<h2>زوار بلا تسجيل</h2><div class="card" id="guests"><div class="stats">${[["g_teacher", "مدرّس"], ["g_parent", "وليّ أمر"], ["g_student", "طالب"]].map(([k, t]) => `<div><b>${ar(c[k])}</b>${t}<br><span class="small mute">هذا الأسبوع ${ar(cw[k])}</span></div>`).join("")}</div>
         <p class="small mute">آخر ١٤ يوماً، مرة لكل جهاز في اليوم، بلا أسماء.</p></div>`; }).catch(() => {});
+    if (A.msgInbox) A.msgInbox().then((l) => { // رسائل الطلاب: الأحدث أولاً، وغير المقروء مميز؛ النقر يفتح المحادثة والرد
+      if (!$("#inbox")) return; const un = l.reduce((s2, r) => s2 + r.unread, 0);
+      $("#inbox").innerHTML = `<h2>رسائل الطلاب${un ? ` <span class="nb">${ar(un)}</span>` : ""}</h2><div class="card" id="ibl">${l.length ? l.map((r) => `<button class="ibx${r.unread ? " un" : ""}" data-u="${r.user}" type="button"><b>${esc(r.name)}</b>${r.unread ? ` <span class="nb">${ar(r.unread)}</span>` : ""}<span class="small mute"> ${esc([r.school, r.gov].filter(Boolean).join("، "))}</span><br><span class="small">${r.mine ? "أنت: " : ""}${esc(r.last)}</span></button>`).join("") : '<p class="small mute">لا رسائل بعد. يراسلك الطلاب من صفحة «عن الأستاذ».</p>'}</div><div id="thrw"></div>`;
+      $("#inbox").querySelectorAll(".ibx").forEach((b) => (b.onclick = async () => { const th = await A.msgThread(+b.dataset.u).catch((x) => toast(x.message)); if (!th) return; b.classList.remove("un"); b.querySelectorAll(".nb").forEach((x) => x.remove());
+        const draw = (ms) => { $("#thr").innerHTML = ms.map((m) => `<div class="m ${m.mine ? "s" : "t"}"><p>${esc(m.body)}</p><small>${m.mine ? "أنت" : esc(th.user.name)}، ${esc(String(m.at).slice(0, 16))}</small></div>`).join(""); };
+        $("#thrw").innerHTML = `<div class="card"><h3 style="margin-top:0">${esc(th.user.name)}</h3><div id="thr" class="thr"></div><label>ردّك<textarea id="rplT" rows="2" maxlength="1000"></textarea></label><button class="btn gold" id="rplGo">أرسل الرد</button></div>`;
+        draw(th.msgs); $("#thrw").scrollIntoView({ block: "nearest" });
+        $("#rplGo").onclick = async (e) => { const t = $("#rplT").value.trim(); if (!t) return toast("اكتب ردك"); busy(e.currentTarget, true);
+          try { await A.msgReply(th.user.id, t); th.msgs.push({ mine: true, body: t, at: new Date().toISOString().replace("T", " ") }); draw(th.msgs); $("#rplT").value = ""; toast("أُرسل ✓"); } catch (x) { toast(x.message); } finally { busy(e.currentTarget, false); } }; }));
+    }).catch(() => {});
     if (A.pushStats) Promise.all([A.pushStats(), A.classSecs ? A.classSecs().catch(() => []) : []]).then(([st, secs]) => {
       if (!$("#pushw")) return; const sl = (Array.isArray(secs) ? secs : (secs && secs.secs) || []).map((x) => x.sec || x.key || x).filter((x) => typeof x === "string");
       $("#pushw").innerHTML = `<h2>إرسال إشعار</h2><div class="card" id="pshc"><p class="small mute">فعّل الإشعارات ${ar(st.users)} من الطلاب (${ar(st.subs)} جهاز). يصلهم الإشعار على شاشة الهاتف ولو كان التطبيق مغلقاً.</p>
@@ -2659,6 +2673,28 @@
   }
   function bindNot() { const b = $("#notb"); if (!b) return; b.onclick = pushOn; b.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pushOn(); } }; }
 
+  /* ------------------------- عن الأستاذ ------------------------- */
+  // تعريف الأستاذ وحساباته (config.js teacher)، وصندوق «راسل الأستاذ» (الخادم: msg_send/msg_mine). الفحوص: tools/tests/contact.test.js
+  const SOC = [["whatsapp", "واتساب", (v) => "https://wa.me/" + v.replace(/\D/g, "")], ["telegram", "تيليكرام", (v) => "https://t.me/" + v.replace(/^@/, "")],
+    ["instagram", "إنستغرام", (v) => "https://instagram.com/" + v.replace(/^@/, "")], ["tiktok", "تيك توك", (v) => "https://www.tiktok.com/@" + v.replace(/^@/, "")],
+    ["facebook", "فيسبوك", (v) => "https://facebook.com/" + v.replace(/^@/, "")], ["youtube", "يوتيوب", (v) => "https://youtube.com/" + (v.startsWith("@") ? v : "@" + v)]];
+  async function pageAbout() {
+    const T = C.teacher || {}, L = T.links || {}, u = A.user(), canMsg = !!(A.msgSend && u && u.kind !== "guest" && u.kind !== "teacher");
+    const soc = SOC.filter(([k]) => (L[k] || "").trim()).map(([k, n, f]) => `<a class="soc s-${k}" href="${esc(/^https?:/.test(L[k]) ? L[k] : f(L[k].trim()))}" target="_blank" rel="noopener">${n}</a>`).join("");
+    view.innerHTML = `<p><a href="#/home">→ الرئيسية</a></p><div id="about"><div class="card abt"><img src="dahr-256.png" alt="" class="abimg"><div><h1>${esc(T.name || "أ. عبد الحسن الدهر")}</h1>
+        <p class="mute">${esc(T.title || "")}</p><p>${esc(T.bio || "")}</p></div></div>
+      ${soc ? `<h2>تابعني</h2><div class="soc-l" id="soc">${soc}</div>` : '<div id="soc"></div>'}
+      <h2>راسل الأستاذ</h2><div class="card">${canMsg ? `<div id="msgs" class="thr"></div>
+        <label>رسالتك<textarea id="msgT" rows="3" maxlength="1000" placeholder="اكتب سؤالك أو ملاحظتك"></textarea></label><button class="btn gold block" id="msgGo">أرسل</button>
+        <p class="small mute">الرسائل بينك وبين الأستاذ وحده. يصلك رده هنا${PUSH ? "، وبإشعار إن فعّلت الإشعارات" : ""}.</p>`
+        : `<p class="mute">${u && u.kind === "teacher" ? "رسائل الطلاب في لوحة الأستاذ." : "سجّل دخولك لتراسل الأستاذ."}</p>`}</div></div>`;
+    if (!canMsg) return;
+    const draw = (l) => { $("#msgs").innerHTML = l.length ? l.map((m) => `<div class="m ${m.mine ? "s" : "t"}"><p>${esc(m.body)}</p><small>${m.mine ? "أنت" : "الأستاذ"}، ${esc(String(m.at).slice(0, 16))}</small></div>`).join("") : '<p class="small mute">لا رسائل بعد.</p>'; };
+    try { draw(await A.msgMine()); } catch (e) { $("#msgs").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+    $("#msgGo").onclick = async (e) => { const t = $("#msgT").value.trim(); if (!t) return toast("اكتب رسالتك"); busy(e.currentTarget, true);
+      try { const r = await A.msgSend(t); draw(r.msgs); $("#msgT").value = ""; toast("أُرسلت ✓"); } catch (x) { toast(x.message); } finally { busy(e.currentTarget, false); } };
+  }
+
   async function route(force) {
     if (ssoT && A.sso) { const t = decodeURIComponent(ssoT); ssoT = "";
       view.innerHTML = `<div class="card center"><p>جارٍ الدخول بحسابك في مدارس الأمراء…</p></div>`;
@@ -2706,7 +2742,8 @@
         case "me": return await pageMe();
         case "quiz": return await pageQuiz(P1, parts[2]);
         case "placement": return await pagePlacement();
-        case "exam": return await pageExamSetup(parts[1]);
+        case "exam": return await pageExamSetup(parts[1], parts[2]);
+        case "about": return await pageAbout();
         case "paper": return await pagePaper();
         case "papers": return await pagePapers(parts[1]);
         case "marking": return await pageMarking(parts[1]);

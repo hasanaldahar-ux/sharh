@@ -96,7 +96,7 @@ function db(): PDO {
 // الترحيل إلى البنية ٢: دور لكل حساب (owner/teacher/student)، مواد السادس العلمي، والفترة المجانية. يُنفَّذ مرة واحدة ولا يحذف شيئاً.
 const SUBJECTS = ['الفيزياء', 'الكيمياء', 'الأحياء', 'الرياضيات', 'اللغة العربية', 'اللغة الإنكليزية', 'التربية الإسلامية'];
 function migrate(PDO $db): void {
-  migrate3($db); migrate4($db); migrate5($db); migrate6($db); migrate7($db); migrate8($db);
+  migrate3($db); migrate4($db); migrate5($db); migrate6($db); migrate7($db); migrate8($db); migrate9($db);
   $done = fn() => (int) $db->query("SELECT v FROM settings WHERE k = 'schema'")->fetchColumn() >= 2;
   if ($done()) return;
   $db->exec('BEGIN IMMEDIATE'); // طلب واحد فقط يرحّل؛ والبقية تنتظر ثم تجد الترحيل منجزاً
@@ -187,6 +187,21 @@ function migrate8(PDO $db): void {
   $db->exec('COMMIT');
 }
 
+// البنية ٩ (مراسلة الأستاذ): محادثة واحدة لكل طالب مع الأستاذ؛ t = 1 رسالة الأستاذ، seen وقت قراءة الطرف الآخر
+function migrate9(PDO $db): void {
+  if ((string) $db->query("SELECT v FROM settings WHERE k = 'schema9'")->fetchColumn() === '1') return;
+  $db->exec('BEGIN IMMEDIATE');
+  $db->exec("CREATE TABLE IF NOT EXISTS msgs (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, t INTEGER NOT NULL DEFAULT 0,
+    body TEXT NOT NULL, at TEXT NOT NULL DEFAULT (datetime('now')), seen TEXT)");
+  $db->exec('CREATE INDEX IF NOT EXISTS msgs_user ON msgs(user_id, id)');
+  $db->exec("INSERT INTO settings (k, v) VALUES ('schema9', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
+  $db->exec('COMMIT');
+}
+function msg_body(array $in): string {
+  $b = trim(preg_replace('/[\x{0}-\x{8}\x{B}\x{C}\x{E}-\x{1F}]/u', '', (string) ($in['body'] ?? '')));
+  if ($b === '') fail('اكتب رسالتك'); if (mb_strlen($b) > 1000) fail('الرسالة أطول من ألف حرف'); return $b;
+}
+function msg_rows(int $uid): array { return array_map(fn($m) => ['id' => (int) $m['id'], 'mine' => !(int) $m['t'], 'body' => $m['body'], 'at' => $m['at']], rows('SELECT * FROM msgs WHERE user_id = ? ORDER BY id', [$uid])); }
 /* ------------------------------ الإشعارات (Web Push: RFC 8291 + VAPID RFC 8292) ------------------------------ */
 // لا خدمة خارجية مدفوعة: الخادم يوقّع بمفتاحه (vapid.pem في مجلد البيانات، يُنشأ أول مرة) ويشفّر كل إشعار لجهاز واحد.
 // خدمات الإشعارات المقبولة: Google (أندرويد وكروم)، Mozilla، Apple (آيفون بعد التثبيت)، Microsoft. push_hosts في الإعداد للفحوص فقط.
@@ -1388,6 +1403,36 @@ try {
       throttle('push:' . $me['id'], 30, 3600, 'أرسلت إشعارات كثيرة، انتظر قليلاً');  hit('push:' . $me['id']);
       [$ok, $bad] = push_send(push_subs_for($to === 'all' ? null : [$to]), ['title' => $t ?: 'كنز الفيزياء', 'body' => $b, 'url' => $url ?: '#/home', 'tag' => 'kanz-' . time()]);
       audit($me, 'push_send', "$to $ok/$bad $t"); out(['sent' => $ok, 'failed' => $bad]);
+    }
+    case 'msg_send': { // الطالب يراسل الأستاذ
+      $me = me(); if (role($me) === 'owner') fail('الأستاذ يرد من لوحته'); $b = msg_body($in);
+      throttle('msg:' . $me['id'], 20, 86400, 'أرسلت رسائل كثيرة اليوم، انتظر رد الأستاذ'); hit('msg:' . $me['id']);
+      q('INSERT INTO msgs (user_id, t, body) VALUES (?, 0, ?)', [$me['id'], $b]); out(['ok' => true, 'msgs' => msg_rows((int) $me['id'])]);
+    }
+    case 'msg_mine': { // محادثة الطالب، وتُعلَّم ردود الأستاذ مقروءة
+      $me = me(); $l = msg_rows((int) $me['id']); q("UPDATE msgs SET seen = datetime('now') WHERE user_id = ? AND t = 1 AND seen IS NULL", [$me['id']]); out($l);
+    }
+    case 'msg_unread': { $me = me(); out(['n' => (int) row('SELECT COUNT(*) n FROM msgs WHERE user_id = ? AND t = 1 AND seen IS NULL', [$me['id']])['n']]); }
+    case 'msg_inbox': { // الأستاذ: محادثة لكل طالب، الأحدث أولاً، مع عدد ما لم يقرأه
+      owner();
+      $l = rows("SELECT u.id, u.name, u.school, u.gov, u.section, u.kind, m.body last, m.at, m.t lt,
+          (SELECT COUNT(*) FROM msgs x WHERE x.user_id = u.id AND x.t = 0 AND x.seen IS NULL) unread
+        FROM msgs m JOIN users u ON u.id = m.user_id WHERE m.id = (SELECT MAX(id) FROM msgs y WHERE y.user_id = m.user_id) ORDER BY m.id DESC LIMIT 300");
+      out(array_map(fn($r) => ['user' => (int) $r['id'], 'name' => $r['name'], 'school' => $r['school'] ?: ($r['kind'] === 'school' ? 'مدارس الأمراء' : ''), 'gov' => $r['gov'], 'section' => $r['section'],
+        'last' => mb_substr($r['last'], 0, 140), 'at' => $r['at'], 'mine' => (bool) (int) $r['lt'], 'unread' => (int) $r['unread']], $l));
+    }
+    case 'msg_thread': { // الأستاذ يفتح محادثة طالب (تُعلَّم رسائله مقروءة)
+      owner(); $uid = (int) ($in['user'] ?? 0); $u = row('SELECT id, name, school, gov FROM users WHERE id = ?', [$uid]); if (!$u) fail('الطالب غير موجود', 404);
+      $l = array_map(fn($m) => ['id' => $m['id'], 'mine' => !$m['mine'], 'body' => $m['body'], 'at' => $m['at']], msg_rows($uid)); // mine هنا: رسالة الأستاذ
+      q("UPDATE msgs SET seen = datetime('now') WHERE user_id = ? AND t = 0 AND seen IS NULL", [$uid]);
+      out(['user' => ['id' => (int) $u['id'], 'name' => $u['name'], 'school' => $u['school'], 'gov' => $u['gov']], 'msgs' => $l]);
+    }
+    case 'msg_reply': { // رد الأستاذ، ويصل الطالب إشعاراً إن فعّل الإشعارات
+      $me = owner(); $uid = (int) ($in['user'] ?? 0); if (!row('SELECT id FROM users WHERE id = ?', [$uid])) fail('الطالب غير موجود', 404); $b = msg_body($in);
+      q('INSERT INTO msgs (user_id, t, body) VALUES (?, 1, ?)', [$uid, $b]); audit($me, 'msg_reply', (string) $uid);
+      $subs = rows('SELECT id, endpoint, p256dh, auth FROM push_subs WHERE user_id = ?', [$uid]);
+      if ($subs) push_later(fn() => push_send($subs, ['title' => 'رد الأستاذ على رسالتك', 'body' => mb_substr($b, 0, 120), 'url' => '#/about', 'tag' => 'msg-' . $uid]));
+      out(['ok' => true]);
     }
     default: fail('أمر غير معروف', 404);
   }
