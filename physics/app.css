@@ -896,3 +896,5 @@ body.solo.mz .why>b.wno{color:#BE185D}
 .rvi{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}
 .rvi .why{color:#B05F00;font-weight:700}.rvi .rvb{display:flex;gap:6px;flex-shrink:0}.rvi .rvb .btn{min-height:40px;padding:6px 12px}
 .step1{display:flex;flex-direction:column;align-items:center;gap:8px}.step1>b{font:700 1.15rem "El Messiri",serif;color:#2E1065}.step1>.btn{align-self:stretch}
+.task.notb{border-color:#F5A623;background:#FFFBEE;cursor:pointer}
+#pshc label{display:block;margin:8px 0}#pshc textarea{width:100%}

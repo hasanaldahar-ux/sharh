@@ -292,6 +292,7 @@
   const chN = (n) => "الفصل " + (ORD[+n] || ar(n));
   const fixT = (t) => String(t || "").replace(/^الفصل ([٠-٩0-9]+):/, (m, d) => chN(+API.latin(d)) + ":");
   const IC = {
+    bell: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="c1"><path d="M14 32V22a10 10 0 0 1 20 0v10l3 4H11z"/></g><g class="c2"><path d="M20 40a4 4 0 0 0 8 0M24 8v4"/></g></svg>',
     inst: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="c1"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 38h6"/></g><g class="c2"><path d="M24 12v15M18 21l6 6 6-6"/></g></svg>',
     calc: '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="c1"><rect x="10" y="5" width="28" height="38" rx="5"/><path d="M16 13h16"/></g><g class="c2"><path d="M17 23h4M19 21v4M27 23h4M17 33l4 4M21 33l-4 4M27 33h4M27 37h4"/></g></svg>',
     lock: '<svg class="ic lk" viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" aria-label="مقفل"><g class="c1"><rect x="11" y="21" width="26" height="20" rx="4"/><path d="M17 21v-5a7 7 0 0 1 14 0v5"/></g></svg>',
@@ -546,7 +547,7 @@
       ${A.room ? `<a class="task rhome" href="#/room">${IC.bolt}<div><small>مسابقة مباشرة مع أصدقائك ⚔️</small><b>أنشئ غرفة وتحدَّ حتى عشرة طلاب الآن</b></div><span class="go">ابدأ</span></a>` : ""}
       ${paperAlert(pm)}${cls ? "" : paperResume()}
       ${cNew.length ? `<a class="task tnew" href="#/class/t/${cNew[0].id}">${IC.pen}<div><small>${TSK[cNew[0].kind] ? TSK[cNew[0].kind].name : "واجب"} من الأستاذ${cNew.length > 1 ? " · " + ar(cNew.length) + " واجبات جديدة" : ""}</small><b>${esc(cNew[0].title)}</b></div><span class="go">حلّ</span></a>` : ""}
-      ${rc ? `<a class="task reach" href="${reachHref(rc)}">${IC.path}<div><small>وصلنا في الصف</small><b>${esc(reachTxt(rc))}</b></div><span class="go">تدرّب</span></a>` : ""}${instHome()}
+      ${rc ? `<a class="task reach" href="${reachHref(rc)}">${IC.path}<div><small>وصلنا في الصف</small><b>${esc(reachTxt(rc))}</b></div><span class="go">تدرّب</span></a>` : ""}${instHome()}${notHome()}
       ${pw ? `<a class="task pnew" href="#/marking">${IC.exam}<div><small>أوراق امتحانات تنتظر تصحيحك</small><b>${ar(pw)} ورقة</b></div><span class="go">صحّح</span></a>` : ""}
       ${u.kind !== "teacher" && u.ref ? `<button class="task invite" id="hinv" type="button">${IC.star}<div><small>ادعُ أصدقاءك إلى المنصة</small><b>انشر دعوتك ستوري أو أرسل رابطك</b></div><span class="go">شارك</span></button>` : ""}
       ${cls ? "" : `<div class="duo"><div class="box">${ringSvg(today, p.goal)}<div><small>هدف اليوم</small><b>${ar(Math.min(today, p.goal))} من ${ar(p.goal)}</b></div></div>
@@ -568,7 +569,7 @@
         ${cls || u.kind === "teacher" ? "" : `<a class="tile" href="#/reach">${IC.target}<b>أين وصلت</b><small>${atTp ? esc(atTp.title) : "حدّد درسك في الصف"}</small></a>`}
       </div>`;
     if ($("#hinv")) $("#hinv").onclick = () => GROW.shareInvite();
-    bindInst();
+    bindInst(); bindNot();
   }
 
   /* ------------------------- المسار ------------------------- */
@@ -1842,7 +1843,7 @@
     const table = (list) => list.length ? `<div class="tw"><table><tr><th>الطالب</th><th>المدرسة</th><th>المحافظة</th><th>دعاه</th><th>الهاتف</th><th>اختبارات</th><th>المعدل</th><th>سجّل</th><th>آخر نشاط</th></tr>${list.map(tr).join("")}</table></div>` : `<p class="mute">لا يوجد طلاب بعد.</p>`;
     view.innerHTML = `<h1>لوحة الأستاذ</h1>${canClass() ? `<a class="act" href="#/class">${IC.cards}<span><b>صفوفي · طلاب الأمراء</b><span>واجبات يومية وأسئلة وامتحانات لكل شعبة، و«أين وصلنا»، ومن سلّم ومن لم يسلّم</span></span></a>` : ""}
       <div class="stats"><div><b>${ar(rows.length)}</b>طالباً مسجّلاً</div><div><b>${ar(active)}</b>نشطون هذا الأسبوع</div><div><b>${ar(rows.filter((r) => r.invited).length)}</b>طالباً دعوا أصدقاءهم</div></div>
-      <div id="rvw"></div><div id="tpw"></div><div id="gvw"></div>
+      <div id="rvw"></div><div id="pushw"></div><div id="tpw"></div><div id="gvw"></div>
       <div id="spread"></div>
       <h2>كل الطلاب</h2><div class="row"><input id="tq" type="search" placeholder="ابحث باسم الطالب أو المدرسة أو المحافظة"><button class="btn ghost" id="csv" type="button" style="flex:0 0 auto">تنزيل Excel (CSV)</button></div><p class="small mute" id="tcnt"></p><div id="tall"></div>
       <h2>طباعة كارتات اشتراك</h2>
@@ -1866,6 +1867,16 @@
       (v || []).forEach((x) => { if (x.src in c) { c[x.src] += x.n; if (x.day > wk) cw[x.src] += x.n; } });
       $("#gvw").innerHTML = `<h2>زوار بلا تسجيل</h2><div class="card" id="guests"><div class="stats">${[["g_teacher", "مدرّس"], ["g_parent", "وليّ أمر"], ["g_student", "طالب"]].map(([k, t]) => `<div><b>${ar(c[k])}</b>${t}<br><span class="small mute">هذا الأسبوع ${ar(cw[k])}</span></div>`).join("")}</div>
         <p class="small mute">آخر ١٤ يوماً، مرة لكل جهاز في اليوم، بلا أسماء.</p></div>`; }).catch(() => {});
+    if (A.pushStats) Promise.all([A.pushStats(), A.classSecs ? A.classSecs().catch(() => []) : []]).then(([st, secs]) => {
+      if (!$("#pushw")) return; const sl = (Array.isArray(secs) ? secs : (secs && secs.secs) || []).map((x) => x.sec || x.key || x).filter((x) => typeof x === "string");
+      $("#pushw").innerHTML = `<h2>إرسال إشعار</h2><div class="card" id="pshc"><p class="small mute">فعّل الإشعارات ${ar(st.users)} من الطلاب (${ar(st.subs)} جهاز). يصلهم الإشعار على شاشة الهاتف ولو كان التطبيق مغلقاً.</p>
+        <label>العنوان<input id="pshT" maxlength="60" placeholder="مثلاً: تذكير"></label><label>النص<textarea id="pshB" maxlength="200" rows="2" placeholder="مثلاً: امتحان الفصل الثالث غداً"></textarea></label>
+        <label>إلى<select id="pshTo"><option value="all">كل الطلاب</option>${sl.map((x) => `<option value="${esc(x)}">${esc(x.replace("|", " "))}</option>`).join("")}</select></label>
+        <button class="btn gold" id="pshGo">أرسل الإشعار</button><p class="small" id="pshR" aria-live="polite"></p></div>`;
+      $("#pshGo").onclick = async () => { const t = $("#pshT").value.trim(), b = $("#pshB").value.trim(); if (!t && !b) return toast("اكتب نص الإشعار");
+        $("#pshGo").disabled = true; try { const r = await A.pushSend({ title: t, body: b, to: $("#pshTo").value }); $("#pshR").textContent = `وصل إلى ${ar(r.sent)} جهاز` + (r.failed ? `، ولم يصل إلى ${ar(r.failed)}` : ""); $("#pshB").value = ""; }
+        catch (x) { toast(x.message); } finally { $("#pshGo").disabled = false; } };
+    }).catch(() => {});
     if (A.review) A.review().then((l) => {
       if (!$("#rvw") || !l || !l.length) return;
       $("#rvw").innerHTML = `<h2>حسابات للمراجعة</h2><div class="card" id="rvlist"><p class="small mute">حسابات بمدرسة جديدة أو من جهاز سجّل منه حساب آخر. اقبلها أو احذفها.</p>${l.map((r) => `<div class="rvi" data-id="${r.id}"><div><b>${esc(r.name)}</b><br><span class="small mute">${esc(r.school || "")}، ${esc(r.gov || "")}</span><br><span class="small why">${esc(r.why || "")}</span></div><div class="rvb"><button class="btn ghost rvok">قبول</button><button class="btn ghost rvdel">حذف</button></div></div>`).join("")}</div>`;
@@ -2275,13 +2286,43 @@
   let ssoT = (location.search.match(/[?&]sso=([^&#]+)/) || [])[1] || "";
   const viaSso = !!ssoT; // الدخول بالتصريح جارٍ: لا تُعاد الصفحة قبل أن يكتمل (التصريح يُستعمل مرة واحدة)
   if (ssoT) history.replaceState(null, "", location.pathname + location.search.replace(/([?&])sso=[^&#]*&?/, "$1").replace(/[?&]$/, "") + location.hash);
+  /* ------------------------- الإشعارات ------------------------- */
+  // الخطوة الثالثة بعد التثبيت والتسجيل. المتصفح يشترط أن يضغط الطالب «سماح» بنفسه مرة واحدة (بطاقة «فعّل الإشعارات» في الرئيسية)،
+  // وبعدها يتجدد الاشتراك تلقائياً عند كل فتح، فتصله إشعارات الأستاذ والواجبات الجديدة لشعبته. آيفون: بعد تثبيت التطبيق فقط.
+  // الخادم: push_key/push_sub (server/api.php)، والعرض في sw.js. الفحوص: tools/tests/push.test.js
+  const PUSH = !!(A.pushSub && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && window.isSecureContext);
+  const pushWho = () => { const u = A.user(); return u && u.kind !== "guest" && u.kind !== "teacher" ? u : null; };
+  let pushDone = null, pushKeyB = null;
+  async function pushSubscribe() {
+    const reg = await navigator.serviceWorker.register("sw.js", { scope: "./" }).then(() => navigator.serviceWorker.ready);
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) { if (!pushKeyB) { const k = (await A.pushKey()).key.replace(/-/g, "+").replace(/_/g, "/"); pushKeyB = Uint8Array.from(atob(k + "===".slice((k.length + 3) % 4)), (c) => c.charCodeAt(0)); }
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKeyB }); }
+    const j = sub.toJSON(); await A.pushSub({ endpoint: j.endpoint, keys: j.keys }); return true;
+  }
+  function pushAuto() { // بعد السماح: اشتراك صامت مرة لكل حساب في كل فتح
+    const u = pushWho(); if (!PUSH || !u || Notification.permission !== "granted" || pushDone === String(u.id)) return;
+    pushDone = String(u.id); pushSubscribe().catch(() => { pushDone = null; });
+  }
+  const notHome = () => { if (!PUSH || !pushWho() || Notification.permission !== "default") return "";
+    const ios = isIOS() && !standalone();
+    return `<div class="task notb" id="notb" role="button" tabindex="0">${IC.bell}<div><small>${ios ? "ثبّت التطبيق أولاً، ثم فعّلها من داخله" : "لتصلك الواجبات الجديدة وتنبيهات الأستاذ"}</small><b>فعّل الإشعارات</b></div><span class="go">${ios ? "ثبّت" : "فعّل"}</span></div>`; };
+  async function pushOn() {
+    if (isIOS() && !standalone()) return install();
+    let p = Notification.permission; try { if (p === "default") p = await Notification.requestPermission(); } catch (e) {}
+    if (p !== "granted") { toast(p === "denied" ? "الإشعارات مرفوضة: فعّلها من إعدادات الهاتف لهذا التطبيق" : "لم تُفعّل الإشعارات"); if (p === "denied") document.querySelectorAll("#notb").forEach((x) => x.remove()); return; }
+    try { await pushSubscribe(); pushDone = String(pushWho().id); document.querySelectorAll("#notb").forEach((x) => x.remove()); toast("فُعّلت الإشعارات ✓"); }
+    catch (e) { toast("تعذّر تفعيل الإشعارات، جرّب مرة أخرى"); }
+  }
+  function bindNot() { const b = $("#notb"); if (!b) return; b.onclick = pushOn; b.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pushOn(); } }; }
+
   async function route(force) {
     if (ssoT && A.sso) { const t = decodeURIComponent(ssoT); ssoT = "";
       view.innerHTML = `<div class="card center"><p>جارٍ الدخول بحسابك في مدارس الأمراء…</p></div>`;
       try { if (A.user()) await A.signOut(); await A.sso(t); sessionStorage.removeItem("afterLogin"); if (!/^#\/(c|room|home|quiz|ch|topic|practice|prob|lab|path|train|exams|me)\b/.test(location.hash)) location.hash = "#/home"; }
       catch (e) { view.innerHTML = `<div class="card"><p class="err">${esc(e.message)}</p><a class="btn" href="#/login">الدخول برقم الهاتف</a></div>`; return; } }
     if (!force && updApply()) return; // نسخة أحدث على الخادم: هذه لحظة انتقال، فتُعاد الصفحة بها
-    updCheck(); offSync();
+    updCheck(); offSync(); pushAuto();
     if (view._cleanup) { view._cleanup(); view._cleanup = null; }
     document.querySelectorAll(".figbox").forEach((x) => x.click()); // الرسم المكبّر لا يبقى فوق صفحة أخرى
     const h = location.hash || "#/";

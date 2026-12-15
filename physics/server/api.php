@@ -96,7 +96,7 @@ function db(): PDO {
 // الترحيل إلى البنية ٢: دور لكل حساب (owner/teacher/student)، مواد السادس العلمي، والفترة المجانية. يُنفَّذ مرة واحدة ولا يحذف شيئاً.
 const SUBJECTS = ['الفيزياء', 'الكيمياء', 'الأحياء', 'الرياضيات', 'اللغة العربية', 'اللغة الإنكليزية', 'التربية الإسلامية'];
 function migrate(PDO $db): void {
-  migrate3($db); migrate4($db); migrate5($db); migrate6($db); migrate7($db);
+  migrate3($db); migrate4($db); migrate5($db); migrate6($db); migrate7($db); migrate8($db);
   $done = fn() => (int) $db->query("SELECT v FROM settings WHERE k = 'schema'")->fetchColumn() >= 2;
   if ($done()) return;
   $db->exec('BEGIN IMMEDIATE'); // طلب واحد فقط يرحّل؛ والبقية تنتظر ثم تجد الترحيل منجزاً
@@ -175,6 +175,99 @@ function migrate7(PDO $db): void {
   if (!in_array('flag', $cols, true)) $db->exec('ALTER TABLE users ADD COLUMN flag TEXT');
   $db->exec("INSERT INTO settings (k, v) VALUES ('schema7', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
   $db->exec('COMMIT');
+}
+// البنية ٨ (الإشعارات): اشتراك إشعارات الويب لكل جهاز (endpoint فريد)، ومفتاحا التشفير من المتصفح
+function migrate8(PDO $db): void {
+  if ((string) $db->query("SELECT v FROM settings WHERE k = 'schema8'")->fetchColumn() === '1') return;
+  $db->exec('BEGIN IMMEDIATE');
+  $db->exec("CREATE TABLE IF NOT EXISTS push_subs (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, endpoint TEXT NOT NULL UNIQUE,
+    p256dh TEXT NOT NULL, auth TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')), seen_at TEXT)");
+  $db->exec('CREATE INDEX IF NOT EXISTS push_subs_user ON push_subs(user_id)');
+  $db->exec("INSERT INTO settings (k, v) VALUES ('schema8', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
+  $db->exec('COMMIT');
+}
+
+/* ------------------------------ الإشعارات (Web Push: RFC 8291 + VAPID RFC 8292) ------------------------------ */
+// لا خدمة خارجية مدفوعة: الخادم يوقّع بمفتاحه (vapid.pem في مجلد البيانات، يُنشأ أول مرة) ويشفّر كل إشعار لجهاز واحد.
+// خدمات الإشعارات المقبولة: Google (أندرويد وكروم)، Mozilla، Apple (آيفون بعد التثبيت)، Microsoft. push_hosts في الإعداد للفحوص فقط.
+const PUSH_HOSTS = ['fcm.googleapis.com', 'android.googleapis.com', 'updates.push.services.mozilla.com', 'push.apple.com', 'notify.windows.com'];
+function b64u(string $b): string { return rtrim(strtr(base64_encode($b), '+/', '-_'), '='); }
+function unb64u(string $s): string { return (string) base64_decode(strtr($s, '-_', '+/')); }
+function ec_raw($key): string { $d = openssl_pkey_get_details($key)['ec']; return "\x04" . str_pad($d['x'], 32, "\0", STR_PAD_LEFT) . str_pad($d['y'], 32, "\0", STR_PAD_LEFT); }
+function ec_pub(string $raw) { // نقطة عامة خام (٦٥ بايت) ← مفتاح openssl
+  $der = hex2bin('3059301306072a8648ce3d020106082a8648ce3d030107034200') . $raw;
+  return openssl_pkey_get_public("-----BEGIN PUBLIC KEY-----\n" . chunk_split(base64_encode($der), 64, "\n") . "-----END PUBLIC KEY-----\n");
+}
+function ec_new() { return openssl_pkey_new(['curve_name' => 'prime256v1', 'private_key_type' => OPENSSL_KEYTYPE_EC]); }
+function vapid_key() {
+  static $k = null; if ($k) return $k;
+  $f = data_dir() . '/vapid.pem';
+  if (!is_file($f)) { $n = ec_new(); openssl_pkey_export($n, $pem); $tmp = $f . '.' . bin2hex(random_bytes(4)); file_put_contents($tmp, $pem); @chmod($tmp, 0600); if (!is_file($f)) rename($tmp, $f); else @unlink($tmp); }
+  return $k = openssl_pkey_get_private((string) file_get_contents($f));
+}
+function push_host_ok(string $url): bool {
+  $p = parse_url($url); $h = strtolower((string) ($p['host'] ?? '')); if (!$h || isset($p['user']) || isset($p['pass'])) return false;
+  if (in_array($h, (array) (cfg()['push_hosts'] ?? []), true)) return in_array($p['scheme'] ?? '', ['http', 'https'], true);
+  if (($p['scheme'] ?? '') !== 'https' || isset($p['port'])) return false;
+  foreach (PUSH_HOSTS as $ok) if ($h === $ok || str_ends_with($h, '.' . $ok)) return true;
+  return false;
+}
+function der2raw(string $der): string { // توقيع ECDSA بصيغة DER ← r||s (٦٤ بايت) كما يطلب JWT
+  $o = 2 + (ord($der[1]) & 0x80 ? (ord($der[1]) & 0x7f) : 0);
+  $rl = ord($der[$o + 1]); $r = substr($der, $o + 2, $rl); $o += 2 + $rl; $sl = ord($der[$o + 1]); $sg = substr($der, $o + 2, $sl);
+  return str_pad(ltrim($r, "\0"), 32, "\0", STR_PAD_LEFT) . str_pad(ltrim($sg, "\0"), 32, "\0", STR_PAD_LEFT);
+}
+function vapid_header(string $endpoint): string {
+  $p = parse_url($endpoint); $aud = $p['scheme'] . '://' . $p['host'] . (isset($p['port']) ? ':' . $p['port'] : '');
+  $sub = (string) (cfg()['push_contact'] ?? 'https://alumaraa-school.com/physics/');
+  $data = b64u('{"typ":"JWT","alg":"ES256"}') . '.' . b64u(json_encode(['aud' => $aud, 'exp' => time() + 12 * 3600, 'sub' => $sub], JSON_UNESCAPED_SLASHES));
+  openssl_sign($data, $sig, vapid_key(), OPENSSL_ALGO_SHA256);
+  return 'vapid t=' . $data . '.' . b64u(der2raw($sig)) . ', k=' . b64u(ec_raw(vapid_key()));
+}
+function push_encrypt(string $plain, string $ua_pub, string $auth): string { // RFC 8291، سجل واحد aes128gcm
+  $eph = ec_new(); $as_pub = ec_raw($eph); $peer = ec_pub($ua_pub); if (!$peer) throw new RuntimeException('مفتاح غير صالح');
+  $shared = openssl_pkey_derive($peer, $eph, 32);
+  $ikm = hash_hkdf('sha256', $shared, 32, "WebPush: info\0" . $ua_pub . $as_pub, $auth);
+  $salt = random_bytes(16);
+  $cek = hash_hkdf('sha256', $ikm, 16, "Content-Encoding: aes128gcm\0", $salt);
+  $nonce = hash_hkdf('sha256', $ikm, 12, "Content-Encoding: nonce\0", $salt);
+  $ct = openssl_encrypt($plain . "\x02", 'aes-128-gcm', $cek, OPENSSL_RAW_DATA, $nonce, $tag);
+  return $salt . pack('N', 4096) . chr(65) . $as_pub . $ct . $tag;
+}
+// يرسل إلى اشتراكات (صفوف push_subs) معاً (curl_multi إن وُجد)، ويحذف ما ردّت عليه الخدمة بأنه انتهى (404/410). يعيد [وصل، فشل]
+function push_send(array $subs, array $msg): array {
+  $body = json_encode($msg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); $ok = 0; $bad = 0; $dead = [];
+  $reqs = [];
+  foreach ($subs as $s) {
+    try { $enc = push_encrypt($body, unb64u($s['p256dh']), unb64u($s['auth'])); } catch (Throwable $e) { $bad++; $dead[] = $s['id']; continue; }
+    $reqs[] = [$s, $enc, ['Content-Type: application/octet-stream', 'Content-Encoding: aes128gcm', 'TTL: 86400', 'Urgency: normal', 'Authorization: ' . vapid_header($s['endpoint'])]];
+  }
+  $done = function (array $s, int $code) use (&$ok, &$bad, &$dead) { if ($code >= 200 && $code < 300) $ok++; else { $bad++; if ($code === 404 || $code === 410) $dead[] = $s['id']; } };
+  if (function_exists('curl_multi_init')) {
+    foreach (array_chunk($reqs, 50) as $chunk) {
+      $mh = curl_multi_init(); $hs = [];
+      foreach ($chunk as $i => [$s, $enc, $h]) { $c = curl_init($s['endpoint']);
+        curl_setopt_array($c, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $enc, CURLOPT_HTTPHEADER => $h, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_FOLLOWLOCATION => false]);
+        curl_multi_add_handle($mh, $c); $hs[$i] = $c; }
+      do { $st = curl_multi_exec($mh, $run); if ($run) curl_multi_select($mh, 1.0); } while ($run && $st === CURLM_OK);
+      foreach ($hs as $i => $c) { $done($chunk[$i][0], (int) curl_getinfo($c, CURLINFO_RESPONSE_CODE)); curl_multi_remove_handle($mh, $c); curl_close($c); }
+      curl_multi_close($mh);
+    }
+  } else {
+    foreach ($reqs as [$s, $enc, $h]) {
+      $ctx = stream_context_create(['http' => ['method' => 'POST', 'header' => implode("\r\n", $h), 'content' => $enc, 'timeout' => 10, 'ignore_errors' => true, 'follow_location' => 0]]);
+      @file_get_contents($s['endpoint'], false, $ctx); $code = 0; foreach (($http_response_header ?? []) as $l) if (preg_match('#^HTTP/\S+\s+(\d+)#', $l, $m)) $code = (int) $m[1];
+      $done($s, $code);
+    }
+  }
+  foreach ($dead as $id) q('DELETE FROM push_subs WHERE id = ?', [$id]);
+  return [$ok, $bad];
+}
+// يرسل بعد أن يصل رد الطلب إلى المتصفح (PHP-FPM)، فلا ينتظر الأستاذ؛ في خادم التطوير يرسل قبل الرد
+function push_later(callable $fn): void { if (function_exists('fastcgi_finish_request')) register_shutdown_function(function () use ($fn) { fastcgi_finish_request(); try { $fn(); } catch (Throwable $e) {} }); else { try { $fn(); } catch (Throwable $e) {} } }
+function push_subs_for(?array $secs): array { // كل الاشتراكات، أو اشتراكات طلاب الأمراء في شعب معيّنة
+  $l = rows('SELECT p.id, p.endpoint, p.p256dh, p.auth, u.kind, u.school, u.section, u.sec_fix FROM push_subs p JOIN users u ON u.id = p.user_id' . ($secs === null ? '' : " WHERE u.kind = 'school'"));
+  return $secs === null ? $l : array_values(array_filter($l, fn($r) => in_array(sec_of($r), $secs, true)));
 }
 // الاسم الثلاثي: كلمات عربية فقط (٣ إلى ٦)، كل كلمة حرفان فأكثر، بلا حرف مكرر ثلاث مرات متتالية، ولا كلمة تتكرر في الاسم، ولا كلمة مسيئة
 const BAD_WORDS = ['حمار', 'كلب', 'زبالة', 'غبي', 'حيوان', 'قرد', 'خنزير', 'تافه', 'زق', 'منيوك', 'كحبة', 'عاهرة', 'قحبة', 'شرموطة', 'طيز', 'زب', 'كس', 'خرا', 'اختبار', 'مجهول'];
@@ -918,7 +1011,11 @@ try {
       $title = $s('title', 120) ?: 'واجب';
       q('INSERT INTO tasks (kind, title, secs, items, min, due_at, created_by, note, topic) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', [$kind, $title, json_encode(array_values(array_unique($secs)), JSON_UNESCAPED_UNICODE),
         json_encode($items, JSON_UNESCAPED_UNICODE), max(0, min(240, (int) ($in['min'] ?? 0))), $due, $me['id'], $s('note', 400) ?: null, $topic]);
-      $id = (int) db()->lastInsertId(); audit($me, 'task_put', "$id $title"); out(['id' => $id]);
+      $id = (int) db()->lastInsertId(); audit($me, 'task_put', "$id $title");
+      $nm = ['prep' => 'تحضير جديد', 'hw' => 'واجب جديد', 'quiz' => 'أسئلة جديدة', 'exam' => 'امتحان جديد', 'monthly' => 'امتحان شهري', 'mid' => 'امتحان نصف السنة', 'wz' => 'وزاري تجريبي'][$kind] ?? 'واجب جديد';
+      $tsecs = array_values(array_unique($secs));
+      push_later(fn() => push_send(push_subs_for($tsecs), ['title' => $nm . ' من الأستاذ', 'body' => $title . '، آخر موعد ' . substr($due, 0, 16), 'url' => '#/class/t/' . $id, 'tag' => 'task-' . $id]));
+      out(['id' => $id]);
     }
     case 'task_del': { $me = owner(); $id = (int) ($in['id'] ?? 0); q('DELETE FROM task_subs WHERE task_id = ?', [$id]); q('DELETE FROM tasks WHERE id = ?', [$id]); audit($me, 'task_del', (string) $id); out(['ok' => true]); }
     case 'task_list': { // الواجبات (الأحدث أولاً): كم طالباً أُرسل إليه وكم سلّم ومعدلهم
@@ -1271,6 +1368,26 @@ try {
     case 'audit': { // سجل النشاط: آخر ٢٠٠ حدث
       owner();
       out(rows('SELECT a.at, a.action, a.detail, a.ip, u.name FROM audit a LEFT JOIN users u ON u.id = a.user_id ORDER BY a.id DESC LIMIT 200'));
+    }
+    case 'push_key': out(['key' => b64u(ec_raw(vapid_key()))]);
+    case 'push_sub': { // اشتراك هذا الجهاز في الإشعارات (يتكرر بلا ضرر عند كل فتح للتطبيق)
+      $me = me(); $ep = (string) ($in['endpoint'] ?? ''); $k = is_array($in['keys'] ?? null) ? $in['keys'] : [];
+      if (strlen($ep) > 800 || !push_host_ok($ep)) fail('خدمة الإشعارات غير معروفة');
+      $pk = unb64u((string) ($k['p256dh'] ?? '')); $au = unb64u((string) ($k['auth'] ?? ''));
+      if (strlen($pk) !== 65 || $pk[0] !== "\x04" || strlen($au) < 16 || !ec_pub($pk)) fail('مفاتيح الإشعارات غير صالحة');
+      q("INSERT INTO push_subs (user_id, endpoint, p256dh, auth, seen_at) VALUES (?, ?, ?, ?, datetime('now')) ON CONFLICT(endpoint) DO UPDATE SET user_id = excluded.user_id, p256dh = excluded.p256dh, auth = excluded.auth, seen_at = excluded.seen_at",
+        [$me['id'], $ep, b64u($pk), b64u($au)]);
+      out(['ok' => true]);
+    }
+    case 'push_unsub': { $me = me(); q('DELETE FROM push_subs WHERE endpoint = ? AND user_id = ?', [(string) ($in['endpoint'] ?? ''), $me['id']]); out(['ok' => true]); }
+    case 'push_stats': { owner(); out(['subs' => (int) row('SELECT COUNT(*) n FROM push_subs')['n'], 'users' => (int) row('SELECT COUNT(DISTINCT user_id) n FROM push_subs')['n']]); }
+    case 'push_send': { // الأستاذ يرسل إشعاراً: to = all (الافتراضي) أو شعبة «بنين|أ»
+      $me = owner(); $t = $s('title', 60); $b = $s('body', 200); if ($t === '' && $b === '') fail('اكتب نص الإشعار');
+      $to = $s('to', 60) ?: 'all'; if ($to !== 'all' && !sec_ok($to)) fail('الشعبة غير صالحة');
+      $url = $s('url', 120); if ($url !== '' && !preg_match('~^#/[\w/%.-]*$~u', $url)) $url = '';
+      throttle('push:' . $me['id'], 30, 3600, 'أرسلت إشعارات كثيرة، انتظر قليلاً');  hit('push:' . $me['id']);
+      [$ok, $bad] = push_send(push_subs_for($to === 'all' ? null : [$to]), ['title' => $t ?: 'كنز الفيزياء', 'body' => $b, 'url' => $url ?: '#/home', 'tag' => 'kanz-' . time()]);
+      audit($me, 'push_send', "$to $ok/$bad $t"); out(['sent' => $ok, 'failed' => $bad]);
     }
     default: fail('أمر غير معروف', 404);
   }

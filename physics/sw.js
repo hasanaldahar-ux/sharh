@@ -12,6 +12,12 @@ const PASS = /\/(server\/|ver\.json|classroom\/)/; // لا يُحفظ: الخا�
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.delete('malzama-v7').then(() => self.clients.claim())));
+// الإشعارات (server/api.php push_send): العنوان والنص، والنقر يفتح الصفحة المطلوبة في التطبيق (أو نافذته المفتوحة)
+self.addEventListener('push', (e) => { let m = {}; try { m = e.data ? e.data.json() : {}; } catch (x) { m = { body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(m.title || 'كنز الفيزياء', { body: m.body || '', tag: m.tag, icon: ROOT + 'icon-192.png', badge: ROOT + 'icon-192.png', dir: 'rtl', lang: 'ar', data: { url: ROOT + 'index.html' + (m.url || '#/home') } })); });
+self.addEventListener('notificationclick', (e) => { e.notification.close(); const url = (e.notification.data && e.notification.data.url) || ROOT;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((l) => { const w = l.find((c) => c.url.startsWith(location.origin + ROOT));
+    if (w) return w.navigate(url).then((c) => (c || w).focus()).catch(() => w.focus()); return self.clients.openWindow(url); })); });
 self.addEventListener('message', (e) => { if (e.data && e.data.t === 'key') KEY = null, keyAt = 0; });
 
 let KEY = null, keyAt = 0;
