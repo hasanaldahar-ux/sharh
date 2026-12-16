@@ -11,7 +11,7 @@ import hashlib, json, os, re, shutil, sys
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UPD = os.path.join(SRC, "tools", "kanz-app", "update")
 STATIC = ["app.css", "app.js", "api.js", "grow.js", "basics.js", "snd.js", "dahr-96.png", "dahr-256.png", "umaraa-96.png", "umaraa-256.png"]
-DIRS = ["fonts", "lib"]
+DIRS = ["fonts", "lib", "lessons"]  # lessons: دروس المواضيع (نمط الدرس المتصل) بمجلداتها الفرعية وملفات صوتها
 
 def generated():
     """الملفات المولَّدة: { اسمها في النسخة: bytes }"""
@@ -44,8 +44,11 @@ def manifest(G):
     sha = lambda b: hashlib.sha1(b).hexdigest()
     for f in STATIC: b = open(os.path.join(SRC, f), "rb").read(); files.append({"p": f, "s": f, "h": sha(b), "n": len(b)})
     for d in DIRS:
-        for f in sorted(os.listdir(os.path.join(SRC, d))):
-            b = open(os.path.join(SRC, d, f), "rb").read(); files.append({"p": d + "/" + f, "s": d + "/" + f, "h": sha(b), "n": len(b)})
+        for root, ds, fs in os.walk(os.path.join(SRC, d)):
+            ds.sort()
+            for f in sorted(fs):
+                r = os.path.relpath(os.path.join(root, f), SRC).replace(os.sep, "/")
+                b = open(os.path.join(root, f), "rb").read(); files.append({"p": r, "s": r, "h": sha(b), "n": len(b)})
     for f in sorted(G): files.append({"p": f, "s": "classroom/" + f, "h": sha(G[f]), "n": len(G[f])})
     v = hashlib.sha1("".join(x["p"] + x["h"] for x in files).encode("utf8")).hexdigest()[:10]
     ver = ("window.KANZ_CLASS_V = \"%s\"; // نسخة هذه النسخة (يقارنها زر «تحديث» بالموقع)\n" % v).encode("utf8")

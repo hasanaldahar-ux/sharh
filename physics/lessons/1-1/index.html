@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>درس المتسعة المنفردة · كنز الفيزياء</title>
+<style>
+@font-face{font-family:"Cairo";font-weight:200 1000;src:url(../../fonts/cairo-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Cairo";font-weight:200 1000;src:url(../../fonts/cairo-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:"El Messiri";font-weight:700;src:url(../../fonts/messiri-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"El Messiri";font-weight:700;src:url(../../fonts/messiri-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--pu0:#2E1065;--pu:#4C1D95;--pu2:#7C3AED;--gold:#F5A623;--gold2:#B45309;--ink:#1E1533;--mute:#5B4E7A;
+  --red:#BE185D;--grn:#0F766E;--blu:#1D4ED8;--cream:#FFF8E7;--grid:#ECE6F8}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Cairo",Tahoma,sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 50% 0%,#3B1782 0%,#1E0B45 55%,#140731 100%);min-height:100vh;-webkit-text-size-adjust:100%;line-height:1.85}
+.m{white-space:nowrap}
+.m,.eq{direction:ltr;unicode-bidi:isolate;font-weight:700}
+header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,#2E1065,#7C3AED);color:#fff;border-bottom:4px solid var(--gold);display:flex;align-items:center;gap:10px;padding:8px 12px;box-shadow:0 4px 18px #0006}
+header img{width:44px;height:44px;border-radius:50%;background:#fff;padding:3px}
+header .tt{flex:1;min-width:0}
+#kback{color:#2E1065;background:#F5A623;border-radius:99px;padding:4px 12px;font-weight:800;text-decoration:none;white-space:nowrap;font-size:14px}
+header h1{font-family:"El Messiri";font-size:19px;margin:0;line-height:1.35}
+header small{display:block;opacity:.9;font-size:12.5px;line-height:1.4}
+#chips{position:sticky;top:var(--hh,64px);z-index:25;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;background:#1E0B45e0;backdrop-filter:blur(6px)}
+#chips::-webkit-scrollbar{display:none}
+#chips button{flex-shrink:0;border:1.5px solid #ffffff40;background:#ffffff14;color:#fff;border-radius:99px;padding:3px 12px;font:700 13.5px "Cairo";cursor:pointer}
+#chips button.done{border-color:var(--gold);color:var(--gold)}
+#chips button.cur{background:var(--gold);color:#2E1065;border-color:var(--gold)}
+main{max-width:900px;margin:0 auto;padding:14px 10px 200px}
+.title{color:#fff;text-align:center;margin:8px 0 16px}
+.title b{font-family:"El Messiri";font-size:clamp(25px,6vw,38px);display:block;line-height:1.35}
+.title span{color:#E9D5FF;font-size:15px}
+#book{position:relative;background-color:#fff;border-radius:6px 14px 14px 6px;padding:22px 64px 34px 22px;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;
+  box-shadow:0 24px 60px #0008;min-height:70vh;overflow:hidden}
+#book:before{content:"";position:absolute;top:0;bottom:0;right:46px;width:2px;background:#E9A3C0}
+#book:after{content:"";position:absolute;top:10px;bottom:10px;right:8px;width:26px;background:repeating-linear-gradient(180deg,transparent 0 14px,#9CA3AF 14px 18px,#E5E7EB 18px 20px,transparent 20px 34px);border-radius:8px}
+.wm-logo{position:fixed;left:50%;top:50%;width:260px;transform:translate(-50%,-50%);opacity:.045;pointer-events:none;z-index:0}
+.part{display:none;position:relative;z-index:1}
+.part.show{display:block}
+.seg{display:none}.seg.show{display:block}
+.ph{display:flex;align-items:center;gap:10px;margin:18px 0 10px;padding:8px 14px;border-radius:12px;background:linear-gradient(90deg,#2E1065,#6D28D9);color:#fff;border-bottom:3px solid var(--gold)}
+.ph b{font-family:"El Messiri";font-size:22px;white-space:nowrap}.ph{flex-wrap:wrap;row-gap:0}.ph span{opacity:.85;font-size:14px}
+h3{font-family:"El Messiri";font-size:20px;color:var(--pu);margin:14px 0 4px;display:inline-block;border-bottom:3px solid var(--gold);line-height:1.5}
+.ln{font-size:17.5px;margin:4px 0;font-weight:600}
+.eq{display:block;text-align:center;font-size:21px;margin:6px auto;white-space:nowrap}
+.eq.big{font-size:27px;color:var(--pu)}
+.k{font-weight:800}.c1{color:var(--blu)}.c2{color:var(--red)}.c3{color:var(--grn)}.c4{color:var(--gold2)}.c5{color:var(--pu2)}
+.res{display:inline-block;border:2.5px solid var(--grn);border-radius:10px;padding:1px 14px;color:var(--grn);background:#E7F8EF}
+.note{background:var(--cream);border:1px solid #F3D7A0;border-radius:10px;padding:6px 12px;margin:8px 0;font-size:16px;font-weight:600}
+/* بطاقة القانون */
+.law{border:2px solid #DDD3F5;border-radius:16px;margin:16px 0;background:#fffffff0;overflow:hidden}
+.law .lh{display:flex;align-items:center;gap:10px;background:#F4EFFE;padding:6px 14px;border-bottom:2px solid #E4DAF7}
+.law .lh .no{width:32px;height:32px;border-radius:50%;background:var(--pu);color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 0 0 3px var(--gold)}
+.law .lh b{font-family:"El Messiri";font-size:19px;color:var(--pu)}
+.law .lb{padding:6px 14px 10px}
+.q4{display:grid;grid-template-columns:118px 1fr;gap:4px 10px;margin:6px 0;align-items:start}
+.q4 .lab{font-weight:800;border-radius:8px;padding:1px 8px;font-size:14.5px;text-align:center;margin-top:4px}
+.lab.a{background:#DBEAFE;color:#1E3A8A}.lab.b{background:#D1FAE5;color:#065F46}.lab.c{background:#FDE8F0;color:#9D174D}
+/* الخلاصة */
+table.sum{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:17px}
+table.sum td{background:#fff;border-top:2px solid #E4DAF7;border-bottom:2px solid #E4DAF7;padding:6px 12px;font-weight:700}
+table.sum td:first-child{border-right:5px solid var(--gold);border-radius:0 10px 10px 0;text-align:center;width:46%}
+table.sum td:last-child{border-left:2px solid #E4DAF7;border-radius:10px 0 0 10px}
+/* المسألة */
+.qcard{border-inline-start:6px solid var(--pu2);background:#F7F3FE;border-radius:12px;padding:10px 14px;font-size:17.5px;font-weight:600;margin:8px 0}
+.qcard .src{display:inline-block;background:var(--pu);color:#fff;border-radius:6px;padding:0 8px;font-size:13px}
+.qcard .voice{font-size:13px;color:#6D28D9;font-weight:700}
+.tagw{display:inline-block;background:var(--gold);color:#2E1065;border-radius:6px;padding:0 9px;font-weight:800;margin-inline-end:6px}
+.r{display:grid;grid-template-columns:1fr 250px;gap:14px;align-items:center;margin:2px 0}
+.r .mn{min-width:0}
+.sd{font-size:14.5px;font-weight:700;line-height:1.65;border-radius:10px;padding:4px 10px;background:#FFF7E6;border:1.5px dashed #F5A623;color:#7C2D12;position:relative}
+.sd:before{content:"";position:absolute;right:-12px;top:50%;width:12px;border-top:1.5px dashed #F5A623}
+.sd.g{background:#ECFDF5;border-color:#10B981;color:#065F46}.sd.g:before{border-color:#10B981}
+.sd.s{background:#EEF2FF;border-color:#818CF8;color:#3730A3}.sd.s:before{border-color:#818CF8}
+.sdl{font-size:12.5px;color:var(--mute);margin:-4px 0 6px}
+/* الكتابة */
+.w{clip-path:inset(0 0 0 100%)}
+.w.ltr{clip-path:inset(0 100% 0 0)}
+.w.done{clip-path:none!important}
+svg.fig{width:100%;max-width:500px;display:block;margin:4px auto}
+svg.fig .dr{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg.fig text{font-family:"Cairo";font-weight:700}
+svg.fig .ft{opacity:0;transition:opacity .4s}svg.fig .ft.on{opacity:1}
+#pen{position:absolute;width:96px;height:96px;left:0;top:0;pointer-events:none;z-index:9;opacity:0;transition:opacity .3s;filter:drop-shadow(4px 8px 6px #0004)}
+#pen.on{opacity:1}
+.hl{background-image:linear-gradient(transparent 55%,#FCD34Dcc 55%);background-repeat:no-repeat;background-size:0% 100%;background-position:right;transition:background-size .5s}
+.hl.on{background-size:100% 100%}
+/* التمرين */
+.ex{border:2px solid #DDD3F5;border-radius:12px;padding:10px 14px;margin:10px 0;background:#fff}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.row .m{min-width:44px}.row input{width:100px;font:700 17px "Cairo";padding:3px 8px;border:2px solid #C4B5FD;border-radius:8px;text-align:center;direction:ltr}
+.btn{border:0;border-radius:99px;padding:7px 14px;font:700 14.5px "Cairo";cursor:pointer}
+.btn.pu{background:var(--pu);color:#fff}.btn.gh{background:#EDE7FB;color:var(--pu)}.btn.gr{background:#D1FAE5;color:#065F46}
+.hid{display:none}.ok{color:#15803D}.bad{color:var(--red)}
+/* الشريط السفلي */
+#dock{position:fixed;bottom:0;left:0;right:0;z-index:40;background:linear-gradient(180deg,#2E1065f2,#1E0B45);border-top:3px solid var(--gold);color:#fff;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+#cap{max-width:900px;margin:0 auto 6px;font-size:15.5px;line-height:1.75;max-height:84px;overflow-y:auto;color:#F3E8FF}
+#cap b{color:var(--gold)}
+.ctl{max-width:900px;margin:0 auto;display:flex;gap:6px;align-items:center;justify-content:center}
+.ctl button{white-space:nowrap;border:0;border-radius:10px;padding:8px 12px;font:700 15px "Cairo";cursor:pointer;background:#ffffff1f;color:#fff}
+.ctl button.main{background:var(--gold);color:#2E1065;padding:8px 22px;min-width:130px}
+.ctl button.on{background:#fff;color:var(--pu)}
+.ctl select{font:700 14px "Cairo";border-radius:8px;padding:5px;border:0}
+footer{color:#C4B5FD;text-align:center;font-size:13px;margin-top:16px}
+@media (max-width:700px){
+  .r{grid-template-columns:1fr;gap:2px}.sd{margin:0 0 6px 18px}.sd:before{display:none}
+  .q4{grid-template-columns:1fr}.q4 .lab{justify-self:start}
+}
+@media (max-width:520px){
+  #book{padding:16px 40px 26px 12px}#book:before{right:30px}#book:after{right:4px;width:18px}
+  .eq{font-size:17px;white-space:normal}.eq.big{font-size:22px}.ln{font-size:16px}.qcard{font-size:16px}
+  header h1{font-size:16px}header small{display:none}header img{width:36px;height:36px}.wide{display:none}
+  #cap{font-size:13.5px;max-height:62px;line-height:1.6}.ctl{gap:4px}.ctl button{padding:7px 9px;font-size:13px}.ctl button.main{min-width:96px;padding:7px 12px}
+  #pen{width:76px;height:76px}table.sum{font-size:15px}table.sum td{padding:5px 8px}
+}
+</style>
+</head>
+<body>
+<img class="wm-logo" src="../../dahr-256.png" alt="">
+<header>
+  <img src="../../dahr-256.png" alt="">
+  <a id="kback" href="../../#/hwpath/1" title="العودة إلى كنز الفيزياء">→ الكنز</a><div class="tt"><h1><span class="wide">كنز الفيزياء · </span>المتسعة المنفردة بلا عازل</h1><small>أ. عبد الحسن الدهر · الفصل الأول · الموضوع الأول: السعة، الأبعاد، المجال، الطاقة، القدرة</small></div>
+</header>
+<nav id="chips"></nav>
+<main>
+<div class="title"><b>المتسعة المنفردة بلا عازل</b><span>محاضرة ← القوانين ← الخلاصة ← المسائل الوزارية</span></div>
+<div id="book">
+<svg id="pen" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-42 6 114)">
+  <polygon points="6,114 22,106 22,122" fill="#2E1065"/><rect x="22" y="103" width="18" height="22" rx="2" fill="#D4D4D8"/>
+  <rect x="40" y="102" width="92" height="24" rx="6" fill="#7C3AED"/><rect x="40" y="102" width="92" height="7" rx="3" fill="#A78BFA" opacity=".7"/>
+  <rect x="104" y="102" width="9" height="24" fill="#F5A623"/><rect x="132" y="104" width="14" height="20" rx="5" fill="#2E1065"/></g></svg>
+
+<!-- ===================== المحاضرة ===================== -->
+<section class="part" data-t="المحاضرة">
+  <div class="seg" data-n="نبدأ من الصفر: المتسعة جهاز صغير يخزن الشحنة الكهربائية والطاقة. يتكون من صفيحتين موصلتين متقابلتين متوازيتين، وبينهما مادة عازلة؛ وفي هذا الموضوع العازل هو الفراغ أو الهواء.">
+    <div class="ph w"><b>أولاً: المحاضرة</b><span>الأساسيات قبل القوانين</span></div>
+    <h3 class="w">ما المتسعة؟</h3>
+    <div class="ln w">المتسعة جهاز يخزن <b>الشحنة</b> و<b>الطاقة الكهربائية</b>، يتكون من صفيحتين موصلتين متوازيتين متقابلتين بينهما عازل (هنا: الفراغ أو الهواء).</div>
+  </div>
+  <div class="seg" data-n="عندما نربط الصفيحتين بقطبي بطارية، تسحب البطارية إلكترونات من الصفيحة المتصلة بقطبها الموجب وتدفعها إلى الصفيحة المتصلة بقطبها السالب، عبر الأسلاك لا عبر الفراغ. فتصبح إحدى الصفيحتين موجبة الشحنة والأخرى سالبة، والشحنتان متساويتان في المقدار.">
+    <svg class="fig" viewBox="0 0 480 300">
+      <path class="dr" stroke="#4C1D95" stroke-width="4" d="M170 60 L222 32 L222 168 L170 196 Z"/>
+      <path class="dr" stroke="#4C1D95" stroke-width="4" d="M262 60 L314 32 L314 168 L262 196 Z"/>
+      <path class="dr" stroke="#1E1533" stroke-width="3" d="M196 114 L130 114 L130 266 L228 266 M244 266 L350 266 L350 114 L288 114"/>
+      <path class="dr" stroke="#1E1533" stroke-width="4" d="M228 248 L228 284 M244 256 L244 276"/>
+      <path class="dr" stroke="#0F766E" stroke-width="2.5" d="M228 80 L256 80 M248 74 L256 80 L248 86 M228 114 L256 114 M248 108 L256 114 L248 120 M228 148 L256 148 M248 142 L256 148 L248 154"/>
+      <text class="ft" x="186" y="104" font-size="22" fill="#BE185D">+</text><text class="ft" x="186" y="146" font-size="22" fill="#BE185D">+</text><text class="ft" x="200" y="74" font-size="22" fill="#BE185D">+</text>
+      <text class="ft" x="278" y="104" font-size="24" fill="#1D4ED8">−</text><text class="ft" x="278" y="146" font-size="24" fill="#1D4ED8">−</text><text class="ft" x="292" y="74" font-size="24" fill="#1D4ED8">−</text>
+      <text class="ft" x="214" y="254" font-size="16" fill="#BE185D">+</text><text class="ft" x="250" y="254" font-size="18" fill="#1D4ED8">−</text>
+      <text class="ft" x="150" y="226" font-size="17" fill="#BE185D" direction="ltr">+Q</text>
+      <text class="ft" x="300" y="226" font-size="17" fill="#1D4ED8" direction="ltr">−Q</text>
+      <text class="ft" x="232" y="24" font-size="17" fill="#0F766E" direction="ltr">E</text>
+      <text class="ft" x="200" y="298" font-size="15" fill="#1E1533" direction="ltr">ΔV (بطارية)</text>
+      <text class="ft" x="20" y="120" font-size="14" fill="#5B4E7A">صفيحة موصلة</text>
+      <text class="ft" x="372" y="120" font-size="14" fill="#5B4E7A">صفيحة موصلة</text>
+    </svg>
+    <div class="ln w">البطارية تنقل الإلكترونات <b>عبر الأسلاك</b> من صفيحة إلى أخرى، فتصبح إحداهما <span class="m c2">+Q</span> والأخرى <span class="m c1">−Q</span>.</div>
+  </div>
+  <div class="seg" data-n="بعد الشحن تظهر أربع كميات نحسبها في المسائل: الشحنة Q على أي من الصفيحتين، وفرق الجهد بين الصفيحتين، والمجال الكهربائي المنتظم بينهما واتجاهه من الصفيحة الموجبة إلى السالبة، والطاقة المختزنة في هذا المجال. وانتبه: شحنة المتسعة تعني شحنة إحدى صفيحتيها، لا مجموع الشحنتين؛ لأن مجموعهما صفر.">
+    <h3 class="w">أربع كميات نحسبها</h3>
+    <div class="ln w">① الشحنة <span class="m">Q</span> بالكولوم <span class="m">(C)</span>، على أي من الصفيحتين.</div>
+    <div class="ln w">② فرق الجهد <span class="m">ΔV</span> بالفولط <span class="m">(V)</span>، بين الصفيحتين.</div>
+    <div class="ln w">③ المجال <span class="m">E</span> بوحدة <span class="m">(V/m)</span>، منتظم ويتجه من الموجبة إلى السالبة.</div>
+    <div class="ln w">④ الطاقة <span class="m">PE</span> بالجول <span class="m">(J)</span>، مخزونة في المجال بين الصفيحتين.</div>
+    <div class="note w">📌 «شحنة المتسعة» = شحنة <b>إحدى</b> صفيحتيها، لا مجموع الشحنتين (مجموعهما صفر).</div>
+  </div>
+  <div class="seg" data-n="والآن أهم فكرة: السعة. السعة هي قدرة المتسعة على خزن الشحنة لكل فولط واحد. فمتسعة سعتها خمسة مايكروفاراد تخزن خمسة مايكروكولوم على كل صفيحة لكل فولط. السعة مثل سعة الكأس: لا تتغير بكمية الماء التي فيه، بل بشكل الكأس. لذلك تعتمد سعة المتسعة على المساحة المتقابلة للصفيحتين، والبعد بينهما، ونوع العازل فقط.">
+    <h3 class="w">السعة: أهم فكرة في الموضوع</h3>
+    <div class="ln w">السعة <span class="m c5">C</span> = مقدار الشحنة التي تخزنها المتسعة <b>لكل فولط واحد</b>، ووحدتها الفاراد <span class="m">(F = C/V)</span>.</div>
+    <div class="ln w">مثل سعة الكأس: لا تتغير بكمية الماء فيه، بل بشكله. فسعة المتسعة تعتمد فقط على:</div>
+    <div class="ln w">المساحة المتقابلة <span class="m c1">A</span> (طردياً) ، البعد <span class="m c4">d</span> (عكسياً) ، نوع العازل.</div>
+  </div>
+  <div class="seg" data-n="قبل القوانين نجهّز عُدّة الحساب: البادئات والتحويلات وقواعد الأسس. المايكرو عشرة أس سالب ستة، والبيكو عشرة أس سالب اثني عشر. السنتيمتر عشرة أس سالب اثنين متر، والمليمتر عشرة أس سالب ثلاثة، والسنتيمتر المربع عشرة أس سالب أربعة متر مربع. وفي الأسس: عند الضرب نجمع، وعند القسمة نطرح، وعند التربيع نضاعف الأس.">
+    <h3 class="w">عُدّة الحساب</h3>
+    <div class="ln w ltr m">μ = 10⁻⁶ ، p = 10⁻¹² ، 1 μs = 10⁻⁶ s</div>
+    <div class="ln w ltr m">1 cm = 10⁻² m ، 1 mm = 10⁻³ m ، 1 cm² = 10⁻⁴ m²</div>
+    <span class="eq w ltr">10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ &nbsp;&nbsp; 10ᵃ ÷ 10ᵇ = 10ᵃ⁻ᵇ &nbsp;&nbsp; (10ᵃ)² = 10²ᵃ</span>
+    <div class="note w">📌 القاعدة الذهبية: حوّل إلى الوحدات الأساسية قبل التعويض في قوانين الأبعاد والمجال والطاقة والقدرة. أما <span class="m">Q = C ΔV</span> فلا تحتاج تحويلاً.</div>
+  </div>
+</section>
+
+<!-- ===================== القوانين ===================== -->
+<section class="part" data-t="القوانين">
+  <div class="seg" data-n="ننتقل إلى القوانين، قانوناً بعد قانون. لكل قانون أربعة أسئلة: ما القانون؟ لمن هو، أي ماذا نحسب منه ومتى نختاره؟ كيف نستعمله؟ وما مشاكله التي يقع فيها الطلاب؟">
+    <div class="ph w"><b>ثانياً: القوانين</b><span>قانون بعد قانون: لمن؟ كيف؟ ما مشاكله؟</span></div>
+  </div>
+
+  <div class="seg" data-n="القانون الأول: السعة تساوي الشحنة مقسومة على فرق الجهد. هو لحساب السعة إذا عرفنا الشحنة وفرق الجهد، ومنه نحسب الشحنة بضرب السعة في فرق الجهد، ونحسب فرق الجهد بقسمة الشحنة على السعة. ولكي لا تخطئ ارسم المثلث: الشحنة في الرأس، والسعة وفرق الجهد في القاعدة، وغطِّ المطلوب. مشكلاته: أن يظن الطالب أن السعة تتغير إذا غيّرنا فرق الجهد، وهي لا تتغير بل تتغير الشحنة؛ وأن يجمع شحنتي الصفيحتين؛ وأن يخلط بين الحرف C للسعة والحرف C لوحدة الكولوم. ولا نحتاج هنا إلى تحويل البادئات.">
+    <div class="law"><div class="lh"><span class="no">1</span><b class="w">السعة والشحنة وفرق الجهد</b></div><div class="lb">
+      <span class="eq big w ltr">C = Q / ΔV</span>
+      <div class="q4"><span class="lab a w">لمن؟</span><div class="ln w">لحساب <b>السعة</b> إذا عُلمت الشحنة وفرق الجهد. ومنه <span class="m">Q = C ΔV</span> لحساب <b>الشحنة</b>، و <span class="m">ΔV = Q / C</span> لحساب <b>فرق الجهد</b>.</div>
+        <span class="lab b w">كيف؟</span><div><svg class="fig" viewBox="0 0 300 150" style="max-width:260px;margin:0">
+          <path class="dr" stroke="#4C1D95" stroke-width="3.5" d="M150 12 L280 138 L20 138 Z"/><path class="dr" stroke="#4C1D95" stroke-width="3" d="M70 90 L230 90 M150 90 L150 138"/>
+          <text class="ft" x="138" y="76" font-size="28" fill="#BE185D">Q</text><text class="ft" x="78" y="128" font-size="26" fill="#7C3AED">C</text><text class="ft" x="176" y="128" font-size="24" fill="#1D4ED8" direction="ltr">ΔV</text></svg>
+          <div class="ln w">غطِّ الكمية المطلوبة يظهر قانونها. مثال: <span class="m">5 μF × 10 V = 50 μC</span> مباشرة دون تحويل.</div></div>
+        <span class="lab c w">مشاكله</span><div><div class="ln w">✗ الظن أن السعة تتغير بتغير <span class="m">ΔV</span>: بل تتغير الشحنة وتبقى السعة.</div><div class="ln w">✗ جمع شحنتي الصفيحتين، والصحيح شحنة إحداهما.</div><div class="ln w">✗ الخلط بين <span class="m">C</span> السعة و <span class="m">C</span> وحدة الكولوم.</div></div></div>
+    </div></div>
+  </div>
+
+  <div class="seg" data-n="القانون الثاني: السعة تساوي سماحية الفراغ في المساحة مقسومة على البعد. هو لحساب السعة من أبعاد المتسعة، أو لحساب البعد أو المساحة إذا عُرفت السعة. نستعمله هكذا: نحول طول الضلع إلى المتر، ثم نربعه لنحصل على المساحة، ونحول البعد إلى المتر، ثم نعوض. مشكلاته: نسيان التحويل إلى المتر، وتربيع العدد دون تربيع بادئته، ووضع الضلع بدل المساحة.">
+    <div class="law"><div class="lh"><span class="no">2</span><b class="w">السعة من أبعاد المتسعة</b></div><div class="lb">
+      <span class="eq big w ltr">C = ε₀ A / d</span>
+      <div class="ln w ltr m" style="text-align:center">ε₀ = 8.85×10⁻¹² C²/N·m²</div>
+      <div class="q4"><span class="lab a w">لمن؟</span><div class="ln w">لحساب السعة من <b>الأبعاد</b> (المساحة والبعد)، أو حساب <span class="m">d</span> أو <span class="m">A</span> إذا عُلمت السعة.</div>
+        <span class="lab b w">كيف؟</span><div class="ln w">حوّل الضلع إلى المتر ثم ربّعه: <span class="m">A = L²</span> (المستطيلة: الطول × العرض)، وحوّل <span class="m">d</span> إلى المتر، ثم عوّض.</div>
+        <span class="lab c w">مشاكله</span><div><div class="ln w">✗ نسيان تحويل <span class="m">cm</span> أو <span class="m">mm</span> إلى المتر.</div><div class="ln w">✗ <span class="m">(10 cm)² = 100</span> ثم ضربها في <span class="m">10⁻²</span>؛ والصحيح <span class="m">100×10⁻⁴ = 10⁻² m²</span>.</div><div class="ln w">✗ وضع طول الضلع بدل المساحة.</div></div></div>
+    </div></div>
+  </div>
+
+  <div class="seg" data-n="القانون الثالث: المجال الكهربائي بين الصفيحتين يساوي فرق الجهد مقسوماً على البعد. هو لحساب المجال، ومنه فرق الجهد يساوي المجال في البعد. نستعمله بعد تحويل البعد إلى المتر، ووحدة المجال فولط لكل متر وتساوي نيوتن لكل كولوم. مشكلاته: ترك البعد بالسنتيمتر، والخلط بين المجال E والطاقة PE، ونسيان أن المجال يزداد إذا قرّبنا الصفيحتين والبطارية متصلة.">
+    <div class="law"><div class="lh"><span class="no">3</span><b class="w">المجال بين الصفيحتين</b></div><div class="lb">
+      <span class="eq big w ltr">E = ΔV / d</span>
+      <div class="q4"><span class="lab a w">لمن؟</span><div class="ln w">لحساب <b>المجال</b> المنتظم بين الصفيحتين، ومنه <span class="m">ΔV = E d</span>.</div>
+        <span class="lab b w">كيف؟</span><div class="ln w">حوّل <span class="m">d</span> إلى المتر، والوحدة <span class="m">V/m</span> وتكافئ <span class="m">N/C</span>.</div>
+        <span class="lab c w">مشاكله</span><div><div class="ln w">✗ ترك <span class="m">d</span> بالسنتيمتر.</div><div class="ln w">✗ الخلط بين <span class="m">E</span> المجال و <span class="m">PE</span> الطاقة.</div><div class="ln w">✗ نسيان أن تقريب الصفيحتين (والبطارية متصلة) يزيد المجال.</div></div></div>
+    </div></div>
+  </div>
+
+  <div class="seg" data-n="القانون الرابع: الطاقة المختزنة في المجال، ولها ثلاث صيغ: نصف الشحنة في فرق الجهد، ونصف السعة في مربع فرق الجهد، ونصف مربع الشحنة على السعة. جاء النصف لأن فرق الجهد يبدأ من الصفر ويزداد أثناء الشحن، والطاقة هي مساحة المثلث تحت خط الشحنة وفرق الجهد. نختار الصيغة التي كل رموزها معلومة. ومشكلاته: نسيان النصف، ونسيان تربيع فرق الجهد أو الشحنة مع بادئتها، وعدم تحويل المايكرو قبل التعويض.">
+    <div class="law"><div class="lh"><span class="no">4</span><b class="w">الطاقة المختزنة في المجال</b></div><div class="lb">
+      <span class="eq big w ltr">PE = ½ Q ΔV = ½ C (ΔV)² = ½ Q² / C</span>
+      <div class="q4"><span class="lab a w">لمن؟</span><div class="ln w">لحساب <b>الطاقة</b>. اختر الصيغة التي كل رموزها معلومة: <span class="m">C</span> و <span class="m">ΔV</span> ← الثانية ، <span class="m">Q</span> و <span class="m">C</span> ← الثالثة ، <span class="m">Q</span> و <span class="m">ΔV</span> ← الأولى.</div>
+        <span class="lab b w">كيف؟</span><div><svg class="fig" viewBox="0 0 300 170" style="max-width:260px;margin:0">
+          <path class="dr" stroke="#1E1533" stroke-width="2.5" d="M30 150 L285 150 M30 150 L30 12"/>
+          <path class="dr" stroke="#7C3AED" stroke-width="3.5" d="M30 150 L250 30"/><path class="dr" stroke="#7C3AED" stroke-width="2" stroke-dasharray="5 5" d="M250 30 L250 150"/>
+          <text class="ft" x="120" y="128" font-size="17" fill="#B45309" direction="ltr">PE = ½QΔV</text>
+          <text class="ft" x="262" y="168" font-size="16" fill="#1D4ED8" direction="ltr">ΔV</text><text class="ft" x="4" y="24" font-size="18" fill="#BE185D">Q</text></svg>
+          <div class="ln w">الطاقة = مساحة المثلث تحت الخط؛ ولهذا ظهر النصف (فرق الجهد يبدأ من الصفر).</div></div>
+        <span class="lab c w">مشاكله</span><div><div class="ln w">✗ نسيان النصف.</div><div class="ln w">✗ نسيان تربيع <span class="m">ΔV</span> أو <span class="m">Q</span> مع بادئتها: <span class="m">(600×10⁻⁶)² = 36×10⁻⁸</span>.</div><div class="ln w">✗ عدم تحويل <span class="m">μF</span> و <span class="m">μC</span> قبل التعويض.</div></div></div>
+    </div></div>
+  </div>
+
+  <div class="seg" data-n="القانون الخامس: القدرة تساوي الطاقة مقسومة على زمن التفريغ. هو لحساب القدرة عند تفريغ المتسعة. نحول الزمن إلى الثانية، والمايكروثانية عشرة أس سالب ستة ثانية. وتكون القدرة كبيرة جداً لأن الزمن قصير، ولهذا تستعمل المتسعة في مصباح الوميض وفي جهاز تحفيز القلب. ومشكلاته: القسمة على المايكروثانية دون تحويل، ونسيان أن القسمة على أس سالب تجعله موجباً.">
+    <div class="law"><div class="lh"><span class="no">5</span><b class="w">القدرة عند التفريغ</b></div><div class="lb">
+      <span class="eq big w ltr">P = PE / t</span>
+      <div class="q4"><span class="lab a w">لمن؟</span><div class="ln w">لحساب <b>القدرة</b> التي نحصل عليها عند تفريغ المتسعة خلال زمن <span class="m">t</span>.</div>
+        <span class="lab b w">كيف؟</span><div class="ln w">حوّل الزمن إلى الثانية: <span class="m">10 μs = 1×10⁻⁵ s</span>. زمن قصير ← قدرة كبيرة (الوميض، تحفيز القلب).</div>
+        <span class="lab c w">مشاكله</span><div><div class="ln w">✗ القسمة على <span class="m">μs</span> دون تحويل.</div><div class="ln w">✗ نسيان أن <span class="m">40 ÷ 10⁻⁵ = 40×10⁺⁵</span> (الأس السالب في المقام يصير موجباً).</div></div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ===================== الخلاصة ===================== -->
+<section class="part" data-t="الخلاصة">
+  <div class="seg" data-n="والآن خلاصة القوانين كلها في جملة واحدة لكل قانون، بلا تفاصيل: الأول للسعة ومنه الشحنة وفرق الجهد، والثاني للسعة من الأبعاد، والثالث للمجال، والرابع للطاقة بثلاث صيغ، والخامس للقدرة.">
+    <div class="ph w"><b>ثالثاً: خلاصة القوانين</b><span>كل قانون: ماذا نحسب منه</span></div>
+    <table class="sum"><tbody>
+      <tr><td class="w ltr m">C = Q / ΔV</td><td class="w">نحسب منه <b class="c5">السعة</b> (ومنه <span class="m">Q = CΔV</span> للشحنة)</td></tr>
+      <tr><td class="w ltr m">C = ε₀ A / d</td><td class="w">نحسب منه <b class="c5">السعة من الأبعاد</b></td></tr>
+      <tr><td class="w ltr m">E = ΔV / d</td><td class="w">نحسب منه <b class="c3">المجال</b></td></tr>
+      <tr><td class="w ltr m">PE = ½QΔV = ½C(ΔV)² = ½Q²/C</td><td class="w">نحسب منه <b class="c4">الطاقة</b></td></tr>
+      <tr><td class="w ltr m">P = PE / t</td><td class="w">نحسب منه <b class="c2">القدرة</b></td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<!-- ===================== المسألة 1 ===================== -->
+<section class="part" data-t="المسألة 1">
+  <div class="seg" data-q="1" data-n="المسألة الأولى، وزاري ألفين وثلاثة عشر تمهيدي. نستمع إلى السؤال.">
+    <div class="ph w"><b>رابعاً: المسائل الوزارية</b><span>المسألة الأولى</span></div>
+    <div class="qcard w" data-say="متسعة ذات الصفيحتين المتوازيتين، البعد بين صفيحتيها نصف سنتيمتر، وكل من صفيحتيها مربعة الشكل طول ضلع كل منها عشرة سنتيمترات، ويفصل بينهما الفراغ. ما مقدار: أولاً سعة المتسعة. ثانياً الشحنة المختزنة في أي من صفيحتيها بعد تسليط فرق جهد عشرة فولط بينهما.">متسعة ذات الصفيحتين المتوازيتين، <span class="hl">البعد بين صفيحتيها <span class="m">(0.5 cm)</span></span>، وكل من صفيحتيها <span class="hl">مربعة الشكل طول ضلع كل منها <span class="m">(10 cm)</span></span> و<span class="hl">يفصل بينهما الفراغ</span> <span class="m">(ε₀ = 8.85×10⁻¹² C²/N·m²)</span>. ما مقدار: 1- <span class="hl">سعة المتسعة</span>. 2- <span class="hl">الشحنة المختزنة</span> في أي من صفيحتيها بعد تسليط <span class="hl">فرق جهد <span class="m">(10 V)</span></span> بينهما. <span class="src">وزاري 2013 ت</span></div>
+  </div>
+  <div class="seg" data-n="نكتب المعطيات والمطلوب. المعطيات: البعد نصف سنتيمتر، وطول الضلع عشرة سنتيمترات، وفرق الجهد عشرة فولط، وسماحية الفراغ. والمطلوب: السعة والشحنة.">
+    <div class="r"><div class="mn ln w"><span class="tagw">المعطيات</span> <span class="m c4">d = 0.5 cm</span> ، <span class="m c1">L = 10 cm</span> ، <span class="m">ΔV = 10 V</span></div><div class="sd g w">🌱 «الفراغ» يعني لا عازل، فنستعمل <span class="m">ε₀</span> وحدها.</div></div>
+    <div class="r"><div class="mn ln w"><span class="tagw">المطلوب</span> 1) <span class="m c5">C = ?</span> &nbsp; 2) <span class="m c5">Q = ?</span></div><div class="sd w">💡 <span class="m">ΔV</span> لا يلزم للسعة، نحتاجه للشحنة فقط.</div></div>
+  </div>
+  <div class="seg" data-n="الحل: نبدأ بالتحويلات لأن المطلوب الأول سعة من الأبعاد. البعد خمسة في عشرة أس سالب ثلاثة متر، والضلع 0.1 متر، فالمساحة عشرة أس سالب اثنين متر مربع. ثم القانون الثاني، والتعويض، فنقسم 8.85 على خمسة ونطرح الأسس، فتكون السعة 17.7 بيكوفاراد. ثم الشحنة من القانون الأول: 17.7 بيكوفاراد في عشرة فولط تساوي 177 بيكوكولوم.">
+    <div class="r"><div class="mn"><span class="eq w ltr c4">d = 0.5×10⁻² m = 5×10⁻³ m</span></div><div class="sd w">💡 <span class="m">cm × 10⁻²</span> ← متر.</div></div>
+    <div class="r"><div class="mn"><span class="eq w ltr c1">A = L² = (0.1)² = 1×10⁻² m²</span></div><div class="sd c w" style="background:#FDE8F0;border-color:#F472B6;color:#9D174D">⚠️ حوّل الضلع ثم ربّعه، لا تكتب <span class="m">A = 10</span>.</div></div>
+    <div class="r"><div class="mn"><span class="eq w ltr">C = ε₀ A / d</span></div><div class="sd w">القانون الثاني: سعة من الأبعاد.</div></div>
+    <div class="r"><div class="mn"><span class="eq w ltr">C = (8.85×10⁻¹² × 1×10⁻²) / (5×10⁻³)</span></div><div class="sd g w">🌱 في الضرب نجمع الأسس: <span class="m">−12 + (−2) = −14</span>.</div></div>
+    <div class="r"><div class="mn"><span class="eq w ltr">C = 8.85×10⁻¹⁴ / 5×10⁻³ = 1.77×10⁻¹¹ F</span></div><div class="sd g w">🌱 <span class="m">8.85÷5 = 1.77</span> ، والأسس: <span class="m">−14 − (−3) = −11</span>.</div></div>
+    <div class="r"><div class="mn"><span class="eq big w ltr"><span class="res">C = 17.7 pF</span></span></div><div class="sd s w">🚀 قيمة صغيرة: صفيحتان صغيرتان بينهما فراغ. ولكي نحصل على <span class="m">1 F</span> بالبعد نفسه نحتاج صفيحة ضلعها نحو <span class="m">24 km</span>!</div></div>
+    <div class="r"><div class="mn"><span class="eq w ltr">Q = C ΔV = 17.7×10⁻¹² × 10</span></div><div class="sd w">القانون الأول، بلا تحويل للبادئة.</div></div>
+    <div class="r"><div class="mn"><span class="eq big w ltr"><span class="res">Q = 177×10⁻¹² C</span></span></div><div class="sd s w">🚀 على صفيحة <span class="m">+177 pC</span> وعلى الأخرى <span class="m">−177 pC</span>؛ أي نحو <span class="m">1.1×10⁹</span> إلكترون انتقلت.</div></div>
+  </div>
+</section>
+
+<!-- ===================== المسألة 2 ===================== -->
+<section class="part" data-t="المسألة 2">
+  <div class="seg" data-q="1" data-n="المسألة الثانية، وردت وزارياً في ألفين وأربعة عشر وألفين وستة عشر وألفين وتسعة عشر.">
+    <div class="ph w"><b>المسألة الثانية</b><span>الطاقة والقدرة</span></div>
+    <div class="qcard w" data-say="ما مقدار الطاقة المختزنة في المجال الكهربائي لمتسعة سعتها خمسة مايكروفاراد إذا شحنت لفرق جهد أربعة آلاف فولط، وما مقدار القدرة التي نحصل عليها عند تفريغها بزمن عشرة مايكروثانية؟">ما مقدار <span class="hl">الطاقة المختزنة</span> في المجال الكهربائي لمتسعة <span class="hl">سعتها <span class="m">(5 μF)</span></span> إذا شحنت <span class="hl">لفرق جهد <span class="m">(4000 V)</span></span>، وما مقدار <span class="hl">القدرة</span> التي نحصل عليها عند تفريغها <span class="hl">بزمن <span class="m">(10 μs)</span></span>؟ <span class="src">2014 د1 · 2016 د3 · 2019 د3</span></div>
+  </div>
+  <div class="seg" data-n="المعطيات: السعة خمسة مايكروفاراد، وفرق الجهد أربعة آلاف فولط، والزمن عشرة مايكروثانية. والمطلوب: الطاقة والقدرة.">
+    <div class="r"><div class="mn ln w"><span class="tagw">المعطيات</span> <span class="m">C = 5 μF</span> ، <span class="m">ΔV = 4000 V</span> ، <span class="m">t = 10 μs</span></div><div class="sd w">💡 المطلوب طاقة، إذن نحوّل المايكرو.</div></div>
+    <div class="r"><div class="mn ln w"><span class="tagw">المطلوب</span> 1) <span class="m c4">PE = ?</span> &nbsp; 2) <span class="m c2">P = ?</span></div><div class="sd g w">🌱 من الخلاصة: الطاقة ← القانون الرابع، القدرة ← الخامس.</div></div>
+  </div>
+  <div class="seg" data-n="نحول السعة إلى خمسة في عشرة أس سالب ستة فاراد، والزمن إلى عشرة أس سالب خمسة ثانية. السعة وفرق الجهد معلومان، فنختار صيغة نصف السعة في مربع فرق الجهد. نربع أربعة آلاف فتصبح ستة عشر في عشرة أس ستة، وعشرة أس سالب ستة في عشرة أس ستة تساوي واحداً، فالطاقة نصف ثمانين، أي أربعون جولاً. ثم القدرة: أربعون على عشرة أس سالب خمسة، أي أربعة في عشرة أس ستة واط.">
+    <div class="r"><div class="mn"><span class="eq w ltr">C = 5×10⁻⁶ F ، t = 10×10⁻⁶ s = 1×10⁻⁵ s</span></div><div class="sd w">💡 <span class="m">μ = 10⁻⁶</span>.</div></div>
+    <div class="r"><div class="mn"><span class="eq w ltr">PE = ½ C (ΔV)²</span></div><div class="sd g w">🌱 لماذا هذه الصيغة؟ لأن <span class="m">C</span> و <span class="m">ΔV</span> معلومان.</div></div>
+    <div class="r"><div class="mn"><span class="eq w ltr">PE = ½ × 5×10⁻⁶ × (4000)² = ½ × 5×10⁻⁶ × 16×10⁶</span></div><div class="sd c w" style="background:#FDE8F0;border-color:#F472B6;color:#9D174D">⚠️ ربّع <span class="m">ΔV</span> أولاً: <span class="m">(4×10³)² = 16×10⁶</span>.</div></div>
+    <div class="r"><div class="mn"><span class="eq w ltr">PE = ½ × 80</span></div><div class="sd g w">🌱 <span class="m">10⁻⁶ × 10⁶ = 1</span> فيسهل الحساب.</div></div>
+    <div class="r"><div class="mn"><span class="eq big w ltr"><span class="res">PE = 40 J</span></span></div><div class="sd w">الطاقة بالجول لأننا حوّلنا المايكرو.</div></div>
+    <div class="r"><div class="mn"><span class="eq w ltr">P = PE / t = 40 / 1×10⁻⁵ = 40×10⁵ W</span></div><div class="sd g w">🌱 الأس السالب في المقام يصعد موجباً.</div></div>
+    <div class="r"><div class="mn"><span class="eq big w ltr"><span class="res">P = 4×10⁶ W</span></span></div><div class="sd s w">🚀 أربعة ملايين واط من 40 J فقط! لأن زمن التفريغ قصير جداً، ولهذا تستعمل في الوميض.</div></div>
+  </div>
+</section>
+
+<!-- ===================== المسألة 3 ===================== -->
+<section class="part" data-t="المسألة 3">
+  <div class="seg" data-q="1" data-n="المسألة الثالثة، وزاري ألفين وسبعة عشر وألفين وثلاثة وعشرين: مسألة عكسية، المعطى فيها الطاقة.">
+    <div class="ph w"><b>المسألة الثالثة</b><span>فرق الجهد من الطاقة</span></div>
+    <div class="qcard w" data-say="متسعة سعتها ستون مايكروفاراد، ما مقدار فرق جهد المصدر المستمر اللازم ربطه بين صفيحتيها لكي تختزن طاقة مقدارها أربعة فاصلة ثمانية جول؟">متسعة <span class="hl">سعتها <span class="m">(60 μF)</span></span>، ما مقدار <span class="hl">فرق جهد المصدر</span> المستمر اللازم ربطه بين صفيحتيها لكي تختزن <span class="hl">طاقة مقدارها <span class="m">(4.8 J)</span></span>؟ <span class="src">2017 د2 · 2023 ت</span></div>
+  </div>
+  <div class="seg" data-n="المعطيات: السعة ستون مايكروفاراد، والطاقة أربعة فاصلة ثمانية جول. والمطلوب فرق الجهد.">
+    <div class="r"><div class="mn ln w"><span class="tagw">المعطيات</span> <span class="m">C = 60 μF</span> ، <span class="m">PE = 4.8 J</span></div><div class="sd w">💡 الطاقة معطاة، فنعود إلى القانون الرابع.</div></div>
+    <div class="r"><div class="mn ln w"><span class="tagw">المطلوب</span> <span class="m c1">ΔV = ?</span></div><div class="sd g w">🌱 الصيغة التي فيها <span class="m">C</span> و <span class="m">ΔV</span>: <span class="m">½ C (ΔV)²</span>.</div></div>
+  </div>
+  <div class="seg" data-n="نحول السعة إلى ستين في عشرة أس سالب ستة فاراد، ونعوض في صيغة الطاقة. نصف الستين ثلاثون، ثم نعزل مربع فرق الجهد بقسمة الطاقة على ثلاثين في عشرة أس سالب ستة، فيكون الناتج 0.16 في عشرة أس ستة، ونكتبه ستة عشر في عشرة أس أربعة لكي يكون الأس زوجياً. ثم نأخذ الجذر في الخطوة الأخيرة فقط: أربعة في عشرة أس اثنين، أي أربعمئة فولط.">
+    <div class="r"><div class="mn"><span class="eq w ltr">C = 60×10⁻⁶ F</span></div><div class="sd w">💡 تحويل المايكرو.</div></div>
+    <div class="r"><div class="mn"><span class="eq w ltr">PE = ½ C (ΔV)²</span></div><div class="sd w">القانون الرابع (الصيغة الثانية).</div></div>
+    <div class="r"><div class="mn"><span class="eq w ltr">4.8 = ½ × 60×10⁻⁶ × (ΔV)² = 30×10⁻⁶ × (ΔV)²</span></div><div class="sd g w">🌱 نعوّض المعلوم ونترك <span class="m">(ΔV)²</span> وحده.</div></div>
+    <div class="r"><div class="mn"><span class="eq w ltr">(ΔV)² = 4.8 / 30×10⁻⁶ = 0.16×10⁶ = 16×10⁴</span></div><div class="sd c w" style="background:#FDE8F0;border-color:#F472B6;color:#9D174D">⚠️ اجعل الأس زوجياً قبل الجذر: <span class="m">0.16×10⁶ = 16×10⁴</span>.</div></div>
+    <div class="r"><div class="mn"><span class="eq w ltr">ΔV = √(16×10⁴) = 4×10² V</span></div><div class="sd g w">🌱 الجذر في الخطوة الأخيرة فقط.</div></div>
+    <div class="r"><div class="mn"><span class="eq big w ltr"><span class="res">ΔV = 400 V</span></span></div><div class="sd s w">🚀 تحقّق بالتعويض العكسي:<span class="eq ltr" style="font-size:15px;margin:0">½ × 60×10⁻⁶ × (400)² = 4.8 J ✔</span></div></div>
+  </div>
+</section>
+
+<!-- ===================== تدرّب ===================== -->
+<section class="part" data-t="تدرّب">
+  <div class="seg" data-n="والآن دورك: واجب وزاري يشبه المسألة الثانية. حلّه في دفترك، ثم اكتب الناتج واضغط تحقّق.">
+    <div class="ph w"><b>خامساً: دورك</b><span>واجب وزاري 2022 ت</span></div>
+    <div class="ex">
+      <div class="ln">ما مقدار الطاقة المختزنة في المجال الكهربائي لمتسعة سعتها <span class="m">(20 μF)</span> إذا شحنت لفرق جهد <span class="m">(500 V)</span>؟ وما مقدار القدرة التي نحصل عليها عند تفريغها بزمن <span class="m">(10 μs)</span>؟</div>
+      <div class="row"><span class="m">PE =</span> <input data-a="2.5" inputmode="decimal"> <span class="m">J</span></div><div class="row"><span class="m">P =</span> <input data-a="2.5" inputmode="decimal"> <span class="m">×10⁵ W</span></div>
+      <div class="row"><button class="btn pu" data-exchk>تحقّق</button><button class="btn gr" data-hint>🌱 تلميح</button><button class="btn gh" data-sol>الحل</button></div>
+      <div class="fb k"></div>
+      <div class="note hid hint">تلميح: <span class="m">C = 20×10⁻⁶ F</span> ، <span class="m">(500)² = 25×10⁴</span> ، <span class="m">t = 1×10⁻⁵ s</span>.</div>
+      <div class="note hid sol"><span class="eq ltr">PE = ½ × 20×10⁻⁶ × 25×10⁴ = 250×10⁻² = 2.5 J</span><span class="eq ltr">P = 2.5 / 1×10⁻⁵ = 2.5×10⁵ W</span></div>
+    </div>
+  </div>
+</section>
+</div>
+<footer>© أ. عبد الحسن الدهر · كنز الفيزياء</footer>
+</main>
+
+<div id="dock">
+  <div id="cap">اضغط <b>▶ ابدأ الدرس</b>: محاضرة، ثم القوانين واحداً واحداً، ثم الخلاصة، ثم المسائل.</div>
+  <div class="ctl">
+    <button id="bPrev" title="الجزء السابق">→<span class="wide"> السابق</span></button>
+    <button id="bPlay" class="main">▶ ابدأ الدرس</button>
+    <button id="bNext" title="الجزء التالي">←<span class="wide"> التالي</span></button>
+    <button id="bVoice" class="on" title="الصوت">🔊</button>
+    <select id="spd" aria-label="سرعة القلم"><option value="0.6">بطيء</option><option value="1" selected>عادي</option><option value="1.8">سريع</option><option value="40">فوري</option></select>
+  </div>
+</div>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const book=$('#book'),pen=$('#pen'),cap=$('#cap'),parts=$$('.part'),segs=$$('.seg');
+let cur=-1,run=false,paused=false,voice=true,token=0;
+const spd=()=>+$('#spd').value;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),frame=()=>new Promise(r=>requestAnimationFrame(r));
+async function hold(tk){while(paused&&tk===token)await sleep(120)}
+/* شرائح الأجزاء */
+parts.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.dataset.t;b.onclick=()=>jumpPart(i);$('#chips').appendChild(b)});
+const partOf=i=>parts.indexOf(segs[i].closest('.part'));
+function paint(){const pi=cur<0?-1:partOf(cur);$$('#chips button').forEach((b,i)=>{b.classList.toggle('cur',i===pi);b.classList.toggle('done',i<pi)});
+  const c=$$('#chips button')[pi];if(c)c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
+/* القلم */
+const off=el=>{const a=el.getBoundingClientRect(),b=book.getBoundingClientRect();return{x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}};
+const PS=()=>pen.getBoundingClientRect().width/120;
+function penAt(x,y){const s=PS();pen.style.transform=`translate(${x-6*s}px,${y-114*s}px)`}
+function seen(el){const r=el.getBoundingClientRect(),top=$('#chips').getBoundingClientRect().bottom,H=innerHeight-$('#dock').offsetHeight;
+  if(r.top<top+10||r.bottom>H-10)el.scrollIntoView({block:'center',behavior:spd()>9?'auto':'smooth'})}
+async function writeEl(el,tk){
+  if(el.classList.contains('done'))return;seen(el);
+  const ltr=el.classList.contains('ltr')||el.classList.contains('eq'),len=(el.textContent||'').trim().length;
+  const dur=Math.min(3800,Math.max(420,len*32))/spd();
+  if(spd()>9||tk!==token){fin(el);return}
+  pen.classList.add('on');let t=0,last=performance.now();
+  while(tk===token){
+    const now=performance.now();if(!paused)t+=now-last;last=now;
+    const p=Math.min(1,t/dur),r=off(el),lh=parseFloat(getComputedStyle(el).lineHeight)||30,n=Math.max(1,Math.round(r.h/lh)),li=Math.min(n-1,Math.floor(p*n)),lp=p*n-li;
+    const a=li/n*100,b=(li+1)/n*100;let x;
+    if(ltr){x=r.x+r.w*lp;el.style.clipPath=`polygon(0 0,100% 0,100% ${a}%,${lp*100}% ${a}%,${lp*100}% ${b}%,0 ${b}%)`}
+    else{x=r.x+r.w*(1-lp);const c=(1-lp)*100;el.style.clipPath=`polygon(0 0,100% 0,100% ${b}%,${c}% ${b}%,${c}% ${a}%,0 ${a}%)`}
+    penAt(x,r.y+lh*(li+.72)+Math.sin(p*70)*2);
+    $$('.hl',el).forEach(h=>{const hr=off(h);if(ltr?x>hr.x:x<hr.x+hr.w)h.classList.add('on')});
+    if(p>=1)break;await frame();
+  }
+  fin(el);
+}
+function fin(el){el.style.clipPath='';el.classList.add('done');$$('.hl',el).forEach(h=>h.classList.add('on'))}
+async function drawSvg(svg,tk){
+  if(svg.dataset.done)return;seen(svg);svg.dataset.done=1;
+  const ps=$$('.dr',svg);ps.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=p.getAttribute('stroke-dasharray')?'':L;if(!p.getAttribute('stroke-dasharray'))p.style.strokeDashoffset=L;else p.style.opacity=0});
+  if(spd()<=9&&tk===token)pen.classList.add('on');
+  for(const p of ps){
+    if(p.getAttribute('stroke-dasharray')){p.style.opacity=1;continue}
+    const L=p.getTotalLength(),dur=Math.min(1500,Math.max(300,L*4))/spd();let t=0,last=performance.now();
+    while(true){
+      if(tk!==token||spd()>9){p.style.strokeDashoffset=0;break}
+      const now=performance.now();if(!paused)t+=now-last;last=now;
+      const k=Math.min(1,t/dur);p.style.strokeDashoffset=L*(1-k);
+      const pt=p.getPointAtLength(L*k),m=p.getScreenCTM(),b=book.getBoundingClientRect();penAt(m.a*pt.x+m.c*pt.y+m.e-b.left,m.b*pt.x+m.d*pt.y+m.f-b.top);
+      if(k>=1)break;await frame();
+    }
+  }
+  for(const t of $$('.ft',svg)){t.classList.add('on');if(spd()<=9&&tk===token)await sleep(110/spd())}
+}
+function finishSeg(s){s.classList.add('show');$$('.w',s).forEach(fin);$$('svg.fig',s).forEach(v=>{v.dataset.done=1;$$('.dr',v).forEach(p=>{p.style.strokeDashoffset=0;p.style.opacity=1});$$('.ft',v).forEach(t=>t.classList.add('on'))})}
+/* الصوت: فتاة للسؤال، والصوت نفسه للشرح */
+let fem=null,anyAr=null;
+function pickV(){const v=speechSynthesis.getVoices().filter(x=>/^ar/i.test(x.lang));anyAr=v[0]||null;
+  fem=v.find(x=>/hoda|salma|zariyah|rana|amina|laila|layla|mariam|sana|noura|fatima|mona|hala|amany|female|woman|girl/i.test(x.name))||null}
+if('speechSynthesis' in window){pickV();speechSynthesis.onvoiceschanged=pickV}
+function speak(t){return new Promise(r=>{if(!voice||!('speechSynthesis' in window)||!t){r();return}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';const v=fem||anyAr;if(v)u.voice=v;if(!fem)u.pitch=1.35;u.rate=.95;
+  u.onend=u.onerror=()=>r();speechSynthesis.speak(u)})}
+/* ملفات صوت الفتاة الجاهزة (audio/NNn.mp3 للشرح و NNq.mp3 للسؤال)، وإلا فصوت الجهاز */
+let AU=null;const pad=i=>String(i).padStart(2,'0');
+const AE=new Audio();AE.preload='auto';
+function playFile(src){return new Promise(r=>{const a=AE;AU=a;a.onended=()=>r(true);a.onerror=()=>r(false);a.src=src;a.play().catch(()=>r(false))})}
+async function playSeg(i,n,q){if(!voice)return;
+  const ok=await playFile('audio/'+pad(i)+'n.mp3');if(!voice)return;
+  if(!ok){await speak(n+(q?' '+q:''));return}
+  if(q&&voice)await playFile('audio/'+pad(i)+'q.mp3')}
+function stopAudio(){if(AU){AU.pause();AU.onended&&AU.onended();AU=null}if('speechSynthesis' in window)speechSynthesis.cancel()}
+setInterval(()=>{if(AU){if(paused&&!AU.paused)AU.pause();else if(!paused&&AU.paused&&!AU.ended&&voice)AU.play().catch(()=>{})}},200);
+/* تشغيل الأجزاء متصلاً */
+async function doSeg(i,tk){
+  cur=i;paint();const s=segs[i];s.classList.add('show');s.closest('.part').classList.add('show');
+  cap.innerHTML='<b>'+s.closest('.part').dataset.t+':</b> '+s.dataset.n;cap.scrollTop=0;
+  const q=$('[data-say]',s);
+  const sp=playSeg(i,s.dataset.n,q?q.dataset.say:'');
+  for(const el of $$('.w, svg.fig',s)){if(tk!==token)return;await hold(tk);
+    if(el.matches('svg.fig'))await drawSvg(el,tk);else await writeEl(el,tk)}
+  pen.classList.remove('on');
+  if(voice)await sp;await hold(tk);if(tk!==token)return;await sleep(500/Math.min(spd(),3));
+}
+async function go(from){
+  const tk=++token;run=true;paused=false;setBtn();
+  for(let i=from;i<segs.length;i++){await doSeg(i,tk);if(tk!==token)return}
+  run=false;setBtn('✔ انتهى الدرس');
+}
+function setBtn(t){$('#bPlay').textContent=t||(run?(paused?'▶ تابع':'⏸ توقّف'):'▶ ابدأ الدرس')}
+function jumpPart(pi){stopAudio();
+  const first=segs.indexOf($('.seg',parts[pi]));
+  segs.forEach((s,j)=>{if(j<first)finishSeg(s)});
+  parts.forEach((p,j)=>{if(j<=pi)p.classList.add('show');else p.classList.remove('show')});
+  segs.forEach((s,j)=>{if(j>=first){s.classList.remove('show');$$('.w',s).forEach(e=>{e.classList.remove('done');e.style.clipPath=''});$$('.hl',s).forEach(h=>h.classList.remove('on'));
+    $$('svg.fig',s).forEach(v=>{delete v.dataset.done;$$('.ft',v).forEach(t=>t.classList.remove('on'))})}});
+  parts[pi].scrollIntoView({block:'start'});go(first)}
+$('#bPlay').onclick=()=>{if(!run&&cur<0){go(0);return}if(!run){jumpPart(0);return}
+  paused=!paused;if('speechSynthesis' in window){paused?speechSynthesis.pause():speechSynthesis.resume()}setBtn()};
+$('#bNext').onclick=()=>{const pi=Math.max(0,partOf(Math.max(cur,0)));if(pi<parts.length-1)jumpPart(pi+1)};
+$('#bPrev').onclick=()=>{const pi=partOf(Math.max(cur,0));jumpPart(Math.max(0,pi-1))};
+$('#bVoice').onclick=e=>{voice=!voice;e.currentTarget.classList.toggle('on',voice);e.currentTarget.textContent=voice?'🔊':'🔇';
+  if(!voice)stopAudio();
+};
+/* التمرين */
+const num=s=>parseFloat(String(s).replace('٫','.').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+$$('.ex').forEach(x=>{
+  $('[data-exchk]',x).onclick=()=>{const ins=$$('input',x);let ok=0;ins.forEach(i=>{const g=Math.abs(num(i.value)-(+i.dataset.a))<=(+i.dataset.a)*.03;i.style.borderColor=g?'#15803D':'#BE185D';ok+=g});
+    const fb=$('.fb',x);fb.className='fb k '+(ok===ins.length?'ok':'bad');fb.textContent=ok===ins.length?'✔ ممتاز! حللت الواجب كاملاً.':`✗ ${ok} من ${ins.length} صحيح. جرّب التلميح.`};
+  $('[data-hint]',x).onclick=()=>$('.hint',x).classList.remove('hid');
+  $('[data-sol]',x).onclick=()=>$('.sol',x).classList.remove('hid');
+});
+const hh=()=>document.documentElement.style.setProperty('--hh',$('header').offsetHeight+'px');hh();addEventListener('resize',hh);
+window.__lesson={jumpPart,segs,parts};
+$('#kback').onclick=e=>{if(history.length>1&&/\/physics\//.test(document.referrer)){e.preventDefault();history.back()}};
+})();
+</script>
+</body>
+</html>
