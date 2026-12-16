@@ -32,7 +32,7 @@ uitest('درس الموضوع: الصفحة تعمل على الهاتف، وا�
   await pg.goto(env.base + 'lessons/1-1/'); await pg.waitForSelector('#chips button');
   assert.strictEqual(await pg.$$eval('#chips button', (l) => l.length), 7);
   assert.strictEqual(await pg.getAttribute('#kback', 'href'), '../../#/hwpath/1');
-  await pg.selectOption('#spd', '40'); await pg.click('#bVoice'); // فوري وبلا صوت
+  await pg.selectOption('#spd', '40'); // فوري (الصوت ملغى حالياً)
   await pg.click('#chips button >> nth=3'); await pg.waitForFunction(() => document.querySelectorAll('.part.show').length >= 5, null, { timeout: 15000 });
   assert.match(norm(await pg.textContent('.part >> nth=3')), /C = 17\.7 pF/);
   assert.strictEqual(await overflow(pg), null);

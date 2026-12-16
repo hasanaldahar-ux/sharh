@@ -1,5 +1,5 @@
 {
-"v": "436be0dd13",
+"v": "3c4072e674",
 "files": [
 {
 "p": "app.css",
@@ -160,158 +160,8 @@
 {
 "p": "lessons/1-1/index.html",
 "s": "lessons/1-1/index.html",
-"h": "37a0a25e1255e5c5573e8c894ec66698c1370350",
-"n": 56309
-},
-{
-"p": "lessons/1-1/audio/00n.mp3",
-"s": "lessons/1-1/audio/00n.mp3",
-"h": "fd7927c62402d6c4cc7d91cc65f084fddc7810ee",
-"n": 116064
-},
-{
-"p": "lessons/1-1/audio/01n.mp3",
-"s": "lessons/1-1/audio/01n.mp3",
-"h": "dad062bf75f35546ec01baee68b672c20f3337c2",
-"n": 142272
-},
-{
-"p": "lessons/1-1/audio/02n.mp3",
-"s": "lessons/1-1/audio/02n.mp3",
-"h": "8c891f60fe9b5df8c75db3d057695e7991cdc35e",
-"n": 175392
-},
-{
-"p": "lessons/1-1/audio/03n.mp3",
-"s": "lessons/1-1/audio/03n.mp3",
-"h": "6d0579a5ff82bbedffeca9eea24cae342bc052fd",
-"n": 211392
-},
-{
-"p": "lessons/1-1/audio/04n.mp3",
-"s": "lessons/1-1/audio/04n.mp3",
-"h": "51c7e561fa75fd718c4b49cfb0587861c6a72b74",
-"n": 201600
-},
-{
-"p": "lessons/1-1/audio/05n.mp3",
-"s": "lessons/1-1/audio/05n.mp3",
-"h": "ec088eb966c937023cc1ad4588daa8b9be12f05c",
-"n": 118656
-},
-{
-"p": "lessons/1-1/audio/06n.mp3",
-"s": "lessons/1-1/audio/06n.mp3",
-"h": "358435c7683a85c590fa494f4dfde3bac82ee3e5",
-"n": 292176
-},
-{
-"p": "lessons/1-1/audio/07n.mp3",
-"s": "lessons/1-1/audio/07n.mp3",
-"h": "c8aff1d18a2ce85ef4cc14a7c5b1397b9e85ea4b",
-"n": 209952
-},
-{
-"p": "lessons/1-1/audio/08n.mp3",
-"s": "lessons/1-1/audio/08n.mp3",
-"h": "09a49c579c2047fe1dcd12f1b5079221d4833588",
-"n": 208944
-},
-{
-"p": "lessons/1-1/audio/09n.mp3",
-"s": "lessons/1-1/audio/09n.mp3",
-"h": "4ca007af5967f9a38ab58547574ed9d4865cb5c0",
-"n": 238176
-},
-{
-"p": "lessons/1-1/audio/10n.mp3",
-"s": "lessons/1-1/audio/10n.mp3",
-"h": "ae12fd47619b41a40a8aaf26b5878a2163f5c1ed",
-"n": 226656
-},
-{
-"p": "lessons/1-1/audio/11n.mp3",
-"s": "lessons/1-1/audio/11n.mp3",
-"h": "d769ac75dce365e10a26680b350e80b5d4cc038f",
-"n": 116064
-},
-{
-"p": "lessons/1-1/audio/12n.mp3",
-"s": "lessons/1-1/audio/12n.mp3",
-"h": "bef292ff803054e9a0aabae435af161fdf2873d1",
-"n": 49104
-},
-{
-"p": "lessons/1-1/audio/12q.mp3",
-"s": "lessons/1-1/audio/12q.mp3",
-"h": "6d27cd4a280132d75dd32b80a443a418ce659da8",
-"n": 167040
-},
-{
-"p": "lessons/1-1/audio/13n.mp3",
-"s": "lessons/1-1/audio/13n.mp3",
-"h": "253c555dd1072efa992049c10e490f5f44307c75",
-"n": 106848
-},
-{
-"p": "lessons/1-1/audio/14n.mp3",
-"s": "lessons/1-1/audio/14n.mp3",
-"h": "51bcb32aa65864b8efa518df79501dc56886c132",
-"n": 235872
-},
-{
-"p": "lessons/1-1/audio/15n.mp3",
-"s": "lessons/1-1/audio/15n.mp3",
-"h": "c69d0b3debeffdc726e13fe62de9f83b8979fcea",
-"n": 55584
-},
-{
-"p": "lessons/1-1/audio/15q.mp3",
-"s": "lessons/1-1/audio/15q.mp3",
-"h": "d2e130c452799bf715530686b3dd393cf18d456f",
-"n": 99360
-},
-{
-"p": "lessons/1-1/audio/16n.mp3",
-"s": "lessons/1-1/audio/16n.mp3",
-"h": "2d40016d56cee9fef53a83e5c39490009fb90ac6",
-"n": 80496
-},
-{
-"p": "lessons/1-1/audio/17n.mp3",
-"s": "lessons/1-1/audio/17n.mp3",
-"h": "eb3cc514a57da0a7991e229b9387c581a75cdc46",
-"n": 230400
-},
-{
-"p": "lessons/1-1/audio/18n.mp3",
-"s": "lessons/1-1/audio/18n.mp3",
-"h": "0165b9f49b4700941109368389ed45550d238afc",
-"n": 63072
-},
-{
-"p": "lessons/1-1/audio/18q.mp3",
-"s": "lessons/1-1/audio/18q.mp3",
-"h": "b7702e83f30c959ee746e75aa27201b9f4841bc8",
-"n": 81792
-},
-{
-"p": "lessons/1-1/audio/19n.mp3",
-"s": "lessons/1-1/audio/19n.mp3",
-"h": "aa69bbbe7bef223b48cc86bfc9668a8a4abe6f95",
-"n": 62784
-},
-{
-"p": "lessons/1-1/audio/20n.mp3",
-"s": "lessons/1-1/audio/20n.mp3",
-"h": "7b982220eba3169b32fae105b5077eb21b4f7bc8",
-"n": 208800
-},
-{
-"p": "lessons/1-1/audio/21n.mp3",
-"s": "lessons/1-1/audio/21n.mp3",
-"h": "f223b72a0afd31e02ddea8c3b8cd57f04ebd59e3",
-"n": 61776
+"h": "d4ee5caed937bdf53296ec6b319e5fc761580d78",
+"n": 56405
 },
 {
 "p": "config.js",
@@ -352,7 +202,7 @@
 {
 "p": "classroom-ver.js",
 "s": "classroom/classroom-ver.js",
-"h": "32286682a52f2c505b99471b5e4dae1b85b3d0a8",
+"h": "d48efa8cd31a618a9916897f58626b8d2992b35f",
 "n": 120
 }
 ]

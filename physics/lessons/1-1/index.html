@@ -343,7 +343,7 @@ footer{color:#C4B5FD;text-align:center;font-size:13px;margin-top:16px}
     <button id="bPrev" title="الجزء السابق">→<span class="wide"> السابق</span></button>
     <button id="bPlay" class="main">▶ ابدأ الدرس</button>
     <button id="bNext" title="الجزء التالي">←<span class="wide"> التالي</span></button>
-    <button id="bVoice" class="on" title="الصوت">🔊</button>
+    <button id="bVoice" title="الصوت" hidden>🔇</button>
     <select id="spd" aria-label="سرعة القلم"><option value="0.6">بطيء</option><option value="1" selected>عادي</option><option value="1.8">سريع</option><option value="40">فوري</option></select>
   </div>
 </div>
@@ -352,7 +352,7 @@ footer{color:#C4B5FD;text-align:center;font-size:13px;margin-top:16px}
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const book=$('#book'),pen=$('#pen'),cap=$('#cap'),parts=$$('.part'),segs=$$('.seg');
-let cur=-1,run=false,paused=false,voice=true,token=0;
+let cur=-1,run=false,paused=false,voice=false,token=0; // الصوت ملغى حالياً (طلب الأستاذ)، وسيُضاف صوته لاحقاً
 const spd=()=>+$('#spd').value;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),frame=()=>new Promise(r=>requestAnimationFrame(r));
 async function hold(tk){while(paused&&tk===token)await sleep(120)}
