@@ -608,6 +608,16 @@
   // ملزمة الواجبات بالفصول (#/hwpath)، ثم مواضيع الفصل كما في فهرس الملزمة (#/hwpath/N) وصفحات كل موضوع بأنواعها.
   // الخريطة content/hwmap.json (tools/build_hwmap.js): pages [الصفحة، الموضوع، النوع، العنوان]، tt [عنوان الموضوع، صفحته في PDF]
   const HWK = [["law", "القوانين وطريقة الحل"], ["ex", "المسائل المحلولة"], ["hw", "حل الواجبات"]];
+  // دروس المواضيع (نمط الدرس المتصل: محاضرة، قوانين، خلاصة، مسائل بصوت): المفتاح «الفصل-رقم موضوع ملزمة الواجبات»
+  const LESSONS = {
+    "1-1": ["lessons/1-1/", "📒 درس الموضوع كاملاً", "محاضرة، ثم القوانين واحداً واحداً، ثم الخلاصة، ثم المسائل الوزارية محلولة"],
+    "3-1": ["lessons/3-1/", "🗺️ خرائط الموضوع", "شجرة القوانين، وسلّم المقادير، وشجرة الحل، وأنماط الوزاري، وبطاقة الخلاصة"],
+    "3-2": ["lessons/3-2/", "🗺️ خرائط الموضوع", "المثلث الواحد، والمثلث الحي، وشجرة الحل، وأنماط الوزاري، وبطاقة الخلاصة"],
+    "3-3": ["lessons/3-3/", "🗺️ خرائط الموضوع", "البندول الكهربائي، ودورة الاهتزاز المتحركة، وشجرة الحل، وبطاقة الخلاصة"],
+    "3-4": ["lessons/3-4/", "🗺️ خرائط الموضوع", "منحنى الرنين الحي، وكاشف الرنين، وشجرة الحل، وأنماط الوزاري، وبطاقة الخلاصة"],
+    "3-5": ["lessons/3-5/", "🗺️ خرائط الموضوع", "مرآة التوالي والتوازي، ومثلث التيارات الحي، وشجرة الحل، وأنماط الوزاري"],
+  };
+  const lessonA = (ch, n, cls) => { const l = LESSONS[ch + "-" + n]; return l ? `<a class="act lesson${cls ? " " + cls : ""}" href="${l[0]}">${IC.book}<span><b>${l[1]}</b><span>${l[2]}</span></span></a>` : ""; };
   async function pageHwPath(ch) { const my$ = RSEQ;
     if (!hwBook(1)) return go("#/path");
     const [idx, open, M] = await Promise.all([index(), A.chapters(), API.hwmap()]);
@@ -625,7 +635,7 @@
       <div class="acts"><a class="hwall" href="${hwBook(ch)}">${IC.book}الفصل في الملزمة</a><a href="#/ch/${ch}">${IC.qmark}مواضيع الشرح</a></div>
       ${(m.tt || []).map(([t, pdf], i) => { const ps = m.pages.filter((p) => p[1] === i + 1);
         return `<section class="card hwtp"><div class="hwh"><span class="dot">${ar(i + 1)}</span><div><small class="mute">الموضوع ${ORD[i + 1] || ar(i + 1)}</small><b>${esc(t)}</b></div></div>
-          <a class="btn block tpopen" href="${HWAPP}hw/?book=${HWB[ch][0]}&p=${pdf}">افتح الموضوع في الملزمة</a>
+          ${lessonA(ch, i + 1)}<a class="btn block tpopen" href="${HWAPP}hw/?book=${HWB[ch][0]}&p=${pdf}">افتح الموضوع في الملزمة</a>
           ${HWK.map(([k, kt]) => { const l = ps.filter((p) => p[2] === k); return l.length ? `<h3 class="hwk k-${k}">${kt}</h3><ul class="hwpgs">${l.map((p) => `<li><a class="hwpg" href="${hwBook(ch, p[0])}"><bdi class="pgn">ص ${ar(p[0])}</bdi><span>${esc(p[3])}</span></a>${ex(p[0]) ? `<a class="hwex" href="${ex(p[0])}" target="_blank" rel="noopener" title="شرح الصفحة الصوتي">الشرح</a>` : ""}</li>`).join("")}</ul>` : ""; }).join("")}</section>`; }).join("")}`;
   }
 
@@ -1380,6 +1390,7 @@
     const link = (x) => { const u = hwPage(at.ch, x[0]); return u ? `<a class="act" href="${u}" target="_blank" rel="noopener">${IC.pen}<span><b>${esc(x[3])}</b><span>صفحة ${ar(x[0])} من شرح ملزمة الواجبات، مع الشرح الصوتي</span></span></a>` : ""; };
     const bk = pages.length ? hwBook(at.ch, pages[0][0]) : null;
     VW$(typeof my$ === "undefined" ? undefined : my$).innerHTML = `<p><a href="#/reach">→ ${esc(tp ? tp.title : "أين وصلت")}</a></p><h1>المسائل</h1>
+      ${ns.map((n) => lessonA(at.ch, n)).join("")}
       ${bk ? `<a class="act hwb" href="${bk}">${IC.book}<span><b>افتح الدرس في ملزمة الواجبات</b><span>صفحة ${ar(pages[0][0])} من الفصل، واكتب عليها بالقلم</span></span></a>` : ""}
       ${pages.length && hwPage(at.ch, 1) ? `<div class="rpages">${G.map(([k, h]) => { const l = pages.filter((x) => x[2] === k); return l.length ? `<h2>${h}</h2>${l.map(link).join("")}` : ""; }).join("")}</div>`
         : `<div class="card"><p class="mute" style="margin:0">${pages.length ? "صفحات شرح المسائل تُفتح من النسخة الإلكترونية." : "هذا الدرس نظري، لا مسائل له في ملزمة الواجبات."}</p></div>`}

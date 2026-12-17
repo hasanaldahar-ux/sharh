@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خرائط الموضوع: الرنين وعامل النوعية · كنز الفيزياء</title>
+<link rel="stylesheet" href="../maps.css">
+<style>
+#cv{width:100%;max-width:620px;display:block;margin:6px auto;direction:ltr;background:#FBFAFF;border:1px solid var(--line);border-radius:14px}
+.xb{display:grid;grid-template-columns:40px 1fr 80px;gap:8px;align-items:center;font-weight:800;margin:4px 0}
+.xb .tr{height:18px;background:#EEE;border-radius:99px;overflow:hidden}.xb .fi{height:100%;border-radius:99px}
+.xb output{direction:ltr}
+.sort .bt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sort .fb2{min-height:48px;font-weight:800;margin-top:6px}
+</style>
+</head>
+<body>
+<img class="wm-logo" src="../../dahr-256.png" alt="">
+<header>
+  <img src="../../dahr-256.png" alt="">
+  <a id="kback" href="../../#/hwpath/3" title="العودة إلى كنز الفيزياء">→ الكنز</a>
+  <div class="tt"><h1>خرائط الموضوع: الرنين وعامل النوعية</h1><small>أ. عبد الحسن الدهر · الفصل الثالث · الموضوع الرابع · كنز الفيزياء</small></div>
+</header>
+<nav id="tabs"></nav>
+<main>
+
+<section data-t="🗺️ الخريطة">
+<div class="paper">
+  <div class="band"><span class="no">١</span><b>شرط واحد تخرج منه كل النتائج</b><span>الرنين في دائرة التوالي</span></div>
+  <p class="lead">رادة الحث تكبر مع التردد، ورادة السعة تصغر. إذن يوجد تردد واحد تتساويان عنده فتلغي إحداهما الأخرى. هذا هو الرنين، وبه يختار الراديو محطة واحدة من بين المحطات.</p>
+  <div class="tree">
+    <div class="node root">شرط الرنين<small><span class="m">XL = XC</span> فالرادة المحصلة صفر</small></div>
+    <div class="stem"></div><div class="bar3"></div>
+    <div class="kids">
+      <div class="kid R"><div class="stem"></div>
+        <button class="el R" data-el="c"><span class="nm">الدائرة</span><svg viewBox="0 0 62 30"><path d="M6 20h50" stroke="currentColor" stroke-width="4"/><text x="18" y="14" font-size="11" font-weight="800" fill="currentColor">Z=R</text></svg></button>
+        <div class="leaves"><span class="leaf"><span class="m">Z = R</span> أقل ما يمكن</span><span class="leaf"><span class="m">Ir = VT/R</span> أعظم تيار</span><span class="leaf"><span class="m">φ = 0</span> ، <span class="m">pf = 1</span></span><span class="leaf"><span class="m">Preal = Papp</span></span></div>
+      </div>
+      <div class="kid L"><div class="stem"></div>
+        <button class="el L" data-el="v"><span class="nm">الفولطيات</span><svg viewBox="0 0 62 30"><path d="M18 26V4M44 4v22" stroke="currentColor" stroke-width="4"/><path d="M14 8l4-5 4 5M40 22l4 5 4-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="leaves"><span class="leaf"><span class="m">VL = VC</span></span><span class="leaf"><span class="m">VR = VT</span></span><span class="leaf"><span class="m">VX = 0</span></span><span class="leaf">قد تزيد <span class="m">VL</span> على <span class="m">VT</span></span></div>
+      </div>
+      <div class="kid C"><div class="stem"></div>
+        <button class="el C" data-el="q"><span class="nm">التردد والجودة</span><svg viewBox="0 0 62 30"><path d="M2 28C20 28 24 3 31 3s11 25 29 25" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+        <div class="leaves"><span class="leaf"><span class="m">ωr = 1/√(LC)</span></span><span class="leaf"><span class="m">Qf = XL/R</span></span><span class="leaf"><span class="m">Qf = ωr/Δω</span></span><span class="leaf"><span class="m">Δω = R/L</span></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="key">🔑 الرنين = المثلث «ينطبق»: لا ضلع عمودي، فالوتر <span class="m">Z</span> هو نفسه <span class="m">R</span>، والزاوية صفر.</div>
+  <div id="elcard"><div class="note">اضغط أي غصن لترى بطاقته.</div></div>
+</div>
+</section>
+
+<section data-t="📈 منحنى الرنين">
+<div class="paper">
+  <div class="band"><span class="no">٢</span><b>منحنى الرنين الحي</b><span>مثال الكتاب ٦: <span class="m">L = 2 H</span> ، <span class="m">C = 0.5 μF</span> ، <span class="m">V = 100 V</span></span></div>
+  <svg id="cv" viewBox="0 0 620 300"></svg>
+  <div class="sl"><span>ω</span><input id="iw" type="range" min="0" max="100" value="50"><output id="ow"></output></div>
+  <div class="sl"><span style="color:var(--R)">R</span><input id="iR" type="range" min="100" max="1000" step="50" value="200"><output id="oR"></output></div>
+  <div class="xb"><span style="color:var(--L)">XL</span><div class="tr"><div class="fi" id="bL" style="background:var(--L)"></div></div><output id="vL"></output></div>
+  <div class="xb"><span style="color:var(--C)">XC</span><div class="tr"><div class="fi" id="bC" style="background:var(--C)"></div></div><output id="vC"></output></div>
+  <div class="kpi" id="kp"></div>
+  <div class="note" id="msg"></div>
+  <div class="go">صغّر R وراقب المنحنى: القمة ترتفع وتضيق، فيزداد عامل النوعية <span class="m">Qf</span> ويضيق نطاق التردد <span class="m">Δω = R/L</span>. لهذا تُصنع دوائر الراديو بمقاومة صغيرة لتفصل محطة عن جارتها.</div>
+</div>
+</section>
+
+<section data-t="🕵️ كاشف الرنين">
+<div class="paper">
+  <div class="band"><span class="no">٣</span><b>كاشف الرنين</b><span>السؤال لا يقول «رنين» دائماً</span></div>
+  <p class="lead">كثير من الأسئلة تخفي الرنين في عبارة. اقرأ العبارة واحكم: هل تعني أن الدائرة في رنين؟</p>
+  <div class="sort"><div id="sc"></div><div class="ph2" id="sp"></div><div class="bt"><button class="btn" data-y="1">✓ تعني رنيناً</button><button class="btn gh" data-y="0">✗ لا تعني</button></div><div class="fb2" id="sf"></div></div>
+  <div class="note">إذا اكتشفت الرنين فاكتب فوراً: <span class="m">XL = XC</span> ، <span class="m">Z = R</span> ، <span class="m">Ir = VT/R</span> ، <span class="m">φ = 0</span> ، <span class="m">pf = 1</span> ، <span class="m">Preal = Papp</span>.</div>
+</div>
+</section>
+
+<section data-t="🌳 شجرة الحل">
+<div class="paper">
+  <div class="band"><span class="no">٤</span><b>شجرة الحل</b><span>ومعها المتسعة المتغيرة</span></div>
+  <div id="flow"></div>
+  <h3>المتسعة المتغيرة في سطرين</h3>
+  <table class="mat"><tr><th>المطلوب</th><th>الشرط</th><th>الزاوية</th></tr>
+    <tr><td>تنطبق الفولطية على التيار (رنين)</td><td><span class="m">XC = XL</span></td><td><span class="m">φ = 0</span></td></tr>
+    <tr><td>تتأخر الفولطية عن التيار بزاوية π/4</td><td><span class="m">XC − XL = R</span></td><td><span class="m">φ = −45°</span></td></tr>
+    <tr><td>تتقدم الفولطية على التيار بزاوية π/4</td><td><span class="m">XL − XC = R</span></td><td><span class="m">φ = 45°</span></td></tr></table>
+  <div class="trap">تغيير السعة يغيّر XC فقط. تبقى R و L و ω و XL و VT ثابتة، أما Z و I و φ و pf والقدرتان فتُحسب من جديد لكل سعة.</div>
+</div>
+</section>
+
+<section data-t="🎯 أنماط الوزاري">
+<div class="paper">
+  <div class="band"><span class="no">٥</span><b>ثلاثة أنماط</b><span>كل مسائل الرنين الوزارية منذ 2014</span></div>
+  <div id="pats"></div>
+</div>
+</section>
+
+<section data-t="📌 بطاقة الخلاصة">
+<div class="paper">
+  <div class="band"><span class="no">٦</span><b>بطاقة الخلاصة</b><span>الموضوع كله في بطاقة واحدة</span></div>
+  <div id="card">
+    <div class="ch"><img src="../../dahr-256.png" alt=""><b>الرنين وعامل النوعية</b><span>الفصل الثالث · ٤</span></div>
+    <div class="cb">
+      <div class="strip"><span><span class="m">XL = XC</span></span><span><span class="m">ωr = 1/√(LC)</span></span><span><span class="m">fr = 1/(2π√(LC))</span></span></div>
+      <div class="c3">
+        <div class="R"><span class="h">الدائرة</span><span class="m">Z = R</span> أقل<br><span class="m">Ir = VT/R</span> أعظم<br><span class="m">φ = 0</span> ، <span class="m">pf = 1</span><br><span class="m">Preal = Papp</span></div>
+        <div class="L"><span class="h">الفولطيات</span><span class="m">VR = VT</span><br><span class="m">VL = VC = Ir XL</span><br><span class="m">VX = 0</span></div>
+        <div class="C"><span class="h">الجودة</span><span class="m">Qf = XL/R</span><br><span class="m">Qf = (1/R)√(L/C)</span><br><span class="m">Qf = ωr/Δω</span> ، <span class="m">Δω = R/L</span></div>
+      </div>
+      <div class="traps">
+        <div>⚠️ عبارات تعني الرنين: Z = R، pf = 1، Preal = Papp، أعظم تيار، φ = 0.</div>
+        <div>⚠️ تأخر π/4: <span class="m">XC = XL + R</span>. تقدم π/4: <span class="m">XC = XL − R</span>.</div>
+        <div>⚠️ حوّل <span class="m">nF ×10⁻⁹</span> و <span class="m">μH ×10⁻⁶</span>، و <span class="m">700/22 Hz</span> مع <span class="m">π = 22/7</span>.</div>
+      </div>
+      <div class="sig">© أ. عبد الحسن الدهر · كنز الفيزياء</div>
+    </div>
+  </div>
+  <div class="nav2 noprint" style="justify-content:center"><button class="btn gd" onclick="print()">🖨️ اطبع البطاقة أو احفظها PDF</button></div>
+</div>
+</section>
+
+<section data-t="✅ اختبر نفسك">
+<div class="paper">
+  <div class="band"><span class="no">٧</span><b>اختبر نفسك</b><span>ستة أسئلة، وبعد كل جواب سببه</span></div>
+  <div id="quiz"></div><div id="score"></div>
+</div>
+</section>
+
+<div class="nav2"><button class="btn gh" id="prev">→ السابق</button><button class="btn" id="next">التالي ←</button></div>
+</main>
+<script src="../maps.js"></script>
+<script>
+(function(){
+const {$, $$, M, pick, sci, rnd} = MAPS;
+MAPS.cards({
+ c:{n:'ماذا يحدث للدائرة عند الرنين؟',c:'var(--R)',li:[`الرادة المحصلة صفر، فالممانعة أقل ما يمكن: ${M('Z = R')}.`,`لذلك التيار أعظم ما يمكن: ${M('Ir = VT / R')}.`,`لا فرق طور: ${M('φ = 0')} و ${M('pf = 1')}، والفولطية تنطبق على التيار.`,`${M('Preal = Papp')}: المصدر لا يجهز طاقة «تذهب وتعود».`],w:'«احسب التيار وعامل القدرة والزاوية» في كل مسألة رنين تقريباً.'},
+ v:{n:'الفولطيات عند الرنين',c:'var(--L)',li:[`${M('VR = Ir R = VT')}: المقاومة تأخذ فولطية المصدر كلها.`,`${M('VL = VC = Ir XL')}، و ${M('VX = VL − VC = 0')}.`,'قد تكون VL و VC أكبر كثيراً من فولطية المصدر (400 V مع مصدر 100 V)، وهذا صحيح لأنهما متعاكستان.']},
+ q:{n:'التردد الرنيني وعامل النوعية',c:'var(--C)',li:[`من ${M('ωL = 1/(ωC)')} نحصل على ${M('ωr = 1/√(L C)')} و ${M('fr = 1/(2π√(L C))')}.`,`${M('Qf = XL / R = (1/R)√(L/C) = ωr / Δω')}، بلا وحدات.`,`${M('Δω = R / L')} نطاق التردد الزاوي.`,'Qf الكبير يعني قمة حادة ونطاقاً ضيقاً.'],w:'عامل النوعية يُطلب مع الرنين في أغلب الدورات الحديثة.'}});
+
+/* منحنى الرنين */
+const L=2,C=0.5e-6,V=100,w0=1/Math.sqrt(L*C),wl=Math.log10(200),wh=Math.log10(5000);
+const X=(w)=>40+(Math.log10(w)-wl)/(wh-wl)*560, Y=(i)=>260-i/1*220;
+function curve(){const R=+$('#iR').value,w=10**(wl+(wh-wl)*$('#iw').value/100),I=(w)=>V/Math.hypot(R,w*L-1/(w*C));
+  let pts='';for(let k=0;k<=200;k++){const ww=10**(wl+(wh-wl)*k/200);pts+=`${X(ww).toFixed(1)},${Y(I(ww)).toFixed(1)} `;}
+  const dw=R/L,a=w0-dw/2,b=w0+dw/2,xl=w*L,xc=1/(w*C);
+  $('#cv').innerHTML=`<rect x="${X(a)}" y="40" width="${X(b)-X(a)}" height="220" fill="#F5A623" opacity=".18"/>
+  <line x1="40" y1="260" x2="600" y2="260" stroke="#999"/><line x1="40" y1="30" x2="40" y2="260" stroke="#999"/>
+  <line x1="${X(w0)}" y1="30" x2="${X(w0)}" y2="260" stroke="#7C3AED" stroke-dasharray="5 4"/>
+  <text x="${X(w0)}" y="282" text-anchor="middle" font-size="17" font-weight="800" fill="#7C3AED">ωr = 1000</text>
+  <text x="604" y="278" text-anchor="end" font-size="13" fill="#555">ω (rad/s)</text><text x="46" y="26" font-size="13" fill="#555">I (A)</text>
+  <polyline points="${pts}" fill="none" stroke="#0F766E" stroke-width="3.5"/>
+  <circle cx="${X(w)}" cy="${Y(I(w))}" r="8" fill="#F59E0B" stroke="#fff" stroke-width="2"/>
+  <text x="${X(b)+4}" y="56" font-size="16" font-weight="800" fill="#B45309">Δω = ${dw}</text>`;
+  $('#ow').textContent=Math.round(w);$('#oR').textContent=R+' Ω';
+  const mx=Math.max(xl,xc,1);$('#bL').style.width=Math.min(100,xl/8000*100)+'%';$('#bC').style.width=Math.min(100,xc/8000*100)+'%';$('#vL').textContent=Math.round(xl)+' Ω';$('#vC').textContent=Math.round(xc)+' Ω';
+  const Z=Math.hypot(R,xl-xc),ph=Math.atan2(xl-xc,R)*180/Math.PI;
+  $('#kp').innerHTML=[['Z',sci(Z)+' Ω'],['I',sci(V/Z)+' A'],['φ',ph.toFixed(1)+'°'],['pf',sci(R/Z)],['Qf',sci(w0*L/R)]].map(([p,q],k)=>`<span class="${k<2?'big':''}">${M(p+' = '+q)}</span>`).join('');
+  const nr=Math.abs(w-w0)/w0<0.03;
+  $('#msg').innerHTML=nr?'🎯 أنت عند الرنين: XL = XC، والممانعة تساوي R، والتيار أعظم ما يمكن.':w<w0?'تحت الرنين: XC أكبر من XL، فالدائرة سعوية والتيار أصغر.':'فوق الرنين: XL أكبر من XC، فالدائرة حثية والتيار أصغر.';}
+$('#iw').oninput=curve;$('#iR').oninput=curve;
+$('#iw').value=Math.round((Math.log10(w0)-wl)/(wh-wl)*100);curve();
+
+/* كاشف الرنين */
+const SP=[['القدرة الحقيقية تساوي القدرة الظاهرية',1,'Preal = Papp لا تحدث إلا عند pf = 1.'],['الممانعة بأقل مقدار وتساوي المقاومة',1,'Z = R يعني أن الرادة المحصلة صفر.'],['الفولطية الكلية تتأخر عن التيار بزاوية π/4',0,'φ = −45°: الدائرة سعوية وليست في رنين.'],['عامل القدرة يساوي واحداً',1,'cosφ = 1 يعني φ = 0.'],['ملف مقاومته 500 Ω … فكانت الممانعة الكلية 500 Ω',1,'Z = R بالأرقام، فالدائرة في رنين.'],['رادة الحث ضعف رادة السعة',0,'XL ≠ XC، فالدائرة حثية.'],['التيار بأعظم مقدار',1,'أعظم تيار يمر عندما تكون Z أقل ما يمكن، أي عند الرنين.'],['فولطية المحث تساوي فولطية المتسعة',1,'VL = VC لأن التيار واحد، فـ XL = XC.'],['عامل القدرة 0.6 وللدائرة خصائص سعوية',0,'pf أقل من واحد، فليست في رنين.'],['متجه الفولطية ينطبق على متجه التيار',1,'الانطباق يعني φ = 0.'],['فولطية المقاومة تساوي فولطية المصدر',1,'VR = VT لأن VX = 0.'],['الممانعة أكبر من المقاومة',0,'Z > R يعني وجود رادة محصلة، فلا رنين.'],['للدائرة خصائص مقاومة صرف',1,'الخواص الأومية هي الرنين.'],['حسبت XL من L و XC من C فوجدتهما متساويتين',1,'الرنين يظهر أثناء الحل وإن لم يذكره السؤال.']];
+let ord=[],si=0,ok=0;function nextS(){if(si>=ord.length){$('#sp').innerHTML=`انتهت العبارات: ${ok} من ${ord.length} ${ok===ord.length?'🏆':''}`;$('#sc').textContent='';return;}$('#sp').textContent='«'+SP[ord[si]][0]+'»';$('#sc').textContent=`العبارة ${si+1} من ${ord.length}`;}
+function startS(){ord=SP.map((_,i)=>i).sort(()=>Math.random()-.5);si=0;ok=0;$('#sf').textContent='';nextS();}
+$$('.sort [data-y]').forEach(b=>b.onclick=()=>{if(si>=ord.length){startS();return;}const s=SP[ord[si]],r=+b.dataset.y===s[1];if(r)ok++;$('#sf').innerHTML=(r?'<span style="color:#0F766E">✓ صحيح. </span>':'<span style="color:#BE185D">✗ ليس كذلك. </span>')+s[2];si++;nextS();});
+startS();
+
+/* شجرة الحل */
+MAPS.flow($('#flow'),[
+ {id:'s',q:'كيف يأتي الرنين في السؤال؟',ops:[['say','مذكور صراحة'],['hid','مخفي في عبارة (Preal = Papp أو Z = R …)'],['var','متسعة متغيرة تُضبط']]},
+ {id:'u',q:'ما المجهول الأول؟',ops:[['w','التردد الزاوي الرنيني'],['lc','السعة أو معامل الحث'],['i','التيار']]},
+ {id:'x',q:'وماذا يُطلب بعد ذلك؟',ops:[['no','الفولطيات والقدرتان'],['q','عامل النوعية'],['pi','سعة تجعل الفولطية تتأخر أو تتقدم π/4']]}],
+ (st)=>{const S=[],a=(t,f,z)=>S.push({t,f,z});
+  if(st.s==='hid')a('اكشف الرنين','العبارة تعني رنيناً، فاكتب: '+M('XL = XC')+' ، '+M('Z = R')+' ، '+M('φ = 0')+' ، '+M('pf = 1')+'.');
+  if(st.s==='var')a('اضبط المتسعة','للرنين ضع '+M('XC = XL')+'. احسب '+M('XL = ωL')+' مرة واحدة فقط.');
+  if(st.u==='w')a('التردد الزاوي الرنيني',M('ωr = 1 / √(L C)')+' بعد تحويل μF و nF و mH و μH.');
+  if(st.u==='lc'){a('التردد الزاوي',M('ω = 2πf')+'، واختصر π إن وُجدت.');a('من الشرط',M('C = 1 / (ω² L)')+' أو '+M('L = 1 / (ω² C)')+' (ربّع '+M('ωr = 1/√(LC)')+').');}
+  if(st.u==='i'&&st.s!=='hid')a('الرنين','الممانعة تساوي المقاومة: '+M('Z = R')+'.');
+  a('تيار الرنين',M('Ir = VT / R')+'، وهو أعظم تيار.');
+  a('الرادتان',M('XL = ωr L = XC')+'.');
+  if(st.x==='no'){a('الفولطيات',M('VR = VT')+' ، '+M('VL = VC = Ir XL')+' ، '+M('VX = 0'));a('القدرتان',M('Preal = Ir² R = Papp = Ir VT')+'، و '+M('pf = 1'));}
+  if(st.x==='q')a('عامل النوعية',M('Qf = XL / R')+' ، أو '+M('(1/R)√(L/C)')+' ، أو '+M('ωr / Δω')+' مع '+M('Δω = R/L'));
+  if(st.x==='pi'){a('الحالة الجديدة','التأخر: '+M('XC − XL = R')+'، والتقدم: '+M('XL − XC = R')+'. و XL و R ثابتتان.');a('السعة الجديدة',M('C = 1 / (ω XC)')+' بالرادة الجديدة.',1);}
+  return S;});
+
+MAPS.patterns($('#pats'),[
+ {t:'النمط الأول: الدائرة في رنين، احسب كل شيء',n:10,
+  fp:'«دائرة توالٍ فيها مقاومة ومحث ومتسعة ومذبذب … والدائرة في حالة رنين. احسب التردد الزاوي الرنيني، والتيار، والرادات، وعامل القدرة وعامل الجودة».',
+  ch:['ωr = 1/√(LC)','Ir = VT/R','XL = ωr L = XC','pf = 1','Qf = XL/R'],
+  tr:'حوّل μH و nF بدقة، فالأخطاء تأتي من الأسس: 200 μH = 2×10⁻⁴ H و 20 nF = 2×10⁻⁸ F.',
+  y:['2015 د2 خاص','2016 د2 خاص','2017 د3 أ خاص','2019 د3 أ','2025 د2',['2015 ت','مشابه'],['2018 د3 أ','مشابه'],['2019 ت أ','مشابه'],['2021 د2 تكميلي أ','مشابه'],['2023 ت أ','مشابه']],
+  q:`وزاري 2015 د2 خاص: ${M('R = 10 Ω')} ، ${M('L = 200 μH')} ، ${M('C = 20 nF')} ، ${M('VT = 100 V')}.`,
+  rows:[['ωr','1/√(LC)','1/√(2×10⁻⁴ × 2×10⁻⁸)','5×10⁵ rad/s'],['Ir','VT / R','100 / 10','10 A'],['XL = XC','ωr L','5×10⁵ × 2×10⁻⁴','100 Ω'],['pf','—','رنين','1'],['Qf','XL / R','100 / 10','10']],
+  gen(){const [l,c,w]=pick([[2,0.5e-6,1000],[0.2,5e-8,1e4],[0.5,5e-5,200],[2e-4,2e-8,5e5]]),R=pick([10,20,50,100]);return {q:`دائرة رنين: ${M('L = '+sci(l)+' H')} و ${M('C = '+sci(c)+' F')} و ${M('R = '+R+' Ω')}. احسب عامل النوعية:`,a:w*l/R,u:''};}},
+ {t:'النمط الثاني: جد السعة التي تجعل الممانعة تساوي المقاومة',n:6,
+  fp:'«مقاومة صرف … على التوالي مع ملف مهمل المقاومة … ومتسعة، مع مصدر تردده … احسب سعة المتسعة التي تجعل الممانعة (تساوي R)».',
+  ch:['ω = 2πf','XL = ωL','XC = XL','C = 1/(ω XC)','Ir = VT/R'],
+  tr:'«الممانعة تساوي المقاومة» هي الرنين نفسه وإن لم تُذكر الكلمة. واختصر π في التردد: 500/π Hz تعني ω = 1000 rad/s.',
+  y:['2014 د1 خاص','2017 د2 تط خاص','2020 د1 أ','2022 د1 أ','2023 ت تط','2026 د3'],
+  q:`مسألة الكتاب ٥ (وزاري 2020 و 2023 و 2026): ${M('R = 150 Ω')} ، ${M('L = 0.2 H')} ، ${M('f = 500/π Hz')} ، ${M('VT = 300 V')}.`,
+  rows:[['ω','2πf','2π × 500/π','1000 rad/s'],['XL','ωL','1000 × 0.2','200 Ω'],['C','1/(ω XC)','1/(1000 × 200)','5×10⁻⁶ F'],['Ir','VT / R','300 / 150','2 A'],['القدرتان','Ir² R = Ir VT','4 × 150','600 W = 600 VA']],
+  gen(){const w=pick([200,500,1000]),l=pick([0.1,0.2,0.5]);return {q:`ملف مهمل المقاومة ${M('L = '+l+' H')} ومصدر ${M('ω = '+w+' rad/s')}. احسب السعة (بالمايكروفاراد) التي تجعل الدائرة في رنين:`,a:1/(w*w*l)*1e6,u:'μF'};}},
+ {t:'النمط الثالث: رنين مخفي ومتسعة متغيرة (π/4)',n:8,
+  fp:'«… وكانت القدرة الحقيقية تساوي الظاهرية» أو «… الممانعة الكلية (تساوي مقاومة الملف)»، ثم «احسب السعة التي تجعل الفولطية تتأخر عن التيار بزاوية π/4».',
+  ch:['اكشف الرنين','XL = ωL = XC','Ir = VT/R','Qf = XL/R','XC − XL = R','C الجديدة'],
+  tr:'التأخر يعني سعوية: XC الجديدة = XL + R، فتصغر السعة. والتقدم: XC = XL − R.',
+  y:['2016 د1','2017 د2 أ خاص','2019 د2 تط','2020 د3 أ',['2014 د2','مشابه'],['2016 د1 خاص','مشابه'],['2017 د1 أ','مشابه'],['2021 د1 تط','مشابه']],
+  q:`وزاري 2020 د3 أ: ملف ${M('r = 500 Ω')} و ${M('L = 0.2 H')} ومتسعة متغيرة، ${M('VT = 400 V')} ، ${M('ω = 10⁴ rad/s')}.`,
+  rows:[['XL','ωL','10⁴ × 0.2','2000 Ω'],['C للرنين','1/(ω XL)','1/(10⁴ × 2000)','5×10⁻⁸ F'],['Ir','VT / R','400 / 500','0.8 A'],['Qf','XL / R','2000 / 500','4'],['XC للتأخر','XL + R','2000 + 500','2500 Ω'],['C الجديدة','1/(ω XC)','1/(10⁴ × 2500)','4×10⁻⁸ F']],
+  gen(){const w=pick([1000,1e4]),XL=pick([1000,2000]),R=pick([500,1000]);return {q:`في دائرة رنين: ${M('XL = '+XL+' Ω')} و ${M('R = '+R+' Ω')} و ${M('ω = '+sci(w)+' rad/s')}. احسب رادة السعة (Ω) التي تجعل الفولطية تتأخر عن التيار بزاوية π/4:`,a:XL+R,u:'Ω'};}}]);
+
+MAPS.quiz($('#quiz'),[
+ ['اختر',`دائرة رنين فيها ${M('R = 500 Ω')} و ${M('VT = 100 V')}، التيار:`,['0.2 A','5 A','0.5 A','2 A'],0,`عند الرنين ${M('Z = R')}، فـ ${M('Ir = 100/500 = 0.2 A')}.`],
+ ['اختر','عند الرنين في دائرة التوالي، الممانعة:',['أعظم ما يمكن','تساوي XL','أقل ما يمكن وتساوي R','صفر'],2,'الرادة المحصلة صفر فتبقى المقاومة فقط.'],
+ ['اختر',`${M('XL = 2000 Ω')} و ${M('R = 500 Ω')} عند الرنين، عامل النوعية:`,['0.25','4','2500','1500'],1,`${M('Qf = 2000/500 = 4')}.`],
+ ['اختر','المطلوب: سعة تجعل الفولطية الكلية تتأخر عن التيار بزاوية π/4. نعوض:',[M('φ = 45°'),M('φ = −45°'),M('φ = 0'),M('φ = 90°')],1,`التأخر يعني زاوية سالبة، و ${M('tan(−45°) = −1')}.`],
+ ['اختر','«ملف مقاومته 500 Ω … فكانت الممانعة الكلية 500 Ω». هذا يعني:',['الدائرة حثية','الدائرة سعوية','الدائرة في رنين','لا معلومات كافية'],2,'Z = R يعني أن الرادة المحصلة صفر، أي رنين.'],
+ ['اختر',`${M('f = 700/22 Hz')}، التردد الزاوي (${M('π = 22/7')}):`,['100 rad/s','200 rad/s','700 rad/s','22 rad/s'],1,`${M('ω = 2 × (22/7) × (700/22) = 200 rad/s')}.`]],$('#score'));
+window.__lesson={show:MAPS.show};
+MAPS.init();
+})();
+</script>
+</body>
+</html>

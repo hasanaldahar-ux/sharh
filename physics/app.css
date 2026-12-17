@@ -1046,3 +1046,7 @@ nav.adm a.on{background:#2E1065;color:#fff;border-color:#F5A623;box-shadow:inset
 .btn.danger{color:#B91C1C;border-color:#B91C1C}.pinok{color:#15803D;font-size:17px}
 .ann{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#FFFBEE;border:1px solid #F5A623;border-inline-start:5px solid #F5A623;color:#2E1065;font-weight:700;text-decoration:none;line-height:1.6}
 [data-theme=dark] .ann{background:#2a2410;color:#FFE7B0}
+
+/* درس الموضوع (نمط الدرس المتصل) */
+.act.lesson{border:2px solid #F5A623;background:linear-gradient(90deg,#FFF8E7,#fff)}
+.hwtp .act.lesson{margin:8px 0}

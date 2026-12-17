@@ -1,0 +1,198 @@
+
+@font-face{font-family:"Cairo";font-weight:200 1000;src:url(../fonts/cairo-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Cairo";font-weight:200 1000;src:url(../fonts/cairo-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:"El Messiri";font-weight:700;src:url(../fonts/messiri-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"El Messiri";font-weight:700;src:url(../fonts/messiri-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--pu0:#2E1065;--pu:#4C1D95;--pu2:#7C3AED;--gold:#F5A623;--gold2:#B45309;--ink:#1E1533;--mute:#5B4E7A;
+  --R:#0F766E;--L:#1D4ED8;--C:#BE185D;--cream:#FFF8E7;--line:#E4DAF7}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Cairo",Tahoma,sans-serif;color:var(--ink);background:#EFEAF8;-webkit-text-size-adjust:100%;line-height:1.8}
+.m{white-space:nowrap;direction:ltr;unicode-bidi:isolate;font-weight:800}
+header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,#2E1065,#7C3AED);color:#fff;border-bottom:4px solid var(--gold);display:flex;align-items:center;gap:10px;padding:8px 12px;box-shadow:0 4px 18px #0004}
+header img{width:44px;height:44px;border-radius:50%;background:#fff;padding:3px}
+header .tt{flex:1;min-width:0}
+header h1{font-family:"El Messiri";font-size:19px;margin:0;line-height:1.35}
+header small{display:block;opacity:.9;font-size:12.5px;line-height:1.4}
+#kback{color:#2E1065;background:#F5A623;border-radius:99px;padding:4px 12px;font-weight:800;text-decoration:none;white-space:nowrap;font-size:14px}
+#tabs{position:sticky;top:var(--hh,64px);z-index:25;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;background:#EFEAF8f0;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex-shrink:0;border:1.5px solid #CFC2EE;background:#fff;color:var(--pu);border-radius:99px;padding:4px 13px;font:800 14px "Cairo";cursor:pointer}
+#tabs button.cur{background:var(--pu);color:#fff;border-color:var(--pu);box-shadow:0 0 0 2px var(--gold)}
+main{max-width:980px;margin:0 auto;padding:14px 10px 80px}
+.wm-logo{position:fixed;left:50%;top:55%;width:280px;transform:translate(-50%,-50%);opacity:.04;pointer-events:none;z-index:0}
+section{display:none;position:relative;z-index:1}
+section.show{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.paper{background:#fff;border-radius:16px;box-shadow:0 10px 30px #2E106518;padding:14px 16px 18px;margin:0 0 16px;border-top:6px solid var(--pu)}
+.band{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-14px -16px 12px;padding:10px 16px;border-radius:12px 12px 0 0;background:linear-gradient(90deg,#2E1065,#6D28D9);color:#fff;border-bottom:3px solid var(--gold)}
+.band b{font-family:"El Messiri";font-size:22px}
+.band span{opacity:.88;font-size:14px}
+.band .no{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2E1065;display:grid;place-items:center;font:800 18px "Cairo";flex-shrink:0}
+h3{font-family:"El Messiri";font-size:19px;color:var(--pu);margin:14px 0 6px;display:inline-block;border-bottom:3px solid var(--gold);line-height:1.5}
+p{margin:6px 0;font-size:16.5px;font-weight:600}
+.lead{font-size:17px;color:var(--mute);font-weight:700}
+.note{background:var(--cream);border:1px solid #F3D7A0;border-radius:12px;padding:8px 12px;margin:10px 0;font-size:15.5px;font-weight:700}
+.trap{background:#FDECF2;border:1px solid #F5B5CB;border-radius:12px;padding:8px 12px;margin:10px 0;font-size:15.5px;font-weight:700}
+.trap:before{content:"⚠️ "}.note:before{content:"💡 "}
+.go{background:#EEF2FF;border:1px dashed #A5B4FC;border-radius:12px;padding:8px 12px;margin:10px 0;font-size:15.5px;font-weight:700}
+.go:before{content:"🚀 للمتميّز: "}
+.grid{display:grid;gap:10px}
+@media(min-width:720px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
+.btn{border:0;border-radius:10px;padding:7px 14px;font:800 15px "Cairo";cursor:pointer;background:var(--pu);color:#fff}
+.btn.gh{background:#fff;color:var(--pu);border:1.5px solid #CFC2EE}
+.btn.gd{background:var(--gold);color:#2E1065}
+
+/* ١ الخريطة */
+.tree{display:flex;flex-direction:column;align-items:center;gap:0;margin:8px 0}
+.node{border-radius:14px;padding:8px 12px;text-align:center;font-weight:800;position:relative}
+.root{background:linear-gradient(135deg,#2E1065,#6D28D9);color:#fff;border:3px solid var(--gold);font-size:17px;max-width:420px}
+.root small{display:block;font-weight:600;opacity:.9;font-size:13px}
+.stem{width:3px;height:18px;background:var(--gold)}
+.common{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 2px}
+.common .lf{background:#FFF4DC;border:1.5px solid var(--gold);border-radius:10px;padding:3px 10px;font-size:14.5px;font-weight:800}
+.bar3{width:calc(100% - 66px);max-width:640px;height:3px;background:var(--gold);position:relative}
+.kids{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:760px}
+.kid{display:flex;flex-direction:column;align-items:center}
+.kid .stem{height:14px}
+.el{width:100%;border:2.5px solid;border-radius:14px;background:#fff;cursor:pointer;padding:6px 4px 8px;font-family:"Cairo";transition:transform .15s}
+.el:active{transform:scale(.97)}
+.el .nm{font-family:"El Messiri";font-size:17px;display:block;line-height:1.3}
+.el svg{width:62px;height:30px;display:block;margin:2px auto}
+.el.R{border-color:var(--R);color:var(--R)}.el.L{border-color:var(--L);color:var(--L)}.el.C{border-color:var(--C);color:var(--C)}
+.el.on{box-shadow:0 0 0 4px #F5A62366}
+.leaves{display:flex;flex-direction:column;gap:5px;margin-top:6px;width:100%}
+.leaf{border-radius:9px;padding:2px 5px;font-size:13px;font-weight:800;text-align:center;background:#F7F4FD;border:1px solid var(--line);line-height:1.55}
+.R .leaf,.kid.R .leaf{background:#E6F6F3}.kid.L .leaf{background:#E8EEFD}.kid.C .leaf{background:#FCE7F0}
+#elcard{margin-top:12px}
+.elc{border:2px solid;border-radius:14px;padding:10px 14px;background:#fff}
+.elc h4{margin:0 0 4px;font-family:"El Messiri";font-size:19px}
+.elc ul{margin:4px 0;padding-inline-start:20px}.elc li{font-size:15.5px;font-weight:700;margin:3px 0}
+
+/* ٢ سلّم المقادير */
+.ladder{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0}
+@media(min-width:720px){.ladder{grid-template-columns:1fr 1fr 1fr}}
+.rung{border-radius:14px;padding:8px 12px;border:2px solid var(--line);background:#fff}
+.rung b{font-family:"El Messiri";font-size:18px;display:block}
+.rung .sym{font-size:20px;color:var(--pu)}
+.rung.i{border-color:#A5B4FC}.rung.mx{border-color:#FCA5A5}.rung.ef{border-color:#86EFAC}
+.wave{width:100%;max-width:640px;display:block;margin:6px auto;background:#FBFAFF;border:1px solid var(--line);border-radius:12px}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-weight:800}
+.ctl input[type=range]{width:min(320px,70vw)}
+.read{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.read span{border-radius:10px;padding:2px 10px;font-weight:800;background:#F4EFFE}
+.mat{border-collapse:collapse;margin:8px auto;font-weight:800;font-size:14.5px}
+.mat td,.mat th{border:1.5px solid var(--line);padding:4px 8px;text-align:center}
+.mat th{background:#F4EFFE;color:var(--pu)}
+.mat .ok{background:#DCFCE7;color:#166534}.mat .no{background:#FEE2E2;color:#991B1B}
+.sq{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.sq>span{background:#FFF4DC;border:1px solid #F3D7A0;border-radius:10px;padding:2px 10px;font-weight:800}
+.conv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:8px 0}
+.conv input{width:110px;font:800 16px "Cairo";padding:4px 8px;border:2px solid #CFC2EE;border-radius:10px;text-align:center;direction:ltr}
+
+/* ٣ شجرة الحل */
+.flow{display:flex;flex-direction:column;align-items:center}
+.ask{width:100%;max-width:640px;border:2px solid #CFC2EE;border-radius:14px;background:#fff;padding:8px 12px;text-align:center}
+.ask .qq{font-family:"El Messiri";font-size:18px;color:var(--pu)}
+.ask .ops{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.ask .ops button{border:1.5px solid #CFC2EE;background:#FBFAFF;color:var(--ink);border-radius:10px;padding:4px 10px;font:800 14.5px "Cairo";cursor:pointer}
+.ask .ops button.sel{background:var(--pu);color:#fff;border-color:var(--pu)}
+.ask.dim{opacity:.45;pointer-events:none}
+.arrow{color:var(--gold);font-size:22px;line-height:1;margin:2px 0}
+#path{width:100%;max-width:640px;margin-top:6px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:start;background:#fff;border:2px solid #86EFAC;border-radius:12px;padding:6px 10px;margin:6px 0;animation:in .3s ease both}
+.step .n{width:28px;height:28px;border-radius:50%;background:#0F766E;color:#fff;display:grid;place-items:center;font-weight:800}
+.step b{display:block}
+.step .f{font-size:17px}
+.step.z{border-color:#F5B5CB}.step.z .n{background:var(--C)}
+
+/* ٤ المقارنة */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;font-weight:700}
+.cmp th,.cmp td{border-bottom:1.5px solid var(--line);padding:6px 4px;text-align:center;vertical-align:middle}
+.cmp th.rh{background:#F4EFFE;color:var(--pu);font-family:"El Messiri";font-size:14.5px;width:20%}
+.cmp thead th{font-family:"El Messiri";font-size:17px;color:#fff;padding:6px 2px}
+.cmp thead th.R{background:var(--R)}.cmp thead th.L{background:var(--L)}.cmp thead th.C{background:var(--C)}
+.cmp svg{width:100%;max-width:120px;height:auto;display:block;margin:0 auto}
+.lab{border:2px solid var(--line);border-radius:14px;padding:10px;margin-top:12px;background:#FBFAFF}
+.lab .rows{display:grid;gap:8px;margin-top:8px}
+.lab .r{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;font-weight:800;font-size:14px}
+.lab .tr{height:22px;background:#EEE;border-radius:99px;overflow:hidden;position:relative}
+.lab .fi{height:100%;border-radius:99px;transition:width .2s}
+.lab .vals{grid-column:2;font-size:13.5px;color:var(--mute);margin-top:-4px}
+.fbig{font:800 20px "Cairo";color:var(--pu);text-align:center}
+
+/* ٥ الأنماط */
+.pat{border:2.5px solid #CFC2EE;border-radius:16px;margin:12px 0;overflow:hidden;background:#fff}
+.pat .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:#F4EFFE;border-bottom:2px solid var(--line)}
+.pat .ph b{font-family:"El Messiri";font-size:19px;color:var(--pu)}
+.pat .cnt{margin-inline-start:auto;background:var(--gold);color:#2E1065;border-radius:99px;padding:0 10px;font-weight:800;font-size:14px}
+.pat .pb{padding:8px 12px 12px}
+.yrs{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.yrs span{background:#F4EFFE;border-radius:8px;padding:0 8px;font-size:13px;font-weight:800;color:var(--pu)}
+.yrs span.sim{background:#F3F4F6;color:#6B7280}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0}
+.chain .c{background:#fff;border:2px solid var(--pu2);border-radius:10px;padding:1px 8px;font-weight:800;font-size:14.5px}
+.chain i{color:var(--gold);font-style:normal;font-weight:800}
+.sol{width:100%;border-collapse:collapse;margin:8px 0;font-size:14.5px;font-weight:700}
+.sol th{background:var(--pu);color:#fff;padding:4px;font-weight:800}
+.sol td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.sol td.res{color:#0F766E;font-weight:800;background:#ECFDF5}
+.try{border:2px dashed var(--gold);border-radius:12px;padding:8px 12px;margin-top:8px;background:#FFFBF0}
+.try .tq{font-weight:800;font-size:15.5px}
+.try .ti{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.try input{width:130px;font:800 16px "Cairo";padding:4px 8px;border:2px solid #CFC2EE;border-radius:10px;text-align:center;direction:ltr}
+.fb{font-weight:800}
+.fb.ok{color:#0F766E}.fb.bad{color:#BE185D}
+
+/* ٦ البطاقة */
+#card{border:3px solid var(--pu);border-radius:18px;overflow:hidden;background:#fff}
+#card .ch{background:linear-gradient(90deg,#2E1065,#7C3AED);color:#fff;padding:8px 14px;border-bottom:4px solid var(--gold);display:flex;align-items:center;gap:10px}
+#card .ch img{width:38px;height:38px;border-radius:50%;background:#fff;padding:2px}
+#card .ch b{font-family:"El Messiri";font-size:20px;flex:1}
+#card .cb{padding:10px 12px}
+.strip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}
+.strip>span{background:#FFF4DC;border:1.5px solid var(--gold);border-radius:10px;padding:1px 10px;font-weight:800;font-size:14.5px}
+.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.c3>div{border:2px solid;border-radius:12px;padding:5px 6px;font-size:13.5px;font-weight:800;line-height:1.65}
+.c3 .h{font-family:"El Messiri";font-size:16px;text-align:center;display:block;margin-bottom:2px}
+.c3 .R{border-color:var(--R);background:#F0FBF8}.c3 .L{border-color:var(--L);background:#F1F5FF}.c3 .C{border-color:var(--C);background:#FFF2F7}
+.c3 .R .h{color:var(--R)}.c3 .L .h{color:var(--L)}.c3 .C .h{color:var(--C)}
+.traps{margin-top:8px;display:grid;gap:4px}
+.traps div{background:#FDECF2;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:800}
+.sig{text-align:center;color:var(--mute);font-size:12.5px;font-weight:700;margin-top:6px}
+
+/* ٧ الاختبار */
+.mq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:10px 0;background:#fff}
+.mq .qt{font-weight:800;font-size:16px}
+.mq .qt .tg{background:var(--pu);color:#fff;border-radius:8px;padding:0 8px;font-size:13px;margin-inline-end:6px}
+.mq .os{display:grid;gap:6px;margin-top:6px}
+@media(min-width:620px){.mq .os{grid-template-columns:1fr 1fr}}
+.mq .os button{text-align:start;border:1.5px solid #CFC2EE;background:#FBFAFF;border-radius:10px;padding:4px 10px;font:700 15px "Cairo";cursor:pointer;color:var(--ink)}
+.mq .os button .lt{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pu);color:#fff;font-weight:800;margin-inline-end:6px;font-size:13px}
+.mq .os button.ok{background:#DCFCE7;border-color:#16A34A}.mq .os button.bad{background:#FEE2E2;border-color:#DC2626}
+.mq .ex{display:none;margin-top:6px}
+.mq.done .ex{display:block}
+.mq .ex .j{display:inline-block;background:var(--gold);color:#2E1065;border-radius:8px;padding:0 8px;font-weight:800;margin-inline-end:6px}
+#score{font-family:"El Messiri";font-size:20px;text-align:center;color:var(--pu)}
+.nav2{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+@media print{header,#tabs,.nav2,.noprint{display:none!important}body{background:#fff}section{display:none!important}#s6{display:block!important}.paper{box-shadow:none}}
+.fpath{width:100%;max-width:640px;margin-top:6px}
+svg.tri{direction:ltr;width:100%;max-width:400px;display:block;margin:4px auto;background:#FBFAFF;border:1px solid var(--line);border-radius:12px}
+.sl{display:grid;grid-template-columns:70px 1fr 64px;gap:8px;align-items:center;font-weight:800;margin:4px 0}
+.sl input{width:100%}
+.sl output{direction:ltr;text-align:center}
+.kpi{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.kpi>span{border-radius:10px;padding:2px 10px;font-weight:800;background:#F4EFFE;font-size:14.5px}
+.kpi>span.big{background:var(--pu);color:#fff}
+.key{background:linear-gradient(90deg,#FFF4DC,#FFFBEF);border:2.5px solid var(--gold);border-radius:14px;padding:8px 12px;margin:10px 0;text-align:center;font-weight:800;font-size:16.5px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.mirror{width:100%;border-collapse:collapse;font-weight:700;font-size:14.5px}
+.mirror th,.mirror td{border:1.5px solid var(--line);padding:6px;text-align:center}
+.mirror thead th{color:#fff;font-family:"El Messiri";font-size:17px}
+.sort{border:2px solid var(--line);border-radius:14px;padding:10px;background:#FBFAFF;text-align:center}
+.sort .ph2{font-size:18px;font-weight:800;min-height:62px;display:grid;place-items:center;padding:6px;background:#fff;border-radius:12px;border:2px dashed #CFC2EE;margin:6px 0}
+.leaf .m{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:480px){.leaf{font-size:12px;padding:2px 3px}.el .nm{font-size:15px}}
+.mirror .m{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:480px){.mirror{font-size:13px}.mirror th,.mirror td{padding:4px 3px}}
+@media(max-width:600px){.sol .m{white-space:normal;overflow-wrap:anywhere}.sol{font-size:13px}.sol td{padding:3px}}
