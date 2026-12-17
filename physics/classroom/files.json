@@ -1,5 +1,5 @@
 {
-"v": "e86eff448c",
+"v": "56a5d4ff38",
 "files": [
 {
 "p": "app.css",
@@ -10,8 +10,8 @@
 {
 "p": "app.js",
 "s": "app.js",
-"h": "2592aa645ab4e54fac47b836fe64ba7d402e6d5a",
-"n": 358234
+"h": "ad54302d2b3768b058ab31bbef557ae4aa83d510",
+"n": 359050
 },
 {
 "p": "api.js",
@@ -158,6 +158,18 @@
 "n": 56694
 },
 {
+"p": "lessons/maps.css",
+"s": "lessons/maps.css",
+"h": "e25ce4e6ce674034522b647af54b7774db3de2b5",
+"n": 16568
+},
+{
+"p": "lessons/maps.js",
+"s": "lessons/maps.js",
+"h": "be0629d0e368d046af452cdde9a3899b6d6634f9",
+"n": 11284
+},
+{
 "p": "lessons/1-1/index.html",
 "s": "lessons/1-1/index.html",
 "h": "d4ee5caed937bdf53296ec6b319e5fc761580d78",
@@ -166,8 +178,32 @@
 {
 "p": "lessons/3-1/index.html",
 "s": "lessons/3-1/index.html",
-"h": "5bbed6f13a7552714f12697c664bb3a1e6b25f15",
-"n": 52740
+"h": "284b36e19cbefbd0643b682eae57aaaf1bcea790",
+"n": 37962
+},
+{
+"p": "lessons/3-2/index.html",
+"s": "lessons/3-2/index.html",
+"h": "2db05d63b140894e9761c0f0be421a48f5531f95",
+"n": 27365
+},
+{
+"p": "lessons/3-3/index.html",
+"s": "lessons/3-3/index.html",
+"h": "72b8247860e92c22a492f59566f2bdcaa27ebd00",
+"n": 21224
+},
+{
+"p": "lessons/3-4/index.html",
+"s": "lessons/3-4/index.html",
+"h": "7e71d7afda7d70df40b79b8394f97758b2fcc168",
+"n": 25024
+},
+{
+"p": "lessons/3-5/index.html",
+"s": "lessons/3-5/index.html",
+"h": "a6000274bbcbfe37483c375e61255c8a0022f2d9",
+"n": 22055
 },
 {
 "p": "config.js",
@@ -190,7 +226,7 @@
 {
 "p": "index.html",
 "s": "classroom/index.html",
-"h": "a2a7d60f0ec525c47e7d486c172674a44e43929f",
+"h": "23691ac5fdfb077634ef797b255e8bdb1f57eb17",
 "n": 2015
 },
 {
@@ -208,7 +244,7 @@
 {
 "p": "classroom-ver.js",
 "s": "classroom/classroom-ver.js",
-"h": "93bf7eab55d896a0ca0c825cfc1892cf327c44cf",
+"h": "d9aab46050a606d2e9b4d54b324c914c371aa71a",
 "n": 120
 }
 ]

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خرائط الموضوع: دائرة الاهتزاز الكهرومغناطيسي L-C · كنز الفيزياء</title>
+<link rel="stylesheet" href="../maps.css">
+<style>
+#lc{width:100%;max-width:560px;display:block;margin:6px auto;direction:ltr;background:#FBFAFF;border:1px solid var(--line);border-radius:14px}
+.stg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.stg button{border:1.5px solid #CFC2EE;background:#fff;border-radius:10px;padding:4px 2px;font:800 13px "Cairo";cursor:pointer;color:var(--pu)}
+.stg button.on{background:var(--pu);color:#fff}
+</style>
+</head>
+<body>
+<img class="wm-logo" src="../../dahr-256.png" alt="">
+<header>
+  <img src="../../dahr-256.png" alt="">
+  <a id="kback" href="../../#/hwpath/3" title="العودة إلى كنز الفيزياء">→ الكنز</a>
+  <div class="tt"><h1>خرائط الموضوع: دائرة الاهتزاز <span class="m">L-C</span></h1><small>أ. عبد الحسن الدهر · الفصل الثالث · الموضوع الثالث · كنز الفيزياء</small></div>
+</header>
+<nav id="tabs"></nav>
+<main>
+
+<section data-t="🗺️ الخريطة">
+<div class="paper">
+  <div class="band"><span class="no">١</span><b>البندول الكهربائي</b><span>متسعة مشحونة وملف، بلا مصدر</span></div>
+  <p class="lead">نشحن متسعة ثم نصلها بملف. تفرغ المتسعة عبر الملف، ثم يعيد الملف شحنها بالاتجاه المعاكس، وهكذا. الطاقة تتأرجح بينهما، فيتولد تيار متناوب من تلقاء نفسه بتردد خاص اسمه التردد الطبيعي. على هذه الفكرة يعمل الراديو والمذبذب.</p>
+  <div class="tree">
+    <div class="node root">دائرة الاهتزاز الكهرومغناطيسي<small>متسعة <span class="m">C</span> + محث <span class="m">L</span></small></div>
+    <div class="stem"></div><div class="bar3"></div>
+    <div class="kids">
+      <div class="kid R"><div class="stem"></div>
+        <button class="el R" data-el="f"><span class="nm">التردد الطبيعي</span><svg viewBox="0 0 62 30"><path d="M2 15c6-14 10-14 15 0s9 14 15 0 9-14 15 0 9 14 13 0" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+        <div class="leaves"><span class="leaf"><span class="m">fr = 1/(2π√(LC))</span></span><span class="leaf"><span class="m">ωr = 1/√(LC)</span></span><span class="leaf"><span class="m">ωr = 2πfr</span></span></div>
+      </div>
+      <div class="kid L"><div class="stem"></div>
+        <button class="el L" data-el="E"><span class="nm">الطاقة</span><svg viewBox="0 0 62 30"><path d="M8 26V10M22 26V4M40 26V16M54 26V8" stroke="currentColor" stroke-width="5"/></svg></button>
+        <div class="leaves"><span class="leaf">في المتسعة: <span class="m">½Q²/C</span></span><span class="leaf">في المحث: <span class="m">½LI²</span></span><span class="leaf">المجموع ثابت</span></div>
+      </div>
+      <div class="kid C"><div class="stem"></div>
+        <button class="el C" data-el="p"><span class="nm">التشبيه</span><svg viewBox="0 0 62 30"><path d="M31 2L18 22" stroke="currentColor" stroke-width="2.4"/><circle cx="17" cy="24" r="5" fill="currentColor"/><path d="M31 2v24" stroke="currentColor" stroke-dasharray="3 3"/></svg></button>
+        <div class="leaves"><span class="leaf">المتسعة = أعلى نقطة</span><span class="leaf">المحث = أسفل نقطة</span><span class="leaf">L أو C أكبر = أبطأ</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="key">🔑 كلما كبرت <span class="m">L</span> أو <span class="m">C</span> قلّ التردد، والتردد يتناسب عكسياً مع <span class="m">√(LC)</span>.</div>
+  <div id="elcard"><div class="note">اضغط أي غصن لترى بطاقته.</div></div>
+</div>
+</section>
+
+<section data-t="🔄 دورة الاهتزاز">
+<div class="paper">
+  <div class="band"><span class="no">٢</span><b>شاهد الطاقة تتأرجح</b><span>أربع مراحل في كل دورة</span></div>
+  <svg id="lc" viewBox="0 0 560 300"></svg>
+  <div class="ctl"><button class="btn" id="play">⏸ إيقاف</button><input id="th" type="range" min="0" max="360" value="0"></div>
+  <div class="stg" id="stg"><button data-a="0">١ شحنة عظمى</button><button data-a="90">٢ تيار أعظم</button><button data-a="180">٣ شحنة معكوسة</button><button data-a="270">٤ تيار معكوس</button></div>
+  <div class="note" id="lcmsg"></div>
+</div>
+</section>
+
+<section data-t="🌳 شجرة الحل">
+<div class="paper">
+  <div class="band"><span class="no">٣</span><b>شجرة الحل</b><span>مسائل قصيرة، والخطأ في π والأسس</span></div>
+  <div id="flow"></div>
+  <h3>الجذر بلا خوف</h3>
+  <div class="sq"><span><span class="m">√(25/π²) = 5/π</span></span><span><span class="m">√(10⁻⁸) = 10⁻⁴</span></span><span><span class="m">10⁻⁹ = 10 × 10⁻¹⁰</span></span><span><span class="m">10⁻⁷ = 10 × 10⁻⁸</span></span></div>
+  <div class="trap">اجعل أس العشرة زوجياً قبل الجذر، ولا تعوّض π = 3.14 قبل أن تختصر π² تحت الجذر مع 2π.</div>
+</div>
+</section>
+
+<section data-t="⚖️ ماذا يحدث لو؟">
+<div class="paper">
+  <div class="band"><span class="no">٤</span><b>ماذا يحدث للتردد لو…؟</b><span>أسئلة النسبة في دقيقة</span></div>
+  <p>التردد يتناسب عكسياً مع <span class="m">√(LC)</span>. حرّك المضاعفات وراقب التردد الجديد بالنسبة إلى القديم:</p>
+  <div class="sl"><span style="color:var(--L)">L ×</span><input id="kL" type="range" min="0" max="6" value="2"><output id="oL"></output></div>
+  <div class="sl"><span style="color:var(--C)">C ×</span><input id="kC" type="range" min="0" max="6" value="4"><output id="oC"></output></div>
+  <div class="fbig" id="ratio"></div>
+  <table class="cmp" style="margin-top:10px">
+    <thead><tr><th class="R">البندول</th><th class="L">دائرة L-C</th></tr></thead>
+    <tbody><tr><td>أعلى نقطة: طاقة كامنة عظمى، والسرعة صفر</td><td>شحنة المتسعة عظمى، والتيار صفر</td></tr>
+    <tr><td>أسفل نقطة: طاقة حركية عظمى</td><td>التيار أعظم، والطاقة كلها في المحث</td></tr>
+    <tr><td>الخيط الأطول يتأرجح أبطأ</td><td>L أو C الأكبر يعطي تردداً أقل</td></tr>
+    <tr><td>الاحتكاك يوقفه تدريجياً</td><td>مقاومة الأسلاك تخمد الاهتزاز تدريجياً</td></tr></tbody></table>
+  <div class="go">هذا التردد الطبيعي هو نفسه التردد الرنيني في الموضوع الرابع: إذا وصلنا مصدراً بتردد يساوي التردد الطبيعي للدائرة، حصل الرنين.</div>
+</div>
+</section>
+
+<section data-t="🎯 أنماط الوزاري">
+<div class="paper">
+  <div class="band"><span class="no">٥</span><b>النمط الوزاري</b><span>مسألة واحدة تتكرر بأرقام مختلفة</span></div>
+  <div id="pats"></div>
+</div>
+</section>
+
+<section data-t="📌 بطاقة الخلاصة">
+<div class="paper">
+  <div class="band"><span class="no">٦</span><b>بطاقة الخلاصة</b><span>الموضوع كله في بطاقة واحدة</span></div>
+  <div id="card">
+    <div class="ch"><img src="../../dahr-256.png" alt=""><b>دائرة الاهتزاز <span class="m">L-C</span></b><span>الفصل الثالث · ٣</span></div>
+    <div class="cb">
+      <div class="strip"><span><span class="m">fr = 1 / (2π√(LC))</span></span><span><span class="m">ωr = 1/√(LC) = 2πfr</span></span></div>
+      <div class="c3">
+        <div class="R"><span class="h">التردد</span>عكسياً مع <span class="m">√(LC)</span><br>L أو C × 4 ← التردد ÷ 2<br>بوحدة Hz، و ω بوحدة rad/s</div>
+        <div class="L"><span class="h">الطاقة</span>متسعة: <span class="m">½Q²/C</span><br>محث: <span class="m">½LI²</span><br>إحداهما عظمى والأخرى صفر</div>
+        <div class="C"><span class="h">المراحل</span>شحنة عظمى ← تيار أعظم ← شحنة معكوسة ← تيار معكوس</div>
+      </div>
+      <div class="traps">
+        <div>⚠️ حوّل <span class="m">μF ×10⁻⁶</span> و <span class="m">mH ×10⁻³</span> قبل التعويض.</div>
+        <div>⚠️ القيم بدلالة π: اترك π، فتخرج π من الجذر وتختصر مع 2π.</div>
+        <div>⚠️ اجعل أس العشرة زوجياً قبل الجذر.</div>
+      </div>
+      <div class="sig">© أ. عبد الحسن الدهر · كنز الفيزياء</div>
+    </div>
+  </div>
+  <div class="nav2 noprint" style="justify-content:center"><button class="btn gd" onclick="print()">🖨️ اطبع البطاقة أو احفظها PDF</button></div>
+</div>
+</section>
+
+<section data-t="✅ اختبر نفسك">
+<div class="paper">
+  <div class="band"><span class="no">٧</span><b>اختبر نفسك</b><span>ستة أسئلة، وبعد كل جواب سببه</span></div>
+  <div id="quiz"></div><div id="score"></div>
+</div>
+</section>
+
+<div class="nav2"><button class="btn gh" id="prev">→ السابق</button><button class="btn" id="next">التالي ←</button></div>
+</main>
+<script src="../maps.js"></script>
+<script>
+(function(){
+const {$, $$, M, pick, sci} = MAPS;
+MAPS.cards({
+ f:{n:'التردد الطبيعي',c:'var(--R)',li:[`${M('fr = 1 / (2π √(L C))')} و ${M('ωr = 1 / √(L C)')} و ${M('ωr = 2π fr')}.`,'L بالهنري و C بالفاراد.','هو تردد الاهتزاز الحر للدائرة، ولا يعتمد على مقدار الشحنة الأولى.'],w:'يأتي في الوزاري: «احسب التردد الطبيعي والتردد الزاوي الطبيعي» والقيم بدلالة π.'},
+ E:{n:'الطاقة المختزنة',c:'var(--L)',li:[`في المجال الكهربائي للمتسعة ${M('PE = ½ Q² / C')}.`,`في المجال المغناطيسي للمحث ${M('PE = ½ L I²')}.`,'عندما تكون إحداهما عظمى تكون الأخرى صفراً، ومجموعهما ثابت إذا أهملنا المقاومة.'],w:'سؤال اختيار شائع: عندما تكون شحنة المتسعة عظمى، الطاقة المغناطيسية صفر.'},
+ p:{n:'تشبيه البندول',c:'var(--C)',li:['المتسعة المشحونة تشبه البندول في أعلى نقطة: طاقة مختزنة وسرعة صفر.','عند فراغ المتسعة يكون التيار أعظم، مثل البندول في أسفل نقطة.','الحث الذاتي يُبقي التيار مستمراً فيشحن المتسعة بالاتجاه المعاكس، كما يتجاوز البندول أسفل نقطة بقصوره الذاتي.']}});
+
+/* دورة الاهتزاز */
+let th=0,run=true;const svg=$('#lc');
+function drawLC(){const a=th*Math.PI/180,q=Math.cos(a),i=-Math.sin(a),UE=q*q,UB=i*i;
+  const n=Math.round(Math.abs(q)*5),top=q>=0?'+':'−',bot=q>=0?'−':'+';
+  let ch='';for(let k=0;k<n;k++){ch+=`<text x="${88+k*16}" y="88" font-size="22" font-weight="800" fill="#DC2626">${top}</text><text x="${88+k*16}" y="154" font-size="22" font-weight="800" fill="#2563EB">${bot}</text>`;}
+  const ar=Math.abs(i)>0.08?`<path d="${i>0?'M300 40 L360 40':'M360 40 L300 40'}" stroke="#F59E0B" stroke-width="${2+Math.abs(i)*5}" marker-end="url(#arr)"/><text x="330" y="28" text-anchor="middle" font-size="15" font-weight="800" fill="#B45309">I</text>`:'';
+  const pa=30*q*Math.PI/180;
+  svg.innerHTML=`<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F59E0B"/></marker></defs>
+  <path d="M120 96V40H420V80M120 132V200H420V150" fill="none" stroke="#6B7280" stroke-width="3"/>
+  <line x1="70" y1="96" x2="170" y2="96" stroke="#BE185D" stroke-width="6"/><line x1="70" y1="132" x2="170" y2="132" stroke="#BE185D" stroke-width="6"/>${ch}
+  <path d="M420 80c22 0 22 10 0 10c22 0 22 10 0 10c22 0 22 10 0 10c22 0 22 10 0 10c22 0 22 10 0 10c22 0 22 10 0 10c22 0 22 10 0 10v0" fill="none" stroke="#1D4ED8" stroke-width="4"/>
+  <ellipse cx="430" cy="120" rx="${10+UB*34}" ry="${8+UB*28}" fill="#1D4ED8" opacity="${UB*0.18}"/>
+  <rect x="78" y="100" width="84" height="28" fill="#BE185D" opacity="${UE*0.16}"/>
+  ${ar}
+  <text x="120" y="230" text-anchor="middle" font-size="15" font-weight="800" fill="#BE185D">C</text><text x="440" y="230" text-anchor="middle" font-size="15" font-weight="800" fill="#1D4ED8">L</text>
+  <g transform="translate(250 250)"><rect x="${-UE*110}" y="-6" width="${UE*110}" height="16" fill="#BE185D"/><rect x="0" y="-6" width="${UB*110}" height="16" fill="#1D4ED8"/><line x1="0" y1="-12" x2="0" y2="16" stroke="#111"/>
+  <text x="-60" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#BE185D">طاقة المتسعة</text><text x="60" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8">طاقة المحث</text></g>
+  <g transform="translate(510 60)"><line x1="-20" y1="0" x2="20" y2="0" stroke="#6B7280" stroke-width="3"/><line x1="0" y1="0" x2="${70*Math.sin(pa)}" y2="${70*Math.cos(pa)}" stroke="#374151" stroke-width="2"/><circle cx="${70*Math.sin(pa)}" cy="${70*Math.cos(pa)}" r="9" fill="#7C3AED"/></g>`;
+  const st=[[0,'١ المتسعة مشحونة بشحنة عظمى، والتيار صفر. الطاقة كلها كهربائية في المتسعة، مثل البندول في أعلى نقطة.'],[90,'٢ فرغت المتسعة تماماً، والتيار أعظم. الطاقة كلها مغناطيسية في المحث، مثل البندول في أسفل نقطة.'],[180,'٣ الحث الذاتي أبقى التيار مستمراً فشحن المتسعة بالاتجاه المعاكس. الطاقة عادت كهربائية.'],[270,'٤ تفرغ المتسعة من جديد بالاتجاه المعاكس، والتيار أعظم معكوساً، ثم تعود الدورة.']];
+  const near=st.reduce((b,s)=>Math.abs(((th-s[0]+540)%360)-180)>Math.abs(((th-b[0]+540)%360)-180)?s:b);
+  $('#lcmsg').innerHTML=Math.abs(((th-near[0]+540)%360)-180)>160?near[1]:'بين مرحلتين: الطاقة مقسومة بين المتسعة والمحث، ومجموعها ثابت.';
+  $$('#stg button').forEach(b=>b.classList.toggle('on',+b.dataset.a===near[0]&&Math.abs(((th-near[0]+540)%360)-180)>160));
+  $('#th').value=th;}
+let last=0;function tick(t){if(run&&$('#lc').closest('section').classList.contains('show')){if(last)th=(th+(t-last)*0.045)%360;}last=t;drawLC();requestAnimationFrame(tick);}
+$('#play').onclick=()=>{run=!run;$('#play').textContent=run?'⏸ إيقاف':'▶ تشغيل';};
+$('#th').oninput=()=>{run=false;$('#play').textContent='▶ تشغيل';th=+$('#th').value;};
+$$('#stg button').forEach(b=>b.onclick=()=>{run=false;$('#play').textContent='▶ تشغيل';th=+b.dataset.a;});
+requestAnimationFrame(tick);
+
+/* شجرة الحل */
+MAPS.flow($('#flow'),[
+ {id:'g',q:'ما المعطى؟',ops:[['LC','L و C معاً'],['fr','التردد مع أحدهما']]},
+ {id:'p',q:'كيف أُعطيت القيم؟',ops:[['pi','بدلالة π مثل (50/π) μF'],['n','أرقام عادية']]},
+ {id:'r',q:'ما المطلوب؟',ops:(st)=>st.g==='LC'?[['f','التردد الطبيعي'],['w','التردد الزاوي الطبيعي']]:[['x','العنصر المجهول (L أو C)']]}],
+ (st)=>{const S=[],a=(t,f,z)=>S.push({t,f,z});
+  a('التحويلات',M('μF × 10⁻⁶ → F')+' و '+M('mH × 10⁻³ → H'));
+  if(st.g==='LC'){a('حاصل الضرب أولاً',M('L C')+(st.p==='pi'?'، وتظهر π² فتخرج π من الجذر':'')+'.');a('الجذر','اجعل أس العشرة زوجياً ثم خذ '+M('√(L C)')+'.');
+    a('التردد الطبيعي',M('fr = 1 / (2π √(L C))')+(st.p==='pi'?'، و π التي خرجت من الجذر تختصر مع 2π.':'.'));
+    if(st.r==='w')a('التردد الزاوي',M('ωr = 2π fr = 1/√(L C)')+'، اكتبه بدلالة π ثم قيمته التقريبية.');}
+  else{a('ربّع القانون',M('fr² = 1 / (4π² L C)')+' أو '+M('ωr² = 1 / (L C)'));a('العنصر المجهول',M('C = 1 / (4π² fr² L)')+' أو '+M('L = 1 / (ωr² C)'));}
+  return S;});
+
+/* ماذا يحدث لو */
+const K=[1/4,1/2,1,2,3,4,9],KT=['¼','½','1','2','3','4','9'];
+function ratio(){const a=K[+$('#kL').value],b=K[+$('#kC').value];$('#oL').textContent='× '+KT[+$('#kL').value];$('#oC').textContent='× '+KT[+$('#kC').value];
+  const r=1/Math.sqrt(a*b);$('#ratio').innerHTML='التردد الجديد = '+M(sci(r)+' × fr')+(r>1?' (يزداد)':r<1?' (يقل)':' (لا يتغير)');}
+$('#kL').oninput=ratio;$('#kC').oninput=ratio;ratio();
+
+MAPS.patterns($('#pats'),[
+ {t:'النمط: احسب التردد الطبيعي والتردد الزاوي',n:3,
+  fp:'«دائرة اهتزاز كهرومغناطيسي تتألف من متسعة سعتها (n/π μF) ومحث معامل حثه (m/π mH). احسب التردد الطبيعي والتردد الزاوي الطبيعي».',
+  ch:['حوّل الوحدات','L C','√(L C)','fr = 1/(2π√(LC))','ωr = 2πfr'],
+  tr:'لا تعوّض π مبكراً: π² تحت الجذر تخرج π وتختصر مع 2π. واجعل أس العشرة زوجياً قبل الجذر.',
+  y:['2013 ت','2015 د1','2022 ت تط'],
+  q:`مسألة الكتاب ٢ (وزاري 2013 ت و 2022 ت تط): ${M('C = (50/π) μF')} ، ${M('L = (5/π) mH')}.`,
+  rows:[['L C','(50/π)×10⁻⁶ × (5/π)×10⁻³','','(25/π²)×10⁻⁸'],['√(LC)','√(L C)','','(5/π)×10⁻⁴ s'],['fr','1/(2π√(LC))','1 / (2π × (5/π)×10⁻⁴)','1000 Hz'],['ωr','2π fr','2π × 1000','2000π ≈ 6280 rad/s']],
+  gen(){const [a,b,f]=pick([[50,5,1000],[100,10,500],[20,2,2500],[40,4,1250]]);return {q:`متسعة ${M('('+a+'/π) μF')} ومحث ${M('('+b+'/π) mH')}. احسب التردد الطبيعي بالهرتز:`,a:f,u:'Hz'};}},
+ {t:'نمط تدريبي: أسئلة النسبة',n:0,
+  fp:'«ماذا يحدث للتردد الطبيعي إذا زادت سعة المتسعة إلى أربعة أمثالها؟» أو «… إذا ضوعف L و C معاً؟».',
+  ch:['fr ∝ 1/√(LC)','اضرب المضاعفات','خذ الجذر','اقلب'],
+  tr:'المضاعف يدخل تحت الجذر: C × 4 يجعل التردد نصفاً، وليس ربعاً.',
+  q:'سؤال: ضوعف معامل الحث وضوعفت السعة معاً.',
+  rows:[['حاصل الضرب','L C','2 × 2','4 أمثاله'],['الجذر','√(LC)','√4','مثلاه'],['التردد','fr ∝ 1/√(LC)','1/2','نصف التردد الأصلي']],
+  gen(){const [a,b]=pick([[4,1],[1,9],[2,2],[1,4],[9,1]]);return {q:`زاد ${M('L')} إلى ${a} أمثاله و ${M('C')} إلى ${b} أمثالها. التردد الجديد كم مرة من القديم؟ (اكتب الكسر عدداً عشرياً)`,a:1/Math.sqrt(a*b),u:'× fr'};}}]);
+
+MAPS.quiz($('#quiz'),[
+ ['اختر','في دائرة L-C، عندما تكون شحنة المتسعة عظمى فإن الطاقة المغناطيسية في المحث:',['عظمى','صفر','نصف العظمى','تساوي الكهربائية'],1,'الطاقة كلها في المتسعة، والتيار لحظتها صفر.'],
+ ['اختر','إذا زادت سعة المتسعة في دائرة L-C فإن التردد الطبيعي:',['يزداد','يقل','لا يتغير','يتضاعف دائماً'],1,`${M('fr')} يتناسب عكسياً مع ${M('√(L C)')}.`],
+ ['اختر',`${M('√(L C)')} إذا كان ${M('L C = (25/π²)×10⁻⁸')}:`,[M('(5/π)×10⁻⁴'),M('(25/π)×10⁻⁴'),M('5π×10⁻⁴'),M('(5/π)×10⁻⁸')],0,'جذر 25 هو 5، وجذر π² هو π، وجذر 10⁻⁸ هو 10⁻⁴.'],
+ ['اختر','إذا زادت السعة إلى أربعة أمثالها، فالتردد الطبيعي يصبح:',['أربعة أمثاله','ربعه','نصفه','مثليه'],2,`${M('fr ∝ 1/√C')} و ${M('√4 = 2')}.`],
+ ['اختر','لحظة فراغ المتسعة تماماً في دائرة الاهتزاز يكون التيار:',['صفراً','أعظم ما يمكن','نصف العظمى','معكوس الاتجاه فوراً'],1,'الطاقة كلها انتقلت إلى المحث، فالتيار أعظم.'],
+ ['اختر','وحدة التردد الزاوي الطبيعي:',['Hz','rad/s','s','H']].concat([1,'التردد بالهرتز، والتردد الزاوي بالراديان لكل ثانية.'])],$('#score'));
+window.__lesson={show:MAPS.show};
+MAPS.init();
+})();
+</script>
+</body>
+</html>

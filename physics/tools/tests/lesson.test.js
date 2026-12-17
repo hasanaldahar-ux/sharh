@@ -63,3 +63,30 @@ uitest('خرائط الموضوع (الفصل الثالث، الموضوع ال
   assert.strictEqual(await overflow(p2), null);
   assert.deepStrictEqual([...pg.errors, ...p2.errors], []);
 });
+
+uitest('خرائط الموضوع: مواضيع الفصل الثالث الخمسة لها أزرار، وكل صفحة تعمل (الأقسام، شجرة الحل، الأنماط، الاختبار) بلا أخطاء ولا خروج عن الشاشة', async (env) => {
+  const pg = await env.page();
+  await pg.go('#/hwpath/3'); await pg.waitForSelector('.hwtp');
+  assert.deepStrictEqual(await pg.$$eval('.hwtp a.lesson', (l) => l.map((a) => a.getAttribute('href'))), [1, 2, 3, 4, 5].map((n) => `lessons/3-${n}/`));
+  for (const n of [2, 3, 4, 5]) {
+    const p = await env.page();
+    await p.goto(env.base + `lessons/3-${n}/`); await p.waitForSelector('#tabs button');
+    const tabs = await p.$$eval('#tabs button', (l) => l.map((b) => b.textContent));
+    assert.ok(tabs.length >= 6, 'أقسام ' + n);
+    assert.strictEqual(await p.getAttribute('#kback', 'href'), '../../#/hwpath/3');
+    const fi = tabs.findIndex((t) => t.includes('شجرة الحل')); await p.click(`#tabs button >> nth=${fi}`);
+    const asks = await p.$$('section.show .ask');
+    for (const a of asks) { const b = await a.$('.ops button'); await b.click(); }
+    assert.ok((await p.$$('section.show .fpath .step')).length >= 2, 'خطوات الحل ' + n);
+    const pi = tabs.findIndex((t) => t.includes('أنماط')); await p.click(`#tabs button >> nth=${pi}`);
+    assert.ok((await p.$$('.pat')).length >= 1);
+    const ok = await p.evaluate(() => [...document.querySelectorAll('.try')].length);
+    assert.ok(ok >= 1);
+    await p.click(`#tabs button >> nth=${tabs.length - 1}`);
+    const nq = await p.$$eval('.mq', (l) => l.length);
+    for (let i = 0; i < nq; i++) await p.click(`.mq >> nth=${i} >> button >> nth=0`);
+    assert.match(norm(await p.textContent('#score')), new RegExp(`من ${nq}`));
+    for (let i = 0; i < tabs.length; i++) { await p.click(`#tabs button >> nth=${i}`); assert.strictEqual(await overflow(p), null, `القسم ${i + 1} في الموضوع ${n}`); }
+    assert.deepStrictEqual(p.errors, [], 'أخطاء ' + n);
+  }
+});

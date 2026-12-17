@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خرائط الموضوع: دائرة R-L-C المتوازية · كنز الفيزياء</title>
+<link rel="stylesheet" href="../maps.css">
+</head>
+<body>
+<img class="wm-logo" src="../../dahr-256.png" alt="">
+<header>
+  <img src="../../dahr-256.png" alt="">
+  <a id="kback" href="../../#/hwpath/3" title="العودة إلى كنز الفيزياء">→ الكنز</a>
+  <div class="tt"><h1>خرائط الموضوع: دائرة <span class="m">R-L-C</span> المتوازية</h1><small>أ. عبد الحسن الدهر · الفصل الثالث · الموضوع الخامس · كنز الفيزياء</small></div>
+</header>
+<nav id="tabs"></nav>
+<main>
+
+<section data-t="🗺️ الخريطة">
+<div class="paper">
+  <div class="band"><span class="no">١</span><b>التوازي: الفولطية واحدة، والتيار يتوزّع</b><span>آخر موضوع في الفصل</span></div>
+  <p class="lead">كل شيء ينقلب عن التوالي: هناك كان التيار واحداً وتتوزع الفولطية، وهنا الفولطية واحدة ويتوزع التيار. وما فعلناه بالفولطيات نفعله الآن بالتيارات.</p>
+  <div class="tree">
+    <div class="node root">R و L و C على التوازي مع مصدر متناوب<small>الفولطية واحدة: <span class="m">VT = VR = VL = VC</span></small></div>
+    <div class="stem"></div>
+    <div class="common"><span class="lf">تيار المتسعة وتيار المحث متعاكسان دائماً، فنطرحهما</span></div>
+    <div class="stem"></div><div class="bar3"></div>
+    <div class="kids">
+      <div class="kid R"><div class="stem"></div>
+        <button class="el R" data-el="b"><span class="nm">تيارات الفروع</span><svg viewBox="0 0 62 30"><path d="M4 15h10M14 4v22M14 4h40M14 15h40M14 26h40" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+        <div class="leaves"><span class="leaf"><span class="m">IR = V/R</span></span><span class="leaf"><span class="m">IL = V/XL</span></span><span class="leaf"><span class="m">IC = V/XC</span></span></div>
+      </div>
+      <div class="kid L"><div class="stem"></div>
+        <button class="el L" data-el="t"><span class="nm">مثلث التيارات</span><svg viewBox="0 0 62 30"><path d="M6 26h44v-20z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></button>
+        <div class="leaves"><span class="leaf">أفقي: <span class="m">IR</span></span><span class="leaf">عمودي: <span class="m">IC − IL</span></span><span class="leaf">وتر: <span class="m">IT</span></span><span class="leaf"><span class="m">IT² = IR² + (IC−IL)²</span></span></div>
+      </div>
+      <div class="kid C"><div class="stem"></div>
+        <button class="el C" data-el="z"><span class="nm">الممانعة والقدرة</span><svg viewBox="0 0 62 30"><path d="M34 2L18 17h11l-5 11 18-17H31z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></button>
+        <div class="leaves"><span class="leaf"><span class="m">Z = VT/IT</span></span><span class="leaf"><span class="m">pf = IR/IT = Z/R</span></span><span class="leaf"><span class="m">Preal = IR VT</span></span><span class="leaf"><span class="m">Papp = IT VT</span></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="key">🔑 ابدأ دائماً بالفولطية: هي نفسها على كل فرع. وإن لم تُعطَ فاستخرجها من القدرة: <span class="m">Preal = V² / R</span>.</div>
+  <div id="elcard"><div class="note">اضغط أي غصن لترى بطاقته.</div></div>
+</div>
+</section>
+
+<section data-t="🪞 المرآة">
+<div class="paper">
+  <div class="band"><span class="no">٢</span><b>المرآة: التوالي مقابل التوازي</b><span>جدول يحفظ لك الموضوعين معاً</span></div>
+  <div style="overflow-x:auto"><table class="mirror">
+    <thead><tr><th style="background:#6D28D9"></th><th style="background:var(--L)">التوالي</th><th style="background:var(--C)">التوازي</th></tr></thead>
+    <tbody>
+    <tr><th>الثابت</th><td>التيار واحد</td><td>الفولطية واحدة</td></tr>
+    <tr><th>الموزَّع</th><td>الفولطية</td><td>التيار</td></tr>
+    <tr><th>المثلث</th><td><span class="m">VT² = VR² + (VL−VC)²</span></td><td><span class="m">IT² = IR² + (IC−IL)²</span></td></tr>
+    <tr><th>الزاوية</th><td><span class="m">tanφ = (XL−XC)/R</span></td><td><span class="m">tanφ = (IC−IL)/IR</span></td></tr>
+    <tr><th>عامل القدرة</th><td><span class="m">pf = R/Z</span></td><td><span class="m">pf = Z/R</span></td></tr>
+    <tr><th>الممانعة</th><td>أكبر من R</td><td>أصغر من R</td></tr>
+    <tr><th>خواص حثية</th><td><span class="m">XL > XC</span></td><td><span class="m">XL < XC</span>، أي <span class="m">IL > IC</span></td></tr>
+    <tr><th>خواص سعوية</th><td><span class="m">XC > XL</span></td><td><span class="m">XC < XL</span>، أي <span class="m">IC > IL</span></td></tr>
+    <tr><th>φ موجبة تعني</th><td>حثية: الفولطية تتقدم على التيار</td><td>سعوية: التيار الرئيس يتقدم على الفولطية</td></tr>
+    </tbody></table></div>
+  <div class="trap">الفخ الأكبر: في التوازي الخواص الحثية تعني <span class="m">XL < XC</span>، عكس التوالي. السبب أن تيار الفرع يتناسب عكسياً مع رادته، فالرادة الأصغر تمرّر تياراً أكبر ويسيطر فرعها.</div>
+  <div class="note">التيار الرئيس لا يساوي مجموع تيارات الفروع: في مثال الكتاب الفروع 3 و 12 و 8، والتيار الرئيس 5 A فقط.</div>
+</div>
+</section>
+
+<section data-t="📐 مثلث التيارات الحي">
+<div class="paper">
+  <div class="band"><span class="no">٣</span><b>مثلث التيارات الحي</b><span>حرّك القيم وراقب الفروع</span></div>
+  <div class="presets"><button class="btn gh" data-pre="80,20,30,240">مثال الكتاب ٧</button><button class="btn gh" data-pre="120,40,32,480">مسألة الكتاب ٩</button><button class="btn gh" data-pre="60,40,40,240">تيارا L و C متساويان</button></div>
+  <div class="sl"><span style="color:var(--R)">R</span><input id="iR" type="range" min="10" max="300" step="5" value="80"><output id="oR"></output></div>
+  <div class="sl"><span style="color:var(--L)">XL</span><input id="iL" type="range" min="5" max="200" step="1" value="20"><output id="oL"></output></div>
+  <div class="sl"><span style="color:var(--C)">XC</span><input id="iC" type="range" min="5" max="200" step="1" value="30"><output id="oC"></output></div>
+  <div class="sl"><span>V</span><input id="iV" type="range" min="20" max="500" step="10" value="240"><output id="oV"></output></div>
+  <svg class="tri" id="ti"></svg>
+  <div class="kpi" id="kp"></div>
+  <div class="note" id="kmsg"></div>
+</div>
+</section>
+
+<section data-t="🌳 شجرة الحل">
+<div class="paper">
+  <div class="band"><span class="no">٤</span><b>شجرة الحل</b><span>ابدأ من الفولطية دائماً</span></div>
+  <div id="flow"></div>
+</div>
+</section>
+
+<section data-t="🎯 أنماط الوزاري">
+<div class="paper">
+  <div class="band"><span class="no">٥</span><b>ثلاثة أنماط</b><span>كل مسائل التوازي الوزارية منذ 2002</span></div>
+  <div id="pats"></div>
+</div>
+</section>
+
+<section data-t="📌 بطاقة الخلاصة">
+<div class="paper">
+  <div class="band"><span class="no">٦</span><b>بطاقة الخلاصة</b><span>الموضوع كله في بطاقة واحدة</span></div>
+  <div id="card">
+    <div class="ch"><img src="../../dahr-256.png" alt=""><b>دائرة <span class="m">R-L-C</span> المتوازية</b><span>الفصل الثالث · ٥</span></div>
+    <div class="cb">
+      <div class="strip"><span>الفولطية واحدة</span><span><span class="m">Z = VT / IT</span></span><span><span class="m">pf = IR/IT = Z/R</span></span></div>
+      <div class="c3">
+        <div class="R"><span class="h">الفروع</span><span class="m">IR = V/R</span><br><span class="m">IL = V/XL</span><br><span class="m">IC = V/XC</span><br><span class="m">XL = 2πfL</span></div>
+        <div class="L"><span class="h">المثلث</span><span class="m">IT² = IR² + (IC−IL)²</span><br><span class="m">tanφ = (IC−IL)/IR</span><br>موجبة سعوية، سالبة حثية</div>
+        <div class="C"><span class="h">القدرة</span><span class="m">Preal = IR VT = IR²R = V²/R</span><br><span class="m">Papp = IT VT</span></div>
+      </div>
+      <div class="traps">
+        <div>⚠️ التيار الرئيس ليس مجموع الفروع.</div>
+        <div>⚠️ حثية في التوازي: <span class="m">IL > IC</span> أي <span class="m">XL < XC</span>.</div>
+        <div>⚠️ القدرة الحقيقية في فرع المقاومة فقط: لا تضع IT مكان IR.</div>
+        <div>⚠️ مقاومة ومتسعة فقط: <span class="m">IT² = IR² + IC²</span>.</div>
+      </div>
+      <div class="sig">© أ. عبد الحسن الدهر · كنز الفيزياء</div>
+    </div>
+  </div>
+  <div class="nav2 noprint" style="justify-content:center"><button class="btn gd" onclick="print()">🖨️ اطبع البطاقة أو احفظها PDF</button></div>
+</div>
+</section>
+
+<section data-t="✅ اختبر نفسك">
+<div class="paper">
+  <div class="band"><span class="no">٧</span><b>اختبر نفسك</b><span>ستة أسئلة، وبعد كل جواب سببه</span></div>
+  <div id="quiz"></div><div id="score"></div>
+</div>
+</section>
+
+<div class="nav2"><button class="btn gh" id="prev">→ السابق</button><button class="btn" id="next">التالي ←</button></div>
+</main>
+<script src="../maps.js"></script>
+<script>
+(function(){
+const {$, $$, M, pick, sci} = MAPS;
+MAPS.cards({
+ b:{n:'تيارات الفروع',c:'var(--R)',li:['الفروع موصولة بين النقطتين نفسيهما، فالفولطية واحدة عليها كلها.',`${M('IR = V / R')} و ${M('IL = V / XL')} و ${M('IC = V / XC')}.`,`الرادتان من التردد: ${M('XL = 2πfL')} و ${M('XC = 1/(2πfC)')}. ومع سعة مثل (7/22 mF) استعمل ${M('π = 22/7')}.`],w:'«احسب تيار كل فرع» أول مطلوب في أغلب المسائل.'},
+ t:{n:'مثلث التيارات',c:'var(--L)',li:[`${M('IR')} أفقياً مع الفولطية، و ${M('IC')} إلى الأعلى، و ${M('IL')} إلى الأسفل، والمحصلة ${M('IT')} وتر المثلث.`,`${M('IT² = IR² + (IC − IL)²')}.`,`${M('tanφ = (IC − IL) / IR')}: موجبة سعوية، سالبة حثية.`,'إذا وجدت (IC − IL)² فخذ الجذر بإشارة الخواص.'],w:'«التيار الرئيس مع رسم المخطط» يتكرر كثيراً.'},
+ z:{n:'الممانعة والقدرة',c:'var(--C)',li:[`${M('Z = VT / IT')}، وهي أصغر من R.`,`${M('pf = cosφ = IR / IT = Z / R')}، مقلوب التوالي.`,`${M('Preal = IR VT = IR² R = V² / R')} في فرع المقاومة فقط.`,`${M('Papp = IT VT')} بوحدة VA.`],w:'إذا أُعطي pf والتيار الرئيس: IR = pf × IT مباشرة.'}});
+
+/* مثلث التيارات الحي */
+function live(){const R=+$('#iR').value,XL=+$('#iL').value,XC=+$('#iC').value,V=+$('#iV').value;
+  $('#oR').textContent=R+' Ω';$('#oL').textContent=XL+' Ω';$('#oC').textContent=XC+' Ω';$('#oV').textContent=V+' V';
+  const IR=V/R,IL=V/XL,IC=V/XC,d=IC-IL,IT=Math.hypot(IR,d),Z=V/IT,ph=Math.atan2(d,IR)*180/Math.PI;
+  MAPS.tri($('#ti'),IR,d,['IR = '+sci(IR)+' A',(d>=0?'IC−IL = ':'IC−IL = ')+sci(d)+' A','IT = '+sci(IT)+' A','φ'],['#0F766E',d>=0?'#BE185D':'#1D4ED8','#7C3AED']);
+  $('#kp').innerHTML=[['IT',sci(IT)+' A'],['Z',sci(Z)+' Ω'],['IR',sci(IR)+' A'],['IL',sci(IL)+' A'],['IC',sci(IC)+' A'],['φ',ph.toFixed(1)+'°'],['pf',sci(IR/IT)],['Preal',sci(IR*V)+' W'],['Papp',sci(IT*V)+' VA']].map(([a,b],k)=>`<span class="${k<2?'big':''}">${M(a+' = '+b)}</span>`).join('');
+  const sum=IR+IL+IC;
+  $('#kmsg').innerHTML=(Math.abs(d)<1e-9?'تيارا المحث والمتسعة متساويان فيلغي أحدهما الآخر، والتيار الرئيس يساوي تيار المقاومة فقط.':d>0?'الدائرة سعوية: تيار المتسعة أكبر لأن XC أصغر من XL، والتيار الرئيس يتقدم على الفولطية.':'الدائرة حثية: تيار المحث أكبر لأن XL أصغر من XC، والتيار الرئيس يتأخر عن الفولطية.')+` مجموع الفروع جبرياً ${M(sci(sum)+' A')}، أما التيار الرئيس فـ ${M(sci(IT)+' A')} فقط.`;}
+['#iR','#iL','#iC','#iV'].forEach(s=>$(s).oninput=live);
+$$('[data-pre]').forEach(b=>b.onclick=()=>{const [r,l,c,v]=b.dataset.pre.split(',');$('#iR').value=r;$('#iL').value=l;$('#iC').value=c;$('#iV').value=v;live();});
+live();
+
+/* شجرة الحل */
+MAPS.flow($('#flow'),[
+ {id:'k',q:'ما المفتاح المعطى؟',ops:[['all','R و XL و XC (أو L و C والتردد)'],['pf','القدرة الحقيقية وعامل القدرة'],['z','الممانعة مع مقاومة ومتسعة (أو ملف) فقط'],['br','تيارات بعض الفروع']]},
+ {id:'v',q:'هل الفولطية معطاة؟',ops:[['y','نعم'],['n','لا']]},
+ {id:'r',q:'ما المطلوب؟',ops:[['it','التيار الرئيس والممانعة'],['ph','الزاوية والخواص والمخطط'],['lc','معامل الحث أو السعة'],['p','عامل القدرة والقدرتان']]}],
+ (st)=>{const S=[],a=(t,f,z)=>S.push({t,f,z});
+  if(st.v==='n')a('استخرج الفولطية أولاً','من '+M('Preal = V² / R')+' أو '+M('Preal = IR² R')+' ثم '+M('V = IR R')+'، أو '+M('V = IT Z')+'.');
+  else a('الفولطية واحدة',M('VT = VR = VL = VC'));
+  if(st.k==='all'){a('الرادتان (إن لم تُعطَيا)',M('XL = 2πfL')+' و '+M('XC = 1/(2πfC)'));a('تيارات الفروع',M('IR = V/R')+' ، '+M('IL = V/XL')+' ، '+M('IC = V/XC'));a('التيار الرئيس',M('IT² = IR² + (IC − IL)²'));}
+  if(st.k==='pf'){a('تيار المقاومة',M('IR = Preal / VT'));a('التيار الرئيس',M('IT = IR / pf'));a('الفرق بين تياري L و C',M('IC − IL = ±√(IT² − IR²)')+'، موجب للسعوية وسالب للحثية.');}
+  if(st.k==='z'){a('من الممانعة',M('IT = V / Z')+' ، أو '+M('pf = Z / R')+'.');a('تيار المقاومة',M('IR = V / R'));a('تيار المتسعة',M('IC = √(IT² − IR²)')+'، لأن '+M('IL = 0')+'.');}
+  if(st.k==='br'){a('تيارات الفروع','ما ينقص منها: '+M('IR = pf × IT')+' أو من '+M('IT² = IR² + (IC − IL)²')+'.');}
+  if(st.r==='it')a('الممانعة',M('Z = VT / IT')+'، وهي أصغر من R.');
+  if(st.r==='ph'){a('الزاوية',M('tanφ = (IC − IL) / IR')+': موجبة سعوية (IT يتقدم)، سالبة حثية (IT يتأخر).');a('المخطط','IR أفقياً، و IC إلى الأعلى، و IL إلى الأسفل، و IT الوتر.',1);}
+  if(st.r==='lc')a('ارجع إلى العنصر',M('XL = V / IL')+' ثم '+M('L = XL / (2πf)')+' ، و '+M('XC = V / IC')+' ثم '+M('C = 1 / (2πf XC)'));
+  if(st.r==='p')a('القدرة',M('pf = IR / IT = Z / R')+' ، '+M('Preal = IR VT')+' ، '+M('Papp = IT VT'));
+  return S;});
+
+MAPS.patterns($('#pats'),[
+ {t:'النمط الأول: الرادات والفولطية معلومة',n:11,
+  fp:'«دائرة توازٍ فيها مقاومة ومتسعة ومحث مع مصدر (V)، والمقاومة … ورادة الحث … ورادة السعة …». المطلوب: تيار كل فرع، والتيار الرئيس، والممانعة، والزاوية، والقدرتان.',
+  ch:['IR ، IL ، IC','IT','Z = V/IT','tanφ','pf ، Preal ، Papp'],
+  tr:'الخواص من التيارين: IL > IC حثية. وإذا أُعطيت القدرة بدل الفولطية فابدأ بـ V = √(Preal R).',
+  y:['2015 د1','2017 ت أ','2018 د2 أ خ','2019 د1 تط','2019 د2 أ','2024 د2','2024 د2 أ محاولات','2024 د2 تط محاولات',['2014 د1','مشابه'],['2015 د1 خاص','مشابه'],['2019 ت تط','مشابه']],
+  q:`مثال الكتاب ٧ (وزاري 2015 د1): ${M('V = 240 V')} ، ${M('R = 80 Ω')} ، ${M('XL = 20 Ω')} ، ${M('XC = 30 Ω')}.`,
+  rows:[['الفروع','V/R ، V/XL ، V/XC','240/80 ، 240/20 ، 240/30','3 ، 12 ، 8 A'],['IT','√(IR² + (IC−IL)²)','√(9 + 16)','5 A'],['Z','V / IT','240 / 5','48 Ω'],['φ','tanφ = (IC−IL)/IR','−4/3','−53° حثية'],['pf','IR / IT','3 / 5','0.6'],['القدرتان','IR V ، IT V','3×240 ، 5×240','720 W ، 1200 VA']],
+  gen(){const k=pick([1,2,4]),V=pick([120,240,480]),IR=3*k,d=pick([4*k,-4*k]);return {q:`دائرة توازٍ: ${M('IR = '+IR+' A')} و ${M('IC − IL = '+d+' A')}. احسب التيار الرئيس بالأمبير:`,a:5*k,u:'A'};}},
+ {t:'النمط الثاني: القدرة الحقيقية وعامل القدرة',n:15,
+  fp:'«… مع مصدر (V) بتردد …، والقدرة الحقيقية … وعامل القدرة … وللدائرة خصائص سعوية (أو حثية)». المطلوب: تيار المقاومة والمتسعة، والتيار الكلي، والزاوية، ومعامل الحث أو السعة.',
+  ch:['IR = Preal/V','IT = IR/pf','IC − IL = ±√(IT² − IR²)','IC من XC','IL ثم L'],
+  tr:'القدرة الحقيقية في فرع المقاومة فقط، فلا تكتب Preal = IT V. والإشارة من الخواص.',
+  y:['2009 د1','2013 د3','2015 د3 خاص','2016 د3','2017 د1 تط','2018 د1 أ خ','2018 د1 تط','2019 د1 أ','2019 د1 أ خ','2020 د2 تط','2023 د2 أ','2025 د1',['2013 د1','مشابه'],['2017 د3 تط','مشابه'],['2021 د1 أ','مشابه']],
+  q:`وزاري 2016 د3 و 2025 د1: ${M('C = 7/22 mF')} ، ${M('V = 60 V')} ، ${M('f = 50 Hz')} ، ${M('Preal = 180 W')} ، ${M('pf = 0.6')} ، سعوية.`,
+  rows:[['IR','Preal / V','180 / 60','3 A'],['IT','IR / pf','3 / 0.6','5 A'],['XC','1/(2πfC)','1/(2 × 22/7 × 50 × 7/22 × 10⁻³)','10 Ω'],['IC','V / XC','60 / 10','6 A'],['φ','tanφ = (IC−IL)/IR','4/3','53° سعوية']],
+  gen(){const V=pick([60,100,120,240]),[IR,pf]=pick([[3,0.6],[4,0.8],[6,0.6],[8,0.8]]),P=IR*V;const IT=IR/pf;return {q:`دائرة توازٍ: ${M('V = '+V+' V')} و ${M('Preal = '+P+' W')} و ${M('pf = '+pf)}. احسب التيار الرئيس بالأمبير:`,a:IT,u:'A'};}},
+ {t:'النمط الثالث: مقاومة مع متسعة (أو ملف) فقط',n:10,
+  fp:'«مقاومة (R) على التوازي مع متسعة، مع مصدر تردده …، فأصبحت الممانعة … والقدرة الحقيقية …». المطلوب: السعة وعامل القدرة والقدرة الظاهرية.',
+  ch:['V = √(Preal R)','IR = V/R','IT = V/Z','IC = √(IT² − IR²)','XC = V/IC','C'],
+  tr:'لا محث هنا: IL = 0، فالمثلث IT² = IR² + IC². وعامل القدرة pf = Z / R وليس R / Z.',
+  y:['2010 د2','2013 د2','2016 د3 خاص','2017 د1 تط خاص','2017 ت تط','2019 د1 تط خ','2020 د2 تكميلي تط','2023 د1 تط','2026 د2',['2002 د1','مشابه']],
+  q:`وزاري 2013 و 2020 و 2023 و 2026: ${M('R = 60 Ω')} ، ${M('f = 100 Hz')} ، ${M('Z = 48 Ω')} ، ${M('Preal = 960 W')}.`,
+  rows:[['V','√(Preal R)','√(960 × 60)','240 V'],['IR ، IT','V/R ، V/Z','240/60 ، 240/48','4 A ، 5 A'],['IC','√(IT² − IR²)','√(25 − 16)','3 A'],['XC','V / IC','240 / 3','80 Ω'],['C','1/(2πf XC)','1/(2π × 100 × 80)','(1/16π)×10⁻³ F'],['pf ، Papp','Z/R ، IT V','48/60 ، 5 × 240','0.8 ، 1200 VA']],
+  gen(){const k=pick([10,20,30]),R=5*k*pick([1,2])/1,Z=0.8*R,V=pick([120,240]);const IT=V/Z,IR=V/R;return {q:`مقاومة ${M(R+' Ω')} على التوازي مع متسعة، والممانعة ${M(Z+' Ω')} والفولطية ${M(V+' V')}. احسب تيار المتسعة بالأمبير:`,a:Math.sqrt(IT*IT-IR*IR),u:'A'};}}]);
+
+MAPS.quiz($('#quiz'),[
+ ['اختر',`دائرة توازٍ: ${M('IR = 3 A')} و ${M('IL = 12 A')} و ${M('IC = 8 A')}، التيار الرئيس:`,['23 A','5 A','7 A','17 A'],1,`${M('IT² = 9 + (8 − 12)² = 25')} فـ ${M('IT = 5 A')}.`],
+ ['اختر','في دائرة التوازي الكمية المتساوية في جميع الفروع هي:',['التيار','الفولطية','الرادة','القدرة'],1,'الفروع موصولة بين النقطتين نفسيهما فالفولطية واحدة.'],
+ ['اختر',`${M('IR = 4 A')} و ${M('IT = 5 A')}، عامل القدرة:`,['1.25','0.8','0.6','20'],1,`${M('pf = IR / IT = 4/5 = 0.8')}.`],
+ ['اختر',`${M('VT = 240 V')} و ${M('IT = 5 A')}، الممانعة:`,['1200 Ω','48 Ω','245 Ω','0.02 Ω'],1,`${M('Z = 240 / 5 = 48 Ω')}.`],
+ ['اختر',`دائرة توازٍ فيها ${M('XL = 20 Ω')} و ${M('XC = 30 Ω')}، خواصها:`,['سعوية','حثية','رنين','لا يمكن معرفتها'],1,'XL < XC فتيار المحث أكبر، والدائرة حثية.'],
+ ['اختر','أعطيت Preal و VT وعامل القدرة في دائرة توازٍ. أول ما نحسبه:',[M('IR = Preal / VT'),M('IT = Preal / VT'),'XC',M('Z = R')],0,`القدرة الحقيقية في فرع المقاومة فقط، فـ ${M('IR = Preal / VT')}، ثم ${M('IT = IR / pf')}.`]],$('#score'));
+window.__lesson={show:MAPS.show};
+MAPS.init();
+})();
+</script>
+</body>
+</html>
