@@ -40,3 +40,26 @@ uitest('درس الموضوع: الصفحة تعمل على الهاتف، وا�
   assert.match(norm(await pg.textContent('.ex .fb')), /ممتاز/);
   assert.deepStrictEqual(pg.errors, []);
 });
+
+uitest('خرائط الموضوع (الفصل الثالث، الموضوع الأول): الزر في مسار الواجبات، والأقسام السبعة، وشجرة الحل، والأنماط، والاختبار', async (env) => {
+  const pg = await env.page();
+  await pg.go('#/hwpath/3'); await pg.waitForSelector('.hwtp');
+  assert.strictEqual(await pg.getAttribute('.hwtp >> nth=0 >> a.lesson', 'href'), 'lessons/3-1/');
+  assert.match(norm(await pg.textContent('.hwtp >> nth=0 >> a.lesson')), /خرائط الموضوع/);
+  const p2 = await env.page();
+  await p2.goto(env.base + 'lessons/3-1/'); await p2.waitForSelector('#tabs button');
+  assert.strictEqual(await p2.$$eval('#tabs button', (l) => l.length), 7);
+  assert.strictEqual(await p2.getAttribute('#kback', 'href'), '../../#/hwpath/3');
+  await p2.click('#tabs button >> nth=2');
+  await p2.click('#a1 [data-v=L]'); await p2.click('#a2 [data-v=ef]'); await p2.click('#a3o [data-v=I]');
+  assert.match(norm(await p2.textContent('#path')), /XL = 2πfL/);
+  assert.match(norm(await p2.textContent('#path')), /تيار مؤثر/);
+  await p2.click('#tabs button >> nth=4');
+  assert.strictEqual(await p2.$$eval('.pat', (l) => l.length), 3);
+  const a = await p2.evaluate(() => { const p = __lesson.P[1]; return p.gen().a > 0; }); assert.ok(a);
+  await p2.click('#tabs button >> nth=6');
+  for (let i = 0; i < 6; i++) { const k = await p2.evaluate((i) => __lesson.Q[i][3], i); await p2.click(`.mq >> nth=${i} >> button >> nth=${k}`); }
+  assert.match(norm(await p2.textContent('#score')), /6 من 6/);
+  assert.strictEqual(await overflow(p2), null);
+  assert.deepStrictEqual([...pg.errors, ...p2.errors], []);
+});

@@ -1,5 +1,5 @@
 {
-"v": "3c4072e674",
+"v": "e86eff448c",
 "files": [
 {
 "p": "app.css",
@@ -10,8 +10,8 @@
 {
 "p": "app.js",
 "s": "app.js",
-"h": "3d62b1d8d7c7a6779ec10ad4c6fffe6482acd5d4",
-"n": 358006
+"h": "2592aa645ab4e54fac47b836fe64ba7d402e6d5a",
+"n": 358234
 },
 {
 "p": "api.js",
@@ -164,6 +164,12 @@
 "n": 56405
 },
 {
+"p": "lessons/3-1/index.html",
+"s": "lessons/3-1/index.html",
+"h": "5bbed6f13a7552714f12697c664bb3a1e6b25f15",
+"n": 52740
+},
+{
 "p": "config.js",
 "s": "classroom/config.js",
 "h": "a3eef37f97436eb0230e276a41bfbc1405952353",
@@ -184,7 +190,7 @@
 {
 "p": "index.html",
 "s": "classroom/index.html",
-"h": "9a6c25c9b13fb846a95bea299e18cfa75c4fedd4",
+"h": "a2a7d60f0ec525c47e7d486c172674a44e43929f",
 "n": 2015
 },
 {
@@ -202,7 +208,7 @@
 {
 "p": "classroom-ver.js",
 "s": "classroom/classroom-ver.js",
-"h": "d48efa8cd31a618a9916897f58626b8d2992b35f",
+"h": "93bf7eab55d896a0ca0c825cfc1892cf327c44cf",
 "n": 120
 }
 ]

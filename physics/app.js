@@ -609,8 +609,11 @@
   // الخريطة content/hwmap.json (tools/build_hwmap.js): pages [الصفحة، الموضوع، النوع، العنوان]، tt [عنوان الموضوع، صفحته في PDF]
   const HWK = [["law", "القوانين وطريقة الحل"], ["ex", "المسائل المحلولة"], ["hw", "حل الواجبات"]];
   // دروس المواضيع (نمط الدرس المتصل: محاضرة، قوانين، خلاصة، مسائل بصوت): المفتاح «الفصل-رقم موضوع ملزمة الواجبات»
-  const LESSONS = { "1-1": "lessons/1-1/" };
-  const lessonA = (ch, n, cls) => { const u = LESSONS[ch + "-" + n]; return u ? `<a class="act lesson${cls ? " " + cls : ""}" href="${u}">${IC.book}<span><b>📒 درس الموضوع كاملاً</b><span>محاضرة، ثم القوانين واحداً واحداً، ثم الخلاصة، ثم المسائل الوزارية محلولة بالصوت</span></span></a>` : ""; };
+  const LESSONS = {
+    "1-1": ["lessons/1-1/", "📒 درس الموضوع كاملاً", "محاضرة، ثم القوانين واحداً واحداً، ثم الخلاصة، ثم المسائل الوزارية محلولة"],
+    "3-1": ["lessons/3-1/", "🗺️ خرائط الموضوع", "شجرة القوانين، وسلّم المقادير، وشجرة الحل، وأنماط الوزاري، وبطاقة الخلاصة"],
+  };
+  const lessonA = (ch, n, cls) => { const l = LESSONS[ch + "-" + n]; return l ? `<a class="act lesson${cls ? " " + cls : ""}" href="${l[0]}">${IC.book}<span><b>${l[1]}</b><span>${l[2]}</span></span></a>` : ""; };
   async function pageHwPath(ch) { const my$ = RSEQ;
     if (!hwBook(1)) return go("#/path");
     const [idx, open, M] = await Promise.all([index(), A.chapters(), API.hwmap()]);
