@@ -65,3 +65,31 @@ uitest('سُلَّم التحدي: عدد الأسئلة يُختار (٥، ٧،
   await pg.click('#lp button'); await pg.waitForSelector('#lock'); assert.strictEqual(await pg.locator('.ladder li').count(), 5);
   assert.strictEqual(await pg.locator('.ladder li.safe').count(), 2);
 });
+uitest('أسئلة اليوم: كل يوم يتجدد سؤال الشعبة، والنرد يقدّم من لم يُسأل في الأيام السابقة', async (env) => {
+  // أمس سُئل الطالبان الأولان، والثالث لم يُسأل
+  const y = new Date(Date.now() - 864e5).toDateString(), T = T0(); T.date = y;
+  T.res = { [STUDS[0]]: { set: ['x'], marks: { x: 1 } }, [STUDS[1]]: { set: ['x'], marks: { x: 0 } } };
+  const pg = await open(env, T); await pg.goto(env.base + '?solo=today#/today'); await pg.waitForSelector('#rnd');
+  assert.ok(!(await pg.isDisabled('#rnd')), 'يوم جديد: الزر مفعّل'); assert.ok((await pg.textContent('.tmode.m1')).includes('من لم يُسأل سابقاً (١)'));
+  assert.ok((await pg.textContent('.studs')).includes('سُئل مرة سابقاً'));
+  const S = await pg.evaluate(() => ({ T: JSON.parse(localStorage.getItem('plat-today')), H: JSON.parse(localStorage.getItem('plat-today-hist')) }));
+  assert.strictEqual(S.T.date, new Date().toDateString()); assert.deepStrictEqual(S.T.res, {}); assert.deepStrictEqual(S.H['أ'][STUDS[0]], [y]);
+  await pg.click('#rnd'); await pg.waitForSelector('.diceov .cube'); await pg.click('.diceov');
+  assert.strictEqual(await pg.$eval('.diceov .dname b', (e) => e.textContent), STUDS[2]);
+  await pg.waitForSelector('.judge .full'); await pg.click('.judge .full'); await pg.click('.judge .full');
+  // بعده يتساوى الثلاثة في عدد الأيام، فيُقدَّم من سُئل أقدم (لا من سُئل اليوم)
+  const H = await pg.evaluate(() => JSON.parse(localStorage.getItem('plat-today-hist')));
+  assert.deepStrictEqual(H['أ'][STUDS[2]], [new Date().toDateString()]);
+  await pg.click('#nx'); await pg.waitForSelector('.diceov .cube'); await pg.click('.diceov');
+  assert.ok([STUDS[0], STUDS[1]].includes(await pg.$eval('.diceov .dname b', (e) => e.textContent)));
+  assert.deepStrictEqual(pg.errors, []);
+});
+uitest('أسئلة اليوم: بين من سُئلوا سابقاً يُقدَّم الأقل سؤالاً ثم الأقدم', async (env) => {
+  const d = (k) => new Date(Date.now() - k * 864e5).toDateString();
+  const H = { 'أ': { [STUDS[0]]: [d(5), d(1)], [STUDS[1]]: [d(4)], [STUDS[2]]: [d(2)] } };
+  for (let k = 0; k < 3; k++) {
+    const pg = await env.page({ user: 'teacher', width: 1920, height: 1080, store: { 'plat-fx': 'off', 'plat-roster': JSON.stringify({ sections: [{ name: 'أ', students: STUDS }] }), 'plat-today': JSON.stringify(T0()), 'plat-today-hist': JSON.stringify(H) } });
+    await pg.goto(env.base + '?solo=today#/today'); await pg.waitForSelector('#rnd'); await pg.click('#rnd'); await pg.waitForSelector('.diceov .cube'); await pg.click('.diceov');
+    assert.strictEqual(await pg.$eval('.diceov .dname b', (e) => e.textContent), STUDS[1]);
+  }
+});

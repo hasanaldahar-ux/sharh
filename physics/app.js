@@ -2006,6 +2006,25 @@
     try { const r = await A.roster(); if (r && r.sections.length) SRV = r; } catch (e) { toast(e.message); }
   }
   const today = () => loadJ(TK, null);
+  // سجل الأيام السابقة لكل شعبة: { "أ": { "اسم": ["تاريخ", ...] } } (أيام سُئل فيها الطالب فعلاً)
+  const HK = "plat-today-hist", DAY = () => new Date().toDateString();
+  const hist = () => loadJ(HK, {});
+  // يحفظ من أُجيب عنه اليوم في السجل (لا يتكرر اليوم نفسه)، ويبقي آخر ٩٠ يوماً لكل طالب
+  function archive(T) {
+    if (!T || !T.res || !T.section) return; const H = hist(), S = (H[T.section] = H[T.section] || {}); let ch = false;
+    for (const [n, r] of Object.entries(T.res)) if (r && !r.absent && r.marks && Object.keys(r.marks).length) { const d = (S[n] = S[n] || []); if (!d.includes(T.date)) { d.push(T.date); if (d.length > 90) d.splice(0, d.length - 90); ch = true; } }
+    if (ch) saveJ(HK, H);
+  }
+  // يوم جديد: تبقى الإعدادات (الفصل والمواضيع والشعبة) ويبدأ سؤال الطلاب من جديد
+  function newDay(T) { archive(T); Object.assign(T, { date: DAY(), used: [], res: {}, duels: [], ladders: [] }); saveJ(TK, T); return T; }
+  // كم يوماً سابقاً سُئل الطالب، ومتى آخر مرة (ما عدا اليوم)
+  const pastOf = (sec, n) => { const d = ((hist()[sec.name] || {})[n] || []).filter((x) => x !== DAY()); return { n: d.length, last: d.length ? Date.parse(d[d.length - 1]) : 0 }; };
+  // الأولوية: من لم يُسأل سابقاً، ثم الأقل سؤالاً، وبين المتساوين من مضى على سؤاله وقت أطول
+  function prio(sec, idx) {
+    if (!idx.length) return idx; const P = idx.map((i) => [i, pastOf(sec, sec.students[i])]);
+    const mn = Math.min(...P.map((x) => x[1].n)), a = P.filter((x) => x[1].n === mn), old = Math.min(...a.map((x) => x[1].last));
+    return a.filter((x) => mn === 0 || x[1].last === old).map((x) => x[0]);
+  }
   const canToday = () => A.mode === "classroom" || (A.user() || {}).kind === "teacher";
   const SKIP = ["اشتق", "نشاط"];
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -2015,7 +2034,8 @@
     if (!canToday()) return go("#/home");
     await loadSrvRoster();
     if (sub === "roster") return pageRoster();
-    const T = today();
+    let T = today();
+    if (T && T.date !== DAY()) T = newDay(T);
     if (!T || sub === "setup") return pageTodaySetup(T);
     const bank = await A.bank(T.ch);
     const pool = bank.qs.filter((q) => T.topics.includes(q.t) && (T.all || !SKIP.includes(q.tag)));
@@ -2036,13 +2056,15 @@
       <h2>ثانياً: المواضيع</h2><div id="tps" class="tps"><p class="mute">…</p></div>
       <h2>ثالثاً: الشعبة</h2>
       ${R.sections.length ? `<div class="chips" id="secs">${R.sections.map((s) => `<button data-s="${esc(s.name)}">الشعبة ${esc(s.name)}<small>${ar(s.students.length)} طالباً</small></button>`).join("")}</div>` : `<p class="err">لم تُضف أسماء الطلاب بعد.</p>`}
-      <p><a href="#/today/roster">✏️ أسماء الطلاب حسب الشعب</a></p>
+      <p><a href="#/today/roster">✏️ أسماء الطلاب حسب الشعب</a> <button class="btn ghost small" id="hclr" type="button">🗑️ تصفير سجل الأيام السابقة</button></p>
+      <p class="small mute">كل يوم يبدأ سؤال الشعبة من جديد، والنرد يقدّم من لم يُسأل في الأيام السابقة ثم الأقل سؤالاً.</p>
       <h2>رابعاً: عدد الأسئلة لكل طالب</h2><div class="chips" id="per">${[1, 2, 3, 4, 5].map((n) => `<button data-n="${n}">${ar(n)}</button>`).join("")}</div>
       <h2>خامساً: وقت التفكير لكل سؤال</h2><div class="chips" id="tmc">${[0, 20, 30, 45, 60].map((n) => `<button data-n="${n}">${n ? ar(n) + " ثانية" : "بلا عدّاد"}</button>`).join("")}</div>
       <label class="chk"><input type="checkbox" id="all"> تضمين الاشتقاقات والأنشطة</label>
       <p class="row0"><button class="btn ghost" id="fxt" type="button">🔊 تجربة الصوت (تصفيق)</button> <span class="small mute">إن لم تسمعه فارفع صوت الشاشة أو تأكد أن السماعة غير مكتومة</span></p>
       <p id="msg"></p><button class="btn block gold" id="go">ابدأ أسئلة اليوم</button>`;
     $("#fxt").onclick = () => { if (!FX.on()) FX.toggle(); FX.test(); };
+    $("#hclr").onclick = () => { if (!confirm("تصفير سجل من سُئل في الأيام السابقة لكل الشعب؟ (مثلاً في بداية فصل دراسي جديد)")) return; KS(HK).removeItem(HK); toast("صُفِّر السجل، والنرد يبدأ الدور من جديد"); };
     let section = prev && R.sections.some((s) => s.name === prev.section) ? prev.section : R.sections[0] && R.sections[0].name, per = prev ? prev.per : 3;
     let tm = prev && prev.tm != null ? prev.tm : 30;
     $("#all").checked = !!(prev && prev.all);
@@ -2067,6 +2089,7 @@
     $("#go").onclick = () => {
       if (!sel.size) return ($("#msg").innerHTML = '<span class="err">اختر موضوعاً واحداً على الأقل.</span>');
       if (!section) return ($("#msg").innerHTML = '<span class="err">أضف أسماء الطلاب أولاً.</span>');
+      if (prev) archive(prev);
       const keep = prev && prev.ch === ch && prev.section === section && prev.date === new Date().toDateString();
       saveJ(TK, { date: new Date().toDateString(), ch, topics: [...sel], section, per, tm, all: $("#all").checked, used: keep ? prev.used : [], res: keep ? prev.res : {}, duels: keep ? prev.duels || [] : [], ladders: keep ? prev.ladders || [] : [], duelPrev: prev && prev.duelPrev });
       go("#/today");
@@ -2251,21 +2274,21 @@
   const isM = (v) => typeof v === "number" && v >= 0 && v <= 1;
   const stat = (r) => { if (!r || r.absent) return null; const m = r.set.map((id) => r.marks[id]).filter(isM); return { done: m.length, ok: m.reduce((a, v) => a + v, 0), total: r.set.length }; };
   const leftOf = (T, sec) => sec.students.map((n, i) => i).filter((i) => { const r = T.res[sec.students[i]]; return !r || (!r.absent && !Object.keys(r.marks).length); });
-  async function diceTo(T, sec, title) { const left = leftOf(T, sec); if (!left.length) return go("#/today/results"); const i = pick(left); await rollDice(left.map((k) => sec.students[k]), sec.students[i], title); go("#/today/s/" + i); }
+  async function diceTo(T, sec, title) { const left = leftOf(T, sec); if (!left.length) return go("#/today/results"); const pr = prio(sec, left), i = pick(pr); await rollDice((pr.length > 1 ? pr : left).map((k) => sec.students[k]), sec.students[i], title); go("#/today/s/" + i); }
   const qCard = (q, bank, show) => { const t = q && bank.topics.find((x) => x.num === q.t);
     return `<div class="tq qc"${tcS(q.tag)}><div class="tmeta">${tagH(q.tag)}${t ? `<span class="small mute"><bdi dir="ltr">${ar(t.num)}</bdi> ${esc(t.title)}</span>` : ""}${wzH(q.src)}</div>
       <div class="qq">${esc(q.q)}</div>${figHtml(q, "fig")}${q.o ? `<div class="mz qo">${q.o}</div>` : ""}<div class="mz ansz"${show ? "" : " hidden"}>${q.a}${figHtml(q, "afig")}</div></div>`; };
 
   function pageTodayBoard(T, bank, pool, sec) {
     const tl = T.topics.map((n) => { const t = bank.topics.find((x) => x.num === n); return t ? `<bdi dir="ltr">${ar(t.num)}</bdi> ` + esc(t.title) : esc(n); }).join(" ، ");
-    const left = leftOf(T, sec);
+    const left = leftOf(T, sec), pr = prio(sec, left), fresh = left.filter((i) => !pastOf(sec, sec.students[i]).n).length;
     VW$(typeof my$ === "undefined" ? undefined : my$).innerHTML = `<div class="tbar"><div><h1>🎯 أسئلة اليوم · الشعبة ${esc(sec.name)}</h1><p class="mute">${chN(T.ch)}: ${tl} · ${ar(T.per)} أسئلة لكل طالب · ${ar(pool.length)} سؤالاً في البنك${T.tm ? " · ⏱ " + ar(T.tm) + " ثانية للتفكير" : ""}</p></div>
       <div class="row0"><a class="btn ghost" href="#/today/results">📊 النتائج</a><a class="btn ghost" href="#/today/setup">⚙️ تغيير</a>${fxBtn()}</div></div>
-      <div class="tmodes"><button class="tmode m1" id="rnd" ${left.length ? "" : "disabled"}><b>🎲</b><span>طالب عشوائي<small>النرد يختار من لم يُسأل بعد (${ar(left.length)})</small></span></button>
+      <div class="tmodes"><button class="tmode m1" id="rnd" ${left.length ? "" : "disabled"}><b>🎲</b><span>طالب عشوائي<small>${left.length ? `النرد يختار من لم يُسأل اليوم (${ar(left.length)})، ${fresh ? `والأولوية لمن لم يُسأل سابقاً (${ar(fresh)})` : `والأولوية للأقل سؤالاً في الأيام السابقة (${ar(pr.length)})`}` : "سُئلت الشعبة كلها اليوم، وغداً يبدأ الدور من جديد"}</small></span></button>
         <a class="tmode m2" href="#/today/duel"><b>⚔️</b><span>تحدي فريقين<small>طالبان أو مجموعتان، سؤال السرعة أو بالتناوب</small></span></a>
         <a class="tmode m3" href="#/today/ladder"><b>🏆</b><span>سُلَّم التحدي<small>عشر درجات تصعب، ومساعدات وموسيقى</small></span></a></div>
       ${sec.students.length ? `<div class="studs">${sec.students.map((n, i) => { const s = stat(T.res[n]), ab = T.res[n] && T.res[n].absent;
-        return `<a href="#/today/s/${i}" class="stud${ab ? " ab" : s && s.done ? (s.done === s.total ? (s.ok * 2 >= s.total ? " good" : " bad") : " part") : ""}"><b>${esc(n)}</b><small>${ab ? "غائب" : s && s.done ? fr(s.ok) + " / " + ar(s.total) : "لم يُسأل"}</small></a>`; }).join("")}</div>` : `<p class="err">لا أسماء في هذه الشعبة. <a href="#/today/roster">أضف الأسماء</a></p>`}`;
+        return `<a href="#/today/s/${i}" class="stud${ab ? " ab" : s && s.done ? (s.done === s.total ? (s.ok * 2 >= s.total ? " good" : " bad") : " part") : ""}"><b>${esc(n)}</b><small>${ab ? "غائب" : s && s.done ? fr(s.ok) + " / " + ar(s.total) : ((p) => (!p ? "لم يُسأل" : "سُئل " + (p === 1 ? "مرة" : p === 2 ? "مرتين" : ar(p) + (p <= 10 ? " مرات" : " مرة")) + " سابقاً"))(pastOf(sec, n).n)}</small></a>`; }).join("")}</div>` : `<p class="err">لا أسماء في هذه الشعبة. <a href="#/today/roster">أضف الأسماء</a></p>`}`;
     fxWire();
     $("#rnd").onclick = () => diceTo(T, sec);
   }
@@ -2295,7 +2318,7 @@
       const nx = $("#nx"); if (nx) nx.onclick = () => diceTo(T, sec, "🎲 الطالب التالي");
       if (!q) return;
       clock = thinkTimer($("#tmr"), m == null ? T.tm : 0);
-      const markIt = (v) => { if (r.marks[id] == null) r.tm[id] = clock.el(); r.marks[id] = v; delete r.absent; saveJ(TK, T); const nxt = r.set.findIndex((x) => r.marks[x] == null); if (nxt >= 0) { cur = nxt; show = false; }
+      const markIt = (v) => { if (r.marks[id] == null) r.tm[id] = clock.el(); r.marks[id] = v; delete r.absent; saveJ(TK, T); archive(T); const nxt = r.set.findIndex((x) => r.marks[x] == null); if (nxt >= 0) { cur = nxt; show = false; }
         const st = stat(r); draw1(st.done === st.total && st.ok === st.total ? "all" : v); };
       view.querySelectorAll(".judge button").forEach((b) => (b.onclick = () => markIt(+b.dataset.v)));
       $("#sh").onclick = () => { show = !show; const a = view.querySelector(".ansz"); a.hidden = !show; $("#sh").textContent = show ? "إخفاء الجواب" : "👁 إظهار الجواب"; };
