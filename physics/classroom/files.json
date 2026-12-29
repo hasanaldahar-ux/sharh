@@ -1,5 +1,5 @@
 {
-"v": "d68bc3524e",
+"v": "6078bb067c",
 "files": [
 {
 "p": "app.css",
@@ -166,19 +166,19 @@
 {
 "p": "content.js",
 "s": "classroom/content.js",
-"h": "580b6c18313ebaa6c11551c2eb3b0ccd38c0131c",
-"n": 3151362
+"h": "0750070732bd689f5cc868c2f0e1dfa80e0e8480",
+"n": 3155349
 },
 {
 "p": "figs.js",
 "s": "classroom/figs.js",
-"h": "16d92b5c791baf906130e31bd49205d293583956",
-"n": 653176
+"h": "5e75e61da62c0f2aa033e917b57f72fae444a76d",
+"n": 656449
 },
 {
 "p": "index.html",
 "s": "classroom/index.html",
-"h": "1e5f27afb453c3fbaa0a2e9d7b42902ca6f72782",
+"h": "e9216cf2fa5fc32d2c524e33358b80bbff9ca917",
 "n": 2015
 },
 {
@@ -196,7 +196,7 @@
 {
 "p": "classroom-ver.js",
 "s": "classroom/classroom-ver.js",
-"h": "6cd0411a8eae938f18d710f39a1ed72356530d4c",
+"h": "69818688be2beb70b5732440d1c27951a701e7c7",
 "n": 120
 }
 ]
